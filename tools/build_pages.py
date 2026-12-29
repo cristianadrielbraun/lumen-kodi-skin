@@ -1446,7 +1446,7 @@ def settings_system_info():
 		control('label', E('width', ROWS_W), E('height', 60), vis('!String.IsEmpty(Control.GetLabel(%d))' % n), E('font', 'L_Menu'), E('textcolor', 'lumen_text'), E('aligny', 'center'),
 		        E('label', '$INFO[Control.GetLabel(%d)]' % n)) for n in range(2, 14)])
 
-	# how much of each thing is in use, as the lit part of a moon (setting_art.moons)
+	# how much of each thing is in use, as the lit part of a moon, a square in Soft and Square (setting_art.moons)
 	def gauge(prop, name):
 		return control('group', E('width', 400), E('height', 132), vis(known(prop)), image(0, 0, 132, 132, '$INFO[%s,lumen/moon/,.png]' % SYS % (prop + '.moon')),
 			label(160, 1, 240, 32, 'L_Meta', 'lumen_text_dim', name),
@@ -2156,7 +2156,7 @@ def gear_menu():
 	           E('property', 'lumen/circle/%s.png' % icon, name='lumen.icon'), *(goes_first(1103, '$VAR[L_Run]action=%s)' % then) if then else to_settings))
 	         for text, icon, then, now in entries]
 	stops = [(31693, 'reload', 'ReloadSkin()', None),
-	         (31695, 'exit', 'Quit()', box_),
+	         (31695, 'restart_kodi', 'Quit()', box_),
 	         (31694, 'exit', 'Quit()', '!' + box_),
 	         (31696, 'restart', 'Reboot()', box_ + ' + System.CanReboot'),
 	         (31697, 'moon', 'Suspend()', box_ + ' + System.CanSuspend'),

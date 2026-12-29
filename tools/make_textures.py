@@ -685,7 +685,7 @@ ICON_FILES = {
 	# Home's top bar (36) and the gear menu's round buttons (44) and gear (52); menu_reload also marks calibration (64), menu_plus a new profile
 	'icon_down.png': ('chevron_down', 64, 60), 'icon_heart.png': ('heart', 72, 64), 'icon_heart_on.png': ('heart_fill', 72, 64),  # the list picker
 	'icon_search.png': ('search', 72, 64), 'icon_drive.png': ('drive', 72, 64), 'icon_dice.png': ('dice', 72, 64),
-	**{'menu_%s.png' % k: (k, 128, 112) for k in ('gear', 'reload', 'exit', 'restart', 'moon', 'power', 'plus')},
+	**{'menu_%s.png' % k: (k, 128, 112) for k in ('gear', 'reload', 'exit', 'restart_kodi', 'restart', 'moon', 'power', 'plus')},
 	# the overview's tiles without a poster (Home's Library tab)
 	**{'lib_%s.png' % k: (k, 64, 60) for k in ('tv', 'arrow_down', 'download', 'folder')},
 	# the player's buttons (62)
@@ -1124,8 +1124,7 @@ def generate(shape):
 	under = Image.new('RGBA', (16, 128), (255, 255, 255, 255))
 	under.putalpha(gradient(16, 128, False, [(0, 0), (0.35, 110), (1, 255)]).getchannel('A'))
 	save(under, 'fade_under.png')
-	if SHAPE == 'round':  # the settings' posters and drawings: no corners of their own
-		DONE.update(setting_art.pictures(fade_down(640, 640, 190, 420)))
+	DONE.update(setting_art.pictures(fade_down(640, 640, 190, 420), SHAPE))  # the settings' posters and drawings
 	# a drawing's mask: gone before what is under it starts. A list at the right (DialogSelect): the page it came from, dim, and
 	# nearly black under the list; 256 wide, Kodi stretches it
 	save(fade_down(16, 640, 190, 420), 'settings/fade.png')

@@ -1371,6 +1371,9 @@
 				<effect type="fade" start="100" end="100" time="460" />
 				<effect type="fade" start="100" end="0" time="260" />
 			</animation>
+			<animation type="Conditional" condition="[Control.HasFocus(9001) + Container(9001).Position(1)]">
+				<effect type="slide" start="0,0" end="0,52" time="420" tween="sine" easing="inout" />
+			</animation>
 			<animation type="Conditional" condition="[Control.HasFocus(9001) + Container(9001).Position(2)]">
 				<effect type="slide" start="0,0" end="-98,0" time="420" tween="sine" easing="inout" />
 			</animation>
@@ -1399,7 +1402,7 @@
 				<effect type="slide" start="0,0" end="151,0" time="420" tween="sine" easing="inout" />
 			</animation>
 			<animation type="Conditional" condition="[Control.HasFocus(9003) + Container(9003).Position(0)]">
-				<effect type="slide" start="0,0" end="162,0" time="420" tween="sine" easing="inout" />
+				<effect type="slide" start="0,0" end="96,96" time="420" tween="sine" easing="inout" />
 			</animation>
 			<animation type="Conditional" condition="[Control.HasFocus(9003) + Container(9003).Position(1)]">
 				<effect type="slide" start="0,0" end="92,-138" time="420" tween="sine" easing="inout" />
@@ -1642,10 +1645,10 @@
 						</animation>
 					</control>
 					<control type="image">
-						<left>1391</left>
-						<top>289</top>
-						<width>128</width>
-						<height>140</height>
+						<left>1357</left>
+						<top>319</top>
+						<width>192</width>
+						<height>175</height>
 						<texture background="true">lumen/settings/home_lit.png</texture>
 						<visible>Control.HasFocus(9001) + Container(9001).Position(1)</visible>
 						<animation type="Hidden">
@@ -2128,9 +2131,9 @@
 						</animation>
 					</control>
 					<control type="image">
-						<left>1245</left>
+						<left>1218</left>
 						<top>128</top>
-						<width>416</width>
+						<width>464</width>
 						<height>270</height>
 						<texture background="true">lumen/settings/subtitles_lit.png</texture>
 						<visible>Control.HasFocus(9001) + Container(9001).Position(4)</visible>
@@ -3293,9 +3296,9 @@
 					</control>
 					<control type="image">
 						<left>1271</left>
-						<top>317</top>
+						<top>308</top>
 						<width>368</width>
-						<height>177</height>
+						<height>186</height>
 						<texture background="true">lumen/settings/tv_lit.png</texture>
 						<visible>Control.HasFocus(9002) + Container(9002).Position(5)</visible>
 						<animation type="Hidden">
@@ -3610,10 +3613,10 @@
 						</animation>
 					</control>
 					<control type="image">
-						<left>1538</left>
-						<top>292</top>
-						<width>144</width>
-						<height>135</height>
+						<left>1410</left>
+						<top>320</top>
+						<width>272</width>
+						<height>174</height>
 						<texture background="true">lumen/settings/addons_lit.png</texture>
 						<visible>Control.HasFocus(9003) + Container(9003).Position(0)</visible>
 						<animation type="Hidden">
@@ -3775,7 +3778,7 @@
 						<left>1394</left>
 						<top>128</top>
 						<width>288</width>
-						<height>190</height>
+						<height>225</height>
 						<texture background="true">lumen/settings/files_lit.png</texture>
 						<visible>Control.HasFocus(9003) + Container(9003).Position(1)</visible>
 						<animation type="Hidden">
@@ -10086,7 +10089,7 @@
 				<visible>Control.HasFocus(9001) + Container(9001).Position(1)</visible>
 				<control type="group">
 					<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-						<effect type="slide" start="0,179" end="0,0" time="320" tween="sine" easing="inout" />
+						<effect type="slide" start="0,231" end="0,0" time="320" tween="sine" easing="inout" />
 					</animation>
 					<control type="image">
 						<left>1406</left>
@@ -10095,7 +10098,7 @@
 						<height>88</height>
 						<texture colordiffuse="lumen_focus">lumen/disc.png</texture>
 						<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-							<effect type="zoom" start="159.1" end="81.8" time="320" center="1450,180" tween="sine" easing="inout" delay="30" />
+							<effect type="zoom" start="198.9" end="81.8" time="320" center="1450,180" tween="sine" easing="inout" delay="30" />
 							<effect type="fade" start="0" end="100" time="100" />
 						</animation>
 					</control>
@@ -10314,7 +10317,7 @@
 				<visible>Control.HasFocus(9003) + Container(9003).Position(0)</visible>
 				<control type="group">
 					<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-						<effect type="slide" start="162,179" end="0,0" time="320" tween="sine" easing="inout" />
+						<effect type="slide" start="96,275" end="0,0" time="320" tween="sine" easing="inout" />
 					</animation>
 					<control type="image">
 						<left>1406</left>
@@ -10323,7 +10326,7 @@
 						<height>88</height>
 						<texture colordiffuse="lumen_focus">lumen/disc.png</texture>
 						<animation type="Conditional" condition="Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens)) + String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">
-							<effect type="zoom" start="153.4" end="81.8" time="320" center="1450,180" tween="sine" easing="inout" delay="30" />
+							<effect type="zoom" start="170.5" end="81.8" time="320" center="1450,180" tween="sine" easing="inout" delay="30" />
 							<effect type="fade" start="0" end="100" time="100" />
 						</animation>
 					</control>
@@ -10470,14 +10473,14 @@
 					</control>
 					<control type="image">
 						<left>790</left>
-						<top>939</top>
+						<top>991</top>
 						<width>1130</width>
-						<height>141</height>
+						<height>89</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
 					<control type="image">
 						<left>790</left>
-						<top>-221</top>
+						<top>-169</top>
 						<width>1320</width>
 						<height>1160</height>
 						<texture>lumen/glow_light.png</texture>
@@ -10752,20 +10755,20 @@
 					<control type="image">
 						<left>0</left>
 						<top>0</top>
-						<width>952</width>
+						<width>886</width>
 						<height>1080</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
 					<control type="image">
-						<left>952</left>
-						<top>939</top>
-						<width>968</width>
-						<height>141</height>
+						<left>886</left>
+						<top>1035</top>
+						<width>1034</width>
+						<height>45</height>
 						<texture colordiffuse="FF000000">lumen/white.png</texture>
 					</control>
 					<control type="image">
-						<left>952</left>
-						<top>-221</top>
+						<left>886</left>
+						<top>-125</top>
 						<width>1320</width>
 						<height>1160</height>
 						<texture>lumen/glow_light.png</texture>
@@ -12407,10 +12410,10 @@
 						<effect type="fade" start="0" end="100" time="70" />
 					</animation>
 					<control type="image">
-						<left>1391</left>
-						<top>289</top>
-						<width>128</width>
-						<height>140</height>
+						<left>1357</left>
+						<top>319</top>
+						<width>192</width>
+						<height>175</height>
 						<texture>lumen/settings/home_lit.png</texture>
 					</control>
 				</control>
@@ -12602,9 +12605,9 @@
 						<effect type="fade" start="0" end="100" time="70" />
 					</animation>
 					<control type="image">
-						<left>1245</left>
+						<left>1218</left>
 						<top>128</top>
-						<width>416</width>
+						<width>464</width>
 						<height>270</height>
 						<texture>lumen/settings/subtitles_lit.png</texture>
 					</control>
@@ -13058,9 +13061,9 @@
 					</animation>
 					<control type="image">
 						<left>1271</left>
-						<top>317</top>
+						<top>308</top>
 						<width>368</width>
-						<height>177</height>
+						<height>186</height>
 						<texture>lumen/settings/tv_lit.png</texture>
 					</control>
 				</control>
@@ -13187,10 +13190,10 @@
 						<effect type="fade" start="0" end="100" time="70" />
 					</animation>
 					<control type="image">
-						<left>1538</left>
-						<top>292</top>
-						<width>144</width>
-						<height>135</height>
+						<left>1410</left>
+						<top>320</top>
+						<width>272</width>
+						<height>174</height>
 						<texture>lumen/settings/addons_lit.png</texture>
 					</control>
 				</control>
@@ -13255,7 +13258,7 @@
 						<left>1394</left>
 						<top>128</top>
 						<width>288</width>
-						<height>190</height>
+						<height>225</height>
 						<texture>lumen/settings/files_lit.png</texture>
 					</control>
 				</control>
@@ -13520,7 +13523,7 @@
 					<control type="group">
 						<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
 							<effect type="slide" start="0,0" end="-398,0" time="320" tween="sine" easing="in" />
-							<effect type="slide" start="0,0" end="0,287" time="320" tween="sine" easing="out" />
+							<effect type="slide" start="0,0" end="0,339" time="320" tween="sine" easing="out" />
 						</animation>
 						<control type="image">
 							<left>1804</left>
@@ -13529,7 +13532,7 @@
 							<height>88</height>
 							<texture colordiffuse="lumen_focus">lumen/disc.png</texture>
 							<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
-								<effect type="zoom" start="72.7" end="159.1" time="320" center="1848,72" tween="sine" easing="inout" delay="30" />
+								<effect type="zoom" start="72.7" end="198.9" time="320" center="1848,72" tween="sine" easing="inout" delay="30" />
 								<effect type="fade" start="100" end="0" time="30" delay="320" />
 								<effect type="fade" start="0" end="100" time="60" />
 							</animation>
@@ -13771,8 +13774,8 @@
 					<visible>String.IsEqual(Window(Home).Property(lumen.settings.light),addons)</visible>
 					<control type="group">
 						<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
-							<effect type="slide" start="0,0" end="-236,0" time="320" tween="sine" easing="in" />
-							<effect type="slide" start="0,0" end="0,287" time="320" tween="sine" easing="out" />
+							<effect type="slide" start="0,0" end="-302,0" time="320" tween="sine" easing="in" />
+							<effect type="slide" start="0,0" end="0,383" time="320" tween="sine" easing="out" />
 						</animation>
 						<control type="image">
 							<left>1804</left>
@@ -13781,7 +13784,7 @@
 							<height>88</height>
 							<texture colordiffuse="lumen_focus">lumen/disc.png</texture>
 							<animation type="Conditional" condition="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))">
-								<effect type="zoom" start="72.7" end="153.4" time="320" center="1848,72" tween="sine" easing="inout" delay="30" />
+								<effect type="zoom" start="72.7" end="170.5" time="320" center="1848,72" tween="sine" easing="inout" delay="30" />
 								<effect type="fade" start="100" end="0" time="30" delay="320" />
 								<effect type="fade" start="0" end="100" time="60" />
 							</animation>
@@ -14059,8 +14062,8 @@
 			</control>
 		</control>
 		<control type="image">
-			<left>1072</left>
-			<top>-245</top>
+			<left>1006</left>
+			<top>-149</top>
 			<width>1320</width>
 			<height>1160</height>
 			<texture>lumen/glow_light.png</texture>

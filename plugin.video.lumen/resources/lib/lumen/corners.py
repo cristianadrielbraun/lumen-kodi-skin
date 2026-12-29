@@ -37,7 +37,7 @@ SECTION_OF = (
 	('cards', ('lumen/mask_', 'lumen/ring_poster', 'lumen/ring_landscape', 'lumen/ring_square', 'lumen/ring_face', 'lumen/shadow_', 'lumen/chip9',
 	           'lumen/grad_rank', 'lumen/skel_line', 'lumen/prog/', 'lumen/subs_chip', 'lumen/badge_', 'lumen/dl_', 'lumen/card', 'lumen/panel.png',
 	           'lumen/disc132', 'lumen/over_', 'lumen/slot_', 'lumen/ring_tile', 'lumen/ring_list', 'lumen/ring_style', 'lumen/shade_hero',
-	           'lumen/settings/', 'lumen/lib_', 'default')),
+	           'lumen/settings/', 'lumen/moon/', 'lumen/lib_', 'default')),
 	('lists', ('lumen/circle/', 'circle/', 'lumen/tile/', 'lumen/row_focus', 'lumen/list_', 'lumen/switch_', 'lumen/slider_')),
 )
 

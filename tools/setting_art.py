@@ -6,6 +6,8 @@ as the light turns on (both cut to what is in them: OFF_BOX, LIT_BOX), and as NA
 (SettingsSystemInfo.xml), mark(), Lumen's own (LoginScreen.xml), and scene(), the picture Lumen's Subtitles page shows the look of
 subtitles on.
 
+Those here are Round's; Soft and Square have their own (setting_shapes.py), and Home and Add-ons are drawn there for all three.
+
 Drawn as SVG and rendered by ImageMagick (librsvg)."""
 import io
 import math
@@ -13,6 +15,8 @@ import re
 import subprocess
 
 from PIL import Image, ImageChops
+
+import setting_shapes
 
 L = '#EADBC0'  # the light in Lumen's mark
 G1, G2, G3, G4 = '#4A4A54', '#3A3A42', '#2C2C33', '#212127'
@@ -66,8 +70,6 @@ ART = {
           for q, col in ((50, G1), (84, G2), (118, G3))) + c(48, 62, 20, L)),
  'tv': r(28, 40, 144, 115, 14, G3) + p('M44 155a56 56 0 0 1 112 0z', L) + r(67, 173, 66, 11, 5.5, G1),
  'games': fit(21, 35, 158, 158, c(100, 62, 27, G2) + c(48, 114, 27, G2) + c(100, 166, 27, G2) + c(152, 114, 27, L)),
- 'addons': fit(28, 42, 144, 144, ''.join(r(28 + 51 * i, 42 + 51 * j, 42, 42, 10, (G1, G2, G3)[(i * 2 + j) % 3]) for i in range(3) for j in range(3) if (i, j) != (2, 1))
-          + c(151, 114, 21, L)),
  'files': fit(28, 36, 152, 150, c(134, 82, 46, L) + p('M22 86a12 12 0 0 1 12-12h40a12 12 0 0 1 8.500 3.500L94 89h72a12 12 0 0 1 12 12v80a12 12 0 0 1-12 12H34a12 12 0 0 1-12-12z', BG)
           + p('M28 92a10 10 0 0 1 10-10h34a10 10 0 0 1 7 3L90 96h72a10 10 0 0 1 10 10v70a10 10 0 0 1-10 10H38a10 10 0 0 1-10-10z', G2)
           + r(28, 124, 144, 62, 10, G3)),
@@ -78,7 +80,6 @@ ART = {
           + r(64, 105.5, 97, 13, 6.5, G1) + c(42, 112, 14, L),
  'general': fit(23.5, 35.5, 153, 153, c(100, 112, 38, L) + rays(100, 112, 57, 72, 12, 9, G1)),
  'appearance': p('M100 40a72 72 0 0 0 0 144z', L) + r(108, 40, 64, 144, 0, G3),
- 'home': ''.join(r(round(28 + 53.67 * i, 2), round(40 + 50.33 * j, 2), 36.66, 43.34, 6, L if (i, j) == (1, 1) else (G1, G2, G3)[j]) for i in range(3) for j in range(3)),
  'playback': fit(34.5, 46.5, 131, 131, c(100, 112, 58, 'none', 'stroke="%s" stroke-width="15"' % G3) + p('M100 54A58 58 0 1 1 44.8 129.9', 'none', 'stroke="%s" stroke-width="15" stroke-linecap="round"' % L)
           + p('M90 90l24 22-24 22', 'none', 'stroke="%s" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"' % G1)),
  'subtitles': p('M39.200 124A64 64 0 1 1 160.800 124z', L) + r(28, 132, 144, 20, 10, G1) + r(54, 164, 92, 20, 10, G2),
@@ -106,16 +107,23 @@ PAGES = {
 # The middle of each section's lit part, in its drawing at 640 x 640 (NAME_art.png): where the page's light goes (build_pages.py
 # light()). pictures() checks them
 LIT_AT = {
- 'general': (320, 275), 'home': (320, 275), 'appearance': (222, 275), 'playback': (374, 314), 'subtitles': (320, 195), 'downloads': (320, 275),
+ 'general': (320, 275), 'home': (320, 327), 'appearance': (222, 275), 'playback': (374, 314), 'subtitles': (320, 195), 'downloads': (320, 275),
  'player': (315, 275), 'media': (421, 157), 'interface': (412, 275), 'system': (320, 275), 'services': (153, 109), 'tv': (320, 337), 'games': (471, 275),
- 'addons': (482, 275), 'files': (412, 137), 'profiles': (259, 173), 'sysinfo': (445, 275), 'eventlog': (134, 275)}
+ 'addons': (416, 371), 'files': (412, 137), 'profiles': (259, 173), 'sysinfo': (445, 275), 'eventlog': (134, 275)}
 # What NAME_off.png and NAME_lit.png are of that drawing: left, top, width, height. Cut to what is in them, as each move in the settings loads two
 OFF_BOX = 88, 44, 464, 368
 LIT_BOX = {
- 'player': (88, 44, 464, 366), 'media': (248, 44, 304, 285), 'interface': (326, 188, 176, 174), 'system': (227, 183, 192, 185), 'services': (89, 44, 144, 130), 'tv': (141, 233, 368, 177),
- 'games': (392, 196, 160, 158), 'addons': (408, 208, 144, 135), 'files': (264, 44, 288, 190), 'profiles': (160, 73, 208, 199), 'sysinfo': (312, 44, 240, 366), 'eventlog': (89, 230, 96, 90),
- 'general': (205, 160, 240, 230), 'appearance': (89, 44, 240, 366), 'home': (261, 205, 128, 140), 'playback': (88, 44, 464, 366), 'subtitles': (115, 44, 416, 270), 'downloads': (201, 156, 240, 238)}
+ 'player': (88, 44, 464, 366), 'media': (248, 44, 304, 285), 'interface': (326, 188, 176, 174), 'system': (227, 183, 192, 185), 'services': (89, 44, 144, 130), 'tv': (141, 224, 368, 186),
+ 'games': (392, 196, 160, 158), 'addons': (280, 236, 272, 174), 'files': (264, 44, 288, 225), 'profiles': (160, 73, 208, 199), 'sysinfo': (312, 44, 240, 366), 'eventlog': (89, 230, 96, 90),
+ 'general': (205, 160, 240, 230), 'appearance': (89, 44, 240, 366), 'home': (227, 235, 192, 175), 'playback': (88, 44, 464, 366), 'subtitles': (88, 44, 464, 270), 'downloads': (201, 156, 240, 238)}
 OUT = '#35322D'  # the lit part with its light off
+SECTIONS = tuple(LIT_AT)
+
+
+def drawn(shape):
+	"""(the sections' drawings, the other windows') in a shape of the Corners."""
+	own = lambda names, there: {k: there[k] if shape == 'round' and k in there else setting_shapes.svg(k, shape) for k in names}
+	return own(SECTIONS, ART), own(PAGES, PAGES)
 
 
 GRADIENT = ('<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#222229"/>'
@@ -153,29 +161,31 @@ def holes(black, white):
 	return Image.fromarray(np.round(255 * np.concatenate([colour, left], -1)).astype(np.uint8), 'RGBA')
 
 
-def pictures(fade):
-	"""{path under media/lumen/: image}"""
-	posters = sheet(ART, 220, 330, '0 0 200 300', '#18181D', '<rect width="200" height="300" fill="url(#g)"/>')
-	arts = sheet({**ART, **PAGES}, 640, 640, '0 26 200 200')
+def pictures(fade, shape):
+	"""{path under media/lumen/: image}, in a shape of the Corners. The pages show all three in the same places: those are Round's (LIT_AT) and what holds
+	the lit part of any of them (LIT_BOX)."""
+	art, pages = drawn(shape)
+	posters = sheet(art, 220, 330, '0 0 200 300', '#18181D', '<rect width="200" height="300" fill="url(#g)"/>')
+	arts = sheet({**art, **pages}, 640, 640, '0 26 200 200')
 	for k in arts:  # all as wide, as tall and in the same place
 		box, scale = arts[k].getchannel('A').point(lambda a: 255 * (a > 40)).getbbox(), 640 / 200
 		if max(abs(a - b * scale) for a, b in zip(box, (LEFT, TOP - 26, LEFT + SIDE, TOP - 26 + SIDE))) > 1.5:
 			raise ValueError('the drawing %s takes %s, not the square of the others' % (k, [round(v / scale, 1) for v in box]))
-	off = sheet({k: d.replace(L, OUT) for k, d in ART.items()}, 640, 640, '0 26 200 200')
-	lit = sheet({k: re.sub('|'.join((G1, G2, G3, G4)), BG, d) for k, d in ART.items()}, 640, 640, '0 26 200 200')
-	for k, img in lit.items():
-		if max(abs(a - b) for a, b in zip(middle(img), LIT_AT[k])) > 2:
-			raise ValueError('the lit part of the drawing %s is around %s: write it in LIT_AT' % (k, middle(img)))
-	for k in ART:
+	off = sheet({k: d.replace(L, OUT) for k, d in art.items()}, 640, 640, '0 26 200 200')
+	lit = sheet({k: re.sub('|'.join((G1, G2, G3, G4)), BG, d) for k, d in art.items()}, 640, 640, '0 26 200 200')
+	at = {k: middle(img) for k, img in lit.items()}
+	for k in SECTIONS:
+		if shape == 'round' and max(abs(a - b) for a, b in zip(at[k], LIT_AT[k])) > 2:
+			raise ValueError('the lit part of the drawing %s is around %s: write it in LIT_AT' % (k, at[k]))
+	for k in SECTIONS:
 		off[k], lit[k] = faded(off[k], fade), faded(lit[k], fade)
-		need = lit_box(lit[k])
-		if LIT_BOX.get(k) != need:
-			raise ValueError('the lit part of the drawing %s is in %s: write it in LIT_BOX' % (k, need))
+		if not inside(lit[k], LIT_BOX[k]):
+			raise ValueError('the lit part of the drawing %s, %s, is in %s: make its LIT_BOX hold it' % (k, shape, lit_box(lit[k])))
 		if not inside(off[k], OFF_BOX):
 			raise ValueError('the drawing %s is larger than OFF_BOX' % k)
-		off[k], lit[k] = (img.crop((x, y, x + w, y + h)) for img, (x, y, w, h) in ((off[k], OFF_BOX), (lit[k], need)))
-	named = {'': posters, '_art': arts, '_off': off, '_lit': lit, '_on': posters_on()}
-	return {**{'settings/%s%s.png' % (k, kind): img for kind, some in named.items() for k, img in some.items()}, **moons(), 'mark.png': mark(152)}
+		off[k], lit[k] = (img.crop((x, y, x + w, y + h)) for img, (x, y, w, h) in ((off[k], OFF_BOX), (lit[k], LIT_BOX[k])))
+	named = {'': posters, '_art': arts, '_off': off, '_lit': lit, '_on': posters_on(art, at)}
+	return {**{'settings/%s%s.png' % (k, kind): img for kind, some in named.items() for k, img in some.items()}, **moons(shape), 'mark.png': mark(152)}
 
 
 def faded(img, fade):
@@ -204,19 +214,19 @@ def middle(img):
 	return tuple(round(float((a.sum(axis) * np.arange(n)).sum() / a.sum())) for axis, n in ((0, img.width), (1, img.height)))
 
 
-def posters_on():
+def posters_on(art, at):
 	"""The posters with a faint light behind the drawing, around its lit part: the focused one's. Its gaps show the light too."""
-	drawings = sheet(ART, 220, 330, '0 0 200 300')
+	drawings = sheet(art, 220, 330, '0 0 200 300')
 	light = ('<defs><radialGradient id="l"><stop offset="0" stop-color="%s" stop-opacity=".24"/><stop offset=".45" stop-color="%s" stop-opacity=".09"/>'
 	         '<stop offset="1" stop-color="%s" stop-opacity="0"/></radialGradient></defs>' % (L, L, L))
-	backs = sheet({k: light + c(x * 200 / 640, 26 + y * 200 / 640, 190, 'url(#l)') for k, (x, y) in LIT_AT.items()}, 220, 330, '0 0 200 300', '#18181D',
+	backs = sheet({k: light + c(x * 200 / 640, 26 + y * 200 / 640, 190, 'url(#l)') for k, (x, y) in at.items()}, 220, 330, '0 0 200 300', '#18181D',
 	              '<rect width="200" height="300" fill="url(#g)"/>')
 	return {k: Image.alpha_composite(backs[k], img) for k, img in drawings.items()}
 
 
-def moons(size=132):
-	"""moon/0.png to moon/100.png: a moon of which that many percent are lit, 5 apart."""
-	steps = {'moon/%d.png' % k: c(66, 66, 64, '#26262C') + (c(66, 66, 64, L) if k == 100 else p(moon(66, 66, 64, k / 100), L) if k else '') for k in range(0, 101, 5)}
+def moons(shape, size=132):
+	"""moon/0.png to moon/100.png: a moon of which that many percent are lit, 5 apart; a square in Soft and Square."""
+	steps = {'moon/%d.png' % k: setting_shapes.moon(k / 100, shape) for k in range(0, 101, 5)} if shape != 'round' else {'moon/%d.png' % k: c(66, 66, 64, '#26262C') + (c(66, 66, 64, L) if k == 100 else p(moon(66, 66, 64, k / 100), L) if k else '') for k in range(0, 101, 5)}
 	return sheet(steps, size, size, '0 0 132 132')
 
 

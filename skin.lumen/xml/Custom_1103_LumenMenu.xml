@@ -434,8 +434,8 @@
 						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 							<focusedcolor>FFFFFFFF</focusedcolor>
 							<texturefocus colordiffuse="lumen_button">lumen/disc.png</texturefocus>
-							<textureradioonfocus colordiffuse="lumen_text">lumen/menu_exit.png</textureradioonfocus>
-							<textureradioofffocus colordiffuse="lumen_text">lumen/menu_exit.png</textureradioofffocus>
+							<textureradioonfocus colordiffuse="lumen_text">lumen/menu_restart_kodi.png</textureradioonfocus>
+							<textureradioofffocus colordiffuse="lumen_text">lumen/menu_restart_kodi.png</textureradioofffocus>
 						</include>
 						<!-- /light -->
 						<width>76</width>
@@ -443,10 +443,10 @@
 						<label></label>
 						<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
 						<texturenofocus colordiffuse="lumen_button">lumen/disc.png</texturenofocus>
-						<textureradioonfocus colordiffuse="lumen_focus_text">lumen/menu_exit.png</textureradioonfocus>
-						<textureradioonnofocus colordiffuse="lumen_text">lumen/menu_exit.png</textureradioonnofocus>
-						<textureradioofffocus colordiffuse="lumen_focus_text">lumen/menu_exit.png</textureradioofffocus>
-						<textureradiooffnofocus colordiffuse="lumen_text">lumen/menu_exit.png</textureradiooffnofocus>
+						<textureradioonfocus colordiffuse="lumen_focus_text">lumen/menu_restart_kodi.png</textureradioonfocus>
+						<textureradioonnofocus colordiffuse="lumen_text">lumen/menu_restart_kodi.png</textureradioonnofocus>
+						<textureradioofffocus colordiffuse="lumen_focus_text">lumen/menu_restart_kodi.png</textureradioofffocus>
+						<textureradiooffnofocus colordiffuse="lumen_text">lumen/menu_restart_kodi.png</textureradiooffnofocus>
 						<radioposx>16</radioposx>
 						<radioposy>16</radioposy>
 						<radiowidth>44</radiowidth>
@@ -787,12 +787,12 @@
 							<disabledcolor>lumen_focus_text</disabledcolor>
 							<texturefocus />
 							<texturenofocus />
-							<textureradioonfocus colordiffuse="lumen_focus_text">lumen/menu_exit.png</textureradioonfocus>
-							<textureradioonnofocus colordiffuse="lumen_focus_text">lumen/menu_exit.png</textureradioonnofocus>
-							<textureradioondisabled colordiffuse="lumen_focus_text">lumen/menu_exit.png</textureradioondisabled>
-							<textureradioofffocus colordiffuse="lumen_focus_text">lumen/menu_exit.png</textureradioofffocus>
-							<textureradiooffnofocus colordiffuse="lumen_focus_text">lumen/menu_exit.png</textureradiooffnofocus>
-							<textureradiooffdisabled colordiffuse="lumen_focus_text">lumen/menu_exit.png</textureradiooffdisabled>
+							<textureradioonfocus colordiffuse="lumen_focus_text">lumen/menu_restart_kodi.png</textureradioonfocus>
+							<textureradioonnofocus colordiffuse="lumen_focus_text">lumen/menu_restart_kodi.png</textureradioonnofocus>
+							<textureradioondisabled colordiffuse="lumen_focus_text">lumen/menu_restart_kodi.png</textureradioondisabled>
+							<textureradioofffocus colordiffuse="lumen_focus_text">lumen/menu_restart_kodi.png</textureradioofffocus>
+							<textureradiooffnofocus colordiffuse="lumen_focus_text">lumen/menu_restart_kodi.png</textureradiooffnofocus>
+							<textureradiooffdisabled colordiffuse="lumen_focus_text">lumen/menu_restart_kodi.png</textureradiooffdisabled>
 							<visible>Control.IsVisible(9011)</visible>
 							<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(9011)">Conditional</animation>
 							<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(9011)]">Conditional</animation>
