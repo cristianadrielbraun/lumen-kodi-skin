@@ -11,6 +11,7 @@ lumen_corners_<section> (empty: same as lumen_corners)."""
 import json
 import os
 import struct
+import zlib
 
 import xbmc
 import xbmcgui
@@ -25,15 +26,18 @@ THEME = {'round': 'SKINDEFAULT', 'soft': 'Soft', 'square': 'Square'}
 CUSTOM = ('Custom', 'Custom 2')
 GLOBAL = 'lumen_corners'
 CUSTOM_ON = 'lumen_corners_custom'
+FILED = 'lumen_corners_filed'  # skin string: the SECTION_OF that the Custom theme was written with (filed())
 SECTIONS = (('tabs', 'Tabs'), ('cards', 'Posters, cards and panels'), ('buttons', 'Buttons and pills'),
             ('lists', 'Settings lists'))
 # Which section a texture of the themes belongs to, by the start of its name. The rest: buttons and pills. A texture
-# shared by two sections needs a copy under its own name for one of them (make_textures.py: panel.png, list_pill.png)
+# shared by two sections needs a copy under its own name for one of them (make_textures.py: panel.png, list_pill.png).
+# A new picture of a card, or a ring around one, has to be named here, or it follows the buttons
 SECTION_OF = (
 	('tabs', ('lumen/bar_', 'lumen/pill_l.png', 'lumen/pill_r.png', 'lumen/gear_fo.png', 'lumen/tab_pill.png')),
 	('cards', ('lumen/mask_', 'lumen/ring_poster', 'lumen/ring_landscape', 'lumen/ring_square', 'lumen/ring_face', 'lumen/shadow_', 'lumen/chip9',
 	           'lumen/grad_rank', 'lumen/skel_line', 'lumen/prog/', 'lumen/subs_chip', 'lumen/badge_', 'lumen/dl_', 'lumen/card', 'lumen/panel.png',
-	           'lumen/disc132')),
+	           'lumen/disc132', 'lumen/over_', 'lumen/slot_', 'lumen/ring_tile', 'lumen/ring_list', 'lumen/ring_style', 'lumen/shade_hero',
+	           'lumen/settings/')),
 	('lists', ('lumen/row_focus', 'lumen/list_', 'lumen/switch_', 'lumen/slider_')),
 )
 
@@ -43,6 +47,10 @@ def section_of(name):
 		if name.startswith(starts):
 			return section
 	return 'buttons'
+
+
+def filed():
+	return '%08x' % zlib.crc32(repr(SECTION_OF).encode('utf-8'))
 
 
 def _media():
@@ -158,6 +166,7 @@ def apply(change=None):
 	else:
 		target = CUSTOM[1] if now == CUSTOM[0] else CUSTOM[0]
 		build(shapes, target)
+		xbmc.executebuiltin('Skin.SetString(%s,%s)' % (FILED, filed()))
 	if target != now:
 		_set_theme(target)
 	for name in CUSTOM:  # the one Kodi no longer uses
@@ -168,7 +177,8 @@ def apply(change=None):
 
 def check():
 	"""At the service's start. Kodi's theme set elsewhere (Kodi's own settings) becomes Lumen's Corners; a Custom
-	theme gone or older than the shipped ones (a skin update) is written again."""
+	theme gone, older than the shipped ones (a skin update) or with textures in other sections than now (an add-on
+	update) is written again."""
 	now = theme()
 	if now not in CUSTOM:
 		shape = next((s for s, v in THEME.items() if v == now), None)
@@ -179,7 +189,8 @@ def check():
 	media = _media()
 	path = os.path.join(media, now + '.xbt')
 	shipped = max(os.path.getmtime(os.path.join(media, THEME[s] + '.xbt')) for s in ('soft', 'square'))
-	if not custom() or not os.path.exists(path) or os.path.getmtime(path) < shipped:
+	if not custom() or not os.path.exists(path) or os.path.getmtime(path) < shipped \
+			or xbmc.getInfoLabel('Skin.String(%s)' % FILED) != filed():
 		apply()
 
 

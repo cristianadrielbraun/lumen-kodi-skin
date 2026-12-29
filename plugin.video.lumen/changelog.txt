@@ -1,3 +1,4 @@
+0.47.1: With corners of its own for each section, the tiles in the Library tab's overview now follow Posters, cards and panels in full: the ring around the selected tile, the empty cards and the shadows had the corners of Buttons and pills. The same for the pictures in Manage rows, Library view and the window to choose MDBList lists.
 0.47.0: On CoreELEC, OK on a poster works as the key goes down and no longer when you let go of it, with version 0.62.0 of the Lumen skin; holding it still does what you chose for a long press.
 0.46.0: Tells the Lumen skin what Manage has, for the list and the new icons in version 0.61.0 of the skin.
 0.45.3: Marking a title as watched or unwatched, and changes to My List, wait until MDBList has them. If it doesn't confirm within 5 seconds, Lumen keeps the change, tells you so, and tries again in the background.
