@@ -1081,6 +1081,10 @@ def generate(shape):
 	for name, look in setting_art.looks(corner, 412, 232).items():
 		look.putalpha(rounded(412, 232, 16).getchannel('A'))
 		save(look, 'settings/view_%s.png' % name)
+	# what Manage has in the Library tab, twice as large as it is seen (lumen/identify.py: choices())
+	for name, look in setting_art.manage_icons(144).items():
+		look.putalpha(rounded(144, 144, 28, scale=2).getchannel('A'))
+		save(look, 'manage/%s.png' % name)
 	# Manage rows (build_manage_rows.py): Home's rows drawn small, and what lies under the selected one, as tall as its style takes
 	from build_manage_rows import CORNER, PART, ROOM, SLOT
 	for name, look in setting_art.row_looks(corner).items():

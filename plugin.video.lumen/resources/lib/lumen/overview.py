@@ -14,6 +14,7 @@ them. publish() says which those are:
   lumen.over.new.big       how many titles you have: the tile shows the last ones, whenever they came
   lumen.over.go            there is something to go on with, that you have; it changes when that does. The tile is a list of that one card
                            (action=mine_continue), so that it opens as any card does
+  lumen.manage.<n>.do, .name, .line, .icon    the n-th of what Manage has, from 1, for its section (identify.py: choices())
 go() is what the tiles do, and what leads back to them.
 """
 import os
@@ -27,6 +28,7 @@ from lumen import cards, config, paths
 from lumen.lang import t
 
 SLOTS = 8  # tiles the skin has room for, below the first two
+MANAGE = 8  # and what Manage's list has room for (tools/build_library_tab.py: CHOICES)
 HERE, TILES = 'lumen.lib.in', 1500  # set while one of the sections shows; the skin's group of tiles
 OFF = 'lumen_no_overview'
 POSTERS, LOADED = 20, 3  # on a tile (tools/build_library_tab.py: CARDS), and on the downloads'
@@ -37,7 +39,7 @@ _said = {'sig': None}
 
 # where each section is: under the tabs (the tab, its list), and in the side menu (its list). tools/build_library_tab.py
 TABS = {'all': (1409, 1414), 'movies': (1401, 1411), 'tv': (1402, 1412), 'sets': (1408, 1413), 'downloads': (1403, 1160)}
-SIDE = {'all': 1457, 'movies': 1451, 'tv': 1452, 'unwatched': 1453, 'sets': 1456, 'downloading': 1454, 'downloaded': 1455, 'manage': 1492}
+SIDE = {'all': 1457, 'movies': 1451, 'tv': 1452, 'unwatched': 1453, 'sets': 1456, 'downloading': 1454, 'downloaded': 1455, 'manage': 1490}
 MENU = 1440  # that menu
 # its lines from the top, and what each needs to be there
 LINES = (('all', ('lumen.lib.all',)), ('movies', ('lumen.lib.movies',)), ('tv', ('lumen.lib.shows',)), ('unwatched', ('lumen.lib.unwatched',)), ('sets', ('lumen.lib.sets',)),
@@ -143,7 +145,12 @@ def publish(sig, movies, shows, force=False):
 	sig = sig, downloads.enabled(), _jobs()[1:], time.strftime('%j'), [_stamp(_row(media)) for media in config.PAGES]
 	if sig == _said['sig'] and not force:
 		return
-	from lumen import mine
+	from lumen import identify, mine
+	offers = identify.choices()
+	for n in range(MANAGE):
+		what, name, line = offers[n] if n < len(offers) else ('', '', '')
+		for of, text in (('name', name), ('line', line), ('icon', identify.icon(what) if what else ''), ('do', what)):
+			mine._set('lumen.manage.%d.%s' % (n + 1, of), text)
 	movies, shows = movies or mine.titles('movie'), shows or mine.titles('tv')
 	some = _tiles(movies, shows) if movies or shows else []
 	for n in range(SLOTS):

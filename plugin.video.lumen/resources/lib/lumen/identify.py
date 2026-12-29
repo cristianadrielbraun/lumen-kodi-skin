@@ -9,8 +9,8 @@ these files into its index under numbers below 0 (adopt()), so Lumen has them as
 What you say about a title of Kodi's library goes into that library (correct.py: also when Kodi took it for another one). One you leave out stays there,
 and Lumen doesn't show it.
 
-  action=mine_manage   the Manage button of Home's Library tab: the files that wait, look for new files, add a folder. do=identify, do=scan,
-                       do=add: that one straight away
+  action=mine_manage   the Manage button of Home's Library tab: the files that wait, look for new files, add a folder... do=<one of choices()>: that
+                       one straight away
 
 Files, in the profile:
   unidentified.json   {t, files: [{path, media, root, folder}], shows: {folder: Kodi's id of the show in it}, gone: [{kind, id, path}] (folders.py),
@@ -640,57 +640,70 @@ def _go_through(f):
 			changed = True
 
 
+def choices():
+	"""What Manage has now, from the top: [(its name, which is its icon's and what do= takes; what it says; what it says under that)]. The list that opens and
+	the section of the Library tab (overview.py says it to the skin) are both made from it."""
+	from lumen import browse, downloads
+	wait, gone, said = len(waiting()), folders.count(), _said()
+	gaps = sum(bool(gap.missing) for gap in browse.gaps().values())
+	before = len(said['out']) + sum(not one.get('gone') for one in said['files'].values())
+	some = [('identify', t('%d to identify') % wait, t("What Kodi couldn't tell by itself"))] if wait else []
+	if gone:
+		some.append(('gone', t('1 title without its file') if gone == 1 else t('%d titles without their file') % gone, t('Moved, renamed or deleted')))
+	some += [('scan', t('Look for new files'), t('Kodi goes through your folders')), ('add', t('Add a folder'), t('On this device or on the network')),
+	         ('rows', t('Rows for the home page'), t('Your library in Movies and TV Shows'))]
+	if gaps:
+		some.append(('missing', t('Missing episodes'), t('In 1 show') if gaps == 1 else t('In %d shows') % gaps))
+	if before:
+		some.append(('again', t('What you identified or left out'), t('1 file. OK to change it') if before == 1 else t('%d files. Choose one to change it') % before))
+	if downloads.enabled() and any(job['status'] == 'done' for job in downloads.index().values()):
+		some.append(('space', t('Free up space'), t('%s free. Which downloads to delete') % downloads.gb(downloads.free_space())))
+	return some
+
+
+def icon(what):
+	"""Lumen's drawing of one of them (the skin's, tools/setting_art.py)."""
+	return 'lumen/manage/%s.png' % what
+
+
+def _do(what, f):
+	"""Do one of the choices. (Manage is over with that, something was said about a file)."""
+	if what in ('scan', 'add'):
+		(scan if what == 'scan' else add_folder)()
+		return True, False
+	if what == 'missing':
+		from lumen import browse
+		return browse.missing({}), False
+	if what == 'rows':
+		from lumen import config, manager
+		page = dialog.select(t('Rows for the home page'), [t('Movies'), t('TV Shows')])
+		return page >= 0 and bool(manager.add_library(config.PAGES[page])), False
+	if what == 'space':
+		from lumen import space
+		space.review()
+		return False, False
+	return False, bool(_go_through(f) if what == 'identify' else folders.review() if what == 'gone' else _again())
+
+
 def manage(params):
 	"""action=mine_manage."""
-	from lumen import browse, downloads, library, refresh, space
+	from lumen import library, refresh
 	do = params.get('do')
-	if do in ('scan', 'add'):
-		return (scan if do == 'scan' else add_folder)()
-	if not looked():
+	if do not in ('scan', 'add') and not looked():
 		with _Busy():
 			look()
-	f, changed = refresh.fetcher(), False
-	if do == 'identify':
-		changed = _go_through(f)
-	while do != 'identify':
-		wait, said = len(waiting()), _said()
-		before = len(said['out']) + sum(not one.get('gone') for one in said['files'].values())
-		choices = [('identify', _row(t('%d to identify') % wait, t("What Kodi couldn't tell by itself"), 'DefaultVideo.png'))] if wait else []
-		choices += [('scan', _row(t('Look for new files'), t('Kodi goes through your folders'), 'DefaultAddonsUpdates.png')),
-		            ('add', _row(t('Add a folder'), t('On this device or on the network'), 'DefaultAddSource.png'))]
-		choices.append(('rows', _row(t('Rows for the home page'), t('Your library in Movies and TV Shows'), 'DefaultPlaylist.png')))
-		gaps = sum(bool(gap.missing) for gap in browse.gaps().values())
-		if gaps:
-			choices.append(('missing', _row(t('Missing episodes'), t('In 1 show') if gaps == 1 else t('In %d shows') % gaps, 'DefaultTVShows.png')))
-		gone = folders.count()
-		if gone:
-			choices.insert(bool(wait), ('gone', _row(t('1 title without its file') if gone == 1 else t('%d titles without their file') % gone,
-			                                         t('Moved, renamed or deleted'), 'DefaultVideoDeleted.png')))
-		if before:
-			choices.append(('again', _row(t('What you identified or left out'), t('%d files. Choose one to change it') % before, 'DefaultFile.png')))
-		if downloads.enabled() and any(job['status'] == 'done' for job in downloads.index().values()):
-			choices.append(('space', _row(t('Free up space'), t('%s free. Which downloads to delete') % downloads.gb(downloads.free_space()), 'DefaultHardDisk.png')))
-		at = dialog.select(t('Your library'), [row for _, row in choices], useDetails=True)
-		if at < 0:
-			break
-		what = choices[at][0]
-		if what in ('scan', 'add'):
-			(scan if what == 'scan' else add_folder)()
-			break
-		if what == 'missing':
-			if browse.missing({}):
+	f, changed, over = None if do in ('scan', 'add') else refresh.fetcher(), False, False
+	while not over:
+		what = do
+		if not do:
+			some = choices()
+			at = dialog.select(t('Your library'), [_row(name, line, icon(what)) for what, name, line in some], useDetails=True)
+			if at < 0:
 				break
-			continue
-		if what == 'rows':
-			from lumen import config, manager
-			page = dialog.select(t('Rows for the home page'), [t('Movies'), t('TV Shows')])
-			if page >= 0 and manager.add_library(config.PAGES[page]):
-				break
-			continue
-		if what == 'space':
-			space.review()
-			continue
-		if _go_through(f) if what == 'identify' else folders.review() if what == 'gone' else _again():
+			what = some[at][0]
+		over, said = _do(what, f)
+		if said:
 			library.adopt()
 			changed = True
+		over = over or bool(do)
 	return library.spread if changed else None

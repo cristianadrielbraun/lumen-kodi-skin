@@ -12,14 +12,14 @@ titles as posters or as lines with what is known of their files, beside which th
 The downloads are the same list in all of them (L_DownloadsBody under a tab).
 The walls have a Filter button, which opens a column of choices over them, and, sorted by title or by year, letters or decades at their right side:
 moving over them moves the wall (lumen/browse.py). The full-list page has both under its row when it shows what you have (L_ListTools).
-Each view has a Manage button, or its choices as buttons: look for new files, add a folder, and what Kodi couldn't identify (lumen/identify.py). With
+Each view has a Manage button, or a section with the list it opens: look for new files, add a folder, and what Kodi couldn't identify (lumen/identify.py). With
 nothing in Kodi's library that is what the tab is for, so it is always there but when its setting says no.
 Cards and counts come from the add-on: plugin.video.lumen lumen/mine.py says how; what the downloads say while they run, from
 lumen/downloads.py publish_page.
 
 Ids: 1400 the tabs (1409 everything, 1401 movies, 1402 shows, 1408 collections, 1403 downloads), 1404 the pills beside them (1405 the order, 1406 the
 filter, 1407 Manage), 1411 to 1414 the lists of titles, 1416 to 1419 their scroll bars; 1440 the menu, 1449 the disk, 1451 to 1457 what is beside it, 1461
-to 1467 their scroll bars; 1490 to 1495 what Manage has, as buttons; 1500 the Overview, 1501 and 1502 its first tiles, 1511 to 1518 the others; 1600 the
+to 1467 their scroll bars; 1490 what Manage has; 1500 the Overview, 1501 and 1502 its first tiles, 1511 to 1518 the others; 1600 the
 letters of the movies' list and 1601 to 1627 each, 1800 the shows', 1900 the collections', 2100 what wasn't watched, 2200 everything. The downloads' own:
 1160 to 1169 (Includes_Lumen.xml).
 None of them may be another control's of Home: Kodi would send the cursor to either (clashes()).
@@ -28,7 +28,7 @@ import itertools
 import os
 import re
 
-from build_dialogs import E, LITE, Comment, anim, box, control, effect, image, include, label, nav, pill, pill_button, row_light, use, use_if, vis, write
+from build_dialogs import E, LITE, Comment, anim, box, control, effect, image, include, label, nav, pill, pill_button, row_light, row_list, use, use_if, vis, write
 
 VIEW = 'String.IsEqual(Skin.String(lumen_library_view),%s)'
 COLUMNS, DETAILS, DETAILS_SIDE = VIEW % 'columns', VIEW % 'details', VIEW % 'details_side'
@@ -54,8 +54,8 @@ MOVIES, SHOWS, DOWNLOADS, LIBRARY, NOT_WATCHED, ALL, CONTINUE = (('$LOCALIZE[%d]
 DOWNLOADING, DOWNLOADED, FREE_UP = '$LOCALIZE[31804]', '$LOCALIZE[31803]', '$LOCALIZE[31264]'
 DARK, DIM = 'FF141418', '99FFFFFF'
 RUN = '$VAR[L_Run]action=%s)'
-ALL_COUNT, MOVIE_COUNT, SHOW_COUNT, SET_COUNT, GAP_COUNT = 'lumen.lib.all', 'lumen.lib.movies', 'lumen.lib.shows', 'lumen.lib.sets', 'lumen.lib.gaps'
-COLLECTIONS, FILTER, NOTHING_FITS, MISSING = (('$LOCALIZE[%d]' % n) for n in range(31240, 31244))
+ALL_COUNT, MOVIE_COUNT, SHOW_COUNT, SET_COUNT = 'lumen.lib.all', 'lumen.lib.movies', 'lumen.lib.shows', 'lumen.lib.sets'
+COLLECTIONS, FILTER, NOTHING_FITS = (('$LOCALIZE[%d]' % n) for n in range(31240, 31243))
 UNKNOWN = 'lumen.lib.unknown'
 TO_IDENTIFY = '$INFO[%s] $LOCALIZE[31228]' % (PROP % UNKNOWN)
 
@@ -296,13 +296,15 @@ def order_clicks(walls):
 MADE = HAS % 'lumen.lib.rev'  # the service has said what there is
 
 
-def manage_pills(x, y, back, *more, id=1490, w=1840, free=True):
-	"""What Manage has, as buttons: in the middle of the page there is room for them."""
-	return control('grouplist', *box(x, y, w, 64), E('orientation', 'horizontal'), E('itemgap', 16), E('usecontrolcoords', 'true'), *more,
-	               *[pill_button(n, text, cond, E('onclick', RUN % do), E('onback', back)) for n, text, cond, do in (
-	                   (1492, '$LOCALIZE[31229]', None, 'mine_manage&do=add'), (1491, '$LOCALIZE[31230]', None, 'mine_manage&do=scan'),
-	                   (1493, TO_IDENTIFY, HAS % UNKNOWN, 'mine_manage&do=identify'), (1494, MISSING, HAS % GAP_COUNT, 'mine_missing'),
-	                   *([(1495, FREE_UP, '%s + %s' % (DL_ON, HAS % 'lumen.lib.done'), 'space')] if free else []))], id=id)
+CHOICES, CHOICE_H = 8, 104  # as many as Manage can have (lumen/overview.py: MANAGE), and how high each is, as in a list that opens at the side
+
+
+def manage_list(x, y, w, *more, rows=CHOICES):
+	"""What Manage has, one below the other, as the list that opens from the Overview has it."""
+	of = lambda n, what: '$INFO[Window(Home).Property(lumen.manage.%d.%s)]' % (n, what)
+	return row_list(1490, x, y, w, CHOICE_H, rows, 'detailed', *more,
+	                E('content', *[E('item', E('label', of(n, 'name')), E('label2', of(n, 'line')), E('icon', of(n, 'icon')), E('onclick', RUN % ('mine_manage&do=' + of(n, 'do'))),
+	                                 vis(HAS % ('lumen.manage.%d.do' % n)), id=n) for n in range(1, CHOICES + 1)]), soft=False)
 
 
 def about(x, y, title, text, *more, w=1100):
@@ -317,7 +319,7 @@ PLACE, BAR = 216, (40, 140)  # a tab's width; where their bar is
 NO_MOVIES = HAS[1:] % MOVIE_COUNT
 # id, name of the page, name, needs, how many, where Down and OK go. Movies is there without any too, when there are no shows either: it says how they get here
 TABS = ((1409, 'all', ALL, HAS % ALL_COUNT, ALL_COUNT, [(1414, None)]),
-        (1401, 'movies', MOVIES, '[%s | %s]' % (HAS % MOVIE_COUNT, HAS[1:] % SHOW_COUNT), MOVIE_COUNT, [(1411, HAS % MOVIE_COUNT), (1492, NO_MOVIES)]),
+        (1401, 'movies', MOVIES, '[%s | %s]' % (HAS % MOVIE_COUNT, HAS[1:] % SHOW_COUNT), MOVIE_COUNT, [(1411, HAS % MOVIE_COUNT), (1490, NO_MOVIES)]),
         (1402, 'tv', SHOWS, HAS % SHOW_COUNT, SHOW_COUNT, [(1412, None)]), (1408, 'sets', COLLECTIONS, HAS % SET_COUNT, SET_COUNT, [(1413, None)]),
         (1403, 'downloads', DOWNLOADS, DL_ON, None, [(1160, None)]))
 WALL_Y = 282
@@ -433,7 +435,7 @@ def library_wall(lined=False):
 	some = '[%s | %s + %s | %s]' % (AT % 'all', AT % 'movies', HAS % MOVIE_COUNT, AT % 'tv')
 	left = BAR[0] + 8 + PLACE * len(TABS)  # all of it is needed in Spanish: Recientes, a genre, 12 por identificar
 	pills = control('grouplist', *box(left, 144, 1864 - left, 64), E('orientation', 'horizontal'), E('align', 'right'), E('itemgap', 8), vis('!' + AT % 'downloads'), moves('L_TabFades'),
-	                E('onup', TAB), *nav('ondown', (1414, AT % 'all'), (1412, AT % 'tv'), (1413, AT % 'sets'), (1411, HAS % MOVIE_COUNT), 1492),
+	                E('onup', TAB), *nav('ondown', (1414, AT % 'all'), (1412, AT % 'tv'), (1413, AT % 'sets'), (1411, HAS % MOVIE_COUNT), 1490),
 	                *nav('onleft', (1409, AT % 'all'), (1402, AT % 'tv'), (1408, AT % 'sets'), 1401), E('onright', 'noop'),
 	                *[pill_wide(pill_button(id, '$VAR[%s]' % text, cond, *([moves('L_TabAppears')] if cond == some else []), *clicks, *[E('onback', 'SetFocus(%d)' % tab, condition=AT % at) for tab, at, *_ in TABS[:4]]), most, 21)
 	                  for id, text, cond, clicks, most in ((1405, 'L_LibraryOrder', some, order_clicks(WALLS), 240), (1406, 'L_LibraryFilter', some, filter_clicks(WALLS), 278),
@@ -447,7 +449,7 @@ def library_wall(lined=False):
 	               *[side_by_side(n, [AT % at for _, at, *_ in TABS], *inside) for n, inside in enumerate((
 	                 [*of_tab(1414, 1416, 'L_LibraryAll', 1409, 'all'), *nothings(1414, y, 40, 'all', 'true')],
 	                 [control('group', moves('L_WallsBack'), vis('%s + %s' % (NO_MOVIES, MADE)), E('include', 'L_SwapIn'), *about(40, 290, '$LOCALIZE[31231]', '$LOCALIZE[31232]'),
-	                          manage_pills(40, 510, 'SetFocus(1401)', E('onup', 1401), E('ondown', 'noop'), E('onleft', 'noop'), E('onright', 'noop'))),
+	                          manage_list(24, 490, 1000, E('onup', 1401), E('ondown', 'noop'), E('onleft', 'noop'), E('onright', 'noop'), E('onback', 'SetFocus(1401)'), rows=5)),
 	                  *of_tab(1411, 1418, 'L_LibraryMovies', 1401, 'movie'), *nothings(1411, y, 40, 'movie', 'true')],
 	                 [*of_tab(1412, 1419, 'L_LibraryShows', 1402, 'tv'), *nothings(1412, y, 40, 'tv', 'true')],
 	                 of_tab(1413, 1417, 'L_LibrarySets', 1408, 'sets'),
@@ -549,8 +551,9 @@ def library_columns(lined=False):
 		                E('itemlayout', item(), width=1400, height=128), E('focusedlayout', use_if(LITE, 'L_RowLit', left=4, top=4, on='Control.HasFocus(%d)' % id, **light), item(), width=1400, height=128),
 		                E('content', '$VAR[%s]' % path, sortby='playlist'), id=id)]
 	beside['downloaded'].append(nothing(1455, 236, 472, '$LOCALIZE[31822]', 'true'))
-	beside['manage'] = [*[e for text, when in (('$LOCALIZE[31236]', ANY), ('$LOCALIZE[31232]', '!' + ANY)) for e in about(472, 236, None, text, vis(when))],
-	                    manage_pills(472, 370, 1440, E('onup', TAB), E('ondown', 'noop'), E('onleft', 1440), E('onright', 'noop'), w=1400, free=False)]  # Free up space is over Downloaded there
+	manage = manage_list(456, 232, 1000, E('onup', TAB), E('ondown', 'noop'), E('onleft', 1440), E('onright', 'noop'), E('onback', 1440))
+	beside['manage'] = [*about(472, 236, None, '$LOCALIZE[31232]', vis('!' + ANY)),
+	                    control('group', anim('Conditional', effect('slide', '0,0', '0,148', 1), condition='!' + ANY), manage)]  # under those words, while they are there
 	out = [one_below_other(n, keys, *beside[key]) for n, (key, *_) in enumerate(SECTIONS)]
 	return include('L_LibraryDetailsSide' if lined else 'L_LibraryColumns', section(top, side, comes(2, *out, *([PANEL_SIDE.drawn('L_LibraryList', [(w[0], IN % w[3]) for w in walls])] if lined else []))))
 

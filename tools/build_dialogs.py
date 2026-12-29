@@ -934,7 +934,7 @@ def counts(list_id, most, least=0, also=None):
 
 # --- List rows -----------------------------------------------------------------------------------------------------
 
-def rows(list_id, width, row, kind):
+def rows(list_id, width, row, kind, soft=True):
 	"""itemlayout and focusedlayout for a list of rows. kind:
 	- 'plain': the label, and label2 on the right;
 	- 'file': an icon, a file's or folder's name, label2 (its size) on the right; 'place': the same without label2 (the file browser);
@@ -942,7 +942,7 @@ def rows(list_id, width, row, kind):
 	- 'menu': an icon from ListItem property lumen.icon (a card's menu, Custom_1156), the label;
 	- 'entry': the same with label2 on the right (the gear menu, Custom_1103: its labels leave it the room), none of it ever dimmed.
 	A row with ListItem property lumen.dim is greyed (it can't be chosen now); a selected row (multi-select) shows a
-	tick. The focused row is a white pill while the list has the focus, a soft one while it doesn't (an 'entry': none)."""
+	tick. The focused row is a white pill while the list has the focus, a soft one while it doesn't (an 'entry', or soft=False: none)."""
 	has = 'Control.HasFocus(%d)' % list_id
 	ph = row - 8  # the pill: the row less 4 px above and below
 
@@ -992,14 +992,14 @@ def rows(list_id, width, row, kind):
 		return out
 
 	return (E('itemlayout', *content(False), height=row, width=width),
-	        E('focusedlayout', pill(0, 4, width, ph, 'lumen_focus', has), None if kind == 'entry' else pill(0, 4, width, ph, 'lumen_soft', '!' + has),
+	        E('focusedlayout', pill(0, 4, width, ph, 'lumen_focus', has), None if kind == 'entry' or not soft else pill(0, 4, width, ph, 'lumen_soft', '!' + has),
 	          control('group', vis(has), *content(True)), control('group', vis('!' + has), *content(False)),
 	          height=row, width=width))
 
 
-def row_list(list_id, x, y, width, row, visible_rows, kind, *more, kind_of='list'):
+def row_list(list_id, x, y, width, row, visible_rows, kind, *more, kind_of='list', soft=True):
 	return control(kind_of, *box(x, y, width, row * visible_rows), E('orientation', 'vertical'),
-	               E('scrolltime', 200, tween='cubic', easing='out'), *more, *rows(list_id, width, row, kind), id=list_id)
+	               E('scrolltime', 200, tween='cubic', easing='out'), *more, *rows(list_id, width, row, kind, soft), id=list_id)
 
 
 # --- DialogSelect.xml ----------------------------------------------------------------------------------------------

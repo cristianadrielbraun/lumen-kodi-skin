@@ -216,6 +216,7 @@ ES = {
 	"A title of Kodi's library": 'Un título de la biblioteca de Kodi',
 	'In Kodi, without a TMDb number': 'En Kodi, sin número de TMDb',
 	'What you identified or left out': 'Lo que identificaste o descartaste',
+	'1 file. OK to change it': '1 archivo. OK para cambiarlo',
 	'%d files. Choose one to change it': '%d archivos. Elige uno para cambiarlo',
 	'Choose one to say it again': 'Elige uno para decirlo de nuevo',
 	'Left out': 'Descartado',
