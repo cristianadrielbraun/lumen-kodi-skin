@@ -1728,7 +1728,7 @@
 						<alttexturefocus />
 						<alttexturenofocus />
 						<label>$LOCALIZE[31088]</label>
-						<visible>[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)] + [String.StartsWith(Container(9505).ListItemAbsolute(1).FolderPath,addons://outdated)]</visible>
+						<visible>[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)] + [String.StartsWith(Container(9505).ListItemAbsolute(1).FolderPath,addons://outdated)] + [Control.IsVisible(9512) | ![Control.HasFocus(9513) | Control.HasFocus(9514) | Control.HasFocus(9515) | Control.HasFocus(9516) | Control.HasFocus(9517) | Control.HasFocus(9)]]</visible>
 						<usealttexture>false</usealttexture>
 						<onclick>Container.Update(addons://outdated/)</onclick>
 					</control>
@@ -1749,7 +1749,7 @@
 						<alttexturefocus />
 						<alttexturenofocus />
 						<label>$LOCALIZE[31089]</label>
-						<visible>[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)] + [String.StartsWith(Container(9505).ListItemAbsolute(1).FolderPath,addons://downloading) | String.StartsWith(Container(9505).ListItemAbsolute(2).FolderPath,addons://downloading)]</visible>
+						<visible>[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)] + [String.StartsWith(Container(9505).ListItemAbsolute(1).FolderPath,addons://downloading) | String.StartsWith(Container(9505).ListItemAbsolute(2).FolderPath,addons://downloading)] + [Control.IsVisible(9513) | ![Control.HasFocus(9514) | Control.HasFocus(9515) | Control.HasFocus(9516) | Control.HasFocus(9517) | Control.HasFocus(9)]]</visible>
 						<usealttexture>false</usealttexture>
 						<onclick>Container.Update(addons://downloading/)</onclick>
 					</control>
@@ -1770,7 +1770,7 @@
 						<alttexturefocus />
 						<alttexturenofocus />
 						<label>$LOCALIZE[31090]</label>
-						<visible>[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)] + [String.StartsWith(Container(9505).ListItemAbsolute(1).FolderPath,addons://recently_updated) | String.StartsWith(Container(9505).ListItemAbsolute(2).FolderPath,addons://recently_updated) | String.StartsWith(Container(9505).ListItemAbsolute(3).FolderPath,addons://recently_updated)]</visible>
+						<visible>[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)] + [String.StartsWith(Container(9505).ListItemAbsolute(1).FolderPath,addons://recently_updated) | String.StartsWith(Container(9505).ListItemAbsolute(2).FolderPath,addons://recently_updated) | String.StartsWith(Container(9505).ListItemAbsolute(3).FolderPath,addons://recently_updated)] + [Control.IsVisible(9514) | ![Control.HasFocus(9515) | Control.HasFocus(9516) | Control.HasFocus(9517) | Control.HasFocus(9)]]</visible>
 						<usealttexture>false</usealttexture>
 						<onclick>Container.Update(addons://recently_updated/)</onclick>
 					</control>

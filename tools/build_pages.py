@@ -1915,7 +1915,11 @@ def addon_browser():
 		the tab can't have the focus any more, and gives it to the rows (GUIWindow.cpp DoProcess; it doesn't look at what is in a hidden
 		group, and the keys would be dead). When none opens (no search text, no connection) the tab still has it. there: conditions, one of
 		which holds while Kodi has that folder. lit: when it is the current one; without a condition a pressed one would stay so."""
-		return tab(id, E('label', '$LOCALIZE[%d]' % name), vis(AT_FIRST + (' + [%s]' % ' | '.join(there) if there else '')), E('usealttexture', lit), *more)
+		# Kodi has those late, and one that comes in before the focused tab would push that out of the line, with another one in its place under the pill:
+		# it waits until the focus is no longer on a tab after it. Once there it stays
+		after = [on % n for n in (*range(id + 1, ADDON_TABS + len(ADDON_FOLDERS) + 1), 9)]
+		waits = ' + [%s] + [Control.IsVisible(%d) | ![%s]]' % (' | '.join(there), id, ' | '.join(after)) if there else ''
+		return tab(id, E('label', '$LOCALIZE[%d]' % name), vis(AT_FIRST + waits), E('usealttexture', lit), *more)
 
 	def opens(path):
 		return E('onclick', 'InstallFromZip' if path == 'install' else 'Container.Update(addons://%s/)' % path)
