@@ -17,7 +17,6 @@ Ids: 1159 button row (1160 Play, 1161 season download, 1157 Auto-download, 1158 
 	<include condition="!Skin.HasSetting(lumen_lite)">L_ShowLeaves</include>
 	<include condition="!Skin.HasSetting(lumen_lite)">L_InfoOpens</include>
 	<controls>
-		<include>L_PressHolds</include>
 		<control type="group">  <!-- the whole page -->
 		<include content="L_Covered"><param name="by" value="$EXP[L_OverPage]" /></include>
 		<include>L_ShadedPage</include>
@@ -164,7 +163,7 @@ Ids: 1159 button row (1160 Play, 1161 season download, 1157 Auto-download, 1158 
 				<itemgap>16</itemgap>
 				<onup>noop</onup>
 				<control type="button" id="1160">
-					<include content="L_Tap"><param name="id" value="1160" /></include>
+					<include content="L_TapHolds"><param name="id" value="1160" /></include>
 					<include content="L_Tapped"><param name="id" value="1160" /></include>
 				<include condition="!Skin.HasSetting(lumen_lite)">L_ShPlay</include>
 					<include content="L_NavBack"><param name="sink" value="1169" /></include>
@@ -189,7 +188,7 @@ Ids: 1159 button row (1160 Play, 1161 season download, 1157 Auto-download, 1158 
 				</control>
 				<!-- its trailer (plugin.video.lumen lumen/trailers.py) -->
 				<control type="button" id="1163">
-					<include content="L_Tap"><param name="id" value="1163" /></include>
+					<include content="L_TapHolds"><param name="id" value="1163" /></include>
 					<include content="L_Works"><param name="id" value="1163" /></include>
 					<include content="L_Tapped"><param name="id" value="1163" /></include>
 				<include condition="!Skin.HasSetting(lumen_lite)">L_ShButton1</include>
@@ -210,7 +209,7 @@ Ids: 1159 button row (1160 Play, 1161 season download, 1157 Auto-download, 1158 
 					<ondown>SetFocus($INFO[Window(Home).Property(lumen.show.season_btn)])</ondown>
 				</control>
 				<control type="button" id="1161">
-					<include content="L_Tap"><param name="id" value="1161" /></include>
+					<include content="L_TapHolds"><param name="id" value="1161" /></include>
 					<include content="L_Works"><param name="id" value="1161" /></include>
 					<include content="L_Tapped"><param name="id" value="1161" /></include>
 				<include condition="!Skin.HasSetting(lumen_lite)">L_ShButton1</include>
@@ -232,7 +231,7 @@ Ids: 1159 button row (1160 Play, 1161 season download, 1157 Auto-download, 1158 
 				</control>
 				<!-- its next episodes download by themselves (plugin.video.lumen lumen/follow.py) -->
 				<control type="button" id="1157">
-					<include content="L_Tap"><param name="id" value="1157" /></include>
+					<include content="L_TapHolds"><param name="id" value="1157" /></include>
 					<include content="L_Works"><param name="id" value="1157" /></include>
 					<include content="L_Tapped"><param name="id" value="1157" /></include>
 				<include condition="!Skin.HasSetting(lumen_lite)">L_ShButton2</include>
@@ -254,7 +253,7 @@ Ids: 1159 button row (1160 Play, 1161 season download, 1157 Auto-download, 1158 
 				</control>
 				<!-- My List (the MDBList watchlist) -->
 				<control type="button" id="1158">
-					<include content="L_Tap"><param name="id" value="1158" /></include>
+					<include content="L_TapHolds"><param name="id" value="1158" /></include>
 					<include content="L_Works"><param name="id" value="1158" /></include>
 					<include content="L_Tapped"><param name="id" value="1158" /></include>
 				<include condition="!Skin.HasSetting(lumen_lite)">L_ShButton3</include>
@@ -275,7 +274,7 @@ Ids: 1159 button row (1160 Play, 1161 season download, 1157 Auto-download, 1158 
 				</control>
 				<!-- its pictures, its details again (plugin.video.lumen lumen/artwork.py): only for what is in your library -->
 				<control type="button" id="1162">
-					<include content="L_Tap"><param name="id" value="1162" /></include>
+					<include content="L_TapHolds"><param name="id" value="1162" /></include>
 					<include content="L_Works"><param name="id" value="1162" /></include>
 					<include content="L_Tapped"><param name="id" value="1162" /></include>
 				<include condition="!Skin.HasSetting(lumen_lite)">L_ShButton4</include>
@@ -313,7 +312,7 @@ Ids: 1159 button row (1160 Play, 1161 season download, 1157 Auto-download, 1158 
 				<orientation>horizontal</orientation>
 				<itemlayout width="1" height="1" />
 				<focusedlayout width="1" height="1" />
-				<content target="videos">$VAR[L_Call]action=seasons&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]$INFO[Window(Home).Property(lumen.show.rev),&amp;rev=,]</content>
+				<content target="videos">$VAR[L_SeasonsPath]</content>
 			</control>
 			<!-- Play plays your own file, or how the checks ahead went (plugin.video.lumen ahead.py): finding sources, looking inside the top
 			     ones, the result; and how many of its episodes you have -->
@@ -5768,6 +5767,7 @@ Ids: 1159 button row (1160 Play, 1161 season download, 1157 Auto-download, 1158 
 				<include content="L_Scroll"><param name="time" value="300" /></include>
 				<preloaditems>2</preloaditems>
 				<onup>SetFocus($INFO[Window(Home).Property(lumen.show.season_btn)])</onup>
+				<include content="L_Press"><param name="what" value="1152" /></include>
 				<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.watched,home)</onclick>
 				<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.aired,home)</onclick>
 				<onclick condition="![String.IsEqual(Container(1152).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1152).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))]">ClearProperty(lumen.ep.dl_state,home)</onclick>
@@ -5810,7 +5810,7 @@ Ids: 1159 button row (1160 Play, 1161 season download, 1157 Auto-download, 1158 
 					<control type="group">
 						<visible>String.IsEqual(ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(ListItem.Property(season),Window(Home).Property(lumen.show.season))</visible>
 						<control type="group">
-							<include content="L_CardGlide"><param name="zoom" value="104" /><param name="center" value="220,132" /><param name="mid" value="220,132" /></include>
+							<include content="L_CardGlide"><param name="zoom" value="104" /><param name="center" value="220,132" /><param name="mid" value="220,132" /><param name="id" value="1152" /></include>
 							<include content="L_CardShadow"><param name="id" value="1152" /><param name="w" value="480" /><param name="h" value="305" /><param name="texture" value="shadow_landscape.png" /></include>
 							<include content="L_LandscapeCard" />
 							<include content="L_CardSettle"><param name="id" value="1152" /><param name="w" value="400" /><param name="h" value="225" /><param name="mask" value="mask_landscape.png" /><param name="dark" value="47000000" /></include>

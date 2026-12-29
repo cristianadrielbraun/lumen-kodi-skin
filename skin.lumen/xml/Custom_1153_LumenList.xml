@@ -20,7 +20,6 @@ its letters and a Filter button. Ids: 1170 posters, 1600 the letters, 1406 the f
 	<include condition="!Skin.HasSetting(lumen_lite)">L_ListLeaves</include>
 	<include condition="!Skin.HasSetting(lumen_lite)">L_ListOpens</include>
 	<controls>
-		<include>L_PressHolds</include>
 		<control type="group">  <!-- the whole page -->
 		<include content="L_Covered"><param name="by" value="$EXP[L_OverPage]" /></include>
 		<include>L_ShadedPage</include>

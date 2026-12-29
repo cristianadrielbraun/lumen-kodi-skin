@@ -764,7 +764,7 @@ def settings_hub():
 	return E('window', E('defaultcontrol', ids[0]), E('onload', 'NotifyAll(plugin.video.lumen,kodi_values)'), E('onunload', 'ClearProperty(lumen.press,home)'),
 	         E('onload', 'ClearProperty(%s,home)' % POSTER, condition=NOT_BUILDING), E('onload', 'SetProperty(%s,1,home)' % UNDER), E('onload', 'ClearProperty(%s,home)' % OPENS), E('onunload', 'SetProperty(%s,1,home)' % OPENS, condition=NOT_BUILDING), page_opens('[%s] | [%s]' % (FROM_SECTION, FROM_HOME)),
 	         E('onunload', 'ClearProperty(%s,home)' % LIGHT_AT), *[E('onunload', 'SetProperty(%s,%s,home)' % (LIGHT_AT, key), condition=on) for key, on in HUB_AT], *builds_home('settings'),  # HUB_AT: for L_Sunk
-	         E('controls', E('include', 'L_PressHolds'), *[E('include', name + lite, condition=no + LITE) for name, lite, no in (('L_PageGlow', '', ''), ('L_HubLight', '', '!'), ('L_HubHeroes', 'Lite', ''), ('L_HubHeroes', '', '!'))],
+	         E('controls', *[E('include', name + lite, condition=no + LITE) for name, lite, no in (('L_PageGlow', '', ''), ('L_HubLight', '', '!'), ('L_HubHeroes', 'Lite', ''), ('L_HubHeroes', '', '!'))],
 	           label(40, 48, 900, 40, 'L_Header', 'lumen_text_dim', '$LOCALIZE[5]', None, None, rises(30)),
 	           control('group', from_there('%s + !%s' % (FROM_HOME, LITE), effect('slide', '-100,4', '0,0', FLIGHT, **OUT)), CLOCK),
 	           # as Home's pages (tools/build_home.py): exactly one row and the peek high, and each row the peek higher than its place, so
@@ -2454,6 +2454,18 @@ def card_key_loads(means, action, when, others):
 	        E('onload', 'ClearProperty(lumen.longpress,home)'))
 
 
+def holds(id, ms, lite):
+	"""An empty dialog that closes by itself: how long that takes is how long the click that opened it waits. One for each wait: a condition on a property that the same click
+	has just set would still get the answer from before it. With no time it closes as it opens, and is gone after a single picture: Kodi leaves the closing animation out for a
+	window it hasn't drawn yet. So the others only close once they have been: button 1 gets the focus and hides because of it, and Kodi, which looks for that right after it has
+	gone through the window, puts the focus on the default control, 2, which closes the window. On opening 2 has the focus for a moment too, but 1 can be seen then."""
+	wait = lambda ms, when=None: E('animation', 'WindowClose', effect='fade', start='100', end='100', time=str(ms), condition=when)
+	if not ms: return E('window', E('onload', 'Dialog.Close(%d)' % id), wait(1), E('controls'), type='dialog', id=str(id))
+	button = lambda n, *more: E('control', E('width', '1'), E('height', '1'), E('texturefocus'), E('texturenofocus'), *more, type='button', id=str(n))
+	return E('window', E('defaultcontrol', '2', always='true'), E('onload', 'SetFocus(1)'), wait(ms, '!' + LITE), wait(lite, LITE), E('controls',
+		button(1, E('visible', '!Control.HasFocus(1)')), button(2, E('onfocus', 'Dialog.Close(%d)' % id, condition='!Control.IsVisible(1)'))), type='dialog', id=str(id))
+
+
 def once_key(id, name, action):
 	"""OK or Back where it works as it goes down, on the box: a remote can repeat a key before Kodi takes it for a held one, but the
 	service says so (plugin.video.lumen lumen/heldkeys.py)."""
@@ -2511,6 +2523,8 @@ if __name__ == '__main__':
 			('Custom_1159_LumenInfoKey.xml', lambda: card_key(1159, 'info', 'Info'), 'the Info key on a card'),
 			('Custom_1160_LumenHeldOK.xml', lambda: card_key(1160, '1', 'ContextMenu', held_before()), 'a long OK press on a card'),
 			('Custom_1161_LumenBack.xml', lambda: once_key(1161, 'back', 'Back'), "Back, on the box: once, however long it is held"),
+			*(('Custom_%d_LumenHold%s.xml' % (id, name), lambda id=id, ms=ms, lite=lite: holds(id, ms, lite), '%s: a click waits for it to close (Includes_Lumen.xml L_Press)' % what) for id, name, ms, lite, what in (
+				(1173, 'Click', 0, 0, 'a moment'), (1174, 'Card', 190, 90, 'while a card dips and the light comes'), (1175, 'Button', 120, 40, 'while a button dips'))),
 			('Custom_1162_LumenOK.xml', lambda: once_key(1162, 'ok', 'Select'), "OK, on the box: once, however long it is held"),
 			('Custom_1163_LumenHeldStop.xml', lambda: key_window(1163, E('onload', 'ActivateWindow(1164)', condition='![%s]' % held_before('lumen_to_video'))),
 			 'a long Back press on the video'),

@@ -620,7 +620,7 @@
 				<onleft condition="![String.IsEqual(Window(Home).Property(lumen.jump.list.of),Window(Home).Property(lumen.list.query)) + !String.IsEmpty(Window(Home).Property(lumen.jump.list))]">noop</onleft>
 				<control type="button" id="1406">
 					<!-- its light -->
-					<include content="L_Tap"><param name="id" value="1406" /></include>
+					<include content="L_TapHolds"><param name="id" value="1406" /></include>
 					<include content="L_Tapped"><param name="id" value="1406" /></include>
 					<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 						<focusedcolor>lumen_text</focusedcolor>
@@ -778,7 +778,7 @@
 				<onleft>noop</onleft>
 				<control type="button" id="1421">
 					<!-- its light -->
-					<include content="L_Tap"><param name="id" value="1421" /></include>
+					<include content="L_TapHolds"><param name="id" value="1421" /></include>
 					<include content="L_Tapped"><param name="id" value="1421" /></include>
 					<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 						<focusedcolor>lumen_text</focusedcolor>

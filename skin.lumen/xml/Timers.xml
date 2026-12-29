@@ -180,6 +180,13 @@
 	</timer>
 	<!-- The start picture doesn't wait for Home's cards for ever -->
 	<timer>
+		<name>lumen_start</name>
+		<description>Goes on from the startup window should it ever stay (Startup.xml)</description>
+		<start reset="true">Window.IsActive(startup)</start>
+		<stop>!Window.IsActive(startup) | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_start),6)</stop>
+		<onstop condition="Window.IsActive(startup)">ReplaceWindow($INFO[System.StartupWindow])</onstop>
+	</timer>
+	<timer>
 		<name>lumen_splash</name>
 		<description>Counts the seconds the start picture has been over Home</description>
 		<start reset="true">!String.IsEmpty(Window(Home).Property(lumen.splash)) + !Window.IsActive(startup)</start>

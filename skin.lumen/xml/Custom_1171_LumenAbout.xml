@@ -138,7 +138,7 @@
 				<usecontrolcoords>true</usecontrolcoords>
 				<control type="button" id="1191">
 					<!-- its light -->
-					<include content="L_Tap"><param name="id" value="1191" /></include>
+					<include content="L_TapHolds"><param name="id" value="1191" /></include>
 					<include content="L_Tapped"><param name="id" value="1191" /></include>
 					<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 						<focusedcolor>lumen_text</focusedcolor>
@@ -163,7 +163,7 @@
 				</control>
 				<control type="button" id="1192">
 					<!-- its light -->
-					<include content="L_Tap"><param name="id" value="1192" /></include>
+					<include content="L_TapHolds"><param name="id" value="1192" /></include>
 					<include content="L_Tapped"><param name="id" value="1192" /></include>
 					<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 						<focusedcolor>lumen_text</focusedcolor>

@@ -1667,38 +1667,10 @@ def twice_over():
 		e.get('tween') == 'quadratic' and e.get('easing') == 'inout' for e in ET.parse(os.path.join(XML, name)).iter())]
 
 
-def turn_click():
-	"""L_TurnClick: a film pressed in the rows of a film's page. The card's click (Includes_Lumen.xml L_RowClick) puts that film's texts in the place of the page's own, and the page
-	stays for a moment to show the press: so what the card says is noted first, then the page gives way to TURN (it holds until then), and then the texts change."""
-	click = next(e for e in ET.parse(os.path.join(XML, 'Includes_Lumen.xml')).getroot().iter('include') if e.get('name') == 'L_RowClick')
-	about = lambda e: e.get('condition', '').replace('$PARAM[only]', '')
-	first, then, notes = [], [], {}
-
-	def noted(m):
-		if m.group(0) not in notes:
-			notes[m.group(0)] = 'lumen.turn.%d' % len(notes)
-			first.append(E('onclick', 'SetProperty(%s,%s,home)' % (notes[m.group(0)], m.group(0)), condition=MOVES_ON))
-		return '%sWindow(Home).Property(%s)]' % (m.group(1), notes[m.group(0)])
-	for e in click.iter('onclick'):
-		does = e.text
-		if re.match(r'(Set|Clear)Property\(lumen\.movie\.', does):
-			does = re.sub(r'(\$(?:ESC)?INFO\[)Container\(\$PARAM\[id\]\)[\w.]+(?:\(\w+\))?\]', noted, does)
-			assert 'Container' not in does, does
-			then.append(E('onclick', does, condition=about(e)))
-		elif re.match(r'(Set|Clear)Property\(lumen\.card\.', does) and 'L_Do' not in about(e):
-			first.append(E('onclick', does, condition=about(e)))
-	assert len(then) > 25 and len(first) > 15
-	go = lambda window: E('onclick', 'ReplaceWindow(%d)' % window, condition=MOVES_ON)
-	return include('L_TurnClick', use('L_Press', when=MOVES_ON, what='$PARAM[id]'), *first, go(TURN), *then, go(MOVIE), params={'id': ''})
-
-
-MOVES_ON = 'String.IsEmpty(Window(Home).Property(lumen.curtain)) + String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)'
-
-
 if __name__ == '__main__':
 	left, (film, film_leaves), (show, show_leaves), (someone, person_leaves) = home_left(), film_left(), show_left(), person_left()
 	home_leaves_ = spare(home_leaves())
-	body = [*expressions(), *backdrop(), *person_art(), *left, *film, *show, *someone, *person_moves(), *episode_moves(), *home_back(), *list_moves(), *folds(), turn_click(), *FILM.moves(), *SERIES.moves(),
+	body = [*expressions(), *backdrop(), *person_art(), *left, *film, *show, *someone, *person_moves(), *episode_moves(), *home_back(), *list_moves(), *folds(), *FILM.moves(), *SERIES.moves(),
 	        include('L_HomeLeaves', *home_leaves_), include(AHEAD, *ahead(home_leaves_)),
 	        include('L_ListLeaves', *spare(list_leaves())),
 	        include('L_FilmLeaves', *spare(film_leaves)), include('L_ShowLeaves', *spare(show_leaves)), include('L_PersonLeaves', *spare(person_leaves))]

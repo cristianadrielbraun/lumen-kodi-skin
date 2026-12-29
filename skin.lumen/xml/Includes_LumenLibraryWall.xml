@@ -586,7 +586,7 @@
 						<onright>noop</onright>
 						<control type="button" id="1405">
 							<!-- its light -->
-							<include content="L_Tap"><param name="id" value="1405" /></include>
+							<include content="L_TapHolds"><param name="id" value="1405" /></include>
 							<include content="L_Tapped"><param name="id" value="1405" /></include>
 							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 								<focusedcolor>lumen_text</focusedcolor>
@@ -617,7 +617,7 @@
 						</control>
 						<control type="button" id="1406">
 							<!-- its light -->
-							<include content="L_Tap"><param name="id" value="1406" /></include>
+							<include content="L_TapHolds"><param name="id" value="1406" /></include>
 							<include content="L_Tapped"><param name="id" value="1406" /></include>
 							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 								<focusedcolor>lumen_text</focusedcolor>
@@ -648,7 +648,7 @@
 						</control>
 						<control type="button" id="1407">
 							<!-- its light -->
-							<include content="L_Tap"><param name="id" value="1407" /></include>
+							<include content="L_TapHolds"><param name="id" value="1407" /></include>
 							<include content="L_Tapped"><param name="id" value="1407" /></include>
 							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 								<focusedcolor>lumen_text</focusedcolor>
@@ -1280,7 +1280,7 @@
 							<onright>noop</onright>
 							<control type="button" id="1492">
 								<!-- its light -->
-								<include content="L_Tap"><param name="id" value="1492" /></include>
+								<include content="L_TapHolds"><param name="id" value="1492" /></include>
 								<include content="L_Tapped"><param name="id" value="1492" /></include>
 								<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 									<focusedcolor>lumen_text</focusedcolor>
@@ -1304,7 +1304,7 @@
 							</control>
 							<control type="button" id="1491">
 								<!-- its light -->
-								<include content="L_Tap"><param name="id" value="1491" /></include>
+								<include content="L_TapHolds"><param name="id" value="1491" /></include>
 								<include content="L_Tapped"><param name="id" value="1491" /></include>
 								<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 									<focusedcolor>lumen_text</focusedcolor>
@@ -1328,7 +1328,7 @@
 							</control>
 							<control type="button" id="1493">
 								<!-- its light -->
-								<include content="L_Tap"><param name="id" value="1493" /></include>
+								<include content="L_TapHolds"><param name="id" value="1493" /></include>
 								<include content="L_Tapped"><param name="id" value="1493" /></include>
 								<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 									<focusedcolor>lumen_text</focusedcolor>
@@ -1353,7 +1353,7 @@
 							</control>
 							<control type="button" id="1494">
 								<!-- its light -->
-								<include content="L_Tap"><param name="id" value="1494" /></include>
+								<include content="L_TapHolds"><param name="id" value="1494" /></include>
 								<include content="L_Tapped"><param name="id" value="1494" /></include>
 								<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 									<focusedcolor>lumen_text</focusedcolor>
@@ -1378,7 +1378,7 @@
 							</control>
 							<control type="button" id="1495">
 								<!-- its light -->
-								<include content="L_Tap"><param name="id" value="1495" /></include>
+								<include content="L_TapHolds"><param name="id" value="1495" /></include>
 								<include content="L_Tapped"><param name="id" value="1495" /></include>
 								<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 									<focusedcolor>lumen_text</focusedcolor>

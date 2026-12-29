@@ -447,7 +447,7 @@ def build():
 	w('\t<onunload condition="!String.IsEmpty(Window(Home).Property(lumen.splash))">ClearProperty(lumen.splash,home)</onunload>')
 	w('\t<onunload condition="Player.HasMedia">Skin.TimerStart(lumen_to_video)</onunload>')  # Back returns to the video: held on, it must not stop it (Custom_1163)
 	w('\t<onunload>SetProperty(lumen.trip.pressed,$INFO[Window(Home).Property(lumen.press)],home)</onunload>')
-	w('\t<onunload>ClearProperty(lumen.press,home)</onunload>')  # Includes_Lumen.xml L_PressHolds
+	w('\t<onunload>ClearProperty(lumen.press,home)</onunload>')  # Includes_Lumen.xml L_Press
 	# to the settings and back (tools/build_pages.py: FROM_HOME)
 	w('\t<onload condition="%s">ClearProperty(lumen.settings.opens,home)</onload>' % has('lumen.settings.opens'))
 	w('\t<onunload condition="Window.Next(settings) + String.IsEmpty(Window(Home).Property(lumen.building))">SetProperty(lumen.settings.opens,1,home)</onunload>')
@@ -460,7 +460,6 @@ def build():
 	moves = lambda name: inc(name) + (inc(name + 'Back') if name in ('L_HomeBar', 'L_HomeClock', 'L_HomeGear') else '')  # to and from the settings, and from an info page
 	w('\t' + inc('L_HomeOpens'))
 	w('\t<controls>')
-	w('\t\t<include>L_PressHolds</include>')
 	w('\t\t<control type="group">  <!-- the whole page -->')
 	w('\t\t%s' % inc('L_HomeOpensElse'))
 	w('\t\t<include content="L_Covered">%s</include>' % param('by', '$EXP[L_OverPage]'))

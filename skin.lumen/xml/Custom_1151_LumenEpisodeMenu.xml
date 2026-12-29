@@ -52,7 +52,7 @@ Ids: 1161 play, 1162 go to show.
 				<orientation>vertical</orientation>
 				<control type="button" id="1161">
 					<!-- its light -->
-					<include content="L_Tap"><param name="id" value="1161" /></include>
+					<include content="L_TapHolds"><param name="id" value="1161" /></include>
 					<include content="L_Tapped"><param name="id" value="1161" /></include>
 					<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 						<focusedcolor>FFFFFFFF</focusedcolor>
@@ -74,7 +74,7 @@ Ids: 1161 play, 1162 go to show.
 				</control>
 				<control type="button" id="1162">
 					<!-- its light -->
-					<include content="L_Tap"><param name="id" value="1162" /></include>
+					<include content="L_TapHolds"><param name="id" value="1162" /></include>
 					<include content="L_Tapped"><param name="id" value="1162" /></include>
 					<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 						<focusedcolor>FFFFFFFF</focusedcolor>

@@ -1492,6 +1492,7 @@ def pointer_window():
 
 
 AHEAD = 'L_HomeLeavesAhead'  # tools/build_info_moves.py ahead()
+BUILT = (1154, 1150, 1157, 1153)  # the pages of a film, a show and a person, and the full list
 
 
 def startup_window():
@@ -1499,11 +1500,20 @@ def startup_window():
 	Home for Lumen, whose Start on setting picks Movies or TV Shows). It has the picture Kodi began with (tools/make_splash.py), and
 	lumen.splash keeps that over the start window until its first cards are there (build_home.py start_picture); in Lite it goes at once. Lumen settings > Appearance > Screen has a switch for it.
 	Kodi also goes through it from the login: then the face of who was chosen is there instead (build_pages.py who_is_here).
-	Its first lines do nothing: they are the conditions of what Home does as it closes, for Kodi to work them out here, where nobody waits for a page (AHEAD)."""
+	Its first lines do nothing: they are the conditions of what Home does as it closes, for Kodi to work them out here, where nobody waits for a page (AHEAD).
+	For the same reason it opens the pages of BUILT once, and comes back: Kodi builds a page the first time it opens, in one go in which nothing moves, and then keeps it. They
+	are never drawn, and ask for nothing. First the picture has to be there: 2 gets the focus once the window has been drawn, as in build_pages.py holds(). (Such an empty
+	window can't wait here: Kodi doesn't hold for one yet, and none of the pages would open.) lumen.built is set from then on until the way to the start window. Should this ever
+	get stuck, the timer lumen_start goes there (build_foundation.py)."""
+	built = 'Window(Home).Property(lumen.built)'
+	button = lambda n, *more: E('control', E('width', '1'), E('height', '1'), E('texturefocus'), E('texturenofocus'), *more, type='button', id=str(n))
+	builds = ['SetProperty(lumen.built,1,home)', *('ReplaceWindow(%d)' % page for page in BUILT), 'ReplaceWindow(startup)']
 	off, who = 'Skin.HasSetting(lumen_no_splash)', '!String.IsEmpty(Window(Home).Property(lumen.who))'
-	return E('window', E('include', AHEAD, condition='!' + LITE), E('onload', 'SetProperty(lumen.splash,1,home)', condition='!%s + !%s + !%s' % (LITE, off, who)),
-	         E('onload', 'ReplaceWindow($INFO[System.StartupWindow])'),
-	         E('controls', image(0, 0, SCREEN_W, SCREEN_H, 'lumen/white.png', 'lumen_page'), image(0, 0, SCREEN_W, SCREEN_H, 'lumen/splash.jpg', None, None, '!%s + !%s' % (off, who)), E('include', 'L_WhoIsHere', condition='!' + LITE)))
+	return E('window', E('defaultcontrol', '2', always='true'), E('include', AHEAD, condition='!' + LITE), E('onload', 'SetProperty(lumen.splash,1,home)', condition='!%s + !%s + !%s' % (LITE, off, who)),
+	         E('onload', 'SetFocus(1)', condition='String.IsEmpty(%s)' % built),
+	         *(E('onload', 'ClearProperty(%s,home)' % one, condition='!String.IsEmpty(%s)' % built) for one in ('lumen.trip.turns', 'lumen.built')),  # the film's page sets the first
+	         E('onload', 'ReplaceWindow($INFO[System.StartupWindow])', condition='!String.IsEmpty(%s)' % built),
+	         E('controls', button(1, E('visible', '!Control.HasFocus(1)')), button(2, *(E('onfocus', one, condition='!Control.IsVisible(1) + String.IsEmpty(%s)' % built) for one in builds)), image(0, 0, SCREEN_W, SCREEN_H, 'lumen/white.png', 'lumen_page'), image(0, 0, SCREEN_W, SCREEN_H, 'lumen/splash.jpg', None, None, '!%s + !%s' % (off, who)), E('include', 'L_WhoIsHere', condition='!' + LITE)))
 
 
 if __name__ == '__main__':

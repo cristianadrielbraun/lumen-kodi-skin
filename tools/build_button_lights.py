@@ -27,7 +27,7 @@ FILLS = (16, 32, 48, 64, 80, 96, 112, 128, 144, 160, 192, 224, 256, 320)  # the 
 PARTS = ('l', 'm', 'r')
 IN, OUT = 220, 100  # ms
 ROWS = {1159: 'Custom_1150_LumenShow.xml', 1179: 'Custom_1154_LumenMovie.xml', 1189: 'Custom_1155_LumenEpisode.xml', 1172: 'Custom_1157_LumenPerson.xml', 1700: 'Includes_Lumen.xml'}
-TAP = re.compile(r'\n\t*<include content="L_(?:Tap|Tapped|Works)">.*?</include>')
+TAP = re.compile(r'\n\t*<include content="L_(?:Tap|TapHolds|Tapped|Works)">.*?</include>')
 UNDER = '<include condition="!%s">L_ButtonUnder</include>' % LITE
 
 
@@ -40,6 +40,11 @@ def glides(effect, there, away, when, back=180, time=180, delay=0, more=''):
 def tapped(id, *names):
 	"""Its part in the press (Includes_Lumen.xml)."""
 	return ['<include content="%s"><param name="id" value="%s" /></include>' % (name, id) for name in names or ('L_Tapped',)]
+
+
+def waits(page, does):
+	"""Its click goes on only once it is down: what it does opens a page or starts a script. Not over a video, nor in Kodi's own dialogs."""
+	return page.startswith(('Custom_115', 'Custom_117', 'Includes_Lumen')) and any(re.search(r'(Activate|Replace)Window|Run(Script|Plugin|Addon)|PlayMedia|L_Run|L_Call|L_RowClick|L_PlayPath', d) for d in does)
 
 
 def works(b):
@@ -163,8 +168,9 @@ def put_in(name, id):
 	text = re.sub(r'\n\t*%s' % re.escape(lights), '', text)
 	m = re.search(r'(?m)^(\t*)<control type="grouplist" id="%d">.*?^\1</control>' % id, text, re.S)
 	row = TAP.sub('', re.sub(r'\n\t*%s' % re.escape(UNDER), '', m.group(0)))
+	slow = {b.get('id') for b in ET.fromstring(row).findall('control') if waits(name, [o.text or '' for o in b.findall('onclick')] + [i.get('content') or '' for i in b.findall('include')])}
 	at_work = {b.get('id') for b in ET.fromstring(row).findall('control') if works(b)}
-	row = re.sub(r'(?m)^(\t*)(<control type="button" id="(\d+)">.*)$', lambda f: '\n'.join([f.group(0), *('\t%s%s' % (f.group(1), l) for l in tapped(f.group(3), 'L_Tap', *['L_Works'] * (f.group(3) in at_work), 'L_Tapped'))]), row)
+	row = re.sub(r'(?m)^(\t*)(<control type="button" id="(\d+)">.*)$', lambda f: '\n'.join([f.group(0), *('\t%s%s' % (f.group(1), l) for l in tapped(f.group(3), 'L_TapHolds' if f.group(3) in slow else 'L_Tap', *['L_Works'] * (f.group(3) in at_work), 'L_Tapped'))]), row)
 	row = re.sub(r'(?m)^(\t*)(<focusedcolor>FF141418</focusedcolor>)', lambda f: '%s%s\n%s' % (f.group(1), UNDER, f.group(0)), row)  # Kodi takes the first of two
 	text = text[:m.start()] + row + '\n' + m.group(1) + lights + text[m.end():]
 	open(path, 'w', encoding='utf-8').write(text)

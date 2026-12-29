@@ -37,7 +37,6 @@
 	<onload condition="[!Skin.TimerIsRunning(lumen_home)]">SetFocus($INFO[Window(Home).Property(lumen.building)])</onload>
 	<onload condition="[!Skin.TimerIsRunning(lumen_home)]">ClearProperty(lumen.building,home)</onload>
 	<controls>
-		<include>L_PressHolds</include>
 		<include condition="Skin.HasSetting(lumen_lite)">L_PageGlow</include>
 		<include condition="!Skin.HasSetting(lumen_lite)">L_HubLight</include>
 		<include condition="Skin.HasSetting(lumen_lite)">L_HubHeroesLite</include>

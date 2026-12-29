@@ -131,25 +131,29 @@
 	<expression name="L_DoInfo">[String.IsEmpty(Window(Home).Property(lumen.longpress)) + [String.IsEmpty(Skin.String(lumen_click)) | String.IsEqual(Skin.String(lumen_click),info)]] | [String.IsEqual(Window(Home).Property(lumen.longpress),1) + String.IsEqual(Skin.String(lumen_longpress),info)] | String.IsEqual(Window(Home).Property(lumen.longpress),info)</expression>
 	<expression name="L_DoPlay">[String.IsEmpty(Window(Home).Property(lumen.longpress)) + String.IsEqual(Skin.String(lumen_click),play)] | [String.IsEqual(Window(Home).Property(lumen.longpress),1) + String.IsEqual(Skin.String(lumen_longpress),play)]</expression>
 	<expression name="L_DoMenu">[String.IsEmpty(Window(Home).Property(lumen.longpress)) + String.IsEqual(Skin.String(lumen_click),menu)] | [String.IsEqual(Window(Home).Property(lumen.longpress),1) + [String.IsEmpty(Skin.String(lumen_longpress)) | String.IsEqual(Skin.String(lumen_longpress),menu) | String.IsEqual(Skin.String(lumen_longpress),off)]]</expression>
-	<!-- OK on a card: it dips, with its ring, and a light lies on the ring until the page is there (L_RingLook). For that the page it is on stays for
-	     another tenth of a second (L_PressHolds; in Lite, where only the light comes, for half of that): Kodi loads the next one in a single frame,
-	     which takes from a tenth of a second to more than a second on a box, and what isn't on the screen before it isn't seen. The page that opens
-	     has the card as it is then, and goes on from there (tools/build_info_moves.py). lumen.press goes with the page, and after a second at the
-	     latest (Timers.xml lumen_press), as OK may have opened a menu, or nothing.
-	     L_Press goes among a list's onclicks; $PARAM[when]: when they do something. $PARAM[mid]: the card's middle, in the group that has the animation -->
+	<!-- OK on a card: it dips, with its ring, then the ring goes dim and a light lies on it until the page is there (L_RingLook). Kodi loads a page in a single
+	     frame, a second long or more on a busy box, and before that does all the click says, so nothing of this would be seen, or only its end. So the
+	     click waits: Custom_1173 to 1175 are empty dialogs that close by themselves (tools/build_pages.py holds()), and what comes after ActivateWindow of one is only done once it has
+	     closed, while Kodi goes on drawing and leaves out what is pressed. First 1173, for a moment, so that what it takes to get to the click doesn't
+	     count, as an animation begins at the picture before it; then 1174 (a button: 1175) for the dip. The page that opens has the card as it is then,
+	     and goes on from there (tools/build_info_moves.py). lumen.press goes with the page, and after a second at the latest (Timers.xml lumen_press), as OK may have
+	     opened a menu, or nothing. L_Press is the first of a list's onclicks; $PARAM[when]: when they do something. $PARAM[mid]: the card's middle, in
+	     the group that has the animation -->
 	<expression name="L_IsPressed">[!String.IsEmpty(Window(Home).Property(lumen.press)) + !String.StartsWith(Window(Home).Property(lumen.press),button)]</expression>
-	<expression name="L_PressStays">!String.IsEmpty(Window(Home).Property(lumen.press))</expression>  <!-- or a button that opens a title: Surprise's Open -->
 	<include name="L_Press">
 		<param name="when">true</param>
 		<param name="what" />  <!-- the number of the row the card is in, as every row has a card that is the selected one; button...: no card dips -->
+		<param name="wait">true</param>  <!-- false: it has been waited for -->
 		<definition>
+			<onclick condition="[$PARAM[when]] + $PARAM[wait]">ActivateWindow(1173)</onclick>
 			<onclick condition="$PARAM[when]">SetProperty(lumen.press,$PARAM[what],home)</onclick>
+			<onclick condition="[$PARAM[when]] + $PARAM[wait]">ActivateWindow(1174)</onclick>
 		</definition>
 	</include>
 	<include name="L_Pressed">
 		<param name="when">$EXP[L_IsPressed]</param>
 		<definition>
-			<animation effect="zoom" start="100" end="94" center="$PARAM[mid]" time="90" tween="cubic" easing="out" condition="$PARAM[when]">Conditional</animation>
+			<animation effect="zoom" start="100" end="94" center="$PARAM[mid]" time="140" tween="sine" easing="out" condition="$PARAM[when]">Conditional</animation>
 		</definition>
 	</include>
 	<include name="L_CardPressed">  <!-- by its row's number, not Control.HasFocus: with the card's menu open over it a card asks that window -->
@@ -165,6 +169,11 @@
 		<onclick condition="!String.IsEqual(Window(Home).Property(lumen.tap),$PARAM[id].a)">SetProperty(lumen.tap,$PARAM[id].a,home)</onclick>
 		<onclick condition="String.IsEqual(Window(Home).Property(lumen.tap),$PARAM[id].a)">SetProperty(lumen.tap,$PARAM[id].b,home)</onclick>
 	</include>
+	<include name="L_TapHolds">  <!-- in place of L_Tap, where what follows opens a page or starts a script: once it is down (L_Press) -->
+		<onclick>ActivateWindow(1173)</onclick>
+		<include content="L_Tap"><param name="id" value="$PARAM[id]" /></include>
+		<onclick>ActivateWindow(1175)</onclick>
+	</include>
 	<include name="L_Tapped">
 		<include content="L_TapDips" condition="!Skin.HasSetting(lumen_lite)"><param name="id" value="$PARAM[id].a" /></include>
 		<include content="L_TapDips" condition="!Skin.HasSetting(lumen_lite)"><param name="id" value="$PARAM[id].b" /></include>
@@ -173,8 +182,8 @@
 	</include>
 	<include name="L_TapDips">
 		<animation type="Conditional" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.tap),$PARAM[id])">
-			<effect type="zoom" start="100" end="93" center="auto" time="90" tween="cubic" easing="out" />
-			<effect type="zoom" start="100" end="107.527" center="auto" time="200" delay="90" tween="sine" easing="inout" />
+			<effect type="zoom" start="100" end="93" center="auto" time="110" tween="sine" easing="out" />
+			<effect type="zoom" start="100" end="107.527" center="auto" time="200" delay="110" tween="sine" easing="inout" />
 		</animation>
 	</include>
 	<!-- a button that has a script do something: until that is done (plugin.video.lumen lumen/actions.py; Timers.xml lumen_works at the latest) a light runs
@@ -184,20 +193,15 @@
 		<onclick>SetProperty(lumen.working,1,home)</onclick>
 		<onunfocus>ClearProperty(lumen.working,home)</onunfocus>
 	</include>
-	<include name="L_PressHolds">
-		<control type="group">
-			<animation effect="fade" start="100" end="100" time="100" condition="$EXP[L_PressStays] + !Skin.HasSetting(lumen_lite)">WindowClose</animation>
-			<animation effect="fade" start="100" end="100" time="50" condition="$EXP[L_PressStays] + Skin.HasSetting(lumen_lite)">WindowClose</animation>
-		</control>
-	</include>
 	<include name="L_RowClick">  <!-- open: true for a button that says Open (Surprise): the info page whatever the setting -->
 		<param name="id" />
 		<param name="open" default="false" />
 		<param name="only" />  <!-- put before every condition, "... + ": while it is false the click does nothing (Custom_1153) -->
+		<param name="wait">true</param>
 		<param name="press" default="" />  <!-- button: it isn't the card that was pressed (L_Press) -->
 		<param name="place" default="Position" />  <!-- a panel: Column. The card's menu comes from the side the card is on -->
 		<definition>
-			<include content="L_Press"><param name="when" value="$PARAM[only]String.IsEmpty(Window(Home).Property(lumen.curtain))" /><param name="what" value="$PARAM[press]$PARAM[id]" /></include>
+			<include content="L_Press"><param name="when" value="$PARAM[only]String.IsEmpty(Window(Home).Property(lumen.curtain))" /><param name="what" value="$PARAM[press]$PARAM[id]" /><param name="wait" value="$PARAM[wait]" /></include>
 			<!-- Opening a different title than last time: wipe what the plugin filled in, so nothing stale shows
 			     (the same title keeps its data: Kodi does not reload an unchanged list). Must run before the ids change. -->
 			<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + $PARAM[only][String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),tvshow) | String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),episode)] + !String.IsEqual(Container($PARAM[id]).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id))">ClearProperty(lumen.show.next_label,home)</onclick>
@@ -341,7 +345,7 @@
 	<include name="L_PersonOpen">
 		<param name="dialog">false</param>
 		<definition>
-			<include content="L_Press"><param name="what" value="$PARAM[id]" /><param name="when" value="!$PARAM[dialog] + !String.IsEmpty(Container($PARAM[id]).ListItem.Property(person))" /></include>
+			<include content="L_Press"><param name="what" value="$PARAM[id]" /><param name="wait" value="false" /><param name="when" value="!$PARAM[dialog] + !String.IsEmpty(Container($PARAM[id]).ListItem.Property(person))" /></include>
 			<onclick condition="Container($PARAM[id]).ListItem.Property(person) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(person),Window(Home).Property(lumen.person.id))">ClearProperty(lumen.person.photo,home)</onclick>
 			<onclick condition="Container($PARAM[id]).ListItem.Property(person) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(person),Window(Home).Property(lumen.person.id))">ClearProperty(lumen.person.meta,home)</onclick>
 			<onclick condition="Container($PARAM[id]).ListItem.Property(person) + !String.IsEqual(Container($PARAM[id]).ListItem.Property(person),Window(Home).Property(lumen.person.id))">ClearProperty(lumen.person.bio,home)</onclick>
@@ -815,7 +819,7 @@
 				<texture border="$PARAM[border]">lumen/$PARAM[texture]</texture>
 				<animation effect="zoom" start="100" end="$PARAM[zoom]" center="$PARAM[center]" time="1" condition="!Skin.HasSetting(lumen_lite) + !Skin.HasSetting(lumen_no_zoom)">Conditional</animation>
 				<include content="L_Pressed" condition="!Skin.HasSetting(lumen_lite)"><param name="mid" value="$PARAM[mid]" /></include>
-				<animation effect="fade" start="100" end="28" time="80" condition="$EXP[L_IsPressed]">Conditional</animation>
+				<animation effect="fade" start="100" end="28" time="70" delay="110" condition="$EXP[L_IsPressed]">Conditional</animation>
 			</control>
 			<control type="image">
 				<left>10</left>
@@ -826,7 +830,7 @@
 				<visible>$EXP[L_IsPressed]</visible>
 				<animation effect="zoom" start="100" end="$PARAM[zoom]" center="$PARAM[center]" time="1" condition="!Skin.HasSetting(lumen_lite) + !Skin.HasSetting(lumen_no_zoom)">Conditional</animation>
 				<include content="L_Pressed" condition="!Skin.HasSetting(lumen_lite)"><param name="mid" value="$PARAM[mid]" /></include>
-				<animation effect="fade" start="0" end="100" time="80">Visible</animation>
+				<animation effect="fade" start="0" end="100" time="70" delay="110">Visible</animation>
 				<animation effect="fade" start="100" end="0" time="120">Hidden</animation>
 			</control>
 		</definition>
@@ -1534,7 +1538,7 @@
 			<ondown condition="!String.IsEqual(Window(Home).Property(lumen.rnd.media),tv)">1710</ondown>
 			<visible>$EXP[L_SurprisePicked] | $EXP[L_SurpriseAsks]</visible>
 			<control type="button" id="1702">
-				<include content="L_Tap"><param name="id" value="1702" /></include>
+				<include content="L_TapHolds"><param name="id" value="1702" /></include>
 				<include content="L_Tapped"><param name="id" value="1702" /></include>
 				<visible>$EXP[L_SurprisePicked]</visible>
 				<include condition="!Skin.HasSetting(lumen_lite)">L_PicksOpenBack</include>
@@ -1550,8 +1554,8 @@
 				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 				<texturenofocus border="32" colordiffuse="40FFFFFF">lumen/pill.png</texturenofocus>
 				<onback>SetFocus(9005)</onback>
-				<include content="L_RowClick"><param name="id" value="1710" /><param name="open" value="true" /><param name="press" value="button" /><param name="only" value="!String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + " /></include>
-				<include content="L_RowClick"><param name="id" value="1715" /><param name="open" value="true" /><param name="press" value="button" /><param name="only" value="String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + " /></include>
+				<include content="L_RowClick"><param name="id" value="1710" /><param name="open" value="true" /><param name="wait" value="false" /><param name="press" value="button" /><param name="only" value="!String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + " /></include>
+				<include content="L_RowClick"><param name="id" value="1715" /><param name="open" value="true" /><param name="wait" value="false" /><param name="press" value="button" /><param name="only" value="String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + " /></include>
 			</control>
 			<control type="button" id="1703">
 				<include content="L_Tap"><param name="id" value="1703" /></include>
@@ -1715,6 +1719,10 @@
 	<expression name="L_PersonCards">String.IsEqual(Container(1171).ListItemAbsolute(0).Property(owner),Window(Home).Property(lumen.person.id))</expression>
 	<expression name="L_ShowLoaded">String.IsEqual(Window(Home).Property(lumen.show.loaded),Window(Home).Property(lumen.show.id))</expression>
 	<expression name="L_EpisodesLoaded">String.IsEqual(Window(Home).Property(lumen.show.eps_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Window(Home).Property(lumen.show.eps_season),Window(Home).Property(lumen.show.season))</expression>
+	<!-- the first list of the pages of a film, a show and a person: nothing while there is no title, as when Kodi starts and the pages are only built (Startup.xml) -->
+	<variable name="L_CastPath"><value condition="!String.IsEmpty(Window(Home).Property(lumen.movie.id))">$VAR[L_Call]action=cast&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)]$INFO[Window(Home).Property(lumen.movie.rev),&amp;rev=,]$INFO[Window(Home).Property(lumen.dl.rev),&amp;dlrev=,]</value></variable>
+	<variable name="L_SeasonsPath"><value condition="!String.IsEmpty(Window(Home).Property(lumen.show.id))">$VAR[L_Call]action=seasons&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]$INFO[Window(Home).Property(lumen.show.rev),&amp;rev=,]</value></variable>
+	<variable name="L_PersonPath"><value condition="!String.IsEmpty(Window(Home).Property(lumen.person.id))">$VAR[L_Call]action=person&amp;tmdb_id=$INFO[Window(Home).Property(lumen.person.id)]</value></variable>
 	<!-- the show page's episodes: once its season is known (action=seasons picks it when the card didn't say) -->
 	<variable name="L_EpisodesPath">
 		<value condition="!String.IsEmpty(Window(Home).Property(lumen.show.season))">$VAR[L_Call]action=episodes&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.show.season)]$INFO[Window(Home).Property(lumen.show.rev),&amp;rev=,]$INFO[Window(Home).Property(lumen.dl.eps_rev),&amp;dl=,]</value>
@@ -1747,9 +1755,9 @@
 	<expression name="L_MvAt3">[Control.HasFocus(1195) | !Skin.HasSetting(lumen_lite) + String.IsEqual(Window(Home).Property(lumen.nav.focus),1195)]</expression>
 	<expression name="L_MvInRows">[$EXP[L_MvAt1] | $EXP[L_MvAt2] | $EXP[L_MvAt3]]</expression>
 	<!-- the rows load once the cast has (one call at a time on the box) -->
-	<variable name="L_MvMorePathsimilar"><value condition="$EXP[L_MovieLoaded]">$VAR[L_Call]action=movie_more&amp;kind=similar&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)]</value></variable>
-	<variable name="L_MvMorePathdirector"><value condition="$EXP[L_MovieLoaded]">$VAR[L_Call]action=movie_more&amp;kind=director&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)]</value></variable>
-	<variable name="L_MvMorePathgenre"><value condition="$EXP[L_MovieLoaded]">$VAR[L_Call]action=movie_more&amp;kind=genre&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)]</value></variable>
+	<variable name="L_MvMorePathsimilar"><value condition="!String.IsEmpty(Window(Home).Property(lumen.movie.id)) + $EXP[L_MovieLoaded]">$VAR[L_Call]action=movie_more&amp;kind=similar&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)]</value></variable>
+	<variable name="L_MvMorePathdirector"><value condition="!String.IsEmpty(Window(Home).Property(lumen.movie.id)) + $EXP[L_MovieLoaded]">$VAR[L_Call]action=movie_more&amp;kind=director&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)]</value></variable>
+	<variable name="L_MvMorePathgenre"><value condition="!String.IsEmpty(Window(Home).Property(lumen.movie.id)) + $EXP[L_MovieLoaded]">$VAR[L_Call]action=movie_more&amp;kind=genre&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)]</value></variable>
 	<!-- The page slides up to the focused row: 960 to the first row, 480 more for each row above it that keeps its
 	     place (the slides add up). Each is two, or it would start slowly on its way back: see L_GlideStep -->
 	<include name="L_MvScroll">
@@ -1827,16 +1835,16 @@
 					<onfocus condition="!String.IsEqual(Window(Home).Property(lumen.nav.snap_id),Window(Home).Property(lumen.movie.id))">SetProperty(lumen.nav.snapping,1,home)</onfocus>
 					<onfocus condition="!String.IsEqual(Window(Home).Property(lumen.nav.snap_id),Window(Home).Property(lumen.movie.id))">$VAR[L_Run]action=nav_snap&amp;page=1154)</onfocus>
 					<onfocus>SetProperty(lumen.nav.snap_id,$INFO[Window(Home).Property(lumen.movie.id)],home)</onfocus>
+					<include content="L_Press"><param name="what" value="$PARAM[id]" /></include>
 					<onclick>$VAR[L_Run]action=nav_push&amp;page=1154&amp;focus=$PARAM[id]&amp;pos=$INFO[Container($PARAM[id]).CurrentItem]&amp;snap=1)</onclick>
 					<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">ClearProperty(lumen.ahead.label,home)</onclick>
 					<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">ClearProperty(lumen.ahead.key,home)</onclick>
 					<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie)">SetProperty(lumen.trip.under,$ESCINFO[Window(Home).Property(lumen.movie.fanart)],home)</onclick>
-					<!-- in Lite the page just takes the other film's texts; else it gives way to Custom_1149 and opens again (tools/build_info_moves.py) -->
-					<include content="L_RowClick" condition="Skin.HasSetting(lumen_lite)"><param name="id" value="$PARAM[id]" /><param name="open" value="true" /></include>
+					<include content="L_RowClick"><param name="id" value="$PARAM[id]" /><param name="open" value="true" /><param name="wait" value="false" /></include>
 					<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + Skin.HasSetting(lumen_lite)">SetFocus(1180)</onclick>
 					<onclick condition="Skin.HasSetting(lumen_lite)">ClearProperty(lumen.press,home)</onclick>
-					<include content="L_RowClick" condition="!Skin.HasSetting(lumen_lite)"><param name="id" value="$PARAM[id]" /><param name="open" value="true" /><param name="only" value="!String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + " /></include>
-					<include content="L_TurnClick" condition="!Skin.HasSetting(lumen_lite)"><param name="id" value="$PARAM[id]" /></include>
+					<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + !Skin.HasSetting(lumen_lite)">ReplaceWindow(1149)</onclick>  <!-- see there -->
+					<onclick condition="String.IsEqual(Container($PARAM[id]).ListItem.Property(dbtype),movie) + !Skin.HasSetting(lumen_lite)">ReplaceWindow(1154)</onclick>
 					<include content="L_Scroll"><param name="time" value="300" /></include>
 					<preloaditems>2</preloaditems>
 					<include content="L_PosterLayouts"><param name="id" value="$PARAM[id]" /></include>
@@ -2044,7 +2052,7 @@
 			<onback>SetFocus(1403)</onback>
 			<control type="button" id="1163">
 				<!-- its light -->
-				<include content="L_Tap"><param name="id" value="1163" /></include>
+				<include content="L_TapHolds"><param name="id" value="1163" /></include>
 				<include content="L_Tapped"><param name="id" value="1163" /></include>
 				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 					<focusedcolor>FFFFFFFF</focusedcolor>
@@ -2067,7 +2075,7 @@
 			<!-- Free up space: which downloads to delete (plugin.video.lumen lumen/space.py) -->
 			<control type="button" id="1164">
 				<!-- its light -->
-				<include content="L_Tap"><param name="id" value="1164" /></include>
+				<include content="L_TapHolds"><param name="id" value="1164" /></include>
 				<include content="L_Tapped"><param name="id" value="1164" /></include>
 				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 					<focusedcolor>FFFFFFFF</focusedcolor>

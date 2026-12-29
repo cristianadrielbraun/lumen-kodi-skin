@@ -281,6 +281,9 @@ def splash_timer():
 	"""The start picture over Home (build_home.py start_picture) goes after three seconds, whether or not there are cards: without the internet, or lists, there may be none."""
 	of = 'Window(Home).Property(lumen.splash)'
 	return [Comment("The start picture doesn't wait for Home's cards for ever"),
+	        E('timer', E('name', 'lumen_start'), E('description', 'Goes on from the startup window should it ever stay (Startup.xml)'),
+	          E('start', 'Window.IsActive(startup)', reset='true'), E('stop', '!Window.IsActive(startup) | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_start),6)'),
+	          E('onstop', 'ReplaceWindow($INFO[System.StartupWindow])', condition='Window.IsActive(startup)')),
 	        E('timer', E('name', 'lumen_splash'), E('description', 'Counts the seconds the start picture has been over Home'),
 	          E('start', '!String.IsEmpty(%s) + !Window.IsActive(startup)' % of, reset='true'),
 	          E('stop', 'String.IsEmpty(%s) | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_splash),3)' % of),

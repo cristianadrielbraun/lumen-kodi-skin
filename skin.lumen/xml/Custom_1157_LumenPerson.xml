@@ -17,7 +17,6 @@ Ids: 1172 button row (1173 Biography), 1171 known for, 1170 the group around the
 	<include condition="!Skin.HasSetting(lumen_lite)">L_PersonLeaves</include>
 	<include condition="!Skin.HasSetting(lumen_lite)">L_PnOpens</include>
 	<controls>
-		<include>L_PressHolds</include>
 		<control type="group">  <!-- the whole page -->
 		<include content="L_Covered"><param name="by" value="$EXP[L_OverPage]" /></include>
 		<include>L_ShadedPage</include>
@@ -103,7 +102,7 @@ Ids: 1172 button row (1173 Biography), 1171 known for, 1170 the group around the
 				<ondown>1171</ondown>
 				<visible>$EXP[L_PersonLoaded] + !String.IsEmpty(Window(Home).Property(lumen.person.bio))</visible>
 				<control type="button" id="1173">
-					<include content="L_Tap"><param name="id" value="1173" /></include>
+					<include content="L_TapHolds"><param name="id" value="1173" /></include>
 					<include content="L_Tapped"><param name="id" value="1173" /></include>
 					<include content="L_NavBack"><param name="sink" value="1170" /></include>
 					<width>auto</width>
@@ -149,12 +148,13 @@ Ids: 1172 button row (1173 Biography), 1171 known for, 1170 the group around the
 				<animation effect="fade" start="100" end="0" time="1" condition="!$EXP[L_PersonCards]">Conditional</animation>
 				<onup>1172</onup>
 				<include content="L_NavBack"><param name="sink" value="1170" /></include>
+				<include content="L_Press"><param name="what" value="1171" /></include>
 				<onclick>$VAR[L_Run]action=nav_push&amp;page=1157&amp;focus=1171&amp;pos=$INFO[Container(1171).CurrentItem])</onclick>
-				<include content="L_RowClick"><param name="id" value="1171" /><param name="open" value="true" /></include>
+				<include content="L_RowClick"><param name="id" value="1171" /><param name="open" value="true" /><param name="wait" value="false" /></include>
 				<include content="L_Scroll"><param name="time" value="300" /></include>
 				<preloaditems>2</preloaditems>
 				<include content="L_PosterLayouts"><param name="id" value="1171" /></include>
-				<content target="videos">$VAR[L_Call]action=person&amp;tmdb_id=$INFO[Window(Home).Property(lumen.person.id)]</content>
+				<content target="videos">$VAR[L_PersonPath]</content>
 			</control>
 			<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_RingBack</include><include content="L_GlidePosters"><param name="set" value="1171" /><param name="next" value="Container(1171).OnNext" /><param name="prev" value="Container(1171).OnPrevious" /><param name="top" value="640" /><param name="shown" value="Control.HasFocus(1171) + $EXP[L_PersonCards]" /></include></control>
 			<!-- the focused title: name (year)  ·  their role in it -->

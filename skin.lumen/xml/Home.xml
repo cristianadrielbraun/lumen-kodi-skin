@@ -25,7 +25,6 @@
 	<include condition="!Skin.HasSetting(lumen_lite)">L_HomeLeaves</include>
 	<include condition="!Skin.HasSetting(lumen_lite)">L_HomeOpens</include>
 	<controls>
-		<include>L_PressHolds</include>
 		<control type="group">  <!-- the whole page -->
 		<include condition="!Skin.HasSetting(lumen_lite)">L_HomeOpensElse</include>
 		<include content="L_Covered"><param name="by" value="$EXP[L_OverPage]" /></include>

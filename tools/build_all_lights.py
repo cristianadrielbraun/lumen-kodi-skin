@@ -16,7 +16,7 @@ import re
 import sys
 from xml.sax.saxutils import escape, unescape
 
-from build_button_lights import LITE, PARTS, ROWS, XML, fill_of, fill_picture, fills, glides, seen, tapped, ways
+from build_button_lights import LITE, PARTS, ROWS, XML, fill_of, fill_picture, fills, glides, seen, tapped, waits, ways
 from button_widths import Widths
 
 START, END = '<!-- its light -->', '<!-- /light -->'
@@ -134,12 +134,14 @@ class Button:
 		self.control = control
 		self.id = control.get('id') if control else None
 		self.kind = control.get('type') if control else None
-		self.has, self.moves = {}, []
+		self.has, self.moves, self.does = {}, [], []
 		for k in skin.resolved(control) if control else []:
 			if k.tag == 'include' or k.tag == 'animation':
 				if k.tag == 'animation' or getattr(k, 'moves', False):
 					self.moves.append(self.source[k.start:k.end] if k in control.kids else None)
 				continue
+			if k.tag == 'onclick':
+				self.does.append(k.text)
 			self.has.setdefault(k.tag, k)
 
 	def value(self, tag, default=''):
@@ -307,7 +309,7 @@ def main():
 	edits = {name: [] for name in skin.texts}  # (place, text)
 
 	def under_in(name, text, control, b, row):
-		look = [START, *(tapped(b.id, 'L_Tap', 'L_Tapped') if taps(name, b) else []), OPEN, *lines.under(b, row), CLOSE, END]
+		look = [START, *(tapped(b.id, 'L_TapHolds' if waits(name, b.does) else 'L_Tap', 'L_Tapped') if taps(name, b) else []), OPEN, *lines.under(b, row), CLOSE, END]
 		at = control.inside
 		depth = len(re.search(r'\t*$', text[:control.start]).group(0)) + 1
 		edits[name].append((at, '\n' + '\n'.join(indent(look, depth))))
@@ -422,7 +424,7 @@ def main():
 				lit = ['<control type="image">', *place, *[element(t, b.value(t)) for t in ('width', 'height')], element('texture', f.text.strip(), **f.attrs),
 				       '<visible>Control.IsVisible(%s)</visible>' % b.id, *(tapped(b.id) if taps(name, b) else []), *glides('fade', '100', '0', '!Control.HasFocus(%s)' % b.id), '</control>']
 				lay(name, text, c, lit)
-				glyph = [START, *(tapped(b.id, 'L_Tap', 'L_Tapped') if taps(name, b) else []), OPEN, *[l for l in lines.under(b) if not l.startswith('<focusedcolor') and 'radio' not in l], CLOSE, END]
+				glyph = [START, *(tapped(b.id, 'L_TapHolds' if waits(name, b.does) else 'L_Tap', 'L_Tapped') if taps(name, b) else []), OPEN, *[l for l in lines.under(b) if not l.startswith('<focusedcolor') and 'radio' not in l], CLOSE, END]
 				# the light has to be drawn first
 				after, made = edits[name].pop()
 				depth = len(re.search(r'\t*$', text[:c.start]).group(0))
