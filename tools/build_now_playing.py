@@ -211,6 +211,18 @@ def round_(id, icon, size, does, when=None, on=None, *more):
 	return made if icon else re.sub(r'<radio.*</radioheight>', '', made).replace('radiobutton', 'button')
 
 
+def play():
+	return round_(PLAY, ('lumen/osd_play.png', 'lumen/osd_pause.png'), LARGE, [('PlayerControl(Play)', None)], None, 'Player.Paused | Player.Forwarding | Player.Rewinding').replace('80141418', 'FF141418').replace('80FFFFFF', 'FFFFFFFF')
+
+
+def repeats(x, y):
+	"""That one has three states, a button two: its picture lies over it. x, y: of the row of buttons."""
+	on, rx = 'Control.HasFocus(%d)' % REPEAT, x + 3 * SMALL + LARGE + 4 * GAP
+	icon = lambda name, ink, when: image(rx + 1, y + (LARGE - SMALL) // 2 + 1, SMALL - 2, SMALL - 2, 'lumen/osd_%s.png' % name, ink, when)
+	return group(vis('!' + RADIO), icon('repeat1', DARK, '%s + Playlist.IsRepeatOne' % on), icon('repeat1', 'FFFFFFFF', '!%s + Playlist.IsRepeatOne' % on), icon('repeat', DARK, '%s + Playlist.IsRepeat' % on), icon('repeat', 'FFFFFFFF', '!%s + Playlist.IsRepeat' % on),
+		icon('repeat', '80141418', '%s + !Playlist.IsRepeat + !Playlist.IsRepeatOne' % on), icon('repeat', '80FFFFFF', '!%s + !Playlist.IsRepeat + !Playlist.IsRepeatOne' % on))
+
+
 def shows(what):
 	"""What a button for the queue or the lyrics does: it opens it, or closes it."""
 	return [('SetProperty(lumen.np.beside,%s,home)' % what, '!' + is_('beside', what)), ('ClearProperty(lumen.np.beside,home)', is_('beside', what))]
@@ -234,7 +246,7 @@ def buttons():
 		ROW, box(AT[0], AT[1], 1100, LARGE), GAP, song, LINE, ways('onright'), ''.join((
 			round_(SHUFFLE, 'lumen/osd_shuffle.png', SMALL, [('PlayerControl(Random)', None)], song, 'Playlist.IsRandom'),
 			round_(PREV, 'lumen/osd_prev.png', SMALL, [('PlayerControl(Previous)', None)], song),
-			round_(PLAY, ('lumen/osd_play.png', 'lumen/osd_pause.png'), LARGE, [('PlayerControl(Play)', None)], None, 'Player.Paused | Player.Forwarding | Player.Rewinding').replace('80141418', 'FF141418').replace('80FFFFFF', 'FFFFFFFF'),
+			play(),
 			round_(NEXT, 'lumen/osd_next.png', SMALL, [('PlayerControl(Next)', None)], song),
 			round_(REPEAT, None, SMALL, [('PlayerControl(Repeat)', None)], song),
 			# not next to the one that plays: nobody stops on the way to the next song
@@ -248,12 +260,7 @@ def buttons():
 		goes('%s + !%s + %s' % (MID, RADIO, none('words')), 'slide', '0,0', fewer(SMALL + GAP)), goes('%s + %s' % (MID, RADIO), 'slide', '0,0', fewer(ROW_W - LARGE - 2 * SMALL - 2 * GAP))]
 	seek = ('<control type="button" id="%d">%s%s<label /><texturefocus /><texturenofocus /><onleft>Seek(-10)</onleft><onright>Seek(10)</onright><onclick>PlayerControl(Play)</onclick><ondown>%d</ondown>%s%s</control>' % (
 		LINE, box(0, 0, 1, 1), vis(song), ROW, ways('onup'), leaves()))
-	# it has three states, a button two: its picture lies over it
-	on, rx = 'Control.HasFocus(%d)' % REPEAT, x + 3 * SMALL + LARGE + 4 * GAP
-	icon = lambda name, ink, when: image(rx + 1, y + (LARGE - SMALL) // 2 + 1, SMALL - 2, SMALL - 2, 'lumen/osd_%s.png' % name, ink, when)
-	repeat = group(vis(song), icon('repeat1', DARK, '%s + Playlist.IsRepeatOne' % on), icon('repeat1', 'FFFFFFFF', '!%s + Playlist.IsRepeatOne' % on), icon('repeat', DARK, '%s + Playlist.IsRepeat' % on), icon('repeat', 'FFFFFFFF', '!%s + Playlist.IsRepeat' % on),
-		icon('repeat', '80141418', '%s + !Playlist.IsRepeat + !Playlist.IsRepeatOne' % on), icon('repeat', '80FFFFFF', '!%s + !Playlist.IsRepeat + !Playlist.IsRepeatOne' % on))
-	return nested(moves, row, repeat) + seek
+	return nested(moves, row, repeats(x, y)) + seek
 
 
 # --- beside it --------------------------------------------------------------------------------------------------------------
@@ -371,6 +378,46 @@ def window():
 		under + group(comes, behind()) + black + alone(group(comes, record()), cover(), group(comes, said(), '<control type="group" id="%d">%s</control>' % (ALL, buttons() + beside()), panel())) + ''.join(hidden()) + '</controls></window>')
 
 
+# --- on Home ----------------------------------------------------------------------------------------------------------------
+
+MINI, MINI_IDS, MINI_LINE, MINI_LOST = 1186, dict(zip((SHUFFLE, PREV, PLAY, NEXT, REPEAT, STOP), range(1861, 1867))), 1868, 1869
+
+
+def mini():
+	"""Custom_1186: the controls of the music, under what plays in Home's top bar, on a long press of that (build_pages.py card_key(), card_does()): they come down out of it. The
+	light goes with the focus: over the white pill, which keeps Home's, one lies as it is without. Up from the line, or Back, and they are gone. Stop closes it first: Home gets the
+	focus back on something that is about to go, so it is put on the tab of its page then, as it is when the music ends by itself."""
+	import build_music
+	row_w, edge = 5 * SMALL + LARGE + 5 * GAP, 28
+	w, h = row_w + 2 * edge, 206
+	x, y = home.PLAYING_X + home.PLAYING_W // 2 - w // 2, 116
+	rx, ry = x + edge, y + 98
+	song, closes = '!' + RADIO, 'Dialog.Close(%d)' % MINI
+	ours = lambda text: re.sub(r'<onback condition=.*?</onback>', '', re.sub(r'\b(%s)\b' % '|'.join(map(str, (*MINI_IDS, LINE))), lambda m: str({**MINI_IDS, LINE: MINI_LINE}[int(m[0])]), text))
+	made = ours(''.join((
+		round_(SHUFFLE, 'lumen/osd_shuffle.png', SMALL, [('PlayerControl(Random)', None)], song, 'Playlist.IsRandom'),
+		round_(PREV, 'lumen/osd_prev.png', SMALL, [('PlayerControl(Previous)', None)], song),
+		play(),
+		round_(NEXT, 'lumen/osd_next.png', SMALL, [('PlayerControl(Next)', None)], song),
+		round_(REPEAT, None, SMALL, [('PlayerControl(Repeat)', None)], song),
+		round_(STOP, 'lumen/osd_stop.png', SMALL, [('SetProperty(lumen.mini.stop,1,home)', None), (closes, None)]))))
+	row = '<control type="grouplist" id="1860">%s<orientation>horizontal</orientation><align>center</align><itemgap>%d</itemgap><usecontrolcoords>true</usecontrolcoords><onup condition="%s">%d</onup><onup condition="%s">%s</onup><ondown>noop</ondown><onleft>noop</onleft><onright>noop</onright>%s</control>' % (
+		box(rx, ry, row_w, LARGE), GAP, song, MINI_LINE, RADIO, closes, made)
+	seek = '<control type="button" id="%d">%s%s<label /><texturefocus /><texturenofocus /><onleft>Seek(-10)</onleft><onright>Seek(10)</onright><onclick>PlayerControl(Play)</onclick><ondown>1860</ondown><onup>%s</onup></control>' % (MINI_LINE, box(0, 0, 1, 1), vis(song), closes)
+	quick = '<animation effect="fade" start="100" end="100" time="0">Focus</animation>'
+	lost = invisible(MINI_LOST, quick, '<onfocus condition="%s">SetFocus(%d)</onfocus><onfocus condition="!%s">%s</onfocus>' % (home.PLAYS, MINI_IDS[PLAY], home.PLAYS, closes))
+	ends, tabs = '[!String.IsEmpty(Window(Home).Property(lumen.mini.stop)) | !%s]' % home.PLAYS, {'search': 9001, 'tv': 9003, 'library': 9004, 'surprise': 9005, 'music': 9007}
+	gone = lambda do, when: '<onunload condition="%s">%s</onunload>' % (when, do)
+	leaves_ = ''.join(gone('SetFocus(%d)' % tab, '%s + %s' % (ends, home.PAGE % page)) for page, tab in tabs.items()) + gone('SetFocus(9002)', ' + '.join([ends] + ['!' + home.PAGE % page for page in tabs])) + gone(
+		'PlayerControl(Stop)', '!String.IsEmpty(Window(Home).Property(lumen.mini.stop))') + '<onunload>ClearProperty(lumen.mini.stop,home)</onunload>'
+	falls = not_lite('<animation type="WindowOpen"><effect type="fade" start="0" end="100" time="180" /><effect type="slide" start="0,-20" end="0,0" time="220"%s /></animation>' % SMOOTH,
+		'<animation type="WindowClose"><effect type="fade" start="100" end="0" time="140" /><effect type="slide" start="0,0" end="0,-12" time="140" /></animation>')
+	over = not_lite(anim('WindowOpen', 'fade', 0, 100, 180), anim('WindowClose', 'fade', 100, 0, 140))
+	said_ = words(rx, y + 30, row_w, 40, 'L_Header', '$VAR[L_NpTitle]', align='center', when=RADIO)
+	return '<window type="dialog" id="%d"><defaultcontrol always="true">%d</defaultcontrol>%s<controls>' % (MINI, MINI_LOST, leaves_) + group(over, build_music.pill(True)) + group(
+		falls, image(x, y, w, h, 'lumen/panel.png', 'lumen_panel', border=32), said_, ours(line(rx, y + 26, row_w)), group(vis(home.PLAYS), row, seek, ours(repeats(rx, ry)))) + lost + '</controls></window>'
+
+
 def write(name, about, text):
 	with open(os.path.join(XML, name), 'w', encoding='utf-8') as f:
 		f.write('<?xml version="1.0" encoding="UTF-8"?>\n<!-- Generated by tools/build_now_playing.py: %s -->\n%s\n' % (about, pretty(text)))
@@ -379,4 +426,5 @@ def write(name, about, text):
 if __name__ == '__main__':
 	write('Includes_LumenNowPlaying.xml', 'what the screen of the music that plays asks, and its texts', '<includes>%s%s</includes>' % (expressions(), variables()))
 	write('MusicVisualisation.xml', 'the music that plays, over the whole screen', window())
+	write('Custom_1186_LumenMiniPlayer.xml', "the controls of the music, under what plays in Home's top bar", mini())
 	print('ok')

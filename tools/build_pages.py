@@ -2437,9 +2437,9 @@ CARD = ('[ListItem.Property(tmdb_id) + [String.IsEqual(ListItem.Property(dbtype)
         'String.IsEqual(ListItem.Property(dbtype),tvshow) | String.IsEqual(ListItem.Property(dbtype),episode)] | String.IsEqual(ListItem.Property(dbtype),music)]')
 
 
-# what plays, in Home's top bar (tools/build_music.py pill()): the menu key and a long OK press have a menu for it too
+# what plays, in Home's top bar (tools/build_music.py pill()): the menu key and a long OK press have its controls for it (1186)
 PILL = 'Window.IsActive(home) + Control.HasFocus(9011)'
-PILL_MENU = 'RunPlugin(plugin://plugin.video.lumen/?action=music&do=player)'
+PILL_MENU = 'ActivateWindow(1186)'  # tools/build_now_playing.py mini()
 
 
 # an item of Kodi's video lists that Lumen has a page for: not an add-on, nor a music video (Kodi shows its album), an actor...

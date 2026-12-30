@@ -316,7 +316,7 @@ def index():
 		'<content sortby="playlist">$VAR[L_Rows_index_music]</content></control></include>' % home.MUSIC_INDEX)
 
 
-def pill():
+def pill(whole=False):
 	"""Beside the tabs while music plays, on every page of Home: what plays; OK opens the player."""
 	x, w = home.PLAYING_X, home.PLAYING_W
 	on = home.ON % home.PLAYING
@@ -325,11 +325,14 @@ def pill():
 	sinks = anim('Visible', 'fade', 0, 100, 200) + anim('Hidden', 'fade', 100, 0, 200)
 	bars_ = lambda colour: three(colour, .35) + three(colour, 1, vis('!Player.Paused + ' + LITE)) + group(vis('!Player.Paused + !' + LITE), sinks, image(x + w - 52, 48, 32, 32, 'lumen/plays.gif', colour))
 	said = lambda ink, soft, when: group(home.gives_way(when), words(x + 64, 44, w - 128, 32, 'L_SrcL2', '$INFO[MusicPlayer.Title]', ink), words(x + 64, 70, w - 128, 28, 'L_Small', '$INFO[MusicPlayer.Artist]', soft), bars_(ink))
+	cover = image(x + 8, 48, 48, 48, 'lumen/white.png', 'FF3A3A42', mask='mask_round.png') + '<control type="image">%s<aspectratio scalediffuse="false">scale</aspectratio><texture background="true" diffuse="lumen/mask_round.png">$INFO[MusicPlayer.Cover]</texture></control>' % box(x + 8, 48, 48, 48)
+	if whole:  # by itself, as it is without the focus but for its colour: over it, while its controls are open under it (build_now_playing.py mini())
+		return image(x, 40, w, 64, 'lumen/pill.png', 'FF4A4A52', border=32) + cover + said(INK, DIM, 'false')
 	starts = '<control type="group"><visible>%s + !%s</visible>' % (home.PLAYS, home.SEARCH) + ''.join(not_in_lite(n) for n in ('L_HomeClock', 'L_HomeClockBack', 'L_TabFades'))
 	# Under: below the tabs' light, which glides over it to its place here, or on to the settings icon (build_home.py marks)
 	return ('<include name="L_MusicPillUnder">' + starts + image(x, 40, w, 64, 'lumen/pill.png', 'CC2B2B30', border=32) + '</control></include>\n<include name="L_MusicPill">' + starts +
 		'<control type="group">%s%s</control>' % (home.rests(home.PLAYING), image(x, 40, w, 64, 'lumen/pill.png', 'lumen_focus', border=32)) +
-		image(x + 8, 48, 48, 48, 'lumen/white.png', 'FF3A3A42', mask='mask_round.png') + '<control type="image">%s<aspectratio scalediffuse="false">scale</aspectratio><texture background="true" diffuse="lumen/mask_round.png">$INFO[MusicPlayer.Cover]</texture></control>' % box(x + 8, 48, 48, 48) +
+		cover +
 		said(INK, DIM, on) + said(DARK, 'B3141418', '!' + on) +
 		'<control type="button" id="9011">%s<label /><texturefocus /><texturenofocus /><onclick>SetProperty(lumen.np.from,pill,home)</onclick><onclick>ActivateWindow(visualisation)</onclick>%s<onleft>9007</onleft><onright>9010</onright><onback>9007</onback>%s</control></control></include>' % (
 			box(x, 40, w, 64), home.leaves_down(home.PLAYING), ''.join('<ondown condition="%s">%s</ondown>' % (home.PAGE % page, to) for page, to in (('movies', 1100), ('tv', 1200), ('surprise', 1721), ('search', 1300), ('library', 9004), ('music', home.MUSIC_ROWS)))))
