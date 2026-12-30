@@ -398,7 +398,7 @@
 					<effect type="slide" start="0,-120" end="0,0" time="400" tween="cubic" easing="in" />
 				</animation>
 				<control type="image">
-					<left>40</left>
+					<left>416</left>
 					<top>140</top>
 					<width>1088</width>
 					<height>72</height>
@@ -406,7 +406,7 @@
 					<visible>[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]</visible>
 				</control>
 				<control type="image">
-					<left>40</left>
+					<left>524</left>
 					<top>140</top>
 					<width>872</width>
 					<height>72</height>
@@ -414,7 +414,7 @@
 					<visible>[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]</visible>
 				</control>
 				<control type="image">
-					<left>40</left>
+					<left>632</left>
 					<top>140</top>
 					<width>656</width>
 					<height>72</height>
@@ -422,7 +422,7 @@
 					<visible>[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]</visible>
 				</control>
 				<control type="image">
-					<left>40</left>
+					<left>740</left>
 					<top>140</top>
 					<width>440</width>
 					<height>72</height>
@@ -430,7 +430,7 @@
 					<visible>[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]</visible>
 				</control>
 				<control type="image">
-					<left>40</left>
+					<left>848</left>
 					<top>140</top>
 					<width>224</width>
 					<height>72</height>
@@ -438,17 +438,25 @@
 					<visible>[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]</visible>
 				</control>
 				<control type="group">
-					<left>44</left>
+					<left>420</left>
 					<top>144</top>
 					<width>216</width>
 					<height>64</height>
 					<visible>!Skin.HasSetting(lumen_no_library)</visible>
 					<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="[String.IsEqual(Window(Home).Property(lumen.lib.at),manage)] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
 					<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="[![String.IsEqual(Window(Home).Property(lumen.lib.at),manage)]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-					<animation effect="slide" start="0,0" end="216,0" time="1" condition="[String.IsEqual(Window(Home).Property(lumen.lib.at),movies) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all))]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),tv) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),sets) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]] | [!String.IsEmpty(Window(Home).Property(lumen.lib.shows))]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),downloads) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]] | [!String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.sets))]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]]]">Conditional</animation>
-					<animation effect="slide" start="0,0" end="216,0" time="1" condition="[String.IsEqual(Window(Home).Property(lumen.lib.at),tv) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),sets) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),downloads) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]]]">Conditional</animation>
-					<animation effect="slide" start="0,0" end="216,0" time="1" condition="[String.IsEqual(Window(Home).Property(lumen.lib.at),sets) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),downloads) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]]]">Conditional</animation>
-					<animation effect="slide" start="0,0" end="216,0" time="1" condition="[String.IsEqual(Window(Home).Property(lumen.lib.at),downloads) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]]]">Conditional</animation>
+					<animation effect="slide" start="0,0" end="216,0" time="1" condition="[[String.IsEqual(Window(Home).Property(lumen.lib.at),movies) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),movies)] + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all))]]] | [[String.IsEqual(Window(Home).Property(lumen.lib.at),tv) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),tv)] + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]]]] | [[String.IsEqual(Window(Home).Property(lumen.lib.at),sets) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),sets)] + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]] | [!String.IsEmpty(Window(Home).Property(lumen.lib.shows))]]] | [[String.IsEqual(Window(Home).Property(lumen.lib.at),downloads) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),downloads)] + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]] | [!String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.sets))]]]">Conditional</animation>
+					<animation effect="slide" start="0,0" end="216,0" time="1" condition="[[String.IsEqual(Window(Home).Property(lumen.lib.at),tv) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),tv)] + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]]]] | [[String.IsEqual(Window(Home).Property(lumen.lib.at),sets) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),sets)] + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))]]] | [[String.IsEqual(Window(Home).Property(lumen.lib.at),downloads) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),downloads)] + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))]]]">Conditional</animation>
+					<animation effect="slide" start="0,0" end="216,0" time="1" condition="[[String.IsEqual(Window(Home).Property(lumen.lib.at),sets) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),sets)] + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))]]] | [[String.IsEqual(Window(Home).Property(lumen.lib.at),downloads) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),downloads)] + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))]]]">Conditional</animation>
+					<animation effect="slide" start="0,0" end="216,0" time="1" condition="[[String.IsEqual(Window(Home).Property(lumen.lib.at),downloads) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),downloads)] + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))]]]">Conditional</animation>
+					<animation effect="slide" start="0,0" end="432,0" time="1" tween="cubic" easing="out" reversible="false" condition="[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]">Conditional</animation>
+					<animation effect="slide" start="432,0" end="0,0" time="1" tween="cubic" easing="out" reversible="false" condition="![[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]]">Conditional</animation>
+					<animation effect="slide" start="0,0" end="324,0" time="1" tween="cubic" easing="out" reversible="false" condition="[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]">Conditional</animation>
+					<animation effect="slide" start="324,0" end="0,0" time="1" tween="cubic" easing="out" reversible="false" condition="![[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]]">Conditional</animation>
+					<animation effect="slide" start="0,0" end="216,0" time="1" tween="cubic" easing="out" reversible="false" condition="[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]">Conditional</animation>
+					<animation effect="slide" start="216,0" end="0,0" time="1" tween="cubic" easing="out" reversible="false" condition="![[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]]">Conditional</animation>
+					<animation effect="slide" start="0,0" end="108,0" time="1" tween="cubic" easing="out" reversible="false" condition="[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]">Conditional</animation>
+					<animation effect="slide" start="108,0" end="0,0" time="1" tween="cubic" easing="out" reversible="false" condition="![[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]]">Conditional</animation>
 					<control type="image">
 						<left>0</left>
 						<top>0</top>
@@ -469,11 +477,12 @@
 					</control>
 				</control>
 				<control type="grouplist">
-					<left>44</left>
+					<left>420</left>
 					<top>144</top>
 					<width>1080</width>
 					<height>64</height>
 					<orientation>horizontal</orientation>
+					<align>center</align>
 					<itemgap>0</itemgap>
 					<control type="group">
 						<width>216</width>
@@ -771,69 +780,95 @@
 						</control>
 					</control>
 				</control>
-				<control type="grouplist">
-					<left>1128</left>
-					<top>144</top>
-					<width>736</width>
-					<height>64</height>
-					<orientation>horizontal</orientation>
-					<align>right</align>
-					<itemgap>8</itemgap>
-					<visible>!String.IsEqual(Window(Home).Property(lumen.lib.at),downloads)</visible>
-					<control type="button">
-						<width min="140" max="240">auto</width>
+				<control type="group">
+					<visible>$EXP[L_LibraryButtons]</visible>
+					<control type="grouplist">
+						<left>44</left>
+						<top>226</top>
+						<width>960</width>
 						<height>64</height>
-						<font>L_MenuFocus</font>
-						<textcolor>lumen_text</textcolor>
-						<focusedcolor>lumen_focus_text</focusedcolor>
-						<disabledcolor>lumen_disabled</disabledcolor>
-						<align>center</align>
-						<aligny>center</aligny>
-						<textoffsetx>21</textoffsetx>
-						<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
-						<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
-						<label>$VAR[L_LibraryOrder]</label>
-						<visible>[String.IsEqual(Window(Home).Property(lumen.lib.at),all) | String.IsEqual(Window(Home).Property(lumen.lib.at),movies) + !String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEqual(Window(Home).Property(lumen.lib.at),tv)]</visible>
+						<orientation>horizontal</orientation>
+						<itemgap>8</itemgap>
+						<control type="button">
+							<width min="140" max="240">auto</width>
+							<height>64</height>
+							<font>L_MenuFocus</font>
+							<textcolor>lumen_text</textcolor>
+							<focusedcolor>lumen_focus_text</focusedcolor>
+							<disabledcolor>lumen_disabled</disabledcolor>
+							<align>center</align>
+							<aligny>center</aligny>
+							<textoffsetx>21</textoffsetx>
+							<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+							<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
+							<label>$VAR[L_LibraryOrder]</label>
+						</control>
+						<control type="button">
+							<width min="140" max="278">auto</width>
+							<height>64</height>
+							<font>L_MenuFocus</font>
+							<textcolor>lumen_text</textcolor>
+							<focusedcolor>lumen_focus_text</focusedcolor>
+							<disabledcolor>lumen_disabled</disabledcolor>
+							<align>center</align>
+							<aligny>center</aligny>
+							<textoffsetx>21</textoffsetx>
+							<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+							<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
+							<label>$VAR[L_LibraryFilter]</label>
+						</control>
+						<control type="button">
+							<width min="140" max="300">auto</width>
+							<height>64</height>
+							<font>L_MenuFocus</font>
+							<textcolor>lumen_text</textcolor>
+							<focusedcolor>lumen_focus_text</focusedcolor>
+							<disabledcolor>lumen_disabled</disabledcolor>
+							<align>center</align>
+							<aligny>center</aligny>
+							<textoffsetx>21</textoffsetx>
+							<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+							<texturenofocus border="32" colordiffuse="$VAR[L_LibraryManageLit]">lumen/pill.png</texturenofocus>
+							<label>$VAR[L_LibraryManage]</label>
+						</control>
 					</control>
-					<control type="button">
-						<width min="140" max="278">auto</width>
+				</control>
+				<control type="group">
+					<visible>!$EXP[L_LibraryButtons]</visible>
+					<control type="grouplist">
+						<left>44</left>
+						<top>226</top>
+						<width>960</width>
 						<height>64</height>
-						<font>L_MenuFocus</font>
-						<textcolor>lumen_text</textcolor>
-						<focusedcolor>lumen_focus_text</focusedcolor>
-						<disabledcolor>lumen_disabled</disabledcolor>
-						<align>center</align>
-						<aligny>center</aligny>
-						<textoffsetx>21</textoffsetx>
-						<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
-						<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
-						<label>$VAR[L_LibraryFilter]</label>
-						<visible>[String.IsEqual(Window(Home).Property(lumen.lib.at),all) | String.IsEqual(Window(Home).Property(lumen.lib.at),movies) + !String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEqual(Window(Home).Property(lumen.lib.at),tv)]</visible>
-					</control>
-					<control type="button">
-						<width min="140" max="300">auto</width>
-						<height>64</height>
-						<font>L_MenuFocus</font>
-						<textcolor>lumen_text</textcolor>
-						<focusedcolor>lumen_focus_text</focusedcolor>
-						<disabledcolor>lumen_disabled</disabledcolor>
-						<align>center</align>
-						<aligny>center</aligny>
-						<textoffsetx>21</textoffsetx>
-						<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
-						<texturenofocus border="32" colordiffuse="$VAR[L_LibraryManageLit]">lumen/pill.png</texturenofocus>
-						<label>$VAR[L_LibraryManage]</label>
+						<orientation>horizontal</orientation>
+						<itemgap>8</itemgap>
+						<control type="button">
+							<width min="140" max="300">auto</width>
+							<height>64</height>
+							<font>L_MenuFocus</font>
+							<textcolor>lumen_text</textcolor>
+							<focusedcolor>lumen_focus_text</focusedcolor>
+							<disabledcolor>lumen_disabled</disabledcolor>
+							<align>center</align>
+							<aligny>center</aligny>
+							<textoffsetx>21</textoffsetx>
+							<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+							<texturenofocus border="32" colordiffuse="$VAR[L_LibraryManageLit]">lumen/pill.png</texturenofocus>
+							<label>$VAR[L_LibraryManage]</label>
+						</control>
 					</control>
 				</control>
 				<control type="grouplist">
-					<left>40</left>
+					<left>670</left>
 					<top>236</top>
-					<width>1824</width>
+					<width>1194</width>
 					<height>44</height>
+					<align>right</align>
 					<orientation>horizontal</orientation>
 					<itemgap>22</itemgap>
+					<visible>!!String.IsEmpty(Window(Home).Property(lumen.lib.unknown)) + ![[[String.IsEqual(Window(Home).Property(lumen.lib.at),all) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),all)] + !String.IsEmpty(Window(Home).Property(lumen.lib.said.all))] | [[String.IsEqual(Window(Home).Property(lumen.lib.at),movies) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),movies)] + !String.IsEmpty(Window(Home).Property(lumen.lib.said.movie))] | [[String.IsEqual(Window(Home).Property(lumen.lib.at),tv) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),tv)] + !String.IsEmpty(Window(Home).Property(lumen.lib.said.tv))]]</visible>
 					<control type="label">
-						<width max="800">auto</width>
+						<width max="500">auto</width>
 						<height>44</height>
 						<font>L_Header</font>
 						<textcolor>FFFFFFFF</textcolor>
@@ -841,7 +876,59 @@
 						<label>$INFO[Window(Home).Property(lumen.trip.chosen)]</label>
 					</control>
 					<control type="label">
-						<width max="1000">auto</width>
+						<width max="672">auto</width>
+						<height>48</height>
+						<font>L_Meta</font>
+						<textcolor>B3FFFFFF</textcolor>
+						<aligny>center</aligny>
+						<label>$INFO[Window(Home).Property(lumen.trip.facts)]</label>
+					</control>
+				</control>
+				<control type="grouplist">
+					<left>800</left>
+					<top>236</top>
+					<width>1064</width>
+					<height>44</height>
+					<align>right</align>
+					<orientation>horizontal</orientation>
+					<itemgap>22</itemgap>
+					<visible>!!String.IsEmpty(Window(Home).Property(lumen.lib.unknown)) + [[[String.IsEqual(Window(Home).Property(lumen.lib.at),all) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),all)] + !String.IsEmpty(Window(Home).Property(lumen.lib.said.all))] | [[String.IsEqual(Window(Home).Property(lumen.lib.at),movies) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),movies)] + !String.IsEmpty(Window(Home).Property(lumen.lib.said.movie))] | [[String.IsEqual(Window(Home).Property(lumen.lib.at),tv) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),tv)] + !String.IsEmpty(Window(Home).Property(lumen.lib.said.tv))]]</visible>
+					<control type="label">
+						<width max="420">auto</width>
+						<height>44</height>
+						<font>L_Header</font>
+						<textcolor>FFFFFFFF</textcolor>
+						<aligny>center</aligny>
+						<label>$INFO[Window(Home).Property(lumen.trip.chosen)]</label>
+					</control>
+					<control type="label">
+						<width max="620">auto</width>
+						<height>48</height>
+						<font>L_Meta</font>
+						<textcolor>B3FFFFFF</textcolor>
+						<aligny>center</aligny>
+						<label>$INFO[Window(Home).Property(lumen.trip.facts)]</label>
+					</control>
+				</control>
+				<control type="grouplist">
+					<left>900</left>
+					<top>236</top>
+					<width>964</width>
+					<height>44</height>
+					<align>right</align>
+					<orientation>horizontal</orientation>
+					<itemgap>22</itemgap>
+					<visible>!String.IsEmpty(Window(Home).Property(lumen.lib.unknown))</visible>
+					<control type="label">
+						<width max="400">auto</width>
+						<height>44</height>
+						<font>L_Header</font>
+						<textcolor>FFFFFFFF</textcolor>
+						<aligny>center</aligny>
+						<label>$INFO[Window(Home).Property(lumen.trip.chosen)]</label>
+					</control>
+					<control type="label">
+						<width max="540">auto</width>
 						<height>48</height>
 						<font>L_Meta</font>
 						<textcolor>B3FFFFFF</textcolor>
@@ -857,9 +944,9 @@
 				</animation>
 				<control type="label">
 					<left>1844</left>
-					<top>294</top>
+					<top>318</top>
 					<width>44</width>
-					<height>774</height>
+					<height>750</height>
 					<font>L_Small</font>
 					<textcolor>80FFFFFF</textcolor>
 					<align>center</align>
@@ -870,9 +957,9 @@
 				</control>
 				<control type="label">
 					<left>1844</left>
-					<top>294</top>
+					<top>318</top>
 					<width>44</width>
-					<height>774</height>
+					<height>750</height>
 					<font>L_Small</font>
 					<textcolor>80FFFFFF</textcolor>
 					<align>center</align>
@@ -883,9 +970,9 @@
 				</control>
 				<control type="label">
 					<left>1844</left>
-					<top>294</top>
+					<top>318</top>
 					<width>44</width>
-					<height>774</height>
+					<height>750</height>
 					<font>L_Small</font>
 					<textcolor>80FFFFFF</textcolor>
 					<align>center</align>
@@ -896,9 +983,9 @@
 				</control>
 				<control type="label">
 					<left>1844</left>
-					<top>294</top>
+					<top>318</top>
 					<width>44</width>
-					<height>774</height>
+					<height>750</height>
 					<font>L_Small</font>
 					<textcolor>80FFFFFF</textcolor>
 					<align>center</align>
@@ -914,7 +1001,7 @@
 				</animation>
 				<control type="group">
 					<left>20</left>
-					<top>282</top>
+					<top>306</top>
 					<control type="group">
 						<left>0</left>
 						<top>0</top>
@@ -994,7 +1081,7 @@
 				</control>
 				<control type="group">
 					<left>282</left>
-					<top>282</top>
+					<top>306</top>
 					<control type="group">
 						<left>0</left>
 						<top>0</top>
@@ -1074,7 +1161,7 @@
 				</control>
 				<control type="group">
 					<left>544</left>
-					<top>282</top>
+					<top>306</top>
 					<control type="group">
 						<left>0</left>
 						<top>0</top>
@@ -1154,7 +1241,7 @@
 				</control>
 				<control type="group">
 					<left>806</left>
-					<top>282</top>
+					<top>306</top>
 					<control type="group">
 						<left>0</left>
 						<top>0</top>
@@ -1234,7 +1321,7 @@
 				</control>
 				<control type="group">
 					<left>1068</left>
-					<top>282</top>
+					<top>306</top>
 					<control type="group">
 						<left>0</left>
 						<top>0</top>
@@ -1314,7 +1401,7 @@
 				</control>
 				<control type="group">
 					<left>1330</left>
-					<top>282</top>
+					<top>306</top>
 					<control type="group">
 						<left>0</left>
 						<top>0</top>
@@ -1394,7 +1481,7 @@
 				</control>
 				<control type="group">
 					<left>1592</left>
-					<top>282</top>
+					<top>306</top>
 					<control type="group">
 						<left>0</left>
 						<top>0</top>
@@ -1487,7 +1574,7 @@
 					<effect type="slide" start="0,-50" end="0,0" time="300" tween="cubic" easing="in" />
 				</animation>
 				<control type="image">
-					<left>40</left>
+					<left>416</left>
 					<top>140</top>
 					<width>1088</width>
 					<height>72</height>
@@ -1495,7 +1582,7 @@
 					<visible>[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]</visible>
 				</control>
 				<control type="image">
-					<left>40</left>
+					<left>524</left>
 					<top>140</top>
 					<width>872</width>
 					<height>72</height>
@@ -1503,7 +1590,7 @@
 					<visible>[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]</visible>
 				</control>
 				<control type="image">
-					<left>40</left>
+					<left>632</left>
 					<top>140</top>
 					<width>656</width>
 					<height>72</height>
@@ -1511,7 +1598,7 @@
 					<visible>[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]</visible>
 				</control>
 				<control type="image">
-					<left>40</left>
+					<left>740</left>
 					<top>140</top>
 					<width>440</width>
 					<height>72</height>
@@ -1519,7 +1606,7 @@
 					<visible>[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]</visible>
 				</control>
 				<control type="image">
-					<left>40</left>
+					<left>848</left>
 					<top>140</top>
 					<width>224</width>
 					<height>72</height>
@@ -1527,17 +1614,25 @@
 					<visible>[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]</visible>
 				</control>
 				<control type="group">
-					<left>44</left>
+					<left>420</left>
 					<top>144</top>
 					<width>216</width>
 					<height>64</height>
 					<visible>!Skin.HasSetting(lumen_no_library)</visible>
 					<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="[String.IsEqual(Window(Home).Property(lumen.lib.at),manage)] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
 					<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="[![String.IsEqual(Window(Home).Property(lumen.lib.at),manage)]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-					<animation effect="slide" start="0,0" end="216,0" time="1" condition="[String.IsEqual(Window(Home).Property(lumen.lib.at),movies) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all))]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),tv) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),sets) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]] | [!String.IsEmpty(Window(Home).Property(lumen.lib.shows))]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),downloads) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]] | [!String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.sets))]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]]]">Conditional</animation>
-					<animation effect="slide" start="0,0" end="216,0" time="1" condition="[String.IsEqual(Window(Home).Property(lumen.lib.at),tv) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),sets) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),downloads) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]]]">Conditional</animation>
-					<animation effect="slide" start="0,0" end="216,0" time="1" condition="[String.IsEqual(Window(Home).Property(lumen.lib.at),sets) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),downloads) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]]]">Conditional</animation>
-					<animation effect="slide" start="0,0" end="216,0" time="1" condition="[String.IsEqual(Window(Home).Property(lumen.lib.at),downloads) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]]]">Conditional</animation>
+					<animation effect="slide" start="0,0" end="216,0" time="1" condition="[[String.IsEqual(Window(Home).Property(lumen.lib.at),movies) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),movies)] + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all))]]] | [[String.IsEqual(Window(Home).Property(lumen.lib.at),tv) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),tv)] + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]]]] | [[String.IsEqual(Window(Home).Property(lumen.lib.at),sets) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),sets)] + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]] | [!String.IsEmpty(Window(Home).Property(lumen.lib.shows))]]] | [[String.IsEqual(Window(Home).Property(lumen.lib.at),downloads) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),downloads)] + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]] | [!String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.sets))]]]">Conditional</animation>
+					<animation effect="slide" start="0,0" end="216,0" time="1" condition="[[String.IsEqual(Window(Home).Property(lumen.lib.at),tv) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),tv)] + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]]]] | [[String.IsEqual(Window(Home).Property(lumen.lib.at),sets) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),sets)] + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))]]] | [[String.IsEqual(Window(Home).Property(lumen.lib.at),downloads) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),downloads)] + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))]]]">Conditional</animation>
+					<animation effect="slide" start="0,0" end="216,0" time="1" condition="[[String.IsEqual(Window(Home).Property(lumen.lib.at),sets) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),sets)] + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))]]] | [[String.IsEqual(Window(Home).Property(lumen.lib.at),downloads) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),downloads)] + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))]]]">Conditional</animation>
+					<animation effect="slide" start="0,0" end="216,0" time="1" condition="[[String.IsEqual(Window(Home).Property(lumen.lib.at),downloads) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),downloads)] + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))]]]">Conditional</animation>
+					<animation effect="slide" start="0,0" end="432,0" time="1" tween="cubic" easing="out" reversible="false" condition="[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]">Conditional</animation>
+					<animation effect="slide" start="432,0" end="0,0" time="1" tween="cubic" easing="out" reversible="false" condition="![[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]]">Conditional</animation>
+					<animation effect="slide" start="0,0" end="324,0" time="1" tween="cubic" easing="out" reversible="false" condition="[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]">Conditional</animation>
+					<animation effect="slide" start="324,0" end="0,0" time="1" tween="cubic" easing="out" reversible="false" condition="![[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]]">Conditional</animation>
+					<animation effect="slide" start="0,0" end="216,0" time="1" tween="cubic" easing="out" reversible="false" condition="[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]">Conditional</animation>
+					<animation effect="slide" start="216,0" end="0,0" time="1" tween="cubic" easing="out" reversible="false" condition="![[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]]">Conditional</animation>
+					<animation effect="slide" start="0,0" end="108,0" time="1" tween="cubic" easing="out" reversible="false" condition="[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]">Conditional</animation>
+					<animation effect="slide" start="108,0" end="0,0" time="1" tween="cubic" easing="out" reversible="false" condition="![[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]]">Conditional</animation>
 					<control type="image">
 						<left>0</left>
 						<top>0</top>
@@ -1558,11 +1653,12 @@
 					</control>
 				</control>
 				<control type="grouplist">
-					<left>44</left>
+					<left>420</left>
 					<top>144</top>
 					<width>1080</width>
 					<height>64</height>
 					<orientation>horizontal</orientation>
+					<align>center</align>
 					<itemgap>0</itemgap>
 					<control type="group">
 						<width>216</width>
@@ -1860,69 +1956,95 @@
 						</control>
 					</control>
 				</control>
-				<control type="grouplist">
-					<left>1128</left>
-					<top>144</top>
-					<width>736</width>
-					<height>64</height>
-					<orientation>horizontal</orientation>
-					<align>right</align>
-					<itemgap>8</itemgap>
-					<visible>!String.IsEqual(Window(Home).Property(lumen.lib.at),downloads)</visible>
-					<control type="button">
-						<width min="140" max="240">auto</width>
+				<control type="group">
+					<visible>$EXP[L_LibraryButtons]</visible>
+					<control type="grouplist">
+						<left>44</left>
+						<top>226</top>
+						<width>960</width>
 						<height>64</height>
-						<font>L_MenuFocus</font>
-						<textcolor>lumen_text</textcolor>
-						<focusedcolor>lumen_focus_text</focusedcolor>
-						<disabledcolor>lumen_disabled</disabledcolor>
-						<align>center</align>
-						<aligny>center</aligny>
-						<textoffsetx>21</textoffsetx>
-						<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
-						<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
-						<label>$VAR[L_LibraryOrder]</label>
-						<visible>[String.IsEqual(Window(Home).Property(lumen.lib.at),all) | String.IsEqual(Window(Home).Property(lumen.lib.at),movies) + !String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEqual(Window(Home).Property(lumen.lib.at),tv)]</visible>
+						<orientation>horizontal</orientation>
+						<itemgap>8</itemgap>
+						<control type="button">
+							<width min="140" max="240">auto</width>
+							<height>64</height>
+							<font>L_MenuFocus</font>
+							<textcolor>lumen_text</textcolor>
+							<focusedcolor>lumen_focus_text</focusedcolor>
+							<disabledcolor>lumen_disabled</disabledcolor>
+							<align>center</align>
+							<aligny>center</aligny>
+							<textoffsetx>21</textoffsetx>
+							<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+							<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
+							<label>$VAR[L_LibraryOrder]</label>
+						</control>
+						<control type="button">
+							<width min="140" max="278">auto</width>
+							<height>64</height>
+							<font>L_MenuFocus</font>
+							<textcolor>lumen_text</textcolor>
+							<focusedcolor>lumen_focus_text</focusedcolor>
+							<disabledcolor>lumen_disabled</disabledcolor>
+							<align>center</align>
+							<aligny>center</aligny>
+							<textoffsetx>21</textoffsetx>
+							<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+							<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
+							<label>$VAR[L_LibraryFilter]</label>
+						</control>
+						<control type="button">
+							<width min="140" max="300">auto</width>
+							<height>64</height>
+							<font>L_MenuFocus</font>
+							<textcolor>lumen_text</textcolor>
+							<focusedcolor>lumen_focus_text</focusedcolor>
+							<disabledcolor>lumen_disabled</disabledcolor>
+							<align>center</align>
+							<aligny>center</aligny>
+							<textoffsetx>21</textoffsetx>
+							<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+							<texturenofocus border="32" colordiffuse="$VAR[L_LibraryManageLit]">lumen/pill.png</texturenofocus>
+							<label>$VAR[L_LibraryManage]</label>
+						</control>
 					</control>
-					<control type="button">
-						<width min="140" max="278">auto</width>
+				</control>
+				<control type="group">
+					<visible>!$EXP[L_LibraryButtons]</visible>
+					<control type="grouplist">
+						<left>44</left>
+						<top>226</top>
+						<width>960</width>
 						<height>64</height>
-						<font>L_MenuFocus</font>
-						<textcolor>lumen_text</textcolor>
-						<focusedcolor>lumen_focus_text</focusedcolor>
-						<disabledcolor>lumen_disabled</disabledcolor>
-						<align>center</align>
-						<aligny>center</aligny>
-						<textoffsetx>21</textoffsetx>
-						<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
-						<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
-						<label>$VAR[L_LibraryFilter]</label>
-						<visible>[String.IsEqual(Window(Home).Property(lumen.lib.at),all) | String.IsEqual(Window(Home).Property(lumen.lib.at),movies) + !String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEqual(Window(Home).Property(lumen.lib.at),tv)]</visible>
-					</control>
-					<control type="button">
-						<width min="140" max="300">auto</width>
-						<height>64</height>
-						<font>L_MenuFocus</font>
-						<textcolor>lumen_text</textcolor>
-						<focusedcolor>lumen_focus_text</focusedcolor>
-						<disabledcolor>lumen_disabled</disabledcolor>
-						<align>center</align>
-						<aligny>center</aligny>
-						<textoffsetx>21</textoffsetx>
-						<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
-						<texturenofocus border="32" colordiffuse="$VAR[L_LibraryManageLit]">lumen/pill.png</texturenofocus>
-						<label>$VAR[L_LibraryManage]</label>
+						<orientation>horizontal</orientation>
+						<itemgap>8</itemgap>
+						<control type="button">
+							<width min="140" max="300">auto</width>
+							<height>64</height>
+							<font>L_MenuFocus</font>
+							<textcolor>lumen_text</textcolor>
+							<focusedcolor>lumen_focus_text</focusedcolor>
+							<disabledcolor>lumen_disabled</disabledcolor>
+							<align>center</align>
+							<aligny>center</aligny>
+							<textoffsetx>21</textoffsetx>
+							<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+							<texturenofocus border="32" colordiffuse="$VAR[L_LibraryManageLit]">lumen/pill.png</texturenofocus>
+							<label>$VAR[L_LibraryManage]</label>
+						</control>
 					</control>
 				</control>
 				<control type="grouplist">
-					<left>40</left>
+					<left>670</left>
 					<top>236</top>
-					<width>1824</width>
+					<width>1194</width>
 					<height>44</height>
+					<align>right</align>
 					<orientation>horizontal</orientation>
 					<itemgap>22</itemgap>
+					<visible>!!String.IsEmpty(Window(Home).Property(lumen.lib.unknown)) + ![[[String.IsEqual(Window(Home).Property(lumen.lib.at),all) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),all)] + !String.IsEmpty(Window(Home).Property(lumen.lib.said.all))] | [[String.IsEqual(Window(Home).Property(lumen.lib.at),movies) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),movies)] + !String.IsEmpty(Window(Home).Property(lumen.lib.said.movie))] | [[String.IsEqual(Window(Home).Property(lumen.lib.at),tv) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),tv)] + !String.IsEmpty(Window(Home).Property(lumen.lib.said.tv))]]</visible>
 					<control type="label">
-						<width max="800">auto</width>
+						<width max="500">auto</width>
 						<height>44</height>
 						<font>L_Header</font>
 						<textcolor>FFFFFFFF</textcolor>
@@ -1930,7 +2052,59 @@
 						<label>$INFO[Window(Home).Property(lumen.trip.chosen)]</label>
 					</control>
 					<control type="label">
-						<width max="1000">auto</width>
+						<width max="672">auto</width>
+						<height>48</height>
+						<font>L_Meta</font>
+						<textcolor>B3FFFFFF</textcolor>
+						<aligny>center</aligny>
+						<label>$INFO[Window(Home).Property(lumen.trip.facts)]</label>
+					</control>
+				</control>
+				<control type="grouplist">
+					<left>800</left>
+					<top>236</top>
+					<width>1064</width>
+					<height>44</height>
+					<align>right</align>
+					<orientation>horizontal</orientation>
+					<itemgap>22</itemgap>
+					<visible>!!String.IsEmpty(Window(Home).Property(lumen.lib.unknown)) + [[[String.IsEqual(Window(Home).Property(lumen.lib.at),all) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),all)] + !String.IsEmpty(Window(Home).Property(lumen.lib.said.all))] | [[String.IsEqual(Window(Home).Property(lumen.lib.at),movies) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),movies)] + !String.IsEmpty(Window(Home).Property(lumen.lib.said.movie))] | [[String.IsEqual(Window(Home).Property(lumen.lib.at),tv) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),tv)] + !String.IsEmpty(Window(Home).Property(lumen.lib.said.tv))]]</visible>
+					<control type="label">
+						<width max="420">auto</width>
+						<height>44</height>
+						<font>L_Header</font>
+						<textcolor>FFFFFFFF</textcolor>
+						<aligny>center</aligny>
+						<label>$INFO[Window(Home).Property(lumen.trip.chosen)]</label>
+					</control>
+					<control type="label">
+						<width max="620">auto</width>
+						<height>48</height>
+						<font>L_Meta</font>
+						<textcolor>B3FFFFFF</textcolor>
+						<aligny>center</aligny>
+						<label>$INFO[Window(Home).Property(lumen.trip.facts)]</label>
+					</control>
+				</control>
+				<control type="grouplist">
+					<left>900</left>
+					<top>236</top>
+					<width>964</width>
+					<height>44</height>
+					<align>right</align>
+					<orientation>horizontal</orientation>
+					<itemgap>22</itemgap>
+					<visible>!String.IsEmpty(Window(Home).Property(lumen.lib.unknown))</visible>
+					<control type="label">
+						<width max="400">auto</width>
+						<height>44</height>
+						<font>L_Header</font>
+						<textcolor>FFFFFFFF</textcolor>
+						<aligny>center</aligny>
+						<label>$INFO[Window(Home).Property(lumen.trip.chosen)]</label>
+					</control>
+					<control type="label">
+						<width max="540">auto</width>
 						<height>48</height>
 						<font>L_Meta</font>
 						<textcolor>B3FFFFFF</textcolor>
@@ -1946,9 +2120,9 @@
 				</animation>
 				<control type="label">
 					<left>1844</left>
-					<top>294</top>
+					<top>318</top>
 					<width>44</width>
-					<height>774</height>
+					<height>750</height>
 					<font>L_Small</font>
 					<textcolor>80FFFFFF</textcolor>
 					<align>center</align>
@@ -1959,9 +2133,9 @@
 				</control>
 				<control type="label">
 					<left>1844</left>
-					<top>294</top>
+					<top>318</top>
 					<width>44</width>
-					<height>774</height>
+					<height>750</height>
 					<font>L_Small</font>
 					<textcolor>80FFFFFF</textcolor>
 					<align>center</align>
@@ -1972,9 +2146,9 @@
 				</control>
 				<control type="label">
 					<left>1844</left>
-					<top>294</top>
+					<top>318</top>
 					<width>44</width>
-					<height>774</height>
+					<height>750</height>
 					<font>L_Small</font>
 					<textcolor>80FFFFFF</textcolor>
 					<align>center</align>
@@ -1985,9 +2159,9 @@
 				</control>
 				<control type="label">
 					<left>1844</left>
-					<top>294</top>
+					<top>318</top>
 					<width>44</width>
-					<height>774</height>
+					<height>750</height>
 					<font>L_Small</font>
 					<textcolor>80FFFFFF</textcolor>
 					<align>center</align>
@@ -1999,7 +2173,7 @@
 			</control>
 			<control type="group">
 				<left>20</left>
-				<top>282</top>
+				<top>306</top>
 				<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.col),1)">
 					<effect type="fade" start="0" end="100" time="140" delay="160" />
 					<effect type="slide" start="-66,0" end="0,0" time="300" tween="cubic" easing="in" />
@@ -2115,7 +2289,7 @@
 			</control>
 			<control type="group">
 				<left>282</left>
-				<top>282</top>
+				<top>306</top>
 				<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.col),0)">
 					<effect type="fade" start="0" end="100" time="140" delay="160" />
 					<effect type="slide" start="66,0" end="0,0" time="300" tween="cubic" easing="in" />
@@ -2230,7 +2404,7 @@
 			</control>
 			<control type="group">
 				<left>544</left>
-				<top>282</top>
+				<top>306</top>
 				<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.col),0)">
 					<effect type="fade" start="100" end="100" time="312" />
 					<effect type="fade" start="0" end="100" time="140" delay="160" />
@@ -2345,7 +2519,7 @@
 			</control>
 			<control type="group">
 				<left>806</left>
-				<top>282</top>
+				<top>306</top>
 				<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.col),0)">
 					<effect type="fade" start="100" end="100" time="324" />
 					<effect type="fade" start="0" end="100" time="140" delay="160" />
@@ -2460,7 +2634,7 @@
 			</control>
 			<control type="group">
 				<left>1068</left>
-				<top>282</top>
+				<top>306</top>
 				<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.col),0)">
 					<effect type="fade" start="100" end="100" time="336" />
 					<effect type="fade" start="0" end="100" time="140" delay="160" />
@@ -2575,7 +2749,7 @@
 			</control>
 			<control type="group">
 				<left>1330</left>
-				<top>282</top>
+				<top>306</top>
 				<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.col),0)">
 					<effect type="fade" start="100" end="100" time="348" />
 					<effect type="fade" start="0" end="100" time="140" delay="160" />
@@ -2690,7 +2864,7 @@
 			</control>
 			<control type="group">
 				<left>1592</left>
-				<top>282</top>
+				<top>306</top>
 				<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.col),0)">
 					<effect type="fade" start="100" end="100" time="360" />
 					<effect type="fade" start="0" end="100" time="140" delay="160" />
@@ -2814,7 +2988,7 @@
 			<control type="group">
 				<visible>String.IsEqual(Window(Home).Property(lumen.trip.at),0)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.at),0)">
-					<effect type="slide" start="0,0" end="0,-288" time="380" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="0,-264" time="380" tween="cubic" easing="in" />
 				</animation>
 				<include content="L_WallOut">
 					<param name="c" value="0" />
@@ -2823,7 +2997,7 @@
 			<control type="group">
 				<visible>String.IsEqual(Window(Home).Property(lumen.trip.at),1)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.at),1)">
-					<effect type="slide" start="0,0" end="262,-288" time="380" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="262,-264" time="380" tween="cubic" easing="in" />
 				</animation>
 				<include content="L_WallOut">
 					<param name="c" value="1" />
@@ -2832,7 +3006,7 @@
 			<control type="group">
 				<visible>String.IsEqual(Window(Home).Property(lumen.trip.at),2)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.at),2)">
-					<effect type="slide" start="0,0" end="524,-288" time="380" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="524,-264" time="380" tween="cubic" easing="in" />
 				</animation>
 				<include content="L_WallOut">
 					<param name="c" value="2" />
@@ -2841,7 +3015,7 @@
 			<control type="group">
 				<visible>String.IsEqual(Window(Home).Property(lumen.trip.at),3)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.at),3)">
-					<effect type="slide" start="0,0" end="786,-288" time="380" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="786,-264" time="380" tween="cubic" easing="in" />
 				</animation>
 				<include content="L_WallOut">
 					<param name="c" value="3" />
@@ -2850,7 +3024,7 @@
 			<control type="group">
 				<visible>String.IsEqual(Window(Home).Property(lumen.trip.at),4)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.at),4)">
-					<effect type="slide" start="0,0" end="1048,-288" time="380" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="1048,-264" time="380" tween="cubic" easing="in" />
 				</animation>
 				<include content="L_WallOut">
 					<param name="c" value="4" />
@@ -2859,7 +3033,7 @@
 			<control type="group">
 				<visible>String.IsEqual(Window(Home).Property(lumen.trip.at),5)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.at),5)">
-					<effect type="slide" start="0,0" end="1310,-288" time="380" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="1310,-264" time="380" tween="cubic" easing="in" />
 				</animation>
 				<include content="L_WallOut">
 					<param name="c" value="5" />
@@ -2868,7 +3042,7 @@
 			<control type="group">
 				<visible>String.IsEqual(Window(Home).Property(lumen.trip.at),6)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.at),6)">
-					<effect type="slide" start="0,0" end="1572,-288" time="380" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="1572,-264" time="380" tween="cubic" easing="in" />
 				</animation>
 				<include content="L_WallOut">
 					<param name="c" value="6" />
@@ -2877,7 +3051,7 @@
 			<control type="group">
 				<visible>String.IsEqual(Window(Home).Property(lumen.trip.at),7)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.at),7)">
-					<effect type="slide" start="0,0" end="0,84" time="380" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="0,108" time="380" tween="cubic" easing="in" />
 				</animation>
 				<include content="L_WallOut">
 					<param name="c" value="7" />
@@ -2886,7 +3060,7 @@
 			<control type="group">
 				<visible>String.IsEqual(Window(Home).Property(lumen.trip.at),8)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.at),8)">
-					<effect type="slide" start="0,0" end="262,84" time="380" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="262,108" time="380" tween="cubic" easing="in" />
 				</animation>
 				<include content="L_WallOut">
 					<param name="c" value="8" />
@@ -2895,7 +3069,7 @@
 			<control type="group">
 				<visible>String.IsEqual(Window(Home).Property(lumen.trip.at),9)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.at),9)">
-					<effect type="slide" start="0,0" end="524,84" time="380" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="524,108" time="380" tween="cubic" easing="in" />
 				</animation>
 				<include content="L_WallOut">
 					<param name="c" value="9" />
@@ -2904,7 +3078,7 @@
 			<control type="group">
 				<visible>String.IsEqual(Window(Home).Property(lumen.trip.at),10)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.at),10)">
-					<effect type="slide" start="0,0" end="786,84" time="380" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="786,108" time="380" tween="cubic" easing="in" />
 				</animation>
 				<include content="L_WallOut">
 					<param name="c" value="10" />
@@ -2913,7 +3087,7 @@
 			<control type="group">
 				<visible>String.IsEqual(Window(Home).Property(lumen.trip.at),11)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.at),11)">
-					<effect type="slide" start="0,0" end="1048,84" time="380" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="1048,108" time="380" tween="cubic" easing="in" />
 				</animation>
 				<include content="L_WallOut">
 					<param name="c" value="11" />
@@ -2922,7 +3096,7 @@
 			<control type="group">
 				<visible>String.IsEqual(Window(Home).Property(lumen.trip.at),12)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.at),12)">
-					<effect type="slide" start="0,0" end="1310,84" time="380" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="1310,108" time="380" tween="cubic" easing="in" />
 				</animation>
 				<include content="L_WallOut">
 					<param name="c" value="12" />
@@ -2931,7 +3105,7 @@
 			<control type="group">
 				<visible>String.IsEqual(Window(Home).Property(lumen.trip.at),13)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.at),13)">
-					<effect type="slide" start="0,0" end="1572,84" time="380" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="1572,108" time="380" tween="cubic" easing="in" />
 				</animation>
 				<include content="L_WallOut">
 					<param name="c" value="13" />
@@ -2940,7 +3114,7 @@
 			<control type="group">
 				<visible>String.IsEqual(Window(Home).Property(lumen.trip.at),14)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.at),14)">
-					<effect type="slide" start="0,0" end="0,456" time="380" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="0,480" time="380" tween="cubic" easing="in" />
 				</animation>
 				<include content="L_WallOut">
 					<param name="c" value="14" />
@@ -2949,7 +3123,7 @@
 			<control type="group">
 				<visible>String.IsEqual(Window(Home).Property(lumen.trip.at),15)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.at),15)">
-					<effect type="slide" start="0,0" end="262,456" time="380" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="262,480" time="380" tween="cubic" easing="in" />
 				</animation>
 				<include content="L_WallOut">
 					<param name="c" value="15" />
@@ -2958,7 +3132,7 @@
 			<control type="group">
 				<visible>String.IsEqual(Window(Home).Property(lumen.trip.at),16)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.at),16)">
-					<effect type="slide" start="0,0" end="524,456" time="380" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="524,480" time="380" tween="cubic" easing="in" />
 				</animation>
 				<include content="L_WallOut">
 					<param name="c" value="16" />
@@ -2967,7 +3141,7 @@
 			<control type="group">
 				<visible>String.IsEqual(Window(Home).Property(lumen.trip.at),17)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.at),17)">
-					<effect type="slide" start="0,0" end="786,456" time="380" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="786,480" time="380" tween="cubic" easing="in" />
 				</animation>
 				<include content="L_WallOut">
 					<param name="c" value="17" />
@@ -2976,7 +3150,7 @@
 			<control type="group">
 				<visible>String.IsEqual(Window(Home).Property(lumen.trip.at),18)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.at),18)">
-					<effect type="slide" start="0,0" end="1048,456" time="380" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="1048,480" time="380" tween="cubic" easing="in" />
 				</animation>
 				<include content="L_WallOut">
 					<param name="c" value="18" />
@@ -2985,7 +3159,7 @@
 			<control type="group">
 				<visible>String.IsEqual(Window(Home).Property(lumen.trip.at),19)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.at),19)">
-					<effect type="slide" start="0,0" end="1310,456" time="380" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="1310,480" time="380" tween="cubic" easing="in" />
 				</animation>
 				<include content="L_WallOut">
 					<param name="c" value="19" />
@@ -2994,7 +3168,7 @@
 			<control type="group">
 				<visible>String.IsEqual(Window(Home).Property(lumen.trip.at),20)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.at),20)">
-					<effect type="slide" start="0,0" end="1572,456" time="380" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="1572,480" time="380" tween="cubic" easing="in" />
 				</animation>
 				<include content="L_WallOut">
 					<param name="c" value="20" />
@@ -3284,7 +3458,7 @@
 			</animation>
 			<control type="group">
 				<left>20</left>
-				<top>282</top>
+				<top>306</top>
 				<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Column(1)">
 					<effect type="fade" start="100" end="100" time="314" />
 					<effect type="fade" start="100" end="0" time="160" delay="110" />
@@ -3330,7 +3504,7 @@
 					</animation>
 					<control type="group">
 						<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Position(0)">
-							<effect type="slide" start="0,0" end="0,288" time="380" tween="cubic" easing="in" />
+							<effect type="slide" start="0,0" end="0,264" time="380" tween="cubic" easing="in" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripClosing] + Container.Position(0)">
 							<effect type="zoom" start="100" end="105" time="280" center="130,185" tween="cubic" easing="in" />
@@ -3361,7 +3535,7 @@
 					</animation>
 					<control type="group">
 						<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Position(7)">
-							<effect type="slide" start="0,0" end="0,-84" time="380" tween="cubic" easing="in" />
+							<effect type="slide" start="0,0" end="0,-108" time="380" tween="cubic" easing="in" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripClosing] + Container.Position(7)">
 							<effect type="zoom" start="100" end="105" time="280" center="130,185" tween="cubic" easing="in" />
@@ -3392,7 +3566,7 @@
 					</animation>
 					<control type="group">
 						<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Position(14)">
-							<effect type="slide" start="0,0" end="0,-456" time="380" tween="cubic" easing="in" />
+							<effect type="slide" start="0,0" end="0,-480" time="380" tween="cubic" easing="in" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripClosing] + Container.Position(14)">
 							<effect type="zoom" start="100" end="105" time="280" center="130,185" tween="cubic" easing="in" />
@@ -3440,7 +3614,7 @@
 			</control>
 			<control type="group">
 				<left>282</left>
-				<top>282</top>
+				<top>306</top>
 				<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Column(0)">
 					<effect type="fade" start="100" end="100" time="314" />
 					<effect type="fade" start="100" end="0" time="160" delay="110" />
@@ -3486,7 +3660,7 @@
 					</animation>
 					<control type="group">
 						<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Position(1)">
-							<effect type="slide" start="0,0" end="-262,288" time="380" tween="cubic" easing="in" />
+							<effect type="slide" start="0,0" end="-262,264" time="380" tween="cubic" easing="in" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripClosing] + Container.Position(1)">
 							<effect type="zoom" start="100" end="105" time="280" center="130,185" tween="cubic" easing="in" />
@@ -3517,7 +3691,7 @@
 					</animation>
 					<control type="group">
 						<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Position(8)">
-							<effect type="slide" start="0,0" end="-262,-84" time="380" tween="cubic" easing="in" />
+							<effect type="slide" start="0,0" end="-262,-108" time="380" tween="cubic" easing="in" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripClosing] + Container.Position(8)">
 							<effect type="zoom" start="100" end="105" time="280" center="130,185" tween="cubic" easing="in" />
@@ -3548,7 +3722,7 @@
 					</animation>
 					<control type="group">
 						<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Position(15)">
-							<effect type="slide" start="0,0" end="-262,-456" time="380" tween="cubic" easing="in" />
+							<effect type="slide" start="0,0" end="-262,-480" time="380" tween="cubic" easing="in" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripClosing] + Container.Position(15)">
 							<effect type="zoom" start="100" end="105" time="280" center="130,185" tween="cubic" easing="in" />
@@ -3596,7 +3770,7 @@
 			</control>
 			<control type="group">
 				<left>544</left>
-				<top>282</top>
+				<top>306</top>
 				<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Column(0)">
 					<effect type="fade" start="100" end="100" time="338" />
 					<effect type="fade" start="100" end="0" time="160" delay="110" />
@@ -3642,7 +3816,7 @@
 					</animation>
 					<control type="group">
 						<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Position(2)">
-							<effect type="slide" start="0,0" end="-524,288" time="380" tween="cubic" easing="in" />
+							<effect type="slide" start="0,0" end="-524,264" time="380" tween="cubic" easing="in" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripClosing] + Container.Position(2)">
 							<effect type="zoom" start="100" end="105" time="280" center="130,185" tween="cubic" easing="in" />
@@ -3673,7 +3847,7 @@
 					</animation>
 					<control type="group">
 						<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Position(9)">
-							<effect type="slide" start="0,0" end="-524,-84" time="380" tween="cubic" easing="in" />
+							<effect type="slide" start="0,0" end="-524,-108" time="380" tween="cubic" easing="in" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripClosing] + Container.Position(9)">
 							<effect type="zoom" start="100" end="105" time="280" center="130,185" tween="cubic" easing="in" />
@@ -3704,7 +3878,7 @@
 					</animation>
 					<control type="group">
 						<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Position(16)">
-							<effect type="slide" start="0,0" end="-524,-456" time="380" tween="cubic" easing="in" />
+							<effect type="slide" start="0,0" end="-524,-480" time="380" tween="cubic" easing="in" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripClosing] + Container.Position(16)">
 							<effect type="zoom" start="100" end="105" time="280" center="130,185" tween="cubic" easing="in" />
@@ -3752,7 +3926,7 @@
 			</control>
 			<control type="group">
 				<left>806</left>
-				<top>282</top>
+				<top>306</top>
 				<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Column(0)">
 					<effect type="fade" start="100" end="100" time="362" />
 					<effect type="fade" start="100" end="0" time="160" delay="110" />
@@ -3798,7 +3972,7 @@
 					</animation>
 					<control type="group">
 						<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Position(3)">
-							<effect type="slide" start="0,0" end="-786,288" time="380" tween="cubic" easing="in" />
+							<effect type="slide" start="0,0" end="-786,264" time="380" tween="cubic" easing="in" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripClosing] + Container.Position(3)">
 							<effect type="zoom" start="100" end="105" time="280" center="130,185" tween="cubic" easing="in" />
@@ -3829,7 +4003,7 @@
 					</animation>
 					<control type="group">
 						<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Position(10)">
-							<effect type="slide" start="0,0" end="-786,-84" time="380" tween="cubic" easing="in" />
+							<effect type="slide" start="0,0" end="-786,-108" time="380" tween="cubic" easing="in" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripClosing] + Container.Position(10)">
 							<effect type="zoom" start="100" end="105" time="280" center="130,185" tween="cubic" easing="in" />
@@ -3860,7 +4034,7 @@
 					</animation>
 					<control type="group">
 						<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Position(17)">
-							<effect type="slide" start="0,0" end="-786,-456" time="380" tween="cubic" easing="in" />
+							<effect type="slide" start="0,0" end="-786,-480" time="380" tween="cubic" easing="in" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripClosing] + Container.Position(17)">
 							<effect type="zoom" start="100" end="105" time="280" center="130,185" tween="cubic" easing="in" />
@@ -3908,7 +4082,7 @@
 			</control>
 			<control type="group">
 				<left>1068</left>
-				<top>282</top>
+				<top>306</top>
 				<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Column(0)">
 					<effect type="fade" start="100" end="100" time="386" />
 					<effect type="fade" start="100" end="0" time="160" delay="110" />
@@ -3954,7 +4128,7 @@
 					</animation>
 					<control type="group">
 						<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Position(4)">
-							<effect type="slide" start="0,0" end="-1048,288" time="380" tween="cubic" easing="in" />
+							<effect type="slide" start="0,0" end="-1048,264" time="380" tween="cubic" easing="in" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripClosing] + Container.Position(4)">
 							<effect type="zoom" start="100" end="105" time="280" center="130,185" tween="cubic" easing="in" />
@@ -3985,7 +4159,7 @@
 					</animation>
 					<control type="group">
 						<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Position(11)">
-							<effect type="slide" start="0,0" end="-1048,-84" time="380" tween="cubic" easing="in" />
+							<effect type="slide" start="0,0" end="-1048,-108" time="380" tween="cubic" easing="in" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripClosing] + Container.Position(11)">
 							<effect type="zoom" start="100" end="105" time="280" center="130,185" tween="cubic" easing="in" />
@@ -4016,7 +4190,7 @@
 					</animation>
 					<control type="group">
 						<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Position(18)">
-							<effect type="slide" start="0,0" end="-1048,-456" time="380" tween="cubic" easing="in" />
+							<effect type="slide" start="0,0" end="-1048,-480" time="380" tween="cubic" easing="in" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripClosing] + Container.Position(18)">
 							<effect type="zoom" start="100" end="105" time="280" center="130,185" tween="cubic" easing="in" />
@@ -4064,7 +4238,7 @@
 			</control>
 			<control type="group">
 				<left>1330</left>
-				<top>282</top>
+				<top>306</top>
 				<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Column(0)">
 					<effect type="fade" start="100" end="100" time="410" />
 					<effect type="fade" start="100" end="0" time="160" delay="110" />
@@ -4110,7 +4284,7 @@
 					</animation>
 					<control type="group">
 						<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Position(5)">
-							<effect type="slide" start="0,0" end="-1310,288" time="380" tween="cubic" easing="in" />
+							<effect type="slide" start="0,0" end="-1310,264" time="380" tween="cubic" easing="in" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripClosing] + Container.Position(5)">
 							<effect type="zoom" start="100" end="105" time="280" center="130,185" tween="cubic" easing="in" />
@@ -4141,7 +4315,7 @@
 					</animation>
 					<control type="group">
 						<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Position(12)">
-							<effect type="slide" start="0,0" end="-1310,-84" time="380" tween="cubic" easing="in" />
+							<effect type="slide" start="0,0" end="-1310,-108" time="380" tween="cubic" easing="in" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripClosing] + Container.Position(12)">
 							<effect type="zoom" start="100" end="105" time="280" center="130,185" tween="cubic" easing="in" />
@@ -4172,7 +4346,7 @@
 					</animation>
 					<control type="group">
 						<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Position(19)">
-							<effect type="slide" start="0,0" end="-1310,-456" time="380" tween="cubic" easing="in" />
+							<effect type="slide" start="0,0" end="-1310,-480" time="380" tween="cubic" easing="in" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripClosing] + Container.Position(19)">
 							<effect type="zoom" start="100" end="105" time="280" center="130,185" tween="cubic" easing="in" />
@@ -4220,7 +4394,7 @@
 			</control>
 			<control type="group">
 				<left>1592</left>
-				<top>282</top>
+				<top>306</top>
 				<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Column(0)">
 					<effect type="fade" start="100" end="100" time="434" />
 					<effect type="fade" start="100" end="0" time="160" delay="110" />
@@ -4266,7 +4440,7 @@
 					</animation>
 					<control type="group">
 						<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Position(6)">
-							<effect type="slide" start="0,0" end="-1572,288" time="380" tween="cubic" easing="in" />
+							<effect type="slide" start="0,0" end="-1572,264" time="380" tween="cubic" easing="in" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripClosing] + Container.Position(6)">
 							<effect type="zoom" start="100" end="105" time="280" center="130,185" tween="cubic" easing="in" />
@@ -4297,7 +4471,7 @@
 					</animation>
 					<control type="group">
 						<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Position(13)">
-							<effect type="slide" start="0,0" end="-1572,-84" time="380" tween="cubic" easing="in" />
+							<effect type="slide" start="0,0" end="-1572,-108" time="380" tween="cubic" easing="in" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripClosing] + Container.Position(13)">
 							<effect type="zoom" start="100" end="105" time="280" center="130,185" tween="cubic" easing="in" />
@@ -4328,7 +4502,7 @@
 					</animation>
 					<control type="group">
 						<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Position(20)">
-							<effect type="slide" start="0,0" end="-1572,-456" time="380" tween="cubic" easing="in" />
+							<effect type="slide" start="0,0" end="-1572,-480" time="380" tween="cubic" easing="in" />
 						</animation>
 						<animation type="Conditional" condition="$EXP[L_TripClosing] + Container.Position(20)">
 							<effect type="zoom" start="100" end="105" time="280" center="130,185" tween="cubic" easing="in" />
@@ -4385,7 +4559,7 @@
 			</animation>
 			<control type="group">
 				<left>20</left>
-				<top>282</top>
+				<top>306</top>
 				<visible>Container.Position(0)</visible>
 				<control type="group">
 					<animation type="Conditional" condition="$EXP[L_TripClosing] + Container.Position(0)">
@@ -4408,7 +4582,7 @@
 			</control>
 			<control type="group">
 				<left>282</left>
-				<top>282</top>
+				<top>306</top>
 				<visible>Container.Position(1)</visible>
 				<control type="group">
 					<animation type="Conditional" condition="$EXP[L_TripClosing] + Container.Position(1)">
@@ -4431,7 +4605,7 @@
 			</control>
 			<control type="group">
 				<left>544</left>
-				<top>282</top>
+				<top>306</top>
 				<visible>Container.Position(2)</visible>
 				<control type="group">
 					<animation type="Conditional" condition="$EXP[L_TripClosing] + Container.Position(2)">
@@ -4454,7 +4628,7 @@
 			</control>
 			<control type="group">
 				<left>806</left>
-				<top>282</top>
+				<top>306</top>
 				<visible>Container.Position(3)</visible>
 				<control type="group">
 					<animation type="Conditional" condition="$EXP[L_TripClosing] + Container.Position(3)">
@@ -4477,7 +4651,7 @@
 			</control>
 			<control type="group">
 				<left>1068</left>
-				<top>282</top>
+				<top>306</top>
 				<visible>Container.Position(4)</visible>
 				<control type="group">
 					<animation type="Conditional" condition="$EXP[L_TripClosing] + Container.Position(4)">
@@ -4500,7 +4674,7 @@
 			</control>
 			<control type="group">
 				<left>1330</left>
-				<top>282</top>
+				<top>306</top>
 				<visible>Container.Position(5)</visible>
 				<control type="group">
 					<animation type="Conditional" condition="$EXP[L_TripClosing] + Container.Position(5)">
@@ -4523,7 +4697,7 @@
 			</control>
 			<control type="group">
 				<left>1592</left>
-				<top>282</top>
+				<top>306</top>
 				<visible>Container.Position(6)</visible>
 				<control type="group">
 					<animation type="Conditional" condition="$EXP[L_TripClosing] + Container.Position(6)">
@@ -4546,7 +4720,7 @@
 			</control>
 			<control type="group">
 				<left>20</left>
-				<top>654</top>
+				<top>678</top>
 				<visible>Container.Position(7)</visible>
 				<control type="group">
 					<animation type="Conditional" condition="$EXP[L_TripClosing] + Container.Position(7)">
@@ -4569,7 +4743,7 @@
 			</control>
 			<control type="group">
 				<left>282</left>
-				<top>654</top>
+				<top>678</top>
 				<visible>Container.Position(8)</visible>
 				<control type="group">
 					<animation type="Conditional" condition="$EXP[L_TripClosing] + Container.Position(8)">
@@ -4592,7 +4766,7 @@
 			</control>
 			<control type="group">
 				<left>544</left>
-				<top>654</top>
+				<top>678</top>
 				<visible>Container.Position(9)</visible>
 				<control type="group">
 					<animation type="Conditional" condition="$EXP[L_TripClosing] + Container.Position(9)">
@@ -4615,7 +4789,7 @@
 			</control>
 			<control type="group">
 				<left>806</left>
-				<top>654</top>
+				<top>678</top>
 				<visible>Container.Position(10)</visible>
 				<control type="group">
 					<animation type="Conditional" condition="$EXP[L_TripClosing] + Container.Position(10)">
@@ -4638,7 +4812,7 @@
 			</control>
 			<control type="group">
 				<left>1068</left>
-				<top>654</top>
+				<top>678</top>
 				<visible>Container.Position(11)</visible>
 				<control type="group">
 					<animation type="Conditional" condition="$EXP[L_TripClosing] + Container.Position(11)">
@@ -4661,7 +4835,7 @@
 			</control>
 			<control type="group">
 				<left>1330</left>
-				<top>654</top>
+				<top>678</top>
 				<visible>Container.Position(12)</visible>
 				<control type="group">
 					<animation type="Conditional" condition="$EXP[L_TripClosing] + Container.Position(12)">
@@ -4684,7 +4858,7 @@
 			</control>
 			<control type="group">
 				<left>1592</left>
-				<top>654</top>
+				<top>678</top>
 				<visible>Container.Position(13)</visible>
 				<control type="group">
 					<animation type="Conditional" condition="$EXP[L_TripClosing] + Container.Position(13)">
@@ -4707,7 +4881,7 @@
 			</control>
 			<control type="group">
 				<left>20</left>
-				<top>1026</top>
+				<top>1050</top>
 				<visible>Container.Position(14)</visible>
 				<control type="group">
 					<animation type="Conditional" condition="$EXP[L_TripClosing] + Container.Position(14)">
@@ -4730,7 +4904,7 @@
 			</control>
 			<control type="group">
 				<left>282</left>
-				<top>1026</top>
+				<top>1050</top>
 				<visible>Container.Position(15)</visible>
 				<control type="group">
 					<animation type="Conditional" condition="$EXP[L_TripClosing] + Container.Position(15)">
@@ -4753,7 +4927,7 @@
 			</control>
 			<control type="group">
 				<left>544</left>
-				<top>1026</top>
+				<top>1050</top>
 				<visible>Container.Position(16)</visible>
 				<control type="group">
 					<animation type="Conditional" condition="$EXP[L_TripClosing] + Container.Position(16)">
@@ -4776,7 +4950,7 @@
 			</control>
 			<control type="group">
 				<left>806</left>
-				<top>1026</top>
+				<top>1050</top>
 				<visible>Container.Position(17)</visible>
 				<control type="group">
 					<animation type="Conditional" condition="$EXP[L_TripClosing] + Container.Position(17)">
@@ -4799,7 +4973,7 @@
 			</control>
 			<control type="group">
 				<left>1068</left>
-				<top>1026</top>
+				<top>1050</top>
 				<visible>Container.Position(18)</visible>
 				<control type="group">
 					<animation type="Conditional" condition="$EXP[L_TripClosing] + Container.Position(18)">
@@ -4822,7 +4996,7 @@
 			</control>
 			<control type="group">
 				<left>1330</left>
-				<top>1026</top>
+				<top>1050</top>
 				<visible>Container.Position(19)</visible>
 				<control type="group">
 					<animation type="Conditional" condition="$EXP[L_TripClosing] + Container.Position(19)">
@@ -4845,7 +5019,7 @@
 			</control>
 			<control type="group">
 				<left>1592</left>
-				<top>1026</top>
+				<top>1050</top>
 				<visible>Container.Position(20)</visible>
 				<control type="group">
 					<animation type="Conditional" condition="$EXP[L_TripClosing] + Container.Position(20)">
@@ -4874,10 +5048,10 @@
 			</animation>
 			<control type="group">
 				<left>20</left>
-				<top>282</top>
+				<top>306</top>
 				<visible>Container.Position(0)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Position(0)">
-					<effect type="slide" start="0,0" end="0,288" time="380" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="0,264" time="380" tween="cubic" easing="in" />
 				</animation>
 				<control type="group">
 					<animation type="Conditional" condition="!Skin.HasSetting(lumen_no_zoom)">
@@ -4894,10 +5068,10 @@
 			</control>
 			<control type="group">
 				<left>282</left>
-				<top>282</top>
+				<top>306</top>
 				<visible>Container.Position(1)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Position(1)">
-					<effect type="slide" start="0,0" end="-262,288" time="380" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="-262,264" time="380" tween="cubic" easing="in" />
 				</animation>
 				<control type="group">
 					<animation type="Conditional" condition="!Skin.HasSetting(lumen_no_zoom)">
@@ -4914,10 +5088,10 @@
 			</control>
 			<control type="group">
 				<left>544</left>
-				<top>282</top>
+				<top>306</top>
 				<visible>Container.Position(2)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Position(2)">
-					<effect type="slide" start="0,0" end="-524,288" time="380" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="-524,264" time="380" tween="cubic" easing="in" />
 				</animation>
 				<control type="group">
 					<animation type="Conditional" condition="!Skin.HasSetting(lumen_no_zoom)">
@@ -4934,10 +5108,10 @@
 			</control>
 			<control type="group">
 				<left>806</left>
-				<top>282</top>
+				<top>306</top>
 				<visible>Container.Position(3)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Position(3)">
-					<effect type="slide" start="0,0" end="-786,288" time="380" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="-786,264" time="380" tween="cubic" easing="in" />
 				</animation>
 				<control type="group">
 					<animation type="Conditional" condition="!Skin.HasSetting(lumen_no_zoom)">
@@ -4954,10 +5128,10 @@
 			</control>
 			<control type="group">
 				<left>1068</left>
-				<top>282</top>
+				<top>306</top>
 				<visible>Container.Position(4)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Position(4)">
-					<effect type="slide" start="0,0" end="-1048,288" time="380" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="-1048,264" time="380" tween="cubic" easing="in" />
 				</animation>
 				<control type="group">
 					<animation type="Conditional" condition="!Skin.HasSetting(lumen_no_zoom)">
@@ -4974,10 +5148,10 @@
 			</control>
 			<control type="group">
 				<left>1330</left>
-				<top>282</top>
+				<top>306</top>
 				<visible>Container.Position(5)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Position(5)">
-					<effect type="slide" start="0,0" end="-1310,288" time="380" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="-1310,264" time="380" tween="cubic" easing="in" />
 				</animation>
 				<control type="group">
 					<animation type="Conditional" condition="!Skin.HasSetting(lumen_no_zoom)">
@@ -4994,10 +5168,10 @@
 			</control>
 			<control type="group">
 				<left>1592</left>
-				<top>282</top>
+				<top>306</top>
 				<visible>Container.Position(6)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Position(6)">
-					<effect type="slide" start="0,0" end="-1572,288" time="380" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="-1572,264" time="380" tween="cubic" easing="in" />
 				</animation>
 				<control type="group">
 					<animation type="Conditional" condition="!Skin.HasSetting(lumen_no_zoom)">
@@ -5014,10 +5188,10 @@
 			</control>
 			<control type="group">
 				<left>20</left>
-				<top>654</top>
+				<top>678</top>
 				<visible>Container.Position(7)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Position(7)">
-					<effect type="slide" start="0,0" end="0,-84" time="380" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="0,-108" time="380" tween="cubic" easing="in" />
 				</animation>
 				<control type="group">
 					<animation type="Conditional" condition="!Skin.HasSetting(lumen_no_zoom)">
@@ -5034,10 +5208,10 @@
 			</control>
 			<control type="group">
 				<left>282</left>
-				<top>654</top>
+				<top>678</top>
 				<visible>Container.Position(8)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Position(8)">
-					<effect type="slide" start="0,0" end="-262,-84" time="380" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="-262,-108" time="380" tween="cubic" easing="in" />
 				</animation>
 				<control type="group">
 					<animation type="Conditional" condition="!Skin.HasSetting(lumen_no_zoom)">
@@ -5054,10 +5228,10 @@
 			</control>
 			<control type="group">
 				<left>544</left>
-				<top>654</top>
+				<top>678</top>
 				<visible>Container.Position(9)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Position(9)">
-					<effect type="slide" start="0,0" end="-524,-84" time="380" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="-524,-108" time="380" tween="cubic" easing="in" />
 				</animation>
 				<control type="group">
 					<animation type="Conditional" condition="!Skin.HasSetting(lumen_no_zoom)">
@@ -5074,10 +5248,10 @@
 			</control>
 			<control type="group">
 				<left>806</left>
-				<top>654</top>
+				<top>678</top>
 				<visible>Container.Position(10)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Position(10)">
-					<effect type="slide" start="0,0" end="-786,-84" time="380" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="-786,-108" time="380" tween="cubic" easing="in" />
 				</animation>
 				<control type="group">
 					<animation type="Conditional" condition="!Skin.HasSetting(lumen_no_zoom)">
@@ -5094,10 +5268,10 @@
 			</control>
 			<control type="group">
 				<left>1068</left>
-				<top>654</top>
+				<top>678</top>
 				<visible>Container.Position(11)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Position(11)">
-					<effect type="slide" start="0,0" end="-1048,-84" time="380" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="-1048,-108" time="380" tween="cubic" easing="in" />
 				</animation>
 				<control type="group">
 					<animation type="Conditional" condition="!Skin.HasSetting(lumen_no_zoom)">
@@ -5114,10 +5288,10 @@
 			</control>
 			<control type="group">
 				<left>1330</left>
-				<top>654</top>
+				<top>678</top>
 				<visible>Container.Position(12)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Position(12)">
-					<effect type="slide" start="0,0" end="-1310,-84" time="380" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="-1310,-108" time="380" tween="cubic" easing="in" />
 				</animation>
 				<control type="group">
 					<animation type="Conditional" condition="!Skin.HasSetting(lumen_no_zoom)">
@@ -5134,10 +5308,10 @@
 			</control>
 			<control type="group">
 				<left>1592</left>
-				<top>654</top>
+				<top>678</top>
 				<visible>Container.Position(13)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Position(13)">
-					<effect type="slide" start="0,0" end="-1572,-84" time="380" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="-1572,-108" time="380" tween="cubic" easing="in" />
 				</animation>
 				<control type="group">
 					<animation type="Conditional" condition="!Skin.HasSetting(lumen_no_zoom)">
@@ -5154,10 +5328,10 @@
 			</control>
 			<control type="group">
 				<left>20</left>
-				<top>1026</top>
+				<top>1050</top>
 				<visible>Container.Position(14)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Position(14)">
-					<effect type="slide" start="0,0" end="0,-456" time="380" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="0,-480" time="380" tween="cubic" easing="in" />
 				</animation>
 				<control type="group">
 					<animation type="Conditional" condition="!Skin.HasSetting(lumen_no_zoom)">
@@ -5174,10 +5348,10 @@
 			</control>
 			<control type="group">
 				<left>282</left>
-				<top>1026</top>
+				<top>1050</top>
 				<visible>Container.Position(15)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Position(15)">
-					<effect type="slide" start="0,0" end="-262,-456" time="380" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="-262,-480" time="380" tween="cubic" easing="in" />
 				</animation>
 				<control type="group">
 					<animation type="Conditional" condition="!Skin.HasSetting(lumen_no_zoom)">
@@ -5194,10 +5368,10 @@
 			</control>
 			<control type="group">
 				<left>544</left>
-				<top>1026</top>
+				<top>1050</top>
 				<visible>Container.Position(16)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Position(16)">
-					<effect type="slide" start="0,0" end="-524,-456" time="380" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="-524,-480" time="380" tween="cubic" easing="in" />
 				</animation>
 				<control type="group">
 					<animation type="Conditional" condition="!Skin.HasSetting(lumen_no_zoom)">
@@ -5214,10 +5388,10 @@
 			</control>
 			<control type="group">
 				<left>806</left>
-				<top>1026</top>
+				<top>1050</top>
 				<visible>Container.Position(17)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Position(17)">
-					<effect type="slide" start="0,0" end="-786,-456" time="380" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="-786,-480" time="380" tween="cubic" easing="in" />
 				</animation>
 				<control type="group">
 					<animation type="Conditional" condition="!Skin.HasSetting(lumen_no_zoom)">
@@ -5234,10 +5408,10 @@
 			</control>
 			<control type="group">
 				<left>1068</left>
-				<top>1026</top>
+				<top>1050</top>
 				<visible>Container.Position(18)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Position(18)">
-					<effect type="slide" start="0,0" end="-1048,-456" time="380" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="-1048,-480" time="380" tween="cubic" easing="in" />
 				</animation>
 				<control type="group">
 					<animation type="Conditional" condition="!Skin.HasSetting(lumen_no_zoom)">
@@ -5254,10 +5428,10 @@
 			</control>
 			<control type="group">
 				<left>1330</left>
-				<top>1026</top>
+				<top>1050</top>
 				<visible>Container.Position(19)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Position(19)">
-					<effect type="slide" start="0,0" end="-1310,-456" time="380" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="-1310,-480" time="380" tween="cubic" easing="in" />
 				</animation>
 				<control type="group">
 					<animation type="Conditional" condition="!Skin.HasSetting(lumen_no_zoom)">
@@ -5274,10 +5448,10 @@
 			</control>
 			<control type="group">
 				<left>1592</left>
-				<top>1026</top>
+				<top>1050</top>
 				<visible>Container.Position(20)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripRolls] + Container.Position(20)">
-					<effect type="slide" start="0,0" end="-1572,-456" time="380" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="-1572,-480" time="380" tween="cubic" easing="in" />
 				</animation>
 				<control type="group">
 					<animation type="Conditional" condition="!Skin.HasSetting(lumen_no_zoom)">

@@ -267,10 +267,13 @@ def names(trip):
 			for way, ends in ((IN, ((0, 0), far)), (BACK, (far, (0, 0)))):
 				stopped.append(plays(slide(*ends), condition='%s + %s' % (way, is_('to', n))))
 		if trip.filter:
+			for when, by in lib.FEWER:  # the tabs are in the middle: with fewer of them the first one is further to the right
+				for way, ends in ((IN, ((0, 0), (by, 0))), (BACK, ((by, 0), (0, 0)))):
+					stopped.append(plays(slide(*ends), condition='%s + ![%s | %s] + [%s]' % (way, is_('to', 'filter'), is_('to', 'manage'), when)))
 			far = (trip.filter[0] - end[0], trip.filter[1] - end[1])
 			for way, ends in ((IN, ((0, 0), far)), (BACK, (far, (0, 0)))):
 				stopped.append(plays(slide(*ends), condition='%s + %s' % (way, is_('to', 'filter'))))
-			far = (1710 - end[0], trip.filter[1] - end[1])  # Manage's button, which is at the right end
+			far = (345 - end[0], trip.filter[1] - end[1])  # Manage's button, after the filter's
 			for way, ends in ((IN, ((0, 0), far)), (BACK, (far, (0, 0)))):
 				stopped.append(plays(slide(*ends), condition='%s + %s' % (way, is_('to', 'manage'))))
 		seen = '%s + %s' % (shown, when) if when else shown
@@ -323,7 +326,7 @@ def managed(trip):
 	x, y, w = trip.manage
 	sign = lambda place: (place[0] + place[2] - 28 - 64, place[1] + 28, 64, 60)
 	out, high = [], lib.CHOICE_H
-	for k in range(lib.CHOICES):
+	for k in range(min(lib.CHOICES, (1080 - y) // high)):
 		cell, moves = (x + 12, y + k * high + 16, 72, 72), []
 		for n, place in some:
 			start = sign(place)

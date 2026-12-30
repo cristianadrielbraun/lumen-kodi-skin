@@ -1699,14 +1699,15 @@ def around_wall(wall):
 		of_page = where == FROM_WALL
 		off = lambda time, by: leaves_up(where) if of_page else goes(where, time, slides('0,0', by, 300))  # to a list, to the sides
 		up = lambda *controls: control('group', off(130, '0,-50'), *controls)
-		title = lambda x, y, w, h, name, facts, when=None: control('grouplist', *box(x, y, w, h), E('orientation', 'horizontal'), E('itemgap', 22), vis(when), *[control('label', E('width', 'auto', max=str(most)), E('height', h + down), E('font', font), E('textcolor', colour), E('aligny', 'center'), E('label', '$INFO[%s]' % kept(what)))
+		title = lambda x, y, w, h, name, facts, when=None, *more: control('grouplist', *box(x, y, w, h), *more, E('orientation', 'horizontal'), E('itemgap', 22), vis(when), *[control('label', E('width', 'auto', max=str(most)), E('height', h + down), E('font', font), E('textcolor', colour), E('aligny', 'center'), E('label', '$INFO[%s]' % kept(what)))
 			for font, colour, what, most, down in (('L_Header', 'FFFFFFFF', 'chosen', name, 0), ('L_Meta', 'B3FFFFFF', 'facts', facts, 4))])
 		lined = isinstance(wall, Lines)  # the title is beside the lines
 		tabbed = wall.ids == WALLS[0].ids
 		parts_ = library.library_wall() if tabbed else library.library_columns()
 		ids = lambda *wanted: [c for c in all_controls(parts_) if c.attrs.get('id') in wanted]
 		if tabbed:
-			return [up(*written(*library.tabs(), *ids(1404)), None if lined else title(40, 236, 1824, 44, 800, 1000)), *edge(off(110, '40,0'))]
+			return [up(*written(*library.tabs(), *[control('group', vis(when), one) for when, one in zip(('$EXP[L_LibraryButtons]', '!$EXP[L_LibraryButtons]'), ids(1404, 1415))]),
+			           *([] if lined else [title(*where, *wide, when, E('align', 'right')) for where, wide, when in library.TITLE_LINES])), *edge(off(110, '40,0'))]
 		order, side = ids(1404)[0], [control('label', *box(64, 150, 380, 48), E('font', 'L_Search'), E('textcolor', 'FFFFFFFF'), E('aligny', 'center'), E('label', library.LIBRARY))]
 		return [up(*(sectioned(c) for c in written(order)), *([label(472, library.CAPTION, 1100, 40, 'L_Header', 'E6FFFFFF', name, None, None, vis('String.IsEqual(%s,%s)' % (kept('section'), key))) for key, name, *_ in library.SECTIONS] if lined else
 			[title(472, library.CAPTION, name + 22 + facts, 40, name, facts, in_section(when)) for name, facts, when in library.LINE]), *side), control('group', off(130, '-60,0'), sections()), *edge(off(110, '40,0'))]

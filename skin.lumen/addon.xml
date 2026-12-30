@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.80.0" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.81.0" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
-		<import addon="plugin.video.lumen" version="0.60.1"/>
+		<import addon="plugin.video.lumen" version="0.61.0"/>
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false">
 		<res width="1920" height="1536" aspect="1920:1536" folder="xml" />
@@ -32,7 +32,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.80.0: Opening a film or show now has the full movement in every look. Rows with another style than posters (Spines, Unfold, the big billboard, fact cards and the others) used to vanish at once; now the card you chose grows and fades as it goes up, with the ones beside it, and Back brings them home the same way. The Library's two views with lines do the same, where the lines used to appear all at once over the page on the way back, and a collection's poster grows out of its line. Lite is as before.</news>
+		<news>0.81.0: In the Library's two views with tabs, you can reach Newest, Filter and Manage from any section. They have a line of their own under the tabs now: Down from a tab goes to them, and OK goes straight to the titles. The tabs are in the middle of the screen, and what is known of the title is at the right of the buttons. Back from Manage returns to the section you came from.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>

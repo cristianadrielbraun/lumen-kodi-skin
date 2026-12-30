@@ -16344,41 +16344,42 @@
 	</variable>
 	<variable name="L_LibraryAllLines">
 		<value condition="String.IsEqual(Window(Home).Property(lumen.lib.empty),all)">special://profile/addon_data/plugin.video.lumen/rows/none/</value>
-		<value condition="!String.IsEmpty(Window(Home).Property(lumen.lib.rev)) + String.IsEqual(Window(Home).Property(lumen.page),library) + String.IsEqual(Window(Home).Property(lumen.lib.at),all)">$VAR[L_Call]action=mine&amp;wall=all&amp;sort=$INFO[Skin.String(lumen_library_sort_all)]&amp;files=700&amp;most=6&amp;v=$INFO[Window(Home).Property(lumen.lib.rev)]$INFO[Window(Home).Property(lumen.lib.f.all)]$INFO[Window(Home).Property(lumen.lib.o.all)]</value>
-		<value condition="!String.IsEmpty(Window(Home).Property(lumen.lib.rev)) + String.IsEqual(Window(Home).Property(lumen.lib.rev),Container(1414).ListItem.Property(rev))">$VAR[L_Call]action=mine&amp;wall=all&amp;sort=$INFO[Skin.String(lumen_library_sort_all)]&amp;files=700&amp;most=6&amp;v=$INFO[Window(Home).Property(lumen.lib.rev)]$INFO[Window(Home).Property(lumen.lib.f.all)]$INFO[Window(Home).Property(lumen.lib.o.all)]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.lib.rev)) + String.IsEqual(Window(Home).Property(lumen.page),library) + String.IsEqual(Window(Home).Property(lumen.lib.at),all)">$VAR[L_Call]action=mine&amp;wall=all&amp;sort=$INFO[Skin.String(lumen_library_sort_all)]&amp;files=700&amp;most=5&amp;v=$INFO[Window(Home).Property(lumen.lib.rev)]$INFO[Window(Home).Property(lumen.lib.f.all)]$INFO[Window(Home).Property(lumen.lib.o.all)]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.lib.rev)) + String.IsEqual(Window(Home).Property(lumen.lib.rev),Container(1414).ListItem.Property(rev))">$VAR[L_Call]action=mine&amp;wall=all&amp;sort=$INFO[Skin.String(lumen_library_sort_all)]&amp;files=700&amp;most=5&amp;v=$INFO[Window(Home).Property(lumen.lib.rev)]$INFO[Window(Home).Property(lumen.lib.f.all)]$INFO[Window(Home).Property(lumen.lib.o.all)]</value>
 	</variable>
 	<variable name="L_LibraryMoviesLines">
 		<value condition="String.IsEqual(Window(Home).Property(lumen.lib.empty),movie)">special://profile/addon_data/plugin.video.lumen/rows/none/</value>
-		<value condition="!String.IsEmpty(Window(Home).Property(lumen.lib.rev)) + String.IsEqual(Window(Home).Property(lumen.page),library) + String.IsEqual(Window(Home).Property(lumen.lib.at),movies)">$VAR[L_Call]action=mine&amp;media=movie&amp;sort=$INFO[Skin.String(lumen_library_sort_movie)]&amp;files=700&amp;most=6&amp;v=$INFO[Window(Home).Property(lumen.lib.rev)]$INFO[Window(Home).Property(lumen.lib.f.movie)]$INFO[Window(Home).Property(lumen.lib.o.movie)]</value>
-		<value condition="!String.IsEmpty(Window(Home).Property(lumen.lib.rev)) + String.IsEqual(Window(Home).Property(lumen.lib.rev),Container(1411).ListItem.Property(rev))">$VAR[L_Call]action=mine&amp;media=movie&amp;sort=$INFO[Skin.String(lumen_library_sort_movie)]&amp;files=700&amp;most=6&amp;v=$INFO[Window(Home).Property(lumen.lib.rev)]$INFO[Window(Home).Property(lumen.lib.f.movie)]$INFO[Window(Home).Property(lumen.lib.o.movie)]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.lib.rev)) + String.IsEqual(Window(Home).Property(lumen.page),library) + String.IsEqual(Window(Home).Property(lumen.lib.at),movies)">$VAR[L_Call]action=mine&amp;media=movie&amp;sort=$INFO[Skin.String(lumen_library_sort_movie)]&amp;files=700&amp;most=5&amp;v=$INFO[Window(Home).Property(lumen.lib.rev)]$INFO[Window(Home).Property(lumen.lib.f.movie)]$INFO[Window(Home).Property(lumen.lib.o.movie)]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.lib.rev)) + String.IsEqual(Window(Home).Property(lumen.lib.rev),Container(1411).ListItem.Property(rev))">$VAR[L_Call]action=mine&amp;media=movie&amp;sort=$INFO[Skin.String(lumen_library_sort_movie)]&amp;files=700&amp;most=5&amp;v=$INFO[Window(Home).Property(lumen.lib.rev)]$INFO[Window(Home).Property(lumen.lib.f.movie)]$INFO[Window(Home).Property(lumen.lib.o.movie)]</value>
 	</variable>
 	<variable name="L_LibraryShowsLines">
 		<value condition="String.IsEqual(Window(Home).Property(lumen.lib.empty),tv)">special://profile/addon_data/plugin.video.lumen/rows/none/</value>
-		<value condition="!String.IsEmpty(Window(Home).Property(lumen.lib.rev)) + String.IsEqual(Window(Home).Property(lumen.page),library) + String.IsEqual(Window(Home).Property(lumen.lib.at),tv)">$VAR[L_Call]action=mine&amp;media=tv&amp;sort=$INFO[Skin.String(lumen_library_sort_tv)]&amp;files=700&amp;most=6&amp;v=$INFO[Window(Home).Property(lumen.lib.rev)]$INFO[Window(Home).Property(lumen.lib.f.tv)]$INFO[Window(Home).Property(lumen.lib.o.tv)]</value>
-		<value condition="!String.IsEmpty(Window(Home).Property(lumen.lib.rev)) + String.IsEqual(Window(Home).Property(lumen.lib.rev),Container(1412).ListItem.Property(rev))">$VAR[L_Call]action=mine&amp;media=tv&amp;sort=$INFO[Skin.String(lumen_library_sort_tv)]&amp;files=700&amp;most=6&amp;v=$INFO[Window(Home).Property(lumen.lib.rev)]$INFO[Window(Home).Property(lumen.lib.f.tv)]$INFO[Window(Home).Property(lumen.lib.o.tv)]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.lib.rev)) + String.IsEqual(Window(Home).Property(lumen.page),library) + String.IsEqual(Window(Home).Property(lumen.lib.at),tv)">$VAR[L_Call]action=mine&amp;media=tv&amp;sort=$INFO[Skin.String(lumen_library_sort_tv)]&amp;files=700&amp;most=5&amp;v=$INFO[Window(Home).Property(lumen.lib.rev)]$INFO[Window(Home).Property(lumen.lib.f.tv)]$INFO[Window(Home).Property(lumen.lib.o.tv)]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.lib.rev)) + String.IsEqual(Window(Home).Property(lumen.lib.rev),Container(1412).ListItem.Property(rev))">$VAR[L_Call]action=mine&amp;media=tv&amp;sort=$INFO[Skin.String(lumen_library_sort_tv)]&amp;files=700&amp;most=5&amp;v=$INFO[Window(Home).Property(lumen.lib.rev)]$INFO[Window(Home).Property(lumen.lib.f.tv)]$INFO[Window(Home).Property(lumen.lib.o.tv)]</value>
 	</variable>
 	<variable name="L_LibrarySetsLines">
-		<value condition="!String.IsEmpty(Window(Home).Property(lumen.lib.rev)) + String.IsEqual(Window(Home).Property(lumen.page),library) + String.IsEqual(Window(Home).Property(lumen.lib.at),sets)">$VAR[L_Call]action=mine_sets&amp;files=700&amp;most=6&amp;v=$INFO[Window(Home).Property(lumen.lib.rev)]</value>
-		<value condition="!String.IsEmpty(Window(Home).Property(lumen.lib.rev)) + String.IsEqual(Window(Home).Property(lumen.lib.rev),Container(1413).ListItem.Property(rev))">$VAR[L_Call]action=mine_sets&amp;files=700&amp;most=6&amp;v=$INFO[Window(Home).Property(lumen.lib.rev)]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.lib.rev)) + String.IsEqual(Window(Home).Property(lumen.page),library) + String.IsEqual(Window(Home).Property(lumen.lib.at),sets)">$VAR[L_Call]action=mine_sets&amp;files=700&amp;most=5&amp;v=$INFO[Window(Home).Property(lumen.lib.rev)]</value>
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.lib.rev)) + String.IsEqual(Window(Home).Property(lumen.lib.rev),Container(1413).ListItem.Property(rev))">$VAR[L_Call]action=mine_sets&amp;files=700&amp;most=5&amp;v=$INFO[Window(Home).Property(lumen.lib.rev)]</value>
 	</variable>
 	<variable name="L_LibraryOrder">
-		<value condition="String.IsEqual(Window(Home).Property(lumen.lib.at),all) + !String.IsEmpty(Window(Home).Property(lumen.lib.o.all))">$LOCALIZE[31220]</value>
-		<value condition="String.IsEqual(Window(Home).Property(lumen.lib.at),movies) + !String.IsEmpty(Window(Home).Property(lumen.lib.o.movie))">$LOCALIZE[31220]</value>
-		<value condition="String.IsEqual(Window(Home).Property(lumen.lib.at),tv) + !String.IsEmpty(Window(Home).Property(lumen.lib.o.tv))">$LOCALIZE[31220]</value>
-		<value condition="String.IsEqual(Window(Home).Property(lumen.lib.at),all) + String.IsEqual(Skin.String(lumen_library_sort_all),title)">$LOCALIZE[31221]</value>
-		<value condition="String.IsEqual(Window(Home).Property(lumen.lib.at),all) + String.IsEqual(Skin.String(lumen_library_sort_all),year)">$LOCALIZE[31222]</value>
-		<value condition="String.IsEqual(Window(Home).Property(lumen.lib.at),movies) + String.IsEqual(Skin.String(lumen_library_sort_movie),title)">$LOCALIZE[31221]</value>
-		<value condition="String.IsEqual(Window(Home).Property(lumen.lib.at),movies) + String.IsEqual(Skin.String(lumen_library_sort_movie),year)">$LOCALIZE[31222]</value>
-		<value condition="String.IsEqual(Window(Home).Property(lumen.lib.at),tv) + String.IsEqual(Skin.String(lumen_library_sort_tv),title)">$LOCALIZE[31221]</value>
-		<value condition="String.IsEqual(Window(Home).Property(lumen.lib.at),tv) + String.IsEqual(Skin.String(lumen_library_sort_tv),year)">$LOCALIZE[31222]</value>
+		<value condition="[String.IsEqual(Window(Home).Property(lumen.lib.at),all) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),all)] + !String.IsEmpty(Window(Home).Property(lumen.lib.o.all))">$LOCALIZE[31220]</value>
+		<value condition="[String.IsEqual(Window(Home).Property(lumen.lib.at),movies) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),movies)] + !String.IsEmpty(Window(Home).Property(lumen.lib.o.movie))">$LOCALIZE[31220]</value>
+		<value condition="[String.IsEqual(Window(Home).Property(lumen.lib.at),tv) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),tv)] + !String.IsEmpty(Window(Home).Property(lumen.lib.o.tv))">$LOCALIZE[31220]</value>
+		<value condition="[String.IsEqual(Window(Home).Property(lumen.lib.at),all) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),all)] + String.IsEqual(Skin.String(lumen_library_sort_all),title)">$LOCALIZE[31221]</value>
+		<value condition="[String.IsEqual(Window(Home).Property(lumen.lib.at),all) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),all)] + String.IsEqual(Skin.String(lumen_library_sort_all),year)">$LOCALIZE[31222]</value>
+		<value condition="[String.IsEqual(Window(Home).Property(lumen.lib.at),movies) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),movies)] + String.IsEqual(Skin.String(lumen_library_sort_movie),title)">$LOCALIZE[31221]</value>
+		<value condition="[String.IsEqual(Window(Home).Property(lumen.lib.at),movies) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),movies)] + String.IsEqual(Skin.String(lumen_library_sort_movie),year)">$LOCALIZE[31222]</value>
+		<value condition="[String.IsEqual(Window(Home).Property(lumen.lib.at),tv) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),tv)] + String.IsEqual(Skin.String(lumen_library_sort_tv),title)">$LOCALIZE[31221]</value>
+		<value condition="[String.IsEqual(Window(Home).Property(lumen.lib.at),tv) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),tv)] + String.IsEqual(Skin.String(lumen_library_sort_tv),year)">$LOCALIZE[31222]</value>
 		<value>$LOCALIZE[31220]</value>
 	</variable>
 	<variable name="L_LibraryFilter">
-		<value condition="String.IsEqual(Window(Home).Property(lumen.lib.at),all) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.all))">✓ $INFO[Window(Home).Property(lumen.lib.said.all)]</value>
-		<value condition="String.IsEqual(Window(Home).Property(lumen.lib.at),movies) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.movie))">✓ $INFO[Window(Home).Property(lumen.lib.said.movie)]</value>
-		<value condition="String.IsEqual(Window(Home).Property(lumen.lib.at),tv) + !String.IsEmpty(Window(Home).Property(lumen.lib.said.tv))">✓ $INFO[Window(Home).Property(lumen.lib.said.tv)]</value>
+		<value condition="[String.IsEqual(Window(Home).Property(lumen.lib.at),all) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),all)] + !String.IsEmpty(Window(Home).Property(lumen.lib.said.all))">✓ $INFO[Window(Home).Property(lumen.lib.said.all)]</value>
+		<value condition="[String.IsEqual(Window(Home).Property(lumen.lib.at),movies) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),movies)] + !String.IsEmpty(Window(Home).Property(lumen.lib.said.movie))">✓ $INFO[Window(Home).Property(lumen.lib.said.movie)]</value>
+		<value condition="[String.IsEqual(Window(Home).Property(lumen.lib.at),tv) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),tv)] + !String.IsEmpty(Window(Home).Property(lumen.lib.said.tv))">✓ $INFO[Window(Home).Property(lumen.lib.said.tv)]</value>
 		<value>$LOCALIZE[31241]</value>
 	</variable>
+	<expression name="L_LibraryButtons">[String.IsEqual(Window(Home).Property(lumen.lib.at),all) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),all)] | [String.IsEqual(Window(Home).Property(lumen.lib.at),movies) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),movies)] + !String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | [String.IsEqual(Window(Home).Property(lumen.lib.at),tv) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + String.IsEqual(Window(Home).Property(lumen.lib.beside),tv)]</expression>
 	<variable name="L_LibraryDone">
 		<value condition="!String.IsEmpty(Window(Home).Property(lumen.dl.active_percent))">$INFO[Window(Home).Property(lumen.dl.active_percent)]</value>
 		<value>$INFO[Window(Home).Property(lumen.lib.done)]</value>
@@ -16396,12 +16397,6 @@
 		<value condition="String.IsEqual(Window(Home).Property(lumen.lib.at),movies)">$INFO[Container(1411).ListItem.Label]</value>
 		<value condition="String.IsEqual(Window(Home).Property(lumen.lib.at),sets)">$INFO[Container(1413).ListItem.Label]</value>
 		<value>$INFO[Container(1412).ListItem.Label]</value>
-	</variable>
-	<variable name="L_LibraryFacts">
-		<value condition="String.IsEqual(Window(Home).Property(lumen.lib.at),all)">$INFO[Container(1414).ListItem.Property(facts)]</value>
-		<value condition="String.IsEqual(Window(Home).Property(lumen.lib.at),movies)">$INFO[Container(1411).ListItem.Property(facts)]</value>
-		<value condition="String.IsEqual(Window(Home).Property(lumen.lib.at),sets)">$INFO[Container(1413).ListItem.Property(facts)]</value>
-		<value>$INFO[Container(1412).ListItem.Property(facts)]</value>
 	</variable>
 	<variable name="L_LibraryArt">
 		<value condition="String.IsEqual(Window(Home).Property(lumen.lib.at),all)">$INFO[Container(1414).ListItem.Property(fanart)]</value>
