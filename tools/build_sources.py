@@ -143,7 +143,8 @@ def buttons(x, y, w, *ways):
 
 
 def buttons_and_more(x, y, w, left, *ways):
-	"""List's: Play and Download, which scroll in their own room if they are too long for it, and at the right, always in the same place, three dots for the rest."""
+	"""List's: Play and Download, which scroll in their own room if they are too long for it, and at the right, always in the same place, three dots for the rest. Their menu opens over
+	them: build_dropup.py knows where they are."""
 	size, gap = 64, 14
 	return ('<control type="grouplist" id="3200">%s<orientation>horizontal</orientation><itemgap>%d</itemgap>%s' % (box(x, y, w - size - gap, size), gap, use('L_Scroll', time=200)) + E('onleft', left) + E('onright', 3203) + ''.join(ways) +
 		button(3201, said('primary'), True) + button(3202, loc('Download'), when=HAS_DOWNLOAD) + '</control>' +

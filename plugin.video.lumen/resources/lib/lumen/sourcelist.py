@@ -34,7 +34,7 @@ import time
 import xbmc
 import xbmcgui
 
-from lumen import checkgate, config, curtain, paths, picks, wrap
+from lumen import checkgate, config, curtain, dropup, paths, picks, wrap
 from lumen.lang import t
 from lumen.store import save
 
@@ -987,7 +987,8 @@ class SourceList(xbmcgui.WindowXMLDialog):
 			options.append((t('Show if files have audio in…'), 'alook'))
 		if not options:
 			return
-		choice = xbmcgui.Dialog().contextmenu([o[0] for o in options])
+		names = [o[0] for o in options]
+		choice = dropup.choose(names) if self.style == 'list' else xbmcgui.Dialog().contextmenu(names)
 		if choice < 0:
 			return
 		action = options[choice][1]

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.79.0" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.79.1" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
-		<import addon="plugin.video.lumen" version="0.60.0"/>
+		<import addon="plugin.video.lumen" version="0.60.1"/>
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false">
 		<res width="1920" height="1536" aspect="1920:1536" folder="xml" />
@@ -32,7 +32,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.79.0: Hold OK on the song that plays, at the top of Home, and its controls come down under it: shuffle, previous, pause, next, repeat and stop, and above them how far the song is. Go up to that line to move through the song with left and right. Back closes it. This replaces the small menu.</news>
+		<news>0.79.1: In the source list's List look, the menu of the three dots opens upwards out of them, right over the button. It used to be pushed into the corner of the screen.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>
