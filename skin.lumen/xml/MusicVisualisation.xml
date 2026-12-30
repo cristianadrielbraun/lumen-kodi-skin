@@ -290,6 +290,10 @@
 							<animation effect="slide" start="-620,16" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),below) + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowOpen</animation>
 							<animation effect="slide" start="-280,16" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),below) + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowOpen</animation>
 							<animation effect="slide" start="0,-606" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),below) + $EXP[L_NpPhoto]">WindowOpen</animation>
+							<animation effect="slide" start="1572,-42" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),corner) + $EXP[L_NpSide]">WindowOpen</animation>
+							<animation effect="slide" start="952,-22" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),corner) + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowOpen</animation>
+							<animation effect="slide" start="1292,-22" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),corner) + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowOpen</animation>
+							<animation effect="slide" start="1572,-644" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),corner) + $EXP[L_NpPhoto]">WindowOpen</animation>
 						</include>
 						<control type="group">
 							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
@@ -336,6 +340,10 @@
 											<animation effect="zoom" start="53.33" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),below) + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowOpen</animation>
 											<animation effect="zoom" start="53.33" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),below) + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowOpen</animation>
 											<animation effect="zoom" start="145.45" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),below) + $EXP[L_NpPhoto]">WindowOpen</animation>
+											<animation effect="zoom" start="8.89" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),corner) + $EXP[L_NpSide]">WindowOpen</animation>
+											<animation effect="zoom" start="8.00" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),corner) + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowOpen</animation>
+											<animation effect="zoom" start="8.00" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),corner) + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowOpen</animation>
+											<animation effect="zoom" start="21.82" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),corner) + $EXP[L_NpPhoto]">WindowOpen</animation>
 										</include>
 										<control type="group">
 											<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">

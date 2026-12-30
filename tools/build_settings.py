@@ -121,6 +121,7 @@ STRINGS = {
     'Show clock': 31918,
     'The time in the top bar, next to the settings gear.': 31919,
     'Player': 31331, 'Cover and queue': 31332, 'Large cover': 31333, 'Record': 31334, "Artist's picture": 31335, 'Look up lyrics': 31342, "Look for the lyrics of a song on lrclib.net when it has none of its own. That site is told the song's name, artist, album and length. Off: only lyrics in the song's file, or in an .lrc file beside it.": 31343, 'What the screen of the music that plays looks like. OK shows a picture of each to choose from. The last button on that screen changes it too, right as you look at it.': 31344,  # build_now_playing.py
+    'See all': 31375, 'What the page of all albums, artists or playlists looks like. The last card of a row opens it. OK shows a picture of each to choose from.': 31376, 'Wall': 31377, 'One row': 31378,
     'Album page': 31319, 'What the page of an album looks like. OK shows a picture of each to choose from. It goes for all albums.': 31320, 'Artist page': 31321, 'What the page of an artist looks like. OK shows a picture of each to choose from. It goes for all artists.': 31322, 'Songs beside the cover': 31323, 'Songs below': 31324, 'Portrait': 31325, 'Large picture': 31326,
     'Music': 31311, 'Show the Music tab': 31312, "The page of the top bar with your music: Kodi's music library, and rows from music and radio add-ons. It comes by itself once Kodi has music. While something plays, it says so beside the tabs. Kodi reloads the skin to change it.": 31313,
     'Show the Surprise tab': 31920,
@@ -328,6 +329,7 @@ ALBUMS, ALBUMS_WINDOW = {'side': ('Songs beside the cover', 31327), 'below': ('S
 PLAYERS, PLAYERS_WINDOW = {'side': ('Cover and queue', 31336), 'mid': ('Large cover', 31337), 'disc': ('Record', 31338), 'photo': ("Artist's picture", 31339)}, 1183  # build_now_playing.py
 SOURCE_LOOKS, SOURCE_LOOKS_WINDOW = {'list': ('List', 31360), 'unfold': ('Unfold', 31361), 'shelves': ('Shelves', 31362), 'one': ('One at a time', 31363)}, 1185  # build_sources.py
 ARTISTS, ARTISTS_WINDOW = {'portrait': ('Portrait', 31329), 'wide': ('Large picture', 31330)}, 1182
+ALL, ALL_WINDOW = {'wall': ('Wall', 31379), 'row': ('One row', 31380)}, 1194  # of all albums, artists or playlists
 
 # Kodi stands still while it loads the skin again, for seconds on a TV, with the last picture it drew. So that this one has the loading sign, the page shows it
 # (reload_sign) and only then goes on: the focus goes through buttons nobody sees, from one to the next by an alarm of no seconds. Kodi's alarm clock has a
@@ -410,6 +412,8 @@ TABS = [
      dict(onclick='ActivateWindow(%d)' % ALBUMS_WINDOW, visible='Skin.HasSetting(lumen_music)', label2=label2('lumen_album_page', list(ALBUMS), 'side', lambda v: loc(ALBUMS[v][0])))),  # chooser()
   (895, 'action', 'Artist page', 'What the page of an artist looks like. OK shows a picture of each to choose from. It goes for all artists.',
      dict(onclick='ActivateWindow(%d)' % ARTISTS_WINDOW, visible='Skin.HasSetting(lumen_music)', label2=label2('lumen_artist_page', list(ARTISTS), 'portrait', lambda v: loc(ARTISTS[v][0])))),
+  (901, 'action', 'See all', 'What the page of all albums, artists or playlists looks like. The last card of a row opens it. OK shows a picture of each to choose from.',
+     dict(onclick='ActivateWindow(%d)' % ALL_WINDOW, visible='Skin.HasSetting(lumen_music)', label2=label2('lumen_all_page', list(ALL), 'wall', lambda v: loc(ALL[v][0])))),
   (896, 'action', 'Player', 'What the screen of the music that plays looks like. OK shows a picture of each to choose from. The last button on that screen changes it too, right as you look at it.',
      dict(onclick='ActivateWindow(%d)' % PLAYERS_WINDOW, visible='Skin.HasSetting(lumen_music)', label2=label2('lumen_np', list(PLAYERS), 'side', lambda v: loc(PLAYERS[v][0])))),
   (897, 'toggle', 'Look up lyrics', "Look for the lyrics of a song on lrclib.net when it has none of its own. That site is told the song's name, artist, album and length. Off: only lyrics in the song's file, or in an .lrc file beside it.", dict(name='lumen_lyrics_net', visible='Skin.HasSetting(lumen_music)')),
@@ -937,6 +941,7 @@ for args, file, about in (
         (('Album page', 'lumen_album_page', ALBUMS, ALBUMS_WINDOW, 'album_'), 'AlbumLook', "the looks of an album's page, to choose one"),
         (('Player', 'lumen_np', PLAYERS, PLAYERS_WINDOW, 'np_'), 'PlayerLook', 'the looks of the screen of the music that plays, to choose one'),
         (('Source list', 'lumen_src_look', SOURCE_LOOKS, SOURCE_LOOKS_WINDOW, 'src_'), 'SourceLook', 'the looks of the source list, to choose one'),
+        (('See all', 'lumen_all_page', ALL, ALL_WINDOW, 'all_'), 'AllLook', "the looks of the page of all albums, artists or playlists, to choose one"),
         (('Artist page', 'lumen_artist_page', ARTISTS, ARTISTS_WINDOW, 'artist_'), 'ArtistLook', "the looks of an artist's page, to choose one")):
     write('Custom_%d_Lumen%s.xml' % (args[3], file), chooser(*args), about)
 print('ok')

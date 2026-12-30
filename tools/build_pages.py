@@ -2439,7 +2439,7 @@ CARD = ('[ListItem.Property(tmdb_id) + [String.IsEqual(ListItem.Property(dbtype)
 
 
 # what plays, in Home's top bar (tools/build_music.py pill()): the menu key and a long OK press have its controls for it (1186)
-PILL = 'Window.IsActive(home) + Control.HasFocus(9011)'
+PILL = '[Window.IsActive(home) + Control.HasFocus(9011) | Control.HasFocus(2694)]'  # 2694: on the pages of the music (build_records.py)
 PILL_MENU = 'ActivateWindow(1186)'  # tools/build_now_playing.py mini()
 
 

@@ -1,0 +1,277 @@
+{
+ "home": {
+  "cover": {
+   "x": 22.8,
+   "y": 576.0,
+   "w": 304.5,
+   "h": 304.5,
+   "across": 298,
+   "down": 0,
+   "by": "at",
+   "hole": "cover"
+  },
+  "round": {
+   "x": 23.0,
+   "y": 576.0,
+   "w": 294.0,
+   "h": 294.0,
+   "across": 296,
+   "down": 0,
+   "by": "at",
+   "hole": "face"
+  },
+  "vinyl": {
+   "x": 30.0,
+   "y": 580.0,
+   "w": 350.0,
+   "h": 350.0,
+   "across": 358,
+   "down": 0,
+   "by": "at",
+   "hole": "sleeve"
+  },
+  "shelf": {
+   "x": 30.0,
+   "y": 580.0,
+   "w": 350.0,
+   "h": 350.0,
+   "across": 70,
+   "down": 0,
+   "by": "at",
+   "hole": "sleeve"
+  },
+  "stage": {
+   "x": 30.0,
+   "y": 200.0,
+   "w": 1580.0,
+   "h": 660.0,
+   "across": 0,
+   "down": 0,
+   "by": "at",
+   "hole": "bill"
+  },
+  "tracks": {
+   "x": 30.0,
+   "y": 200.0,
+   "w": 760.0,
+   "h": 350.0,
+   "across": 768,
+   "down": 0,
+   "by": "at",
+   "hole": "tracks"
+  },
+  "rank": {
+   "x": 192.8,
+   "y": 576.0,
+   "w": 304.5,
+   "h": 304.5,
+   "across": 460,
+   "down": 0,
+   "by": "at",
+   "hole": "cover"
+  },
+  "twin": {
+   "x": 24.2,
+   "y": 574.6,
+   "w": 206.7,
+   "h": 206.7,
+   "across": 195,
+   "down": 211,
+   "by": "column",
+   "hole": "small"
+  },
+  "songs": {
+   "x": 40,
+   "y": 578,
+   "w": 590,
+   "h": 76,
+   "across": 614,
+   "down": 86,
+   "by": "column",
+   "hole": "song"
+  }
+ },
+ "page": {
+  "albums": {
+   "x": 22.8,
+   "y": 582.0,
+   "w": 304.5,
+   "h": 304.5,
+   "across": 298,
+   "down": 0,
+   "by": "at",
+   "hole": "cover"
+  },
+  "lower": {
+   "x": 22.8,
+   "y": 636.0,
+   "w": 304.5,
+   "h": 304.5,
+   "across": 298,
+   "down": 0,
+   "by": "at",
+   "hole": "cover"
+  },
+  "more": {
+   "x": 22.8,
+   "y": 506.0,
+   "w": 304.5,
+   "h": 304.5,
+   "across": 298,
+   "down": 0,
+   "by": "at",
+   "hole": "cover"
+  },
+  "genre": {
+   "x": 22.8,
+   "y": 546.0,
+   "w": 304.5,
+   "h": 304.5,
+   "across": 298,
+   "down": 0,
+   "by": "at",
+   "hole": "cover"
+  },
+  "genrew": {
+   "x": 22.8,
+   "y": 606.0,
+   "w": 304.5,
+   "h": 304.5,
+   "across": 298,
+   "down": 0,
+   "by": "at",
+   "hole": "cover"
+  },
+  "artists": {
+   "x": 23.0,
+   "y": 260.0,
+   "w": 294.0,
+   "h": 294.0,
+   "across": 296,
+   "down": 0,
+   "by": "at",
+   "hole": "face"
+  },
+  "people": {
+   "x": 23.0,
+   "y": 546.0,
+   "w": 294.0,
+   "h": 294.0,
+   "across": 296,
+   "down": 0,
+   "by": "at",
+   "hole": "face"
+  },
+  "peoplew": {
+   "x": 23.0,
+   "y": 606.0,
+   "w": 294.0,
+   "h": 294.0,
+   "across": 296,
+   "down": 0,
+   "by": "at",
+   "hole": "face"
+  },
+  "wall": {
+   "x": 22.8,
+   "y": 204.0,
+   "w": 304.5,
+   "h": 304.5,
+   "across": 298,
+   "down": 372,
+   "by": "column",
+   "hole": "cover"
+  },
+  "rounds": {
+   "x": 22.8,
+   "y": 204.0,
+   "w": 304.5,
+   "h": 304.5,
+   "across": 298,
+   "down": 372,
+   "by": "column",
+   "hole": "face"
+  },
+  "line": {
+   "x": 22.8,
+   "y": 546.0,
+   "w": 304.5,
+   "h": 304.5,
+   "across": 298,
+   "down": 0,
+   "by": "at",
+   "hole": "cover"
+  },
+  "faces": {
+   "x": 23.0,
+   "y": 546.0,
+   "w": 294.0,
+   "h": 294.0,
+   "across": 296,
+   "down": 0,
+   "by": "at",
+   "hole": "face"
+  },
+  "beside": {
+   "x": 700,
+   "y": 86,
+   "w": 1180,
+   "h": 76,
+   "across": 0,
+   "down": 82,
+   "by": "at",
+   "hole": "song"
+  },
+  "below": {
+   "x": 40,
+   "y": 540,
+   "w": 590,
+   "h": 76,
+   "across": 614,
+   "down": 84,
+   "by": "column",
+   "hole": "song"
+  },
+  "listed": {
+   "x": 40,
+   "y": 480,
+   "w": 590,
+   "h": 76,
+   "across": 614,
+   "down": 84,
+   "by": "column",
+   "hole": "song"
+  },
+  "played": {
+   "x": 40,
+   "y": 582,
+   "w": 590,
+   "h": 76,
+   "across": 614,
+   "down": 86,
+   "by": "column",
+   "hole": "song"
+  },
+  "playedw": {
+   "x": 40,
+   "y": 636,
+   "w": 590,
+   "h": 76,
+   "across": 614,
+   "down": 86,
+   "by": "column",
+   "hole": "song"
+  },
+  "genre_played": {
+   "x": 40,
+   "y": 696,
+   "w": 590,
+   "h": 76,
+   "across": 614,
+   "down": 86,
+   "by": "column",
+   "hole": "song"
+  },
+  "low": 48
+ }
+}

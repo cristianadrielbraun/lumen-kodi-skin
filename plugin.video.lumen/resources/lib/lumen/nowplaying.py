@@ -30,6 +30,7 @@ SINCE = 0, 67  # the skin's version that has the screen
 WINDOW = 12006  # Kodi's WINDOW_VISUALISATION
 FOLDER = 'special://profile/addon_data/plugin.video.lumen/playing/'
 LISTS = {'queue': (3140, 3141), 'timed': (3142, 3143), 'plain': (3144, 3145)}  # as build_now_playing.py has them: in the first look, in the others
+QUEUE_AT = {3140: (680, 1200), 3141: (1180, 700)}  # left, width: build_now_playing.py BESIDE, COLUMN
 HOLDER = 3150  # has the focus while a song is moved
 BEFORE, AFTER, ROOM = 40, 260, 12  # songs shown of a long queue; so few left, and it is made anew
 WIDTHS = {'timed': ((1152, 'L_PageTitle'), (652, 'L_Search')), 'plain': ((1152, 'L_Search'), (652, 'L_Search'))}  # a line of the lyrics: build_now_playing.py lyrics_list()
@@ -527,6 +528,16 @@ class Screen:
 
 	# a song of the queue
 
+	def _lies(self):
+		"""Where the selected one is on the screen (tools/build_now_playing.py queue_list()): (x, y, w, h, its shape)."""
+		id = next((id for id in LISTS['queue'] if _is('Control.HasFocus(%d)' % id)), None)
+		place, many = (xbmc.getInfoLabel('Container(%s).%s' % (id, what)) for what in ('Position', 'NumItems'))
+		if not id or not place.isdigit():
+			return None
+		x, w = QUEUE_AT[id]
+		up = sum(int(many or 0) <= n for n in (2, 4, 6))  # a short one is moved up
+		return x, 170 + 88 * (int(place) - up), w, 84, 'song'
+
 	def menu(self, n):
 		q = self.queue
 		row = n - q.first
@@ -534,22 +545,21 @@ class Screen:
 			return
 		it, at, some = q.items[row], q.position(), []
 		if n > at:
-			some.append((t('Move'), lambda: self.tell('hold.%d' % n)))
+			some.append((t('Move'), 'move', 0, lambda: self.tell('hold.%d' % n)))
 		if n > at + 1:
-			some.append((t('Play next'), lambda: self.tell('next.%d' % n)))
+			some.append((t('Play next'), 'next', 0, lambda: self.tell('next.%d' % n)))
 		elif n < at:
-			some.append((t('Play next'), lambda: music.play_next({'what': 'song', 'id': it['id'], 'title': it['title'], 'sub': it['sub'], 'seconds': it['seconds'], 'cover': it['cover'], 'path': it['path']})))
+			some.append((t('Play next'), 'next', 0, lambda: music.play_next({'what': 'song', 'id': it['id'], 'title': it['title'], 'sub': it['sub'], 'seconds': it['seconds'], 'cover': it['cover'], 'path': it['path']})))
 		if n != at:
-			some.append((t('Remove'), lambda: self.tell('remove.%d' % n)))
+			some.append((t('Remove'), 'list_off', 0, lambda: self.tell('remove.%d' % n)))
 		if it['album'] > 0:
-			some.append((t('Open its album'), lambda: music.page({'what': 'album', 'id': it['album']})))
+			some.append((t('Open the album'), 'disc', 1, lambda: music.page({'what': 'album', 'id': it['album']})))
 		who = music.rpc('AudioLibrary.GetSongDetails', songid=it['id'], properties=['artistid']).get('songdetails', {}).get('artistid') if (it['id'] or 0) > 0 else None
 		if who:
-			some.append((t('Open its artist'), lambda: music.page({'what': 'artist', 'id': who[0]})))
+			some.append((t('Go to the artist'), 'person', 1, lambda: music.page({'what': 'artist', 'id': who[0]})))
 		if q.total > at + 1:
-			some.append((t('Clear what comes next'), lambda: self.tell('clear')))
+			some.append((t('Clear what comes next'), 'trash', 2, lambda: self.tell('clear')))
 		if not some:
 			return
-		chosen = xbmcgui.Dialog().contextmenu([name for name, _ in some])
-		if chosen >= 0:
-			some[chosen][1]()
+		from lumen import musicmenu
+		musicmenu.show(some, self._lies())

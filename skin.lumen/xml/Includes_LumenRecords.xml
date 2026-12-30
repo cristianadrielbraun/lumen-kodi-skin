@@ -9,6 +9,52 @@
 		<value condition="Player.HasAudio + MusicPlayer.PlaylistPlaying + !Player.Paused + !String.IsEmpty(Window(Home).Property(lumen.mus.from)) + String.IsEqual(Window(Home).Property(lumen.mus.from),Window(Home).Property(lumen.mus.b.key))">$LOCALIZE[31369]</value>
 		<value>$LOCALIZE[208]</value>
 	</variable>
+	<variable name="L_RecOrder_a_1">
+		<value condition="String.IsEqual(Window(Home).Property(lumen.mus.a.order),1)">59FFFFFF</value>
+		<value>lumen_button</value>
+	</variable>
+	<variable name="L_RecOrder_a_2">
+		<value condition="String.IsEqual(Window(Home).Property(lumen.mus.a.order),2)">59FFFFFF</value>
+		<value>lumen_button</value>
+	</variable>
+	<variable name="L_RecOrder_a_3">
+		<value condition="String.IsEqual(Window(Home).Property(lumen.mus.a.order),3)">59FFFFFF</value>
+		<value>lumen_button</value>
+	</variable>
+	<variable name="L_RecOrder_a_4">
+		<value condition="String.IsEqual(Window(Home).Property(lumen.mus.a.order),4)">59FFFFFF</value>
+		<value>lumen_button</value>
+	</variable>
+	<variable name="L_RecBack_a">
+		<value condition="String.IsEqual(Window(Home).Property(lumen.mus.a.kind),every) + !String.IsEmpty(Window(Home).Property(lumen.mus.a.wall)) + !String.IsEmpty(Container(2790).ListItem.Property(fanart))">$INFO[Container(2790).ListItem.Property(fanart)]</value>
+		<value condition="String.IsEqual(Window(Home).Property(lumen.mus.a.kind),every) + !String.IsEmpty(Window(Home).Property(lumen.mus.a.rounds)) + !String.IsEmpty(Container(2791).ListItem.Property(fanart))">$INFO[Container(2791).ListItem.Property(fanart)]</value>
+		<value condition="String.IsEqual(Window(Home).Property(lumen.mus.a.kind),every) + !String.IsEmpty(Window(Home).Property(lumen.mus.a.line)) + !String.IsEmpty(Container(2792).ListItem.Property(fanart))">$INFO[Container(2792).ListItem.Property(fanart)]</value>
+		<value condition="String.IsEqual(Window(Home).Property(lumen.mus.a.kind),every) + !String.IsEmpty(Window(Home).Property(lumen.mus.a.faces)) + !String.IsEmpty(Container(2793).ListItem.Property(fanart))">$INFO[Container(2793).ListItem.Property(fanart)]</value>
+		<value>$INFO[Window(Home).Property(lumen.mus.a.back)]</value>
+	</variable>
+	<variable name="L_RecOrder_b_1">
+		<value condition="String.IsEqual(Window(Home).Property(lumen.mus.b.order),1)">59FFFFFF</value>
+		<value>lumen_button</value>
+	</variable>
+	<variable name="L_RecOrder_b_2">
+		<value condition="String.IsEqual(Window(Home).Property(lumen.mus.b.order),2)">59FFFFFF</value>
+		<value>lumen_button</value>
+	</variable>
+	<variable name="L_RecOrder_b_3">
+		<value condition="String.IsEqual(Window(Home).Property(lumen.mus.b.order),3)">59FFFFFF</value>
+		<value>lumen_button</value>
+	</variable>
+	<variable name="L_RecOrder_b_4">
+		<value condition="String.IsEqual(Window(Home).Property(lumen.mus.b.order),4)">59FFFFFF</value>
+		<value>lumen_button</value>
+	</variable>
+	<variable name="L_RecBack_b">
+		<value condition="String.IsEqual(Window(Home).Property(lumen.mus.b.kind),every) + !String.IsEmpty(Window(Home).Property(lumen.mus.b.wall)) + !String.IsEmpty(Container(2890).ListItem.Property(fanart))">$INFO[Container(2890).ListItem.Property(fanart)]</value>
+		<value condition="String.IsEqual(Window(Home).Property(lumen.mus.b.kind),every) + !String.IsEmpty(Window(Home).Property(lumen.mus.b.rounds)) + !String.IsEmpty(Container(2891).ListItem.Property(fanart))">$INFO[Container(2891).ListItem.Property(fanart)]</value>
+		<value condition="String.IsEqual(Window(Home).Property(lumen.mus.b.kind),every) + !String.IsEmpty(Window(Home).Property(lumen.mus.b.line)) + !String.IsEmpty(Container(2892).ListItem.Property(fanart))">$INFO[Container(2892).ListItem.Property(fanart)]</value>
+		<value condition="String.IsEqual(Window(Home).Property(lumen.mus.b.kind),every) + !String.IsEmpty(Window(Home).Property(lumen.mus.b.faces)) + !String.IsEmpty(Container(2893).ListItem.Property(fanart))">$INFO[Container(2893).ListItem.Property(fanart)]</value>
+		<value>$INFO[Window(Home).Property(lumen.mus.b.back)]</value>
+	</variable>
 	<expression name="L_RecIn_a">String.IsEqual(Window(Home).Property(lumen.mus.at),a) + String.IsEqual(Window(Home).Property(lumen.mus.way),in)</expression>
 	<expression name="L_RecOut_a">!String.IsEqual(Window(Home).Property(lumen.mus.at),a) + String.IsEqual(Window(Home).Property(lumen.mus.way),back)</expression>
 	<expression name="L_RecIn_b">String.IsEqual(Window(Home).Property(lumen.mus.at),b) + String.IsEqual(Window(Home).Property(lumen.mus.way),in)</expression>
@@ -101,7 +147,8 @@
 					<height>902</height>
 					<orientation>vertical</orientation>
 					<onback>2692</onback>
-					<onup>$PARAM[up]</onup>
+					<onup condition="Player.HasAudio">2694</onup>
+					<onup condition="!Player.HasAudio">noop</onup>
 					<ondown>$PARAM[down]</ondown>
 					<onleft>$PARAM[left]</onleft>
 					<onfocus>$PARAM[focus]</onfocus>
@@ -1854,6 +1901,326 @@
 			</control>
 		</definition>
 	</include>
+	<include name="L_RecWall">
+		<definition>
+			<control type="panel" id="$PARAM[id]">
+				<visible allowhiddenfocus="$PARAM[cards]">$PARAM[cards]</visible>
+				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+					<animation effect="fade" start="100" end="100" time="200" reversible="false">Hidden</animation>
+				</include>
+				<left>20</left>
+				<top>198</top>
+				<width>1812</width>
+				<height>S_high882</height>
+				<orientation>vertical</orientation>
+				<onback>2692</onback>
+				<onup>$PARAM[up]</onup>
+				<ondown>noop</ondown>
+				<onleft>noop</onleft>
+				<onright condition="$PARAM[lettered]">$PARAM[letters]</onright>
+				<onright condition="![$PARAM[lettered]]">noop</onright>
+				<onfocus>$PARAM[focus]</onfocus>
+				<include content="L_MusicClick">
+					<param name="id" value="$PARAM[id]"/>
+				</include>
+				<include content="L_Scroll">
+					<param name="time" value="300"/>
+				</include>
+				<preloaditems>2</preloaditems>
+				<itemlayout width="298" height="372">
+					<control type="image">
+						<left>20</left>
+						<top>20</top>
+						<width>270</width>
+						<height>270</height>
+						<texture diffuse="lumen/mask_cover.png" colordiffuse="FF26262B">lumen/white.png</texture>
+					</control>
+					<control type="image">
+						<left>80</left>
+						<top>80</top>
+						<width>150</width>
+						<height>150</height>
+						<texture>$INFO[ListItem.Property(icon)]</texture>
+					</control>
+					<control type="image">
+						<left>20</left>
+						<top>20</top>
+						<width>270</width>
+						<height>270</height>
+						<aspectratio scalediffuse="false">scale</aspectratio>
+						<texture background="true" diffuse="lumen/mask_cover.png">$INFO[ListItem.Property(cover)]</texture>
+					</control>
+					<include content="L_CardDim">
+						<param name="id" value="$PARAM[id]"/>
+						<param name="w" value="270"/>
+						<param name="h" value="270"/>
+						<param name="mask" value="mask_cover.png"/>
+					</include>
+					<control type="group">
+						<control type="label">
+							<left>20</left>
+							<top>296</top>
+							<width>270</width>
+							<height>34</height>
+							<align>left</align>
+							<aligny>center</aligny>
+							<font>L_SrcL2</font>
+							<textcolor>CCFFFFFF</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+						<control type="label">
+							<left>20</left>
+							<top>326</top>
+							<width>270</width>
+							<height>30</height>
+							<align>left</align>
+							<aligny>center</aligny>
+							<font>L_Small</font>
+							<textcolor>80FFFFFF</textcolor>
+							<label>$INFO[ListItem.Property(whose)]</label>
+						</control>
+					</control>
+				</itemlayout>
+				<focusedlayout width="298" height="372">
+					<control type="group">
+						<include content="L_CardGlide">
+							<param name="zoom" value="105"/>
+							<param name="center" value="155,90"/>
+							<param name="mid" value="155,155"/>
+							<param name="id" value="$PARAM[id]"/>
+						</include>
+						<include content="L_CardShadow">
+							<param name="id" value="$PARAM[id]"/>
+							<param name="w" value="350"/>
+							<param name="h" value="350"/>
+							<param name="texture" value="shadow_cover.png"/>
+						</include>
+						<control type="image">
+							<left>20</left>
+							<top>20</top>
+							<width>270</width>
+							<height>270</height>
+							<texture diffuse="lumen/mask_cover.png" colordiffuse="FF26262B">lumen/white.png</texture>
+						</control>
+						<control type="image">
+							<left>80</left>
+							<top>80</top>
+							<width>150</width>
+							<height>150</height>
+							<texture>$INFO[ListItem.Property(icon)]</texture>
+						</control>
+						<control type="image">
+							<left>20</left>
+							<top>20</top>
+							<width>270</width>
+							<height>270</height>
+							<aspectratio scalediffuse="false">scale</aspectratio>
+							<texture background="true" diffuse="lumen/mask_cover.png">$INFO[ListItem.Property(cover)]</texture>
+						</control>
+						<include content="L_CardSettle">
+							<param name="id" value="$PARAM[id]"/>
+							<param name="w" value="270"/>
+							<param name="h" value="270"/>
+							<param name="mask" value="mask_cover.png"/>
+							<param name="dark" value="47000000"/>
+						</include>
+					</control>
+					<control type="group">
+						<include content="L_MusicNames" condition="!Skin.HasSetting(lumen_lite)">
+							<param name="id" value="$PARAM[id]"/>
+						</include>
+						<control type="label">
+							<left>20</left>
+							<top>296</top>
+							<width>270</width>
+							<height>34</height>
+							<align>left</align>
+							<aligny>center</aligny>
+							<font>L_SrcL2</font>
+							<textcolor>FFFFFFFF</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+							<scroll>true</scroll>
+							<include content="L_MusicInk" condition="!Skin.HasSetting(lumen_lite)">
+								<param name="least" value="80"/>
+							</include>
+						</control>
+						<control type="label">
+							<left>20</left>
+							<top>326</top>
+							<width>270</width>
+							<height>30</height>
+							<align>left</align>
+							<aligny>center</aligny>
+							<font>L_Small</font>
+							<textcolor>B3FFFFFF</textcolor>
+							<label>$INFO[ListItem.Property(whose)]</label>
+							<include content="L_MusicInk" condition="!Skin.HasSetting(lumen_lite)">
+								<param name="least" value="71"/>
+							</include>
+						</control>
+					</control>
+				</focusedlayout>
+				<content target="music" sortby="playlist">$PARAM[path]</content>
+			</control>
+		</definition>
+	</include>
+	<include name="L_RecRounds">
+		<definition>
+			<control type="panel" id="$PARAM[id]">
+				<visible allowhiddenfocus="$PARAM[cards]">$PARAM[cards]</visible>
+				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+					<animation effect="fade" start="100" end="100" time="200" reversible="false">Hidden</animation>
+				</include>
+				<left>20</left>
+				<top>198</top>
+				<width>1812</width>
+				<height>S_high882</height>
+				<orientation>vertical</orientation>
+				<onback>2692</onback>
+				<onup>$PARAM[up]</onup>
+				<ondown>noop</ondown>
+				<onleft>noop</onleft>
+				<onright condition="$PARAM[lettered]">$PARAM[letters]</onright>
+				<onright condition="![$PARAM[lettered]]">noop</onright>
+				<onfocus>$PARAM[focus]</onfocus>
+				<include content="L_MusicClick">
+					<param name="id" value="$PARAM[id]"/>
+				</include>
+				<include content="L_Scroll">
+					<param name="time" value="300"/>
+				</include>
+				<preloaditems>2</preloaditems>
+				<itemlayout width="298" height="372">
+					<control type="image">
+						<left>20</left>
+						<top>20</top>
+						<width>270</width>
+						<height>270</height>
+						<texture diffuse="lumen/mask_round.png" colordiffuse="FF26262B">lumen/white.png</texture>
+					</control>
+					<control type="image">
+						<left>80</left>
+						<top>80</top>
+						<width>150</width>
+						<height>150</height>
+						<texture>$INFO[ListItem.Property(icon)]</texture>
+					</control>
+					<control type="image">
+						<left>20</left>
+						<top>20</top>
+						<width>270</width>
+						<height>270</height>
+						<aspectratio scalediffuse="false">scale</aspectratio>
+						<texture background="true" diffuse="lumen/mask_round.png">$INFO[ListItem.Property(cover)]</texture>
+					</control>
+					<include content="L_CardDim">
+						<param name="id" value="$PARAM[id]"/>
+						<param name="w" value="270"/>
+						<param name="h" value="270"/>
+						<param name="mask" value="mask_round.png"/>
+					</include>
+					<control type="group">
+						<control type="label">
+							<left>20</left>
+							<top>298</top>
+							<width>270</width>
+							<height>34</height>
+							<align>center</align>
+							<aligny>center</aligny>
+							<font>L_SrcL2</font>
+							<textcolor>CCFFFFFF</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
+						<control type="label">
+							<left>20</left>
+							<top>328</top>
+							<width>270</width>
+							<height>30</height>
+							<align>center</align>
+							<aligny>center</aligny>
+							<font>L_Small</font>
+							<textcolor>80FFFFFF</textcolor>
+							<label>$INFO[ListItem.Property(whose)]</label>
+						</control>
+					</control>
+				</itemlayout>
+				<focusedlayout width="298" height="372">
+					<control type="group">
+						<include content="L_CardGlide">
+							<param name="zoom" value="105"/>
+							<param name="center" value="155,90"/>
+							<param name="mid" value="155,155"/>
+							<param name="id" value="$PARAM[id]"/>
+						</include>
+						<control type="image">
+							<left>20</left>
+							<top>20</top>
+							<width>270</width>
+							<height>270</height>
+							<texture diffuse="lumen/mask_round.png" colordiffuse="FF26262B">lumen/white.png</texture>
+						</control>
+						<control type="image">
+							<left>80</left>
+							<top>80</top>
+							<width>150</width>
+							<height>150</height>
+							<texture>$INFO[ListItem.Property(icon)]</texture>
+						</control>
+						<control type="image">
+							<left>20</left>
+							<top>20</top>
+							<width>270</width>
+							<height>270</height>
+							<aspectratio scalediffuse="false">scale</aspectratio>
+							<texture background="true" diffuse="lumen/mask_round.png">$INFO[ListItem.Property(cover)]</texture>
+						</control>
+						<include content="L_CardSettle">
+							<param name="id" value="$PARAM[id]"/>
+							<param name="w" value="270"/>
+							<param name="h" value="270"/>
+							<param name="mask" value="mask_round.png"/>
+							<param name="dark" value="47000000"/>
+						</include>
+					</control>
+					<control type="group">
+						<include content="L_MusicNames" condition="!Skin.HasSetting(lumen_lite)">
+							<param name="id" value="$PARAM[id]"/>
+						</include>
+						<control type="label">
+							<left>20</left>
+							<top>298</top>
+							<width>270</width>
+							<height>34</height>
+							<align>center</align>
+							<aligny>center</aligny>
+							<font>L_SrcL2</font>
+							<textcolor>FFFFFFFF</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+							<scroll>true</scroll>
+							<include content="L_MusicInk" condition="!Skin.HasSetting(lumen_lite)">
+								<param name="least" value="80"/>
+							</include>
+						</control>
+						<control type="label">
+							<left>20</left>
+							<top>328</top>
+							<width>270</width>
+							<height>30</height>
+							<align>center</align>
+							<aligny>center</aligny>
+							<font>L_Small</font>
+							<textcolor>B3FFFFFF</textcolor>
+							<label>$INFO[ListItem.Property(whose)]</label>
+							<include content="L_MusicInk" condition="!Skin.HasSetting(lumen_lite)">
+								<param name="least" value="71"/>
+							</include>
+						</control>
+					</control>
+				</focusedlayout>
+				<content target="music" sortby="playlist">$PARAM[path]</content>
+			</control>
+		</definition>
+	</include>
 	<include name="L_RecAlbums">
 		<param name="above">true</param>
 		<param name="upper">noop</param>
@@ -2848,6 +3215,30 @@
 			<animation effect="slide" start="0,0" end="1178,180" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),artists4)">Conditional</animation>
 			<animation effect="slide" start="1474,180" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),artists5)">Conditional</animation>
 			<animation effect="slide" start="0,0" end="1474,180" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),artists5)">Conditional</animation>
+			<animation effect="slide" start="-7,124" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall0_0)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="-7,124" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall0_0)">Conditional</animation>
+			<animation effect="slide" start="-7,496" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall0_1)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="-7,496" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall0_1)">Conditional</animation>
+			<animation effect="slide" start="291,124" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall1_0)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="291,124" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall1_0)">Conditional</animation>
+			<animation effect="slide" start="291,496" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall1_1)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="291,496" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall1_1)">Conditional</animation>
+			<animation effect="slide" start="589,124" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall2_0)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="589,124" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall2_0)">Conditional</animation>
+			<animation effect="slide" start="589,496" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall2_1)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="589,496" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall2_1)">Conditional</animation>
+			<animation effect="slide" start="887,124" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall3_0)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="887,124" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall3_0)">Conditional</animation>
+			<animation effect="slide" start="887,496" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall3_1)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="887,496" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall3_1)">Conditional</animation>
+			<animation effect="slide" start="1185,124" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall4_0)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="1185,124" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall4_0)">Conditional</animation>
+			<animation effect="slide" start="1185,496" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall4_1)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="1185,496" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall4_1)">Conditional</animation>
+			<animation effect="slide" start="1483,124" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall5_0)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="1483,124" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall5_0)">Conditional</animation>
+			<animation effect="slide" start="1483,496" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall5_1)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="1483,496" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall5_1)">Conditional</animation>
 			<animation effect="slide" start="-7,466" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),people0)">Conditional</animation>
 			<animation effect="slide" start="0,0" end="-7,466" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),people0)">Conditional</animation>
 			<animation effect="slide" start="290,466" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),people1)">Conditional</animation>
@@ -2948,6 +3339,30 @@
 			<animation effect="zoom" start="100" end="56.88" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),artists4)">Conditional</animation>
 			<animation effect="zoom" start="56.88" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),artists5)">Conditional</animation>
 			<animation effect="zoom" start="100" end="56.88" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),artists5)">Conditional</animation>
+			<animation effect="zoom" start="59.06" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall0_0)">Conditional</animation>
+			<animation effect="zoom" start="100" end="59.06" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall0_0)">Conditional</animation>
+			<animation effect="zoom" start="59.06" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall0_1)">Conditional</animation>
+			<animation effect="zoom" start="100" end="59.06" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall0_1)">Conditional</animation>
+			<animation effect="zoom" start="59.06" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall1_0)">Conditional</animation>
+			<animation effect="zoom" start="100" end="59.06" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall1_0)">Conditional</animation>
+			<animation effect="zoom" start="59.06" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall1_1)">Conditional</animation>
+			<animation effect="zoom" start="100" end="59.06" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall1_1)">Conditional</animation>
+			<animation effect="zoom" start="59.06" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall2_0)">Conditional</animation>
+			<animation effect="zoom" start="100" end="59.06" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall2_0)">Conditional</animation>
+			<animation effect="zoom" start="59.06" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall2_1)">Conditional</animation>
+			<animation effect="zoom" start="100" end="59.06" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall2_1)">Conditional</animation>
+			<animation effect="zoom" start="59.06" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall3_0)">Conditional</animation>
+			<animation effect="zoom" start="100" end="59.06" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall3_0)">Conditional</animation>
+			<animation effect="zoom" start="59.06" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall3_1)">Conditional</animation>
+			<animation effect="zoom" start="100" end="59.06" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall3_1)">Conditional</animation>
+			<animation effect="zoom" start="59.06" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall4_0)">Conditional</animation>
+			<animation effect="zoom" start="100" end="59.06" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall4_0)">Conditional</animation>
+			<animation effect="zoom" start="59.06" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall4_1)">Conditional</animation>
+			<animation effect="zoom" start="100" end="59.06" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall4_1)">Conditional</animation>
+			<animation effect="zoom" start="59.06" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall5_0)">Conditional</animation>
+			<animation effect="zoom" start="100" end="59.06" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall5_0)">Conditional</animation>
+			<animation effect="zoom" start="59.06" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall5_1)">Conditional</animation>
+			<animation effect="zoom" start="100" end="59.06" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall5_1)">Conditional</animation>
 			<animation effect="zoom" start="56.88" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),people0)">Conditional</animation>
 			<animation effect="zoom" start="100" end="56.88" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),people0)">Conditional</animation>
 			<animation effect="zoom" start="56.88" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),people1)">Conditional</animation>
@@ -3434,6 +3849,30 @@
 			<animation effect="slide" start="0,0" end="1178,184" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),artists4)">Conditional</animation>
 			<animation effect="slide" start="1474,184" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),artists5)">Conditional</animation>
 			<animation effect="slide" start="0,0" end="1474,184" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),artists5)">Conditional</animation>
+			<animation effect="slide" start="-7,128" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall0_0)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="-7,128" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall0_0)">Conditional</animation>
+			<animation effect="slide" start="-7,500" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall0_1)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="-7,500" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall0_1)">Conditional</animation>
+			<animation effect="slide" start="291,128" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall1_0)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="291,128" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall1_0)">Conditional</animation>
+			<animation effect="slide" start="291,500" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall1_1)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="291,500" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall1_1)">Conditional</animation>
+			<animation effect="slide" start="589,128" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall2_0)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="589,128" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall2_0)">Conditional</animation>
+			<animation effect="slide" start="589,500" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall2_1)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="589,500" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall2_1)">Conditional</animation>
+			<animation effect="slide" start="887,128" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall3_0)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="887,128" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall3_0)">Conditional</animation>
+			<animation effect="slide" start="887,500" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall3_1)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="887,500" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall3_1)">Conditional</animation>
+			<animation effect="slide" start="1185,128" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall4_0)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="1185,128" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall4_0)">Conditional</animation>
+			<animation effect="slide" start="1185,500" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall4_1)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="1185,500" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall4_1)">Conditional</animation>
+			<animation effect="slide" start="1483,128" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall5_0)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="1483,128" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall5_0)">Conditional</animation>
+			<animation effect="slide" start="1483,500" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall5_1)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="1483,500" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall5_1)">Conditional</animation>
 			<animation effect="slide" start="-7,470" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),people0)">Conditional</animation>
 			<animation effect="slide" start="0,0" end="-7,470" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),people0)">Conditional</animation>
 			<animation effect="slide" start="290,470" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),people1)">Conditional</animation>
@@ -3534,6 +3973,30 @@
 			<animation effect="zoom" start="100" end="85.31" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),artists4)">Conditional</animation>
 			<animation effect="zoom" start="85.31" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),artists5)">Conditional</animation>
 			<animation effect="zoom" start="100" end="85.31" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),artists5)">Conditional</animation>
+			<animation effect="zoom" start="88.59" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall0_0)">Conditional</animation>
+			<animation effect="zoom" start="100" end="88.59" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall0_0)">Conditional</animation>
+			<animation effect="zoom" start="88.59" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall0_1)">Conditional</animation>
+			<animation effect="zoom" start="100" end="88.59" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall0_1)">Conditional</animation>
+			<animation effect="zoom" start="88.59" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall1_0)">Conditional</animation>
+			<animation effect="zoom" start="100" end="88.59" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall1_0)">Conditional</animation>
+			<animation effect="zoom" start="88.59" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall1_1)">Conditional</animation>
+			<animation effect="zoom" start="100" end="88.59" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall1_1)">Conditional</animation>
+			<animation effect="zoom" start="88.59" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall2_0)">Conditional</animation>
+			<animation effect="zoom" start="100" end="88.59" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall2_0)">Conditional</animation>
+			<animation effect="zoom" start="88.59" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall2_1)">Conditional</animation>
+			<animation effect="zoom" start="100" end="88.59" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall2_1)">Conditional</animation>
+			<animation effect="zoom" start="88.59" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall3_0)">Conditional</animation>
+			<animation effect="zoom" start="100" end="88.59" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall3_0)">Conditional</animation>
+			<animation effect="zoom" start="88.59" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall3_1)">Conditional</animation>
+			<animation effect="zoom" start="100" end="88.59" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall3_1)">Conditional</animation>
+			<animation effect="zoom" start="88.59" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall4_0)">Conditional</animation>
+			<animation effect="zoom" start="100" end="88.59" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall4_0)">Conditional</animation>
+			<animation effect="zoom" start="88.59" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall4_1)">Conditional</animation>
+			<animation effect="zoom" start="100" end="88.59" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall4_1)">Conditional</animation>
+			<animation effect="zoom" start="88.59" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall5_0)">Conditional</animation>
+			<animation effect="zoom" start="100" end="88.59" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall5_0)">Conditional</animation>
+			<animation effect="zoom" start="88.59" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall5_1)">Conditional</animation>
+			<animation effect="zoom" start="100" end="88.59" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall5_1)">Conditional</animation>
 			<animation effect="zoom" start="85.31" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),people0)">Conditional</animation>
 			<animation effect="zoom" start="100" end="85.31" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),people0)">Conditional</animation>
 			<animation effect="zoom" start="85.31" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),people1)">Conditional</animation>
@@ -4020,6 +4483,30 @@
 			<animation effect="slide" start="0,0" end="1178,184" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),artists4)">Conditional</animation>
 			<animation effect="slide" start="1474,184" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),artists5)">Conditional</animation>
 			<animation effect="slide" start="0,0" end="1474,184" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),artists5)">Conditional</animation>
+			<animation effect="slide" start="-7,128" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall0_0)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="-7,128" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall0_0)">Conditional</animation>
+			<animation effect="slide" start="-7,500" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall0_1)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="-7,500" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall0_1)">Conditional</animation>
+			<animation effect="slide" start="291,128" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall1_0)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="291,128" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall1_0)">Conditional</animation>
+			<animation effect="slide" start="291,500" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall1_1)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="291,500" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall1_1)">Conditional</animation>
+			<animation effect="slide" start="589,128" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall2_0)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="589,128" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall2_0)">Conditional</animation>
+			<animation effect="slide" start="589,500" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall2_1)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="589,500" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall2_1)">Conditional</animation>
+			<animation effect="slide" start="887,128" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall3_0)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="887,128" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall3_0)">Conditional</animation>
+			<animation effect="slide" start="887,500" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall3_1)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="887,500" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall3_1)">Conditional</animation>
+			<animation effect="slide" start="1185,128" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall4_0)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="1185,128" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall4_0)">Conditional</animation>
+			<animation effect="slide" start="1185,500" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall4_1)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="1185,500" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall4_1)">Conditional</animation>
+			<animation effect="slide" start="1483,128" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall5_0)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="1483,128" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall5_0)">Conditional</animation>
+			<animation effect="slide" start="1483,500" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall5_1)">Conditional</animation>
+			<animation effect="slide" start="0,0" end="1483,500" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall5_1)">Conditional</animation>
 			<animation effect="slide" start="-7,470" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),people0)">Conditional</animation>
 			<animation effect="slide" start="0,0" end="-7,470" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),people0)">Conditional</animation>
 			<animation effect="slide" start="290,470" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),people1)">Conditional</animation>
@@ -4120,6 +4607,30 @@
 			<animation effect="zoom" start="100" end="85.31" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),artists4)">Conditional</animation>
 			<animation effect="zoom" start="85.31" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),artists5)">Conditional</animation>
 			<animation effect="zoom" start="100" end="85.31" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),artists5)">Conditional</animation>
+			<animation effect="zoom" start="88.59" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall0_0)">Conditional</animation>
+			<animation effect="zoom" start="100" end="88.59" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall0_0)">Conditional</animation>
+			<animation effect="zoom" start="88.59" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall0_1)">Conditional</animation>
+			<animation effect="zoom" start="100" end="88.59" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall0_1)">Conditional</animation>
+			<animation effect="zoom" start="88.59" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall1_0)">Conditional</animation>
+			<animation effect="zoom" start="100" end="88.59" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall1_0)">Conditional</animation>
+			<animation effect="zoom" start="88.59" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall1_1)">Conditional</animation>
+			<animation effect="zoom" start="100" end="88.59" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall1_1)">Conditional</animation>
+			<animation effect="zoom" start="88.59" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall2_0)">Conditional</animation>
+			<animation effect="zoom" start="100" end="88.59" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall2_0)">Conditional</animation>
+			<animation effect="zoom" start="88.59" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall2_1)">Conditional</animation>
+			<animation effect="zoom" start="100" end="88.59" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall2_1)">Conditional</animation>
+			<animation effect="zoom" start="88.59" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall3_0)">Conditional</animation>
+			<animation effect="zoom" start="100" end="88.59" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall3_0)">Conditional</animation>
+			<animation effect="zoom" start="88.59" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall3_1)">Conditional</animation>
+			<animation effect="zoom" start="100" end="88.59" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall3_1)">Conditional</animation>
+			<animation effect="zoom" start="88.59" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall4_0)">Conditional</animation>
+			<animation effect="zoom" start="100" end="88.59" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall4_0)">Conditional</animation>
+			<animation effect="zoom" start="88.59" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall4_1)">Conditional</animation>
+			<animation effect="zoom" start="100" end="88.59" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall4_1)">Conditional</animation>
+			<animation effect="zoom" start="88.59" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall5_0)">Conditional</animation>
+			<animation effect="zoom" start="100" end="88.59" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall5_0)">Conditional</animation>
+			<animation effect="zoom" start="88.59" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall5_1)">Conditional</animation>
+			<animation effect="zoom" start="100" end="88.59" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),wall5_1)">Conditional</animation>
 			<animation effect="zoom" start="85.31" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),people0)">Conditional</animation>
 			<animation effect="zoom" start="100" end="85.31" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecOut_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),people0)">Conditional</animation>
 			<animation effect="zoom" start="85.31" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,86" condition="$EXP[L_RecIn_$PARAM[side]] + String.IsEqual(Window(Home).Property(lumen.mus.spot),people1)">Conditional</animation>

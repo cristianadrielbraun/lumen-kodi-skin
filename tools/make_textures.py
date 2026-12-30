@@ -863,7 +863,8 @@ DEFAULT_ICONS = {
 # in rows of two lines on a rounded square (lumen/tile/, seen at 72). That is Round; Soft and Square have one tile for both
 CIRCLES = ('play restart info tv episodes list_add list_in auto collection watched download stop sources subs_get trash similar pencil unwatch '  # a card's menu
            'settings refresh upload gauge '  # the gear menu
-           'drive film clock downloading folder').split()  # the Library tab's sections
+           'drive film clock downloading folder '  # the Library tab's sections
+           'shuffle next move list_off note disc playlist person').split()  # the menu of a card or a song of music (build_card_menu.py)
 TILES = ('identify gone scan add rows missing again space '  # Manage (lumen/identify.py: choices())
          'filter_off watched star length episodes season download drive search search_off refresh poster backdrop logo').split()  # the lists it opens
 
@@ -1027,6 +1028,12 @@ def music_styles():
 	save(rounded(175, 175, 12), 'mask_cover_small.png')
 	card_ring('ring_square_small.png', 195, 195, around(12, 10), 4)
 	save(rounded(60, 60, 8), 'mask_song.png')
+	# over the page while a card's menu is open (build_card_menu.py): all but the card, as large as the ring round it. White, for the colour of the dark
+	for name, w, h, r in (('cover', 290, 290, around(16, 10)), ('face', 280, 280, face_r(260) + 10 if face_r(260) else 0), ('sleeve', 350, 350, around(10, 10)), ('tracks', 760, 350, around(16, 10)),
+		('small', 195, 195, around(12, 10)), ('bill', 96, 96, around(22, 10)), ('song', 40, 40, corner(14))):
+		hole = Image.new('RGBA', (w, h), (255, 255, 255, 0))
+		hole.putalpha(ImageChops.invert(rounded(w, h, r, exact=True).getchannel('A')))
+		save(hole, 'over_hole_%s.png' % name)
 
 
 def record(by=1, thin=3):

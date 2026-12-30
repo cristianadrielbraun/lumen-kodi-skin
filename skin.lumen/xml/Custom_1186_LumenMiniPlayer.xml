@@ -3,12 +3,22 @@
 <window type="dialog" id="1186">
 	<!-- its screen --><coordinates><left>S_x0</left></coordinates><!-- /screen -->
 	<defaultcontrol always="true">1869</defaultcontrol>
-	<onunload condition="[!String.IsEmpty(Window(Home).Property(lumen.mini.stop)) | !Player.HasAudio] + String.IsEqual(Window(Home).Property(lumen.page),search)">SetFocus(9001)</onunload>
-	<onunload condition="[!String.IsEmpty(Window(Home).Property(lumen.mini.stop)) | !Player.HasAudio] + String.IsEqual(Window(Home).Property(lumen.page),tv)">SetFocus(9003)</onunload>
-	<onunload condition="[!String.IsEmpty(Window(Home).Property(lumen.mini.stop)) | !Player.HasAudio] + String.IsEqual(Window(Home).Property(lumen.page),library)">SetFocus(9004)</onunload>
-	<onunload condition="[!String.IsEmpty(Window(Home).Property(lumen.mini.stop)) | !Player.HasAudio] + String.IsEqual(Window(Home).Property(lumen.page),surprise)">SetFocus(9005)</onunload>
-	<onunload condition="[!String.IsEmpty(Window(Home).Property(lumen.mini.stop)) | !Player.HasAudio] + String.IsEqual(Window(Home).Property(lumen.page),music)">SetFocus(9007)</onunload>
-	<onunload condition="[!String.IsEmpty(Window(Home).Property(lumen.mini.stop)) | !Player.HasAudio] + !String.IsEqual(Window(Home).Property(lumen.page),search) + !String.IsEqual(Window(Home).Property(lumen.page),tv) + !String.IsEqual(Window(Home).Property(lumen.page),library) + !String.IsEqual(Window(Home).Property(lumen.page),surprise) + !String.IsEqual(Window(Home).Property(lumen.page),music)">SetFocus(9002)</onunload>
+	<onunload condition="[!String.IsEmpty(Window(Home).Property(lumen.mini.stop)) | !Player.HasAudio] + !Window.IsActive(1180) + String.IsEqual(Window(Home).Property(lumen.page),search)">SetFocus(9001)</onunload>
+	<onunload condition="[!String.IsEmpty(Window(Home).Property(lumen.mini.stop)) | !Player.HasAudio] + !Window.IsActive(1180) + String.IsEqual(Window(Home).Property(lumen.page),tv)">SetFocus(9003)</onunload>
+	<onunload condition="[!String.IsEmpty(Window(Home).Property(lumen.mini.stop)) | !Player.HasAudio] + !Window.IsActive(1180) + String.IsEqual(Window(Home).Property(lumen.page),library)">SetFocus(9004)</onunload>
+	<onunload condition="[!String.IsEmpty(Window(Home).Property(lumen.mini.stop)) | !Player.HasAudio] + !Window.IsActive(1180) + String.IsEqual(Window(Home).Property(lumen.page),surprise)">SetFocus(9005)</onunload>
+	<onunload condition="[!String.IsEmpty(Window(Home).Property(lumen.mini.stop)) | !Player.HasAudio] + !Window.IsActive(1180) + String.IsEqual(Window(Home).Property(lumen.page),music)">SetFocus(9007)</onunload>
+	<onunload condition="[!String.IsEmpty(Window(Home).Property(lumen.mini.stop)) | !Player.HasAudio] + Window.IsActive(1180) + String.IsEqual(Window(Home).Property(lumen.mus.at),a) + [String.IsEqual(Window(Home).Property(lumen.mus.a.kind),album) | String.IsEqual(Window(Home).Property(lumen.mus.a.kind),playlist)] + !String.IsEqual(Skin.String(lumen_album_page),below)">SetFocus(2701)</onunload>
+	<onunload condition="[!String.IsEmpty(Window(Home).Property(lumen.mini.stop)) | !Player.HasAudio] + Window.IsActive(1180) + String.IsEqual(Window(Home).Property(lumen.mus.at),a) + [String.IsEqual(Window(Home).Property(lumen.mus.a.kind),album) | String.IsEqual(Window(Home).Property(lumen.mus.a.kind),playlist)] + String.IsEqual(Skin.String(lumen_album_page),below)">SetFocus(2703)</onunload>
+	<onunload condition="[!String.IsEmpty(Window(Home).Property(lumen.mini.stop)) | !Player.HasAudio] + Window.IsActive(1180) + String.IsEqual(Window(Home).Property(lumen.mus.at),a) + [String.IsEqual(Window(Home).Property(lumen.mus.a.kind),artist)]">SetFocus(2704)</onunload>
+	<onunload condition="[!String.IsEmpty(Window(Home).Property(lumen.mini.stop)) | !Player.HasAudio] + Window.IsActive(1180) + String.IsEqual(Window(Home).Property(lumen.mus.at),a) + [String.IsEqual(Window(Home).Property(lumen.mus.a.kind),genre)]">SetFocus(2705)</onunload>
+	<onunload condition="[!String.IsEmpty(Window(Home).Property(lumen.mini.stop)) | !Player.HasAudio] + Window.IsActive(1180) + String.IsEqual(Window(Home).Property(lumen.mus.at),a) + [String.IsEqual(Window(Home).Property(lumen.mus.a.kind),every)]">SetFocus(2706)</onunload>
+	<onunload condition="[!String.IsEmpty(Window(Home).Property(lumen.mini.stop)) | !Player.HasAudio] + Window.IsActive(1180) + String.IsEqual(Window(Home).Property(lumen.mus.at),b) + [String.IsEqual(Window(Home).Property(lumen.mus.b.kind),album) | String.IsEqual(Window(Home).Property(lumen.mus.b.kind),playlist)] + !String.IsEqual(Skin.String(lumen_album_page),below)">SetFocus(2801)</onunload>
+	<onunload condition="[!String.IsEmpty(Window(Home).Property(lumen.mini.stop)) | !Player.HasAudio] + Window.IsActive(1180) + String.IsEqual(Window(Home).Property(lumen.mus.at),b) + [String.IsEqual(Window(Home).Property(lumen.mus.b.kind),album) | String.IsEqual(Window(Home).Property(lumen.mus.b.kind),playlist)] + String.IsEqual(Skin.String(lumen_album_page),below)">SetFocus(2803)</onunload>
+	<onunload condition="[!String.IsEmpty(Window(Home).Property(lumen.mini.stop)) | !Player.HasAudio] + Window.IsActive(1180) + String.IsEqual(Window(Home).Property(lumen.mus.at),b) + [String.IsEqual(Window(Home).Property(lumen.mus.b.kind),artist)]">SetFocus(2804)</onunload>
+	<onunload condition="[!String.IsEmpty(Window(Home).Property(lumen.mini.stop)) | !Player.HasAudio] + Window.IsActive(1180) + String.IsEqual(Window(Home).Property(lumen.mus.at),b) + [String.IsEqual(Window(Home).Property(lumen.mus.b.kind),genre)]">SetFocus(2805)</onunload>
+	<onunload condition="[!String.IsEmpty(Window(Home).Property(lumen.mini.stop)) | !Player.HasAudio] + Window.IsActive(1180) + String.IsEqual(Window(Home).Property(lumen.mus.at),b) + [String.IsEqual(Window(Home).Property(lumen.mus.b.kind),every)]">SetFocus(2806)</onunload>
+	<onunload condition="[!String.IsEmpty(Window(Home).Property(lumen.mini.stop)) | !Player.HasAudio] + !Window.IsActive(1180) + !String.IsEqual(Window(Home).Property(lumen.page),search) + !String.IsEqual(Window(Home).Property(lumen.page),tv) + !String.IsEqual(Window(Home).Property(lumen.page),library) + !String.IsEqual(Window(Home).Property(lumen.page),surprise) + !String.IsEqual(Window(Home).Property(lumen.page),music)">SetFocus(9002)</onunload>
 	<onunload condition="!String.IsEmpty(Window(Home).Property(lumen.mini.stop))">PlayerControl(Stop)</onunload>
 	<onunload>ClearProperty(lumen.mini.stop,home)</onunload>
 	<controls>
@@ -17,6 +27,7 @@
 				<animation effect="fade" start="0" end="100" time="180" reversible="false">WindowOpen</animation>
 				<animation effect="fade" start="100" end="0" time="140" reversible="false">WindowClose</animation>
 			</include>
+			<animation effect="slide" start="0,0" end="236,0" time="0" condition="Window.IsActive(1180)">Conditional</animation>
 			<control type="image">
 				<left>1368</left>
 				<top>40</top>
@@ -126,6 +137,7 @@
 			</control>
 		</control>
 		<control type="group">
+			<animation effect="slide" start="0,0" end="114,0" time="0" condition="Window.IsActive(1180)">Conditional</animation>
 			<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 				<animation type="WindowOpen">
 					<effect type="fade" start="0" end="100" time="180"/>

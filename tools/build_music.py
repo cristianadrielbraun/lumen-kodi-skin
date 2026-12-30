@@ -74,10 +74,10 @@ def covers():
 	return (one() + dim(side, side, mask) + named(20, 296, side, False), group(grows(105, 155, 90, MIDDLE['cover']), shadow(side, side, 'shadow_cover.png'), one(), settle(side, side, mask)) + named(20, 296, side, True), 298, 298)
 
 
-def rounds():
-	side, mask = 260, 'mask_round.png'
+def rounds(side=260):
+	mask = 'mask_round.png'
 	one = lambda: cover(20, 20, side, mask)
-	return (one() + dim(side, side, mask) + named(20, 288, side, False, 'center'), group(grows(105, 150, 90, MIDDLE['round']), one(), settle(side, side, mask)) + named(20, 288, side, True, 'center'), 296, 296)
+	return (one() + dim(side, side, mask) + named(20, side + 28, side, False, 'center'), group(grows(105, 20 + side // 2, 90, '%d,%d' % (20 + side // 2, 20 + side // 2)), one(), settle(side, side, mask)) + named(20, side + 28, side, True, 'center'), side + 36, side + 36)
 
 
 def ranks():
@@ -318,10 +318,14 @@ def index():
 		'<content sortby="playlist">$VAR[L_Rows_index_music]</content></control></include>' % home.MUSIC_INDEX)
 
 
-def pill(whole=False):
-	"""Beside the tabs while music plays, on every page of Home: what plays; OK opens the player."""
-	x, w = home.PLAYING_X, home.PLAYING_W
-	on = home.ON % home.PLAYING
+def not_lite_here(text):
+	return '<include content="L_NotLite" condition="!%s">%s</include>' % (LITE, text)
+
+
+def pill(whole=False, x=None, id=None, keys=''):
+	"""Beside the tabs while music plays, on every page of Home: what plays; OK opens the player. id, x, keys: on the pages of the music, at the top right (build_records.py)."""
+	x, w = x or home.PLAYING_X, home.PLAYING_W
+	on = home.ON % (id or home.PLAYING)
 	# the bars move while it plays (plays.gif, make_textures.py) and lie low and still while it is paused; in Lite they stand still, high or low
 	three = lambda colour, of=1, *more: group(*more, *(image(x + w - 52 + 9 * k, 80 - tall, 5, tall, 'lumen/white.png', colour) for k, tall in enumerate(round(tall * of) for tall in (12, 22, 16))))
 	sinks = anim('Visible', 'fade', 0, 100, 200) + anim('Hidden', 'fade', 100, 0, 200)
@@ -330,6 +334,10 @@ def pill(whole=False):
 	cover = image(x + 8, 48, 48, 48, 'lumen/white.png', 'FF3A3A42', mask='mask_round.png') + '<control type="image">%s<aspectratio scalediffuse="false">scale</aspectratio><texture background="true" diffuse="lumen/mask_round.png">$INFO[MusicPlayer.Cover]</texture></control>' % box(x + 8, 48, 48, 48)
 	if whole:  # by itself, as it is without the focus but for its colour: over it, while its controls are open under it (build_now_playing.py mini())
 		return image(x, 40, w, 64, 'lumen/pill.png', 'FF4A4A52', border=32) + cover + said(INK, DIM, 'false')
+	if id:
+		lit = '<control type="image">%s<texture border="32" colordiffuse="lumen_focus">lumen/pill.png</texture><visible>%s</visible>%s</control>' % (box(x, 40, w, 64), on, not_lite_here(anim('Visible', 'fade', 0, 100, 160) + anim('Hidden', 'fade', 100, 0, 160)))
+		return group(vis(home.PLAYS), not_lite_here(anim('Visible', 'fade', 0, 100, 240) + anim('Hidden', 'fade', 100, 0, 240)), image(x, 40, w, 64, 'lumen/pill.png', 'CC2B2B30', border=32), lit, cover, said(INK, DIM, on), said(DARK, 'B3141418', '!' + on),
+			'<control type="button" id="%d">%s<label /><texturefocus /><texturenofocus /><visible>%s</visible>%s</control>' % (id, box(x, 40, w, 64), home.PLAYS, keys))
 	starts = '<control type="group"><visible>%s + !%s</visible>' % (home.PLAYS, home.SEARCH) + ''.join(not_in_lite(n) for n in ('L_HomeClock', 'L_HomeClockBack', 'L_TabFades'))
 	# Under: below the tabs' light, which glides over it to its place here, or on to the settings icon (build_home.py marks)
 	return ('<include name="L_MusicPillUnder">' + starts + image(x, 40, w, 64, 'lumen/pill.png', 'CC2B2B30', border=32) + '</control></include>\n<include name="L_MusicPill">' + starts +

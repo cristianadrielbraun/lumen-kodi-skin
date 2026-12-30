@@ -4,8 +4,8 @@
 	<visible>false</visible>
 	<onload>SetProperty(lumen.dipped,1,home)</onload>
 	<onload condition="String.IsEqual(Window(Home).Property(lumen.down),long)">SetProperty(lumen.longpress,1,home)</onload>
-	<onload condition="![String.IsEqual(Window(Home).Property(lumen.down),long) + Window.IsActive(home) + Control.HasFocus(9011)]">Action(Select)</onload>
-	<onload condition="String.IsEqual(Window(Home).Property(lumen.down),long) + Window.IsActive(home) + Control.HasFocus(9011)">ActivateWindow(1186)</onload>
+	<onload condition="![String.IsEqual(Window(Home).Property(lumen.down),long) + [Window.IsActive(home) + Control.HasFocus(9011) | Control.HasFocus(2694)]]">Action(Select)</onload>
+	<onload condition="String.IsEqual(Window(Home).Property(lumen.down),long) + [Window.IsActive(home) + Control.HasFocus(9011) | Control.HasFocus(2694)]">ActivateWindow(1186)</onload>
 	<onload>ClearProperty(lumen.longpress,home)</onload>
 	<onload>ClearProperty(lumen.dipped,home)</onload>
 </window>

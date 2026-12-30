@@ -372,6 +372,16 @@ def gone(d):
 def space(d):
 	d.add(box(34, 40, 132, 144, 24), FAR); o = orb(100, 100, 48) if K == 'round' else sq(100, 100, 45); w = Polygon([(100, 100), (100, 0), (300, 0), (300, 215)])
 	d.add(o.difference(w), NEAR).add(o.intersection(w), L).cut(disc(100, 100, 13)).add(box(54, 160, 54, 10), NEAR).add(disc(144, 165, 7), L)
+@icon
+def shuffle(d):
+	d.add(line((26, 146), (60, 146), (78, 126), w=16, r=12), NEAR).add(line((104, 96), (122, 78), (144, 78), w=16, r=12), NEAR).add(cap(163, 78, 24, 0), NEAR)
+	d.add(line((26, 78), (60, 78), (122, 146), (144, 146), w=16, r=12), L, 7).add(cap(163, 146, 24, 0), L)
+@icon
+def next_(d): d.add(tri(46, 63, .62), L).add(box(80, 54, 92, 18), L).add(box(28, 102, 144, 18), NEAR).add(box(28, 150, 100, 18), FAR)
+@icon
+def move(d): d.add(arrow(68, 160, 62, 30, 17), NEAR).add(arrow(132, 64, 162, 30, 17), L)
+@icon
+def list_off(d): lines(d).badge(cross(136, 148, 12, 11))
 
 ROOM = 74  # how far from the middle a drawing may reach in the round tile, whose radius is 100
 def into_circle(d):

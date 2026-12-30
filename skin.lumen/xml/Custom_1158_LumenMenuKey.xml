@@ -4,7 +4,7 @@
 	<visible>false</visible>
 	<onload condition="[ListItem.Property(tmdb_id) + [String.IsEqual(ListItem.Property(dbtype),movie) | String.IsEqual(ListItem.Property(dbtype),tvshow) | String.IsEqual(ListItem.Property(dbtype),episode)] | String.IsEqual(ListItem.Property(dbtype),music)]">SetProperty(lumen.longpress,1,home)</onload>
 	<onload condition="[ListItem.Property(tmdb_id) + [String.IsEqual(ListItem.Property(dbtype),movie) | String.IsEqual(ListItem.Property(dbtype),tvshow) | String.IsEqual(ListItem.Property(dbtype),episode)] | String.IsEqual(ListItem.Property(dbtype),music)]">Action(Select)</onload>
-	<onload condition="![[ListItem.Property(tmdb_id) + [String.IsEqual(ListItem.Property(dbtype),movie) | String.IsEqual(ListItem.Property(dbtype),tvshow) | String.IsEqual(ListItem.Property(dbtype),episode)] | String.IsEqual(ListItem.Property(dbtype),music)]] + ![Window.IsActive(home) + Control.HasFocus(9011)]">Action(ContextMenu)</onload>
+	<onload condition="![[ListItem.Property(tmdb_id) + [String.IsEqual(ListItem.Property(dbtype),movie) | String.IsEqual(ListItem.Property(dbtype),tvshow) | String.IsEqual(ListItem.Property(dbtype),episode)] | String.IsEqual(ListItem.Property(dbtype),music)]] + ![[Window.IsActive(home) + Control.HasFocus(9011) | Control.HasFocus(2694)]]">Action(ContextMenu)</onload>
 	<onload>ClearProperty(lumen.longpress,home)</onload>
-	<onload condition="Window.IsActive(home) + Control.HasFocus(9011)">ActivateWindow(1186)</onload>
+	<onload condition="[Window.IsActive(home) + Control.HasFocus(9011) | Control.HasFocus(2694)]">ActivateWindow(1186)</onload>
 </window>

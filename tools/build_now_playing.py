@@ -50,7 +50,7 @@ SIDE, MID, DISC, PHOTO, OPEN, RADIO, REST = map(exp, ('Side', 'Mid', 'Disc', 'Ph
 COVER = 40, 90, 540
 COVERS = {MID: (660, 70, 600), PHOTO: (40, 692, 220)}
 OPENED = {MID: 340, DISC: 660}
-FROM = {'pill': (1376, 48, 48), 'side': (40, 90, 480), 'below': (40, 86, 320)}  # where it comes from: the pill on Home (build_music.py), an album's page (build_records.py)
+FROM = {'pill': (1376, 48, 48), 'side': (40, 90, 480), 'below': (40, 86, 320), 'corner': (1612, 48, 48)}  # where it comes from: the pill on Home (build_music.py), an album's page or the pill at its top right (build_records.py)
 RECORD = 70, 150, 780
 # the buttons: how large, the one that plays, a pill's width, the gap; and where their line is in each look
 SMALL, LARGE, GAP = 68, 84, 8
@@ -388,9 +388,13 @@ def mini():
 	light goes with the focus: over the white pill, which keeps Home's, one lies as it is without. Up from the line, or Back, and they are gone. Stop closes it first: Home gets the
 	focus back on something that is about to go, so it is put on the tab of its page then, as it is when the music ends by itself."""
 	import build_music
+	import build_records as records
 	row_w, edge = 5 * SMALL + LARGE + 5 * GAP, 28
 	w, h = row_w + 2 * edge, 206
 	x, y = home.PLAYING_X + home.PLAYING_W // 2 - w // 2, 116
+	# on the pages of the music, where what plays is at the top right: the pill's copy goes there, and what is under it as far as the edge lets it
+	paged = 'Window.IsActive(%d)' % records.WINDOW
+	there = lambda by: '<animation effect="slide" start="0,0" end="%d,0" time="0" condition="%s">Conditional</animation>' % (by, paged)
 	rx, ry = x + edge, y + 98
 	song, closes = '!' + RADIO, 'Dialog.Close(%d)' % MINI
 	ours = lambda text: re.sub(r'<onback condition=.*?</onback>', '', re.sub(r'\b(%s)\b' % '|'.join(map(str, (*MINI_IDS, LINE))), lambda m: str({**MINI_IDS, LINE: MINI_LINE}[int(m[0])]), text))
@@ -406,15 +410,15 @@ def mini():
 	seek = '<control type="button" id="%d">%s%s<label /><texturefocus /><texturenofocus /><onleft>Seek(-10)</onleft><onright>Seek(10)</onright><onclick>PlayerControl(Play)</onclick><ondown>1860</ondown><onup>%s</onup></control>' % (MINI_LINE, box(0, 0, 1, 1), vis(song), closes)
 	quick = '<animation effect="fade" start="100" end="100" time="0">Focus</animation>'
 	lost = invisible(MINI_LOST, quick, '<onfocus condition="%s">SetFocus(%d)</onfocus><onfocus condition="!%s">%s</onfocus>' % (home.PLAYS, MINI_IDS[PLAY], home.PLAYS, closes))
-	ends, tabs = '[!String.IsEmpty(Window(Home).Property(lumen.mini.stop)) | !%s]' % home.PLAYS, {'search': 9001, 'tv': 9003, 'library': 9004, 'surprise': 9005, 'music': 9007}
+	ends, tabs = '[!String.IsEmpty(Window(Home).Property(lumen.mini.stop)) | !%s] + !%s' % (home.PLAYS, paged), {'search': 9001, 'tv': 9003, 'library': 9004, 'surprise': 9005, 'music': 9007}
 	gone = lambda do, when: '<onunload condition="%s">%s</onunload>' % (when, do)
-	leaves_ = ''.join(gone('SetFocus(%d)' % tab, '%s + %s' % (ends, home.PAGE % page)) for page, tab in tabs.items()) + gone('SetFocus(9002)', ' + '.join([ends] + ['!' + home.PAGE % page for page in tabs])) + gone(
+	leaves_ = ''.join(gone('SetFocus(%d)' % tab, '%s + %s' % (ends, home.PAGE % page)) for page, tab in tabs.items()) + ''.join(gone('SetFocus(%d)' % id, '%s + %s' % (ends.replace('!' + paged, paged), when)) for side in records.SIDES for when, id in records.ways_in(side)) + gone('SetFocus(9002)', ' + '.join([ends] + ['!' + home.PAGE % page for page in tabs])) + gone(
 		'PlayerControl(Stop)', '!String.IsEmpty(Window(Home).Property(lumen.mini.stop))') + '<onunload>ClearProperty(lumen.mini.stop,home)</onunload>'
 	falls = not_lite('<animation type="WindowOpen"><effect type="fade" start="0" end="100" time="180" /><effect type="slide" start="0,-20" end="0,0" time="220"%s /></animation>' % SMOOTH,
 		'<animation type="WindowClose"><effect type="fade" start="100" end="0" time="140" /><effect type="slide" start="0,0" end="0,-12" time="140" /></animation>')
 	over = not_lite(anim('WindowOpen', 'fade', 0, 100, 180), anim('WindowClose', 'fade', 100, 0, 140))
 	said_ = words(rx, y + 30, row_w, 40, 'L_Header', '$VAR[L_NpTitle]', align='center', when=RADIO)
-	return '<window type="dialog" id="%d"><defaultcontrol always="true">%d</defaultcontrol>%s<controls>' % (MINI, MINI_LOST, leaves_) + group(over, build_music.pill(True)) + group(
+	return '<window type="dialog" id="%d"><defaultcontrol always="true">%d</defaultcontrol>%s<controls>' % (MINI, MINI_LOST, leaves_) + group(over, there(records.PILL_X - home.PLAYING_X), build_music.pill(True)) + group(there(1880 - x - w),
 		falls, image(x, y, w, h, 'lumen/panel.png', 'lumen_panel', border=32), said_, ours(line(rx, y + 26, row_w)), group(vis(home.PLAYS), row, seek, ours(repeats(rx, ry)))) + lost + '</controls></window>'
 
 

@@ -354,7 +354,9 @@ def record_looks(corner, w, h):
 		'album_below': cover(4, 40, 86, 320) + words(400, 96, 640) + buttons(400, 400, 1, 1) + columns(540, 5) + bar(40, 1000, 300, 26, '#D0D0D4'),
 		'artist_portrait': person(40, 86, 320, 160) + words(400, 96, 640) + buttons(400, 400, 1, 1) + bar(40, 546, 200, 28, '#D0D0D4') + covers(600) + bar(40, 990, 300, 28, '#D0D0D4'),
 		'artist_wide': '<g>%s</g>' % r(700, 0, 1220, 700, 0, 'url(#wide)') + c(1360, 300, 120, L) + p('M1100 700a260 260 0 0 1 520 0z', PAINTS[2][2]) + r(700, 0, 1220, 700, 0, 'url(#side)') + r(700, 400, 1220, 302, 0, 'url(#low)')
-			+ words(40, 150, 600) + buttons(40, 460, 1, 1) + covers(650)}
+			+ words(40, 150, 600) + buttons(40, 460, 1, 1) + covers(650),
+		'all_wall': bar(40, 48, 300, 44, '#E8E8EA') + buttons(40, 124, 1, 1) + ''.join(cover(2 + k * 5 + n * 3, 40 + k * 298, 220 + n * 340, 270) for n in range(3) for k in range(6)) + ''.join(bar(1850, 224 + k * 40, 24, 14) for k in range(21)),
+		'all_row': buttons(40, 40, 1, 1) + bar(40, 210, 700, 64, '#E8E8EA') + bar(40, 330, 520, 24) + bar(40, 536, 300, 28, '#D0D0D4') + covers(600)}
 	fades_ = ('<defs><linearGradient id="wide" x2="0" y2="1"><stop offset="0" stop-color="#5A4A62"/><stop offset="1" stop-color="#33405A"/></linearGradient><linearGradient id="side"><stop offset="0" stop-color="#0D0D10"/><stop offset=".45" stop-color="#0D0D10" stop-opacity="0"/></linearGradient>'
 		'<linearGradient id="low" x2="0" y2="1"><stop offset="0" stop-color="#0D0D10" stop-opacity="0"/><stop offset="1" stop-color="#0D0D10"/></linearGradient></defs>')
 	return {k: render('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 1920 1080">%s%s%s</svg>' % (w, h, fades_, r(0, 0, 1920, 1080, 0, '#0D0D10'), d.replace(BG, '#141418'))) for k, d in looks_.items()}
