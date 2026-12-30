@@ -787,16 +787,16 @@
 	<include name="L_InkUnder">
 		<param name="of" default="0" />
 		<definition>
-			<visible>!Skin.HasSetting(lumen_lite) + !Control.IsVisible(78$PARAM[of]1) + !Control.IsVisible(78$PARAM[of]2) + Control.IsVisible($PARAM[of])</visible>
+			<visible>!Skin.HasSetting(lumen_lite) + Control.IsVisible(78$PARAM[of]3) + !Control.IsVisible(78$PARAM[of]1) + !Control.IsVisible(78$PARAM[of]2) + Control.IsVisible($PARAM[of])</visible>
 		</definition>
 	</include>
 	<include name="L_InkOver">
 		<param name="of" default="0" />
 		<definition>
-			<animation type="Focus" condition="!Skin.HasSetting(lumen_lite) + !Control.IsVisible(78$PARAM[of]1) + !Control.IsVisible(78$PARAM[of]2)" reversible="false">
+			<animation type="Focus" condition="!Skin.HasSetting(lumen_lite) + Control.IsVisible(78$PARAM[of]3) + !Control.IsVisible(78$PARAM[of]1) + !Control.IsVisible(78$PARAM[of]2)" reversible="false">
 				<effect type="fade" start="0" end="100" time="180" tween="cubic" easing="out" />
 			</animation>
-			<animation type="Unfocus" condition="!Skin.HasSetting(lumen_lite) + !Control.IsVisible(78$PARAM[of]1) + !Control.IsVisible(78$PARAM[of]2)" reversible="false">
+			<animation type="Unfocus" condition="!Skin.HasSetting(lumen_lite) + Control.IsVisible(78$PARAM[of]3) + !Control.IsVisible(78$PARAM[of]1) + !Control.IsVisible(78$PARAM[of]2)" reversible="false">
 				<effect type="fade" start="100" end="0" time="180" tween="cubic" easing="out" />
 			</animation>
 		</definition>
@@ -811,6 +811,9 @@
 			<control type="group" id="78$PARAM[of]2">
 				<visible>!Control.HasFocus($PARAM[of]) | Integer.IsEven(Container($PARAM[of]).CurrentItem)</visible>
 				<animation effect="fade" start="100" end="100" delay="200" time="1">Visible</animation>
+			</control>
+			<control type="group" id="78$PARAM[of]3">
+				<animation effect="fade" start="100" end="100" delay="200" time="1" reversible="false">WindowOpen</animation>
 			</control>
 		</definition>
 	</include>

@@ -582,11 +582,13 @@ def components():
 	c.append(include('L_InkClocks', *[clock('77$PARAM[set]%d%d' % (which, k), '$PARAM[%s]' % when, delay) for which, when in ((1, 'odd'), (2, 'even')) for k, delay in enumerate(NEAR, 1)],
 	                 params={'set': '0', 'odd': 'true', 'even': 'true'}))
 	c.append(include('L_InkFarClocks', *[clock('77$PARAM[set]0%d' % k, '$PARAM[when]', delay) for k, delay in enumerate(FAR, 1)], params={'set': '0', 'when': 'true'}))
-	moving = '!%s + !Control.IsVisible(78$PARAM[of]1) + !Control.IsVisible(78$PARAM[of]2)' % LITE
+	# 3: the window has been open for as long as the light takes: a list that opens on its chosen row has that row's text dark at once
+	moving = '!%s + Control.IsVisible(78$PARAM[of]3) + !Control.IsVisible(78$PARAM[of]1) + !Control.IsVisible(78$PARAM[of]2)' % LITE
 	fade = lambda kind, start, end: anim(kind, effect('fade', start, end, '180', tween='cubic', easing='out'), condition=moving, reversible='false')
 	c.append(include('L_InkUnder', vis(moving + ' + Control.IsVisible($PARAM[of])'), params={'of': '0'}))  # not under a dialog (remembers), where the clocks can't be read
 	c.append(include('L_InkOver', fade('Focus', '0', '100'), fade('Unfocus', '100', '0'), params={'of': '0'}))
 	c.append(include('L_ListClocks', *[clock('78$PARAM[of]%d' % which, '!Control.HasFocus($PARAM[of]) | Integer.Is%s(Container($PARAM[of]).CurrentItem)' % kind, 200) for which, kind in ((1, 'Odd'), (2, 'Even'))],
+	                 control('group', E('animation', 'WindowOpen', effect='fade', start='100', end='100', delay='200', time='1', reversible='false'), id='78$PARAM[of]3'),
 	                 params={'of': '0'}))
 	c.extend(ink_vars())
 	c.append(include('L_RowFocusLite', E('texturefocus', 'lumen/list_pill.png', border='32', colordiffuse='lumen_focus')))

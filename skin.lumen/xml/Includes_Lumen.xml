@@ -780,9 +780,10 @@
 			<control type="group" id="76$PARAM[set]8"><visible>$PARAM[list].Position(8) | $PARAM[list].Position(9) | $PARAM[list].Position(10) | $PARAM[list].Position(11)</visible></control>
 		</definition>
 	</include>
+	<!-- time 0, not 1: 1 ms is only over a frame later, and until then the light would show at the first row -->
 	<include name="L_SnapStep">
-		<animation effect="slide" start="0,0" end="$PARAM[by]" time="1" reversible="false" condition="$PARAM[at]">Conditional</animation>
-		<animation effect="slide" start="$PARAM[by]" end="0,0" time="1" reversible="false" condition="![$PARAM[at]]">Conditional</animation>
+		<animation effect="slide" start="0,0" end="$PARAM[by]" time="0" reversible="false" condition="$PARAM[at]">Conditional</animation>
+		<animation effect="slide" start="$PARAM[by]" end="0,0" time="0" reversible="false" condition="![$PARAM[at]]">Conditional</animation>
 	</include>
 	<!-- $PARAM[left], $PARAM[top]: where the rows' list is once its row has the focus; pitch: from one card to the next; w, h, texture,
 	     zoom, center: the ring's, and the card's under it (L_CardGlide); ten: the row shows up to ten cards, not seven. shown: a row has
