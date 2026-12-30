@@ -12,6 +12,10 @@ Ids: 1159 button row (1160 Play, 1161 season download, 1157 Auto-download, 1158 
 	<onload>ClearProperty(lumen.ahead.key,home)</onload>  <!-- the plugin sets them for this title -->
 	<!-- from Home and back: tools/build_info_moves.py -->
 	<onload>ClearProperty(lumen.info.opens,home)</onload>
+	<!-- On an episode (Includes_Lumen.xml L_RowClick): Kodi leaves the list of episodes where it stood with the show before. From its start the place that the episode gets is known
+	     beforehand (tools/build_info_moves.py flying()) -->
+	<onload condition="!String.IsEmpty(Window(Home).Property(lumen.show.focus_index))">SetFocus(1152,0,absolute)</onload>
+	<onload condition="!String.IsEmpty(Window(Home).Property(lumen.show.focus_index))">SetFocus(1160)</onload>
 	<onunload>SetProperty(lumen.trip.pressed,$INFO[Window(Home).Property(lumen.press)],home)</onunload>
 	<onunload>ClearProperty(lumen.press,home)</onunload>
 	<onunload>ClearProperty(lumen.working,home)</onunload>

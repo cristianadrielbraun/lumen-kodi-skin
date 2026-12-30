@@ -114,7 +114,8 @@ def image(x, y, w, h, texture, colour=None, when=None, border=None, mask=None, m
 
 
 def picture(x, y, w, h, of, mask, when=None, more=''):
-	return '<control type="image">%s<aspectratio scalediffuse="false">scale</aspectratio><texture background="true" diffuse="lumen/%s">$INFO[%s]</texture>%s%s</control>' % (box(x, y, w, h), mask, P % of, vis(when), more)
+	of = '$VAR[L_CardStill]' if of == 'fanart' else '$INFO[%s]' % (P % of)  # an episode's own in Continue Watching (Includes_Lumen.xml)
+	return '<control type="image">%s<aspectratio scalediffuse="false">scale</aspectratio><texture background="true" diffuse="lumen/%s">%s</texture>%s%s</control>' % (box(x, y, w, h), mask, of, vis(when), more)
 
 
 def blank(x, y, w, h, mask):
@@ -254,7 +255,7 @@ def closed_include(narrow, closed, mask):
 
 def nearby():
 	"""The wide pictures of the cards at both sides, a dot each that isn't seen: Kodi has them loaded then when one of them opens."""
-	return group(*('<control type="image">%s<texture background="true" colordiffuse="01FFFFFF">$INFO[Container(%s).ListItem(%d).Property(fanart)]</texture></control>' % (box(24, 24, 1, 1), ID, n) for n in (1, -1)), when=ON)
+	return group(*('<control type="image">%s<texture background="true" colordiffuse="01FFFFFF">$INFO[Container(%s).ListItem(%d).Property(%s)]</texture>%s</control>' % (box(24, 24, 1, 1), ID, n, what, vis('!Container(%s).ListItem(%d).Property(still)' % (ID, n)) if what == 'fanart' else '') for n in (1, -1) for what in ('fanart', 'still')), when=ON)
 
 
 def unfold():

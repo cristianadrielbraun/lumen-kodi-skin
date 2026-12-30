@@ -109,6 +109,12 @@ def blurred(still_paths, log=None):
 	return out
 
 
+def made(still_path):
+	"""The blurred copy of a still if there is one ('' if not): no download."""
+	path = os.path.join(_folder(), _name(still_path, blur.wanted()))
+	return path if os.path.exists(path) else ''
+
+
 def one(still_path, log=None):
 	"""The blurred copy of one still ('' when it could not be made)."""
 	return blurred([still_path], log).get(still_path, '') if still_path else ''

@@ -68,6 +68,11 @@
 		<value condition="Control.HasFocus(1300)">FF141418</value>
 		<value>B3FFFFFF</value>
 	</variable>
+	<!-- a wide card's picture: in Continue Watching an episode has its own (lumen/cards.py still), not its show's -->
+	<variable name="L_CardStill">
+		<value condition="ListItem.Property(still)">$INFO[ListItem.Property(still)]</value>
+		<value>$INFO[ListItem.Property(fanart)]</value>
+	</variable>
 	<variable name="L_CardCaption">
 		<!-- episodes in the home rows: the download state goes in the caption (a corner badge on the show's artwork would
 		     read as "the whole show is downloaded"); the show page's episode cards keep the badge -->
@@ -1311,7 +1316,7 @@
 			<width>400</width>
 			<height>225</height>
 			<aspectratio scalediffuse="false">scale</aspectratio>
-			<texture background="true" diffuse="lumen/mask_landscape.png">$INFO[ListItem.Property(fanart)]</texture>
+			<texture background="true" diffuse="lumen/mask_landscape.png">$VAR[L_CardStill]</texture>
 		</control>
 		<control type="image">
 			<left>40</left>

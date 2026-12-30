@@ -14,6 +14,7 @@ makes cards sets the same ones. A stored title's (facts()):
     the disc in the corner), subs_es, subs_code; tile (a genre): drawn over the picture; extra says that a card has one of them
   download (as mark, without local), local (Play plays that file: library.py)
   continue (in Continue Watching), more (See all: opens the full list, which query asks for)
+  still (in Continue Watching): the episode's own picture, which its card shows in place of fanart; blurred with Hide episode spoilers
   poster, fanart, clearlogo, bar (the slice of the backdrop behind Home's top bar, blurred): pictures
 The lists of the pages (movie.py, show.py, person.py, downloads.py) add their own: thumb (a person, an episode), owner...
 """
@@ -82,6 +83,8 @@ class Look:
 			self.chips = subs.with_subtitles()
 		self.own = library.have()
 		self.hidden = hidden_plots()
+		from lumen import spoilers
+		self.guard = spoilers.on()
 
 	def plot(self, text, kind):
 		"""An unwatched title's plot, or Kodi's line saying that it is hidden."""
@@ -89,6 +92,17 @@ class Look:
 			import xbmc
 			return xbmc.getLocalizedString(20370)
 		return text
+
+	def still(self, name, large=False):
+		"""The address of an episode's picture, the very one the show's page has (show.py episodes), so that Kodi has it already as that opens.
+		Hide episode spoilers: its blurred copy, if that has been made (rowfiles.py), else none."""
+		if not name:
+			return ''
+		if self.guard:
+			from lumen import spoilers
+			return spoilers.made(name)
+		from lumen import sources
+		return sources._img(sources.FANART if large and not self.lite else sources.STILL, name)
 
 	def badge(self, job_id):
 		"""A title's download as its card shows it: (state, subtitle chip), or None."""
@@ -146,9 +160,9 @@ def art(it, lite):
 	return {k: v for k, v in config.card_art(pictures, lite).items() if v}
 
 
-def facts(it, look, mine=False, brief=False):
+def facts(it, look, mine=False, brief=False, large=False):
 	"""(label, properties, art) of a stored title (sources.py _item), a genre tile or a See all card. Only what it has:
-	an empty property is left out. mine: a list of what you have, which needn't mark it so. brief: with the plot as a fact card has it."""
+	an empty property is left out. mine: a list of what you have, which needn't mark it so. brief: with the plot as a fact card has it. large: its card is as wide as the screen."""
 	kind = it.get('kind')
 	if kind == 'more':
 		shown = {'poster': 'special://skin/media/lumen/more_poster.png'}
@@ -173,6 +187,6 @@ def facts(it, look, mine=False, brief=False):
 		props['brief'] = wrap.lines(' '.join(look.plot(m['plot'], kind).split()), *BRIEF)
 	if kind == 'episode':
 		props.update(title=it.get('episode_title'), season=str(it['season']), episode=it['episode'],
-		             ep_index=str(int(it['episode']) - 1) if it.get('episode') else '')
+		             ep_index=str(int(it['episode']) - 1) if it.get('episode') else '', still=look.still(it.get('still'), large))
 	props.update((k, shown[k]) for k in PICTURES if k in shown)
 	return it['label'], {k: str(v) for k, v in props.items() if v}, shown

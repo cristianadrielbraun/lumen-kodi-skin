@@ -273,6 +273,7 @@ class Fetcher:
 				if not cardmenu.is_hidden(hidden, media, e[1], e[0]):
 					picked.append(e)
 		metas = self.details_many([(media, e[1]) for e in picked])
+		stills = self.stills([e[1:4] for e in picked]) if media != 'movie' else {}
 		items = []
 		for (when, tmdb_id, season, episode, ep_title, progress, seconds), meta in zip(picked, metas):
 			if not meta:
@@ -287,10 +288,35 @@ class Fetcher:
 				item['label2'] = lang.t('S%d · E%d  %s') % (season, episode, ep_title)
 				item['season'], item['episode'] = season, episode
 				item['episode_title'] = ep_title
+				if stills.get((tmdb_id, season, episode)):
+					item['still'] = stills[tmdb_id, season, episode]  # its name at TMDb: cards.py makes the address
 				item['path'] = _pov(mode='play_media', mediatype='episode', tmdb_id=tmdb_id, season=season, episode=episode)
 				item['folder'] = False
 			items.append(item)
 		return items
+
+	def stills(self, episodes):
+		"""{(tmdb id, season, episode): its picture's name at TMDb}, of those that have one: from the seasons as the show's page has them, and then
+		kept with the titles' details. One without is looked for again."""
+		from lumen import paths, show
+		def season(which):
+			try:
+				return show.season_data(paths.PROFILE, *which, old=show.OLD).get('episodes') or []
+			except Exception as e:  # the show's picture will do
+				self.log('season %s of %s failed: %s' % (which[1], which[0], e))
+		key, now = lambda e: 'still:%s:%s:%s' % e, time.time()
+		hits = {e: self.meta.get(key(e)) for e in episodes}
+		ask = [e for e, hit in hits.items() if not hit or now - hit['t'] > (META_TTL if hit['d'] else show.SEASON_TTL)]
+		found = {e: hit['d'] for e, hit in hits.items() if hit}
+		seasons = list(dict.fromkeys(e[:2] for e in ask))
+		if seasons:
+			with net.ThreadPoolExecutor(min(8, len(seasons))) as pool:
+				records = dict(zip(seasons, pool.map(season, seasons)))
+			for e in ask:
+				if records[e[:2]] is not None:
+					found[e] = next((one.get('still_path') or '' for one in records[e[:2]] if one.get('episode_number') == e[2]), '')
+					self.meta[key(e)] = {'t': now, 'd': found[e]}
+		return found
 
 	def history(self, media):
 		"""[tmdb id] of the movies watched (media 'movie'), or of the shows ('tv'), the last one first."""

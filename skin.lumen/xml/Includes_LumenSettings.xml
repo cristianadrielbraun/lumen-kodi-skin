@@ -1059,6 +1059,7 @@
 					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /><param name="switch" value="$VAR[L_SwitchFar]" /></include>
 					<selected>Skin.HasSetting(lumen_spoilers)</selected>
 					<onclick>Skin.ToggleSetting(lumen_spoilers)</onclick>
+					<onclick>$VAR[L_Run]action=publish)</onclick>
 				</control>
 				<control type="radiobutton" id="892">
 					<label>$LOCALIZE[31299]</label>

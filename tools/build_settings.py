@@ -74,7 +74,7 @@ STRINGS = {
     'Blur with Pillow': 31895,
     "The method used to blur pictures, such as the top bar or episodes you haven't watched. On: Pillow, a picture library some Kodi installs include. Off: Lumen's own code, which works everywhere. Both take about as long, but Pillow's blur looks slightly better, so it's recommended where installed.": 31896,
     'Pillow is not installed on this device': 31897,
-    "Episodes you haven't watched yet show a blurred picture and no description: on a show's page, on the episode's page, on the Up Next card and in Downloads. Show anyway, on the episode's page, shows them that one time. Watched episodes look as usual.": 31892,
+    "Episodes you haven't watched yet show a blurred picture and no description: on a show's page, on the episode's page, on the Up Next card and in Downloads. In Continue Watching their pictures are blurred. Show anyway, on the episode's page, shows them that one time. Watched episodes look as usual.": 31892,
     'Download folder': 31752,
     'Where new downloads go: a folder on this device. Downloads already done stay where they are.': 31753,
     'Enable downloads': 31754,
@@ -366,8 +366,8 @@ TABS = [
      dict(name='lumen_show_play', values=['next', 'page'], default='next', fmt=lambda v: loc({'next': 'Next episode', 'page': 'Show page'}[v]),
           enable='String.IsEqual(Skin.String(lumen_click),play) | String.IsEqual(Skin.String(lumen_longpress),play)')),
   # plugin.video.lumen lumen/spoilers.py: show.py's episode list, movie.py's episode page, upnext.py's card, downloads.py's list
-  (878, 'toggle', 'Hide episode spoilers', "Episodes you haven't watched yet show a blurred picture and no description: on a show's page, on the episode's page, on the Up Next card and in Downloads. Show anyway, on the episode's page, shows them that one time. Watched episodes look as usual.",
-     dict(name='lumen_spoilers')),
+  (878, 'toggle', 'Hide episode spoilers', "Episodes you haven't watched yet show a blurred picture and no description: on a show's page, on the episode's page, on the Up Next card and in Downloads. In Continue Watching their pictures are blurred. Show anyway, on the episode's page, shows them that one time. Watched episodes look as usual.",
+     dict(name='lumen_spoilers', also=PLUGIN % 'publish')),
   # plugin.video.lumen lumen/trailers.py: on once Kodi's YouTube add-on is there and set up
   (892, 'action_toggle', 'Enable trailers', "A Trailer button on the pages of films and shows that have one. Trailers play from YouTube through Kodi's YouTube add-on, without signing in. If it isn't installed yet, Kodi asks to install it now, and it asks how you want it set up, which you can skip.",
      dict(onclick=PLUGIN % 'toggle_trailers', selected='Skin.HasSetting(lumen_trailers) + System.AddonIsEnabled(plugin.video.youtube)')),

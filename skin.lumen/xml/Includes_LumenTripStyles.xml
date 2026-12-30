@@ -356,7 +356,7 @@
 				<width>587</width>
 				<height>330</height>
 				<aspectratio scalediffuse="false">scale</aspectratio>
-				<texture background="true" diffuse="lumen/mask_open.png">$INFO[Window(Home).Property(lumen.trip.unfoldo.fanart)]</texture>
+				<texture background="true" diffuse="lumen/mask_open.png">$VAR[L_CardStill_left_unfold_one]</texture>
 			</control>
 			<control type="group">
 				<visible>String.IsEmpty(Window(Home).Property(lumen.trip.unfoldo.fanart))</visible>
@@ -951,7 +951,7 @@
 				<width>587</width>
 				<height>330</height>
 				<aspectratio scalediffuse="false">scale</aspectratio>
-				<texture background="true" diffuse="lumen/mask_open.png">$INFO[Container.ListItem.Property(fanart)]</texture>
+				<texture background="true" diffuse="lumen/mask_open.png">$VAR[L_CardStill_here_unfold_one]</texture>
 			</control>
 			<control type="group">
 				<visible>!Container.ListItem.Property(fanart)</visible>
@@ -1437,7 +1437,7 @@
 				<width>587</width>
 				<height>330</height>
 				<aspectratio scalediffuse="false">scale</aspectratio>
-				<texture background="true" diffuse="lumen/mask_open.png">$INFO[Window(Home).Property(lumen.trip.munfoldo.fanart)]</texture>
+				<texture background="true" diffuse="lumen/mask_open.png">$VAR[L_CardStill_next_unfold_one]</texture>
 			</control>
 			<control type="group">
 				<visible>String.IsEmpty(Window(Home).Property(lumen.trip.munfoldo.fanart))</visible>
@@ -2216,6 +2216,10 @@
 		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.unfold6.subs_code),LATAM)">lumen/subs_chip_wide.png</value>
 		<value>lumen/subs_chip.png</value>
 	</variable>
+	<variable name="L_CardStill_left_unfold_one">
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.trip.unfoldo.still))">$INFO[Window(Home).Property(lumen.trip.unfoldo.still)]</value>
+		<value>$INFO[Window(Home).Property(lumen.trip.unfoldo.fanart)]</value>
+	</variable>
 	<variable name="L_DlIcon_left_unfold_one">
 		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.unfoldo.mark),downloading)">lumen/dl_active.png</value>
 		<value>lumen/dl_$INFO[Window(Home).Property(lumen.trip.unfoldo.mark)].png</value>
@@ -2280,6 +2284,10 @@
 		<value condition="String.IsEqual(Container.ListItemPosition(6).Property(subs_code),LATAM)">lumen/subs_chip_wide.png</value>
 		<value>lumen/subs_chip.png</value>
 	</variable>
+	<variable name="L_CardStill_here_unfold_one">
+		<value condition="Container.ListItem.Property(still)">$INFO[Container.ListItem.Property(still)]</value>
+		<value>$INFO[Container.ListItem.Property(fanart)]</value>
+	</variable>
 	<variable name="L_DlIcon_here_unfold_one">
 		<value condition="String.IsEqual(Container.ListItem.Property(mark),downloading)">lumen/dl_active.png</value>
 		<value>lumen/dl_$INFO[Container.ListItem.Property(mark)].png</value>
@@ -2287,6 +2295,10 @@
 	<variable name="L_SubsChip_here_unfold_one">
 		<value condition="String.IsEqual(Container.ListItem.Property(subs_code),LATAM)">lumen/subs_chip_wide.png</value>
 		<value>lumen/subs_chip.png</value>
+	</variable>
+	<variable name="L_CardStill_next_unfold_one">
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.trip.munfoldo.still))">$INFO[Window(Home).Property(lumen.trip.munfoldo.still)]</value>
+		<value>$INFO[Window(Home).Property(lumen.trip.munfoldo.fanart)]</value>
 	</variable>
 	<include name="L_StyledLeaves_unfold">
 		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + !String.IsEqual(Window(Home).Property(lumen.trip.look),unfold)">SetProperty(lumen.trip.look,unfold,home)</onunload>
@@ -2299,6 +2311,7 @@
 		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + !String.IsEqual(Container.ListItem.Property(percent),Window(Home).Property(lumen.trip.unfoldo.percent))">SetProperty(lumen.trip.unfoldo.percent,$ESCINFO[Container.ListItem.Property(percent)],home)</onunload>
 		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + !String.IsEqual(Container.ListItem.Property(poster),Window(Home).Property(lumen.trip.unfoldo.poster))">SetProperty(lumen.trip.unfoldo.poster,$ESCINFO[Container.ListItem.Property(poster)],home)</onunload>
 		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItem.Property(extra) + !String.IsEqual(Container.ListItem.Property(rank),Window(Home).Property(lumen.trip.unfoldo.rank))">SetProperty(lumen.trip.unfoldo.rank,$ESCINFO[Container.ListItem.Property(rank)],home)</onunload>
+		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + !String.IsEqual(Container.ListItem.Property(still),Window(Home).Property(lumen.trip.unfoldo.still))">SetProperty(lumen.trip.unfoldo.still,$ESCINFO[Container.ListItem.Property(still)],home)</onunload>
 		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItem.Property(extra) + !String.IsEqual(Container.ListItem.Property(subs_code),Window(Home).Property(lumen.trip.unfoldo.subs_code))">SetProperty(lumen.trip.unfoldo.subs_code,$ESCINFO[Container.ListItem.Property(subs_code)],home)</onunload>
 		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItem.Property(extra) + !String.IsEqual(Container.ListItem.Property(subs_es),Window(Home).Property(lumen.trip.unfoldo.subs_es))">SetProperty(lumen.trip.unfoldo.subs_es,$ESCINFO[Container.ListItem.Property(subs_es)],home)</onunload>
 		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + !String.IsEqual(Container.ListItem.Property(tile),Window(Home).Property(lumen.trip.unfoldo.tile))">SetProperty(lumen.trip.unfoldo.tile,$ESCINFO[Container.ListItem.Property(tile)],home)</onunload>
@@ -2384,6 +2397,7 @@
 		<onload condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + !String.IsEqual(Container.ListItem.Property(percent),Window(Home).Property(lumen.trip.unfoldo.percent))">Noop</onload>
 		<onload condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + !String.IsEqual(Container.ListItem.Property(poster),Window(Home).Property(lumen.trip.unfoldo.poster))">Noop</onload>
 		<onload condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItem.Property(extra) + !String.IsEqual(Container.ListItem.Property(rank),Window(Home).Property(lumen.trip.unfoldo.rank))">Noop</onload>
+		<onload condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + !String.IsEqual(Container.ListItem.Property(still),Window(Home).Property(lumen.trip.unfoldo.still))">Noop</onload>
 		<onload condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItem.Property(extra) + !String.IsEqual(Container.ListItem.Property(subs_code),Window(Home).Property(lumen.trip.unfoldo.subs_code))">Noop</onload>
 		<onload condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItem.Property(extra) + !String.IsEqual(Container.ListItem.Property(subs_es),Window(Home).Property(lumen.trip.unfoldo.subs_es))">Noop</onload>
 		<onload condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + !String.IsEqual(Container.ListItem.Property(tile),Window(Home).Property(lumen.trip.unfoldo.tile))">Noop</onload>
@@ -2460,6 +2474,7 @@
 			<onunload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.munfoldo.label),Container($PARAM[id]).ListItem.Label)">SetProperty(lumen.trip.munfoldo.label,$ESCINFO[Container($PARAM[id]).ListItem.Label],home)</onunload>
 			<onunload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.munfoldo.percent),Container($PARAM[id]).ListItem.Property(percent))">SetProperty(lumen.trip.munfoldo.percent,$ESCINFO[Container($PARAM[id]).ListItem.Property(percent)],home)</onunload>
 			<onunload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.munfoldo.poster),Container($PARAM[id]).ListItem.Property(poster))">SetProperty(lumen.trip.munfoldo.poster,$ESCINFO[Container($PARAM[id]).ListItem.Property(poster)],home)</onunload>
+			<onunload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.munfoldo.still),Container($PARAM[id]).ListItem.Property(still))">SetProperty(lumen.trip.munfoldo.still,$ESCINFO[Container($PARAM[id]).ListItem.Property(still)],home)</onunload>
 			<onunload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.munfoldo.tile),Container($PARAM[id]).ListItem.Property(tile))">SetProperty(lumen.trip.munfoldo.tile,$ESCINFO[Container($PARAM[id]).ListItem.Property(tile)],home)</onunload>
 			<onunload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.munfold0.label),Container($PARAM[id]).ListItemPosition(0).Label)">SetProperty(lumen.trip.munfold0.label,$ESCINFO[Container($PARAM[id]).ListItemPosition(0).Label],home)</onunload>
 			<onunload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.munfold0.percent),Container($PARAM[id]).ListItemPosition(0).Property(percent))">SetProperty(lumen.trip.munfold0.percent,$ESCINFO[Container($PARAM[id]).ListItemPosition(0).Property(percent)],home)</onunload>
@@ -2493,6 +2508,7 @@
 			<onload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.munfoldo.label),Container($PARAM[id]).ListItem.Label)">Noop</onload>
 			<onload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.munfoldo.percent),Container($PARAM[id]).ListItem.Property(percent))">Noop</onload>
 			<onload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.munfoldo.poster),Container($PARAM[id]).ListItem.Property(poster))">Noop</onload>
+			<onload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.munfoldo.still),Container($PARAM[id]).ListItem.Property(still))">Noop</onload>
 			<onload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.munfoldo.tile),Container($PARAM[id]).ListItem.Property(tile))">Noop</onload>
 			<onload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.munfold0.label),Container($PARAM[id]).ListItemPosition(0).Label)">Noop</onload>
 			<onload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.munfold0.percent),Container($PARAM[id]).ListItemPosition(0).Property(percent))">Noop</onload>
@@ -2664,7 +2680,7 @@
 				<width>587</width>
 				<height>330</height>
 				<aspectratio scalediffuse="false">scale</aspectratio>
-				<texture background="true" diffuse="lumen/mask_open.png">$INFO[Window(Home).Property(lumen.trip.spineo.fanart)]</texture>
+				<texture background="true" diffuse="lumen/mask_open.png">$VAR[L_CardStill_left_spine_one]</texture>
 			</control>
 			<control type="group">
 				<visible>String.IsEmpty(Window(Home).Property(lumen.trip.spineo.fanart))</visible>
@@ -3145,7 +3161,7 @@
 				<width>587</width>
 				<height>330</height>
 				<aspectratio scalediffuse="false">scale</aspectratio>
-				<texture background="true" diffuse="lumen/mask_open.png">$INFO[Container.ListItem.Property(fanart)]</texture>
+				<texture background="true" diffuse="lumen/mask_open.png">$VAR[L_CardStill_here_spine_one]</texture>
 			</control>
 			<control type="group">
 				<visible>!Container.ListItem.Property(fanart)</visible>
@@ -3581,7 +3597,7 @@
 				<width>587</width>
 				<height>330</height>
 				<aspectratio scalediffuse="false">scale</aspectratio>
-				<texture background="true" diffuse="lumen/mask_open.png">$INFO[Window(Home).Property(lumen.trip.mspineo.fanart)]</texture>
+				<texture background="true" diffuse="lumen/mask_open.png">$VAR[L_CardStill_next_spine_one]</texture>
 			</control>
 			<control type="group">
 				<visible>String.IsEmpty(Window(Home).Property(lumen.trip.mspineo.fanart))</visible>
@@ -4616,6 +4632,10 @@
 		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.spine10.subs_code),LATAM)">lumen/subs_chip_wide.png</value>
 		<value>lumen/subs_chip.png</value>
 	</variable>
+	<variable name="L_CardStill_left_spine_one">
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.trip.spineo.still))">$INFO[Window(Home).Property(lumen.trip.spineo.still)]</value>
+		<value>$INFO[Window(Home).Property(lumen.trip.spineo.fanart)]</value>
+	</variable>
 	<variable name="L_DlIcon_left_spine_one">
 		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.spineo.mark),downloading)">lumen/dl_active.png</value>
 		<value>lumen/dl_$INFO[Window(Home).Property(lumen.trip.spineo.mark)].png</value>
@@ -4712,6 +4732,10 @@
 		<value condition="String.IsEqual(Container.ListItemPosition(10).Property(subs_code),LATAM)">lumen/subs_chip_wide.png</value>
 		<value>lumen/subs_chip.png</value>
 	</variable>
+	<variable name="L_CardStill_here_spine_one">
+		<value condition="Container.ListItem.Property(still)">$INFO[Container.ListItem.Property(still)]</value>
+		<value>$INFO[Container.ListItem.Property(fanart)]</value>
+	</variable>
 	<variable name="L_DlIcon_here_spine_one">
 		<value condition="String.IsEqual(Container.ListItem.Property(mark),downloading)">lumen/dl_active.png</value>
 		<value>lumen/dl_$INFO[Container.ListItem.Property(mark)].png</value>
@@ -4719,6 +4743,10 @@
 	<variable name="L_SubsChip_here_spine_one">
 		<value condition="String.IsEqual(Container.ListItem.Property(subs_code),LATAM)">lumen/subs_chip_wide.png</value>
 		<value>lumen/subs_chip.png</value>
+	</variable>
+	<variable name="L_CardStill_next_spine_one">
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.trip.mspineo.still))">$INFO[Window(Home).Property(lumen.trip.mspineo.still)]</value>
+		<value>$INFO[Window(Home).Property(lumen.trip.mspineo.fanart)]</value>
 	</variable>
 	<include name="L_StyledLeaves_spine">
 		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_spine] + !String.IsEqual(Window(Home).Property(lumen.trip.look),spine)">SetProperty(lumen.trip.look,spine,home)</onunload>
@@ -4731,6 +4759,7 @@
 		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_spine] + !String.IsEqual(Container.ListItem.Property(percent),Window(Home).Property(lumen.trip.spineo.percent))">SetProperty(lumen.trip.spineo.percent,$ESCINFO[Container.ListItem.Property(percent)],home)</onunload>
 		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_spine] + !String.IsEqual(Container.ListItem.Property(poster),Window(Home).Property(lumen.trip.spineo.poster))">SetProperty(lumen.trip.spineo.poster,$ESCINFO[Container.ListItem.Property(poster)],home)</onunload>
 		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_spine] + Container.ListItem.Property(extra) + !String.IsEqual(Container.ListItem.Property(rank),Window(Home).Property(lumen.trip.spineo.rank))">SetProperty(lumen.trip.spineo.rank,$ESCINFO[Container.ListItem.Property(rank)],home)</onunload>
+		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_spine] + !String.IsEqual(Container.ListItem.Property(still),Window(Home).Property(lumen.trip.spineo.still))">SetProperty(lumen.trip.spineo.still,$ESCINFO[Container.ListItem.Property(still)],home)</onunload>
 		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_spine] + Container.ListItem.Property(extra) + !String.IsEqual(Container.ListItem.Property(subs_code),Window(Home).Property(lumen.trip.spineo.subs_code))">SetProperty(lumen.trip.spineo.subs_code,$ESCINFO[Container.ListItem.Property(subs_code)],home)</onunload>
 		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_spine] + Container.ListItem.Property(extra) + !String.IsEqual(Container.ListItem.Property(subs_es),Window(Home).Property(lumen.trip.spineo.subs_es))">SetProperty(lumen.trip.spineo.subs_es,$ESCINFO[Container.ListItem.Property(subs_es)],home)</onunload>
 		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_spine] + !String.IsEqual(Container.ListItem.Property(tile),Window(Home).Property(lumen.trip.spineo.tile))">SetProperty(lumen.trip.spineo.tile,$ESCINFO[Container.ListItem.Property(tile)],home)</onunload>
@@ -4826,6 +4855,7 @@
 		<onload condition="$EXP[L_TripLeaves] + $EXP[L_On_spine] + !String.IsEqual(Container.ListItem.Property(percent),Window(Home).Property(lumen.trip.spineo.percent))">Noop</onload>
 		<onload condition="$EXP[L_TripLeaves] + $EXP[L_On_spine] + !String.IsEqual(Container.ListItem.Property(poster),Window(Home).Property(lumen.trip.spineo.poster))">Noop</onload>
 		<onload condition="$EXP[L_TripLeaves] + $EXP[L_On_spine] + Container.ListItem.Property(extra) + !String.IsEqual(Container.ListItem.Property(rank),Window(Home).Property(lumen.trip.spineo.rank))">Noop</onload>
+		<onload condition="$EXP[L_TripLeaves] + $EXP[L_On_spine] + !String.IsEqual(Container.ListItem.Property(still),Window(Home).Property(lumen.trip.spineo.still))">Noop</onload>
 		<onload condition="$EXP[L_TripLeaves] + $EXP[L_On_spine] + Container.ListItem.Property(extra) + !String.IsEqual(Container.ListItem.Property(subs_code),Window(Home).Property(lumen.trip.spineo.subs_code))">Noop</onload>
 		<onload condition="$EXP[L_TripLeaves] + $EXP[L_On_spine] + Container.ListItem.Property(extra) + !String.IsEqual(Container.ListItem.Property(subs_es),Window(Home).Property(lumen.trip.spineo.subs_es))">Noop</onload>
 		<onload condition="$EXP[L_TripLeaves] + $EXP[L_On_spine] + !String.IsEqual(Container.ListItem.Property(tile),Window(Home).Property(lumen.trip.spineo.tile))">Noop</onload>
@@ -4897,6 +4927,7 @@
 			<onunload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mspineo.label),Container($PARAM[id]).ListItem.Label)">SetProperty(lumen.trip.mspineo.label,$ESCINFO[Container($PARAM[id]).ListItem.Label],home)</onunload>
 			<onunload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mspineo.percent),Container($PARAM[id]).ListItem.Property(percent))">SetProperty(lumen.trip.mspineo.percent,$ESCINFO[Container($PARAM[id]).ListItem.Property(percent)],home)</onunload>
 			<onunload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mspineo.poster),Container($PARAM[id]).ListItem.Property(poster))">SetProperty(lumen.trip.mspineo.poster,$ESCINFO[Container($PARAM[id]).ListItem.Property(poster)],home)</onunload>
+			<onunload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mspineo.still),Container($PARAM[id]).ListItem.Property(still))">SetProperty(lumen.trip.mspineo.still,$ESCINFO[Container($PARAM[id]).ListItem.Property(still)],home)</onunload>
 			<onunload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mspineo.tile),Container($PARAM[id]).ListItem.Property(tile))">SetProperty(lumen.trip.mspineo.tile,$ESCINFO[Container($PARAM[id]).ListItem.Property(tile)],home)</onunload>
 			<onunload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mspine0.label),Container($PARAM[id]).ListItemPosition(0).Label)">SetProperty(lumen.trip.mspine0.label,$ESCINFO[Container($PARAM[id]).ListItemPosition(0).Label],home)</onunload>
 			<onunload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mspine0.more),Container($PARAM[id]).ListItemPosition(0).Property(more))">SetProperty(lumen.trip.mspine0.more,$ESCINFO[Container($PARAM[id]).ListItemPosition(0).Property(more)],home)</onunload>
@@ -4942,6 +4973,7 @@
 			<onload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mspineo.label),Container($PARAM[id]).ListItem.Label)">Noop</onload>
 			<onload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mspineo.percent),Container($PARAM[id]).ListItem.Property(percent))">Noop</onload>
 			<onload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mspineo.poster),Container($PARAM[id]).ListItem.Property(poster))">Noop</onload>
+			<onload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mspineo.still),Container($PARAM[id]).ListItem.Property(still))">Noop</onload>
 			<onload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mspineo.tile),Container($PARAM[id]).ListItem.Property(tile))">Noop</onload>
 			<onload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mspine0.label),Container($PARAM[id]).ListItemPosition(0).Label)">Noop</onload>
 			<onload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mspine0.more),Container($PARAM[id]).ListItemPosition(0).Property(more))">Noop</onload>
@@ -4996,7 +5028,7 @@
 					<width>1560</width>
 					<height>640</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_bill.png">$INFO[Window(Home).Property(lumen.trip.bill$PARAM[c].fanart)]</texture>
+					<texture background="true" diffuse="lumen/mask_bill.png">$VAR[L_CardStill_left_bill$PARAM[c]]</texture>
 				</control>
 				<control type="label">
 					<left>20</left>
@@ -5081,7 +5113,7 @@
 				<width>1560</width>
 				<height>640</height>
 				<aspectratio scalediffuse="false">scale</aspectratio>
-				<texture background="true" diffuse="lumen/mask_bill.png">$INFO[Window(Home).Property(lumen.trip.billo.fanart)]</texture>
+				<texture background="true" diffuse="lumen/mask_bill.png">$VAR[L_CardStill_left_bill_one]</texture>
 			</control>
 			<control type="group">
 				<visible>String.IsEmpty(Window(Home).Property(lumen.trip.billo.more))</visible>
@@ -5428,7 +5460,7 @@
 					<width>1560</width>
 					<height>640</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_bill.png">$INFO[Container.ListItemPosition($PARAM[c]).Property(fanart)]</texture>
+					<texture background="true" diffuse="lumen/mask_bill.png">$VAR[L_CardStill_here_bill$PARAM[c]]</texture>
 				</control>
 				<control type="label">
 					<left>20</left>
@@ -5513,7 +5545,7 @@
 				<width>1560</width>
 				<height>640</height>
 				<aspectratio scalediffuse="false">scale</aspectratio>
-				<texture background="true" diffuse="lumen/mask_bill.png">$INFO[Container.ListItem.Property(fanart)]</texture>
+				<texture background="true" diffuse="lumen/mask_bill.png">$VAR[L_CardStill_here_bill_one]</texture>
 			</control>
 			<control type="group">
 				<visible>!Container.ListItem.Property(more)</visible>
@@ -5860,7 +5892,7 @@
 					<width>1560</width>
 					<height>640</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_bill.png">$INFO[Window(Home).Property(lumen.trip.mbill$PARAM[c].fanart)]</texture>
+					<texture background="true" diffuse="lumen/mask_bill.png">$VAR[L_CardStill_next_bill$PARAM[c]]</texture>
 				</control>
 				<control type="label">
 					<left>20</left>
@@ -5900,7 +5932,7 @@
 				<width>1560</width>
 				<height>640</height>
 				<aspectratio scalediffuse="false">scale</aspectratio>
-				<texture background="true" diffuse="lumen/mask_bill.png">$INFO[Window(Home).Property(lumen.trip.mbillo.fanart)]</texture>
+				<texture background="true" diffuse="lumen/mask_bill.png">$VAR[L_CardStill_next_bill_one]</texture>
 			</control>
 			<control type="group">
 				<visible>String.IsEmpty(Window(Home).Property(lumen.trip.mbillo.more))</visible>
@@ -6352,6 +6384,14 @@
 			</control>
 		</control>
 	</include>
+	<variable name="L_CardStill_left_bill0">
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.trip.bill0.still))">$INFO[Window(Home).Property(lumen.trip.bill0.still)]</value>
+		<value>$INFO[Window(Home).Property(lumen.trip.bill0.fanart)]</value>
+	</variable>
+	<variable name="L_CardStill_left_bill1">
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.trip.bill1.still))">$INFO[Window(Home).Property(lumen.trip.bill1.still)]</value>
+		<value>$INFO[Window(Home).Property(lumen.trip.bill1.fanart)]</value>
+	</variable>
 	<variable name="L_DlIcon_left_bill0">
 		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.bill0.mark),downloading)">lumen/dl_active.png</value>
 		<value>lumen/dl_$INFO[Window(Home).Property(lumen.trip.bill0.mark)].png</value>
@@ -6368,6 +6408,10 @@
 		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.bill1.subs_code),LATAM)">lumen/subs_chip_wide.png</value>
 		<value>lumen/subs_chip.png</value>
 	</variable>
+	<variable name="L_CardStill_left_bill_one">
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.trip.billo.still))">$INFO[Window(Home).Property(lumen.trip.billo.still)]</value>
+		<value>$INFO[Window(Home).Property(lumen.trip.billo.fanart)]</value>
+	</variable>
 	<variable name="L_DlIcon_left_bill_one">
 		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.billo.mark),downloading)">lumen/dl_active.png</value>
 		<value>lumen/dl_$INFO[Window(Home).Property(lumen.trip.billo.mark)].png</value>
@@ -6375,6 +6419,14 @@
 	<variable name="L_SubsChip_left_bill_one">
 		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.billo.subs_code),LATAM)">lumen/subs_chip_wide.png</value>
 		<value>lumen/subs_chip.png</value>
+	</variable>
+	<variable name="L_CardStill_here_bill0">
+		<value condition="Container.ListItemPosition(0).Property(still)">$INFO[Container.ListItemPosition(0).Property(still)]</value>
+		<value>$INFO[Container.ListItemPosition(0).Property(fanart)]</value>
+	</variable>
+	<variable name="L_CardStill_here_bill1">
+		<value condition="Container.ListItemPosition(1).Property(still)">$INFO[Container.ListItemPosition(1).Property(still)]</value>
+		<value>$INFO[Container.ListItemPosition(1).Property(fanart)]</value>
 	</variable>
 	<variable name="L_DlIcon_here_bill0">
 		<value condition="String.IsEqual(Container.ListItemPosition(0).Property(mark),downloading)">lumen/dl_active.png</value>
@@ -6392,6 +6444,10 @@
 		<value condition="String.IsEqual(Container.ListItemPosition(1).Property(subs_code),LATAM)">lumen/subs_chip_wide.png</value>
 		<value>lumen/subs_chip.png</value>
 	</variable>
+	<variable name="L_CardStill_here_bill_one">
+		<value condition="Container.ListItem.Property(still)">$INFO[Container.ListItem.Property(still)]</value>
+		<value>$INFO[Container.ListItem.Property(fanart)]</value>
+	</variable>
 	<variable name="L_DlIcon_here_bill_one">
 		<value condition="String.IsEqual(Container.ListItem.Property(mark),downloading)">lumen/dl_active.png</value>
 		<value>lumen/dl_$INFO[Container.ListItem.Property(mark)].png</value>
@@ -6399,6 +6455,18 @@
 	<variable name="L_SubsChip_here_bill_one">
 		<value condition="String.IsEqual(Container.ListItem.Property(subs_code),LATAM)">lumen/subs_chip_wide.png</value>
 		<value>lumen/subs_chip.png</value>
+	</variable>
+	<variable name="L_CardStill_next_bill0">
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.trip.mbill0.still))">$INFO[Window(Home).Property(lumen.trip.mbill0.still)]</value>
+		<value>$INFO[Window(Home).Property(lumen.trip.mbill0.fanart)]</value>
+	</variable>
+	<variable name="L_CardStill_next_bill1">
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.trip.mbill1.still))">$INFO[Window(Home).Property(lumen.trip.mbill1.still)]</value>
+		<value>$INFO[Window(Home).Property(lumen.trip.mbill1.fanart)]</value>
+	</variable>
+	<variable name="L_CardStill_next_bill_one">
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.trip.mbillo.still))">$INFO[Window(Home).Property(lumen.trip.mbillo.still)]</value>
+		<value>$INFO[Window(Home).Property(lumen.trip.mbillo.fanart)]</value>
 	</variable>
 	<include name="L_StyledLeaves_bill">
 		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_bill] + !String.IsEqual(Window(Home).Property(lumen.trip.look),bill)">SetProperty(lumen.trip.look,bill,home)</onunload>
@@ -6416,6 +6484,7 @@
 		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_bill]">SetProperty(lumen.trip.billo.plot,$ESCINFO[Container.ListItem.Property(plot)],home)</onunload>
 		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_bill] + Container.ListItem.Property(extra) + !String.IsEqual(Container.ListItem.Property(rank),Window(Home).Property(lumen.trip.billo.rank))">SetProperty(lumen.trip.billo.rank,$ESCINFO[Container.ListItem.Property(rank)],home)</onunload>
 		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_bill]">SetProperty(lumen.trip.billo.rating,$ESCINFO[Container.ListItem.Property(rating)],home)</onunload>
+		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_bill] + !String.IsEqual(Container.ListItem.Property(still),Window(Home).Property(lumen.trip.billo.still))">SetProperty(lumen.trip.billo.still,$ESCINFO[Container.ListItem.Property(still)],home)</onunload>
 		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_bill] + Container.ListItem.Property(extra) + !String.IsEqual(Container.ListItem.Property(subs_code),Window(Home).Property(lumen.trip.billo.subs_code))">SetProperty(lumen.trip.billo.subs_code,$ESCINFO[Container.ListItem.Property(subs_code)],home)</onunload>
 		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_bill] + Container.ListItem.Property(extra) + !String.IsEqual(Container.ListItem.Property(subs_es),Window(Home).Property(lumen.trip.billo.subs_es))">SetProperty(lumen.trip.billo.subs_es,$ESCINFO[Container.ListItem.Property(subs_es)],home)</onunload>
 		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_bill] + !String.IsEqual(Container.ListItem.Property(tile),Window(Home).Property(lumen.trip.billo.tile))">SetProperty(lumen.trip.billo.tile,$ESCINFO[Container.ListItem.Property(tile)],home)</onunload>
@@ -6424,6 +6493,7 @@
 		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_bill]">SetProperty(lumen.trip.bill0.label,$ESCINFO[Container.ListItemPosition(0).Label],home)</onunload>
 		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_bill] + Container.ListItemPosition(0).Property(extra) + !String.IsEqual(Container.ListItemPosition(0).Property(mark),Window(Home).Property(lumen.trip.bill0.mark))">SetProperty(lumen.trip.bill0.mark,$ESCINFO[Container.ListItemPosition(0).Property(mark)],home)</onunload>
 		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_bill]">SetProperty(lumen.trip.bill0.more,$ESCINFO[Container.ListItemPosition(0).Property(more)],home)</onunload>
+		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_bill] + !String.IsEqual(Container.ListItemPosition(0).Property(still),Window(Home).Property(lumen.trip.bill0.still))">SetProperty(lumen.trip.bill0.still,$ESCINFO[Container.ListItemPosition(0).Property(still)],home)</onunload>
 		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_bill] + Container.ListItemPosition(0).Property(extra) + !String.IsEqual(Container.ListItemPosition(0).Property(subs_code),Window(Home).Property(lumen.trip.bill0.subs_code))">SetProperty(lumen.trip.bill0.subs_code,$ESCINFO[Container.ListItemPosition(0).Property(subs_code)],home)</onunload>
 		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_bill] + Container.ListItemPosition(0).Property(extra) + !String.IsEqual(Container.ListItemPosition(0).Property(subs_es),Window(Home).Property(lumen.trip.bill0.subs_es))">SetProperty(lumen.trip.bill0.subs_es,$ESCINFO[Container.ListItemPosition(0).Property(subs_es)],home)</onunload>
 		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_bill] + Container.ListItemPosition(1).Property(extra) + !String.IsEqual(Container.ListItemPosition(1).Property(extra),Window(Home).Property(lumen.trip.bill1.extra))">SetProperty(lumen.trip.bill1.extra,$ESCINFO[Container.ListItemPosition(1).Property(extra)],home)</onunload>
@@ -6431,6 +6501,7 @@
 		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_bill]">SetProperty(lumen.trip.bill1.label,$ESCINFO[Container.ListItemPosition(1).Label],home)</onunload>
 		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_bill] + Container.ListItemPosition(1).Property(extra) + !String.IsEqual(Container.ListItemPosition(1).Property(mark),Window(Home).Property(lumen.trip.bill1.mark))">SetProperty(lumen.trip.bill1.mark,$ESCINFO[Container.ListItemPosition(1).Property(mark)],home)</onunload>
 		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_bill]">SetProperty(lumen.trip.bill1.more,$ESCINFO[Container.ListItemPosition(1).Property(more)],home)</onunload>
+		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_bill] + !String.IsEqual(Container.ListItemPosition(1).Property(still),Window(Home).Property(lumen.trip.bill1.still))">SetProperty(lumen.trip.bill1.still,$ESCINFO[Container.ListItemPosition(1).Property(still)],home)</onunload>
 		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_bill] + Container.ListItemPosition(1).Property(extra) + !String.IsEqual(Container.ListItemPosition(1).Property(subs_code),Window(Home).Property(lumen.trip.bill1.subs_code))">SetProperty(lumen.trip.bill1.subs_code,$ESCINFO[Container.ListItemPosition(1).Property(subs_code)],home)</onunload>
 		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_bill] + Container.ListItemPosition(1).Property(extra) + !String.IsEqual(Container.ListItemPosition(1).Property(subs_es),Window(Home).Property(lumen.trip.bill1.subs_es))">SetProperty(lumen.trip.bill1.subs_es,$ESCINFO[Container.ListItemPosition(1).Property(subs_es)],home)</onunload>
 	</include>
@@ -6444,17 +6515,20 @@
 		<onload condition="$EXP[L_TripLeaves] + $EXP[L_On_bill] + Container.ListItem.Property(extra) + !String.IsEqual(Container.ListItem.Property(mark),Window(Home).Property(lumen.trip.billo.mark))">Noop</onload>
 		<onload condition="$EXP[L_TripLeaves] + $EXP[L_On_bill] + !String.IsEqual(Container.ListItem.Property(percent),Window(Home).Property(lumen.trip.billo.percent))">Noop</onload>
 		<onload condition="$EXP[L_TripLeaves] + $EXP[L_On_bill] + Container.ListItem.Property(extra) + !String.IsEqual(Container.ListItem.Property(rank),Window(Home).Property(lumen.trip.billo.rank))">Noop</onload>
+		<onload condition="$EXP[L_TripLeaves] + $EXP[L_On_bill] + !String.IsEqual(Container.ListItem.Property(still),Window(Home).Property(lumen.trip.billo.still))">Noop</onload>
 		<onload condition="$EXP[L_TripLeaves] + $EXP[L_On_bill] + Container.ListItem.Property(extra) + !String.IsEqual(Container.ListItem.Property(subs_code),Window(Home).Property(lumen.trip.billo.subs_code))">Noop</onload>
 		<onload condition="$EXP[L_TripLeaves] + $EXP[L_On_bill] + Container.ListItem.Property(extra) + !String.IsEqual(Container.ListItem.Property(subs_es),Window(Home).Property(lumen.trip.billo.subs_es))">Noop</onload>
 		<onload condition="$EXP[L_TripLeaves] + $EXP[L_On_bill] + !String.IsEqual(Container.ListItem.Property(tile),Window(Home).Property(lumen.trip.billo.tile))">Noop</onload>
 		<onload condition="$EXP[L_TripLeaves] + $EXP[L_On_bill] + Container.ListItemPosition(0).Property(extra) + !String.IsEqual(Container.ListItemPosition(0).Property(extra),Window(Home).Property(lumen.trip.bill0.extra))">Noop</onload>
 		<onload condition="$EXP[L_TripLeaves] + $EXP[L_On_bill] + !String.IsEqual(Container.ListItemPosition(0).Property(fanart),Window(Home).Property(lumen.trip.bill0.fanart))">Noop</onload>
 		<onload condition="$EXP[L_TripLeaves] + $EXP[L_On_bill] + Container.ListItemPosition(0).Property(extra) + !String.IsEqual(Container.ListItemPosition(0).Property(mark),Window(Home).Property(lumen.trip.bill0.mark))">Noop</onload>
+		<onload condition="$EXP[L_TripLeaves] + $EXP[L_On_bill] + !String.IsEqual(Container.ListItemPosition(0).Property(still),Window(Home).Property(lumen.trip.bill0.still))">Noop</onload>
 		<onload condition="$EXP[L_TripLeaves] + $EXP[L_On_bill] + Container.ListItemPosition(0).Property(extra) + !String.IsEqual(Container.ListItemPosition(0).Property(subs_code),Window(Home).Property(lumen.trip.bill0.subs_code))">Noop</onload>
 		<onload condition="$EXP[L_TripLeaves] + $EXP[L_On_bill] + Container.ListItemPosition(0).Property(extra) + !String.IsEqual(Container.ListItemPosition(0).Property(subs_es),Window(Home).Property(lumen.trip.bill0.subs_es))">Noop</onload>
 		<onload condition="$EXP[L_TripLeaves] + $EXP[L_On_bill] + Container.ListItemPosition(1).Property(extra) + !String.IsEqual(Container.ListItemPosition(1).Property(extra),Window(Home).Property(lumen.trip.bill1.extra))">Noop</onload>
 		<onload condition="$EXP[L_TripLeaves] + $EXP[L_On_bill] + !String.IsEqual(Container.ListItemPosition(1).Property(fanart),Window(Home).Property(lumen.trip.bill1.fanart))">Noop</onload>
 		<onload condition="$EXP[L_TripLeaves] + $EXP[L_On_bill] + Container.ListItemPosition(1).Property(extra) + !String.IsEqual(Container.ListItemPosition(1).Property(mark),Window(Home).Property(lumen.trip.bill1.mark))">Noop</onload>
+		<onload condition="$EXP[L_TripLeaves] + $EXP[L_On_bill] + !String.IsEqual(Container.ListItemPosition(1).Property(still),Window(Home).Property(lumen.trip.bill1.still))">Noop</onload>
 		<onload condition="$EXP[L_TripLeaves] + $EXP[L_On_bill] + Container.ListItemPosition(1).Property(extra) + !String.IsEqual(Container.ListItemPosition(1).Property(subs_code),Window(Home).Property(lumen.trip.bill1.subs_code))">Noop</onload>
 		<onload condition="$EXP[L_TripLeaves] + $EXP[L_On_bill] + Container.ListItemPosition(1).Property(extra) + !String.IsEqual(Container.ListItemPosition(1).Property(subs_es),Window(Home).Property(lumen.trip.bill1.subs_es))">Noop</onload>
 	</include>
@@ -6472,13 +6546,16 @@
 			<onunload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mbillo.percent),Container($PARAM[id]).ListItem.Property(percent))">SetProperty(lumen.trip.mbillo.percent,$ESCINFO[Container($PARAM[id]).ListItem.Property(percent)],home)</onunload>
 			<onunload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mbillo.plot),Container($PARAM[id]).ListItem.Property(plot))">SetProperty(lumen.trip.mbillo.plot,$ESCINFO[Container($PARAM[id]).ListItem.Property(plot)],home)</onunload>
 			<onunload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mbillo.rating),Container($PARAM[id]).ListItem.Property(rating))">SetProperty(lumen.trip.mbillo.rating,$ESCINFO[Container($PARAM[id]).ListItem.Property(rating)],home)</onunload>
+			<onunload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mbillo.still),Container($PARAM[id]).ListItem.Property(still))">SetProperty(lumen.trip.mbillo.still,$ESCINFO[Container($PARAM[id]).ListItem.Property(still)],home)</onunload>
 			<onunload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mbillo.tile),Container($PARAM[id]).ListItem.Property(tile))">SetProperty(lumen.trip.mbillo.tile,$ESCINFO[Container($PARAM[id]).ListItem.Property(tile)],home)</onunload>
 			<onunload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mbill0.fanart),Container($PARAM[id]).ListItemPosition(0).Property(fanart))">SetProperty(lumen.trip.mbill0.fanart,$ESCINFO[Container($PARAM[id]).ListItemPosition(0).Property(fanart)],home)</onunload>
 			<onunload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mbill0.label),Container($PARAM[id]).ListItemPosition(0).Label)">SetProperty(lumen.trip.mbill0.label,$ESCINFO[Container($PARAM[id]).ListItemPosition(0).Label],home)</onunload>
 			<onunload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mbill0.more),Container($PARAM[id]).ListItemPosition(0).Property(more))">SetProperty(lumen.trip.mbill0.more,$ESCINFO[Container($PARAM[id]).ListItemPosition(0).Property(more)],home)</onunload>
+			<onunload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mbill0.still),Container($PARAM[id]).ListItemPosition(0).Property(still))">SetProperty(lumen.trip.mbill0.still,$ESCINFO[Container($PARAM[id]).ListItemPosition(0).Property(still)],home)</onunload>
 			<onunload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mbill1.fanart),Container($PARAM[id]).ListItemPosition(1).Property(fanart))">SetProperty(lumen.trip.mbill1.fanart,$ESCINFO[Container($PARAM[id]).ListItemPosition(1).Property(fanart)],home)</onunload>
 			<onunload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mbill1.label),Container($PARAM[id]).ListItemPosition(1).Label)">SetProperty(lumen.trip.mbill1.label,$ESCINFO[Container($PARAM[id]).ListItemPosition(1).Label],home)</onunload>
 			<onunload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mbill1.more),Container($PARAM[id]).ListItemPosition(1).Property(more))">SetProperty(lumen.trip.mbill1.more,$ESCINFO[Container($PARAM[id]).ListItemPosition(1).Property(more)],home)</onunload>
+			<onunload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mbill1.still),Container($PARAM[id]).ListItemPosition(1).Property(still))">SetProperty(lumen.trip.mbill1.still,$ESCINFO[Container($PARAM[id]).ListItemPosition(1).Property(still)],home)</onunload>
 		</definition>
 	</include>
 	<include name="L_StyledNextAhead_bill">
@@ -6495,13 +6572,16 @@
 			<onload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mbillo.percent),Container($PARAM[id]).ListItem.Property(percent))">Noop</onload>
 			<onload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mbillo.plot),Container($PARAM[id]).ListItem.Property(plot))">Noop</onload>
 			<onload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mbillo.rating),Container($PARAM[id]).ListItem.Property(rating))">Noop</onload>
+			<onload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mbillo.still),Container($PARAM[id]).ListItem.Property(still))">Noop</onload>
 			<onload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mbillo.tile),Container($PARAM[id]).ListItem.Property(tile))">Noop</onload>
 			<onload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mbill0.fanart),Container($PARAM[id]).ListItemPosition(0).Property(fanart))">Noop</onload>
 			<onload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mbill0.label),Container($PARAM[id]).ListItemPosition(0).Label)">Noop</onload>
 			<onload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mbill0.more),Container($PARAM[id]).ListItemPosition(0).Property(more))">Noop</onload>
+			<onload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mbill0.still),Container($PARAM[id]).ListItemPosition(0).Property(still))">Noop</onload>
 			<onload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mbill1.fanart),Container($PARAM[id]).ListItemPosition(1).Property(fanart))">Noop</onload>
 			<onload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mbill1.label),Container($PARAM[id]).ListItemPosition(1).Label)">Noop</onload>
 			<onload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mbill1.more),Container($PARAM[id]).ListItemPosition(1).Property(more))">Noop</onload>
+			<onload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mbill1.still),Container($PARAM[id]).ListItemPosition(1).Property(still))">Noop</onload>
 		</definition>
 	</include>
 	<include name="L_SOut_logo">
@@ -6805,7 +6885,7 @@
 						<width>300</width>
 						<height>170</height>
 						<aspectratio scalediffuse="false">scale</aspectratio>
-						<texture background="true" diffuse="lumen/mask_logo.png">$INFO[Window(Home).Property(lumen.trip.logoo.fanart)]</texture>
+						<texture background="true" diffuse="lumen/mask_logo.png">$VAR[L_CardStill_left_logo_one]</texture>
 					</control>
 					<control type="image">
 						<left>20</left>
@@ -7356,7 +7436,7 @@
 						<width>300</width>
 						<height>170</height>
 						<aspectratio scalediffuse="false">scale</aspectratio>
-						<texture background="true" diffuse="lumen/mask_logo.png">$INFO[Container.ListItem.Property(fanart)]</texture>
+						<texture background="true" diffuse="lumen/mask_logo.png">$VAR[L_CardStill_here_logo_one]</texture>
 					</control>
 					<control type="image">
 						<left>20</left>
@@ -7798,7 +7878,7 @@
 						<width>300</width>
 						<height>170</height>
 						<aspectratio scalediffuse="false">scale</aspectratio>
-						<texture background="true" diffuse="lumen/mask_logo.png">$INFO[Window(Home).Property(lumen.trip.mlogoo.fanart)]</texture>
+						<texture background="true" diffuse="lumen/mask_logo.png">$VAR[L_CardStill_next_logo_one]</texture>
 					</control>
 					<control type="image">
 						<left>20</left>
@@ -8383,6 +8463,10 @@
 		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.logo5.subs_code),LATAM)">lumen/subs_chip_wide.png</value>
 		<value>lumen/subs_chip.png</value>
 	</variable>
+	<variable name="L_CardStill_left_logo_one">
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.trip.logoo.still))">$INFO[Window(Home).Property(lumen.trip.logoo.still)]</value>
+		<value>$INFO[Window(Home).Property(lumen.trip.logoo.fanart)]</value>
+	</variable>
 	<variable name="L_DlIcon_left_logo_one">
 		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.logoo.mark),downloading)">lumen/dl_active.png</value>
 		<value>lumen/dl_$INFO[Window(Home).Property(lumen.trip.logoo.mark)].png</value>
@@ -8439,6 +8523,10 @@
 		<value condition="String.IsEqual(Container.ListItemPosition(5).Property(subs_code),LATAM)">lumen/subs_chip_wide.png</value>
 		<value>lumen/subs_chip.png</value>
 	</variable>
+	<variable name="L_CardStill_here_logo_one">
+		<value condition="Container.ListItem.Property(still)">$INFO[Container.ListItem.Property(still)]</value>
+		<value>$INFO[Container.ListItem.Property(fanart)]</value>
+	</variable>
 	<variable name="L_DlIcon_here_logo_one">
 		<value condition="String.IsEqual(Container.ListItem.Property(mark),downloading)">lumen/dl_active.png</value>
 		<value>lumen/dl_$INFO[Container.ListItem.Property(mark)].png</value>
@@ -8446,6 +8534,10 @@
 	<variable name="L_SubsChip_here_logo_one">
 		<value condition="String.IsEqual(Container.ListItem.Property(subs_code),LATAM)">lumen/subs_chip_wide.png</value>
 		<value>lumen/subs_chip.png</value>
+	</variable>
+	<variable name="L_CardStill_next_logo_one">
+		<value condition="!String.IsEmpty(Window(Home).Property(lumen.trip.mlogoo.still))">$INFO[Window(Home).Property(lumen.trip.mlogoo.still)]</value>
+		<value>$INFO[Window(Home).Property(lumen.trip.mlogoo.fanart)]</value>
 	</variable>
 	<include name="L_StyledLeaves_logo">
 		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_logo] + !String.IsEqual(Window(Home).Property(lumen.trip.look),logo)">SetProperty(lumen.trip.look,logo,home)</onunload>
@@ -8459,6 +8551,7 @@
 		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_logo]">SetProperty(lumen.trip.logoo.more,$ESCINFO[Container.ListItem.Property(more)],home)</onunload>
 		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_logo] + !String.IsEqual(Container.ListItem.Property(percent),Window(Home).Property(lumen.trip.logoo.percent))">SetProperty(lumen.trip.logoo.percent,$ESCINFO[Container.ListItem.Property(percent)],home)</onunload>
 		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_logo] + Container.ListItem.Property(extra) + !String.IsEqual(Container.ListItem.Property(rank),Window(Home).Property(lumen.trip.logoo.rank))">SetProperty(lumen.trip.logoo.rank,$ESCINFO[Container.ListItem.Property(rank)],home)</onunload>
+		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_logo] + !String.IsEqual(Container.ListItem.Property(still),Window(Home).Property(lumen.trip.logoo.still))">SetProperty(lumen.trip.logoo.still,$ESCINFO[Container.ListItem.Property(still)],home)</onunload>
 		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_logo] + Container.ListItem.Property(extra) + !String.IsEqual(Container.ListItem.Property(subs_code),Window(Home).Property(lumen.trip.logoo.subs_code))">SetProperty(lumen.trip.logoo.subs_code,$ESCINFO[Container.ListItem.Property(subs_code)],home)</onunload>
 		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_logo] + Container.ListItem.Property(extra) + !String.IsEqual(Container.ListItem.Property(subs_es),Window(Home).Property(lumen.trip.logoo.subs_es))">SetProperty(lumen.trip.logoo.subs_es,$ESCINFO[Container.ListItem.Property(subs_es)],home)</onunload>
 		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_On_logo] + !String.IsEqual(Container.ListItem.Property(tile),Window(Home).Property(lumen.trip.logoo.tile))">SetProperty(lumen.trip.logoo.tile,$ESCINFO[Container.ListItem.Property(tile)],home)</onunload>
@@ -8546,6 +8639,7 @@
 		<onload condition="$EXP[L_TripLeaves] + $EXP[L_On_logo] + Container.ListItem.Property(extra) + !String.IsEqual(Container.ListItem.Property(mark),Window(Home).Property(lumen.trip.logoo.mark))">Noop</onload>
 		<onload condition="$EXP[L_TripLeaves] + $EXP[L_On_logo] + !String.IsEqual(Container.ListItem.Property(percent),Window(Home).Property(lumen.trip.logoo.percent))">Noop</onload>
 		<onload condition="$EXP[L_TripLeaves] + $EXP[L_On_logo] + Container.ListItem.Property(extra) + !String.IsEqual(Container.ListItem.Property(rank),Window(Home).Property(lumen.trip.logoo.rank))">Noop</onload>
+		<onload condition="$EXP[L_TripLeaves] + $EXP[L_On_logo] + !String.IsEqual(Container.ListItem.Property(still),Window(Home).Property(lumen.trip.logoo.still))">Noop</onload>
 		<onload condition="$EXP[L_TripLeaves] + $EXP[L_On_logo] + Container.ListItem.Property(extra) + !String.IsEqual(Container.ListItem.Property(subs_code),Window(Home).Property(lumen.trip.logoo.subs_code))">Noop</onload>
 		<onload condition="$EXP[L_TripLeaves] + $EXP[L_On_logo] + Container.ListItem.Property(extra) + !String.IsEqual(Container.ListItem.Property(subs_es),Window(Home).Property(lumen.trip.logoo.subs_es))">Noop</onload>
 		<onload condition="$EXP[L_TripLeaves] + $EXP[L_On_logo] + !String.IsEqual(Container.ListItem.Property(tile),Window(Home).Property(lumen.trip.logoo.tile))">Noop</onload>
@@ -8620,6 +8714,7 @@
 			<onunload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mlogoo.label),Container($PARAM[id]).ListItem.Label)">SetProperty(lumen.trip.mlogoo.label,$ESCINFO[Container($PARAM[id]).ListItem.Label],home)</onunload>
 			<onunload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mlogoo.more),Container($PARAM[id]).ListItem.Property(more))">SetProperty(lumen.trip.mlogoo.more,$ESCINFO[Container($PARAM[id]).ListItem.Property(more)],home)</onunload>
 			<onunload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mlogoo.percent),Container($PARAM[id]).ListItem.Property(percent))">SetProperty(lumen.trip.mlogoo.percent,$ESCINFO[Container($PARAM[id]).ListItem.Property(percent)],home)</onunload>
+			<onunload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mlogoo.still),Container($PARAM[id]).ListItem.Property(still))">SetProperty(lumen.trip.mlogoo.still,$ESCINFO[Container($PARAM[id]).ListItem.Property(still)],home)</onunload>
 			<onunload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mlogoo.tile),Container($PARAM[id]).ListItem.Property(tile))">SetProperty(lumen.trip.mlogoo.tile,$ESCINFO[Container($PARAM[id]).ListItem.Property(tile)],home)</onunload>
 			<onunload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mlogo0.bar),Container($PARAM[id]).ListItemPosition(0).Property(bar))">SetProperty(lumen.trip.mlogo0.bar,$ESCINFO[Container($PARAM[id]).ListItemPosition(0).Property(bar)],home)</onunload>
 			<onunload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mlogo0.clearlogo),Container($PARAM[id]).ListItemPosition(0).Property(clearlogo))">SetProperty(lumen.trip.mlogo0.clearlogo,$ESCINFO[Container($PARAM[id]).ListItemPosition(0).Property(clearlogo)],home)</onunload>
@@ -8669,6 +8764,7 @@
 			<onload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mlogoo.label),Container($PARAM[id]).ListItem.Label)">Noop</onload>
 			<onload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mlogoo.more),Container($PARAM[id]).ListItem.Property(more))">Noop</onload>
 			<onload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mlogoo.percent),Container($PARAM[id]).ListItem.Property(percent))">Noop</onload>
+			<onload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mlogoo.still),Container($PARAM[id]).ListItem.Property(still))">Noop</onload>
 			<onload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mlogoo.tile),Container($PARAM[id]).ListItem.Property(tile))">Noop</onload>
 			<onload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mlogo0.bar),Container($PARAM[id]).ListItemPosition(0).Property(bar))">Noop</onload>
 			<onload condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]] + !String.IsEqual(Window(Home).Property(lumen.trip.mlogo0.clearlogo),Container($PARAM[id]).ListItemPosition(0).Property(clearlogo))">Noop</onload>

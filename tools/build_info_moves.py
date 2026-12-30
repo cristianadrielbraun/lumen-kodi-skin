@@ -33,6 +33,7 @@ import xml.etree.ElementTree as ET
 import build_home as home
 import build_library_tab as library
 import build_row_styles as styles
+import fit_screens
 from build_dialogs import AHEAD, E, LITE, OUT as XML, anim, control, box, effect, image, include, label, use, use_if, vis, write
 from build_pages import OUT, settled
 from sparing import spare, written as writes
@@ -93,6 +94,11 @@ SHRUNK = 250  # by then a picture that shrinks into its card is no longer in the
 LIT, FILLS = 260, 220  # the button's light starts, and how long it takes (build_button_lights.py)
 AN_EPISODE = 'String.IsEqual(%s,episode)' % kept('kind')  # of Continue Watching
 SCREEN_W, SCREEN_H = 1920, 1080
+# Continue Watching opens a show's page on that episode (Includes_Lumen.xml L_RowClick): there its card isn't left behind, it goes to the episode's place in the
+# row as it is, and is that card from then on; and back. TO_EP: on the page, as it opens so; GOES_TO_EP: it did; OF_EP: on Home, the row's card is that of the
+# episode that the page was left on; FLIES: and the light was on it. Only from wide cards, which are the page's own.
+TO_EP, OF_EP, FLIES = ('$EXP[L_Trip%s]' % name for name in ('ToEp', 'OfEp', 'Flies'))
+GOES_TO_EP = '!String.IsEmpty(%s)' % kept('to')
 CARDS = home.ROWS_TOP + 40  # where the list of the row with the focus is
 KNOWN_TOP = 640  # where the list of a person's page is
 MORE_TOP, MORE_PITCH = 180, 480  # where the film's page brings that row with the focus, and from one to the next (L_MvScroll)
@@ -191,6 +197,7 @@ def expressions():
 		('Rolls', rolls), ('Unrolls', '[[Window.Previous(home) | Window.Previous(%d) + %s] + %s + %s]' % (MOVIE, WAY('all'), OPENING, ON_LIST)),
 		('Folds', '[Window.Previous(%d) + %s + %s]' % (LIST, OPENING, WAY('row'))), ('InPlace', '[%s + [%s]]' % (FOLDS, ' | '.join('$EXP[L_MvAt%d] + $EXP[L_MvRow%d]' % (n, n) for n in (1, 2, 3)))),
 		*(('Place%d' % p, '[%s + [%s] | !%s + %s]' % (IN_PLACE, ' | '.join('$EXP[L_MvAt%d] + Container(%d).Position(%d)' % (n + 1, id, p) for n, id in enumerate(MORE)), IN_PLACE, loads_at(p))) for p in range(POSTERS.stops)), ('Comes', '[%s | %s | %s | %s | %s]' % (film, show, ELSE, TO_OVER, rolls)),
+		('ToEp', '[%s + Window.IsActive(%d) + %s]' % (FROM_HOME, SHOW, GOES_TO_EP)), ('OfEp', '[%s + String.IsEqual(Container.ListItem.Property(dbtype),episode) + String.IsEqual(Container.ListItem.Property(season),%s) + String.IsEqual(Container.ListItem.Property(episode),%s)]' % (on_look(WIDE), kept('es'), kept('en'))), ('Flies', '[%s + [%s]]' % (OF_EP, ' | '.join(had('e%d' % c) for c in range(WIDE.stops)))),
 		('Logo', '[Container.ListItem.Property(clearlogo) | %s + %s]' % (ON_SURPRISE, of_picks('{}.ListItem.Property(clearlogo)'.format))),
 		('OnWide', '[%s | %s]' % (wide, ' | '.join('Control.HasFocus(%d)' % of for of in home.SURPRISE.values()))), ('Leaves', there), ('Picks', '%s + %s' % (there, home.PAGE % 'surprise')), *((look.name.title(), '%s + [%s]' % (there, on_look(look))) for look in LOOKS))]
 
@@ -210,6 +217,10 @@ WIDER = '--wide' in sys.argv  # the files for screens wider than 16:9, up to 32:
 POSTERS = Look('poster', 248, 370, *((12, 11) if WIDER else (8, 7)), (220, 330), 105, (130, 100), ('ring_poster.png', 240, 350), ('shadow_poster.png', 300, 410), 'mask_poster.png')
 WIDE = Look('wide', 428, 310, *((7, 6) if WIDER else (5, 4)), (400, 225), 104, (220, 132), ('ring_landscape.png', 420, 245), ('shadow_landscape.png', 480, 305), 'mask_landscape.png')
 LOOKS = POSTERS, WIDE
+LAST_PLACES = {}  # {the last whole wide card of a row, counted from 0: the screens where it is that one}
+for w, h in fit_screens.SHAPES if WIDER else [(1920, 1080)]:
+	LAST_PLACES.setdefault((1900 + (w - 1920) // 2) // WIDE.pitch - 1, []).append('String.IsEqual(Skin.AspectRatio,%d:%d)' % (w, h))
+LAST_PLACES = {e: ' | '.join(LAST_PLACES[e]) for e in LAST_PLACES}
 
 
 class Wall:
@@ -392,15 +403,15 @@ def chosen_comes(where, big):
 OTHERS_GO, OTHERS_COME = effect('fade', '100', '0', '120'), effect('fade', '0', '100', '120', delay='144')
 
 
-def parts(name, where, here, back=False):
+def parts(name, where, here, back=False, flies=None):
 	"""How the c-th card on the screen leaves, or comes back: name0..7. here(p): the chosen one was, or is, in place p. $PARAM[centre]: a card's. All of
-	them move together: row_moves()."""
+	them move together: row_moves(). flies: when the chosen one isn't among them (flying())."""
 	big, out = dict(center='$PARAM[centre]', **OUT), []
 	stops = max(look.stops for look in LOOKS)
 	for c in range(max(look.places for look in LOOKS)):
 		mine = '%s + %s' % (where, here(c))
 		moves_ = ([chosen_comes(mine, big)] if back else chosen_leaves(mine, big)) if c < stops else []
-		out.append(include('%s%d' % (name, c), *moves_, from_there('%s + !%s' % (where, here(c)) if c < stops else where, OTHERS_COME if back else OTHERS_GO), params={'centre': '0,0'}))
+		out.append(include('%s%d' % (name, c), *moves_, from_there('%s + !%s' % (where, here(c)) if c < stops else where, OTHERS_COME if back else OTHERS_GO), vis('![%s + %s]' % (flies, here(c))) if flies and c < WIDE.stops else None, params={'centre': '0,0'}))
 	return out
 
 
@@ -453,6 +464,47 @@ def middle(look, c, top):
 def cards(name, look, moves_=None, top=CARDS, shown=None, **more):
 	"""All of them, in their places. moves_: parts(); shown(c): when there is a c-th."""
 	return [control('group', *box(20 + look.pitch * c, top, look.pitch, look.height), vis(shown(c)) if shown else None, use('%s%d' % (moves_, c), centre=middle(look, c, top)) if moves_ else None, use(name, c=c, d=c + 1, **more)) for c in range(look.places)]
+
+
+def flying():
+	"""The card of Continue Watching that is an episode's on its show's page: L_EpFlies, there; L_EpFliesBack, on Home. It is drawn twice on its way, as the one page has it
+	and as the other does: the same picture and light, so what is seen is that one name goes and the other comes. What it says goes first. And the row around it, as the
+	list itself is hidden meanwhile (L_ShList)."""
+	of_page = lambda which: lambda what, asked: 'Container(1152).%s.%s' % (which % NTH if '%' in which else which, 'Label' if what == 'label' else 'Property(%s)' % what)
+	# those of an episode far into the season by how far they are from it, not by their places: Kodi still scrolls there
+	from_it = {'Flies': 'ListItem', 'Comes': 'ListItemPosition(%s)', 'Before': 'ListItem(-%s)', 'After': 'ListItem(%s)'}
+	stops, down = range(WIDE.stops), EPISODES_TOP - CARDS
+	# the last place of the row depends on the screen; Kodi scrolls no further than it has to, so an episode after it is there too
+	ends = sorted(LAST_PLACES)
+	far = lambda e: '[%sInteger.IsGreater(%s,%d)]' % ('[%s] + ' % LAST_PLACES[e] if len(ends) > 1 else '', kept('to'), e - 1)
+	scrolled = ' | '.join(far(e) for e in ends)
+	to = lambda p: '[%s]' % ' | '.join((['String.IsEqual(%s,%d)' % (kept('to'), p) + ''.join(' + ![%s]' % LAST_PLACES[e] for e in ends if e < p)] if p < ends[-1] else []) + ([far(p)] if p in ends else []))
+	here = lambda c: 'Container.Position(%d)' % c
+	place = lambda c, top: box(20 + WIDE.pitch * c, top, WIDE.pitch, WIDE.height)
+	away = lambda c, p, by: '%d,%d' % (WIDE.pitch * (c - p), by)
+	there = '[String.IsEmpty(Window(Home).Property(lumen.show.focus_index)) + $EXP[L_EpisodesLoaded]]'  # the row has its cards, and the light is on that one
+	def says(drawn_, *moves_):
+		"""Its name and logo do so."""
+		for e in all_controls(drawn_):
+			if e.attrs.get('type') == 'label' or any('clearlogo' in str(t) for c in e.children if getattr(c, 'tag', '') == 'texture' for t in c.children):
+				e.children += moves_
+		return drawn_
+	lies = lambda by, when: anim('Conditional', effect('slide', '0,0', by, '1'), condition=when)
+	pressed = lambda c, top: from_there('%s + %s' % (TO_EP, PRESSED), effect('zoom', DOWN_TO, '100', '280', center=middle(WIDE, c, top), **OUT))
+	leaves_ = says(card('L_CardFlies', WIDE, from_kept('w'), 'true', True, 'kept'), goes(TO_EP, 160))
+	comes_ = says(card('L_CardFliesBack', WIDE, from_list, 'true', True, 'list'), from_there(FROM_SHOW, effect('fade', '0', '100', '160', delay='160')))
+	return [leaves_, comes_, *[card('L_Episode' + name, WIDE, of_page(which), str(name == 'Flies').lower(), name == 'Flies', 'list_episode' + ('' if name == 'Comes' else name.lower())) for name, which in from_it.items()],
+		include('L_EpFlies',
+			standing(TO_EP, GOING, *[control('group', vis('%s + %s' % (there, when)), anim('Visible', effect('fade', '0', '100', '120')), *place(c, EPISODES_TOP), from_there(TO_EP, *from_below()), use(name, c=n))
+				for c, when, name, n in [(c, '![%s | %s]' % (to(c), scrolled) if c < ends[-1] else '![%s]' % scrolled, 'L_EpisodeComes', c) for c in range(WIDE.places)] + [(c, far(e), 'L_EpisodeBefore' if c < e else 'L_EpisodeAfter', abs(e - c)) for e in ends for c in range(min(e + 2, WIDE.places)) if c != e]]),
+			control('group', vis('%s | %s + !$EXP[L_EpisodesLoaded] + Control.HasFocus(1160)' % (TO_EP, GOES_TO_EP)), anim('Hidden', effect('fade', '100', '100', str(GOING))),
+				*[control('group', vis(at(c)), *place(c, CARDS), *[lies(away(p, c, down), to(p)) for p in stops], *[from_there('%s + %s' % (TO_EP, to(p)), slides(away(c, p, -down), '0,0', MOVES)) for p in stops],
+					control('group', pressed(c, CARDS), use('L_CardFlies', c=c))) for c in stops],
+				*[control('group', vis('%s + %s' % (there, to(p))), anim('Visible', effect('fade', '0', '100', '120')), *place(p, EPISODES_TOP), *[from_there('%s + %s' % (TO_EP, at(c)), slides(away(c, p, -down), '0,0', MOVES)) for c in stops],
+					control('group', pressed(p, EPISODES_TOP), from_there(TO_EP, effect('fade', '0', '100', '200', delay='120')), E('include', 'L_EpisodeFlies'))) for p in stops])),
+		include('L_EpFliesBack', standing('%s + %s' % (FROM_SHOW, FLIES), COMING,
+			*[control('group', vis(here(c)), *place(c, CARDS), *[from_there('%s + %s' % (FROM_SHOW, had('e%d' % p)), slides(away(p, c, down), '0,0', MOVES)) for p in stops], use('L_CardFliesBack', c=c)) for c in stops],
+			*[control('group', vis(had('e%d' % p)), *place(p, EPISODES_TOP), *[from_there('%s + %s' % (FROM_SHOW, here(c)), slides('0,0', away(c, p, -down), MOVES)) for c in stops], control('group', goes(FROM_SHOW, 160, late=60), use('L_TripEpisode', c=p))) for p in stops]))]
 
 
 def leaves_up(where, time=120):
@@ -633,7 +685,7 @@ OUT_OF = {look: 'L_CardOut_' + look.name for look in LOOKS}
 def home_left():
 	"""L_HomeLeft: over the info page, what was on Home or in the list, on its way out."""
 	peek = include('L_CardBelow', poster(20, 20, 220, 330, '$INFO[%s]' % kept('$PARAM[of]' + NTH)), masked(POSTERS, 'lumen/white.png', '47000000', '!String.IsEqual(%s,%s)' % (kept('$PARAM[of]at'), NTH)), params={'c': '0', 'of': 'n'})
-	return [peek, *parts('L_PartOut', OPENED, at), *[card(OUT_OF[look], look, from_kept(look.name[0]), at(NTH), True, 'kept') for look in LOOKS],
+	return [peek, *parts('L_PartOut', OPENED, at, flies=GOES_TO_EP), *flying(), *[card(OUT_OF[look], look, from_kept(look.name[0]), at(NTH), True, 'kept') for look in LOOKS],
 	        include('L_HomeTops', tops('$PARAM[where]'), params={'where': 'false'}), include('L_HomeSinks', sinking('$PARAM[where]'), params={'where': 'false', 'by': '0,-%d' % UP}), *other_sinks(), *bars(),
 	        include('L_HomeLeft', standing(OPENED, GOING, control('group', vis('!' + stage(WALLED)), use('L_HomeTops', where=FROM_HOME)), use('L_HomeSinks', where=FROM_HOME),
 		control('group', leaves_up(FROM_HOME), heading(home.ROWS_TOP - 10, '$INFO[%s]' % kept('title'), vis(stage(ROWS))), heading(home.ROWS_TOP - 10, '$INFO[Window(Home).Property(lumen.list.title)]', vis(stage(FULL)))),
@@ -721,7 +773,7 @@ class Page:
 			include('L_%sTrip' % n, use('L_PersonLeft', where=FROM_THEM) if self.window == MOVIE else None, use('L_PersonLands', where=FROM_THEM, there=TO_CAST, cast=CAST) if self.window == MOVIE else None, use('L_MoreTrip') if self.window == MOVIE else None, use('L_FoldBack') if self.window == MOVIE else None, use('L_ShFromEp') if self.window == SHOW else None, standing(OPENED, GOING, control('group', vis('!%s + !%s + !%s + !%s + !%s' % (stage(KNOWN_FOR), stage(MORE_ROWS), stage(WALLED), stage(TILED), BARE_OUT)), low,
 				*([vis('!' + ON_EPISODE), anim('Hidden', effect('fade', '100', '0', '120'))] if self.window == SHOW else []), *words('$INFO[%s]' % kept('meta'), 330, '$INFO[Window(Home).Property(lumen.%s.plot)]' % self.what, 374, 93, FROM_HOME, self.meta, self.plot, fade=80, late=140, more=makes_room('0,0', '0,%d' % LOWERS) if self.window == SHOW else ()),
 					self.same_facts(FROM_HOME, 330, self.meta, 80, 88, 160, '!String.IsEmpty(%s) + !%s' % (kept('meta'), AN_EPISODE))),
-				control('group', vis('!%s + !%s' % (stage(MORE_ROWS), stage(TILED))), E('include', 'L_HomeLeft')), control('group', vis(stage(TILED)), E('include', 'L_OverLeft')), E('include', 'L_WallLeft', condition=A_WALL)))]
+				control('group', vis('!%s + !%s' % (stage(MORE_ROWS), stage(TILED))), E('include', 'L_HomeLeft')), control('group', vis(stage(TILED)), E('include', 'L_OverLeft')), E('include', 'L_WallLeft', condition=A_WALL)), E('include', 'L_EpFlies') if self.window == SHOW else None)]
 
 	def same_facts(self, where, y, to, comes, goes_, time, when=None):
 		"""What Home's line of facts and the page's begin with alike: it stays while the rest of the one goes, before that of the other comes. Under both, for as long as neither is all there."""
@@ -955,7 +1007,7 @@ def show_left():
 		look('$INFO[%s][COLOR 00FFFFFF]__[/COLOR]' % told('label', False), '$VAR[L_TripSeasonCheck%s]' % NTH, '32,0,64,0', None, '%s + %s' % (told('label', True), told('complete', True))), params={'c': '0'})
 	lit = lambda c: had('e%d' % c)
 	episode = card('L_TripEpisode', WIDE, from_kept('e'), had('e' + NTH), True, 'episode', 'String.IsEqual(%s,%s)' % (kept('episode'), NTH))
-	episodes = cards('L_TripEpisode', WIDE, top=710, shown=lambda c: '!String.IsEmpty(%s)' % kept('e%d.fanart' % c))
+	episodes = cards('L_TripEpisode', WIDE, top=710, shown=lambda c: '!String.IsEmpty(%s)' % kept('e%d.fanart' % c) + (' + ![%s + %s]' % (OF_EP, lit(c)) if c < WIDE.stops else ''))
 	on_episode = '[%s]' % ' | '.join(lit(c) for c in range(WIDE.stops))
 	left = [pill, episode, include('L_ShowGoes', standing(where, 360,
 		control('group', vis('!' + on_episode), lower_there(where, *of_show), SERIES.copy(lambda top, e: top == 372, goes(where, 130))), control('group', vis(on_episode), lower_there(where, *of_episode)),
@@ -963,10 +1015,10 @@ def show_left():
 		control('group', goes_down(where), SERIES.button_row()),
 		control('group', goes_down(where), control('grouplist', *box(40, 624, 1840, 64), E('orientation', 'horizontal'), E('itemgap', 16), *seasons)),
 		control('group', goes_down(where), *episodes)), params={'where': FROM_SHOW}),
-		include('L_ShowLeft', use('L_ShowGoes', where=SERIES.home), other_title(SERIES), E('include', 'L_ShowBare', condition=HAS_STYLES), facts_stay(SERIES, '!' + on_episode))]
+		include('L_ShowLeft', use('L_ShowGoes', where=SERIES.home), other_title(SERIES), E('include', 'L_ShowBare', condition=HAS_STYLES), facts_stay(SERIES, '!' + on_episode), E('include', 'L_EpFliesBack'))]
 	on_list = '%s + Control.HasFocus(1152)' % there
 	return left, [E('onunload', 'SetProperty(%s,1,home)' % OPENS), E('onunload', 'ClearProperty(%sway,home)' % KEPT, condition='!' + FROM_EP), put('under', '$ESCINFO[Window(Home).Property(lumen.show.fanart)]', 'Window.Next(%d) + !%s' % (PERSON, FROM_EP)), *SERIES.focus_kept(there), put('from', 'season', there + ' + ControlGroup(1170).HasFocus()'),
-	              *[put('from', 'e%d' % c, '%s + Container(1152).Position(%d)' % (on_list, c)) for c in range(WIDE.stops)], put('episode', '$INFO[Container(1152).Position]', there),
+	              *[put('from', 'e%d' % c, '%s + Container(1152).Position(%d)' % (on_list, c)) for c in range(WIDE.stops)], E('onunload', 'ClearProperty(%sto,home)' % KEPT), *[put(name, '$INFO[Container(1152).ListItem.Property(%s)]' % what, on_list) for name, what in (('es', 'season'), ('en', 'episode'))], put('episode', '$INFO[Container(1152).Position]', there),
 	              put('plot', '$ESCVAR[L_EpisodePlot]', on_list), *[put('f0.' + what, '$ESCINFO[Container(1152).ListItem.Property(%s)]' % what, on_list) for what in sorted(asked_for['f'])],
 	              *[put('s%d.%s' % (i, what), '$ESCINFO[Container(1151).ListItemAbsolute(%d).%s]' % (i, 'Label' if what == 'label' else 'Property(%s)' % what), there) for i in range(SEASONS) for what in sorted(asked_for['s'])],
 	              *keeps('e', WIDE.places, 'Container(1152)', there)]
@@ -1162,8 +1214,8 @@ def over_show(comes, at_once, sinks):
 		include('L_ShEpName', *covered((effect('fade', '100', '0', '120'),), (effect('fade', '0', '100', '200', delay='60'),))),
 		*[include('L_ShEp' + name, *drifts(by)) for name, by in (('Head', HEAD_Y), ('Meta', -META_Y), ('Plot', -PLOT_Y))],
 		# the list goes in the second frame, when these cards know which one has the light
-		include('L_ShList', *covered((effect('fade', '100', '0', '1'),), (effect('fade', '0', '100', '1', delay=str(COMING - 1)),))),
-		include('L_ShRing', *covered((effect('fade', '100', '0', '1'),), (effect('fade', '0', '100', '1', delay=str(COMING - 1)),))),
+		include('L_ShList', from_there(TO_EP, effect('fade', '0', '100', '1', delay=str(GOING - 1))), *covered((effect('fade', '100', '0', '1'),), (effect('fade', '0', '100', '1', delay=str(COMING - 1)),))),
+		include('L_ShRing', from_there(TO_EP, effect('fade', '0', '100', '1', delay=str(GOING - 1))), *covered((effect('fade', '100', '0', '1'),), (effect('fade', '0', '100', '1', delay=str(COMING - 1)),))),
 		include('L_ShCards', landing(COMING, from_there(UNDER, effect('fade', '0', '100', '1')), row_moves(UNDER), row_moves(UNCOVERED, True), *[control('group', *box(20 + WIDE.pitch * c, EPISODES_TOP, WIDE.pitch, WIDE.height), use('L_EpPart%d' % c), use('L_EpisodeHere', c=c)) for c in range(WIDE.places)])),
 		]
 
@@ -1234,7 +1286,7 @@ def home_back():
 	on_episode = '[%s]' % ' | '.join(had('e%d' % c) for c in range(WIDE.stops))
 	waits = [ours('%s + %s' % (CLOSING, focus), effect('fade', '0', '100', '1', delay=str(COMING - 1))), *covered((effect('fade', '100', '0', '1'),), (effect('fade', '0', '100', '1', delay=str(COMING - 1)),), ' + ' + focus, stays=True)]  # L_StyledIn, L_StyledUnder draw it
 	return [
-		*parts('L_PartIn', CLOSING, here, back=True), *[card(IN_OF[look], look, from_list, here(NTH), '$PARAM[ring]', 'list') for look in LOOKS],
+		*parts('L_PartIn', CLOSING, here, back=True, flies=FLIES), *[card(IN_OF[look], look, from_list, here(NTH), '$PARAM[ring]', 'list') for look in LOOKS],
 		include('L_HomeOpensElse', from_there('%s + !%s' % (LEFT, COMES), effect('fade', '40', '100', '200'))),
 		*[include('L_Home%sBack' % part, comes(*from_above()), *above) for part in ('Bar', 'Clock', 'Gear')],
 		include('L_BackHero', from_there('%s + %s' % (CLOSING, ON_SURPRISE), slides('0,-%d' % LOWER, '0,0', MOVES)), from_there(ROLLS, effect('fade', '0', '100', '240', delay='140'), slides('-90,0', '0,0', 380, 60), settled(440))),
@@ -1903,6 +1955,7 @@ def home_leaves():
 	out += [put('stage', name, '%s + %s' % (there, on)) for name, on in ((ROWS, PAGES), (SURPRISE, home.PAGE % 'surprise'), (WALLED, ON_WALL), (TILED, ON_OVER))] + [put('stage', STYLED, there + ' + $EXP[L_OnStyledRow]'), E('onunload', 'ClearProperty(%srow,home)' % KEPT)]
 	out += [put('row', look.name, leaves(look.name.title())) for look in LOOKS] + [put('row', WIDE.name, picks), put('row', WALLED, WALL_LEAVES)]
 	out += [E('onunload', 'ClearProperty(%sat,home)' % KEPT)] + [put('at', p, '%s + Container.Position(%d)' % (there, p)) for p in range(max(look.stops for look in LOOKS))]
+	out += [E('onunload', 'ClearProperty(%sto,home)' % KEPT), put('to', '$INFO[Window(Home).Property(lumen.show.focus_index)]', '%s + Window.Next(%d) + String.IsEqual(Container.ListItem.Property(dbtype),episode) + !%s' % (leaves(WIDE.name.title()), SHOW, WAY('toshow')))]
 	# on a wall: its lists by their numbers, those of both looks, as Kodi gives a position as text without one only in its own windows of files (GUIControlsGUIInfo.cpp)
 	out += [put('at', '$INFO[Container(%d).Position]' % id, '%s + Control.HasFocus(%d)' % (WALL_LEAVES, id)) for wall in WALLS for id in wall.ids]
 	out += [put('kind', '$INFO[Container.ListItem.Property(dbtype)]', there), *[put(name, info % of, '%s + %s' % (picks, home.ON_PICKS[media])) for name, info in (('kind', '$INFO[%s.ListItem.Property(dbtype)]'), ('why', '$ESCINFO[%s.ListItem.Property(why)]')) for media, of in PICKS.items()]]
