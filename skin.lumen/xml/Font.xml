@@ -130,6 +130,16 @@
 			<style>uppercase</style>
 		</font>
 		<font>
+			<name>L_SrcBig</name>
+			<filename>Inter-Bold.ttf</filename>
+			<size>250</size>
+		</font>
+		<font>
+			<name>L_SrcPick</name>
+			<filename>Inter-Bold.ttf</filename>
+			<size>82</size>
+		</font>
+		<font>
 			<name>L_Initial</name>
 			<filename>Inter-Bold.ttf</filename>
 			<size>100</size>
@@ -287,6 +297,18 @@
 			<filename>arial.ttf</filename>
 			<size>20</size>
 			<style>bold uppercase</style>
+		</font>
+		<font>
+			<name>L_SrcBig</name>
+			<filename>arial.ttf</filename>
+			<size>250</size>
+			<style>bold</style>
+		</font>
+		<font>
+			<name>L_SrcPick</name>
+			<filename>arial.ttf</filename>
+			<size>82</size>
+			<style>bold</style>
 		</font>
 		<font>
 			<name>L_Initial</name>

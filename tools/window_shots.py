@@ -186,7 +186,7 @@ SHOTS = {
 			'lumen.ep.watched,1', 'lumen.ep.dl_state,done', 'lumen.ep.subs_state,none', 'lumen.dl.enabled,1')]
 		 + [b('ActivateWindow(1156)')]),
 		*[('script %s' % x, x, [py('script_window("%s")' % x)]) for x in
-		  ('script-lumen-sources.xml', 'script-lumen-subtitles.xml', 'script-lumen-skip.xml', 'script-lumen-upnext.xml',
+		  ('script-lumen-sources.xml', 'script-lumen-sources-unfold.xml', 'script-lumen-sources-shelves.xml', 'script-lumen-sources-one.xml', 'script-lumen-subtitles.xml', 'script-lumen-skip.xml', 'script-lumen-upnext.xml',
 		   'progress_media.xml')],
 		win('loginscreen'),
 	],

@@ -2637,3 +2637,98 @@ msgstr "Películas, series y música"
 msgctxt "#31347"
 msgid "Playlists and genres"
 msgstr "Listas y géneros"
+
+#: /xml/script-lumen-sources-unfold.xml
+msgctxt "#31348"
+msgid "Picture"
+msgstr "Imagen"
+
+#: /xml/script-lumen-sources-unfold.xml
+msgctxt "#31349"
+msgid "Source"
+msgstr "Fuente"
+
+#: /xml/script-lumen-sources.xml
+msgctxt "#31350"
+msgid "Sound"
+msgstr "Sonido"
+
+#: /xml/script-lumen-sources-one.xml
+msgctxt "#31351"
+msgid "Cached"
+msgstr "En caché"
+
+#: /xml/script-lumen-sources.xml
+msgctxt "#31352"
+msgid "Needs"
+msgstr "Necesita"
+
+#: /xml/script-lumen-sources-shelves.xml
+msgctxt "#31353"
+msgid "Release"
+msgstr "Grupo"
+
+#: /xml/script-lumen-sources-shelves.xml
+msgctxt "#31354"
+msgid "Codec"
+msgstr "Códec"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31355"
+msgid "Source list"
+msgstr "Lista de fuentes"
+
+#: /xml/Includes_LumenSettings.xml
+msgctxt "#31356"
+msgid "What the list of sources looks like, and whether a few suggestions come before it."
+msgstr "El aspecto de la lista de fuentes, y si antes aparecen unas sugerencias."
+
+#: /xml/Custom_1185_LumenSourceLook.xml
+msgctxt "#31357"
+msgid "List"
+msgstr "Lista"
+
+#: /xml/Custom_1185_LumenSourceLook.xml
+msgctxt "#31358"
+msgid "Unfold"
+msgstr "Desplegable"
+
+#: /xml/Custom_1185_LumenSourceLook.xml
+msgctxt "#31359"
+msgid "Shelves"
+msgstr "Estantes"
+
+#: /xml/Custom_1185_LumenSourceLook.xml
+msgctxt "#31360"
+msgid "The sources one under the other. Beside them the title's picture, with all that is known of the one you are on."
+msgstr "Las fuentes una debajo de otra. Al lado, la imagen del título con todo lo que se sabe de la fuente en la que estás."
+
+#: /xml/Custom_1185_LumenSourceLook.xml
+msgctxt "#31361"
+msgid "One line for each source, across the whole screen. The one you are on opens, with its buttons inside."
+msgstr "Una línea por fuente, a todo lo ancho de la pantalla. La fuente en la que estás se abre, con sus botones adentro."
+
+#: /xml/Custom_1185_LumenSourceLook.xml
+msgctxt "#31362"
+msgid "A row of cards for each quality: 4K, 1080p, 720p and SD. The card you are on opens."
+msgstr "Una fila de tarjetas para cada calidad: 4K, 1080p, 720p y SD. La tarjeta en la que estás se abre."
+
+#: /xml/Custom_1185_LumenSourceLook.xml
+msgctxt "#31363"
+msgid "The source you are on written large over the picture, to be read from across the room. All of them in a narrow list beside it."
+msgstr "La fuente en la que estás, en letras grandes sobre la imagen, para leer desde lejos. Todas en una lista angosta al lado."
+
+#: /xml/Includes_LumenSettings.xml
+msgctxt "#31364"
+msgid "What the list of sources looks like when you press Play. OK shows a picture of each to choose from."
+msgstr "El aspecto de la lista de fuentes cuando presionas Reproducir. OK muestra una imagen de cada uno para elegir."
+
+#: /xml/SkinSettings.xml
+msgctxt "#31365"
+msgid "Show picks first"
+msgstr "Mostrar sugerencias primero"
+
+#: /xml/Includes_LumenSettings.xml
+msgctxt "#31366"
+msgid "Before the list, up to four sources Lumen suggests, and why: the best picture, the release of your last episode, the best with your subtitles, a lighter file. Only files your debrid service has ready. A button under them opens the whole list. Off: the list opens at once."
+msgstr "Antes de la lista, hasta cuatro fuentes que Lumen sugiere, y por qué: la mejor imagen, la versión de tu último episodio, la mejor con tus subtítulos, un archivo más liviano. Solo archivos que tu servicio debrid tiene listos. Un botón debajo abre la lista completa. Desactivado: la lista se abre enseguida."

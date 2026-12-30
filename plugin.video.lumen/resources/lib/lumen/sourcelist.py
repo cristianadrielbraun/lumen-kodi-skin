@@ -5,7 +5,9 @@ return: ('play', source) | ('perform_full_search', '') | (None, ''). Then POV re
 download patches take over (Window(Home).Property(lumen.dl.mode)). Runs inside POV's Python, so POV's modules
 (modules.debrid ...) are importable here. If anything here fails, POV opens its own window instead.
 
-The window (skin.lumen/xml/script-lumen-sources.xml):
+The window has four looks, each a file of the skin's (LOOKS; tools/build_sources.py): a list with a panel, lines that open, a shelf for each
+quality, or one source written large with a narrow list beside it. Lumen settings > Playback > Source list has which, and whether up to four
+suggestions (picks.py) come first: a button under them leads to the list, and Back from there to them.
   - the same file from several providers (same info hash) is one row, "Torrentio +2";
   - each row is described from POV's tags and the release name: quality tile with where it comes from,
     "WEB-DL · H.264 · Dolby Digital+ 5.1", release group and short name, size;
@@ -32,7 +34,7 @@ import time
 import xbmc
 import xbmcgui
 
-from lumen import checkgate, config, curtain, paths, wrap
+from lumen import checkgate, config, curtain, paths, picks, wrap
 from lumen.lang import t
 from lumen.store import save
 
@@ -41,8 +43,14 @@ SUBS_OFF = 'lumen_srcsubs_off'  # Lumen settings > Playback > Sources > Check bu
 AUDIO_OFF = 'lumen_srcaudio_off'  # Lumen settings > Playback > Sources > Check audio tracks off: no "Audio:" line. Both off: no checks
 CACHE = os.path.join(paths.STATE, 'srccheck.json')
 CACHE_MAX = 3000
-XML = 'script-lumen-sources.xml'
+# {value of the skin's lumen_src_look: (its window, how many rows get their details at a time)}
+LOOKS = {'list': ('script-lumen-sources.xml', 9), 'unfold': ('script-lumen-sources-unfold.xml', 9), 'shelves': ('script-lumen-sources-shelves.xml', 16),
+         'one': ('script-lumen-sources-one.xml', 10)}
+PICKS_OFF = 'lumen_src_picks_off'  # Lumen settings > Playback > Source list > Show picks first
 LIST, PRIMARY, DOWNLOAD, MORE, TOGGLE = 3100, 3201, 3202, 3203, 3006
+SHELVES = 3110, 3120, 3130, 3140
+PICKS = {3: (3301, 3302, 3303), 4: (3311, 3312, 3313, 3314)}  # by which set of cards the window has
+ALL = 3390  # from the picks to the list
 CHIPS = {3001: None, 3002: '4K', 3003: '1080p', 3004: '720p', 3005: 'SD'}
 QUALITY_RANK = {'4K': 0, '1080p': 1, '720p': 2, 'SD': 3}
 CHECK_THREAD = 'lumen-check'
@@ -52,8 +60,7 @@ CHECKABLE = ('cached', 'cloud', 'unchecked')
 PANEL = 560, 'L_Small'  # how wide the panel's texts are, and their font (wrap.py)
 # Every change to a row Kodi has waits for the moment between two frames when Kodi lets scripts in, and holds the picture up:
 # 2 ms for up to 11 changes, but 80 ms for the 300 of a long list. So the list gets its rows with their first line only, and
-# their details BATCH rows at a time: the ones on the screen (7) before it shows, then the nearest to the cursor.
-BATCH = 9
+# their details as many rows at a time as LOOKS says: the ones on the screen before it shows, then the nearest to the cursor.
 STILL = .2  # seconds without a key before the cursor's place is asked for: that holds the picture up too
 LONG_PRESS = 0x01000000  # in a key's code once it has been held down
 
@@ -183,8 +190,6 @@ def describe(item, meta):
 	pack = item.get('package') in ('true', 'show', 'season')
 	tile_sub = (service or {'Remux': 'REMUX', 'Blu-ray': 'BLU-RAY', 'WEB-DL': 'WEB', 'WEBRip': 'WEB', 'WEB': 'WEB',
 	                        'HDTV': 'TV', 'DVD': 'DVD', 'CAM': 'CAM'}.get(kind, '')).upper()
-	l1 = [p for p in (t('Season pack') if pack and item.get('package') == 'season' else t('Pack') if pack else '', kind, hdr,
-	                  codec, audio_full, t('Multi-language') if multi else '') if p]
 	size = item.get('size') or 0
 	try:
 		size = float(size)
@@ -192,12 +197,17 @@ def describe(item, meta):
 		size = 0
 	size_label = ('%.1f GB' % size if size >= 1 else '%d MB' % round(size * 1024)) if size else (item.get('size_label') or '')
 	where = ' '.join(p for p in (service, kind) if p) or t('Unknown source')
+	sound = ' · '.join(p for p in (audio_full, t('Multi-language') if multi else '') if p)
+	try:
+		mbps = size * 8000 / float(meta.get('duration') or 0)  # duration: seconds
+	except (TypeError, ValueError, ZeroDivisionError):
+		mbps = 0
 	return {
+		'hdr': hdr, 'kind': where, 'known': bool(service or kind), 'kind_name': kind, 'codec': codec, 'sound': sound, 'mbps': mbps,
 		'quality': quality, 'bucket': bucket, 'tile_q': {'4K': '4K'}.get(quality, quality if quality in ('1080p', '720p') else quality.upper()),
-		'tile_sub': tile_sub, 'l1': ' · '.join(l1) or (codec or t('Video')), 'l2': ' · '.join(p for p in (group, short) if p),
+		'tile_sub': tile_sub, 'l2': ' · '.join(p for p in (group, short) if p),
 		'group': group, 'short': short,
 		'size': size_label, 'size_gb': size, 'from': t('%s, by %s') % (where, group) if group else where,
-		'video': ' · '.join(p for p in (quality, codec, hdr) if p), 'audio': t('%s, multi-language') % (audio_full or '—') if multi else (audio_full or '—'),
 		'pack': pack}
 
 
@@ -355,6 +365,20 @@ def check_key(row, meta):
 
 # --- the window ----------------------------------------------------------------------------------------------------
 
+def look():
+	"""The look of the list: Lumen settings > Playback > Source list."""
+	chosen = xbmc.getInfoLabel('Skin.String(lumen_src_look)')
+	return chosen if chosen in LOOKS else 'list'
+
+
+def _lane_names(kind):
+	return ['p' + kind, kind + '_busy', *('%s%d%s%s' % (kind, n, place, state) for n in (1, 2, 3) for place in ('', 'w', 'm') for state in 'yn')]
+
+
+PICK_PILLS = tuple(_lane_names('s'))  # lane()'s properties: the subtitles'
+PILLS = frozenset(PICK_PILLS) | frozenset(_lane_names('a'))
+
+
 class SourceList(xbmcgui.WindowXMLDialog):
 	def __init__(self, *args, **kwargs):
 		super().__init__(*args)
@@ -369,6 +393,8 @@ class SourceList(xbmcgui.WindowXMLDialog):
 		self.cache_mtime = _cache_mtime()
 		self.cache = _load_cache()
 		self.checking_keys = set()  # files being looked inside now: a twin row (the same file on another service) waits
+		self.style = look()
+		self.batch = LOOKS[self.style][1]
 		self.rows = ordered_rows(kwargs['results'], self.meta, self.cache)
 		self.selected = (None, '')
 		self.filter = None
@@ -383,17 +409,85 @@ class SourceList(xbmcgui.WindowXMLDialog):
 		self.starting = self.cancelled = False
 		self.top = checkgate.list_top()  # In the source list, look inside: the one I stop on and the top N
 		self.auto = self.top > 0
+		self.lists = {}  # {a list's id: its rows}: one, or one for each shelf
+		self.at = {}  # {a list's id: the row its cursor was on when last asked}
+		self.on_shelf = SHELVES[0]  # the one the cursor is on, or was
+		self.filled = False
+		self.filling = threading.Lock()
+		self.said = {}  # what the skin was told of the picks and the shelves (_tell)
+		wanted = not (config_off(PICKS_OFF) or self.prescrape or self.dl_mode == 'season')  # quick results only: the best may be still to come
+		self.picks = picks.choose(self.rows, self._subtitled) if wanted else []
+		self.pick_ids = PICKS[max(3, len(self.picks))]
+		self.pick = 0  # the one the cursor was on
+		self.picking = bool(self.picks)
+		# read as the window loads
+		xbmcgui.Window(10000).setProperty('lumen.src.picks', str(max(3, len(self.picks))) if self.picks else '')
 
 	# building
+	def ready(self):
+		"""What the window has to know before it is on the screen."""
+		self.setProperty('src.wait', '1')  # until onInit has filled it
+		self.setProperty('src.stage', 'picks' if self.picking else '')
+		self.setProperty('src.pick', '1')
+		self.setProperty('src.picks', str(len(self.picks)))
+		self._look_props()
+		self._header()
+		if self.picks:
+			self._tell_picks()
+
 	def onInit(self):
 		_list_open()  # the checks ahead leave the rest to the list (precheck)
 		self.opened = time.time()
-		self.list = self.getControl(LIST)
-		self._look_props()
-		self._header()
-		self._fill(focus_list=True)
+		if self.picking:
+			self.setFocusId(self.pick_ids[0])
+		else:
+			self._fill(focus_list=True)
 		self.setProperty('src.wait', '')
 		threading.Thread(target=self._watch, name=CHECK_THREAD, daemon=True).start()
+
+	def _tell(self, props):
+		"""Texts for the skin that aren't a row's, many at once. Kodi takes them all between two pictures; through setProperty each would wait for the next one."""
+		for name, text in props.items():
+			text = str(text or '')
+			if self.said.get(name, '') != text or name not in self.said:
+				self.said[name] = text
+				xbmc.executebuiltin('SetProperty(lumen.src.%s,"%s",home)' % (name, text.replace('\\', '\\\\').replace('"', '\\"')))
+
+	def _subtitled(self, row):
+		"""It has subtitles in the first language that is looked for, as far as is known."""
+		res = self._known(row)
+		if not self.look or not res or res['state'] not in ('yes', 'no', 'forced'):
+			return False
+		if res.get('subs') is None:  # an older check
+			return res['state'] == 'yes'
+		from lumen import probe
+		return probe.look(res['subs'], self.look[0])['state'] == 'yes'
+
+	def _known(self, row):
+		return row.get('check') or self.cache.get(check_key(row, self.meta))
+
+	def _tell_picks(self, only=None):
+		"""The cards. only: this row's."""
+		from lumen import releases, sublang
+		episode = self.meta.get('mediatype') == 'episode'
+		last = releases.last(self.meta.get('tmdb_id')) if episode else None
+		last = last.get('episode') if last and str(last.get('season')) == str(self.meta.get('season')) else None
+		for n in range(1, len(self.pick_ids) + 1):
+			row, rules = self.picks[n - 1] if n <= len(self.picks) else ({}, [])
+			if only is not None and row is not only:
+				continue
+			props = {}
+			if row:
+				checked = self._check_props(row)
+				un = self._unread(row, checked)
+				why = wrap.lines(picks.reason(rules[0], episode, last, sublang.in_sentence(self.look[0]) if self.look else ''), 350, 'L_Meta', most=3)
+				ticks = [picks.also(rule) for rule in rules[1:]]
+				props = {'title': picks.title(rules[0]), 'q': row['tile_q'], 'main': row['hdr'] or row['codec'] or row['kind'], 'kind': row['kind'], 'size': row['size'],
+				         'more': '+%d' % len(ticks) if ticks else '', 'un': un, 'why%d' % (why.count('[CR]') + 1): why, 'sound': row['sound'] or '—',
+				         'group': row['group'] if len(ticks) < 2 else '', 'need': self._need(row) or '—', **{'t%d' % k: text for k, text in enumerate(ticks, 1)},
+				         **{k: v for k, v in checked.items() if k in PICK_PILLS and not un}}
+			names = 'title', 'q', 'main', 'kind', 'size', 'more', 'un', 'why1', 'why2', 'why3', 'sound', 'group', 'need', 't1', 't2', 't3', 't4', 't5', *PICK_PILLS
+			self._tell({'p%d.%s' % (n, name): props.get(name) for name in names})
 
 	def _look_props(self):
 		"""What the pills need to know of the languages looked for (lane()): their own codes, and which one is wide (Spanish:
@@ -406,7 +500,7 @@ class SourceList(xbmcgui.WindowXMLDialog):
 	def _header(self):
 		m = self.meta
 		episode = m.get('mediatype') == 'episode'
-		self.setProperty('src.fanart', m.get('fanart') or '')
+		self.setProperty('src.fanart', curtain.up() and xbmcgui.Window(10000).getProperty(curtain.UP + '.art') or m.get('fanart') or '')  # the one behind it already
 		# one line: the show (dim), the episode, "Season 4, Episode 3" (dim); a movie: its title and year
 		self.setProperty('src.show', (m.get('title') or '') if episode and m.get('ep_name') else '')
 		self.setProperty('src.title', (m.get('ep_name') or m.get('title') or '') if episode else (m.get('title') or ''))
@@ -428,8 +522,9 @@ class SourceList(xbmcgui.WindowXMLDialog):
 			pass
 		self.setProperty('src.meta', '   ·   '.join(parts))
 		self.setProperty('src.mode', t('Choose a source to download') if self.dl_mode else '')
-		label = {'season': t('Download season'), '': '▶  ' + t('Play')}.get(self.dl_mode, t('Download'))
-		self.getControl(PRIMARY).setLabel(label)
+		self.setProperty('src.primary', {'season': t('Download season'), '': '▶  ' + t('Play')}.get(self.dl_mode, t('Download')))
+		self.setProperty('src.all', t('All %d sources') % len(self.rows) + '  ↓' if len(self.rows) > 1 else t('All sources') + '  ↓')
+		self.setProperty('src.inside', t('Subtitles inside') if self.look else t('Audio inside') if self.alook else '')
 		self.setProperty('src.dl_mode', '1' if self.dl_mode else '')
 
 	def _visible(self, row):
@@ -442,29 +537,60 @@ class SourceList(xbmcgui.WindowXMLDialog):
 		for cid, bucket in CHIPS.items():
 			n = len(base) if bucket is None else sum(1 for r in base if r['bucket'] == bucket)
 			name = t('All') if bucket is None else bucket
-			self.setProperty('src.chip.%d' % cid, ('%s  [COLOR 80A0A0A8]%d[/COLOR]' % (name, n)) if n or bucket is None else '')
+			self.setProperty('src.chip.%d' % cid, (name if self.style == 'one' else '%s  [COLOR 80A0A0A8]%d[/COLOR]' % (name, n)) if n or bucket is None else '')
 		if self.filter and not any(r['bucket'] == self.filter for r in base):
 			self.filter = None
 		self.setProperty('src.filter', str(next(c for c, b in CHIPS.items() if b == self.filter)))
 		self.setProperty('src.cached_only', '1' if self.cached_only else '')
 		self.setProperty('src.has_uncached', '1' if any(r['state'] == 'uncached' and not r.get('found_uncached') for r in self.rows) else '')
 		self.view = [r for r in self.rows if self._visible(r)] + ([self.full] if self.prescrape else [])
+		if self.style == 'shelves':
+			shelves = [(bucket, [r for r in self.view if r.get('bucket') == bucket]) for bucket in QUALITY_RANK]
+			shelves = [(bucket, rows) for bucket, rows in shelves if rows]
+			if self.prescrape:
+				if shelves:
+					shelves[-1][1].append(self.full)
+				else:
+					shelves = [(t('More'), [self.full])]
+			self.lists = dict(zip(SHELVES, (rows for _, rows in shelves)))
+			for n in range(len(SHELVES)):
+				bucket, rows = shelves[n] if n < len(shelves) else ('', [])
+				many = sum(1 for r in rows if not r.get('full'))
+				self._tell({'sh%d.q' % (n + 1): bucket, 'sh%d.n' % (n + 1): (t('1 source') if many == 1 else t('%d sources') % many) if many else ''})
+		else:
+			self.lists = {LIST: self.view}
+			section = None
+			for row in self.view:  # a line where another quality, or what isn't cached, begins
+				row['starts'], section = section is not None and section != self._section(row), self._section(row)
 		for row in self.view:
 			if 'li' not in row:
-				row['li'], row['due'] = xbmcgui.ListItem(row.get('l1') or t('Search all providers')), True
-		self._paint(0)
-		self.list.reset()
-		self.list.addItems([row['li'] for row in self.view])
+				words = self._words(row)
+				row['li'], row['due'] = xbmcgui.ListItem(words[0], words[1]), True
+			else:
+				row['due'] = True  # whether it begins a group may have changed
+		self.at = {}
+		self._paint()
+		for id in SHELVES if self.style == 'shelves' else (LIST,):
+			control = self.getControl(id)
+			control.reset()
+			control.addItems([row['li'] for row in self.lists.get(id, ())])
+		self.filled = True
 		self.moved = time.time()  # the cursor is on the first one
 		self.setProperty('src.empty', '' if self.view else '1')
 		if focus_list and self.view:
-			self.setFocusId(LIST)
+			self._focus_list()
 
-	def _paint(self, at):
-		"""BATCH rows get the details they lack, the nearest to row number at first."""
+	def _focus_list(self):
+		self.setFocusId(self.on_shelf if self.style == 'shelves' else LIST)
+
+	def _paint(self):
+		"""The next rows get the details they lack, the nearest to the cursor first; those of the other shelves count as further away."""
 		with self.painting:
-			view = self.view
-			rows = [view[i] for i in sorted((i for i, row in enumerate(view) if row.get('due')), key=lambda i: abs(i - at))[:BATCH]]
+			due = []
+			for id, rows in self.lists.items():
+				away = 5 * abs(SHELVES.index(id) - SHELVES.index(self.on_shelf)) if id in SHELVES else 0
+				due += [(abs(i - self.at.get(id, 0)) + away, len(due) + i, row) for i, row in enumerate(rows) if row.get('due')]
+			rows = [row for _, _, row in sorted(due, key=lambda d: d[:2])[:self.batch]]
 			details = [self._details(row) for row in rows]  # all worked out first, so that Kodi waits once, and briefly
 			for row, props in zip(rows, details):
 				row['due'] = False
@@ -475,6 +601,8 @@ class SourceList(xbmcgui.WindowXMLDialog):
 		with self.painting:
 			if row.get('due') is False:
 				self._set(row, self._details(row))
+		if any(row is one for one, _ in self.picks):
+			self._tell_picks(row)
 
 	def _set(self, row, props):
 		had, props = row.get('shown') or {}, {k: v for k, v in props.items() if v}
@@ -483,35 +611,99 @@ class SourceList(xbmcgui.WindowXMLDialog):
 		if new:
 			row['li'].setProperties(new)
 
-	def _details(self, row):
+	def _words(self, row):
+		"""What a list's row says first, for Kodi to have as it gets the row: the picture's format, or what else sets it apart, and the rest."""
 		if row.get('full'):
-			return {'full': '1', 'l1': t('Search all providers'), 'l2': t('These are only your cloud and quick results'),
-			        'tile_q': '…', 'section': t('More')}
-		return {**self._row_props(row), **self._check_props(row)}
+			return t('Search all providers'), ''
+		main, kind = self._lead(row, True), row['kind_name']  # the service is on the tile
+		pack = (t('Season pack') if row['item'].get('package') == 'season' else t('Pack')) if row['pack'] else ''
+		return main, ' · '.join(p for p in (pack, kind if main != kind else '', row['codec'] if not row['hdr'] and main != row['codec'] else '', row['sound']) if p)
 
-	def _row_props(self, row):
+	@staticmethod
+	def _lead(row, short=False):
+		"""What sets a source apart from the others of its quality: the picture's format, or without one what it was made from, or the codec."""
+		return row['hdr'] or (row['kind_name'] if short else row['kind'] if row['known'] else '') or row['codec'] or row['kind']
+
+	def _section(self, row):
+		if row.get('full'):
+			return t('More')
+		return '%s · %s' % (row['bucket'], {'cached': t('cached'), 'cloud': t('in your cloud'), 'unchecked': t('not checked yet'), 'uncached': t('not cached')}.get(row['state'], t('direct')))
+
+	@staticmethod
+	def _need(row):
+		return t('About %d Mbps') % max(1, round(row['mbps'])) if row['mbps'] else ''
+
+	def _unread(self, row, checked):
+		"""What is said where the pills would be, when there are none."""
+		if row.get('dead'):
+			return t("Didn't work")
+		if checked.get('ps') or checked.get('pa') or not self.inside:
+			return ''
+		if checked.get('nochk'):
+			return checked['nochk'] if self.style == 'one' else checked['nochk'].split('  ·  ')[0]  # why: only where there is room
+		if row['state'] == 'uncached':
+			return t('Not cached')
+		if row['state'] not in CHECKABLE:
+			return ''
+		if checked.get('in_one'):
+			return checked['in_head']
+		return '' if self._known(row) else t('Not looked inside yet')
+
+	def _details(self, row):
+		starts = '1' if row.get('starts') else ''
+		if row.get('full'):
+			search, only = t('Search all providers'), t('These are only your cloud and quick results')
+			return {'list': {'l2': only}, 'unfold': {'hdr': search, 'fname': only, 'starts': starts}, 'shelves': {'main': t('More sources'), 'kind': search},
+			        'one': {'main': search, 'hero': search, 'what': only}}[self.style] | {'full': '1', 'tile_q': '…', 'section': t('More')}
+		checked = self._check_props(row)
+		off = '1' if row['state'] == 'uncached' or row.get('dead') else ''
+		service = DEBRIDS.get(row['item'].get('debrid'), '')
+		status = {'cached': t('Cached'), 'cloud': t('In your cloud'), 'unchecked': t('Not checked yet'), 'uncached': t('Not cached')}.get(row['state'], row['status'])
+		if row['state'] == 'uncached' and isinstance(row['item'].get('seeders'), int):
+			status = t('Not cached, %d seeders') % row['item']['seeders']
+		if row.get('dead'):
+			status = t("Didn't work")
 		n = len(row['providers'])
-		cached = row['state'] in ('cached', 'cloud')
-		section = {'cached': t('cached'), 'cloud': t('in your cloud'), 'unchecked': t('not checked yet'), 'uncached': t('not cached')}
-		# second line: the release name, or the pills once the file is checked (L_SrcRow); under the size, the release
-		# group (the provider when there is none), after a word when it didn't work or is last episode's release
-		where = row['group'] or DEBRIDS.get(row['item'].get('debrid'), '') or row['providers'][0] + (' +%d' % (n - 1) if n > 1 else '')
-		note = t('Didn\'t work') if row.get('dead') else t('Same release') if row.get('same') else ''
-		return {
-			'tile_q': row['tile_q'], 'tile_sub': row['tile_sub'], 'l1': row['l1'], 'size': row['size'],
-			'l2': row['short'] or row['l2'], 'prov': ' · '.join(p for p in (note, where) if p),
-			'cached': '1' if cached else '', 'section': '%s · %s' % (row['bucket'], section.get(row['state'], t('direct'))),
-			'fname': wrap.lines(row['item'].get('name') or '', *PANEL, most=2), 'f_size': row['size'] or '—', 'f_from': row['from'],
-			'f_video': row['video'], 'f_audio': row['audio'],
-			'f_found': ', '.join(row['providers'][:2]) + (' +%d' % (n - 2) if n > 2 else ''),
-			'f_status': t('Didn\'t work a moment ago') if row.get('dead') else t('Same release as last episode') if row.get('same') and row['state'] in ('cached', 'cloud') else row['status']}
+		about = {'tile_q': row['tile_q'], 'size': row['size'], 'need': self._need(row) or '—', 'sound': row['sound'] or '—', 'on': service or t('Status'), 'status': status,
+		         'found': ', '.join(row['providers'][:2]) + (' +%d' % (n - 2) if n > 2 else '')}
+		if self.style == 'list':
+			# second line: the release name, or the pills once the file is checked; under the size, the release group (the provider when
+			# there is none), after a word when it didn't work or is last episode's release
+			where = row['group'] or service or row['providers'][0] + (' +%d' % (n - 1) if n > 1 else '')
+			note = t("Didn't work") if row.get('dead') else t('Same release') if row.get('same') else ''
+			return {**about, **checked, 'tile_sub': row['tile_sub'], 'l2': row['short'] or row['l2'], 'prov': ' · '.join(p for p in (note, where) if p),
+			        'cached': '1' if row['state'] in ('cached', 'cloud') else '', 'section': self._section(row), 'what': row['hdr'] or row['codec'] or t('Standard'), 'source': row['from']}
+		un = self._unread(row, checked)
+		if un:
+			checked = {k: v for k, v in checked.items() if k not in PILLS}  # said in their place
+		if self.style == 'one':
+			return {**about, **{k: v for k, v in checked.items() if k in PILLS}, **self._marks(row, checked), 'main': self._lead(row),
+			        'kind': row['kind'] if row['hdr'] else row['codec'] if row['known'] else '', 'hero': self._lead(row), 'what': ' · '.join(p for p in (row['from'], row['codec']) if p), 'un': un,
+			        'fname': row['item'].get('name') or '', 'off': off}
+		# one lane: the subtitles', or the audio's when those aren't looked for
+		pills = {k: v for k, v in checked.items() if k in PILLS and (k in PICK_PILLS or not self.look)}
+		if self.style == 'shelves':
+			if row['state'] == 'uncached':
+				about['status'] = t("Didn't work") if row.get('dead') else t('Not cached')  # no room for the seeders
+			return {**about, **pills, 'main': row['hdr'] or row['codec'] or row['kind'], 'kind': row['kind'], 'group': row['group'] or '—', 'codec': row['codec'] or '—', 'sound': row['sound'], 'un': un, 'off': off}
+		line = [t('Same release as last episode') if row.get('same') else '', row['from'], row['codec'], t('needs about %d Mbps') % max(1, round(row['mbps'])) if row['mbps'] else '',
+		        t('found by %s') % about['found'], status if off else '']
+		return {**pills, 'tile_q': row['tile_q'], 'hdr': row['hdr'], 'plain': '' if row['hdr'] else t('Standard'), 'kind': row['kind'], 'sound': row['sound'], 'size': row['size'],
+		        'un': un, 'fname': row['item'].get('name') or '', 'line': ' · '.join(p for p in line if p), 'starts': starts, 'off': off, 'section': self._section(row)}
+
+	def _marks(self, row, checked):
+		"""The narrow list's two icons, for the first language of each: in the file, or not (tools/make_textures.py src_marks)."""
+		if row.get('checking'):
+			return {'marks': ('y' if self.look else '-') + ('y' if self.alook else '-'), 'marks_busy': '1'}
+		have = ''.join('-' if not checked.get('p' + kind) else 'y' if any(checked.get('%s1%sy' % (kind, wide)) for wide in ('', 'w')) else 'n' for kind in 'sa')
+		return {'marks': have if have != '--' else ''}
 
 	def _check_props(self, row):
 		"""The row's pills and the panel's lower part (script-lumen-sources.xml): one block (in_one: in_head, in_text) when
 		there is nothing to look inside, or a section each for the subtitles and the audio (in_two: s_off | s_reading |
 		s_done, s_head, s_text, and a_ the same)."""
 		one = lambda head, text='': {'in_one': '1', 'in_head': head, 'in_text': wrap.lines(text, *PANEL, most=4)}
-		res = row.get('check') or self.cache.get(check_key(row, self.meta))
+		res = self._known(row)
 		if not self.inside:
 			props = one(t('Not checked'), t('Check built-in subtitles and Check audio tracks are off: Lumen settings > Playback > Sources.'))
 		elif row.get('waiting') and not res and not row.get('checking'):
@@ -568,30 +760,34 @@ class SourceList(xbmcgui.WindowXMLDialog):
 		(checkgate): the row rested on for CHECK_AFTER seconds, then (Check sources: Automatically) the cached rows from the
 		top, as the list shows them."""
 		monitor = xbmc.Monitor()
-		pos, since, beat, looked, seen = 0, time.time(), 0, 0, 0
+		here, since, beat, looked, seen = None, time.time(), 0, 0, 0
 		while not self.closing and not monitor.abortRequested():
 			time.sleep(0.15)
 			now = time.time()
 			if now - beat > 2:
 				beat = _list_open()
 				self._reload_saved()
+			if not self.filled:  # behind the picks, once they have come in
+				if now - self.opened > .8 and now - self.moved > STILL:
+					self._fill_once()
+				continue
 			due, moved = any(row.get('due') for row in self.view), self.moved
 			if due or (moved != seen and now - moved > STILL) or now - looked > 2:
 				seen, looked = moved, now
 				try:
-					at = self.list.getSelectedPosition() if self.getFocusId() in (LIST, PRIMARY, DOWNLOAD, MORE) else -1
+					row = self._row(True)
 				except Exception:
 					continue
-				if at != pos:
-					pos, since = at, moved if now - moved < CHECK_AFTER else now
+				if row is not here:
+					here, since = row, moved if now - moved < CHECK_AFTER else now
 			if due:
-				self._paint(max(0, pos))
+				self._paint()
 			if not self.inside:
 				continue
 			# one check at a time (checkgate): the row rested on first; with Automatically every cached row is checked
 			# anyway, so it needn't rest
 			rest = 0 if self.auto else CHECK_AFTER
-			focused = self.view[pos] if 0 <= pos < len(self.view) and now - max(since, moved) >= rest else None
+			focused = here if now - max(since, moved) >= rest else None
 			todo = [focused] if focused is not None and self._wants(focused, True) else []
 			if self.auto:  # the top N rows (In the source list, look inside) of the list as it shows them (filters too)
 				todo += [r for r in self._top() if r is not focused and self._wants(r, False)]
@@ -639,6 +835,10 @@ class SourceList(xbmcgui.WindowXMLDialog):
 		with self.lock:
 			new = {k: v for k, v in saved.items() if k not in self.cache}
 			self.cache.update(new)
+		if new and self.picks:
+			with self.painting:
+				picks.again(self.picks, self.rows, self._subtitled)
+			self._tell_picks()
 		for row in self.rows:
 			if new and not row.get('check') and check_key(row, self.meta) in new and 'li' in row:
 				row['due'] = True  # _watch shows it
@@ -660,6 +860,10 @@ class SourceList(xbmcgui.WindowXMLDialog):
 				self.cache[key] = res
 				_save_cache(self.cache)
 			self.cache_mtime = _cache_mtime()
+			with self.painting:
+				told = picks.again(self.picks, self.rows, self._subtitled)
+			for one, _ in told:  # what a card answers now too
+				self._tell_picks(one)
 			for twin in self.rows:  # the same file on another service: the same inside
 				if twin is not row and not twin.get('check') and check_key(twin, self.meta) == key:
 					self._show(twin)
@@ -669,9 +873,38 @@ class SourceList(xbmcgui.WindowXMLDialog):
 		return resolve(row, self.meta)
 
 	# actions
-	def _row(self):
-		pos = self.list.getSelectedPosition()
-		return self.view[pos] if 0 <= pos < len(self.view) else None
+	def _row(self, on_it=False):
+		"""The source the cursor is on: a pick, or a list's row, also while its buttons have the focus. on_it: none while the focus is elsewhere (the chips)."""
+		focus = self.getFocusId()
+		if self.picking:
+			if focus in self.pick_ids:
+				self.pick = self.pick_ids.index(focus)
+			return self.picks[self.pick][0] if focus in self.pick_ids else None
+		if focus in SHELVES:
+			self.on_shelf = focus
+		elif on_it and focus not in (LIST, PRIMARY, DOWNLOAD, MORE):
+			return None
+		id = self.on_shelf if self.style == 'shelves' else LIST
+		rows, pos = self.lists.get(id, ()), self.getControl(id).getSelectedPosition()
+		self.at[id] = max(0, pos)
+		return rows[pos] if 0 <= pos < len(rows) else None
+
+	def _fill_once(self):
+		with self.filling:
+			if not self.filled:
+				self._fill()
+
+	def _turn(self, to_list):
+		"""From the picks to the list, or back."""
+		if to_list:
+			self._fill_once()
+		self.picking = not to_list
+		self.setProperty('src.stage', '' if to_list else 'picks')
+		id = (self.on_shelf if self.style == 'shelves' else LIST) if to_list else self.pick_ids[self.pick]
+		end = time.time() + 1
+		while not xbmc.getCondVisibility('Control.IsVisible(%d)' % id) and time.time() < end:  # Kodi gives the focus only to what is there
+			time.sleep(.005)
+		self.setFocusId(id)
 
 	def _choose(self, row, mode=None):
 		if row is None:
@@ -795,13 +1028,18 @@ class SourceList(xbmcgui.WindowXMLDialog):
 		for row in self.rows:
 			if 'li' in row:
 				row['due'] = True
-		self._paint(max(0, self.list.getSelectedPosition()))
+		self._paint()
+		if self.picks:
+			self._tell_picks()
 
 	def onClick(self, cid):
 		self.moved = time.time()
 		if self.starting:
 			return
-		if cid in (LIST, PRIMARY):
+		if cid == ALL:
+			if self.picking:
+				self._turn(True)
+		elif cid in (LIST, PRIMARY, *SHELVES, *self.pick_ids):
 			self._choose(self._row())
 		elif cid == DOWNLOAD and xbmcgui.Window(10000).getProperty('lumen.dl.enabled'):
 			self._choose(self._row(), '1')
@@ -823,10 +1061,12 @@ class SourceList(xbmcgui.WindowXMLDialog):
 				curtain.step('open', head=t('Cancelling…'))
 			return
 		if aid in (xbmcgui.ACTION_NAV_BACK, xbmcgui.ACTION_PREVIOUS_MENU, 92):
+			if self.picks and not self.picking:
+				return self._turn(False)
 			self.selected = (None, '')
 			curtain.end()  # both go at once
 			self.close()
-		elif aid in (xbmcgui.ACTION_CONTEXT_MENU, xbmcgui.ACTION_MOUSE_LONG_CLICK) and self.getFocusId() == LIST:
+		elif aid in (xbmcgui.ACTION_CONTEXT_MENU, xbmcgui.ACTION_MOUSE_LONG_CLICK) and self.getFocusId() in (LIST, *SHELVES, *self.pick_ids):
 			if not (action.getButtonCode() & LONG_PRESS and time.time() - self.opened < 1):  # the OK on Play, still held (longpress.py)
 				self._more()
 
@@ -1273,8 +1513,8 @@ def run(results, meta, prescrape=False):
 	path = xbmcvfs.translatePath('special://home/addons/plugin.video.lumen')
 	if not xbmc.getSkinDir() == 'skin.lumen':
 		raise RuntimeError('Lumen\'s source list needs the Lumen skin')
-	window = SourceList(XML, path, 'Default', '1080i', results=results, meta=meta, prescrape=prescrape)
-	window.setProperty('src.wait', '1')  # until onInit has filled it
+	window = SourceList(LOOKS[look()][0], path, 'Default', '1080i', results=results, meta=meta, prescrape=prescrape)
+	window.ready()
 	curtain.step('list')
 	try:
 		window.doModal()

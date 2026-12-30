@@ -39,8 +39,11 @@ sublang.look_langs = sublang.audio_langs = lambda: LANGUAGES
 checkgate.list_top = lambda: 0
 sourcelist._load_cache = lambda: {'%040x:1:2' % (n + 1): inside(n) for n in range(0, SOURCES, 3)}
 META = {'mediatype': 'episode', 'title': 'Some Show', 'ep_name': 'Benchmark', 'season': 1, 'episode': 2, 'tmdb_id': '0', 'scrape_time': '4.2'}
-window = Bench(sourcelist.XML, ADDON, 'Default', '1080i', results=[source(n) for n in range(SOURCES)], meta=META)
+sourcelist.look = lambda: 'list'  # with its picks off: the list is what is measured
+sourcelist.config_off = lambda name, off=sourcelist.config_off: name == sourcelist.PICKS_OFF or off(name)
+window = Bench(sourcelist.LOOKS['list'][0], ADDON, 'Default', '1080i', results=[source(n) for n in range(SOURCES)], meta=META)
 for row in window.rows[5::13]:
 	row['checking'] = True
+window.ready()
 window.doModal()
 del window

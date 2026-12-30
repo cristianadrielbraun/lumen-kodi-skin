@@ -297,12 +297,51 @@ def src_lane(kind, n, wide, states):
 
 
 def src_card():
-	"""A source list row's card (22 px corners) with the tile of its quality on it: one picture, border="128,0,22,0", as
-	see-through as the two were over each other (0x10 and 0x14 of white)."""
-	out = rounded(158, 100, 22, (255, 255, 255, 0x10))
-	tile = Image.new('RGBA', out.size, (255, 255, 255, 0))
-	tile.paste(rounded(112, 72, 14, (255, 255, 255, 0x14)), (14, 14))
+	"""A source list row's card (22 px corners) with the tile of its quality on it: one picture, border="128,0,22,0", the tile lighter
+	to the top left."""
+	import numpy as np
+	out = rounded(158, 100, 22, (0x1B, 0x1E, 0x25, 0xD9))
+	across, down = np.meshgrid(np.arange(112) / 111, np.arange(72) / 71)
+	light = Image.fromarray(np.round(0x38 + (0x12 - 0x38) * (across + down) / 2).astype(np.uint8), 'L')  # lighter to the top left
+	tile, mask = Image.new('RGBA', out.size, (255, 255, 255, 0)), Image.new('L', out.size, 0)
+	mask.paste(ImageChops.multiply(rounded(112, 72, 14).getchannel('A'), light), (14, 14))
+	tile.putalpha(mask)
 	return Image.alpha_composite(out, tile)
+
+
+def src_marks(marks):
+	"""The two icons of a source in the narrow list of One at a time: whether the file has subtitles and audio in the first language. y: it has; n: it hasn't: dim, struck through;
+	-: not looked for."""
+	size, gap, k = 30, 14, 4
+	have = [(name, mark) for name, mark in zip(('subs', 'speaker'), marks) if mark != '-']
+	out = Image.new('RGBA', (len(have) * (size + gap) - gap, 34), (255, 255, 255, 0))
+	for i, (name, mark) in enumerate(have):
+		alpha = icon(name, size * k).getchannel('A')
+		if mark == 'n':
+			line = lambda width, value: ImageDraw.Draw(alpha).line((3.5 * k, size * k - 3.5 * k, size * k - 3.5 * k, 3.5 * k), fill=value, width=round(width * k))
+			line(8, 0)  # clear on both sides of the stroke
+			line(2.6, 255)
+		alpha = alpha.resize((size, size), Image.LANCZOS)
+		out.paste(Image.merge('RGBA', [Image.new('L', (size, size), 255)] * 3 + [alpha.point(lambda a: round(a * .42)) if mark == 'n' else alpha]), (i * (size + gap), 2))
+	return out
+
+
+def src_backdrop(look):
+	"""The mask of the picture behind One at a time (darker at both sides, for its texts) and behind the picks (darker below)."""
+	import numpy as np
+	n, m = (480, 8) if look == 'one' else (16, 270)
+	at = (np.arange(n if look == 'one' else m) + .5) / (n if look == 'one' else m)
+	left = np.interp(at, (0, .4, .55, .7), (.09, .34, .53, .09)) if look == 'one' else np.interp(at, (0, .2, .38, .74), (.37, .87, .87, .2))
+	alpha = np.round(255 * (left[None, :].repeat(m, 0) if look == 'one' else left[:, None].repeat(n, 1))).astype(np.uint8)
+	return Image.merge('RGBA', [Image.new('L', (n, m), 255)] * 3 + [Image.fromarray(alpha, 'L')])
+
+
+def mask_still():
+	"""The picture at the top of the source list's panel: the panel's corners, and it fades into it below."""
+	import numpy as np
+	alpha = rounded(640, 400, 30).getchannel('A').crop((0, 0, 640, 344))
+	fade_ = np.round(255 * (1 - np.interp(np.arange(344) / 343, (.2, 1), (0, 1)))).astype(np.uint8)[:, None].repeat(640, 1)
+	return Image.merge('RGBA', [Image.new('L', (640, 344), 255)] * 3 + [ImageChops.multiply(alpha, Image.fromarray(fade_, 'L'))])
 
 
 def src_cached():
@@ -1073,7 +1112,16 @@ def generate(shape):
 	save(rounded(64, 64, 22).crop((0, 0, 32, 64)), 'card22_l.png')
 	save(rounded(64, 64, 22).crop((32, 0, 64, 64)), 'card22_r.png')
 	save(rounded(40, 40, 14), 'card14.png')  # quality tiles, border="14"
-	save(rounded(80, 80, 30), 'card30.png')  # source panel, border="30"
+	save(rounded(80, 80, 30), 'card30.png')  # source panel, border="30"; its two ends: a pick's card (build_sources.py)
+	save(rounded(80, 80, 30).crop((0, 0, 40, 80)), 'card30_l.png')
+	save(rounded(80, 80, 30).crop((40, 0, 80, 80)), 'card30_r.png')
+	save(rounded(64, 64, 26), 'card26.png')  # Unfold's light and a shelf's cards, border="26"
+	card_ring('ring_landscape_src.png', 96, 96, around(26, 8), 5)  # and the ring around those, border="40"
+	save(mask_still(), 'mask_still.png')
+	for look in ('one', 'picks'):
+		save(src_backdrop(look), 'bd_%s.png' % look)
+	for two in ('yy', 'yn', 'ny', 'nn', 'y-', 'n-', '-y', '-n'):
+		save(src_marks(two), 'pills/m_%s.png' % two)
 	save(rounded(24, 24, 9), 'chip9.png')  # ES chip, border="9"
 	save(ring(24, 24, 9, 2), 'chip9_ring.png')  # ES chip outline, border="9"
 	save(rounded(34, 34, 17), 'disc34.png')  # the panel's pills, border="17"
@@ -1167,7 +1215,7 @@ def generate(shape):
 	scene.putalpha(rounded(540, 248, 16).getchannel('A'))
 	save(scene, 'card_scene.png')
 	# the looks of the Library tab of the pages of albums and artists and of the player, for the windows that choose one (build_settings.py choosers()), at a third of their size on screen
-	for name, look in {**setting_art.looks(corner, 412, 232), **setting_art.record_looks(corner, 412, 232), **setting_art.player_looks(corner, 412, 232)}.items():
+	for name, look in {**setting_art.looks(corner, 412, 232), **setting_art.record_looks(corner, 412, 232), **setting_art.player_looks(corner, 412, 232), **setting_art.source_looks(corner, 412, 232)}.items():
 		look.putalpha(rounded(412, 232, 16).getchannel('A'))
 		save(look, 'settings/view_%s.png' % name)
 	lumen_icons()

@@ -38,6 +38,14 @@ STRINGS = {
     'Show on Home': 31290, 'Only what you have': 31291, 'Everything': 31292,
     "Everything: the rows you chose, and Search and Surprise look everywhere. Only what you have: Movies and TV Shows have rows of your own library and your downloads, and Search and Surprise find nothing else. Each keeps its own rows for when you switch back.": 31293,
     # the tabs, and what each is for
+    'Source list': 31355,
+    'What the list of sources looks like, and whether a few suggestions come before it.': 31356,
+    'One at a time': 31207, 'List': 31357,
+    'Unfold': 31358,
+    'Shelves': 31359,
+    'What the list of sources looks like when you press Play. OK shows a picture of each to choose from.': 31364,
+    'Show picks first': 31365,
+    'Before the list, up to four sources Lumen suggests, and why: the best picture, the release of your last episode, the best with your subtitles, a lighter file. Only files your debrid service has ready. A button under them opens the whole list. Off: the list opens at once.': 31366,
     'Basics': 31171, 'Metadata': 31749, 'Advanced': 31894, 'Rows': 31901, 'Surprise': 31902, 'Screen': 31172, 'Corners': 31726, 'Sources': 31751,
     'While watching': 31173, 'Finding them': 31174, 'How they look': 31175, 'What and where': 31176, 'When and how fast': 31177,
     'The language, the page Lumen opens on, and what OK and a long press do on a title.': 31056,
@@ -317,6 +325,7 @@ VIEWS_WINDOW = 1170
 # The same for the pages of an album and of an artist (build_records.py), which Kodi reads as they open: the skin isn't loaded again
 ALBUMS, ALBUMS_WINDOW = {'side': ('Songs beside the cover', 31327), 'below': ('Songs below', 31328)}, 1181
 PLAYERS, PLAYERS_WINDOW = {'side': ('Cover and queue', 31336), 'mid': ('Large cover', 31337), 'disc': ('Record', 31338), 'photo': ("Artist's picture", 31339)}, 1183  # build_now_playing.py
+SOURCE_LOOKS, SOURCE_LOOKS_WINDOW = {'list': ('List', 31360), 'unfold': ('Unfold', 31361), 'shelves': ('Shelves', 31362), 'one': ('One at a time', 31363)}, 1185  # build_sources.py
 ARTISTS, ARTISTS_WINDOW = {'portrait': ('Portrait', 31329), 'wide': ('Large picture', 31330)}, 1182
 
 # Kodi stands still while it loads the skin again, for seconds on a TV, with the last picture it drew. So that this one has the loading sign, the page shows it
@@ -480,6 +489,12 @@ TABS = [
           enable=CHECKS_ON)),
   (854, 'toggle', 'Offer another source when buffering', "When a stream keeps stopping to buffer, a pill at Skip Intro's spot offers the most similar other source, which starts where you were. For sources played from Lumen's source list.",
      dict(name='lumen_buffer_off', invert=True)),
+ ]),
+ ('playback', 'Source list', 'What the list of sources looks like, and whether a few suggestions come before it.', [
+  (898, 'action', 'Source list', 'What the list of sources looks like when you press Play. OK shows a picture of each to choose from.',
+     dict(onclick='ActivateWindow(%d)' % SOURCE_LOOKS_WINDOW, label2=label2('lumen_src_look', list(SOURCE_LOOKS), 'list', lambda v: loc(SOURCE_LOOKS[v][0])))),
+  (899, 'toggle', 'Show picks first', 'Before the list, up to four sources Lumen suggests, and why: the best picture, the release of your last episode, the best with your subtitles, a lighter file. Only files your debrid service has ready. A button under them opens the whole list. Off: the list opens at once.',
+     dict(name='lumen_src_picks_off', invert=True)),
  ]),
  ('playback', 'While watching', 'The controls over the video, Skip Intro, and the language of the audio.', [
   (831, 'toggle', 'Hide player controls automatically', 'Close the on-screen controls during playback after a few seconds without a key press.', dict(name='OSDAutoClose')),
@@ -918,6 +933,7 @@ for args, file, about in (
         (('Library view', 'lumen_library_view', VIEWS, VIEWS_WINDOW, '', 829), 'LibraryView', 'the looks of the Library tab, to choose one'),
         (('Album page', 'lumen_album_page', ALBUMS, ALBUMS_WINDOW, 'album_'), 'AlbumLook', "the looks of an album's page, to choose one"),
         (('Player', 'lumen_np', PLAYERS, PLAYERS_WINDOW, 'np_'), 'PlayerLook', 'the looks of the screen of the music that plays, to choose one'),
+        (('Source list', 'lumen_src_look', SOURCE_LOOKS, SOURCE_LOOKS_WINDOW, 'src_'), 'SourceLook', 'the looks of the source list, to choose one'),
         (('Artist page', 'lumen_artist_page', ARTISTS, ARTISTS_WINDOW, 'artist_'), 'ArtistLook', "the looks of an artist's page, to choose one")):
     write('Custom_%d_Lumen%s.xml' % (args[3], file), chooser(*args), about)
 print('ok')

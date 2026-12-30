@@ -45,14 +45,14 @@
 		<definition>
 			<control type="group">
 				<left>40</left>
-				<top>422</top>
+				<top>590</top>
 				<visible>Container(3100).ListItem.Property(s1y)</visible>
 				<control type="image"><width>50</width><height>34</height><texture border="17" colordiffuse="FFFFFFFF">lumen/disc34.png</texture></control>
 				<control type="label"><width>50</width><height>34</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>FF141416</textcolor><label>$INFO[Container(3100).ListItem.Property(s1y)]</label></control>
 			</control>
 			<control type="group">
 				<left>40</left>
-				<top>422</top>
+				<top>590</top>
 				<visible>Container(3100).ListItem.Property(s1n)</visible>
 				<animation effect="fade" start="100" end="25" time="600" pulse="true" condition="Container(3100).ListItem.Property(s1n) + Container(3100).ListItem.Property(s_busy)">Conditional</animation>
 				<control type="image"><width>50</width><height>34</height><texture border="17" colordiffuse="59FFFFFF">lumen/ring34.png</texture></control>
@@ -61,14 +61,14 @@
 			</control>
 			<control type="group">
 				<left>40</left>
-				<top>422</top>
+				<top>590</top>
 				<visible>Container(3100).ListItem.Property(s1wy)</visible>
 				<control type="image"><width>86</width><height>34</height><texture border="17" colordiffuse="FFFFFFFF">lumen/disc34.png</texture></control>
 				<control type="label"><width>86</width><height>34</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>FF141416</textcolor><label>$INFO[Container(3100).ListItem.Property(s1wy)]</label></control>
 			</control>
 			<control type="group">
 				<left>40</left>
-				<top>422</top>
+				<top>590</top>
 				<visible>Container(3100).ListItem.Property(s1wn)</visible>
 				<animation effect="fade" start="100" end="25" time="600" pulse="true" condition="Container(3100).ListItem.Property(s1wn) + Container(3100).ListItem.Property(s_busy)">Conditional</animation>
 				<control type="image"><width>86</width><height>34</height><texture border="17" colordiffuse="59FFFFFF">lumen/ring34.png</texture></control>
@@ -77,14 +77,14 @@
 			</control>
 			<control type="group">
 				<left>96</left>
-				<top>422</top>
+				<top>590</top>
 				<visible>Container(3100).ListItem.Property(s2y)</visible>
 				<control type="image"><width>50</width><height>34</height><texture border="17" colordiffuse="FFFFFFFF">lumen/disc34.png</texture></control>
 				<control type="label"><width>50</width><height>34</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>FF141416</textcolor><label>$INFO[Container(3100).ListItem.Property(s2y)]</label></control>
 			</control>
 			<control type="group">
 				<left>96</left>
-				<top>422</top>
+				<top>590</top>
 				<visible>Container(3100).ListItem.Property(s2n)</visible>
 				<animation effect="fade" start="100" end="25" time="600" pulse="true" condition="Container(3100).ListItem.Property(s2n) + Container(3100).ListItem.Property(s_busy)">Conditional</animation>
 				<control type="image"><width>50</width><height>34</height><texture border="17" colordiffuse="59FFFFFF">lumen/ring34.png</texture></control>
@@ -93,14 +93,14 @@
 			</control>
 			<control type="group">
 				<left>132</left>
-				<top>422</top>
+				<top>590</top>
 				<visible>Container(3100).ListItem.Property(s2my)</visible>
 				<control type="image"><width>50</width><height>34</height><texture border="17" colordiffuse="FFFFFFFF">lumen/disc34.png</texture></control>
 				<control type="label"><width>50</width><height>34</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>FF141416</textcolor><label>$INFO[Container(3100).ListItem.Property(s2my)]</label></control>
 			</control>
 			<control type="group">
 				<left>132</left>
-				<top>422</top>
+				<top>590</top>
 				<visible>Container(3100).ListItem.Property(s2mn)</visible>
 				<animation effect="fade" start="100" end="25" time="600" pulse="true" condition="Container(3100).ListItem.Property(s2mn) + Container(3100).ListItem.Property(s_busy)">Conditional</animation>
 				<control type="image"><width>50</width><height>34</height><texture border="17" colordiffuse="59FFFFFF">lumen/ring34.png</texture></control>
@@ -109,14 +109,14 @@
 			</control>
 			<control type="group">
 				<left>96</left>
-				<top>422</top>
+				<top>590</top>
 				<visible>Container(3100).ListItem.Property(s2wy)</visible>
 				<control type="image"><width>86</width><height>34</height><texture border="17" colordiffuse="FFFFFFFF">lumen/disc34.png</texture></control>
 				<control type="label"><width>86</width><height>34</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>FF141416</textcolor><label>$INFO[Container(3100).ListItem.Property(s2wy)]</label></control>
 			</control>
 			<control type="group">
 				<left>96</left>
-				<top>422</top>
+				<top>590</top>
 				<visible>Container(3100).ListItem.Property(s2wn)</visible>
 				<animation effect="fade" start="100" end="25" time="600" pulse="true" condition="Container(3100).ListItem.Property(s2wn) + Container(3100).ListItem.Property(s_busy)">Conditional</animation>
 				<control type="image"><width>86</width><height>34</height><texture border="17" colordiffuse="59FFFFFF">lumen/ring34.png</texture></control>
@@ -125,14 +125,14 @@
 			</control>
 			<control type="group">
 				<left>152</left>
-				<top>422</top>
+				<top>590</top>
 				<visible>Container(3100).ListItem.Property(s3y)</visible>
 				<control type="image"><width>50</width><height>34</height><texture border="17" colordiffuse="FFFFFFFF">lumen/disc34.png</texture></control>
 				<control type="label"><width>50</width><height>34</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>FF141416</textcolor><label>$INFO[Container(3100).ListItem.Property(s3y)]</label></control>
 			</control>
 			<control type="group">
 				<left>152</left>
-				<top>422</top>
+				<top>590</top>
 				<visible>Container(3100).ListItem.Property(s3n)</visible>
 				<animation effect="fade" start="100" end="25" time="600" pulse="true" condition="Container(3100).ListItem.Property(s3n) + Container(3100).ListItem.Property(s_busy)">Conditional</animation>
 				<control type="image"><width>50</width><height>34</height><texture border="17" colordiffuse="59FFFFFF">lumen/ring34.png</texture></control>
@@ -141,14 +141,14 @@
 			</control>
 			<control type="group">
 				<left>188</left>
-				<top>422</top>
+				<top>590</top>
 				<visible>Container(3100).ListItem.Property(s3my)</visible>
 				<control type="image"><width>50</width><height>34</height><texture border="17" colordiffuse="FFFFFFFF">lumen/disc34.png</texture></control>
 				<control type="label"><width>50</width><height>34</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>FF141416</textcolor><label>$INFO[Container(3100).ListItem.Property(s3my)]</label></control>
 			</control>
 			<control type="group">
 				<left>188</left>
-				<top>422</top>
+				<top>590</top>
 				<visible>Container(3100).ListItem.Property(s3mn)</visible>
 				<animation effect="fade" start="100" end="25" time="600" pulse="true" condition="Container(3100).ListItem.Property(s3mn) + Container(3100).ListItem.Property(s_busy)">Conditional</animation>
 				<control type="image"><width>50</width><height>34</height><texture border="17" colordiffuse="59FFFFFF">lumen/ring34.png</texture></control>
@@ -157,14 +157,14 @@
 			</control>
 			<control type="group">
 				<left>152</left>
-				<top>422</top>
+				<top>590</top>
 				<visible>Container(3100).ListItem.Property(s3wy)</visible>
 				<control type="image"><width>86</width><height>34</height><texture border="17" colordiffuse="FFFFFFFF">lumen/disc34.png</texture></control>
 				<control type="label"><width>86</width><height>34</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>FF141416</textcolor><label>$INFO[Container(3100).ListItem.Property(s3wy)]</label></control>
 			</control>
 			<control type="group">
 				<left>152</left>
-				<top>422</top>
+				<top>590</top>
 				<visible>Container(3100).ListItem.Property(s3wn)</visible>
 				<animation effect="fade" start="100" end="25" time="600" pulse="true" condition="Container(3100).ListItem.Property(s3wn) + Container(3100).ListItem.Property(s_busy)">Conditional</animation>
 				<control type="image"><width>86</width><height>34</height><texture border="17" colordiffuse="59FFFFFF">lumen/ring34.png</texture></control>
@@ -173,14 +173,14 @@
 			</control>
 			<control type="group">
 				<left>40</left>
-				<top>630</top>
+				<top>740</top>
 				<visible>Container(3100).ListItem.Property(a1y)</visible>
 				<control type="image"><width>50</width><height>34</height><texture border="17" colordiffuse="FFFFFFFF">lumen/disc34.png</texture></control>
 				<control type="label"><width>50</width><height>34</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>FF141416</textcolor><label>$INFO[Container(3100).ListItem.Property(a1y)]</label></control>
 			</control>
 			<control type="group">
 				<left>40</left>
-				<top>630</top>
+				<top>740</top>
 				<visible>Container(3100).ListItem.Property(a1n)</visible>
 				<animation effect="fade" start="100" end="25" time="600" pulse="true" condition="Container(3100).ListItem.Property(a1n) + Container(3100).ListItem.Property(a_busy)">Conditional</animation>
 				<control type="image"><width>50</width><height>34</height><texture border="17" colordiffuse="59FFFFFF">lumen/ring34.png</texture></control>
@@ -189,14 +189,14 @@
 			</control>
 			<control type="group">
 				<left>40</left>
-				<top>630</top>
+				<top>740</top>
 				<visible>Container(3100).ListItem.Property(a1wy)</visible>
 				<control type="image"><width>86</width><height>34</height><texture border="17" colordiffuse="FFFFFFFF">lumen/disc34.png</texture></control>
 				<control type="label"><width>86</width><height>34</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>FF141416</textcolor><label>$INFO[Container(3100).ListItem.Property(a1wy)]</label></control>
 			</control>
 			<control type="group">
 				<left>40</left>
-				<top>630</top>
+				<top>740</top>
 				<visible>Container(3100).ListItem.Property(a1wn)</visible>
 				<animation effect="fade" start="100" end="25" time="600" pulse="true" condition="Container(3100).ListItem.Property(a1wn) + Container(3100).ListItem.Property(a_busy)">Conditional</animation>
 				<control type="image"><width>86</width><height>34</height><texture border="17" colordiffuse="59FFFFFF">lumen/ring34.png</texture></control>
@@ -205,14 +205,14 @@
 			</control>
 			<control type="group">
 				<left>96</left>
-				<top>630</top>
+				<top>740</top>
 				<visible>Container(3100).ListItem.Property(a2y)</visible>
 				<control type="image"><width>50</width><height>34</height><texture border="17" colordiffuse="FFFFFFFF">lumen/disc34.png</texture></control>
 				<control type="label"><width>50</width><height>34</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>FF141416</textcolor><label>$INFO[Container(3100).ListItem.Property(a2y)]</label></control>
 			</control>
 			<control type="group">
 				<left>96</left>
-				<top>630</top>
+				<top>740</top>
 				<visible>Container(3100).ListItem.Property(a2n)</visible>
 				<animation effect="fade" start="100" end="25" time="600" pulse="true" condition="Container(3100).ListItem.Property(a2n) + Container(3100).ListItem.Property(a_busy)">Conditional</animation>
 				<control type="image"><width>50</width><height>34</height><texture border="17" colordiffuse="59FFFFFF">lumen/ring34.png</texture></control>
@@ -221,14 +221,14 @@
 			</control>
 			<control type="group">
 				<left>132</left>
-				<top>630</top>
+				<top>740</top>
 				<visible>Container(3100).ListItem.Property(a2my)</visible>
 				<control type="image"><width>50</width><height>34</height><texture border="17" colordiffuse="FFFFFFFF">lumen/disc34.png</texture></control>
 				<control type="label"><width>50</width><height>34</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>FF141416</textcolor><label>$INFO[Container(3100).ListItem.Property(a2my)]</label></control>
 			</control>
 			<control type="group">
 				<left>132</left>
-				<top>630</top>
+				<top>740</top>
 				<visible>Container(3100).ListItem.Property(a2mn)</visible>
 				<animation effect="fade" start="100" end="25" time="600" pulse="true" condition="Container(3100).ListItem.Property(a2mn) + Container(3100).ListItem.Property(a_busy)">Conditional</animation>
 				<control type="image"><width>50</width><height>34</height><texture border="17" colordiffuse="59FFFFFF">lumen/ring34.png</texture></control>
@@ -237,14 +237,14 @@
 			</control>
 			<control type="group">
 				<left>96</left>
-				<top>630</top>
+				<top>740</top>
 				<visible>Container(3100).ListItem.Property(a2wy)</visible>
 				<control type="image"><width>86</width><height>34</height><texture border="17" colordiffuse="FFFFFFFF">lumen/disc34.png</texture></control>
 				<control type="label"><width>86</width><height>34</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>FF141416</textcolor><label>$INFO[Container(3100).ListItem.Property(a2wy)]</label></control>
 			</control>
 			<control type="group">
 				<left>96</left>
-				<top>630</top>
+				<top>740</top>
 				<visible>Container(3100).ListItem.Property(a2wn)</visible>
 				<animation effect="fade" start="100" end="25" time="600" pulse="true" condition="Container(3100).ListItem.Property(a2wn) + Container(3100).ListItem.Property(a_busy)">Conditional</animation>
 				<control type="image"><width>86</width><height>34</height><texture border="17" colordiffuse="59FFFFFF">lumen/ring34.png</texture></control>
@@ -253,14 +253,14 @@
 			</control>
 			<control type="group">
 				<left>152</left>
-				<top>630</top>
+				<top>740</top>
 				<visible>Container(3100).ListItem.Property(a3y)</visible>
 				<control type="image"><width>50</width><height>34</height><texture border="17" colordiffuse="FFFFFFFF">lumen/disc34.png</texture></control>
 				<control type="label"><width>50</width><height>34</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>FF141416</textcolor><label>$INFO[Container(3100).ListItem.Property(a3y)]</label></control>
 			</control>
 			<control type="group">
 				<left>152</left>
-				<top>630</top>
+				<top>740</top>
 				<visible>Container(3100).ListItem.Property(a3n)</visible>
 				<animation effect="fade" start="100" end="25" time="600" pulse="true" condition="Container(3100).ListItem.Property(a3n) + Container(3100).ListItem.Property(a_busy)">Conditional</animation>
 				<control type="image"><width>50</width><height>34</height><texture border="17" colordiffuse="59FFFFFF">lumen/ring34.png</texture></control>
@@ -269,14 +269,14 @@
 			</control>
 			<control type="group">
 				<left>188</left>
-				<top>630</top>
+				<top>740</top>
 				<visible>Container(3100).ListItem.Property(a3my)</visible>
 				<control type="image"><width>50</width><height>34</height><texture border="17" colordiffuse="FFFFFFFF">lumen/disc34.png</texture></control>
 				<control type="label"><width>50</width><height>34</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>FF141416</textcolor><label>$INFO[Container(3100).ListItem.Property(a3my)]</label></control>
 			</control>
 			<control type="group">
 				<left>188</left>
-				<top>630</top>
+				<top>740</top>
 				<visible>Container(3100).ListItem.Property(a3mn)</visible>
 				<animation effect="fade" start="100" end="25" time="600" pulse="true" condition="Container(3100).ListItem.Property(a3mn) + Container(3100).ListItem.Property(a_busy)">Conditional</animation>
 				<control type="image"><width>50</width><height>34</height><texture border="17" colordiffuse="59FFFFFF">lumen/ring34.png</texture></control>
@@ -285,19 +285,73 @@
 			</control>
 			<control type="group">
 				<left>152</left>
-				<top>630</top>
+				<top>740</top>
 				<visible>Container(3100).ListItem.Property(a3wy)</visible>
 				<control type="image"><width>86</width><height>34</height><texture border="17" colordiffuse="FFFFFFFF">lumen/disc34.png</texture></control>
 				<control type="label"><width>86</width><height>34</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>FF141416</textcolor><label>$INFO[Container(3100).ListItem.Property(a3wy)]</label></control>
 			</control>
 			<control type="group">
 				<left>152</left>
-				<top>630</top>
+				<top>740</top>
 				<visible>Container(3100).ListItem.Property(a3wn)</visible>
 				<animation effect="fade" start="100" end="25" time="600" pulse="true" condition="Container(3100).ListItem.Property(a3wn) + Container(3100).ListItem.Property(a_busy)">Conditional</animation>
 				<control type="image"><width>86</width><height>34</height><texture border="17" colordiffuse="59FFFFFF">lumen/ring34.png</texture></control>
 				<control type="label"><width>86</width><height>34</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>59FFFFFF</textcolor><label>$INFO[Container(3100).ListItem.Property(a3wn)]</label></control>
 				<control type="image"><left>13</left><top>16</top><width>60</width><height>2</height><texture colordiffuse="59FFFFFF">lumen/white.png</texture><visible>!Container(3100).ListItem.Property(a_busy)</visible></control>
+			</control>
+		</definition>
+	</include>
+	<include name="L_SrcBigPills">
+			<control type="group">
+				<left>0</left>
+				<top>536</top>
+				<visible>Container(3100).ListItem.Property(ps)</visible>
+				<animation effect="fade" start="100" end="25" time="600" pulse="true" condition="Container(3100).ListItem.Property(s_busy)">Conditional</animation>
+				<control type="image"><width>234</width><height>34</height><aspectratio align="left">keep</aspectratio><texture colordiffuse="FFFFFFFF">$INFO[Container(3100).ListItem.Property(ps),lumen/pills/,.png]</texture></control>
+				<control type="label"><left>36</left><width>50</width><height>34</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>FF141416</textcolor><label>$INFO[Container(3100).ListItem.Property(s1y)]$INFO[Container(3100).ListItem.Property(s1n),[COLOR 47FFFFFF],[/COLOR]]</label></control>
+				<control type="label"><left>36</left><width>86</width><height>34</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>FF141416</textcolor><label>$INFO[Container(3100).ListItem.Property(s1wy)]$INFO[Container(3100).ListItem.Property(s1wn),[COLOR 47FFFFFF],[/COLOR]]</label></control>
+				<control type="label"><left>92</left><width>50</width><height>34</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>FF141416</textcolor><label>$INFO[Container(3100).ListItem.Property(s2y)]$INFO[Container(3100).ListItem.Property(s2n),[COLOR 47FFFFFF],[/COLOR]]</label></control>
+				<control type="label"><left>128</left><width>50</width><height>34</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>FF141416</textcolor><label>$INFO[Container(3100).ListItem.Property(s2my)]$INFO[Container(3100).ListItem.Property(s2mn),[COLOR 47FFFFFF],[/COLOR]]</label></control>
+				<control type="label"><left>92</left><width>86</width><height>34</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>FF141416</textcolor><label>$INFO[Container(3100).ListItem.Property(s2wy)]$INFO[Container(3100).ListItem.Property(s2wn),[COLOR 47FFFFFF],[/COLOR]]</label></control>
+				<control type="label"><left>148</left><width>50</width><height>34</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>FF141416</textcolor><label>$INFO[Container(3100).ListItem.Property(s3y)]$INFO[Container(3100).ListItem.Property(s3n),[COLOR 47FFFFFF],[/COLOR]]</label></control>
+				<control type="label"><left>184</left><width>50</width><height>34</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>FF141416</textcolor><label>$INFO[Container(3100).ListItem.Property(s3my)]$INFO[Container(3100).ListItem.Property(s3mn),[COLOR 47FFFFFF],[/COLOR]]</label></control>
+				<control type="label"><left>148</left><width>86</width><height>34</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>FF141416</textcolor><label>$INFO[Container(3100).ListItem.Property(s3wy)]$INFO[Container(3100).ListItem.Property(s3wn),[COLOR 47FFFFFF],[/COLOR]]</label></control>
+			</control>
+			<control type="group">
+				<left>0</left>
+				<top>536</top>
+				<visible>Container(3100).ListItem.Property(pa)</visible>
+				<animation effect="slide" end="152,0" time="1" condition="String.IsEqual(Window(Home).Property(lumen.src.aclass),s1)">Conditional</animation>
+				<animation effect="slide" end="208,0" time="1" condition="String.IsEqual(Window(Home).Property(lumen.src.aclass),s2)">Conditional</animation>
+				<animation effect="slide" end="264,0" time="1" condition="String.IsEqual(Window(Home).Property(lumen.src.aclass),s3)">Conditional</animation>
+				<animation effect="fade" start="100" end="25" time="600" pulse="true" condition="Container(3100).ListItem.Property(a_busy)">Conditional</animation>
+				<control type="image"><width>234</width><height>34</height><aspectratio align="left">keep</aspectratio><texture colordiffuse="FFFFFFFF">$INFO[Container(3100).ListItem.Property(pa),lumen/pills/,.png]</texture></control>
+				<control type="label"><left>36</left><width>50</width><height>34</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>FF141416</textcolor><label>$INFO[Container(3100).ListItem.Property(a1y)]$INFO[Container(3100).ListItem.Property(a1n),[COLOR 47FFFFFF],[/COLOR]]</label></control>
+				<control type="label"><left>36</left><width>86</width><height>34</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>FF141416</textcolor><label>$INFO[Container(3100).ListItem.Property(a1wy)]$INFO[Container(3100).ListItem.Property(a1wn),[COLOR 47FFFFFF],[/COLOR]]</label></control>
+				<control type="label"><left>92</left><width>50</width><height>34</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>FF141416</textcolor><label>$INFO[Container(3100).ListItem.Property(a2y)]$INFO[Container(3100).ListItem.Property(a2n),[COLOR 47FFFFFF],[/COLOR]]</label></control>
+				<control type="label"><left>128</left><width>50</width><height>34</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>FF141416</textcolor><label>$INFO[Container(3100).ListItem.Property(a2my)]$INFO[Container(3100).ListItem.Property(a2mn),[COLOR 47FFFFFF],[/COLOR]]</label></control>
+				<control type="label"><left>92</left><width>86</width><height>34</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>FF141416</textcolor><label>$INFO[Container(3100).ListItem.Property(a2wy)]$INFO[Container(3100).ListItem.Property(a2wn),[COLOR 47FFFFFF],[/COLOR]]</label></control>
+				<control type="label"><left>148</left><width>50</width><height>34</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>FF141416</textcolor><label>$INFO[Container(3100).ListItem.Property(a3y)]$INFO[Container(3100).ListItem.Property(a3n),[COLOR 47FFFFFF],[/COLOR]]</label></control>
+				<control type="label"><left>184</left><width>50</width><height>34</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>FF141416</textcolor><label>$INFO[Container(3100).ListItem.Property(a3my)]$INFO[Container(3100).ListItem.Property(a3mn),[COLOR 47FFFFFF],[/COLOR]]</label></control>
+				<control type="label"><left>148</left><width>86</width><height>34</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>FF141416</textcolor><label>$INFO[Container(3100).ListItem.Property(a3wy)]$INFO[Container(3100).ListItem.Property(a3wn),[COLOR 47FFFFFF],[/COLOR]]</label></control>
+			</control>
+	</include>
+	<include name="L_SrcPickPills">
+		<definition>
+			<control type="group">
+				<left>$PARAM[left]</left>
+				<top>$PARAM[top]</top>
+				<visible>!String.IsEmpty(Window(Home).Property($PARAM[of].ps))</visible>
+				<animation effect="fade" start="100" end="25" time="600" pulse="true" condition="!String.IsEmpty(Window(Home).Property($PARAM[of].s_busy))">Conditional</animation>
+				<control type="image"><width>234</width><height>34</height><aspectratio align="left">keep</aspectratio><texture colordiffuse="$PARAM[lane]">$INFO[Window(Home).Property($PARAM[of].ps),lumen/pills/,.png]</texture></control>
+				<control type="label"><left>36</left><width>50</width><height>34</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>$PARAM[chiptext]</textcolor><label>$INFO[Window(Home).Property($PARAM[of].s1y)]$INFO[Window(Home).Property($PARAM[of].s1n),[COLOR $PARAM[ring]],[/COLOR]]</label></control>
+				<control type="label"><left>36</left><width>86</width><height>34</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>$PARAM[chiptext]</textcolor><label>$INFO[Window(Home).Property($PARAM[of].s1wy)]$INFO[Window(Home).Property($PARAM[of].s1wn),[COLOR $PARAM[ring]],[/COLOR]]</label></control>
+				<control type="label"><left>92</left><width>50</width><height>34</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>$PARAM[chiptext]</textcolor><label>$INFO[Window(Home).Property($PARAM[of].s2y)]$INFO[Window(Home).Property($PARAM[of].s2n),[COLOR $PARAM[ring]],[/COLOR]]</label></control>
+				<control type="label"><left>128</left><width>50</width><height>34</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>$PARAM[chiptext]</textcolor><label>$INFO[Window(Home).Property($PARAM[of].s2my)]$INFO[Window(Home).Property($PARAM[of].s2mn),[COLOR $PARAM[ring]],[/COLOR]]</label></control>
+				<control type="label"><left>92</left><width>86</width><height>34</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>$PARAM[chiptext]</textcolor><label>$INFO[Window(Home).Property($PARAM[of].s2wy)]$INFO[Window(Home).Property($PARAM[of].s2wn),[COLOR $PARAM[ring]],[/COLOR]]</label></control>
+				<control type="label"><left>148</left><width>50</width><height>34</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>$PARAM[chiptext]</textcolor><label>$INFO[Window(Home).Property($PARAM[of].s3y)]$INFO[Window(Home).Property($PARAM[of].s3n),[COLOR $PARAM[ring]],[/COLOR]]</label></control>
+				<control type="label"><left>184</left><width>50</width><height>34</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>$PARAM[chiptext]</textcolor><label>$INFO[Window(Home).Property($PARAM[of].s3my)]$INFO[Window(Home).Property($PARAM[of].s3mn),[COLOR $PARAM[ring]],[/COLOR]]</label></control>
+				<control type="label"><left>148</left><width>86</width><height>34</height><align>center</align><aligny>center</aligny><font>L_SrcChip</font><textcolor>$PARAM[chiptext]</textcolor><label>$INFO[Window(Home).Property($PARAM[of].s3wy)]$INFO[Window(Home).Property($PARAM[of].s3wn),[COLOR $PARAM[ring]],[/COLOR]]</label></control>
 			</control>
 		</definition>
 	</include>

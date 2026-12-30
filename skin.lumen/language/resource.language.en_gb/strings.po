@@ -2664,3 +2664,98 @@ msgstr ""
 msgctxt "#31347"
 msgid "Playlists and genres"
 msgstr ""
+
+#: /xml/script-lumen-sources-unfold.xml
+msgctxt "#31348"
+msgid "Picture"
+msgstr ""
+
+#: /xml/script-lumen-sources-unfold.xml
+msgctxt "#31349"
+msgid "Source"
+msgstr ""
+
+#: /xml/script-lumen-sources.xml
+msgctxt "#31350"
+msgid "Sound"
+msgstr ""
+
+#: /xml/script-lumen-sources-one.xml
+msgctxt "#31351"
+msgid "Cached"
+msgstr ""
+
+#: /xml/script-lumen-sources.xml
+msgctxt "#31352"
+msgid "Needs"
+msgstr ""
+
+#: /xml/script-lumen-sources-shelves.xml
+msgctxt "#31353"
+msgid "Release"
+msgstr ""
+
+#: /xml/script-lumen-sources-shelves.xml
+msgctxt "#31354"
+msgid "Codec"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31355"
+msgid "Source list"
+msgstr ""
+
+#: /xml/Includes_LumenSettings.xml
+msgctxt "#31356"
+msgid "What the list of sources looks like, and whether a few suggestions come before it."
+msgstr ""
+
+#: /xml/Custom_1185_LumenSourceLook.xml
+msgctxt "#31357"
+msgid "List"
+msgstr ""
+
+#: /xml/Custom_1185_LumenSourceLook.xml
+msgctxt "#31358"
+msgid "Unfold"
+msgstr ""
+
+#: /xml/Custom_1185_LumenSourceLook.xml
+msgctxt "#31359"
+msgid "Shelves"
+msgstr ""
+
+#: /xml/Custom_1185_LumenSourceLook.xml
+msgctxt "#31360"
+msgid "The sources one under the other. Beside them the title's picture, with all that is known of the one you are on."
+msgstr ""
+
+#: /xml/Custom_1185_LumenSourceLook.xml
+msgctxt "#31361"
+msgid "One line for each source, across the whole screen. The one you are on opens, with its buttons inside."
+msgstr ""
+
+#: /xml/Custom_1185_LumenSourceLook.xml
+msgctxt "#31362"
+msgid "A row of cards for each quality: 4K, 1080p, 720p and SD. The card you are on opens."
+msgstr ""
+
+#: /xml/Custom_1185_LumenSourceLook.xml
+msgctxt "#31363"
+msgid "The source you are on written large over the picture, to be read from across the room. All of them in a narrow list beside it."
+msgstr ""
+
+#: /xml/Includes_LumenSettings.xml
+msgctxt "#31364"
+msgid "What the list of sources looks like when you press Play. OK shows a picture of each to choose from."
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31365"
+msgid "Show picks first"
+msgstr ""
+
+#: /xml/Includes_LumenSettings.xml
+msgctxt "#31366"
+msgid "Before the list, up to four sources Lumen suggests, and why: the best picture, the release of your last episode, the best with your subtitles, a lighter file. Only files your debrid service has ready. A button under them opens the whole list. Off: the list opens at once."
+msgstr ""

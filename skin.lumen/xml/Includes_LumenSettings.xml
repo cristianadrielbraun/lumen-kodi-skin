@@ -151,8 +151,6 @@
 				<param name="height" value="708" />
 			</include>
 		</control>
-	</include>
-	<include name="L_LumenBars_subtitles">
 		<control type="group">
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
 				<effect type="fade" start="100" end="0" time="200" delay="80" />
@@ -166,6 +164,8 @@
 				<param name="height" value="708" />
 			</include>
 		</control>
+	</include>
+	<include name="L_LumenBars_subtitles">
 		<control type="group">
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
 				<effect type="fade" start="100" end="0" time="200" delay="80" />
@@ -179,8 +179,6 @@
 				<param name="height" value="708" />
 			</include>
 		</control>
-	</include>
-	<include name="L_LumenBars_downloads">
 		<control type="group">
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
 				<effect type="fade" start="100" end="0" time="200" delay="80" />
@@ -194,6 +192,8 @@
 				<param name="height" value="708" />
 			</include>
 		</control>
+	</include>
+	<include name="L_LumenBars_downloads">
 		<control type="group">
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
 				<effect type="fade" start="100" end="0" time="200" delay="80" />
@@ -233,6 +233,19 @@
 				<param name="height" value="708" />
 			</include>
 		</control>
+		<control type="group">
+			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="100" end="0" time="200" delay="80" />
+				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
+			</animation>
+			<include content="L_ScrollBar">
+				<param name="id" value="779" />
+				<param name="of" value="770" />
+				<param name="left" value="1300" />
+				<param name="top" value="322" />
+				<param name="height" value="708" />
+			</include>
+		</control>
 	</include>
 	<include name="L_LumenLook">
 		<control type="group">
@@ -240,7 +253,7 @@
 			<top>232</top>
 			<width>540</width>
 			<height>248</height>
-			<visible>ControlGroup(9000).HasFocus(9032) + !String.IsEmpty(Window(Home).Property(lumen.subst.argb))</visible>
+			<visible>ControlGroup(9000).HasFocus(9033) + !String.IsEmpty(Window(Home).Property(lumen.subst.argb))</visible>
 			<control type="image">
 				<left>0</left>
 				<top>0</top>
@@ -1594,7 +1607,7 @@
 				<visible>ControlGroup(9000).HasFocus(9028)</visible>
 				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
 					<param name="set" value="90" />
-					<param name="since" value="ControlGroup(9000).HasFocus(9029) | ControlGroup(9000).HasFocus(9030)" />
+					<param name="since" value="ControlGroup(9000).HasFocus(9029) | ControlGroup(9000).HasFocus(9030) | ControlGroup(9000).HasFocus(9031)" />
 				</include>
 				<control type="radiobutton" id="819">
 					<label>$LOCALIZE[31856]</label>
@@ -1693,7 +1706,54 @@
 				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
 					<param name="set" value="90" />
 					<param name="before" value="ControlGroup(9000).HasFocus(9028)" />
-					<param name="since" value="ControlGroup(9000).HasFocus(9030)" />
+					<param name="since" value="ControlGroup(9000).HasFocus(9030) | ControlGroup(9000).HasFocus(9031)" />
+				</include>
+				<control type="button" id="898">
+					<label>$LOCALIZE[31355]</label>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
+					<onclick>ActivateWindow(1185)</onclick>
+					<label2>$VAR[LumenSetting898]</label2>
+				</control>
+				<control type="radiobutton" id="899">
+					<label>$LOCALIZE[31365]</label>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /><param name="switch" value="$VAR[L_SwitchFar]" /></include>
+					<selected>!Skin.HasSetting(lumen_src_picks_off)</selected>
+					<onclick>Skin.ToggleSetting(lumen_src_picks_off)</onclick>
+				</control>
+			</control>
+			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="of" value="700" />
+				<param name="left" value="0" />
+				<param name="top" value="0" />
+				<param name="w" value="1240" />
+				<param name="h" value="76" />
+				<param name="at" value="Position" />
+				<param name="by" value="0,80" />
+				<param name="first" value="false" />
+				<param name="texture" value="lumen/list_pill.png" />
+				<param name="colour" value="lumen_focus" />
+				<param name="border" value="32" />
+				<param name="shown" value="ControlGroup(700).HasFocus()" />
+				<param name="group" value="true" />
+				<param name="waits" value="true" />
+				<param name="comes" value="![ControlGroup(9000).HasFocus()]" />
+			</include>
+			<include content="L_SwitchMoves" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="of" value="700" />
+				<param name="left" value="1132" />
+				<param name="top" value="18" />
+				<param name="by" value="0,80" />
+				<param name="first" value="false" />
+				<param name="shown" value="ControlGroup(700).HasFocus()" />
+			</include>
+			<control type="grouplist" id="700">
+				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>709</pagecontrol>
+				<onup>9000</onup><ondown>700</ondown><onback>9000</onback>
+				<visible>ControlGroup(9000).HasFocus(9030)</visible>
+				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="set" value="90" />
+					<param name="before" value="ControlGroup(9000).HasFocus(9028) | ControlGroup(9000).HasFocus(9029)" />
+					<param name="since" value="ControlGroup(9000).HasFocus(9031)" />
 				</include>
 				<control type="radiobutton" id="831">
 					<label>$LOCALIZE[31944]</label>
@@ -1736,7 +1796,7 @@
 				</control>
 			</control>
 			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
-				<param name="of" value="700" />
+				<param name="of" value="710" />
 				<param name="left" value="0" />
 				<param name="top" value="0" />
 				<param name="w" value="1240" />
@@ -1747,26 +1807,26 @@
 				<param name="texture" value="lumen/list_pill.png" />
 				<param name="colour" value="lumen_focus" />
 				<param name="border" value="32" />
-				<param name="shown" value="ControlGroup(700).HasFocus()" />
+				<param name="shown" value="ControlGroup(710).HasFocus()" />
 				<param name="group" value="true" />
 				<param name="waits" value="true" />
 				<param name="comes" value="![ControlGroup(9000).HasFocus()]" />
 			</include>
 			<include content="L_SwitchMoves" condition="!Skin.HasSetting(lumen_lite)">
-				<param name="of" value="700" />
+				<param name="of" value="710" />
 				<param name="left" value="1132" />
 				<param name="top" value="18" />
 				<param name="by" value="0,80" />
 				<param name="first" value="false" />
-				<param name="shown" value="ControlGroup(700).HasFocus()" />
+				<param name="shown" value="ControlGroup(710).HasFocus()" />
 			</include>
-			<control type="grouplist" id="700">
-				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>709</pagecontrol>
-				<onup>9000</onup><ondown>700</ondown><onback>9000</onback>
-				<visible>ControlGroup(9000).HasFocus(9030)</visible>
+			<control type="grouplist" id="710">
+				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>719</pagecontrol>
+				<onup>9000</onup><ondown>710</ondown><onback>9000</onback>
+				<visible>ControlGroup(9000).HasFocus(9031)</visible>
 				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
 					<param name="set" value="90" />
-					<param name="before" value="ControlGroup(9000).HasFocus(9028) | ControlGroup(9000).HasFocus(9029)" />
+					<param name="before" value="ControlGroup(9000).HasFocus(9028) | ControlGroup(9000).HasFocus(9029) | ControlGroup(9000).HasFocus(9030)" />
 				</include>
 				<control type="radiobutton" id="833">
 					<label>$LOCALIZE[31964]</label>
@@ -1799,64 +1859,6 @@
 	</include>
 	<include name="L_LumenRows_subtitles">
 			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
-				<param name="of" value="710" />
-				<param name="left" value="0" />
-				<param name="top" value="0" />
-				<param name="w" value="1240" />
-				<param name="h" value="76" />
-				<param name="at" value="Position" />
-				<param name="by" value="0,80" />
-				<param name="first" value="false" />
-				<param name="texture" value="lumen/list_pill.png" />
-				<param name="colour" value="lumen_focus" />
-				<param name="border" value="32" />
-				<param name="shown" value="ControlGroup(710).HasFocus()" />
-				<param name="group" value="true" />
-				<param name="waits" value="true" />
-				<param name="comes" value="![ControlGroup(9000).HasFocus()]" />
-			</include>
-			<include content="L_SwitchMoves" condition="!Skin.HasSetting(lumen_lite)">
-				<param name="of" value="710" />
-				<param name="left" value="1132" />
-				<param name="top" value="18" />
-				<param name="by" value="0,80" />
-				<param name="first" value="false" />
-				<param name="shown" value="ControlGroup(710).HasFocus()" />
-			</include>
-			<control type="grouplist" id="710">
-				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>719</pagecontrol>
-				<onup>9000</onup><ondown>710</ondown><onback>9000</onback>
-				<visible>ControlGroup(9000).HasFocus(9031)</visible>
-				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
-					<param name="set" value="90" />
-					<param name="since" value="ControlGroup(9000).HasFocus(9032)" />
-				</include>
-				<control type="button" id="843">
-					<label>$LOCALIZE[31952]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
-					<onclick>$VAR[L_Run]action=subs_lang)</onclick>
-					<label2>$VAR[LumenSetting843]</label2>
-				</control>
-				<control type="button" id="857">
-					<label>$LOCALIZE[31724]</label>
-					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
-					<onclick>$VAR[L_Run]action=subsites)</onclick>
-					<label2>$INFO[Skin.String(lumen_subsites_label)]</label2>
-				</control>
-				<control type="radiobutton" id="839">
-					<label>$LOCALIZE[31978]</label>
-					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /><param name="switch" value="$VAR[L_SwitchFar]" /></include>
-					<selected>!Skin.HasSetting(lumen_subs_pick_off)</selected>
-					<onclick>Skin.ToggleSetting(lumen_subs_pick_off)</onclick>
-				</control>
-				<control type="radiobutton" id="840">
-					<label>$LOCALIZE[31980]</label>
-					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /><param name="switch" value="$VAR[L_SwitchFar]" /></include>
-					<selected>!Skin.HasSetting(lumen_streamsubs_off)</selected>
-					<onclick>Skin.ToggleSetting(lumen_streamsubs_off)</onclick>
-				</control>
-			</control>
-			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
 				<param name="of" value="720" />
 				<param name="left" value="0" />
 				<param name="top" value="0" />
@@ -1887,7 +1889,65 @@
 				<visible>ControlGroup(9000).HasFocus(9032)</visible>
 				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
 					<param name="set" value="90" />
-					<param name="before" value="ControlGroup(9000).HasFocus(9031)" />
+					<param name="since" value="ControlGroup(9000).HasFocus(9033)" />
+				</include>
+				<control type="button" id="843">
+					<label>$LOCALIZE[31952]</label>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
+					<onclick>$VAR[L_Run]action=subs_lang)</onclick>
+					<label2>$VAR[LumenSetting843]</label2>
+				</control>
+				<control type="button" id="857">
+					<label>$LOCALIZE[31724]</label>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
+					<onclick>$VAR[L_Run]action=subsites)</onclick>
+					<label2>$INFO[Skin.String(lumen_subsites_label)]</label2>
+				</control>
+				<control type="radiobutton" id="839">
+					<label>$LOCALIZE[31978]</label>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /><param name="switch" value="$VAR[L_SwitchFar]" /></include>
+					<selected>!Skin.HasSetting(lumen_subs_pick_off)</selected>
+					<onclick>Skin.ToggleSetting(lumen_subs_pick_off)</onclick>
+				</control>
+				<control type="radiobutton" id="840">
+					<label>$LOCALIZE[31980]</label>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /><param name="switch" value="$VAR[L_SwitchFar]" /></include>
+					<selected>!Skin.HasSetting(lumen_streamsubs_off)</selected>
+					<onclick>Skin.ToggleSetting(lumen_streamsubs_off)</onclick>
+				</control>
+			</control>
+			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="of" value="730" />
+				<param name="left" value="0" />
+				<param name="top" value="0" />
+				<param name="w" value="1240" />
+				<param name="h" value="76" />
+				<param name="at" value="Position" />
+				<param name="by" value="0,80" />
+				<param name="first" value="false" />
+				<param name="texture" value="lumen/list_pill.png" />
+				<param name="colour" value="lumen_focus" />
+				<param name="border" value="32" />
+				<param name="shown" value="ControlGroup(730).HasFocus()" />
+				<param name="group" value="true" />
+				<param name="waits" value="true" />
+				<param name="comes" value="![ControlGroup(9000).HasFocus()]" />
+			</include>
+			<include content="L_SwitchMoves" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="of" value="730" />
+				<param name="left" value="1132" />
+				<param name="top" value="18" />
+				<param name="by" value="0,80" />
+				<param name="first" value="false" />
+				<param name="shown" value="ControlGroup(730).HasFocus()" />
+			</include>
+			<control type="grouplist" id="730">
+				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>739</pagecontrol>
+				<onup>9000</onup><ondown>730</ondown><onback>9000</onback>
+				<visible>ControlGroup(9000).HasFocus(9033)</visible>
+				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="set" value="90" />
+					<param name="before" value="ControlGroup(9000).HasFocus(9032)" />
 				</include>
 				<control type="button" id="846">
 					<label>$LOCALIZE[31702]</label>
@@ -1942,7 +2002,7 @@
 	</include>
 	<include name="L_LumenRows_downloads">
 			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
-				<param name="of" value="730" />
+				<param name="of" value="740" />
 				<param name="left" value="0" />
 				<param name="top" value="0" />
 				<param name="w" value="1240" />
@@ -1953,26 +2013,26 @@
 				<param name="texture" value="lumen/list_pill.png" />
 				<param name="colour" value="lumen_focus" />
 				<param name="border" value="32" />
-				<param name="shown" value="ControlGroup(730).HasFocus()" />
+				<param name="shown" value="ControlGroup(740).HasFocus()" />
 				<param name="group" value="true" />
 				<param name="waits" value="true" />
 				<param name="comes" value="![ControlGroup(9000).HasFocus()]" />
 			</include>
 			<include content="L_SwitchMoves" condition="!Skin.HasSetting(lumen_lite)">
-				<param name="of" value="730" />
+				<param name="of" value="740" />
 				<param name="left" value="1132" />
 				<param name="top" value="18" />
 				<param name="by" value="0,80" />
 				<param name="first" value="false" />
-				<param name="shown" value="ControlGroup(730).HasFocus()" />
+				<param name="shown" value="ControlGroup(740).HasFocus()" />
 			</include>
-			<control type="grouplist" id="730">
-				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>739</pagecontrol>
-				<onup>9000</onup><ondown>730</ondown><onback>9000</onback>
-				<visible>ControlGroup(9000).HasFocus(9033)</visible>
+			<control type="grouplist" id="740">
+				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>749</pagecontrol>
+				<onup>9000</onup><ondown>740</ondown><onback>9000</onback>
+				<visible>ControlGroup(9000).HasFocus(9034)</visible>
 				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
 					<param name="set" value="90" />
-					<param name="since" value="ControlGroup(9000).HasFocus(9034) | ControlGroup(9000).HasFocus(9035) | ControlGroup(9000).HasFocus(9036)" />
+					<param name="since" value="ControlGroup(9000).HasFocus(9035) | ControlGroup(9000).HasFocus(9036) | ControlGroup(9000).HasFocus(9037)" />
 				</include>
 				<control type="radiobutton" id="841">
 					<label>$LOCALIZE[31754]</label>
@@ -2010,7 +2070,7 @@
 				</control>
 			</control>
 			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
-				<param name="of" value="740" />
+				<param name="of" value="750" />
 				<param name="left" value="0" />
 				<param name="top" value="0" />
 				<param name="w" value="1240" />
@@ -2021,27 +2081,27 @@
 				<param name="texture" value="lumen/list_pill.png" />
 				<param name="colour" value="lumen_focus" />
 				<param name="border" value="32" />
-				<param name="shown" value="ControlGroup(740).HasFocus()" />
+				<param name="shown" value="ControlGroup(750).HasFocus()" />
 				<param name="group" value="true" />
 				<param name="waits" value="true" />
 				<param name="comes" value="![ControlGroup(9000).HasFocus()]" />
 			</include>
 			<include content="L_SwitchMoves" condition="!Skin.HasSetting(lumen_lite)">
-				<param name="of" value="740" />
+				<param name="of" value="750" />
 				<param name="left" value="1132" />
 				<param name="top" value="18" />
 				<param name="by" value="0,80" />
 				<param name="first" value="false" />
-				<param name="shown" value="ControlGroup(740).HasFocus()" />
+				<param name="shown" value="ControlGroup(750).HasFocus()" />
 			</include>
-			<control type="grouplist" id="740">
-				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>749</pagecontrol>
-				<onup>9000</onup><ondown>740</ondown><onback>9000</onback>
-				<visible>ControlGroup(9000).HasFocus(9034)</visible>
+			<control type="grouplist" id="750">
+				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>759</pagecontrol>
+				<onup>9000</onup><ondown>750</ondown><onback>9000</onback>
+				<visible>ControlGroup(9000).HasFocus(9035)</visible>
 				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
 					<param name="set" value="90" />
-					<param name="before" value="ControlGroup(9000).HasFocus(9033)" />
-					<param name="since" value="ControlGroup(9000).HasFocus(9035) | ControlGroup(9000).HasFocus(9036)" />
+					<param name="before" value="ControlGroup(9000).HasFocus(9034)" />
+					<param name="since" value="ControlGroup(9000).HasFocus(9036) | ControlGroup(9000).HasFocus(9037)" />
 				</include>
 				<control type="button" id="868">
 					<label>$LOCALIZE[31758]</label>
@@ -2073,7 +2133,7 @@
 				</control>
 			</control>
 			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
-				<param name="of" value="750" />
+				<param name="of" value="760" />
 				<param name="left" value="0" />
 				<param name="top" value="0" />
 				<param name="w" value="1240" />
@@ -2084,19 +2144,19 @@
 				<param name="texture" value="lumen/list_pill.png" />
 				<param name="colour" value="lumen_focus" />
 				<param name="border" value="32" />
-				<param name="shown" value="ControlGroup(750).HasFocus()" />
+				<param name="shown" value="ControlGroup(760).HasFocus()" />
 				<param name="group" value="true" />
 				<param name="waits" value="true" />
 				<param name="comes" value="![ControlGroup(9000).HasFocus()]" />
 			</include>
-			<control type="grouplist" id="750">
-				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>759</pagecontrol>
-				<onup>9000</onup><ondown>750</ondown><onback>9000</onback>
-				<visible>ControlGroup(9000).HasFocus(9035)</visible>
+			<control type="grouplist" id="760">
+				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>769</pagecontrol>
+				<onup>9000</onup><ondown>760</ondown><onback>9000</onback>
+				<visible>ControlGroup(9000).HasFocus(9036)</visible>
 				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
 					<param name="set" value="90" />
-					<param name="before" value="ControlGroup(9000).HasFocus(9033) | ControlGroup(9000).HasFocus(9034)" />
-					<param name="since" value="ControlGroup(9000).HasFocus(9036)" />
+					<param name="before" value="ControlGroup(9000).HasFocus(9034) | ControlGroup(9000).HasFocus(9035)" />
+					<param name="since" value="ControlGroup(9000).HasFocus(9037)" />
 				</include>
 				<control type="button" id="882">
 					<label>$LOCALIZE[31256]</label>
@@ -2128,7 +2188,7 @@
 				</control>
 			</control>
 			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
-				<param name="of" value="760" />
+				<param name="of" value="770" />
 				<param name="left" value="0" />
 				<param name="top" value="0" />
 				<param name="w" value="1240" />
@@ -2139,18 +2199,18 @@
 				<param name="texture" value="lumen/list_pill.png" />
 				<param name="colour" value="lumen_focus" />
 				<param name="border" value="32" />
-				<param name="shown" value="ControlGroup(760).HasFocus()" />
+				<param name="shown" value="ControlGroup(770).HasFocus()" />
 				<param name="group" value="true" />
 				<param name="waits" value="true" />
 				<param name="comes" value="![ControlGroup(9000).HasFocus()]" />
 			</include>
-			<control type="grouplist" id="760">
-				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>769</pagecontrol>
-				<onup>9000</onup><ondown>760</ondown><onback>9000</onback>
-				<visible>ControlGroup(9000).HasFocus(9036)</visible>
+			<control type="grouplist" id="770">
+				<top>0</top><left>0</left><width>1240</width><height>716</height><itemgap>4</itemgap><pagecontrol>779</pagecontrol>
+				<onup>9000</onup><ondown>770</ondown><onback>9000</onback>
+				<visible>ControlGroup(9000).HasFocus(9037)</visible>
 				<include content="L_TabTurns" condition="!Skin.HasSetting(lumen_lite)">
 					<param name="set" value="90" />
-					<param name="before" value="ControlGroup(9000).HasFocus(9033) | ControlGroup(9000).HasFocus(9034) | ControlGroup(9000).HasFocus(9035)" />
+					<param name="before" value="ControlGroup(9000).HasFocus(9034) | ControlGroup(9000).HasFocus(9035) | ControlGroup(9000).HasFocus(9036)" />
 				</include>
 				<control type="button" id="885">
 					<label>$LOCALIZE[31264]</label>
@@ -2420,6 +2480,12 @@
 		<value condition="String.IsEqual(Skin.String(lumen_check_budget),60)">80</value>
 		<value condition="String.IsEqual(Skin.String(lumen_check_budget),80)">20</value>
 	</variable>
+	<variable name="LumenSetting898">
+		<value condition="[String.IsEqual(Skin.String(lumen_src_look),list) | String.IsEmpty(Skin.String(lumen_src_look))]">$LOCALIZE[31357]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_src_look),unfold)">$LOCALIZE[31358]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_src_look),shelves)">$LOCALIZE[31359]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_src_look),one)">$LOCALIZE[31207]</value>
+	</variable>
 	<variable name="LumenSetting832">
 		<value condition="[String.IsEqual(Skin.String(OSDAutoCloseTime),4) | String.IsEmpty(Skin.String(OSDAutoCloseTime))]">4 $LOCALIZE[31948]</value>
 		<value condition="String.IsEqual(Skin.String(OSDAutoCloseTime),6)">6 $LOCALIZE[31948]</value>
@@ -2629,6 +2695,8 @@
 		<value condition="Control.HasFocus(825)">$LOCALIZE[31861]</value>
 		<value condition="Control.HasFocus(828)">$LOCALIZE[31867]</value>
 		<value condition="Control.HasFocus(854)">$LOCALIZE[31719]</value>
+		<value condition="Control.HasFocus(898)">$LOCALIZE[31364]</value>
+		<value condition="Control.HasFocus(899)">$LOCALIZE[31366]</value>
 		<value condition="Control.HasFocus(831)">$LOCALIZE[31945]</value>
 		<value condition="Control.HasFocus(832)">$LOCALIZE[31947]</value>
 		<value condition="Control.HasFocus(845)">$LOCALIZE[31985]</value>
@@ -2676,17 +2744,18 @@
 		<value condition="ControlGroup(9000).HasFocus(9026)">$LOCALIZE[31178]</value>
 		<value condition="ControlGroup(9000).HasFocus(9027)">$LOCALIZE[31179]</value>
 		<value condition="ControlGroup(9000).HasFocus(9028)">$LOCALIZE[31062]</value>
-		<value condition="ControlGroup(9000).HasFocus(9029)">$LOCALIZE[31180]</value>
-		<value condition="ControlGroup(9000).HasFocus(9030)">$LOCALIZE[31181]</value>
-		<value condition="ControlGroup(9000).HasFocus(9031)">$LOCALIZE[31182]</value>
-		<value condition="ControlGroup(9000).HasFocus(9032)">$LOCALIZE[31183]</value>
-		<value condition="ControlGroup(9000).HasFocus(9033)">$LOCALIZE[31184]</value>
-		<value condition="ControlGroup(9000).HasFocus(9034) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))">$LOCALIZE[31212]</value>
-		<value condition="ControlGroup(9000).HasFocus(9034)">$LOCALIZE[31185]</value>
+		<value condition="ControlGroup(9000).HasFocus(9029)">$LOCALIZE[31356]</value>
+		<value condition="ControlGroup(9000).HasFocus(9030)">$LOCALIZE[31180]</value>
+		<value condition="ControlGroup(9000).HasFocus(9031)">$LOCALIZE[31181]</value>
+		<value condition="ControlGroup(9000).HasFocus(9032)">$LOCALIZE[31182]</value>
+		<value condition="ControlGroup(9000).HasFocus(9033)">$LOCALIZE[31183]</value>
+		<value condition="ControlGroup(9000).HasFocus(9034)">$LOCALIZE[31184]</value>
 		<value condition="ControlGroup(9000).HasFocus(9035) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))">$LOCALIZE[31212]</value>
-		<value condition="ControlGroup(9000).HasFocus(9035)">$LOCALIZE[31254]</value>
+		<value condition="ControlGroup(9000).HasFocus(9035)">$LOCALIZE[31185]</value>
 		<value condition="ControlGroup(9000).HasFocus(9036) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))">$LOCALIZE[31212]</value>
-		<value condition="ControlGroup(9000).HasFocus(9036)">$LOCALIZE[31255]</value>
+		<value condition="ControlGroup(9000).HasFocus(9036)">$LOCALIZE[31254]</value>
+		<value condition="ControlGroup(9000).HasFocus(9037) + String.IsEmpty(Window(Home).Property(lumen.dl.enabled))">$LOCALIZE[31212]</value>
+		<value condition="ControlGroup(9000).HasFocus(9037)">$LOCALIZE[31255]</value>
 	</variable>
 	<variable name="LumenPosterName">
 		<value condition="String.IsEqual(Window(Home).Property(lumen.settings),general)">$LOCALIZE[31900]</value>

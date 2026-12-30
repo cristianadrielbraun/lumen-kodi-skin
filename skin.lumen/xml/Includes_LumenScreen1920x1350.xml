@@ -45,14 +45,17 @@
 	<constant name="S_high748">1018</constant>
 	<constant name="S_high750">1020</constant>
 	<constant name="S_high760">1030</constant>
+	<constant name="S_high775">1045</constant>
 	<constant name="S_high79">349</constant>
 	<constant name="S_high790">1060</constant>
 	<constant name="S_high794">1064</constant>
 	<constant name="S_high798">1068</constant>
 	<constant name="S_high814">1084</constant>
+	<constant name="S_high824">1094</constant>
 	<constant name="S_high840">1110</constant>
 	<constant name="S_high854">1124</constant>
 	<constant name="S_high864">1134</constant>
+	<constant name="S_high880">1150</constant>
 	<constant name="S_high940">1210</constant>
 	<constant name="S_left0">0</constant>
 	<constant name="S_mid0">135</constant>
@@ -75,6 +78,7 @@
 	<constant name="S_right1297">1297</constant>
 	<constant name="S_right1316">1316</constant>
 	<constant name="S_right1440">1440</constant>
+	<constant name="S_right1610">1610</constant>
 	<constant name="S_right1890">1890</constant>
 	<constant name="S_right1900">1900</constant>
 	<constant name="S_right1920">1920</constant>
@@ -102,6 +106,7 @@
 	<constant name="S_top-110">-380</constant>
 	<constant name="S_top-120">-390</constant>
 	<constant name="S_top-500">-770</constant>
+	<constant name="S_top-580">-850</constant>
 	<constant name="S_top0">-270</constant>
 	<constant name="S_top48">-222</constant>
 	<constant name="S_top64">-206</constant>

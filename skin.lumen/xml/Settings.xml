@@ -286,7 +286,7 @@
 							</include>
 							<onclick>SetProperty(lumen.settings,subtitles,home)</onclick>
 							<onclick>ActivateWindow(skinsettings)</onclick>
-							<onclick>SetFocus(9031)</onclick>
+							<onclick>SetFocus(9032)</onclick>
 						</item>
 						<item>
 							<label>$LOCALIZE[31904]</label>
@@ -300,7 +300,7 @@
 							</include>
 							<onclick>SetProperty(lumen.settings,downloads,home)</onclick>
 							<onclick>ActivateWindow(skinsettings)</onclick>
-							<onclick>SetFocus(9033)</onclick>
+							<onclick>SetFocus(9034)</onclick>
 							<visible>!String.IsEmpty(Window(Home).Property(lumen.dl.available))</visible>
 						</item>
 					</content>

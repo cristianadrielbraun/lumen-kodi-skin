@@ -29,7 +29,7 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'skin.lumen
 NARROW, WIDE, GAP, H = 50, 86, 6, 34
 ICON, ICON_GAP, LANE_GAP = 26, 10, 30
 ROW_LEFT, ROW_TOP = 150, 56
-CARD_LEFT, CARD_SUBS_TOP, CARD_AUDIO_TOP = 40, 422, 630
+CARD_LEFT, CARD_SUBS_TOP, CARD_AUDIO_TOP = 40, 590, 740
 LOOK_MAX = 3  # pills per lane: plugin.video.lumen sublang.LOOK_MAX
 STRIKE = {NARROW: (12, 26), WIDE: (13, 60)}  # a missing language's line across its pill: left, width
 STRIKE_TOP, STRIKE_H = 16, 2
@@ -73,26 +73,43 @@ def audio_left(subs):
 	return ROW_LEFT + (ICON + ICON_GAP + lane(subs, 1) + LANE_GAP if subs else 0)
 
 
-def row_lane(kind, left, more=''):
+def row_lane(kind, left, more='', top=ROW_TOP, of='ListItem.Property(%s)', there='%s'):
+	"""of: the property of that name; there: it isn't empty."""
 	xml = f'''			<control type="group">
 				<left>{left}</left>
-				<top>{ROW_TOP}</top>
-				<visible>ListItem.Property(p{kind})</visible>{more}
-				{PULSE % ('ListItem.Property(%s_busy)' % kind)}
-				<control type="image"><width>{ICON + ICON_GAP + lane(LOOK_MAX, 1)}</width><height>{H}</height><aspectratio align="left">keep</aspectratio><texture colordiffuse="$PARAM[lane]">$INFO[ListItem.Property(p{kind}),lumen/pills/,.png]</texture></control>
+				<top>{top}</top>
+				<visible>{there % (of % ('p' + kind))}</visible>{more}
+				{PULSE % (there % (of % (kind + '_busy')))}
+				<control type="image"><width>{ICON + ICON_GAP + lane(LOOK_MAX, 1)}</width><height>{H}</height><aspectratio align="left">keep</aspectratio><texture colordiffuse="$PARAM[lane]">$INFO[{of % ('p' + kind)},lumen/pills/,.png]</texture></control>
 '''
 	for name, (x, w) in PLACES.items():
-		at = 'ListItem.Property(%s%s' % (kind, name)
+		solid, outlined = (of % (kind + name + state) for state in 'yn')
 		xml += (f'				<control type="label"><left>{ICON + ICON_GAP + x}</left><width>{w}</width><height>{H}</height><align>center</align><aligny>center</aligny>'
-		        f'<font>L_SrcChip</font><textcolor>$PARAM[chiptext]</textcolor><label>$INFO[{at}y)]$INFO[{at}n),[COLOR $PARAM[ring]],[/COLOR]]</label></control>\n')
+		        f'<font>L_SrcChip</font><textcolor>$PARAM[chiptext]</textcolor><label>$INFO[{solid}]$INFO[{outlined},[COLOR $PARAM[ring]],[/COLOR]]</label></control>\n')
 	return xml + '			</control>\n'
+
+
+def after(base):
+	"""The audio lane's place, after the subtitles'."""
+	return ''.join('\n				<animation effect="slide" end="%d,0" time="1" condition="String.IsEqual(%s,s%d)">Conditional</animation>' % (
+		audio_left(subs) - base, ACLASS, subs) for subs in range(1, LOOK_MAX + 1))
 
 
 def row():
 	base = audio_left(0)
-	slides = ''.join('\n				<animation effect="slide" end="%d,0" time="1" condition="String.IsEqual(%s,s%d)">Conditional</animation>' % (
-		audio_left(subs) - base, ACLASS, subs) for subs in range(1, LOOK_MAX + 1))
+	slides = after(base)
 	return row_lane('s', ROW_LEFT) + row_lane('a', base, slides)
+
+
+def big():
+	"""One at a time's, from 0,536: both lanes of the list's row."""
+	of = 'Container(3100).ListItem.Property(%s)'
+	return ''.join(row_lane(kind, 0, more, 536, of).replace('$PARAM[lane]', 'FFFFFFFF').replace('$PARAM[chiptext]', 'FF141416').replace('$PARAM[ring]', '47FFFFFF') for kind, more in (('s', ''), ('a', after(audio_left(0)))))
+
+
+def pick():
+	"""A pick's, whose words are the window's: $PARAM[of] is what their names begin with."""
+	return row_lane('s', '$PARAM[left]', '', '$PARAM[top]', 'Window(Home).Property($PARAM[of].%s)', '!String.IsEmpty(%s)')
 
 
 def card():
@@ -132,6 +149,12 @@ def main():
 		<!-- the panel's (script-lumen-sources.xml): the focused row's pills over its subtitle and audio sections -->
 		<definition>
 {card()}		</definition>
+	</include>
+	<include name="L_SrcBigPills">
+{big()}	</include>
+	<include name="L_SrcPickPills">
+		<definition>
+{pick()}		</definition>
 	</include>
 </includes>
 '''

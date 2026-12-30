@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.71.0" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.72.0" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
-		<import addon="plugin.video.lumen" version="0.54.0"/>
+		<import addon="plugin.video.lumen" version="0.55.0"/>
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false">
 		<res width="1920" height="1536" aspect="1920:1536" folder="xml" />
@@ -32,7 +32,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.71.0: Pressing Back on the main page while music plays no longer opens the player. It goes up to the tabs, as it does when nothing plays. To open the player, use the small pill next to the tabs. If a video is still playing behind the main page, Back returns to it as before.</news>
+		<news>0.72.0: The source list has four looks to choose from in Lumen settings &gt; Playback &gt; Source list: List, with the title's picture beside it; Unfold, where the line you are on opens; Shelves, a row of cards for each quality; and One at a time, written large. Before the list, Lumen now suggests up to four sources and says why, such as the best picture or the same release as your last episode. A button under them opens the whole list, and Show picks first turns them off. Also, the All and Cached only buttons no longer shrink once they are off.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>

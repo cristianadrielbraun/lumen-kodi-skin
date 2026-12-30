@@ -41,6 +41,7 @@
 	<include file="Includes_Lumen.xml" />
 	<include file="Includes_LumenCurtain.xml" />
 	<include file="Includes_LumenSrcPills.xml" />
+	<include file="Includes_LumenSources.xml" />
 	<!-- Home's top bar, and what shows and fills its rows: with the Music tab, or without (tools/build_home.py, tools/build_music.py). The add-on loads the skin
 	     again when the tab comes or goes -->
 	<include file="Includes_LumenTopBar.xml" condition="!Skin.HasSetting(lumen_music)" />

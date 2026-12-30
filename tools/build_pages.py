@@ -139,8 +139,8 @@ HUB = (
 		('home', 31168, 'skinsettings', 3, 31170, None),
 		('appearance', 31750, 'skinsettings', 6, 31058, None),
 		('playback', 31903, 'skinsettings', 8, 31061, None),
-		('subtitles', 31950, 'skinsettings', 11, 31063, None),
-		('downloads', 31904, 'skinsettings', 13, 31064, OF_DOWNLOADS))),
+		('subtitles', 31950, 'skinsettings', 12, 31063, None),
+		('downloads', 31904, 'skinsettings', 14, 31064, OF_DOWNLOADS))),
 	('Kodi', (
 		('player', 14200, 'playersettings', None, 31066, None),
 		('media', 14211, 'mediasettings', None, 31067, None),
