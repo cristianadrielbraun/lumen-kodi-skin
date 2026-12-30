@@ -95,7 +95,14 @@ def _page(action, params):
 		if not params.get('query') or config.local_only():
 			return Page()
 		from lumen import refresh
-		return Page(_titles(refresh.fetcher().search(media, params['query'])), content)
+		found = []
+		try:
+			found = refresh.fetcher().search(media, params['query'])
+		finally:  # the search page's row goes when it has nothing and another has (tools/build_home.py something)
+			home = xbmcgui.Window(10000)
+			if home.getProperty('lumen.query_raw') == params['query']:
+				home.setProperty('lumen.found.' + media, 'some' if found else 'none')
+		return Page(_titles(found), content)
 	if action == 'surprise':
 		from lumen import surprise
 		look, own = cards.Look(), bool(params.get('own')) or config.local_only()

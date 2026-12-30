@@ -61,6 +61,7 @@
 	</variable>
 	<variable name="L_SearchLabel">
 		<value condition="!String.IsEmpty(Window(Home).Property(lumen.query_raw))">$INFO[Window(Home).Property(lumen.query_raw)]</value>
+		<value condition="Skin.HasSetting(lumen_music)">$LOCALIZE[31346]</value>
 		<value>$LOCALIZE[31802]</value>
 	</variable>
 	<variable name="L_SearchIconColor">

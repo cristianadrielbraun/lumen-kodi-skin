@@ -9,6 +9,7 @@ import threading
 import time
 from urllib.parse import quote_plus
 
+import xbmc
 import xbmcgui
 
 from lumen import config
@@ -36,8 +37,11 @@ def _save_history(queries):
 def prompt():
 	"""The skin's search field: pick a recent search or type a new one, publish it as Home properties. Recent searches are kept
 	newest first, without duplicates (case-insensitive)."""
-	from lumen import find
+	from lumen import find, findmusic, music
+	sound = music.on()
 	threading.Thread(target=find.names, name='lumen-names', daemon=True).start()  # while you type
+	if sound:
+		threading.Thread(target=findmusic.names, name='lumen-music-names', daemon=True).start()
 	home = xbmcgui.Window(10000)
 	dialog = xbmcgui.Dialog()
 	history = _history()
@@ -54,15 +58,31 @@ def prompt():
 		if choice > 0:
 			query = history[choice - 1]
 	if query is None:
-		query = dialog.input(t('Search movies and TV shows'), home.getProperty('lumen.query_raw'))
+		query = dialog.input(t('Search movies, TV shows and music') if sound else t('Search movies and TV shows'), home.getProperty('lumen.query_raw'))
 	query = (query or '').strip()
 	if not query:
 		return
 	_save_history([query] + [q for q in history if q.lower() != query.lower()])
-	home.setProperty('lumen.query.mine', '1' if find.look(query) else '')  # first: whether the row of what you have is there
-	home.setProperty('lumen.query_raw', query)
-	home.setProperty('lumen.query', quote_plus(query))
-	home.setProperty('lumen.page', 'search')
+	other = query != home.getProperty('lumen.query_raw')
+	comes = home.getProperty('lumen.page') != 'search'
+	new = other or comes  # from another page the rows may be in the other order
+	if new:
+		home.setProperty('lumen.query.turns', '1')  # the page goes to its top (build_home.py TURNED)
+	try:
+		home.setProperty('lumen.query.mine', '1' if find.look(query) else '')  # first: whether the row of what you have is there
+		findmusic.show(query)
+		if other:  # else its rows aren't asked again
+			for media in ('movie', 'tv'):
+				home.clearProperty('lumen.found.' + media)
+		if new:
+			home.setProperty('lumen.query.new', '1')  # Down goes to the first row again (build_home.py into_search())
+		home.setProperty('lumen.query_raw', query)
+		home.setProperty('lumen.query', quote_plus(query))
+		home.setProperty('lumen.page', 'search')
+		if new:
+			xbmc.sleep(220 if comes else 100)  # some pictures of the page without the rows; from another one it waits 110 ms to come (build_home.py layer())
+	finally:
+		home.clearProperty('lumen.query.turns')
 
 
 def _longpress():

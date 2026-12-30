@@ -86,7 +86,7 @@
 		<control type="group"><visible>String.IsEqual(Window(Home).Property(lumen.page),tv)</visible><include content="L_Tab_tv" condition="!Skin.HasSetting(lumen_lite)"><param name="delay" value="60" /></include>
 			<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_BackHero</include><include content="L_HeroText" condition="!Skin.HasSetting(lumen_lite)"><param name="logo" value="$VAR[L_Hero_tv_logo]" /><param name="name" value="$VAR[L_Hero_tv_name]" /><param name="translated" value="$VAR[L_Hero_tv_translated]" /><param name="meta" value="$VAR[L_Hero_tv_meta]" /><param name="plot" value="$VAR[L_Hero_tv_plot]" /><param name="scrolled" value="$VAR[L_Hero_tv_scrolled]" /><param name="rest" value="$EXP[L_HomeRest]" /><param name="home" value="true" /><param name="ids" value="891" /></include></control>
 		</control>
-		<include condition="Skin.HasSetting(lumen_music)">L_MusicHero</include>
+		<include condition="Skin.HasSetting(lumen_music)">L_MusicHero</include><include condition="Skin.HasSetting(lumen_music)">L_FindHero</include>
 		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_HomeBarBack</include>
 		<control type="group"><left>1160</left><top>130</top><visible>[!String.IsEmpty(Window(Home).Property(lumen.setup)) + [String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),search)]] | [String.IsEqual(Window(Home).Property(lumen.page),movies) + !String.IsEmpty(Window(Home).Property(lumen.none.movie))] | [String.IsEqual(Window(Home).Property(lumen.page),tv) + !String.IsEmpty(Window(Home).Property(lumen.none.tv))]</visible><include condition="!Skin.HasSetting(lumen_lite)">L_TabFades</include>
 			<control type="image"><width>720</width><height>176</height><texture border="32" colordiffuse="E61C1C22">lumen/panel.png</texture></control>
@@ -904,51 +904,7 @@
 					<itemgap>S_top-110</itemgap>
 					<include content="L_Scroll"><param name="time" value="250" /></include>
 					<orientation>vertical</orientation>
-					<include content="L_LandscapeRow">
-						<param name="id" value="1303" />
-						<param name="title" value="$LOCALIZE[31244]" />
-						<param name="path" value="$VAR[L_Search_mine]" />
-						<param name="shown" value="[!String.IsEmpty(Window(Home).Property(lumen.query.mine)) | Skin.HasSetting(lumen_local)]" />
-						<param name="up" value="9001" />
-						<param name="down" value="1301" />
-						<param name="back" value="SetFocus(9001)" />
-						<param name="passed" value="Control.HasFocus(1301) | Control.HasFocus(1302)" />
-						<param name="far" value="!String.IsEqual(Container(1303).ListItem.Property(asked),Window(Home).Property(lumen.query_raw))" />
-						<param name="search" value="Skin.HasSetting(lumen_local)" />
-						<param name="home" value="true" />
-						<param name="cards" value="true" />
-						<param name="autoscroll" value="false" />
-					</include>
-					<include content="L_LandscapeRow">
-						<param name="id" value="1301" />
-						<param name="title" value="$LOCALIZE[31800]" />
-						<param name="path" value="$VAR[L_Search_movie]" />
-						<param name="shown" value="!Skin.HasSetting(lumen_local)" />
-						<param name="up" value="1303" />
-						<param name="down" value="1302" />
-						<param name="back" value="SetFocus(9001)" />
-						<param name="passed" value="Control.HasFocus(1302)" />
-						<param name="far" value="false" />
-						<param name="search" value="true" />
-						<param name="home" value="true" />
-						<param name="cards" value="true" />
-						<param name="autoscroll" value="false" />
-					</include>
-					<include content="L_LandscapeRow">
-						<param name="id" value="1302" />
-						<param name="title" value="$LOCALIZE[31801]" />
-						<param name="path" value="$VAR[L_Search_tv]" />
-						<param name="shown" value="!Skin.HasSetting(lumen_local)" />
-						<param name="up" value="1301" />
-						<param name="down" value="noop" />
-						<param name="back" value="SetFocus(9001)" />
-						<param name="passed" value="false" />
-						<param name="far" value="false" />
-						<param name="search" value="true" />
-						<param name="home" value="true" />
-						<param name="cards" value="true" />
-						<param name="autoscroll" value="false" />
-					</include>
+					<include>L_SearchRows</include>
 				</control>
 			</control>
 		</control>

@@ -100,6 +100,28 @@ LOCAL = 'Skin.HasSetting(lumen_local)'  # Lumen settings > Home > Rows > Show on
 FOUND_CARDS = 'String.IsEqual(Container(1303).ListItem.Property(asked),Window(Home).Property(lumen.query_raw))'
 
 
+# What a search finds in Kodi's music library (lumen/findmusic.py), with the Music tab: rows of its cards, each from a file that a Home property names (none: nothing
+# found). They are below films and shows, or above them when it was looked for from the Music tab. A grouplist can't change its order, so each row is there twice.
+FINDS = ('artists', 'round', '$LOCALIZE[133]'), ('albums', 'cover', '$LOCALIZE[31317]'), ('songs', 'songs', '$LOCALIZE[134]'), ('sets', 'cover', '$LOCALIZE[31347]')
+MUSIC_FIRST = 'String.IsEqual(Window(Home).Property(lumen.find.first),music)'
+
+
+# lumen.found.movie, .tv: some or none, once TMDb has answered (lumen/pages.py)
+
+
+def something(media):
+	"""The row of films, or of shows, is there while it is asked for and when it has some, and to say that there is nothing when nothing else was found either: with an empty row
+	above it the first with cards would be off the screen, as Kodi goes to the top of the page for that one."""
+	other, said = {'movie': 'tv', 'tv': 'movie'}[media], 'String.IsEqual(Window(Home).Property(lumen.found.%s),%s)'
+	return '!%s + ![%s + [%s]]' % (LOCAL, said % (media, 'none'), ' | '.join([said % (other, 'some'), FOUND] + ['!String.IsEmpty(Window(Home).Property(lumen.find.%s))' % f[0] for f in FINDS]))
+
+
+def find_rows(base, when):
+	"""1311... above films and shows, 1321... below them."""
+	return [{'id': base + n, 'include': 'L_FindRow', 'style': style, 'title': title, 'path': '$VAR[L_Find_%d]' % (base + n), 'shown': '[!String.IsEmpty(Window(Home).Property(lumen.find.%s)) + %s]' % (what, when), 'what': what,
+	         'settled': base > 1320} for n, (what, style, title) in enumerate(FINDS, 1)]
+
+
 def has_items(i):
 	return 'Integer.IsGreater(Container(%d).NumItems,0)' % i
 
@@ -125,10 +147,11 @@ def pages(music=False):
 		         'path': '$VAR[L_Slot_%s_%d]' % (conf_page, n)} for n in range(1, SLOTS + 1)]
 		out.append({'page': page, 'group': base, 'tab': tab, 'rows': rows})
 	# Search rows stay visible: "No results" shows in an empty one. But not the first, which most searches don't have.
-	out.append({'page': 'search', 'group': 1300, 'tab': 9001, 'rows': [
+	first, last = (find_rows(1310, MUSIC_FIRST), find_rows(1320, '!' + MUSIC_FIRST)) if music else ([], [])
+	out.append({'page': 'search', 'group': 1300, 'tab': 9001, 'rows': [*first,
 		{'id': 1303, 'include': 'L_LandscapeRow', 'title': '$LOCALIZE[31244]', 'path': '$VAR[L_Search_mine]', 'shown': '[%s | %s]' % (FOUND, LOCAL), 'far': '!' + FOUND_CARDS, 'search': LOCAL},
-		{'id': 1301, 'include': 'L_LandscapeRow', 'title': MOVIES, 'path': '$VAR[L_Search_movie]', 'search': 'true', 'shown': '!' + LOCAL},
-		{'id': 1302, 'include': 'L_LandscapeRow', 'title': TV_SHOWS, 'path': '$VAR[L_Search_tv]', 'search': 'true', 'shown': '!' + LOCAL},
+		{'id': 1301, 'include': 'L_LandscapeRow', 'title': MOVIES, 'path': '$VAR[L_Search_movie]', 'search': 'true', 'shown': something('movie')},
+		{'id': 1302, 'include': 'L_LandscapeRow', 'title': TV_SHOWS, 'path': '$VAR[L_Search_tv]', 'search': 'true', 'shown': something('tv')}, *last,
 	]})
 	return out
 
@@ -177,8 +200,10 @@ def top_cards(ps, page):
 		if 'n' in rows[0]:
 			out += [(featured(r), str(r['id'])) for r in rows]
 		else:
-			out += [(' + '.join(([r['shown'], FOUND_CARDS] if 'far' in r else []) + [has_items(r['id'])]), str(r['id'])) for r in rows[:-1]]
-			out.append(('true', str(rows[-1]['id'])))
+			# what is below films and shows waits until those have answered
+			there = lambda r: [r['shown'], FOUND_CARDS] if 'far' in r else [r['shown'], *(['!Container(1301).IsUpdating', '!Container(1302).IsUpdating'] if r['settled'] else [])] if 'settled' in r else []
+			out += [(' + '.join(there(r) + [has_items(r['id'])]), str(r['id'])) for r in rows if r['id'] != 1302 or rows[-1] is not r]
+			out.append(('true', '1302'))
 	return out
 
 
@@ -551,7 +576,7 @@ def build():
 			if media:
 				w('\t\t\t</control>')
 		w('\t\t</control>')
-	w('\t\t' + with_music('L_MusicHero'))
+	w('\t\t' + with_music('L_MusicHero') + with_music('L_FindHero'))
 	w('\t\t<control type="group">' + inc('L_HomeBarBack'))
 	x.extend(setup_panel())
 	w('\t\t</control>')
@@ -574,7 +599,9 @@ def build():
 		w('\t\t\t\t\t<itemgap>%d</itemgap>' % -PEEK)
 		w('\t\t\t\t\t<include content="L_Scroll"><param name="time" value="250" /></include>')  # Lite: quicker
 		w('\t\t\t\t\t<orientation>vertical</orientation>')
-		for i, r in enumerate(rows):
+		if p['page'] == 'search':
+			w('\t\t\t\t\t<include>L_SearchRows</include>')
+		for i, r in enumerate(rows) if p['page'] != 'search' else ():
 			up = str(p['tab']) if i == 0 else str(rows[i - 1]['id'])
 			down = str(rows[i + 1]['id']) if i + 1 < len(rows) else 'noop'
 			w('\t\t\t\t\t<include content="%s">' % (LOOKS_OF_ROWS[r['include']] if 'n' in r else r['include']))
@@ -894,8 +921,8 @@ def top_bar(moves, bar=PLAIN):
 	w('\t<onfocus condition="!String.IsEmpty(Window(Home).Property(lumen.query))">SetProperty(lumen.page,search,home)</onfocus>')
 	w('\t<onclick>$VAR[L_Run]action=prompt)</onclick>')
 	w('\t<onright condition="%s">9004</onright><onright condition="%s">9005</onright><onright condition="%s">9002</onright>'
-	  '<onback>9002</onback><ondown>1300</ondown>' % (escape(LIB_ON), escape('%s + %s' % (LIB_ON[1:], SP_ON)),
-	  escape('%s + %s' % (LIB_ON[1:], SP_ON[1:]))))  # right: first visible tab; back: to Movies
+	  '<onback>9002</onback>%s' % (escape(LIB_ON), escape('%s + %s' % (LIB_ON[1:], SP_ON)),
+	  escape('%s + %s' % (LIB_ON[1:], SP_ON[1:])), into_search(bar)))  # right: first visible tab; back: to Movies
 	w('</control>')
 	w('</control>')  # search group
 	out.extend(tab_highlight(bar))
@@ -967,6 +994,33 @@ def bars(bar):
 
 
 
+# without its rows for a moment, the page is at its top again: a new search isn't seen from the row that you were on in the last one (actions.prompt())
+TURNED = 'String.IsEmpty(Window(Home).Property(lumen.query.turns))'
+
+
+def into_search(bar):
+	"""Down from the search field: after a new search (actions.prompt()) to the first row, else to the row you were on."""
+	new, out, before = '!String.IsEmpty(Window(Home).Property(lumen.query.new))', [], []
+	rows = next(p for p in pages(bar is WITH_MUSIC) if p['page'] == 'search')['rows']
+	for i, r in enumerate(rows):  # not Control.IsVisible(): a list is visible in a hidden group too
+		there = '[%s]' % shown_condition(rows, i)
+		out.append('<ondown condition="%s">SetFocus(%d)</ondown>' % (escape(' + '.join([new] + ['!' + b for b in before] + [there])), r['id']))
+		before.append(there)
+	some = ' | '.join(before)
+	return ''.join(out) + '<ondown condition="%s">ClearProperty(lumen.query.new,home)</ondown><ondown condition="%s">1300</ondown>' % (escape('%s + [%s]' % (new, some)), escape(new[1:]))
+
+
+def search_rows(p):
+	"""The rows of the search page: with the Music tab there are more (FINDS), so they are in the file that Kodi reads for that."""
+	rows, out = p['rows'], []
+	for i, r in enumerate(rows):
+		takes = [('id', str(r['id'])), ('title', r['title']), ('path', r['path']), ('shown', '[%s] + %s' % (shown_condition(rows, i), TURNED)), ('up', str(rows[i - 1]['id'] if i else p['tab'])), ('down', str(rows[i + 1]['id']) if i + 1 < len(rows) else 'noop'),
+			('back', 'SetFocus(%d)' % p['tab']), ('passed', on_rows(rows[i + 1:])), ('far', r.get('far') or 'false'), ('cards', 'true')]
+		takes += [('style', r['style'])] if 'style' in r else [('search', r.get('search', 'false')), ('home', 'true'), ('autoscroll', 'false')]
+		out.append('<include content="%s">%s</include>' % (r['include'], ''.join(param(k, v) for k, v in takes)))
+	return ''.join(out)
+
+
 def slot_vars(music=False):
 	ps = pages(music)
 	"""Includes_LumenSlots.xml: what the rows' lists load, and what the hero shows (a window can't define variables)."""
@@ -981,6 +1035,10 @@ def slot_vars(music=False):
 	for name, action in SEARCHES:  # nothing to look for: no call, and the last search's cards go (without a path they'd stay)
 		out.append(variable('L_Search_' + name, (*(((LOCAL, EMPTY_DIR),) if name != 'mine' else ()),
 			('!String.IsEmpty(Window(Home).Property(lumen.query))', SEARCH_PATH % action), (None, EMPTY_DIR))))
+	out.append('\t<include name="L_SearchRows">%s</include>' % search_rows(next(p for p in ps if p['page'] == 'search')))
+	if music:
+		for r in find_rows(1310, MUSIC_FIRST) + find_rows(1320, '!' + MUSIC_FIRST):
+			out.append(variable(r['path'][5:-1], ((r['shown'], '$INFO[Window(Home).Property(lumen.find.%s)]' % r['what']), (None, EMPTY_DIR))))
 	out.append(variable('L_HomeSetup', [(at, '$INFO[Window(Home).Property(lumen.none.%s)]' % media) for media, at in NONE.items()] + [(None, '$INFO[Window(Home).Property(lumen.setup)]')]))
 	out.extend(home_rows())
 	out.extend(hero_vars(ps))

@@ -450,6 +450,7 @@ ES = {
 	'Clear search history': 'Borrar historial de búsqueda',
 	'Clear all %d recent searches?': '¿Borrar las %d búsquedas recientes?',
 	'Search movies and TV shows': 'Buscar películas y series',
+	'Search movies, TV shows and music': 'Buscar películas, series y música',
 
 	# ---- surprise.py: why a title was picked ------------------------------------------------------------------------
 	'On My List': 'En Mi lista',

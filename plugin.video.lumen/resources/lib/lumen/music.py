@@ -944,9 +944,15 @@ def press(params):
 	else:
 		row = next((r for r in rows() if r['key'] == key), None)
 		items = _read(_file(key), {}).get('items') or [] if row else []
-	if not (params.get('n') or '').isdigit() or int(params['n']) >= len(items):
+	if not (params.get('n') or '').isdigit():
 		return None
-	n, spot = int(params['n']), records.spot_of(row, params)
+	n = int(params['n'])
+	if key.startswith('find.'):  # of the search page
+		from lumen import findmusic
+		row, items, n = findmusic.pressed(key, n)
+	if n >= len(items):
+		return None
+	spot = records.spot_of(row, params)
 	return menu(items, n, spot) if do == 'menu' else act(items, n, spot)
 
 

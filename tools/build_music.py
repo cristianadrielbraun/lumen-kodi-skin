@@ -41,6 +41,7 @@ def on(style):
 	return ' | '.join('[Control.HasFocus(%d) + %s]' % (id, has(id, style)) for id in IDS)
 
 
+FOUND = {style: [r['id'] for r in home.find_rows(1310, '') + home.find_rows(1320, '') if r['style'] == style] for _, style, _ in home.FINDS}  # the search page's
 IS_TALL = '[%s]' % ' | '.join(used(style) for style in BARE)
 NAME, WHO = '$INFO[ListItem.Label]', '$INFO[%s]' % (P % 'whose')
 
@@ -156,6 +157,21 @@ CARD = 'Container(%s).ListItem.Property(%%s)' % ID
 LONG = '!String.IsEmpty(Window(Home).Property(lumen.longpress))'
 
 
+def find_row():
+	"""L_FindRow: one of what a search found in the music library (build_home.py FINDS), always in the same style."""
+	given = {k: '$PARAM[%s]' % k for k in TAKEN}
+	return ('<include name="L_FindRow"><definition><control type="group"><height>%d</height>' % (HEIGHT + PEEK) +
+		'<animation effect="fade" start="100" end="0" time="150" condition="$PARAM[passed]">Conditional</animation><visible>$PARAM[shown]</visible><include>L_RowGoes</include>' +
+		'<control type="label"><left>40</left><top>-10</top><width>1200</width><height>40</height><font>L_Header</font><textcolor>E6FFFFFF</textcolor><label>$PARAM[title]</label></control>' +
+		use('L_Music_$PARAM[style]', **given) + '</control></definition></include>')
+
+
+def find_hero():
+	"""On the search page: the cover of a card of music, and what was looked for, which the search field says only while it has the focus."""
+	return ('<include name="L_FindHero"><control type="group">%s%s' % (home.layer('search', 0), use('L_MusicCrisp', page='search')) +
+		'<control type="group">%s%s</control></control></include>' % (home.gives_way(home.SEARCH), words(40, 40, 490, 64, 'L_Menu', '"$INFO[Window(Home).Property(lumen.query_raw)]"', 'E6FFFFFF', when='!String.IsEmpty(Window(Home).Property(lumen.query_raw))')))
+
+
 def click():
 	"""L_MusicClick: OK opens an album, an artist, a list, and plays a song or a station; a long press opens a menu (lumen/music.py press())."""
 	does = '$VAR[L_Run]action=music&amp;row=$INFO[%s]&amp;n=$INFO[%s]%%s&amp;at=$INFO[Container(%s).Position]&amp;column=$INFO[Container(%s).Column]&amp;line=$INFO[Container(%s).Row])' % (CARD % 'row', CARD % 'n', ID, ID, ID)
@@ -228,13 +244,15 @@ def light():
 
 def rings():
 	"""L_MusicRings: over the rows, one for each style in use (Includes_Lumen.xml L_GlideRing)."""
-	ring = lambda style, set, **more: use('L_GlideRing', used(style), **{**dict(set=set, next='$EXP[L_Music_next]', prev='$EXP[L_Music_prev]', left=20, top=TOP - (LIFT if style in BARE else 0), shown='$EXP[L_On_%s]' % style, zoom=100, center='0,0', mid=MIDDLE[style]), **more})
+	ring = lambda style, set, when=None, **more: use('L_GlideRing', when or used(style), **{**dict(set=set, next='$EXP[L_Music_next]', prev='$EXP[L_Music_prev]', left=20, top=TOP - (LIFT if style in BARE else 0), shown='$EXP[L_On_%s]' % style, zoom=100, center='0,0', mid=MIDDLE[style]), **more})
 	return '<include name="L_MusicRings">' + ''.join((
 		ring('cover', 91, pitch=298, w=290, h=290, texture='ring_square_cover.png', zoom=105, center='155,90'),
 		ring('round', 92, pitch=296, w=280, h=280, texture='ring_face_big.png', zoom=105, center='150,90'),
 		ring('vinyl', 93, pitch=358, w=350, h=350, texture='ring_square_sleeve.png'),
 		ring('tracks', 94, pitch=768, w=760, h=350, texture='ring_landscape_tracks.png'),
 		ring('rank', 95, pitch=460, left=190, w=290, h=290, texture='ring_square_cover.png', zoom=105, center='155,90'),
+		*[ring(style, set, 'true', shown=' | '.join('Control.HasFocus(%d)' % id for id in FOUND[style]), next='$EXP[L_Find_next]', prev='$EXP[L_Find_prev]', top=TOP, zoom=105, **more) for style, set, more in (
+			('cover', 761, dict(pitch=298, w=290, h=290, texture='ring_square_cover.png', center='155,90')), ('round', 762, dict(pitch=296, w=280, h=280, texture='ring_face_big.png', center='150,90')))],
 		*[use('L_MusicRing_' + style, used(style)) for style in ('stage', 'shelf', 'twin')])) + '</include>' + (
 		'<include name="L_MusicRing_stage"><control type="group"><left>20</left><top>%d</top><visible>$EXP[L_On_stage]</visible>%s%s</control></include>' % (
 			TOP - LIFT, '<animation effect="fade" start="0" end="100" time="150" reversible="false" condition="!%s">Visible</animation>' % LITE, use('L_RingLook', w=1580, h=660, texture='ring_landscape_bill.png', border=40, zoom=100, center='0,0', mid=MIDDLE['stage']))) + (
@@ -276,10 +294,10 @@ def hero():
 	"""What is said of the card that has the focus, and its cover, when what is behind the page is only that, blurred."""
 	text = home.HERO_IDS['music']
 	return ('<include name="L_MusicHero"><control type="group"><include condition="%s">L_MusicFades</include>' % IS_TALL + '<include content="L_MusicHeroText" condition="!%s" />' % LITE +
-		'<control type="group">%s<include content="L_MusicCrisp" /></control></control></include>' % home.layer('music', 0) +
+		'<control type="group">%s%s</control></control></include>' % (home.layer('music', 0), use('L_MusicCrisp', page='music')) +
 		'<include name="L_MusicHeroText"><definition><control type="group">%s<include content="L_HeroText">%s</include></control></definition></include>' % (home.layer('music', 0), ''.join(
 			[home.param(n, '$VAR[L_Hero_music_%s]' % n) for n in ('logo', 'name', 'translated', 'meta', 'plot', 'scrolled')] + [home.param('rest', '$EXP[L_HomeRest]'), home.param('home', 'false'), home.param('ids', str(text))])) +
-		'<include name="L_MusicCrisp"><definition><control type="image">%s<include content="L_FadeTime">%s</include><aspectratio scalediffuse="false">scale</aspectratio><texture background="true" diffuse="lumen/mask_cover.png">$VAR[L_Hero_music_crisp]</texture></control></definition></include>' % (box(1490, 150, 340, 340), home.param('time', '300')))
+		'<include name="L_MusicCrisp"><definition><control type="image">%s<include content="L_FadeTime">%s</include><aspectratio scalediffuse="false">scale</aspectratio><texture background="true" diffuse="lumen/mask_cover.png">$VAR[L_Hero_$PARAM[page]_crisp]</texture></control></definition></include>' % (box(1490, 150, 340, 340), home.param('time', '300')))
 
 
 def index():
@@ -317,13 +335,14 @@ def fades():
 
 
 def expressions():
-	moved = lambda way: ' | '.join('Container(%d).%s' % (id, way) for id in IDS)
-	named_ = {**{'L_On_' + style: on(style) for style in STYLES}, 'L_MusicOnBare': ' | '.join('$EXP[L_On_%s]' % style for style in BARE), 'L_Music_next': moved('OnNext'), 'L_Music_prev': moved('OnPrevious')}
+	moved = lambda way, ids=IDS: ' | '.join('Container(%d).%s' % (id, way) for id in ids)
+	found = [id for ids in FOUND.values() for id in ids]
+	named_ = {**{'L_On_' + style: on(style) for style in STYLES}, 'L_MusicOnBare': ' | '.join('$EXP[L_On_%s]' % style for style in BARE), 'L_Music_next': moved('OnNext'), 'L_Music_prev': moved('OnPrevious'), 'L_Find_next': moved('OnNext', found), 'L_Find_prev': moved('OnPrevious', found)}
 	return '\n'.join('<expression name="%s">%s</expression>' % item for item in named_.items())
 
 
 def build():
-	parts = [expressions(), index(), page(), hero(), pill(), row(), click(), *[cards_of(style) for style in STYLES], styles.turn_includes(62, 330, CLOSED['opened']), CLOSED[62], rings(), fades()]
+	parts = [expressions(), index(), page(), hero(), find_hero(), pill(), row(), find_row(), click(), *[cards_of(style) for style in STYLES], styles.turn_includes(62, 330, CLOSED['opened']), CLOSED[62], rings(), fades()]
 	return '<?xml version="1.0" encoding="UTF-8"?>\n<!-- GENERATED by tools/build_music.py: the Music tab of Home -->\n<includes>\n%s\n</includes>\n' % '\n'.join(parts)
 
 

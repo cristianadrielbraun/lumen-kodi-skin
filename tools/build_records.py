@@ -102,7 +102,7 @@ def flights():
 			for name, moves in (('Slides', slides), ('Sizes', sizes)):
 				out.append('<include name="L_Rec%s_%s_%s"><definition>%s</definition></include>' % (name, place, style, ''.join(moves)))
 		for name in ('Slides', 'Sizes'):
-			out.append('<include name="L_Rec%s_%s"><definition>%s</definition></include>' % (name, place, ''.join(use('L_Rec%s_%s_%s' % (name, place, style), None if style == 'page' else music.used(style), side='$PARAM[side]') for style in spots())))
+			out.append('<include name="L_Rec%s_%s"><definition>%s</definition></include>' % (name, place, ''.join(use('L_Rec%s_%s_%s' % (name, place, style), None if style in ('page', *music.FOUND) else music.used(style), side='$PARAM[side]') for style in spots())))
 	return ''.join(out)
 
 

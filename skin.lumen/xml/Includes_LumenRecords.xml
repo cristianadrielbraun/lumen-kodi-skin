@@ -3039,10 +3039,10 @@
 	</include>
 	<include name="L_RecSlides_side">
 		<definition>
-			<include content="L_RecSlides_side_cover" condition="String.Contains(Skin.String(lumen_music_styles),cover)">
+			<include content="L_RecSlides_side_cover">
 				<param name="side" value="$PARAM[side]"/>
 			</include>
-			<include content="L_RecSlides_side_round" condition="String.Contains(Skin.String(lumen_music_styles),round)">
+			<include content="L_RecSlides_side_round">
 				<param name="side" value="$PARAM[side]"/>
 			</include>
 			<include content="L_RecSlides_side_vinyl" condition="String.Contains(Skin.String(lumen_music_styles),vinyl)">
@@ -3070,10 +3070,10 @@
 	</include>
 	<include name="L_RecSizes_side">
 		<definition>
-			<include content="L_RecSizes_side_cover" condition="String.Contains(Skin.String(lumen_music_styles),cover)">
+			<include content="L_RecSizes_side_cover">
 				<param name="side" value="$PARAM[side]"/>
 			</include>
-			<include content="L_RecSizes_side_round" condition="String.Contains(Skin.String(lumen_music_styles),round)">
+			<include content="L_RecSizes_side_round">
 				<param name="side" value="$PARAM[side]"/>
 			</include>
 			<include content="L_RecSizes_side_vinyl" condition="String.Contains(Skin.String(lumen_music_styles),vinyl)">
@@ -3625,10 +3625,10 @@
 	</include>
 	<include name="L_RecSlides_below">
 		<definition>
-			<include content="L_RecSlides_below_cover" condition="String.Contains(Skin.String(lumen_music_styles),cover)">
+			<include content="L_RecSlides_below_cover">
 				<param name="side" value="$PARAM[side]"/>
 			</include>
-			<include content="L_RecSlides_below_round" condition="String.Contains(Skin.String(lumen_music_styles),round)">
+			<include content="L_RecSlides_below_round">
 				<param name="side" value="$PARAM[side]"/>
 			</include>
 			<include content="L_RecSlides_below_vinyl" condition="String.Contains(Skin.String(lumen_music_styles),vinyl)">
@@ -3656,10 +3656,10 @@
 	</include>
 	<include name="L_RecSizes_below">
 		<definition>
-			<include content="L_RecSizes_below_cover" condition="String.Contains(Skin.String(lumen_music_styles),cover)">
+			<include content="L_RecSizes_below_cover">
 				<param name="side" value="$PARAM[side]"/>
 			</include>
-			<include content="L_RecSizes_below_round" condition="String.Contains(Skin.String(lumen_music_styles),round)">
+			<include content="L_RecSizes_below_round">
 				<param name="side" value="$PARAM[side]"/>
 			</include>
 			<include content="L_RecSizes_below_vinyl" condition="String.Contains(Skin.String(lumen_music_styles),vinyl)">
@@ -4211,10 +4211,10 @@
 	</include>
 	<include name="L_RecSlides_round">
 		<definition>
-			<include content="L_RecSlides_round_cover" condition="String.Contains(Skin.String(lumen_music_styles),cover)">
+			<include content="L_RecSlides_round_cover">
 				<param name="side" value="$PARAM[side]"/>
 			</include>
-			<include content="L_RecSlides_round_round" condition="String.Contains(Skin.String(lumen_music_styles),round)">
+			<include content="L_RecSlides_round_round">
 				<param name="side" value="$PARAM[side]"/>
 			</include>
 			<include content="L_RecSlides_round_vinyl" condition="String.Contains(Skin.String(lumen_music_styles),vinyl)">
@@ -4242,10 +4242,10 @@
 	</include>
 	<include name="L_RecSizes_round">
 		<definition>
-			<include content="L_RecSizes_round_cover" condition="String.Contains(Skin.String(lumen_music_styles),cover)">
+			<include content="L_RecSizes_round_cover">
 				<param name="side" value="$PARAM[side]"/>
 			</include>
-			<include content="L_RecSizes_round_round" condition="String.Contains(Skin.String(lumen_music_styles),round)">
+			<include content="L_RecSizes_round_round">
 				<param name="side" value="$PARAM[side]"/>
 			</include>
 			<include content="L_RecSizes_round_vinyl" condition="String.Contains(Skin.String(lumen_music_styles),vinyl)">

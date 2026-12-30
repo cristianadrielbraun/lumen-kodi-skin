@@ -156,7 +156,7 @@ def timers():
 	           E('stop', stop),
 	           E('onstop', 'Dialog.Close(videoosd)'),
 	           E('onstop', 'Dialog.Close(musicosd)')),
-	         *focus_timers(), *turn_timer(), *peek_timer(), *searched_timer(), *picks_timer(), *let_go_timers(), *warm_timer(), *curtain_timer(), *stopping_timer(), *splash_timer(), *who_timer(), *home_timer(), *opens_timer(), *leaves_timer(), *press_timer(), *works_timer(), *playing_timer())
+	         *focus_timers(), *turn_timer(), *peek_timer(), *searched_timer(), *from_music_timers(), *picks_timer(), *let_go_timers(), *warm_timer(), *curtain_timer(), *stopping_timer(), *splash_timer(), *who_timer(), *home_timer(), *opens_timer(), *leaves_timer(), *press_timer(), *works_timer(), *playing_timer())
 
 
 def focus_timers():
@@ -230,7 +230,20 @@ def searched_timer():
 	        E('timer', E('name', 'lumen_searched'), E('description', 'Forgets the last search a second after its page was left'),
 	          E('start', '!String.IsEmpty(%s) + !%s' % (asked, there), reset='true'),
 	          E('stop', 'Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_searched),1) | %s' % there),
-	          *[E('onstop', 'ClearProperty(lumen.%s,home)' % what, condition='!' + there) for what in ('query', 'query_raw')])]
+	          *[E('onstop', 'ClearProperty(lumen.%s,home)' % what, condition='!' + there) for what in ('query', 'query_raw', 'found.movie', 'found.tv', *('find.' + row for row in ('artists', 'albums', 'songs', 'sets')))])]
+
+
+def from_music_timers():
+	"""The search field is at the other end of the top bar from the Music tab, and each tab on the way opens its page. So it is the page where you were for a while that
+	counts (plugin.video.lumen lumen/findmusic.py): Music, two seconds; another one after it, eight."""
+	page = 'String.IsEqual(Window(Home).Property(lumen.page),%s)'
+	other = '[%s] + !Control.HasFocus(9001)' % ' | '.join(page % p for p in ('movies', 'tv', 'library', 'surprise'))
+	past = lambda name, secs: 'Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(%s),%d)' % (name, secs)
+	return [Comment('Which page a search begins from: Music, or another'),
+	        E('timer', E('name', 'lumen_in_music'), E('description', 'The Music tab is the page you were on last'), E('start', '!String.IsEqual(Window(Home).Property(lumen.find.from),music) + ' + page % 'music', reset='true'), E('stop', '!%s | %s' % (page % 'music', past('lumen_in_music', 2))),
+	          E('onstop', 'SetProperty(lumen.find.from,music,home)', condition=past('lumen_in_music', 2))),
+	        E('timer', E('name', 'lumen_off_music'), E('description', 'Another page is'), E('start', '!String.IsEmpty(Window(Home).Property(lumen.find.from)) + ' + other, reset='true'), E('stop', '![%s] | %s' % (other, past('lumen_off_music', 8))),
+	          E('onstop', 'ClearProperty(lumen.find.from,home)', condition=past('lumen_off_music', 8)))]
 
 
 def picks_timer():

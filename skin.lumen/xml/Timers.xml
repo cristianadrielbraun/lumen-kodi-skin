@@ -110,6 +110,27 @@
 		<stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_searched),1) | String.IsEqual(Window(Home).Property(lumen.page),search)</stop>
 		<onstop condition="!String.IsEqual(Window(Home).Property(lumen.page),search)">ClearProperty(lumen.query,home)</onstop>
 		<onstop condition="!String.IsEqual(Window(Home).Property(lumen.page),search)">ClearProperty(lumen.query_raw,home)</onstop>
+		<onstop condition="!String.IsEqual(Window(Home).Property(lumen.page),search)">ClearProperty(lumen.found.movie,home)</onstop>
+		<onstop condition="!String.IsEqual(Window(Home).Property(lumen.page),search)">ClearProperty(lumen.found.tv,home)</onstop>
+		<onstop condition="!String.IsEqual(Window(Home).Property(lumen.page),search)">ClearProperty(lumen.find.artists,home)</onstop>
+		<onstop condition="!String.IsEqual(Window(Home).Property(lumen.page),search)">ClearProperty(lumen.find.albums,home)</onstop>
+		<onstop condition="!String.IsEqual(Window(Home).Property(lumen.page),search)">ClearProperty(lumen.find.songs,home)</onstop>
+		<onstop condition="!String.IsEqual(Window(Home).Property(lumen.page),search)">ClearProperty(lumen.find.sets,home)</onstop>
+	</timer>
+	<!-- Which page a search begins from: Music, or another -->
+	<timer>
+		<name>lumen_in_music</name>
+		<description>The Music tab is the page you were on last</description>
+		<start reset="true">!String.IsEqual(Window(Home).Property(lumen.find.from),music) + String.IsEqual(Window(Home).Property(lumen.page),music)</start>
+		<stop>!String.IsEqual(Window(Home).Property(lumen.page),music) | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_in_music),2)</stop>
+		<onstop condition="Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_in_music),2)">SetProperty(lumen.find.from,music,home)</onstop>
+	</timer>
+	<timer>
+		<name>lumen_off_music</name>
+		<description>Another page is</description>
+		<start reset="true">!String.IsEmpty(Window(Home).Property(lumen.find.from)) + [String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),library) | String.IsEqual(Window(Home).Property(lumen.page),surprise)] + !Control.HasFocus(9001)</start>
+		<stop>![[String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),library) | String.IsEqual(Window(Home).Property(lumen.page),surprise)] + !Control.HasFocus(9001)] | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_off_music),8)</stop>
+		<onstop condition="Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_off_music),8)">ClearProperty(lumen.find.from,home)</onstop>
 	</timer>
 	<!-- The picks of Surprise's other tab -->
 	<timer>

@@ -169,6 +169,8 @@ def tmdb(path, query):
 	if p[0] == 'person':
 		return _person(p[1])
 	if p[0] == 'search':
+		if (query.get('query') or '').startswith(('zz', 'only shows') if p[1] == 'movie' else 'zz'):  # nothing, or shows only
+			return dict(_page(1, p[1], page), results=[], total_results=0, total_pages=1)
 		return _page(sum(map(ord, query.get('query') or '')), p[1], page)
 	if p[0] == 'discover':
 		return _page(int(re.sub(r'\D', '', query.get('with_genres') or '7') or 7) % 400, p[1], page)
