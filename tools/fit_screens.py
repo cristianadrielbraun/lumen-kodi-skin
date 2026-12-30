@@ -41,9 +41,24 @@ PLACES = 20  # of the ring in a row, on the widest one (people, 176 apart)
 SIZES = {'left': 'width', 'top': 'height'}
 
 
+def whole_picture(name, x, y):
+	"""Z_full_<left>_<top>_<width>_<height>: a 16:9 picture that covers a backdrop's place (backdrop()) is so much larger on this canvas, in percent, about Z_x..., Z_y...; Z_part...: the other way
+	round. build_info_moves.py whole_there() writes them itself."""
+	kind, *place = re.fullmatch(r'Z_([a-z]+)_(\d+)_(-?\d+)_(\d+)_(\d+)', name).groups()
+	left, top, w, h = map(float, place)
+	wide, high = w + (x if left else 2 * x), h + (y if not top and h == H else 0)
+	times = max(wide / w, high / h)
+	if kind in 'xy':
+		middle, now = (left + w / 2, (left or -x) + wide / 2) if kind == 'x' else (top + h / 2, top + high / 2)
+		return (now - times * middle) / (1 - times) if times > 1 else middle
+	return 100 * times if kind == 'full' else 100 / times
+
+
 def value(name, shape):
 	"""What a constant is on a canvas."""
 	x, y = (shape[0] - W) / 2, shape[1] - H
+	if name.startswith('Z_'):
+		return '%g' % (round(whole_picture(name, x, y), 3) + 0)
 	kind, whole, n = re.fullmatch(r'S_([a-z]+)(?:(\d+)n)?(-?[\d.]+)', name).groups()
 	if whole:  # as many more rows as there is room for
 		return '%g' % (float(n) + y // int(whole) * int(whole))
@@ -95,7 +110,7 @@ def fit(node, text, x, y, at, edits):
 	for k in node.kids:
 		if k.tag in ('include', 'definition', 'controls', 'window', 'includes'):
 			fit(k, text, x, y, 'sheet' if k.attrs.get('name') in SHEETS else 'bottom' if k.attrs.get('name') == 'L_ChannelNumber' else at, edits)
-		if k.tag != 'control':
+		if k.tag != 'control' or any(e.attrs.get(a, '').startswith('Z_full') for m in k.kids if m.tag == 'animation' for e in m.kids for a in ('start', 'end')):  # it grows to its size there
 			continue
 		left, top, w, h = (k.number(tag, text) for tag in ('left', 'top', 'width', 'height'))
 		X = None if x is None or left is None else x + left
@@ -360,7 +375,7 @@ def work(off=False):
 				text = text.replace('<includes>', '<includes>\n\t%s\n\t%s\n\t%s' % (START, '\n\t'.join(lines), END), 1)
 		elif not off and name not in NOT:
 			text = fitted(name, text)
-			names.update(re.findall(r'S_[a-z]+(?:\d+n)?-?[\d.]+', text))
+			names.update(re.findall(r'S_[a-z]+(?:\d+n)?-?[\d.]+|Z_[a-z]+(?:_-?\d+){4}', text))
 		if text != was:
 			open(path, 'w', encoding='utf-8').write(text)
 			changed += 1

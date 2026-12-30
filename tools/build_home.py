@@ -554,7 +554,7 @@ def build():
 	w('\t\t<include>L_ShadedPage</include>')
 	w('\t\t<!-- The hero: the title in focus (hero_vars, in Includes_LumenSlots.xml): its backdrop -->')
 	w('\t\t' + inc('L_ElseArt') + inc('L_PageArt') + inc('L_ListArtBack') + wall_inc('L_WallPictureBack'))
-	w('\t\t<control type="group">%s%s<include content="L_Backdrop">%s</include></control>' % (inc('L_HomePictureBack'), bare('L_BareFades') + with_music('L_MusicBareFades'), param('art', '$VAR[L_Hero_fanart]')))
+	w('\t\t<control type="group">%s%s<include content="L_Backdrop">%s</include></control>' % (inc('L_HomePictureBack'), bare('L_BareFades') + with_music('L_MusicBareFades'), param('art', '$VAR[L_Hero_fanart]')) + inc('L_HomeShrinks'))
 	w('\t\t<control type="image"><width>1920</width><height>1080</height><texture colordiffuse="99000000">lumen/white.png</texture><visible>%s</visible>%s</control>' % (escape(PAGE % 'search'), inc('L_TabFades')))
 	w('\t\t</control>')
 	w('\t\t' + inc('L_SunkUnder'))

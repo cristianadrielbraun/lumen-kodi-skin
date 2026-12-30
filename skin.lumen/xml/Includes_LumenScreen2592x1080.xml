@@ -107,4 +107,16 @@
 	<constant name="S_wide1920">2592</constant>
 	<constant name="S_x0">336</constant>
 	<constant name="S_y0">0</constant>
+	<constant name="Z_full_0_0_1920_1080">135</constant>
+	<constant name="Z_full_480_0_1440_810">123.333</constant>
+	<constant name="Z_full_920_130_1000_563">133.6</constant>
+	<constant name="Z_part_0_0_1920_1080">74.074</constant>
+	<constant name="Z_part_480_0_1440_810">81.081</constant>
+	<constant name="Z_part_920_130_1000_563">74.85</constant>
+	<constant name="Z_x_0_0_1920_1080">960</constant>
+	<constant name="Z_x_480_0_1440_810">480</constant>
+	<constant name="Z_x_920_130_1000_563">920</constant>
+	<constant name="Z_y_0_0_1920_1080">540</constant>
+	<constant name="Z_y_480_0_1440_810">405</constant>
+	<constant name="Z_y_920_130_1000_563">411.5</constant>
 </includes>

@@ -1054,6 +1054,12 @@
 					<label2>$VAR[LumenSetting877]</label2>
 					<enable>String.IsEqual(Skin.String(lumen_click),play) | String.IsEqual(Skin.String(lumen_longpress),play)</enable>
 				</control>
+				<control type="button" id="902">
+					<label>$LOCALIZE[31381]</label>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
+					<onclick>Skin.SetString(lumen_continue_page,$VAR[LumenNext902])</onclick>
+					<label2>$VAR[LumenSetting902]</label2>
+				</control>
 				<control type="radiobutton" id="878">
 					<label>$LOCALIZE[31891]</label>
 					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /><param name="switch" value="$VAR[L_SwitchFar]" /></include>
@@ -2299,6 +2305,14 @@
 		<value condition="[String.IsEqual(Skin.String(lumen_show_play),next) | String.IsEmpty(Skin.String(lumen_show_play))]">page</value>
 		<value condition="String.IsEqual(Skin.String(lumen_show_play),page)">next</value>
 	</variable>
+	<variable name="LumenSetting902">
+		<value condition="[String.IsEqual(Skin.String(lumen_continue_page),show) | String.IsEmpty(Skin.String(lumen_continue_page))]">$LOCALIZE[31879]</value>
+		<value condition="String.IsEqual(Skin.String(lumen_continue_page),episode)">$LOCALIZE[31383]</value>
+	</variable>
+	<variable name="LumenNext902">
+		<value condition="[String.IsEqual(Skin.String(lumen_continue_page),show) | String.IsEmpty(Skin.String(lumen_continue_page))]">episode</value>
+		<value condition="String.IsEqual(Skin.String(lumen_continue_page),episode)">show</value>
+	</variable>
 	<variable name="LumenSetting863">
 		<value condition="String.IsEqual(Skin.String(lumen_meta_lang),en)">English</value>
 		<value condition="String.IsEqual(Skin.String(lumen_meta_lang),es-MX)">Español (Latinoamérica)</value>
@@ -2662,6 +2676,7 @@
 		<value condition="Control.HasFocus(875)">$LOCALIZE[31870]</value>
 		<value condition="Control.HasFocus(876)">$LOCALIZE[31872]</value>
 		<value condition="Control.HasFocus(877)">$LOCALIZE[31877]</value>
+		<value condition="Control.HasFocus(902)">$LOCALIZE[31382]</value>
 		<value condition="Control.HasFocus(878)">$LOCALIZE[31892]</value>
 		<value condition="Control.HasFocus(892)">$LOCALIZE[31300]</value>
 		<value condition="Control.HasFocus(863)">$LOCALIZE[31743]</value>

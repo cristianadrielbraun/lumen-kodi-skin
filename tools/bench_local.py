@@ -107,6 +107,8 @@ def lumen_data(profile, pics):
 			it['resume'] = [6300 * (10 + 9 * i) // 100, 6300]
 			if page == 'tv':
 				it.update(mediatype='episode', season=2, episode=i + 1, episode_title='Episode name %d' % i, label2='S2 · E%d  Episode name %d' % (i + 1, i), folder=False)
+				if i != 3:  # its own picture, on its card; one has none
+					it['still'] = fake_tmdb._episode(str(902000 + i), 2, i + 1)['still_path']
 				if i % 2:
 					del it['resume']  # the next one of a show
 			items.append(it)

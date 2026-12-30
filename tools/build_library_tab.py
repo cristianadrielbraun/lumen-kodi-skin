@@ -648,7 +648,7 @@ def library_columns(lined=False):
 GAP, FIRST_Y, FIRST_H, SLOTS_ = 24, 150, 430, 8
 CONTINUE_W = 900
 SLOT, TOP_ONE, NEW_ONE = 1511, 1501, 1502  # the first of the tiles below; Continue, Your library
-GOES = 'lumen.over.goes'  # Continue was chosen and its page opens (build_info_moves.py over_to_page()): the other tiles go already
+GOES = 'lumen.over.goes'  # Continue was chosen and its page opens (build_info_moves.py over_to_page()): the other tiles go already. An episode's page (1155), a dialog over this one, clears it: they stay away for as long as it is there
 GO, TILE_N = HAS % 'lumen.over.go', PROP % 'lumen.over.n'
 # what OK does on each kind of tile
 DOES = {**{kind: 'mine_go&to=' + kind for kind in ('movies', 'tv', 'unwatched', 'sets', 'downloading', 'downloads', 'missing', 'manage')}, 'space': 'space'}
@@ -884,7 +884,7 @@ def overview():
 		others = [(trip.from_which(other, ns if other == 'new' or some is None else [n for n in ns if n in some], sys.modules[__name__]), there) for there, who in places_of.items() for other, ns in who
 		          if other != tile and (other == 'new' or some is None or set(ns) & set(some))]
 		by = tile and '%d,%d' % trip.aside(place, (40, FIRST_Y, CONTINUE_W, FIRST_H))
-		return [*trip.away(place, others), *([use_if('!' + LITE, 'L_OverItself', tile=tile), use_if('!' + LITE, 'L_OverAside', by=by, gone='!String.IsEmpty(%s)' % (PROP % GOES), ms=240), use_if('!' + LITE, 'L_OverBeside', by=by)] if tile and not (tile == 'new' and place[0] == 40) else
+		return [*trip.away(place, others), *([use_if('!' + LITE, 'L_OverItself', tile=tile), use_if('!' + LITE, 'L_OverAside', by=by, gone='[!String.IsEmpty(%s) | Window.IsActive(1155)]' % (PROP % GOES), ms=240), use_if('!' + LITE, 'L_OverBeside', by=by)] if tile and not (tile == 'new' and place[0] == 40) else
 		        [use_if('!' + LITE, 'L_OverItself', tile=tile)] if tile else [])]
 
 	# Continue: a list of one card, which opens as any other does

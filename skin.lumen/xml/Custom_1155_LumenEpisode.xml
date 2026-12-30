@@ -18,6 +18,7 @@ the person page, Custom_1157).
 	<!-- back from a person's page (lumen/nav.py): on their card at once when the cast is still there, else once it is (Timers.xml) -->
 	<onload condition="String.IsEqual(Window(Home).Property(lumen.nav.focus),1192) + String.IsEqual(Container(1192).ListItemAbsolute(0).Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1192).ListItemAbsolute(0).Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1192).ListItemAbsolute(0).Property(episode),Window(Home).Property(lumen.ep.number)) + Integer.IsGreater(Container(1192).NumItems,Window(Home).Property(lumen.nav.pos))">SetFocus(1192,$INFO[Window(Home).Property(lumen.nav.pos)],absolute)</onload>
 	<onload>ClearProperty(lumen.trip.ep,home)</onload>  <!-- to a person's page and back: tools/build_info_moves.py -->
+	<onload condition="!String.IsEmpty(Window(Home).Property(lumen.over.goes))">ClearProperty(lumen.over.goes,home)</onload>  <!-- from the Overview's tile: tools/build_library_tab.py GOES -->
 	<onunload>ClearProperty(lumen.working,home)</onunload>
 	<onunload>Skin.TimerStart(lumen_let_go)</onunload>  <!-- an OK still held is not meant for the card under this -->
 	<include condition="!Skin.HasSetting(lumen_lite)">L_EpOpens</include>
@@ -26,6 +27,7 @@ the person page, Custom_1157).
 		<include content="L_Covered"><param name="by" value="$EXP[L_OverEpisode]" /></include>
 		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_EpBase</include><include>L_ShadedPage</include></control>
 		<include condition="!Skin.HasSetting(lumen_lite)">L_PersonArt</include>
+		<include condition="!Skin.HasSetting(lumen_lite)">L_EpTile</include>  <!-- from the Overview's tile Continue: its picture -->
 		<control type="group">
 			<include condition="!Skin.HasSetting(lumen_lite)">L_EpArt</include>
 			<include content="L_InfoBackdrop"><param name="art" value="$VAR[LumenEpisodePicture]" /></include>
@@ -33,6 +35,7 @@ the person page, Custom_1157).
 
 		<include condition="!Skin.HasSetting(lumen_lite)">L_EpArtEdge</include>  <!-- from Home -->
 		<include condition="!Skin.HasSetting(lumen_lite)">L_EpGrows</include>  <!-- from the show's page: the still of the episode's card -->
+		<include condition="!Skin.HasSetting(lumen_lite)">L_EpTileLeft</include>
 		<control type="group">
 			<left>40</left>
 			<include condition="!Skin.HasSetting(lumen_lite)">L_EpTop</include>
@@ -506,7 +509,7 @@ the person page, Custom_1157).
 			<content target="videos">$VAR[L_Call]action=episode_cast&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)]$INFO[Window(Home).Property(lumen.ep.rev),&amp;rev=,]$INFO[Window(Home).Property(lumen.dl.rev),&amp;dlrev=,]</content>
 		</control>
 		<control type="button" id="1187"><width>1</width><height>1</height><texturefocus /><texturenofocus /><include condition="!Skin.HasSetting(lumen_lite)">L_EpLeaves</include></control>  <!-- no looks: it keeps what is on this page for a person's, and opens theirs -->
-		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_EpCastRing</include><include content="L_GlidePeople"><param name="set" value="1192" /><param name="next" value="Container(1192).OnNext | Container(1187).OnNext" /><param name="prev" value="Container(1192).OnPrevious | Container(1187).OnPrevious" /><param name="shown" value="[Control.HasFocus(1192) | Control.HasFocus(1187)] + String.IsEqual(Container(1192).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1192).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1192).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))" /></include></control>
+		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_EpCastRing</include><include condition="!Skin.HasSetting(lumen_lite)">L_EpLower</include><include content="L_GlidePeople"><param name="set" value="1192" /><param name="next" value="Container(1192).OnNext | Container(1187).OnNext" /><param name="prev" value="Container(1192).OnPrevious | Container(1187).OnPrevious" /><param name="shown" value="[Control.HasFocus(1192) | Control.HasFocus(1187)] + String.IsEqual(Container(1192).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1192).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1192).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))" /></include></control>
 		<include condition="!Skin.HasSetting(lumen_lite)">L_EpTrip</include>
 		</control>
 	</controls>

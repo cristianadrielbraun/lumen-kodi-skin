@@ -152,6 +152,9 @@ STRINGS = {
     'Play on a show': 31876,
     "When a click or a long press is set to Play, what it does on a show. Next episode: the one its page's Play offers (where you left off, or the first). Show page: its page instead.": 31877,
     'Next episode': 31878, 'Show page': 31879,
+    'Shows in Continue Watching': 31381,
+    "When a click or a long press is set to Info page, what a show in Continue Watching opens. Show page: the show's, on the episode you're at. Episode page: that episode's own, with Go to show for the rest. Movies open their page either way.": 31382,
+    'Episode page': 31383,
     'MDBList usage': 31851,
     "Calls to MDBList today: your account's daily allowance is shared by every app that uses it (1,000 on the free plan). Lumen keeps the last ones for what you watch. OK checks again now.": 31852,
     'TMDb key': 31961,
@@ -367,6 +370,8 @@ TABS = [
   (877, 'cycle', 'Play on a show', "When a click or a long press is set to Play, what it does on a show. Next episode: the one its page's Play offers (where you left off, or the first). Show page: its page instead.",
      dict(name='lumen_show_play', values=['next', 'page'], default='next', fmt=lambda v: loc({'next': 'Next episode', 'page': 'Show page'}[v]),
           enable='String.IsEqual(Skin.String(lumen_click),play) | String.IsEqual(Skin.String(lumen_longpress),play)')),
+  (902, 'cycle', 'Shows in Continue Watching', "When a click or a long press is set to Info page, what a show in Continue Watching opens. Show page: the show's, on the episode you're at. Episode page: that episode's own, with Go to show for the rest. Movies open their page either way.",
+     dict(name='lumen_continue_page', values=['show', 'episode'], default='show', fmt=lambda v: loc({'show': 'Show page', 'episode': 'Episode page'}[v]))),
   # plugin.video.lumen lumen/spoilers.py: show.py's episode list, movie.py's episode page, upnext.py's card, downloads.py's list
   (878, 'toggle', 'Hide episode spoilers', "Episodes you haven't watched yet show a blurred picture and no description: on a show's page, on the episode's page, on the Up Next card and in Downloads. In Continue Watching their pictures are blurred. Show anyway, on the episode's page, shows them that one time. Watched episodes look as usual.",
      dict(name='lumen_spoilers', also=PLUGIN % 'publish')),

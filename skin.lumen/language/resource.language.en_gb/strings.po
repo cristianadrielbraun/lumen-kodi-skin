@@ -2823,3 +2823,18 @@ msgstr ""
 msgctxt "#31374"
 msgid "Clear searches"
 msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31381"
+msgid "Shows in Continue Watching"
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31382"
+msgid "When a click or a long press is set to Info page, what a show in Continue Watching opens. Show page: the show's, on the episode you're at. Episode page: that episode's own, with Go to show for the rest. Movies open their page either way."
+msgstr ""
+
+#: /xml/SkinSettings.xml
+msgctxt "#31383"
+msgid "Episode page"
+msgstr ""

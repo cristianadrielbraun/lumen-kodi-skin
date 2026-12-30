@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.88.0" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.89.0" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 		<import addon="plugin.video.lumen" version="0.68.0"/>
@@ -32,7 +32,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.88.0: Music has a page for everything. The last card of a row of albums, artists or playlists is See all: all of them on a wall, from A to Z, the newest, the last added or the most played first, with letters at the right to get around, or in one row if you like that better (Settings, Home, Rows, See all). What plays is at the top right of the pages of music now: OK opens the player, holding OK its controls. And holding OK on a cover or a song opens a menu beside it: the cover stays lit and the rest goes dark. Add to a playlist is in the same menu, and Back returns.</news>
+		<news>0.89.0: A show in Continue Watching can open the page of the episode you're at. Lumen settings, General, Basics has a new choice for it, Shows in Continue Watching: Show page, as until now, or Episode page, with Go to show for the rest. The way there is new too, also for Episode info in the menu: the card's picture grows until it is the page's background, and Back shrinks it into the card again. On screens wider than 16:9, an episode's picture on its show's page now starts and ends as large as its card.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>

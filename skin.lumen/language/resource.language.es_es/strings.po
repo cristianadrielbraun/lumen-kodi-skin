@@ -2796,3 +2796,18 @@ msgstr "Búsquedas recientes"
 msgctxt "#31374"
 msgid "Clear searches"
 msgstr "Borrar búsquedas"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31381"
+msgid "Shows in Continue Watching"
+msgstr "Series en Seguir viendo"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31382"
+msgid "When a click or a long press is set to Info page, what a show in Continue Watching opens. Show page: the show's, on the episode you're at. Episode page: that episode's own, with Go to show for the rest. Movies open their page either way."
+msgstr "Cuando elegir o mantener pulsado está en Página de información, qué abre una serie en Seguir viendo. Página de la serie: la de la serie, en el episodio por el que vas. Página del episodio: la de ese episodio, con Ir a la serie para lo demás. Las películas abren su página en ambos casos."
+
+#: /xml/SkinSettings.xml
+msgctxt "#31383"
+msgid "Episode page"
+msgstr "Página del episodio"
