@@ -19,6 +19,7 @@
 			<height>1</height>
 			<texturefocus />
 			<texturenofocus />
+			<onfocus condition="!Control.IsVisible(1743)">ClearProperty(lumen.dip,home)</onfocus>
 			<onfocus condition="!Control.IsVisible(1743)">Dialog.Close(1174)</onfocus>
 		</control>
 		<control type="button" id="1743">

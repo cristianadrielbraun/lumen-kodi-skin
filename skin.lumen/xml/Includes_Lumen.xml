@@ -141,15 +141,18 @@
 	     (Timers.xml lumen_press), as OK may have opened a menu, or nothing.
 	     It has to start at once. An animation shows nothing yet in the first picture, and counts from the picture before it, by an unknown part of its time.
 	     So the first picture has the card where the dip is after one picture, and the rest is an animation of its own that begins with the second, where the dip is
-	     by then: L_PressDrawn, as in a dialog's first picture its button can still be seen by those who ask. L_Press is the first of a list's onclicks; $PARAM[when]: when they do something. $PARAM[mid]: the card's middle, in
+	     by then: lumen.dip is there for the first picture, and Custom_1174 takes it away after it. A property, and not the dialog's button (L_PressDrawn, for buttons):
+	     a card asks the window on top, so it found that button for as long as the dialog was open, stood still, and dipped after its ring had. L_Press is the first of a list's onclicks; $PARAM[when]: when they do something. $PARAM[mid]: the card's middle, in
 	     the group that has the animation -->
 	<expression name="L_IsPressed">[!String.IsEmpty(Window(Home).Property(lumen.press)) + !String.StartsWith(Window(Home).Property(lumen.press),button)]</expression>
 	<expression name="L_PressDrawn">!Control.IsVisible(1741)</expression>
+	<expression name="L_DipDrawn">String.IsEmpty(Window(Home).Property(lumen.dip))</expression>
 	<include name="L_Press">
 		<param name="when">true</param>
 		<param name="what" />  <!-- the number of the row the card is in, as every row has a card that is the selected one; button...: no card dips -->
 		<param name="wait">true</param>  <!-- false: it has been waited for -->
 		<definition>
+			<onclick condition="[$PARAM[when]] + $PARAM[wait] + String.IsEmpty(Window(Home).Property(lumen.dipped))">SetProperty(lumen.dip,1,home)</onclick>
 			<onclick condition="$PARAM[when]">SetProperty(lumen.press,$PARAM[what],home)</onclick>
 			<onclick condition="[$PARAM[when]] + $PARAM[wait] + String.IsEmpty(Window(Home).Property(lumen.dipped))">ActivateWindow(1174)</onclick>
 		</definition>
@@ -159,9 +162,9 @@
 	<include name="L_Pressed">
 		<param name="when">$EXP[L_IsPressed]</param>
 		<definition>
-			<animation effect="zoom" start="97.24" end="97.24" center="$PARAM[mid]" time="1" reversible="false" condition="$PARAM[when] + !$EXP[L_PressDrawn]">Conditional</animation>
-			<animation effect="zoom" start="100" end="96.4" center="$PARAM[mid]" time="90" tween="cubic" easing="out" condition="$PARAM[when] + $EXP[L_PressDrawn]">Conditional</animation>
-			<animation type="Conditional" reversible="false" condition="$PARAM[when] + $EXP[L_PressDrawn]">
+			<animation effect="zoom" start="97.24" end="97.24" center="$PARAM[mid]" time="1" reversible="false" condition="$PARAM[when] + !$EXP[L_DipDrawn]">Conditional</animation>
+			<animation effect="zoom" start="100" end="96.4" center="$PARAM[mid]" time="90" tween="cubic" easing="out" condition="$PARAM[when] + $EXP[L_DipDrawn]">Conditional</animation>
+			<animation type="Conditional" reversible="false" condition="$PARAM[when] + $EXP[L_DipDrawn]">
 				<effect type="zoom" start="95.5" end="100" center="$PARAM[mid]" time="90" tween="cubic" easing="out" />
 				<effect type="zoom" start="100" end="97.51" center="$PARAM[mid]" time="90" tween="cubic" easing="out" />
 				<effect type="zoom" start="100" end="102.554" center="$PARAM[mid]" time="160" delay="57" tween="cubic" easing="out" />

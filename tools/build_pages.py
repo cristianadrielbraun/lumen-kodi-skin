@@ -2535,15 +2535,16 @@ def card_key_loads(means, action, when, others):
 	        E('onload', 'ClearProperty(lumen.longpress,home)'))
 
 
-def holds(id, ms, lite):
+def holds(id, ms, lite, *drawn):
 	"""An empty dialog that closes by itself: how long that takes is how long the click that opened it waits. One for each wait: a condition on a property that the same click
 	has just set would still get the answer from before it. With no time it closes as it opens, and is gone after a single picture: Kodi leaves the closing animation out for a
 	window it hasn't drawn yet. So the others only close once they have been: button 1 gets the focus and hides because of it, and Kodi, which looks for that right after it has
-	gone through the window, puts the focus on the default control, 2, which closes the window. On opening 2 has the focus for a moment too, but 1 can be seen then."""
+	gone through the window, puts the focus on the default control, 2, which closes the window. On opening 2 has the focus for a moment too, but 1 can be seen then.
+	drawn: what is done after the first picture."""
 	wait = lambda ms, when=None: E('animation', 'WindowClose', effect='fade', start='100', end='100', time=str(ms), condition=when)
 	button = lambda n, *more: E('control', E('width', '1'), E('height', '1'), E('texturefocus'), E('texturenofocus'), *more, type='button', id=str(n))
 	return E('window', E('defaultcontrol', '1742', always='true'), E('onload', 'SetFocus(1741)'), wait(ms, '!' + LITE), wait(lite, LITE), E('controls',
-		button(1741, E('visible', '!Control.HasFocus(1741)')), button(1742, E('onfocus', 'Dialog.Close(%d)' % id, condition='!Control.IsVisible(1743)')),
+		button(1741, E('visible', '!Control.HasFocus(1741)')), button(1742, *(E('onfocus', do, condition='!Control.IsVisible(1743)') for do in (*drawn, 'Dialog.Close(%d)' % id))),
 		button(1743, E('visible', '!Control.HasFocus(1741)'))), type='dialog', id=str(id))
 
 
@@ -2556,7 +2557,7 @@ def card_down():
 	before the first of them. Anything but a card gets its OK."""
 	once = '!String.IsEqual(Window(Home).Property(lumen.held),ok)'  # as once_key
 	card = '%s + String.IsEmpty(Window(Home).Property(lumen.curtain)) + %s' % (once, CARD)
-	return key_window(1173, E('onload', 'SetProperty(lumen.press,$INFO[System.CurrentControlID],home)', condition=card), E('onload', 'ActivateWindow(1174)', condition=card),
+	return key_window(1173, E('onload', 'SetProperty(lumen.dip,1,home)', condition=card), E('onload', 'SetProperty(lumen.press,$INFO[System.CurrentControlID],home)', condition=card), E('onload', 'ActivateWindow(1174)', condition=card),
 	                  E('onload', 'ActivateWindow(1176)', condition=card), E('onload', 'Action(Select)', condition='%s + ![%s]' % (once, card)))
 
 
@@ -2640,7 +2641,7 @@ if __name__ == '__main__':
 			('Custom_1176_LumenOKAsked.xml', card_asked, 'the card is up again: what was the press'),
 			('Custom_1177_LumenOKWaits.xml', card_waits, 'until OK is let go or long'),
 			('Custom_1178_LumenOKDoes.xml', card_does, "the card's click, or its long press"),
-			*(('Custom_%d_LumenHold%s.xml' % (id, name), lambda id=id, ms=ms, lite=lite: holds(id, ms, lite), '%s: a click waits for it to close (Includes_Lumen.xml L_Press)' % what) for id, name, ms, lite, what in (
+			*(('Custom_%d_LumenHold%s.xml' % (id, name), lambda id=id, ms=ms, lite=lite: holds(id, ms, lite, *(['ClearProperty(lumen.dip,home)'] if id == 1174 else [])), '%s: a click waits for it to close (Includes_Lumen.xml L_Press)' % what) for id, name, ms, lite, what in (
 				(1174, 'Card', 225, 200, 'while a card dips and comes up'), (1175, 'Button', 235, 160, 'while a button dips and comes up'))),
 			('Custom_1162_LumenOK.xml', lambda: once_key(1162, 'ok', 'Select'), "OK, on the box: once, however long it is held"),
 			('Custom_1163_LumenHeldStop.xml', lambda: key_window(1163, E('onload', 'ActivateWindow(1164)', condition='![%s]' % held_before('lumen_to_video'))),
