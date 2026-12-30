@@ -593,7 +593,7 @@ def over_vars():
 	        titles_path('L_OverGo', TOP_ONE, PAGE, call('mine_continue', v='$INFO[%s]' % (PROP % 'lumen.over.go')))]
 
 
-RING, RING_LINE, RING_CORNER, RING_OUT, RING_TIME = 1500, 5, 48, 10, 180  # whose tiles; how thick, its corners, how far around a tile, ms
+RING, RING_LINE, RING_CORNER, RING_OUT, RING_TIME = 1500, 6, 48, 10, 180  # whose tiles; how thick (make_textures.py: ring_tile_corner.png), its corners, how far around a tile, ms
 ON_TILE = lambda *ids: '[%s]' % ' | '.join('ControlGroup(%d).HasFocus(%d)' % (RING, id) for id in ids)  # also said of the last one that had the focus
 
 
@@ -669,7 +669,7 @@ def tile_look(id, w, h):
 	on = 'Control.HasFocus(%s)' % id
 	more = lambda size: size.replace('PARAM[', 'PARAM[r') if isinstance(size, str) else size + 20  # tile()'s: another parameter
 	quick = lambda: [E('animation', kind, effect='fade', start=a, end=b, time='120', condition='!' + LITE) for kind, a, b in (('Visible', '0', '100'), ('Hidden', '100', '0'))]
-	return ([image(0, 0, w, h, 'lumen/panel.png', '14FFFFFF', '32'), image(0, 0, w, h, 'lumen/panel.png', '14FFFFFF', '32', on, *quick())],
+	return ([image(0, 0, w, h, 'lumen/over_tile.png', '14FFFFFF', '32'), image(0, 0, w, h, 'lumen/over_tile.png', '14FFFFFF', '32', on, *quick())],
 	        [use_if(LITE, 'L_OverRingStill', id=str(id), w=str(more(w)), h=str(more(h)))])
 
 

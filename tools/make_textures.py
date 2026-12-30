@@ -178,7 +178,9 @@ def ring(w, h, r, width, exact=False):
 	big = Image.new('RGBA', (w * SS, h * SS), (0, 0, 0, 0))
 	r = r if exact else corner(r)
 	rrect(ImageDraw.Draw(big), (0, 0, w * SS - 1, h * SS - 1), r * SS, outline=(255, 255, 255, 255), width=round(width * SS))
-	return big.resize((w, h), Image.BOX)
+	out = Image.new('RGBA', (w, h), (255, 255, 255, 0))  # white where it is clear too: on a screen that isn't 1080p Kodi mixes that into the line's edge, and black made it dark
+	out.putalpha(big.resize((w, h), Image.BOX).getchannel('A'))
+	return out
 
 
 def card_ring(name, w, h, r, width):
@@ -1142,11 +1144,14 @@ def generate(shape):
 	save(rounded(88, 88, 18), 'swatch.png')
 	save(ring(112, 112, around(18, 8), 4, exact=True), 'ring_swatch.png')
 	# Phase 3 (build_pages.py): the settings groups' separator, calibration markers
-	# the tiles of the Library tab's Overview (build_library_tab.py), on panel.png's outline: the ring, 9-slice, border 48, and the first one's picture
-	tiles = ring(112, 112, around(panel_r, 10), 5, exact=True)
+	# the tiles of the Library tab's Overview (build_library_tab.py), cards with a card's corners: the tile, 9-slice, border 32, its picture's mask, and the ring 10 px around it, border 48.
+	# The ring is 6 px (RING_LINE there): whole pixels at 720p, 1440p, 1620p and 4K too, so that its corners are as thick as its lines
+	save(rounded(64, 64, 32), 'over_tile.png')
+	tiles = ring(112, 112, around(32, 10), 6, exact=True)
 	save(tiles, 'ring_landscape_tile.png')
-	save(tiles.crop((0, 0, 48, 48)), 'ring_tile_corner.png')  # the ring that glides between them is put together from its corners and lines
-	save(rounded(900, 430, panel_r), 'mask_tile.png')
+	# the ring that glides between them is put together from its corners and lines. Drawn at twice its size: Kodi softens the edge of a picture it enlarges, but not that of a line
+	save(ring(224, 224, around(32, 10) * 2, 12, exact=True).crop((0, 0, 96, 96)), 'ring_tile_corner.png')
+	save(rounded(900, 430, 32), 'mask_tile.png')
 	save(empty_slot(220, 330, 16), 'slot_poster.png')
 	save(empty_slot(140, 210, 10, 5), 'slot_poster_small.png')  # drawn at about half of this
 	save(shadow(206, 309, 15, 40, 13, 255), 'over_shadow.png')

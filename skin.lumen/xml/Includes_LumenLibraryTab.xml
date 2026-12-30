@@ -998,14 +998,14 @@
 			<top>0</top>
 			<width>$PARAM[w]</width>
 			<height>$PARAM[h]</height>
-			<texture border="32" colordiffuse="14FFFFFF">lumen/panel.png</texture>
+			<texture border="32" colordiffuse="14FFFFFF">lumen/over_tile.png</texture>
 		</control>
 		<control type="image">
 			<left>0</left>
 			<top>0</top>
 			<width>$PARAM[w]</width>
 			<height>$PARAM[h]</height>
-			<texture border="32" colordiffuse="14FFFFFF">lumen/panel.png</texture>
+			<texture border="32" colordiffuse="14FFFFFF">lumen/over_tile.png</texture>
 			<visible>Control.HasFocus($PARAM[id])</visible>
 			<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite)">Visible</animation>
 			<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite)">Hidden</animation>
@@ -1435,7 +1435,7 @@
 					<control type="image">
 						<left>0</left>
 						<top>0</top>
-						<width>5</width>
+						<width>6</width>
 						<height>129</height>
 						<texture>lumen/white.png</texture>
 					</control>
@@ -1465,7 +1465,7 @@
 					<control type="image">
 						<left>0</left>
 						<top>0</top>
-						<width>5</width>
+						<width>6</width>
 						<height>129</height>
 						<texture>lumen/white.png</texture>
 					</control>
@@ -1495,7 +1495,7 @@
 					<control type="image">
 						<left>0</left>
 						<top>0</top>
-						<width>5</width>
+						<width>6</width>
 						<height>129</height>
 						<texture>lumen/white.png</texture>
 					</control>
@@ -1706,9 +1706,9 @@
 						<param name="time" value="180" />
 					</include>
 					<control type="image">
-						<left>43</left>
+						<left>42</left>
 						<top>0</top>
-						<width>5</width>
+						<width>6</width>
 						<height>129</height>
 						<texture>lumen/white.png</texture>
 					</control>
@@ -1736,9 +1736,9 @@
 						<param name="time" value="180" />
 					</include>
 					<control type="image">
-						<left>43</left>
+						<left>42</left>
 						<top>0</top>
-						<width>5</width>
+						<width>6</width>
 						<height>129</height>
 						<texture>lumen/white.png</texture>
 					</control>
@@ -1766,9 +1766,9 @@
 						<param name="time" value="180" />
 					</include>
 					<control type="image">
-						<left>43</left>
+						<left>42</left>
 						<top>0</top>
-						<width>5</width>
+						<width>6</width>
 						<height>129</height>
 						<texture>lumen/white.png</texture>
 					</control>
@@ -1882,7 +1882,7 @@
 						<left>0</left>
 						<top>0</top>
 						<width>366</width>
-						<height>5</height>
+						<height>6</height>
 						<texture>lumen/white.png</texture>
 					</control>
 				</control>
@@ -2012,7 +2012,7 @@
 						<left>0</left>
 						<top>0</top>
 						<width>366</width>
-						<height>5</height>
+						<height>6</height>
 						<texture>lumen/white.png</texture>
 					</control>
 				</control>
@@ -2142,7 +2142,7 @@
 						<left>0</left>
 						<top>0</top>
 						<width>366</width>
-						<height>5</height>
+						<height>6</height>
 						<texture>lumen/white.png</texture>
 					</control>
 				</control>
@@ -2272,7 +2272,7 @@
 						<left>0</left>
 						<top>0</top>
 						<width>366</width>
-						<height>5</height>
+						<height>6</height>
 						<texture>lumen/white.png</texture>
 					</control>
 				</control>
@@ -2402,13 +2402,13 @@
 						<left>0</left>
 						<top>0</top>
 						<width>366</width>
-						<height>5</height>
+						<height>6</height>
 						<texture>lumen/white.png</texture>
 					</control>
 				</control>
 			</control>
 			<control type="group">
-				<top>445</top>
+				<top>444</top>
 				<include content="L_GlideStep">
 					<param name="at" value="$EXP[L_OverRingY0]" />
 					<param name="by" value="0,284" />
@@ -2515,7 +2515,7 @@
 						<left>0</left>
 						<top>0</top>
 						<width>366</width>
-						<height>5</height>
+						<height>6</height>
 						<texture>lumen/white.png</texture>
 					</control>
 				</control>
@@ -2645,7 +2645,7 @@
 						<left>0</left>
 						<top>0</top>
 						<width>366</width>
-						<height>5</height>
+						<height>6</height>
 						<texture>lumen/white.png</texture>
 					</control>
 				</control>
@@ -2775,7 +2775,7 @@
 						<left>0</left>
 						<top>0</top>
 						<width>366</width>
-						<height>5</height>
+						<height>6</height>
 						<texture>lumen/white.png</texture>
 					</control>
 				</control>
@@ -2905,7 +2905,7 @@
 						<left>0</left>
 						<top>0</top>
 						<width>366</width>
-						<height>5</height>
+						<height>6</height>
 						<texture>lumen/white.png</texture>
 					</control>
 				</control>
@@ -3035,7 +3035,7 @@
 						<left>0</left>
 						<top>0</top>
 						<width>366</width>
-						<height>5</height>
+						<height>6</height>
 						<texture>lumen/white.png</texture>
 					</control>
 				</control>
@@ -3518,14 +3518,14 @@
 						<top>0</top>
 						<width>916</width>
 						<height>430</height>
-						<texture border="32" colordiffuse="14FFFFFF">lumen/panel.png</texture>
+						<texture border="32" colordiffuse="14FFFFFF">lumen/over_tile.png</texture>
 					</control>
 					<control type="image">
 						<left>0</left>
 						<top>0</top>
 						<width>916</width>
 						<height>430</height>
-						<texture border="32" colordiffuse="14FFFFFF">lumen/panel.png</texture>
+						<texture border="32" colordiffuse="14FFFFFF">lumen/over_tile.png</texture>
 						<visible>Control.HasFocus(1502)</visible>
 						<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite)">Visible</animation>
 						<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite)">Hidden</animation>
@@ -3906,14 +3906,14 @@
 						<top>0</top>
 						<width>1840</width>
 						<height>430</height>
-						<texture border="32" colordiffuse="14FFFFFF">lumen/panel.png</texture>
+						<texture border="32" colordiffuse="14FFFFFF">lumen/over_tile.png</texture>
 					</control>
 					<control type="image">
 						<left>0</left>
 						<top>0</top>
 						<width>1840</width>
 						<height>430</height>
-						<texture border="32" colordiffuse="14FFFFFF">lumen/panel.png</texture>
+						<texture border="32" colordiffuse="14FFFFFF">lumen/over_tile.png</texture>
 						<visible>Control.HasFocus(1502)</visible>
 						<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite)">Visible</animation>
 						<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite)">Hidden</animation>
