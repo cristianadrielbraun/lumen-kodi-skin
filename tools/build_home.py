@@ -753,7 +753,7 @@ def top_bar_background(bar=PLAIN):
 		out.append('\t\t\t' + image(cut, 0, gw - cut, gh, 'bar_edge.png', '2EFFFFFF', border=r))
 		out.append('\t\t</control>')
 	grey = 'FF2B2B30'
-	shrink = tab_step(NOT_SEARCH, '1,100', 280, 'zoom', ' center="%d,72"' % split, '100,100')
+	shrink = tab_step(NOT_SEARCH, '0,100', 280, 'zoom', ' center="%d,72"' % split, '100,100')
 	slide = tab_step(NOT_SEARCH, '%d,0' % travel, 280)
 	# body split into rect + right cap so no grey piece overlaps another (overlaps show while fading)
 	for k, shown in hidden_count():
@@ -832,14 +832,16 @@ def marks(bar, white):
 	(_, x1, w1, _, _, _) = TABS[0]
 	# Middle bar: a 1 px sliver at the left cap's inner edge while on an icon tab (2r wide: the caps alone make the
 	# circle), that slides with the left cap and stretches horizontally to fill the text tabs: zoomed about its own
-	# left edge, then slid (slides listed before zooms), so it moves as one piece with the caps
+	# left edge, then slid (slides listed before zooms), so it moves as one piece with the caps. The sliver lies over the right cap, which
+	# shows as a line while the light fades: at rest on an icon tab it isn't there. On the way it is, or a gap opens for a frame as Kodi rounds
 	zooms = []
 	for _, wa, _, wb, cond in ways:
 		wa, wb = (max(1, w - 2 * r) for w in (wa, wb))
 		if wa != wb:
 			end = ('%.3f' % (wb * 100.0 / wa)).rstrip('0').rstrip('.')
 			zooms.append(anim('zoom', end + ',100', cond, ' center="%d,72"' % (x1 + r), '100,100'))
-	middle = left + ''.join(zooms)
+	wide = ' | '.join(PAGE % t[4] for t in TABS if t[2] > 2 * r) + off_tabs
+	middle = left + ''.join(zooms) + fade_step('![%s]' % wide, 100, 0, 1, GLIDE)
 	# position follows the page (set when a tab gets focus), not the focus itself, so leaving the
 	# tabs (down into the rows, or to search) fades the pill out in place instead of sliding it back
 	name, hidden, color = ('focused', ' + '.join(['!ControlGroup(9000).HasFocus()', *('!' + ON % id for id in aside)]), 'lumen_focus') if white else (
@@ -880,7 +882,7 @@ def top_bar(moves, bar=PLAIN):
 	collapse = lambda: fade_out(NOT_SEARCH, 200)
 	w(image(end, 40, 32, 64, 'pill_r.png', 'FFFFFFFF', collapse()))
 	w(image(152, 40, travel, 64, 'white.png', 'FFFFFFFF',
-	        tab_step(NOT_SEARCH, '1,100', 280, 'zoom', ' center="%d,72"' % end, '100,100') + collapse()))
+	        tab_step(NOT_SEARCH, '0,100', 280, 'zoom', ' center="%d,72"' % end, '100,100') + collapse()))
 	w('<control type="group">')
 	w('\t' + tab_step(NOT_SEARCH, '%d,0' % travel, 280) + collapse())
 	w('\t' + image(120, 40, 32, 64, 'pill_l.png'))

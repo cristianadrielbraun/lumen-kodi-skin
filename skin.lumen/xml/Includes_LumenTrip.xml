@@ -5851,6 +5851,7 @@
 							<animation effect="zoom" start="10400,100" end="100,100" time="220" tween="cubic" easing="out" reversible="false" center="802,72" condition="![String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)]">Conditional</animation>
 							<animation effect="zoom" start="100,100" end="138.462,100" time="220" tween="cubic" easing="out" reversible="false" center="802,72" condition="String.IsEqual(Window(Home).Property(lumen.page),tv)">Conditional</animation>
 							<animation effect="zoom" start="138.462,100" end="100,100" time="220" tween="cubic" easing="out" reversible="false" center="802,72" condition="![String.IsEqual(Window(Home).Property(lumen.page),tv)]">Conditional</animation>
+							<animation effect="fade" start="100" end="0" delay="220" time="1" tween="cubic" easing="out" reversible="false" condition="![String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv)]">Conditional</animation>
 						</control>
 						<control type="image">
 							<left>802</left>
@@ -6063,6 +6064,7 @@
 							<animation effect="zoom" start="138.462,100" end="100,100" time="220" tween="cubic" easing="out" reversible="false" center="682,72" condition="![String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),music)]">Conditional</animation>
 							<animation effect="zoom" start="100,100" end="52.778,100" time="220" tween="cubic" easing="out" reversible="false" center="682,72" condition="String.IsEqual(Window(Home).Property(lumen.page),music)">Conditional</animation>
 							<animation effect="zoom" start="52.778,100" end="100,100" time="220" tween="cubic" easing="out" reversible="false" center="682,72" condition="![String.IsEqual(Window(Home).Property(lumen.page),music)]">Conditional</animation>
+							<animation effect="fade" start="100" end="0" delay="220" time="1" tween="cubic" easing="out" reversible="false" condition="![String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),music)]">Conditional</animation>
 						</control>
 						<control type="image">
 							<left>682</left>
