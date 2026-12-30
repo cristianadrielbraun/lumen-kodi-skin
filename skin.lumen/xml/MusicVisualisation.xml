@@ -2283,124 +2283,138 @@
 											</control>
 										</control>
 										<control type="group">
-											<visible>![[[Control.HasFocus(3140) | [!Control.IsVisible(3140) + !String.IsEmpty(Window(Home).Property(lumen.on.np))]] | !String.IsEmpty(Window(Home).Property(lumen.np.held))]]</visible>
+											<visible>![[[Control.HasFocus(3140) | [!Control.IsVisible(3140) + !String.IsEmpty(Window(Home).Property(lumen.on.np))]] | !String.IsEmpty(Window(Home).Property(lumen.np.held))]] | !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.np.held))</visible>
+											<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+												<animation effect="fade" start="100" end="0" time="0" reversible="false" condition="![[Container(3140).OnNext | Container(3140).OnPrevious]]">Focus</animation>
+												<animation effect="fade" start="100" end="100" time="0" reversible="false">Unfocus</animation>
+											</include>
 											<control type="group">
-												<visible>![String.IsEqual(ListItem.Property(n),Window(Home).Property(lumen.np.at))] + ![Integer.IsLess(ListItem.Property(n),Window(Home).Property(lumen.np.at))]</visible>
+												<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+													<animation effect="fade" start="100" end="0" time="1" reversible="false" delay="180" condition="[Container(3140).OnNext | Container(3140).OnPrevious]">Focus</animation>
+													<animation effect="fade" start="100" end="100" time="0" reversible="false">Unfocus</animation>
+												</include>
 												<control type="group">
-													<control type="label">
-														<left>92</left>
-														<top>9</top>
-														<width>980</width>
-														<height>38</height>
-														<align>left</align>
-														<aligny>center</aligny>
-														<font>L_SrcL1</font>
-														<textcolor>F2FFFFFF</textcolor>
-														<label>$INFO[ListItem.Label]</label>
-													</control>
-													<control type="label">
-														<left>92</left>
-														<top>45</top>
-														<width>980</width>
-														<height>30</height>
-														<align>left</align>
-														<aligny>center</aligny>
-														<font>L_Small</font>
-														<textcolor>80FFFFFF</textcolor>
-														<label>$INFO[ListItem.Property(sub)]</label>
-													</control>
-													<control type="label">
-														<left>1076</left>
-														<top>22</top>
-														<width>100</width>
-														<height>40</height>
-														<align>right</align>
-														<aligny>center</aligny>
-														<font>L_Meta</font>
-														<textcolor>80FFFFFF</textcolor>
-														<label>$INFO[ListItem.Property(time)]</label>
+													<visible>![String.IsEqual(ListItem.Property(n),Window(Home).Property(lumen.np.at))] + ![Integer.IsLess(ListItem.Property(n),Window(Home).Property(lumen.np.at))]</visible>
+													<control type="group">
+														<control type="label">
+															<left>92</left>
+															<top>9</top>
+															<width>980</width>
+															<height>38</height>
+															<align>left</align>
+															<aligny>center</aligny>
+															<font>L_SrcL1</font>
+															<textcolor>F2FFFFFF</textcolor>
+															<label>$INFO[ListItem.Label]</label>
+														</control>
+														<control type="label">
+															<left>92</left>
+															<top>45</top>
+															<width>980</width>
+															<height>30</height>
+															<align>left</align>
+															<aligny>center</aligny>
+															<font>L_Small</font>
+															<textcolor>80FFFFFF</textcolor>
+															<label>$INFO[ListItem.Property(sub)]</label>
+														</control>
+														<control type="label">
+															<left>1076</left>
+															<top>22</top>
+															<width>100</width>
+															<height>40</height>
+															<align>right</align>
+															<aligny>center</aligny>
+															<font>L_Meta</font>
+															<textcolor>80FFFFFF</textcolor>
+															<label>$INFO[ListItem.Property(time)]</label>
+														</control>
 													</control>
 												</control>
-											</control>
-											<control type="group">
-												<visible>String.IsEqual(ListItem.Property(n),Window(Home).Property(lumen.np.at))</visible>
 												<control type="group">
-													<control type="label">
-														<left>92</left>
-														<top>9</top>
-														<width>980</width>
-														<height>38</height>
-														<align>left</align>
-														<aligny>center</aligny>
-														<font>L_SrcL1</font>
-														<textcolor>FFF0B9A0</textcolor>
-														<label>$INFO[ListItem.Label]</label>
-													</control>
-													<control type="label">
-														<left>92</left>
-														<top>45</top>
-														<width>980</width>
-														<height>30</height>
-														<align>left</align>
-														<aligny>center</aligny>
-														<font>L_Small</font>
-														<textcolor>99F0B9A0</textcolor>
-														<label>$INFO[ListItem.Property(sub)]</label>
-													</control>
-													<control type="label">
-														<left>1076</left>
-														<top>22</top>
-														<width>100</width>
-														<height>40</height>
-														<align>right</align>
-														<aligny>center</aligny>
-														<font>L_Meta</font>
-														<textcolor>99F0B9A0</textcolor>
-														<label>$INFO[ListItem.Property(time)]</label>
+													<visible>String.IsEqual(ListItem.Property(n),Window(Home).Property(lumen.np.at))</visible>
+													<control type="group">
+														<control type="label">
+															<left>92</left>
+															<top>9</top>
+															<width>980</width>
+															<height>38</height>
+															<align>left</align>
+															<aligny>center</aligny>
+															<font>L_SrcL1</font>
+															<textcolor>FFF0B9A0</textcolor>
+															<label>$INFO[ListItem.Label]</label>
+														</control>
+														<control type="label">
+															<left>92</left>
+															<top>45</top>
+															<width>980</width>
+															<height>30</height>
+															<align>left</align>
+															<aligny>center</aligny>
+															<font>L_Small</font>
+															<textcolor>99F0B9A0</textcolor>
+															<label>$INFO[ListItem.Property(sub)]</label>
+														</control>
+														<control type="label">
+															<left>1076</left>
+															<top>22</top>
+															<width>100</width>
+															<height>40</height>
+															<align>right</align>
+															<aligny>center</aligny>
+															<font>L_Meta</font>
+															<textcolor>99F0B9A0</textcolor>
+															<label>$INFO[ListItem.Property(time)]</label>
+														</control>
 													</control>
 												</control>
-											</control>
-											<control type="group">
-												<visible>Integer.IsLess(ListItem.Property(n),Window(Home).Property(lumen.np.at))</visible>
 												<control type="group">
-													<control type="label">
-														<left>92</left>
-														<top>9</top>
-														<width>980</width>
-														<height>38</height>
-														<align>left</align>
-														<aligny>center</aligny>
-														<font>L_SrcL1</font>
-														<textcolor>80FFFFFF</textcolor>
-														<label>$INFO[ListItem.Label]</label>
-													</control>
-													<control type="label">
-														<left>92</left>
-														<top>45</top>
-														<width>980</width>
-														<height>30</height>
-														<align>left</align>
-														<aligny>center</aligny>
-														<font>L_Small</font>
-														<textcolor>4DFFFFFF</textcolor>
-														<label>$INFO[ListItem.Property(sub)]</label>
-													</control>
-													<control type="label">
-														<left>1076</left>
-														<top>22</top>
-														<width>100</width>
-														<height>40</height>
-														<align>right</align>
-														<aligny>center</aligny>
-														<font>L_Meta</font>
-														<textcolor>4DFFFFFF</textcolor>
-														<label>$INFO[ListItem.Property(time)]</label>
+													<visible>Integer.IsLess(ListItem.Property(n),Window(Home).Property(lumen.np.at))</visible>
+													<control type="group">
+														<control type="label">
+															<left>92</left>
+															<top>9</top>
+															<width>980</width>
+															<height>38</height>
+															<align>left</align>
+															<aligny>center</aligny>
+															<font>L_SrcL1</font>
+															<textcolor>80FFFFFF</textcolor>
+															<label>$INFO[ListItem.Label]</label>
+														</control>
+														<control type="label">
+															<left>92</left>
+															<top>45</top>
+															<width>980</width>
+															<height>30</height>
+															<align>left</align>
+															<aligny>center</aligny>
+															<font>L_Small</font>
+															<textcolor>4DFFFFFF</textcolor>
+															<label>$INFO[ListItem.Property(sub)]</label>
+														</control>
+														<control type="label">
+															<left>1076</left>
+															<top>22</top>
+															<width>100</width>
+															<height>40</height>
+															<align>right</align>
+															<aligny>center</aligny>
+															<font>L_Meta</font>
+															<textcolor>4DFFFFFF</textcolor>
+															<label>$INFO[ListItem.Property(time)]</label>
+														</control>
 													</control>
 												</control>
 											</control>
 										</control>
 										<control type="group">
 											<visible>[[Control.HasFocus(3140) | [!Control.IsVisible(3140) + !String.IsEmpty(Window(Home).Property(lumen.on.np))]] | !String.IsEmpty(Window(Home).Property(lumen.np.held))]</visible>
+											<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+												<animation effect="fade" start="0" end="100" time="180" reversible="false" tween="cubic" easing="out" condition="[Container(3140).OnNext | Container(3140).OnPrevious]">Focus</animation>
+												<animation effect="fade" start="100" end="0" time="180" reversible="false" tween="cubic" easing="out">Unfocus</animation>
+											</include>
 											<control type="group">
 												<control type="label">
 													<left>92</left>
@@ -3046,124 +3060,138 @@
 											</control>
 										</control>
 										<control type="group">
-											<visible>![[[Control.HasFocus(3141) | [!Control.IsVisible(3141) + !String.IsEmpty(Window(Home).Property(lumen.on.np))]] | !String.IsEmpty(Window(Home).Property(lumen.np.held))]]</visible>
+											<visible>![[[Control.HasFocus(3141) | [!Control.IsVisible(3141) + !String.IsEmpty(Window(Home).Property(lumen.on.np))]] | !String.IsEmpty(Window(Home).Property(lumen.np.held))]] | !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.np.held))</visible>
+											<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+												<animation effect="fade" start="100" end="0" time="0" reversible="false" condition="![[Container(3141).OnNext | Container(3141).OnPrevious]]">Focus</animation>
+												<animation effect="fade" start="100" end="100" time="0" reversible="false">Unfocus</animation>
+											</include>
 											<control type="group">
-												<visible>![String.IsEqual(ListItem.Property(n),Window(Home).Property(lumen.np.at))] + ![Integer.IsLess(ListItem.Property(n),Window(Home).Property(lumen.np.at))]</visible>
+												<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+													<animation effect="fade" start="100" end="0" time="1" reversible="false" delay="180" condition="[Container(3141).OnNext | Container(3141).OnPrevious]">Focus</animation>
+													<animation effect="fade" start="100" end="100" time="0" reversible="false">Unfocus</animation>
+												</include>
 												<control type="group">
-													<control type="label">
-														<left>92</left>
-														<top>9</top>
-														<width>480</width>
-														<height>38</height>
-														<align>left</align>
-														<aligny>center</aligny>
-														<font>L_SrcL1</font>
-														<textcolor>F2FFFFFF</textcolor>
-														<label>$INFO[ListItem.Label]</label>
-													</control>
-													<control type="label">
-														<left>92</left>
-														<top>45</top>
-														<width>480</width>
-														<height>30</height>
-														<align>left</align>
-														<aligny>center</aligny>
-														<font>L_Small</font>
-														<textcolor>80FFFFFF</textcolor>
-														<label>$INFO[ListItem.Property(sub)]</label>
-													</control>
-													<control type="label">
-														<left>576</left>
-														<top>22</top>
-														<width>100</width>
-														<height>40</height>
-														<align>right</align>
-														<aligny>center</aligny>
-														<font>L_Meta</font>
-														<textcolor>80FFFFFF</textcolor>
-														<label>$INFO[ListItem.Property(time)]</label>
+													<visible>![String.IsEqual(ListItem.Property(n),Window(Home).Property(lumen.np.at))] + ![Integer.IsLess(ListItem.Property(n),Window(Home).Property(lumen.np.at))]</visible>
+													<control type="group">
+														<control type="label">
+															<left>92</left>
+															<top>9</top>
+															<width>480</width>
+															<height>38</height>
+															<align>left</align>
+															<aligny>center</aligny>
+															<font>L_SrcL1</font>
+															<textcolor>F2FFFFFF</textcolor>
+															<label>$INFO[ListItem.Label]</label>
+														</control>
+														<control type="label">
+															<left>92</left>
+															<top>45</top>
+															<width>480</width>
+															<height>30</height>
+															<align>left</align>
+															<aligny>center</aligny>
+															<font>L_Small</font>
+															<textcolor>80FFFFFF</textcolor>
+															<label>$INFO[ListItem.Property(sub)]</label>
+														</control>
+														<control type="label">
+															<left>576</left>
+															<top>22</top>
+															<width>100</width>
+															<height>40</height>
+															<align>right</align>
+															<aligny>center</aligny>
+															<font>L_Meta</font>
+															<textcolor>80FFFFFF</textcolor>
+															<label>$INFO[ListItem.Property(time)]</label>
+														</control>
 													</control>
 												</control>
-											</control>
-											<control type="group">
-												<visible>String.IsEqual(ListItem.Property(n),Window(Home).Property(lumen.np.at))</visible>
 												<control type="group">
-													<control type="label">
-														<left>92</left>
-														<top>9</top>
-														<width>480</width>
-														<height>38</height>
-														<align>left</align>
-														<aligny>center</aligny>
-														<font>L_SrcL1</font>
-														<textcolor>FFF0B9A0</textcolor>
-														<label>$INFO[ListItem.Label]</label>
-													</control>
-													<control type="label">
-														<left>92</left>
-														<top>45</top>
-														<width>480</width>
-														<height>30</height>
-														<align>left</align>
-														<aligny>center</aligny>
-														<font>L_Small</font>
-														<textcolor>99F0B9A0</textcolor>
-														<label>$INFO[ListItem.Property(sub)]</label>
-													</control>
-													<control type="label">
-														<left>576</left>
-														<top>22</top>
-														<width>100</width>
-														<height>40</height>
-														<align>right</align>
-														<aligny>center</aligny>
-														<font>L_Meta</font>
-														<textcolor>99F0B9A0</textcolor>
-														<label>$INFO[ListItem.Property(time)]</label>
+													<visible>String.IsEqual(ListItem.Property(n),Window(Home).Property(lumen.np.at))</visible>
+													<control type="group">
+														<control type="label">
+															<left>92</left>
+															<top>9</top>
+															<width>480</width>
+															<height>38</height>
+															<align>left</align>
+															<aligny>center</aligny>
+															<font>L_SrcL1</font>
+															<textcolor>FFF0B9A0</textcolor>
+															<label>$INFO[ListItem.Label]</label>
+														</control>
+														<control type="label">
+															<left>92</left>
+															<top>45</top>
+															<width>480</width>
+															<height>30</height>
+															<align>left</align>
+															<aligny>center</aligny>
+															<font>L_Small</font>
+															<textcolor>99F0B9A0</textcolor>
+															<label>$INFO[ListItem.Property(sub)]</label>
+														</control>
+														<control type="label">
+															<left>576</left>
+															<top>22</top>
+															<width>100</width>
+															<height>40</height>
+															<align>right</align>
+															<aligny>center</aligny>
+															<font>L_Meta</font>
+															<textcolor>99F0B9A0</textcolor>
+															<label>$INFO[ListItem.Property(time)]</label>
+														</control>
 													</control>
 												</control>
-											</control>
-											<control type="group">
-												<visible>Integer.IsLess(ListItem.Property(n),Window(Home).Property(lumen.np.at))</visible>
 												<control type="group">
-													<control type="label">
-														<left>92</left>
-														<top>9</top>
-														<width>480</width>
-														<height>38</height>
-														<align>left</align>
-														<aligny>center</aligny>
-														<font>L_SrcL1</font>
-														<textcolor>80FFFFFF</textcolor>
-														<label>$INFO[ListItem.Label]</label>
-													</control>
-													<control type="label">
-														<left>92</left>
-														<top>45</top>
-														<width>480</width>
-														<height>30</height>
-														<align>left</align>
-														<aligny>center</aligny>
-														<font>L_Small</font>
-														<textcolor>4DFFFFFF</textcolor>
-														<label>$INFO[ListItem.Property(sub)]</label>
-													</control>
-													<control type="label">
-														<left>576</left>
-														<top>22</top>
-														<width>100</width>
-														<height>40</height>
-														<align>right</align>
-														<aligny>center</aligny>
-														<font>L_Meta</font>
-														<textcolor>4DFFFFFF</textcolor>
-														<label>$INFO[ListItem.Property(time)]</label>
+													<visible>Integer.IsLess(ListItem.Property(n),Window(Home).Property(lumen.np.at))</visible>
+													<control type="group">
+														<control type="label">
+															<left>92</left>
+															<top>9</top>
+															<width>480</width>
+															<height>38</height>
+															<align>left</align>
+															<aligny>center</aligny>
+															<font>L_SrcL1</font>
+															<textcolor>80FFFFFF</textcolor>
+															<label>$INFO[ListItem.Label]</label>
+														</control>
+														<control type="label">
+															<left>92</left>
+															<top>45</top>
+															<width>480</width>
+															<height>30</height>
+															<align>left</align>
+															<aligny>center</aligny>
+															<font>L_Small</font>
+															<textcolor>4DFFFFFF</textcolor>
+															<label>$INFO[ListItem.Property(sub)]</label>
+														</control>
+														<control type="label">
+															<left>576</left>
+															<top>22</top>
+															<width>100</width>
+															<height>40</height>
+															<align>right</align>
+															<aligny>center</aligny>
+															<font>L_Meta</font>
+															<textcolor>4DFFFFFF</textcolor>
+															<label>$INFO[ListItem.Property(time)]</label>
+														</control>
 													</control>
 												</control>
 											</control>
 										</control>
 										<control type="group">
 											<visible>[[Control.HasFocus(3141) | [!Control.IsVisible(3141) + !String.IsEmpty(Window(Home).Property(lumen.on.np))]] | !String.IsEmpty(Window(Home).Property(lumen.np.held))]</visible>
+											<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+												<animation effect="fade" start="0" end="100" time="180" reversible="false" tween="cubic" easing="out" condition="[Container(3141).OnNext | Container(3141).OnPrevious]">Focus</animation>
+												<animation effect="fade" start="100" end="0" time="180" reversible="false" tween="cubic" easing="out">Unfocus</animation>
+											</include>
 											<control type="group">
 												<control type="label">
 													<left>92</left>

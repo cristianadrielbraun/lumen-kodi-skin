@@ -2437,6 +2437,11 @@ CARD = ('[ListItem.Property(tmdb_id) + [String.IsEqual(ListItem.Property(dbtype)
         'String.IsEqual(ListItem.Property(dbtype),tvshow) | String.IsEqual(ListItem.Property(dbtype),episode)] | String.IsEqual(ListItem.Property(dbtype),music)]')
 
 
+# what plays, in Home's top bar (tools/build_music.py pill()): the menu key and a long OK press have a menu for it too
+PILL = 'Window.IsActive(home) + Control.HasFocus(9011)'
+PILL_MENU = 'RunPlugin(plugin://plugin.video.lumen/?action=music&do=player)'
+
+
 # an item of Kodi's video lists that Lumen has a page for: not an add-on, nor a music video (Kodi shows its album), an actor...
 VIDEO_ITEM = ('Window.IsActive(videos) + !ListItem.IsParentFolder + !String.StartsWith(Container.FolderPath,addons://) + !String.IsEmpty(ListItem.Label) + '
               '[String.IsEmpty(ListItem.DBType) | %s]' % ' | '.join('String.IsEqual(ListItem.DBType,%s)' % kind for kind in ('movie', 'tvshow', 'season', 'episode', 'set', 'video')))
@@ -2525,7 +2530,7 @@ def card_key(id, means, action, unless=None):
 		for fact in facts:
 			fact.attrs['condition'] = '%s + %s' % (about, fact.attrs['condition']) if fact.attrs.get('condition') else about
 		return key_window(id, *card_key_loads(means, action, when, '![%s] + ![%s]' % (CARD, VIDEO_ITEM)), *facts, E('onload', run('action=about'), condition=about))
-	return key_window(id, *card_key_loads(means, action, when, '![%s]' % CARD))
+	return key_window(id, *card_key_loads(means, action, when, '![%s] + ![%s]' % (CARD, PILL)), E('onload', PILL_MENU, condition=when(PILL)))
 
 
 def card_key_loads(means, action, when, others):
@@ -2559,9 +2564,10 @@ def card_down():
 	card = '%s + String.IsEmpty(Window(Home).Property(lumen.curtain)) + %s' % (once, CARD)
 	from build_music import plays
 	song = plays('ListItem.Property(%s)')
+	pill = '%s + %s' % (once, PILL)  # it dips as it does what it does, no sooner
 	return key_window(1173, E('onload', 'SetProperty(lumen.whole,1,home)', condition='%s + %s' % (card, song)), E('onload', 'ClearProperty(lumen.whole,home)', condition='%s + !%s' % (card, song)),
 	                  E('onload', 'SetProperty(lumen.dip,1,home)', condition=card), E('onload', 'SetProperty(lumen.press,$INFO[System.CurrentControlID],home)', condition=card), E('onload', 'ActivateWindow(1174)', condition=card),
-	                  E('onload', 'ActivateWindow(1176)', condition=card), E('onload', 'Action(Select)', condition='%s + ![%s]' % (once, card)))
+	                  E('onload', 'ActivateWindow(1176)', condition='%s | %s' % (card, pill)), E('onload', 'Action(Select)', condition='%s + ![%s] + ![%s]' % (once, card, PILL)))
 
 
 def card_asked():
@@ -2579,7 +2585,7 @@ def card_waits():
 def card_does():
 	"""Custom_1178: the card's click, which has dipped already (L_Press), or what a long press does (1160)."""
 	long = 'String.IsEqual(%s,long)' % DOWN
-	return key_window(1178, E('onload', 'SetProperty(lumen.dipped,1,home)'), E('onload', 'SetProperty(lumen.longpress,1,home)', condition=long), E('onload', 'Action(Select)'),
+	return key_window(1178, E('onload', 'SetProperty(lumen.dipped,1,home)'), E('onload', 'SetProperty(lumen.longpress,1,home)', condition=long), E('onload', 'Action(Select)', condition='![%s + %s]' % (long, PILL)), E('onload', PILL_MENU, condition='%s + %s' % (long, PILL)),
 	                  E('onload', 'ClearProperty(lumen.longpress,home)'), E('onload', 'ClearProperty(lumen.dipped,home)'))
 
 

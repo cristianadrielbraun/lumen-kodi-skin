@@ -87,6 +87,7 @@ ES = {
 	'Cancel': 'Cancelar',
 	'Keep': 'Conservar',
 	'Stop': 'Detener',
+	'Pause': 'Pausar',
 	'Delete': 'Eliminar',
 	'Remove': 'Quitar',
 	'Back': 'Volver',

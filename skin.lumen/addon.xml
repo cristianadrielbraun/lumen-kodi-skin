@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.77.0" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.78.0" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
-		<import addon="plugin.video.lumen" version="0.59.0"/>
+		<import addon="plugin.video.lumen" version="0.60.0"/>
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false">
 		<res width="1920" height="1536" aspect="1920:1536" folder="xml" />
@@ -32,7 +32,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.77.0: In the Library tab, the Overview's Manage card opens its section instead of a list at the side. Its folder and its name go to the menu, what you can do there comes out of the folder one by one, and Back brings it all home again. In the looks with tabs, Manage is a section now too: the card leads there, and so does the Manage button at the top right.</news>
+		<news>0.78.0: The small bars beside the song at the top of Home now move while it plays, and lie low and still while it is paused. Hold OK on it for a small menu with Pause and Stop. In the player's queue, the text of the row you move to no longer turns dark before the light has reached it. And when you open a film or show from the search results, the row of music below fades away with the rest instead of vanishing at once.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>

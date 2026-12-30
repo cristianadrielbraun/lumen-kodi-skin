@@ -4,7 +4,8 @@
 	<visible>false</visible>
 	<onload>SetProperty(lumen.dipped,1,home)</onload>
 	<onload condition="String.IsEqual(Window(Home).Property(lumen.down),long)">SetProperty(lumen.longpress,1,home)</onload>
-	<onload>Action(Select)</onload>
+	<onload condition="![String.IsEqual(Window(Home).Property(lumen.down),long) + Window.IsActive(home) + Control.HasFocus(9011)]">Action(Select)</onload>
+	<onload condition="String.IsEqual(Window(Home).Property(lumen.down),long) + Window.IsActive(home) + Control.HasFocus(9011)">RunPlugin(plugin://plugin.video.lumen/?action=music&amp;do=player)</onload>
 	<onload>ClearProperty(lumen.longpress,home)</onload>
 	<onload>ClearProperty(lumen.dipped,home)</onload>
 </window>

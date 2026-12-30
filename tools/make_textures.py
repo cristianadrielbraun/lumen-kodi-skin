@@ -251,6 +251,25 @@ def run_pill():
 	RUN_PILL[SHAPE] = out
 
 
+PLAYS_FRAMES, PLAYS_TIME, PLAYS_BARS = 48, 60, ((12, 4), (22, 3), (16, 2))  # plays.gif: each bar's height, and how often it rises in one round (2.9 s)
+
+
+def plays():
+	"""The three bars that move while music plays, for the pill in Home's top bar (build_music.py pill()): pictures of 32 x 32, twice as large for 4K. Drawn beforehand
+	and not moved by the skin: Kodi would draw all of Home for every picture on the screen, now some three times for each of these, about a third of the work in a test Kodi."""
+	out, side = [], 64
+	for i in range(PLAYS_FRAMES):
+		big = Image.new('L', (side, side * SS), 0)
+		d = ImageDraw.Draw(big)
+		for k, (tall, times) in enumerate(PLAYS_BARS):
+			now = tall * (.35 + .65 * (.5 - .5 * math.cos(2 * math.pi * (times * i / PLAYS_FRAMES + (.3, .5, .85)[k]))))
+			d.rectangle((k * 18, round((side - 2 * now) * SS), k * 18 + 9, side * SS), fill=255)
+		img = Image.new('RGBA', (side, side), (255, 255, 255, 255))
+		img.putalpha(big.resize((side, side), Image.BOX))
+		out.append(img)
+	return out
+
+
 def np_alpha(img):
 	import numpy as np
 	return np.array(img.getchannel('A')).astype(float)
@@ -1331,5 +1350,5 @@ if __name__ == '__main__':
 		print('%s.xbt: %d textures' % (name, len(changed)))
 	defaults = {p: img for p, img in sets['round'].items() if p.startswith('/Default') or p.startswith('/circle/')}
 	skin = packed()
-	pack({**skin, **defaults, 'backlight.gif': (backlight(), LIGHT_TIME), 'run_pill.gif': (RUN_PILL['round'], RUN_TIME)}, 'Textures')
+	pack({**skin, **defaults, 'backlight.gif': (backlight(), LIGHT_TIME), 'plays.gif': (plays(), PLAYS_TIME), 'run_pill.gif': (RUN_PILL['round'], RUN_TIME)}, 'Textures')
 	print('Textures.xbt: %d textures and %d Default*.png icons' % (len(skin), len(defaults)))

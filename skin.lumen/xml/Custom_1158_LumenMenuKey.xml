@@ -4,6 +4,7 @@
 	<visible>false</visible>
 	<onload condition="[ListItem.Property(tmdb_id) + [String.IsEqual(ListItem.Property(dbtype),movie) | String.IsEqual(ListItem.Property(dbtype),tvshow) | String.IsEqual(ListItem.Property(dbtype),episode)] | String.IsEqual(ListItem.Property(dbtype),music)]">SetProperty(lumen.longpress,1,home)</onload>
 	<onload condition="[ListItem.Property(tmdb_id) + [String.IsEqual(ListItem.Property(dbtype),movie) | String.IsEqual(ListItem.Property(dbtype),tvshow) | String.IsEqual(ListItem.Property(dbtype),episode)] | String.IsEqual(ListItem.Property(dbtype),music)]">Action(Select)</onload>
-	<onload condition="![[ListItem.Property(tmdb_id) + [String.IsEqual(ListItem.Property(dbtype),movie) | String.IsEqual(ListItem.Property(dbtype),tvshow) | String.IsEqual(ListItem.Property(dbtype),episode)] | String.IsEqual(ListItem.Property(dbtype),music)]]">Action(ContextMenu)</onload>
+	<onload condition="![[ListItem.Property(tmdb_id) + [String.IsEqual(ListItem.Property(dbtype),movie) | String.IsEqual(ListItem.Property(dbtype),tvshow) | String.IsEqual(ListItem.Property(dbtype),episode)] | String.IsEqual(ListItem.Property(dbtype),music)]] + ![Window.IsActive(home) + Control.HasFocus(9011)]">Action(ContextMenu)</onload>
 	<onload>ClearProperty(lumen.longpress,home)</onload>
+	<onload condition="Window.IsActive(home) + Control.HasFocus(9011)">RunPlugin(plugin://plugin.video.lumen/?action=music&amp;do=player)</onload>
 </window>

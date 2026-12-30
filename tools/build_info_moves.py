@@ -553,7 +553,8 @@ def surprise_buttons():
 def tops(where):
 	"""What goes up as Home closes: its bar, and what it says next to its rows; the list's count."""
 	panel = [d for c in ET.fromstring('<r>%s</r>' % '\n'.join(home.setup_panel())) for d in drawn(c)]
-	return control('group', leaves_up(where), control('group', vis('!%s + !%s' % (stage(FULL), stage(KNOWN_FOR))), E('include', 'L_TripBar'), *panel), control('group', vis(stage(FULL)), titles(kept('count'))))
+	return control('group', leaves_up(where), control('group', vis('!%s + !%s' % (stage(FULL), stage(KNOWN_FOR))), E('include', 'L_TripBar'), *panel,
+		label(40, 40, 490, 64, 'L_Menu', 'E6FFFFFF', '"$INFO[Window(Home).Property(lumen.query_raw)]"', None, None, vis('%s + %s + %s + !String.IsEmpty(Window(Home).Property(lumen.query_raw))' % (home.MUSIC, home.PAGE % 'search', stage(ROWS))))), control('group', vis(stage(FULL)), titles(kept('count'))))
 
 
 def sinking(where):
@@ -565,12 +566,24 @@ def sinking(where):
 
 
 def other_sinks():
-	"""A row below that isn't of posters: wide cards, on the search page."""
+	"""A row below that isn't of posters: wide cards, on the search page, or its music (build_music.py find_row()), of which only the top is on the screen."""
 	below = home.ROWS_TOP + home.ROW_HEIGHT
 	picture = lambda texture, colour=None, **more: control('image', *box(20, 20, *WIDE.picture), E('aspectratio', 'scale', scalediffuse='false') if more else None, E('texture', texture, diffuse='lumen/' + WIDE.mask, colordiffuse=colour, **more))
 	return [include('L_WideSinks', control('group', vis('String.IsEqual(%s,%s)' % (kept('nis'), WIDE_BELOW)),
 			*[control('group', vis('!String.IsEmpty(%s)' % kept('n%d' % c)), *box(20 + WIDE.pitch * c, below + 40), picture('lumen/white.png', '1FFFFFFF'), picture('$INFO[%s]' % kept('n%d' % c), background='true'),
-				control('group', vis('!String.IsEqual(%s,%d)' % (kept('nat'), c)), picture('lumen/white.png', '47000000'))) for c in range(WIDE.places)]))]
+				control('group', vis('!String.IsEqual(%s,%d)' % (kept('nat'), c)), picture('lumen/white.png', '47000000'))) for c in range(WIDE.places)]),
+			*[control('group', vis('String.IsEqual(%s,%s)' % (kept('nis'), style)), *[control('group', vis('!String.IsEmpty(%s)' % kept('n%d' % c)), *box(20 + pitch * c, below + 40), *found_card(c, *place)) for c in range(POSTERS.places) if c < len(MUSIC_NAMES) or style != 'songs'])
+			  for style, (pitch, *place) in MUSIC_BELOW.items()])]
+
+
+MUSIC_BELOW = {'round': (296, 20, 20, 260, 'mask_round.png'), 'cover': (298, 20, 20, 270, 'mask_cover.png'), 'songs': (614, 30, 16, 60, 'mask_song.png')}  # from one to the next, and where the cover is (build_music.py)
+MUSIC_NAMES, NO_COVER = range(4 if WIDER else 3), 'none'  # the first song of each column
+
+
+def found_card(c, x, y, side, mask):
+	face = lambda texture, colour=None, *more, **how: control('image', *box(x, y, side, side), E('aspectratio', 'scale', scalediffuse='false') if how else None, E('texture', texture, diffuse='lumen/' + mask, colordiffuse=colour, **how), *more)
+	cover = kept('n%d' % c)
+	return [face('lumen/white.png', 'FF26262B'), face('$INFO[%s]' % cover, None, vis('!String.IsEqual(%s,%s)' % (cover, NO_COVER)), background='true'), *([label(108, 12, 390, 36, 'L_SrcL1', 'E6FFFFFF', '$INFO[%s]' % kept('s%d' % c))] if side == 60 else [])]
 
 
 POSTERS_BELOW, WIDE_BELOW = 'posters', 'wide'
@@ -1598,7 +1611,7 @@ def home_leaves():
 	# on a wall: its lists by their numbers, those of both looks, as Kodi gives a position as text without one only in its own windows of files (GUIControlsGUIInfo.cpp)
 	out += [put('at', '$INFO[Container(%d).Position]' % id, '%s + Control.HasFocus(%d)' % (WALL_LEAVES, id)) for wall in WALLS for id in wall.ids]
 	out += [put('kind', '$INFO[Container.ListItem.Property(dbtype)]', there), *[put(name, info % of, '%s + %s' % (picks, home.ON_PICKS[media])) for name, info in (('kind', '$INFO[%s.ListItem.Property(dbtype)]'), ('why', '$ESCINFO[%s.ListItem.Property(why)]')) for media, of in PICKS.items()]]
-	out += [put(name, '$ESCVAR[%s]' % value, there) for name, value in (('art', 'L_Hero_fanart'), ('bar', 'L_Hero_bar'), ('meta', 'L_Hero_meta'), ('title', 'L_TripTitle'), ('next', 'L_TripNext'), ('nat', 'L_TripNextAt'), *(('n%d' % c, 'L_TripNext%d' % c) for c in range(POSTERS.places)), ('nis', 'L_TripNextIs'))]
+	out += [put(name, '$ESCVAR[%s]' % value, there) for name, value in (('art', 'L_Hero_fanart'), ('bar', 'L_Hero_bar'), ('meta', 'L_Hero_meta'), ('title', 'L_TripTitle'), ('next', 'L_TripNext'), ('nat', 'L_TripNextAt'), *(('n%d' % c, 'L_TripNext%d' % c) for c in range(POSTERS.places)), ('nis', 'L_TripNextIs'), *(('s%d' % c, 'L_TripNextName%d' % c) for c in MUSIC_NAMES))]
 	out += [put('title', '$ESCVAR[L_SurpriseRow]', picks), *[put(name, '$ESCVAR[L_Hero_%s]' % value, to_list) for name, value in (('logo', 'logo'), ('name', 'name'), ('plot', 'plot'))], put('turning', '1', '%s + [%s | %s]' % (to_list, PAGES, ON_WALL))]
 	out += [put('tile' + name, '$ESCINFO[Container(%d).ListItem.Property(%s)]' % (library.TOP_ONE, name), '%s + %s' % (there, ON_OVER)) for name in ('line', 'step')] + [E('onunload', 'ClearProperty(%s,home)' % library.GOES)]
 	return out + [k for look in LOOKS for k in keeps(look.name[0], look.places, 'Container', leaves(look.name.title()))] + [k for media, of in PICKS.items() for k in keeps('w', WIDE.places, of, '%s + %s' % (picks, home.ON_PICKS[media]))] + [E('include', 'L_WallLeaves', condition=A_WALL)]
@@ -1644,17 +1657,26 @@ def row_vars():
 	titles, below, nexts = [], [], []
 	for p in home.pages():
 		rows = p['rows']
-		for i, r in enumerate(rows):
-			titles.append((home.on_rows([r]), r['title']))
+		music = home.find_rows(1320, '!' + home.MUSIC_FIRST) if p['page'] == 'search' else []  # below films and shows, from which one can come to an info page
+		for i, r in enumerate(rows + music):
+			if r not in music:
+				titles.append((home.on_rows([r]), r['title']))
 			if i:
-				below.append(E('expression', '[%s]%s' % (home.on_rows(rows[max(0, i - 1 - home.GAP):i]), ' + ' + home.has_cards(r) if 'n' in r else ''), name='L_TripBelow%d' % r['id']))
+				before = rows if r in music else rows[max(0, i - 1 - home.GAP):i]
+				below.append(E('expression', '[%s]%s' % (home.on_rows(before), ' + ' + home.has_cards(r) if 'n' in r else ' + ' + r['shown'] if 'shown' in r else ''), name='L_TripBelow%d' % r['id']))
 				nexts.append(r)
 	each = lambda says, rows: [('$EXP[L_TripBelow%d]' % r['id'], says(r)) for r in rows]
-	is_ = lambda r: {'L_PosterRow': POSTERS_BELOW, 'L_LandscapeRow': WIDE_BELOW}[r['include']]
+	is_ = lambda r: {'L_PosterRow': POSTERS_BELOW, 'L_LandscapeRow': WIDE_BELOW, 'L_FindRow': r.get('style')}[r['include']]
 	picture = lambda r: 'fanart' if r['include'] == 'L_LandscapeRow' else 'poster'
+	found = [r for r in nexts if 'style' in r]
+	others = [r for r in nexts if r not in found]
+	place = lambda r, c: 'Container(%d).ListItemPosition(%d)' % (r['id'], c * 4 if r['style'] == 'songs' else c)
+	covers = lambda c: [one for r in found for one in (('$EXP[L_TripBelow%d] + !String.IsEmpty(%s.Property(cover))' % (r['id'], place(r, c)), '$INFO[%s.Property(cover)]' % place(r, c)),
+		('$EXP[L_TripBelow%d] + !String.IsEmpty(%s.Label)' % (r['id'], place(r, c)), NO_COVER), ('$EXP[L_TripBelow%d]' % r['id'], ''))]
 	return [*below, var('L_TripTitle', titles), var('L_TripNext', each(lambda r: r['title'], nexts)), var('L_TripNextAt', each(lambda r: '$INFO[Container(%d).Position]' % r['id'], nexts)),
 	        var('L_TripNextIs', [*each(is_, [r for r in nexts if 'n' not in r]), ('$EXP[L_NextStyled]', STYLED), (None, POSTERS_BELOW)]),  # Home's rows (n): the first is never below another
-	        *[var('L_TripNext%d' % c, each(lambda r: '$INFO[Container(%d).ListItemPosition(%d).Property(%s)]' % (r['id'], c, picture(r)), nexts)) for c in range(POSTERS.places)]]
+	        *[var('L_TripNext%d' % c, each(lambda r: '$INFO[Container(%d).ListItemPosition(%d).Property(%s)]' % (r['id'], c, picture(r)), others) + covers(c)) for c in range(POSTERS.places)],
+	        *[var('L_TripNextName%d' % c, each(lambda r: '$INFO[%s.Label]' % place(r, c), [r for r in found if r['style'] == 'songs'])) for c in MUSIC_NAMES]]
 
 
 def twice():

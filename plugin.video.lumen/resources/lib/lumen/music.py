@@ -920,8 +920,10 @@ def note(it):
 
 
 def press(params):
-	"""action=music: row (a card's property) and n, its place; do: menu for a long press; add_addon, add_folder: the empty page's buttons; tab: the setting."""
+	"""action=music: row (a card's property) and n, its place; do: menu for a long press; player: the menu of what plays; add_addon, add_folder: the empty page's buttons; tab: the setting."""
 	do = params.get('do')
+	if do == 'player':
+		return player_menu()
 	if do == 'tab':
 		return switch() and None
 	if do and do.startswith('page_'):
@@ -1194,6 +1196,24 @@ def menu(items, n, spot=''):
 	chosen = xbmcgui.Dialog().contextmenu([name for name, _ in some])
 	if chosen >= 0:
 		some[chosen][1]()
+
+
+TABS = {'search': 9001, 'movies': 9002, 'tv': 9003, 'library': 9004, 'surprise': 9005, 'music': 9007}  # tools/build_home.py
+
+
+def player_menu():
+	"""A long press on what plays, in Home's top bar: without going to the player."""
+	if not xbmc.getCondVisibility('Player.HasAudio'):
+		return
+	paused = xbmc.getCondVisibility('Player.Paused')
+	some = [(t('Play') if paused else t('Pause'), 'PlayerControl(Play)'), (t('Stop'), 'PlayerControl(Stop)')]
+	chosen = xbmcgui.Dialog().contextmenu([name for name, _ in some])
+	if chosen < 0 or not xbmc.getCondVisibility('Player.HasAudio'):  # the last song may have ended meanwhile
+		return
+	if chosen:  # it goes, and would keep the focus where nothing is seen any more: to the tab of the page that is there
+		xbmc.executebuiltin('SetFocus(%d)' % TABS.get(xbmc.getInfoLabel('Window(Home).Property(lumen.page)'), 9002))
+	if chosen or paused == xbmc.getCondVisibility('Player.Paused'):
+		xbmc.executebuiltin(some[chosen][1])
 
 
 # --- adding -----------------------------------------------------------------------------------------------------------

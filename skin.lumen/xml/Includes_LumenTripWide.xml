@@ -47,8 +47,12 @@
 	<expression name="L_TripBelow1222">[Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221)] + Container(9900).ListItemAbsolute(43).Property(path)</expression>
 	<expression name="L_TripBelow1223">[Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222)] + Container(9900).ListItemAbsolute(45).Property(path)</expression>
 	<expression name="L_TripBelow1224">[Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223)] + Container(9900).ListItemAbsolute(47).Property(path)</expression>
-	<expression name="L_TripBelow1301">[Control.HasFocus(1303)]</expression>
-	<expression name="L_TripBelow1302">[Control.HasFocus(1303) | Control.HasFocus(1301)]</expression>
+	<expression name="L_TripBelow1301">[Control.HasFocus(1303)] + !Skin.HasSetting(lumen_local) + ![String.IsEqual(Window(Home).Property(lumen.found.movie),none) + [String.IsEqual(Window(Home).Property(lumen.found.tv),some) | !String.IsEmpty(Window(Home).Property(lumen.query.mine)) | !String.IsEmpty(Window(Home).Property(lumen.find.artists)) | !String.IsEmpty(Window(Home).Property(lumen.find.albums)) | !String.IsEmpty(Window(Home).Property(lumen.find.songs)) | !String.IsEmpty(Window(Home).Property(lumen.find.sets))]]</expression>
+	<expression name="L_TripBelow1302">[Control.HasFocus(1303) | Control.HasFocus(1301)] + !Skin.HasSetting(lumen_local) + ![String.IsEqual(Window(Home).Property(lumen.found.tv),none) + [String.IsEqual(Window(Home).Property(lumen.found.movie),some) | !String.IsEmpty(Window(Home).Property(lumen.query.mine)) | !String.IsEmpty(Window(Home).Property(lumen.find.artists)) | !String.IsEmpty(Window(Home).Property(lumen.find.albums)) | !String.IsEmpty(Window(Home).Property(lumen.find.songs)) | !String.IsEmpty(Window(Home).Property(lumen.find.sets))]]</expression>
+	<expression name="L_TripBelow1321">[Control.HasFocus(1303) | Control.HasFocus(1301) | Control.HasFocus(1302)] + [!String.IsEmpty(Window(Home).Property(lumen.find.artists)) + !String.IsEqual(Window(Home).Property(lumen.find.first),music)]</expression>
+	<expression name="L_TripBelow1322">[Control.HasFocus(1303) | Control.HasFocus(1301) | Control.HasFocus(1302)] + [!String.IsEmpty(Window(Home).Property(lumen.find.albums)) + !String.IsEqual(Window(Home).Property(lumen.find.first),music)]</expression>
+	<expression name="L_TripBelow1323">[Control.HasFocus(1303) | Control.HasFocus(1301) | Control.HasFocus(1302)] + [!String.IsEmpty(Window(Home).Property(lumen.find.songs)) + !String.IsEqual(Window(Home).Property(lumen.find.first),music)]</expression>
+	<expression name="L_TripBelow1324">[Control.HasFocus(1303) | Control.HasFocus(1301) | Control.HasFocus(1302)] + [!String.IsEmpty(Window(Home).Property(lumen.find.sets)) + !String.IsEqual(Window(Home).Property(lumen.find.first),music)]</expression>
 	<variable name="L_TripTitle">
 		<value condition="Control.HasFocus(1101)">$INFO[Container(9900).ListItemAbsolute(0).Label]</value>
 		<value condition="Control.HasFocus(1102)">$INFO[Container(9900).ListItemAbsolute(2).Label]</value>
@@ -151,6 +155,10 @@
 		<value condition="$EXP[L_TripBelow1224]">$INFO[Container(9900).ListItemAbsolute(47).Label]</value>
 		<value condition="$EXP[L_TripBelow1301]">$LOCALIZE[31800]</value>
 		<value condition="$EXP[L_TripBelow1302]">$LOCALIZE[31801]</value>
+		<value condition="$EXP[L_TripBelow1321]">$LOCALIZE[133]</value>
+		<value condition="$EXP[L_TripBelow1322]">$LOCALIZE[31317]</value>
+		<value condition="$EXP[L_TripBelow1323]">$LOCALIZE[134]</value>
+		<value condition="$EXP[L_TripBelow1324]">$LOCALIZE[31347]</value>
 	</variable>
 	<variable name="L_TripNextAt">
 		<value condition="$EXP[L_TripBelow1102]">$INFO[Container(1102).Position]</value>
@@ -201,10 +209,18 @@
 		<value condition="$EXP[L_TripBelow1224]">$INFO[Container(1224).Position]</value>
 		<value condition="$EXP[L_TripBelow1301]">$INFO[Container(1301).Position]</value>
 		<value condition="$EXP[L_TripBelow1302]">$INFO[Container(1302).Position]</value>
+		<value condition="$EXP[L_TripBelow1321]">$INFO[Container(1321).Position]</value>
+		<value condition="$EXP[L_TripBelow1322]">$INFO[Container(1322).Position]</value>
+		<value condition="$EXP[L_TripBelow1323]">$INFO[Container(1323).Position]</value>
+		<value condition="$EXP[L_TripBelow1324]">$INFO[Container(1324).Position]</value>
 	</variable>
 	<variable name="L_TripNextIs">
 		<value condition="$EXP[L_TripBelow1301]">wide</value>
 		<value condition="$EXP[L_TripBelow1302]">wide</value>
+		<value condition="$EXP[L_TripBelow1321]">round</value>
+		<value condition="$EXP[L_TripBelow1322]">cover</value>
+		<value condition="$EXP[L_TripBelow1323]">songs</value>
+		<value condition="$EXP[L_TripBelow1324]">cover</value>
 		<value condition="$EXP[L_NextStyled]">styled</value>
 		<value>posters</value>
 	</variable>
@@ -257,6 +273,18 @@
 		<value condition="$EXP[L_TripBelow1224]">$INFO[Container(1224).ListItemPosition(0).Property(poster)]</value>
 		<value condition="$EXP[L_TripBelow1301]">$INFO[Container(1301).ListItemPosition(0).Property(fanart)]</value>
 		<value condition="$EXP[L_TripBelow1302]">$INFO[Container(1302).ListItemPosition(0).Property(fanart)]</value>
+		<value condition="$EXP[L_TripBelow1321] + !String.IsEmpty(Container(1321).ListItemPosition(0).Property(cover))">$INFO[Container(1321).ListItemPosition(0).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1321] + !String.IsEmpty(Container(1321).ListItemPosition(0).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1321]"></value>
+		<value condition="$EXP[L_TripBelow1322] + !String.IsEmpty(Container(1322).ListItemPosition(0).Property(cover))">$INFO[Container(1322).ListItemPosition(0).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1322] + !String.IsEmpty(Container(1322).ListItemPosition(0).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1322]"></value>
+		<value condition="$EXP[L_TripBelow1323] + !String.IsEmpty(Container(1323).ListItemPosition(0).Property(cover))">$INFO[Container(1323).ListItemPosition(0).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1323] + !String.IsEmpty(Container(1323).ListItemPosition(0).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1323]"></value>
+		<value condition="$EXP[L_TripBelow1324] + !String.IsEmpty(Container(1324).ListItemPosition(0).Property(cover))">$INFO[Container(1324).ListItemPosition(0).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1324] + !String.IsEmpty(Container(1324).ListItemPosition(0).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1324]"></value>
 	</variable>
 	<variable name="L_TripNext1">
 		<value condition="$EXP[L_TripBelow1102]">$INFO[Container(1102).ListItemPosition(1).Property(poster)]</value>
@@ -307,6 +335,18 @@
 		<value condition="$EXP[L_TripBelow1224]">$INFO[Container(1224).ListItemPosition(1).Property(poster)]</value>
 		<value condition="$EXP[L_TripBelow1301]">$INFO[Container(1301).ListItemPosition(1).Property(fanart)]</value>
 		<value condition="$EXP[L_TripBelow1302]">$INFO[Container(1302).ListItemPosition(1).Property(fanart)]</value>
+		<value condition="$EXP[L_TripBelow1321] + !String.IsEmpty(Container(1321).ListItemPosition(1).Property(cover))">$INFO[Container(1321).ListItemPosition(1).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1321] + !String.IsEmpty(Container(1321).ListItemPosition(1).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1321]"></value>
+		<value condition="$EXP[L_TripBelow1322] + !String.IsEmpty(Container(1322).ListItemPosition(1).Property(cover))">$INFO[Container(1322).ListItemPosition(1).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1322] + !String.IsEmpty(Container(1322).ListItemPosition(1).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1322]"></value>
+		<value condition="$EXP[L_TripBelow1323] + !String.IsEmpty(Container(1323).ListItemPosition(4).Property(cover))">$INFO[Container(1323).ListItemPosition(4).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1323] + !String.IsEmpty(Container(1323).ListItemPosition(4).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1323]"></value>
+		<value condition="$EXP[L_TripBelow1324] + !String.IsEmpty(Container(1324).ListItemPosition(1).Property(cover))">$INFO[Container(1324).ListItemPosition(1).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1324] + !String.IsEmpty(Container(1324).ListItemPosition(1).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1324]"></value>
 	</variable>
 	<variable name="L_TripNext2">
 		<value condition="$EXP[L_TripBelow1102]">$INFO[Container(1102).ListItemPosition(2).Property(poster)]</value>
@@ -357,6 +397,18 @@
 		<value condition="$EXP[L_TripBelow1224]">$INFO[Container(1224).ListItemPosition(2).Property(poster)]</value>
 		<value condition="$EXP[L_TripBelow1301]">$INFO[Container(1301).ListItemPosition(2).Property(fanart)]</value>
 		<value condition="$EXP[L_TripBelow1302]">$INFO[Container(1302).ListItemPosition(2).Property(fanart)]</value>
+		<value condition="$EXP[L_TripBelow1321] + !String.IsEmpty(Container(1321).ListItemPosition(2).Property(cover))">$INFO[Container(1321).ListItemPosition(2).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1321] + !String.IsEmpty(Container(1321).ListItemPosition(2).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1321]"></value>
+		<value condition="$EXP[L_TripBelow1322] + !String.IsEmpty(Container(1322).ListItemPosition(2).Property(cover))">$INFO[Container(1322).ListItemPosition(2).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1322] + !String.IsEmpty(Container(1322).ListItemPosition(2).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1322]"></value>
+		<value condition="$EXP[L_TripBelow1323] + !String.IsEmpty(Container(1323).ListItemPosition(8).Property(cover))">$INFO[Container(1323).ListItemPosition(8).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1323] + !String.IsEmpty(Container(1323).ListItemPosition(8).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1323]"></value>
+		<value condition="$EXP[L_TripBelow1324] + !String.IsEmpty(Container(1324).ListItemPosition(2).Property(cover))">$INFO[Container(1324).ListItemPosition(2).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1324] + !String.IsEmpty(Container(1324).ListItemPosition(2).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1324]"></value>
 	</variable>
 	<variable name="L_TripNext3">
 		<value condition="$EXP[L_TripBelow1102]">$INFO[Container(1102).ListItemPosition(3).Property(poster)]</value>
@@ -407,6 +459,18 @@
 		<value condition="$EXP[L_TripBelow1224]">$INFO[Container(1224).ListItemPosition(3).Property(poster)]</value>
 		<value condition="$EXP[L_TripBelow1301]">$INFO[Container(1301).ListItemPosition(3).Property(fanart)]</value>
 		<value condition="$EXP[L_TripBelow1302]">$INFO[Container(1302).ListItemPosition(3).Property(fanart)]</value>
+		<value condition="$EXP[L_TripBelow1321] + !String.IsEmpty(Container(1321).ListItemPosition(3).Property(cover))">$INFO[Container(1321).ListItemPosition(3).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1321] + !String.IsEmpty(Container(1321).ListItemPosition(3).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1321]"></value>
+		<value condition="$EXP[L_TripBelow1322] + !String.IsEmpty(Container(1322).ListItemPosition(3).Property(cover))">$INFO[Container(1322).ListItemPosition(3).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1322] + !String.IsEmpty(Container(1322).ListItemPosition(3).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1322]"></value>
+		<value condition="$EXP[L_TripBelow1323] + !String.IsEmpty(Container(1323).ListItemPosition(12).Property(cover))">$INFO[Container(1323).ListItemPosition(12).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1323] + !String.IsEmpty(Container(1323).ListItemPosition(12).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1323]"></value>
+		<value condition="$EXP[L_TripBelow1324] + !String.IsEmpty(Container(1324).ListItemPosition(3).Property(cover))">$INFO[Container(1324).ListItemPosition(3).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1324] + !String.IsEmpty(Container(1324).ListItemPosition(3).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1324]"></value>
 	</variable>
 	<variable name="L_TripNext4">
 		<value condition="$EXP[L_TripBelow1102]">$INFO[Container(1102).ListItemPosition(4).Property(poster)]</value>
@@ -457,6 +521,18 @@
 		<value condition="$EXP[L_TripBelow1224]">$INFO[Container(1224).ListItemPosition(4).Property(poster)]</value>
 		<value condition="$EXP[L_TripBelow1301]">$INFO[Container(1301).ListItemPosition(4).Property(fanart)]</value>
 		<value condition="$EXP[L_TripBelow1302]">$INFO[Container(1302).ListItemPosition(4).Property(fanart)]</value>
+		<value condition="$EXP[L_TripBelow1321] + !String.IsEmpty(Container(1321).ListItemPosition(4).Property(cover))">$INFO[Container(1321).ListItemPosition(4).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1321] + !String.IsEmpty(Container(1321).ListItemPosition(4).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1321]"></value>
+		<value condition="$EXP[L_TripBelow1322] + !String.IsEmpty(Container(1322).ListItemPosition(4).Property(cover))">$INFO[Container(1322).ListItemPosition(4).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1322] + !String.IsEmpty(Container(1322).ListItemPosition(4).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1322]"></value>
+		<value condition="$EXP[L_TripBelow1323] + !String.IsEmpty(Container(1323).ListItemPosition(16).Property(cover))">$INFO[Container(1323).ListItemPosition(16).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1323] + !String.IsEmpty(Container(1323).ListItemPosition(16).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1323]"></value>
+		<value condition="$EXP[L_TripBelow1324] + !String.IsEmpty(Container(1324).ListItemPosition(4).Property(cover))">$INFO[Container(1324).ListItemPosition(4).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1324] + !String.IsEmpty(Container(1324).ListItemPosition(4).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1324]"></value>
 	</variable>
 	<variable name="L_TripNext5">
 		<value condition="$EXP[L_TripBelow1102]">$INFO[Container(1102).ListItemPosition(5).Property(poster)]</value>
@@ -507,6 +583,18 @@
 		<value condition="$EXP[L_TripBelow1224]">$INFO[Container(1224).ListItemPosition(5).Property(poster)]</value>
 		<value condition="$EXP[L_TripBelow1301]">$INFO[Container(1301).ListItemPosition(5).Property(fanart)]</value>
 		<value condition="$EXP[L_TripBelow1302]">$INFO[Container(1302).ListItemPosition(5).Property(fanart)]</value>
+		<value condition="$EXP[L_TripBelow1321] + !String.IsEmpty(Container(1321).ListItemPosition(5).Property(cover))">$INFO[Container(1321).ListItemPosition(5).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1321] + !String.IsEmpty(Container(1321).ListItemPosition(5).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1321]"></value>
+		<value condition="$EXP[L_TripBelow1322] + !String.IsEmpty(Container(1322).ListItemPosition(5).Property(cover))">$INFO[Container(1322).ListItemPosition(5).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1322] + !String.IsEmpty(Container(1322).ListItemPosition(5).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1322]"></value>
+		<value condition="$EXP[L_TripBelow1323] + !String.IsEmpty(Container(1323).ListItemPosition(20).Property(cover))">$INFO[Container(1323).ListItemPosition(20).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1323] + !String.IsEmpty(Container(1323).ListItemPosition(20).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1323]"></value>
+		<value condition="$EXP[L_TripBelow1324] + !String.IsEmpty(Container(1324).ListItemPosition(5).Property(cover))">$INFO[Container(1324).ListItemPosition(5).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1324] + !String.IsEmpty(Container(1324).ListItemPosition(5).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1324]"></value>
 	</variable>
 	<variable name="L_TripNext6">
 		<value condition="$EXP[L_TripBelow1102]">$INFO[Container(1102).ListItemPosition(6).Property(poster)]</value>
@@ -557,6 +645,18 @@
 		<value condition="$EXP[L_TripBelow1224]">$INFO[Container(1224).ListItemPosition(6).Property(poster)]</value>
 		<value condition="$EXP[L_TripBelow1301]">$INFO[Container(1301).ListItemPosition(6).Property(fanart)]</value>
 		<value condition="$EXP[L_TripBelow1302]">$INFO[Container(1302).ListItemPosition(6).Property(fanart)]</value>
+		<value condition="$EXP[L_TripBelow1321] + !String.IsEmpty(Container(1321).ListItemPosition(6).Property(cover))">$INFO[Container(1321).ListItemPosition(6).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1321] + !String.IsEmpty(Container(1321).ListItemPosition(6).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1321]"></value>
+		<value condition="$EXP[L_TripBelow1322] + !String.IsEmpty(Container(1322).ListItemPosition(6).Property(cover))">$INFO[Container(1322).ListItemPosition(6).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1322] + !String.IsEmpty(Container(1322).ListItemPosition(6).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1322]"></value>
+		<value condition="$EXP[L_TripBelow1323] + !String.IsEmpty(Container(1323).ListItemPosition(24).Property(cover))">$INFO[Container(1323).ListItemPosition(24).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1323] + !String.IsEmpty(Container(1323).ListItemPosition(24).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1323]"></value>
+		<value condition="$EXP[L_TripBelow1324] + !String.IsEmpty(Container(1324).ListItemPosition(6).Property(cover))">$INFO[Container(1324).ListItemPosition(6).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1324] + !String.IsEmpty(Container(1324).ListItemPosition(6).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1324]"></value>
 	</variable>
 	<variable name="L_TripNext7">
 		<value condition="$EXP[L_TripBelow1102]">$INFO[Container(1102).ListItemPosition(7).Property(poster)]</value>
@@ -607,6 +707,18 @@
 		<value condition="$EXP[L_TripBelow1224]">$INFO[Container(1224).ListItemPosition(7).Property(poster)]</value>
 		<value condition="$EXP[L_TripBelow1301]">$INFO[Container(1301).ListItemPosition(7).Property(fanart)]</value>
 		<value condition="$EXP[L_TripBelow1302]">$INFO[Container(1302).ListItemPosition(7).Property(fanart)]</value>
+		<value condition="$EXP[L_TripBelow1321] + !String.IsEmpty(Container(1321).ListItemPosition(7).Property(cover))">$INFO[Container(1321).ListItemPosition(7).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1321] + !String.IsEmpty(Container(1321).ListItemPosition(7).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1321]"></value>
+		<value condition="$EXP[L_TripBelow1322] + !String.IsEmpty(Container(1322).ListItemPosition(7).Property(cover))">$INFO[Container(1322).ListItemPosition(7).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1322] + !String.IsEmpty(Container(1322).ListItemPosition(7).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1322]"></value>
+		<value condition="$EXP[L_TripBelow1323] + !String.IsEmpty(Container(1323).ListItemPosition(28).Property(cover))">$INFO[Container(1323).ListItemPosition(28).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1323] + !String.IsEmpty(Container(1323).ListItemPosition(28).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1323]"></value>
+		<value condition="$EXP[L_TripBelow1324] + !String.IsEmpty(Container(1324).ListItemPosition(7).Property(cover))">$INFO[Container(1324).ListItemPosition(7).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1324] + !String.IsEmpty(Container(1324).ListItemPosition(7).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1324]"></value>
 	</variable>
 	<variable name="L_TripNext8">
 		<value condition="$EXP[L_TripBelow1102]">$INFO[Container(1102).ListItemPosition(8).Property(poster)]</value>
@@ -657,6 +769,18 @@
 		<value condition="$EXP[L_TripBelow1224]">$INFO[Container(1224).ListItemPosition(8).Property(poster)]</value>
 		<value condition="$EXP[L_TripBelow1301]">$INFO[Container(1301).ListItemPosition(8).Property(fanart)]</value>
 		<value condition="$EXP[L_TripBelow1302]">$INFO[Container(1302).ListItemPosition(8).Property(fanart)]</value>
+		<value condition="$EXP[L_TripBelow1321] + !String.IsEmpty(Container(1321).ListItemPosition(8).Property(cover))">$INFO[Container(1321).ListItemPosition(8).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1321] + !String.IsEmpty(Container(1321).ListItemPosition(8).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1321]"></value>
+		<value condition="$EXP[L_TripBelow1322] + !String.IsEmpty(Container(1322).ListItemPosition(8).Property(cover))">$INFO[Container(1322).ListItemPosition(8).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1322] + !String.IsEmpty(Container(1322).ListItemPosition(8).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1322]"></value>
+		<value condition="$EXP[L_TripBelow1323] + !String.IsEmpty(Container(1323).ListItemPosition(32).Property(cover))">$INFO[Container(1323).ListItemPosition(32).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1323] + !String.IsEmpty(Container(1323).ListItemPosition(32).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1323]"></value>
+		<value condition="$EXP[L_TripBelow1324] + !String.IsEmpty(Container(1324).ListItemPosition(8).Property(cover))">$INFO[Container(1324).ListItemPosition(8).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1324] + !String.IsEmpty(Container(1324).ListItemPosition(8).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1324]"></value>
 	</variable>
 	<variable name="L_TripNext9">
 		<value condition="$EXP[L_TripBelow1102]">$INFO[Container(1102).ListItemPosition(9).Property(poster)]</value>
@@ -707,6 +831,18 @@
 		<value condition="$EXP[L_TripBelow1224]">$INFO[Container(1224).ListItemPosition(9).Property(poster)]</value>
 		<value condition="$EXP[L_TripBelow1301]">$INFO[Container(1301).ListItemPosition(9).Property(fanart)]</value>
 		<value condition="$EXP[L_TripBelow1302]">$INFO[Container(1302).ListItemPosition(9).Property(fanart)]</value>
+		<value condition="$EXP[L_TripBelow1321] + !String.IsEmpty(Container(1321).ListItemPosition(9).Property(cover))">$INFO[Container(1321).ListItemPosition(9).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1321] + !String.IsEmpty(Container(1321).ListItemPosition(9).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1321]"></value>
+		<value condition="$EXP[L_TripBelow1322] + !String.IsEmpty(Container(1322).ListItemPosition(9).Property(cover))">$INFO[Container(1322).ListItemPosition(9).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1322] + !String.IsEmpty(Container(1322).ListItemPosition(9).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1322]"></value>
+		<value condition="$EXP[L_TripBelow1323] + !String.IsEmpty(Container(1323).ListItemPosition(36).Property(cover))">$INFO[Container(1323).ListItemPosition(36).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1323] + !String.IsEmpty(Container(1323).ListItemPosition(36).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1323]"></value>
+		<value condition="$EXP[L_TripBelow1324] + !String.IsEmpty(Container(1324).ListItemPosition(9).Property(cover))">$INFO[Container(1324).ListItemPosition(9).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1324] + !String.IsEmpty(Container(1324).ListItemPosition(9).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1324]"></value>
 	</variable>
 	<variable name="L_TripNext10">
 		<value condition="$EXP[L_TripBelow1102]">$INFO[Container(1102).ListItemPosition(10).Property(poster)]</value>
@@ -757,6 +893,18 @@
 		<value condition="$EXP[L_TripBelow1224]">$INFO[Container(1224).ListItemPosition(10).Property(poster)]</value>
 		<value condition="$EXP[L_TripBelow1301]">$INFO[Container(1301).ListItemPosition(10).Property(fanart)]</value>
 		<value condition="$EXP[L_TripBelow1302]">$INFO[Container(1302).ListItemPosition(10).Property(fanart)]</value>
+		<value condition="$EXP[L_TripBelow1321] + !String.IsEmpty(Container(1321).ListItemPosition(10).Property(cover))">$INFO[Container(1321).ListItemPosition(10).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1321] + !String.IsEmpty(Container(1321).ListItemPosition(10).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1321]"></value>
+		<value condition="$EXP[L_TripBelow1322] + !String.IsEmpty(Container(1322).ListItemPosition(10).Property(cover))">$INFO[Container(1322).ListItemPosition(10).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1322] + !String.IsEmpty(Container(1322).ListItemPosition(10).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1322]"></value>
+		<value condition="$EXP[L_TripBelow1323] + !String.IsEmpty(Container(1323).ListItemPosition(40).Property(cover))">$INFO[Container(1323).ListItemPosition(40).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1323] + !String.IsEmpty(Container(1323).ListItemPosition(40).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1323]"></value>
+		<value condition="$EXP[L_TripBelow1324] + !String.IsEmpty(Container(1324).ListItemPosition(10).Property(cover))">$INFO[Container(1324).ListItemPosition(10).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1324] + !String.IsEmpty(Container(1324).ListItemPosition(10).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1324]"></value>
 	</variable>
 	<variable name="L_TripNext11">
 		<value condition="$EXP[L_TripBelow1102]">$INFO[Container(1102).ListItemPosition(11).Property(poster)]</value>
@@ -807,6 +955,30 @@
 		<value condition="$EXP[L_TripBelow1224]">$INFO[Container(1224).ListItemPosition(11).Property(poster)]</value>
 		<value condition="$EXP[L_TripBelow1301]">$INFO[Container(1301).ListItemPosition(11).Property(fanart)]</value>
 		<value condition="$EXP[L_TripBelow1302]">$INFO[Container(1302).ListItemPosition(11).Property(fanart)]</value>
+		<value condition="$EXP[L_TripBelow1321] + !String.IsEmpty(Container(1321).ListItemPosition(11).Property(cover))">$INFO[Container(1321).ListItemPosition(11).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1321] + !String.IsEmpty(Container(1321).ListItemPosition(11).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1321]"></value>
+		<value condition="$EXP[L_TripBelow1322] + !String.IsEmpty(Container(1322).ListItemPosition(11).Property(cover))">$INFO[Container(1322).ListItemPosition(11).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1322] + !String.IsEmpty(Container(1322).ListItemPosition(11).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1322]"></value>
+		<value condition="$EXP[L_TripBelow1323] + !String.IsEmpty(Container(1323).ListItemPosition(44).Property(cover))">$INFO[Container(1323).ListItemPosition(44).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1323] + !String.IsEmpty(Container(1323).ListItemPosition(44).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1323]"></value>
+		<value condition="$EXP[L_TripBelow1324] + !String.IsEmpty(Container(1324).ListItemPosition(11).Property(cover))">$INFO[Container(1324).ListItemPosition(11).Property(cover)]</value>
+		<value condition="$EXP[L_TripBelow1324] + !String.IsEmpty(Container(1324).ListItemPosition(11).Label)">none</value>
+		<value condition="$EXP[L_TripBelow1324]"></value>
+	</variable>
+	<variable name="L_TripNextName0">
+		<value condition="$EXP[L_TripBelow1323]">$INFO[Container(1323).ListItemPosition(0).Label]</value>
+	</variable>
+	<variable name="L_TripNextName1">
+		<value condition="$EXP[L_TripBelow1323]">$INFO[Container(1323).ListItemPosition(4).Label]</value>
+	</variable>
+	<variable name="L_TripNextName2">
+		<value condition="$EXP[L_TripBelow1323]">$INFO[Container(1323).ListItemPosition(8).Label]</value>
+	</variable>
+	<variable name="L_TripNextName3">
+		<value condition="$EXP[L_TripBelow1323]">$INFO[Container(1323).ListItemPosition(12).Label]</value>
 	</variable>
 	<variable name="L_DlIcon_kept_poster0">
 		<value condition="String.IsEqual(Window(Home).Property(lumen.trip.p0.mark),downloading)">lumen/dl_active.png</value>
@@ -6568,6 +6740,18 @@
 							<label>$VAR[L_HomeSetup]</label>
 						</control>
 					</control>
+					<control type="label">
+						<left>40</left>
+						<top>40</top>
+						<width>490</width>
+						<height>64</height>
+						<font>L_Menu</font>
+						<textcolor>E6FFFFFF</textcolor>
+						<selectedcolor>E6FFFFFF</selectedcolor>
+						<aligny>center</aligny>
+						<label>"$INFO[Window(Home).Property(lumen.query_raw)]"</label>
+						<visible>Skin.HasSetting(lumen_music) + String.IsEqual(Window(Home).Property(lumen.page),search) + String.IsEqual(Window(Home).Property(lumen.trip.stage),rows) + !String.IsEmpty(Window(Home).Property(lumen.query_raw))</visible>
+					</control>
 				</control>
 				<control type="group">
 					<visible>String.IsEqual(Window(Home).Property(lumen.trip.stage),list)</visible>
@@ -6921,6 +7105,647 @@
 						<height>225</height>
 						<texture diffuse="lumen/mask_landscape.png" colordiffuse="47000000">lumen/white.png</texture>
 					</control>
+				</control>
+			</control>
+		</control>
+		<control type="group">
+			<visible>String.IsEqual(Window(Home).Property(lumen.trip.nis),round)</visible>
+			<control type="group">
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.n0))</visible>
+				<left>20</left>
+				<top>1010</top>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>260</width>
+					<height>260</height>
+					<texture diffuse="lumen/mask_round.png" colordiffuse="FF26262B">lumen/white.png</texture>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>260</width>
+					<height>260</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="lumen/mask_round.png" background="true">$INFO[Window(Home).Property(lumen.trip.n0)]</texture>
+					<visible>!String.IsEqual(Window(Home).Property(lumen.trip.n0),none)</visible>
+				</control>
+			</control>
+			<control type="group">
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.n1))</visible>
+				<left>316</left>
+				<top>1010</top>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>260</width>
+					<height>260</height>
+					<texture diffuse="lumen/mask_round.png" colordiffuse="FF26262B">lumen/white.png</texture>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>260</width>
+					<height>260</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="lumen/mask_round.png" background="true">$INFO[Window(Home).Property(lumen.trip.n1)]</texture>
+					<visible>!String.IsEqual(Window(Home).Property(lumen.trip.n1),none)</visible>
+				</control>
+			</control>
+			<control type="group">
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.n2))</visible>
+				<left>612</left>
+				<top>1010</top>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>260</width>
+					<height>260</height>
+					<texture diffuse="lumen/mask_round.png" colordiffuse="FF26262B">lumen/white.png</texture>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>260</width>
+					<height>260</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="lumen/mask_round.png" background="true">$INFO[Window(Home).Property(lumen.trip.n2)]</texture>
+					<visible>!String.IsEqual(Window(Home).Property(lumen.trip.n2),none)</visible>
+				</control>
+			</control>
+			<control type="group">
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.n3))</visible>
+				<left>908</left>
+				<top>1010</top>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>260</width>
+					<height>260</height>
+					<texture diffuse="lumen/mask_round.png" colordiffuse="FF26262B">lumen/white.png</texture>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>260</width>
+					<height>260</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="lumen/mask_round.png" background="true">$INFO[Window(Home).Property(lumen.trip.n3)]</texture>
+					<visible>!String.IsEqual(Window(Home).Property(lumen.trip.n3),none)</visible>
+				</control>
+			</control>
+			<control type="group">
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.n4))</visible>
+				<left>1204</left>
+				<top>1010</top>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>260</width>
+					<height>260</height>
+					<texture diffuse="lumen/mask_round.png" colordiffuse="FF26262B">lumen/white.png</texture>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>260</width>
+					<height>260</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="lumen/mask_round.png" background="true">$INFO[Window(Home).Property(lumen.trip.n4)]</texture>
+					<visible>!String.IsEqual(Window(Home).Property(lumen.trip.n4),none)</visible>
+				</control>
+			</control>
+			<control type="group">
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.n5))</visible>
+				<left>1500</left>
+				<top>1010</top>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>260</width>
+					<height>260</height>
+					<texture diffuse="lumen/mask_round.png" colordiffuse="FF26262B">lumen/white.png</texture>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>260</width>
+					<height>260</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="lumen/mask_round.png" background="true">$INFO[Window(Home).Property(lumen.trip.n5)]</texture>
+					<visible>!String.IsEqual(Window(Home).Property(lumen.trip.n5),none)</visible>
+				</control>
+			</control>
+			<control type="group">
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.n6))</visible>
+				<left>1796</left>
+				<top>1010</top>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>260</width>
+					<height>260</height>
+					<texture diffuse="lumen/mask_round.png" colordiffuse="FF26262B">lumen/white.png</texture>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>260</width>
+					<height>260</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="lumen/mask_round.png" background="true">$INFO[Window(Home).Property(lumen.trip.n6)]</texture>
+					<visible>!String.IsEqual(Window(Home).Property(lumen.trip.n6),none)</visible>
+				</control>
+			</control>
+			<control type="group">
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.n7))</visible>
+				<left>2092</left>
+				<top>1010</top>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>260</width>
+					<height>260</height>
+					<texture diffuse="lumen/mask_round.png" colordiffuse="FF26262B">lumen/white.png</texture>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>260</width>
+					<height>260</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="lumen/mask_round.png" background="true">$INFO[Window(Home).Property(lumen.trip.n7)]</texture>
+					<visible>!String.IsEqual(Window(Home).Property(lumen.trip.n7),none)</visible>
+				</control>
+			</control>
+			<control type="group">
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.n8))</visible>
+				<left>2388</left>
+				<top>1010</top>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>260</width>
+					<height>260</height>
+					<texture diffuse="lumen/mask_round.png" colordiffuse="FF26262B">lumen/white.png</texture>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>260</width>
+					<height>260</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="lumen/mask_round.png" background="true">$INFO[Window(Home).Property(lumen.trip.n8)]</texture>
+					<visible>!String.IsEqual(Window(Home).Property(lumen.trip.n8),none)</visible>
+				</control>
+			</control>
+			<control type="group">
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.n9))</visible>
+				<left>2684</left>
+				<top>1010</top>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>260</width>
+					<height>260</height>
+					<texture diffuse="lumen/mask_round.png" colordiffuse="FF26262B">lumen/white.png</texture>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>260</width>
+					<height>260</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="lumen/mask_round.png" background="true">$INFO[Window(Home).Property(lumen.trip.n9)]</texture>
+					<visible>!String.IsEqual(Window(Home).Property(lumen.trip.n9),none)</visible>
+				</control>
+			</control>
+			<control type="group">
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.n10))</visible>
+				<left>2980</left>
+				<top>1010</top>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>260</width>
+					<height>260</height>
+					<texture diffuse="lumen/mask_round.png" colordiffuse="FF26262B">lumen/white.png</texture>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>260</width>
+					<height>260</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="lumen/mask_round.png" background="true">$INFO[Window(Home).Property(lumen.trip.n10)]</texture>
+					<visible>!String.IsEqual(Window(Home).Property(lumen.trip.n10),none)</visible>
+				</control>
+			</control>
+			<control type="group">
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.n11))</visible>
+				<left>3276</left>
+				<top>1010</top>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>260</width>
+					<height>260</height>
+					<texture diffuse="lumen/mask_round.png" colordiffuse="FF26262B">lumen/white.png</texture>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>260</width>
+					<height>260</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="lumen/mask_round.png" background="true">$INFO[Window(Home).Property(lumen.trip.n11)]</texture>
+					<visible>!String.IsEqual(Window(Home).Property(lumen.trip.n11),none)</visible>
+				</control>
+			</control>
+		</control>
+		<control type="group">
+			<visible>String.IsEqual(Window(Home).Property(lumen.trip.nis),cover)</visible>
+			<control type="group">
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.n0))</visible>
+				<left>20</left>
+				<top>1010</top>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>270</width>
+					<height>270</height>
+					<texture diffuse="lumen/mask_cover.png" colordiffuse="FF26262B">lumen/white.png</texture>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>270</width>
+					<height>270</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="lumen/mask_cover.png" background="true">$INFO[Window(Home).Property(lumen.trip.n0)]</texture>
+					<visible>!String.IsEqual(Window(Home).Property(lumen.trip.n0),none)</visible>
+				</control>
+			</control>
+			<control type="group">
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.n1))</visible>
+				<left>318</left>
+				<top>1010</top>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>270</width>
+					<height>270</height>
+					<texture diffuse="lumen/mask_cover.png" colordiffuse="FF26262B">lumen/white.png</texture>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>270</width>
+					<height>270</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="lumen/mask_cover.png" background="true">$INFO[Window(Home).Property(lumen.trip.n1)]</texture>
+					<visible>!String.IsEqual(Window(Home).Property(lumen.trip.n1),none)</visible>
+				</control>
+			</control>
+			<control type="group">
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.n2))</visible>
+				<left>616</left>
+				<top>1010</top>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>270</width>
+					<height>270</height>
+					<texture diffuse="lumen/mask_cover.png" colordiffuse="FF26262B">lumen/white.png</texture>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>270</width>
+					<height>270</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="lumen/mask_cover.png" background="true">$INFO[Window(Home).Property(lumen.trip.n2)]</texture>
+					<visible>!String.IsEqual(Window(Home).Property(lumen.trip.n2),none)</visible>
+				</control>
+			</control>
+			<control type="group">
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.n3))</visible>
+				<left>914</left>
+				<top>1010</top>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>270</width>
+					<height>270</height>
+					<texture diffuse="lumen/mask_cover.png" colordiffuse="FF26262B">lumen/white.png</texture>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>270</width>
+					<height>270</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="lumen/mask_cover.png" background="true">$INFO[Window(Home).Property(lumen.trip.n3)]</texture>
+					<visible>!String.IsEqual(Window(Home).Property(lumen.trip.n3),none)</visible>
+				</control>
+			</control>
+			<control type="group">
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.n4))</visible>
+				<left>1212</left>
+				<top>1010</top>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>270</width>
+					<height>270</height>
+					<texture diffuse="lumen/mask_cover.png" colordiffuse="FF26262B">lumen/white.png</texture>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>270</width>
+					<height>270</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="lumen/mask_cover.png" background="true">$INFO[Window(Home).Property(lumen.trip.n4)]</texture>
+					<visible>!String.IsEqual(Window(Home).Property(lumen.trip.n4),none)</visible>
+				</control>
+			</control>
+			<control type="group">
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.n5))</visible>
+				<left>1510</left>
+				<top>1010</top>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>270</width>
+					<height>270</height>
+					<texture diffuse="lumen/mask_cover.png" colordiffuse="FF26262B">lumen/white.png</texture>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>270</width>
+					<height>270</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="lumen/mask_cover.png" background="true">$INFO[Window(Home).Property(lumen.trip.n5)]</texture>
+					<visible>!String.IsEqual(Window(Home).Property(lumen.trip.n5),none)</visible>
+				</control>
+			</control>
+			<control type="group">
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.n6))</visible>
+				<left>1808</left>
+				<top>1010</top>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>270</width>
+					<height>270</height>
+					<texture diffuse="lumen/mask_cover.png" colordiffuse="FF26262B">lumen/white.png</texture>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>270</width>
+					<height>270</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="lumen/mask_cover.png" background="true">$INFO[Window(Home).Property(lumen.trip.n6)]</texture>
+					<visible>!String.IsEqual(Window(Home).Property(lumen.trip.n6),none)</visible>
+				</control>
+			</control>
+			<control type="group">
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.n7))</visible>
+				<left>2106</left>
+				<top>1010</top>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>270</width>
+					<height>270</height>
+					<texture diffuse="lumen/mask_cover.png" colordiffuse="FF26262B">lumen/white.png</texture>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>270</width>
+					<height>270</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="lumen/mask_cover.png" background="true">$INFO[Window(Home).Property(lumen.trip.n7)]</texture>
+					<visible>!String.IsEqual(Window(Home).Property(lumen.trip.n7),none)</visible>
+				</control>
+			</control>
+			<control type="group">
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.n8))</visible>
+				<left>2404</left>
+				<top>1010</top>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>270</width>
+					<height>270</height>
+					<texture diffuse="lumen/mask_cover.png" colordiffuse="FF26262B">lumen/white.png</texture>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>270</width>
+					<height>270</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="lumen/mask_cover.png" background="true">$INFO[Window(Home).Property(lumen.trip.n8)]</texture>
+					<visible>!String.IsEqual(Window(Home).Property(lumen.trip.n8),none)</visible>
+				</control>
+			</control>
+			<control type="group">
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.n9))</visible>
+				<left>2702</left>
+				<top>1010</top>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>270</width>
+					<height>270</height>
+					<texture diffuse="lumen/mask_cover.png" colordiffuse="FF26262B">lumen/white.png</texture>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>270</width>
+					<height>270</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="lumen/mask_cover.png" background="true">$INFO[Window(Home).Property(lumen.trip.n9)]</texture>
+					<visible>!String.IsEqual(Window(Home).Property(lumen.trip.n9),none)</visible>
+				</control>
+			</control>
+			<control type="group">
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.n10))</visible>
+				<left>3000</left>
+				<top>1010</top>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>270</width>
+					<height>270</height>
+					<texture diffuse="lumen/mask_cover.png" colordiffuse="FF26262B">lumen/white.png</texture>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>270</width>
+					<height>270</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="lumen/mask_cover.png" background="true">$INFO[Window(Home).Property(lumen.trip.n10)]</texture>
+					<visible>!String.IsEqual(Window(Home).Property(lumen.trip.n10),none)</visible>
+				</control>
+			</control>
+			<control type="group">
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.n11))</visible>
+				<left>3298</left>
+				<top>1010</top>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>270</width>
+					<height>270</height>
+					<texture diffuse="lumen/mask_cover.png" colordiffuse="FF26262B">lumen/white.png</texture>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>270</width>
+					<height>270</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="lumen/mask_cover.png" background="true">$INFO[Window(Home).Property(lumen.trip.n11)]</texture>
+					<visible>!String.IsEqual(Window(Home).Property(lumen.trip.n11),none)</visible>
+				</control>
+			</control>
+		</control>
+		<control type="group">
+			<visible>String.IsEqual(Window(Home).Property(lumen.trip.nis),songs)</visible>
+			<control type="group">
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.n0))</visible>
+				<left>20</left>
+				<top>1010</top>
+				<control type="image">
+					<left>30</left>
+					<top>16</top>
+					<width>60</width>
+					<height>60</height>
+					<texture diffuse="lumen/mask_song.png" colordiffuse="FF26262B">lumen/white.png</texture>
+				</control>
+				<control type="image">
+					<left>30</left>
+					<top>16</top>
+					<width>60</width>
+					<height>60</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="lumen/mask_song.png" background="true">$INFO[Window(Home).Property(lumen.trip.n0)]</texture>
+					<visible>!String.IsEqual(Window(Home).Property(lumen.trip.n0),none)</visible>
+				</control>
+				<control type="label">
+					<left>108</left>
+					<top>12</top>
+					<width>390</width>
+					<height>36</height>
+					<font>L_SrcL1</font>
+					<textcolor>E6FFFFFF</textcolor>
+					<selectedcolor>E6FFFFFF</selectedcolor>
+					<aligny>center</aligny>
+					<label>$INFO[Window(Home).Property(lumen.trip.s0)]</label>
+				</control>
+			</control>
+			<control type="group">
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.n1))</visible>
+				<left>634</left>
+				<top>1010</top>
+				<control type="image">
+					<left>30</left>
+					<top>16</top>
+					<width>60</width>
+					<height>60</height>
+					<texture diffuse="lumen/mask_song.png" colordiffuse="FF26262B">lumen/white.png</texture>
+				</control>
+				<control type="image">
+					<left>30</left>
+					<top>16</top>
+					<width>60</width>
+					<height>60</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="lumen/mask_song.png" background="true">$INFO[Window(Home).Property(lumen.trip.n1)]</texture>
+					<visible>!String.IsEqual(Window(Home).Property(lumen.trip.n1),none)</visible>
+				</control>
+				<control type="label">
+					<left>108</left>
+					<top>12</top>
+					<width>390</width>
+					<height>36</height>
+					<font>L_SrcL1</font>
+					<textcolor>E6FFFFFF</textcolor>
+					<selectedcolor>E6FFFFFF</selectedcolor>
+					<aligny>center</aligny>
+					<label>$INFO[Window(Home).Property(lumen.trip.s1)]</label>
+				</control>
+			</control>
+			<control type="group">
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.n2))</visible>
+				<left>1248</left>
+				<top>1010</top>
+				<control type="image">
+					<left>30</left>
+					<top>16</top>
+					<width>60</width>
+					<height>60</height>
+					<texture diffuse="lumen/mask_song.png" colordiffuse="FF26262B">lumen/white.png</texture>
+				</control>
+				<control type="image">
+					<left>30</left>
+					<top>16</top>
+					<width>60</width>
+					<height>60</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="lumen/mask_song.png" background="true">$INFO[Window(Home).Property(lumen.trip.n2)]</texture>
+					<visible>!String.IsEqual(Window(Home).Property(lumen.trip.n2),none)</visible>
+				</control>
+				<control type="label">
+					<left>108</left>
+					<top>12</top>
+					<width>390</width>
+					<height>36</height>
+					<font>L_SrcL1</font>
+					<textcolor>E6FFFFFF</textcolor>
+					<selectedcolor>E6FFFFFF</selectedcolor>
+					<aligny>center</aligny>
+					<label>$INFO[Window(Home).Property(lumen.trip.s2)]</label>
+				</control>
+			</control>
+			<control type="group">
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.n3))</visible>
+				<left>1862</left>
+				<top>1010</top>
+				<control type="image">
+					<left>30</left>
+					<top>16</top>
+					<width>60</width>
+					<height>60</height>
+					<texture diffuse="lumen/mask_song.png" colordiffuse="FF26262B">lumen/white.png</texture>
+				</control>
+				<control type="image">
+					<left>30</left>
+					<top>16</top>
+					<width>60</width>
+					<height>60</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="lumen/mask_song.png" background="true">$INFO[Window(Home).Property(lumen.trip.n3)]</texture>
+					<visible>!String.IsEqual(Window(Home).Property(lumen.trip.n3),none)</visible>
+				</control>
+				<control type="label">
+					<left>108</left>
+					<top>12</top>
+					<width>390</width>
+					<height>36</height>
+					<font>L_SrcL1</font>
+					<textcolor>E6FFFFFF</textcolor>
+					<selectedcolor>E6FFFFFF</selectedcolor>
+					<aligny>center</aligny>
+					<label>$INFO[Window(Home).Property(lumen.trip.s3)]</label>
 				</control>
 			</control>
 		</control>
@@ -18083,6 +18908,10 @@
 		<onunload condition="$EXP[L_TripLeaves]">SetProperty(lumen.trip.n10,$ESCVAR[L_TripNext10],home)</onunload>
 		<onunload condition="$EXP[L_TripLeaves]">SetProperty(lumen.trip.n11,$ESCVAR[L_TripNext11],home)</onunload>
 		<onunload condition="$EXP[L_TripLeaves]">SetProperty(lumen.trip.nis,$ESCVAR[L_TripNextIs],home)</onunload>
+		<onunload condition="$EXP[L_TripLeaves]">SetProperty(lumen.trip.s0,$ESCVAR[L_TripNextName0],home)</onunload>
+		<onunload condition="$EXP[L_TripLeaves]">SetProperty(lumen.trip.s1,$ESCVAR[L_TripNextName1],home)</onunload>
+		<onunload condition="$EXP[L_TripLeaves]">SetProperty(lumen.trip.s2,$ESCVAR[L_TripNextName2],home)</onunload>
+		<onunload condition="$EXP[L_TripLeaves]">SetProperty(lumen.trip.s3,$ESCVAR[L_TripNextName3],home)</onunload>
 		<onunload condition="$EXP[L_TripPicks]">SetProperty(lumen.trip.title,$ESCVAR[L_SurpriseRow],home)</onunload>
 		<onunload condition="Window.Next(1153)">SetProperty(lumen.trip.logo,$ESCVAR[L_Hero_logo],home)</onunload>
 		<onunload condition="Window.Next(1153)">SetProperty(lumen.trip.name,$ESCVAR[L_Hero_name],home)</onunload>

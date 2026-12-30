@@ -166,7 +166,7 @@ LONG = '!String.IsEmpty(Window(Home).Property(lumen.longpress))'
 def find_row():
 	"""L_FindRow: one of what a search found in the music library (build_home.py FINDS), always in the same style."""
 	given = {k: '$PARAM[%s]' % k for k in TAKEN}
-	return ('<include name="L_FindRow"><definition><control type="group"><height>%d</height>' % (HEIGHT + PEEK) +
+	return ('<include name="L_FindRow"><definition><control type="group">%s<height>%d</height>' % (use('L_StyledBack', '!' + LITE, id=ID), HEIGHT + PEEK) +
 		'<animation effect="fade" start="100" end="0" time="150" condition="$PARAM[passed]">Conditional</animation><visible>$PARAM[shown]</visible><include>L_RowGoes</include>' +
 		'<control type="label"><left>40</left><top>-10</top><width>1200</width><height>40</height><font>L_Header</font><textcolor>E6FFFFFF</textcolor><label>$PARAM[title]</label></control>' +
 		use('L_Music_$PARAM[style]', **given) + '</control></definition></include>')
@@ -175,7 +175,7 @@ def find_row():
 def find_hero():
 	"""On the search page: the cover of a card of music, and what was looked for, which the search field says only while it has the focus."""
 	return ('<include name="L_FindHero"><control type="group">%s%s' % (home.layer('search', 0), use('L_MusicCrisp', page='search')) +
-		'<control type="group">%s%s</control></control></include>' % (home.gives_way(home.SEARCH), words(40, 40, 490, 64, 'L_Menu', '"$INFO[Window(Home).Property(lumen.query_raw)]"', 'E6FFFFFF', when='!String.IsEmpty(Window(Home).Property(lumen.query_raw))')))
+		'<control type="group">%s<control type="group"><include condition="!%s">L_HomeBarBack</include>%s</control></control></control></include>' % (home.gives_way(home.SEARCH), LITE, words(40, 40, 490, 64, 'L_Menu', '"$INFO[Window(Home).Property(lumen.query_raw)]"', 'E6FFFFFF', when='!String.IsEmpty(Window(Home).Property(lumen.query_raw))')))
 
 
 def plays(item):
@@ -320,8 +320,11 @@ def pill():
 	"""Beside the tabs while music plays, on every page of Home: what plays; OK opens the player."""
 	x, w = home.PLAYING_X, home.PLAYING_W
 	on = home.ON % home.PLAYING
-	bars_ = lambda colour, when, x=x + w - 52: ''.join(image(x + 9 * k, 40 + 40 - tall, 5, tall, 'lumen/white.png', colour, when) for k, tall in enumerate((12, 22, 16)))
-	said = lambda ink, soft, when: group(home.gives_way(when), words(x + 64, 44, w - 128, 32, 'L_SrcL2', '$INFO[MusicPlayer.Title]', ink), words(x + 64, 70, w - 128, 28, 'L_Small', '$INFO[MusicPlayer.Artist]', soft), bars_(ink, None))
+	# the bars move while it plays (plays.gif, make_textures.py) and lie low and still while it is paused; in Lite they stand still, high or low
+	three = lambda colour, of=1, *more: group(*more, *(image(x + w - 52 + 9 * k, 80 - tall, 5, tall, 'lumen/white.png', colour) for k, tall in enumerate(round(tall * of) for tall in (12, 22, 16))))
+	sinks = anim('Visible', 'fade', 0, 100, 200) + anim('Hidden', 'fade', 100, 0, 200)
+	bars_ = lambda colour: three(colour, .35) + three(colour, 1, vis('!Player.Paused + ' + LITE)) + group(vis('!Player.Paused + !' + LITE), sinks, image(x + w - 52, 48, 32, 32, 'lumen/plays.gif', colour))
+	said = lambda ink, soft, when: group(home.gives_way(when), words(x + 64, 44, w - 128, 32, 'L_SrcL2', '$INFO[MusicPlayer.Title]', ink), words(x + 64, 70, w - 128, 28, 'L_Small', '$INFO[MusicPlayer.Artist]', soft), bars_(ink))
 	starts = '<control type="group"><visible>%s + !%s</visible>' % (home.PLAYS, home.SEARCH) + ''.join(not_in_lite(n) for n in ('L_HomeClock', 'L_HomeClockBack', 'L_TabFades'))
 	# Under: below the tabs' light, which glides over it to its place here, or on to the settings icon (build_home.py marks)
 	return ('<include name="L_MusicPillUnder">' + starts + image(x, 40, w, 64, 'lumen/pill.png', 'CC2B2B30', border=32) + '</control></include>\n<include name="L_MusicPill">' + starts +

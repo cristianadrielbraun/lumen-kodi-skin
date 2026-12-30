@@ -28,7 +28,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_home as home  # noqa: E402
 from build_dialogs import had_focus  # noqa: E402
 from build_records import pretty  # noqa: E402
-from build_row_styles import LITE, P, anim, box, group, image, use, vis, words  # noqa: E402
+from build_row_styles import LITE, OUTWARD, P, anim, box, group, image, use, vis, words  # noqa: E402
 
 XML = os.path.join(home.ROOT, 'skin.lumen', 'xml')
 LOOKS = {'side': 31332, 'mid': 31333, 'disc': 31334, 'photo': 31335}  # keep in sync with build_settings.py PLAYERS
@@ -274,8 +274,14 @@ def queue_list(id, x, w, shown):
 	text = lambda ink, soft, more='': group(more, words(92, 9, w - 220, 38, 'L_SrcL1', '$INFO[ListItem.Label]', ink), words(92, 45, w - 220, 30, 'L_Small', '$INFO[%s]' % (P % 'sub'), soft), words(w - 124, 22, 100, 40, 'L_Meta', '$INFO[%s]' % (P % 'time'), soft, 'right'))
 	plain = (group(vis('![%s] + ![%s]' % (now, was)), text('F2FFFFFF', '80FFFFFF')) + group(vis(now), text(WARM, '99F0B9A0')) + group(vis(was), text('80FFFFFF', '4DFFFFFF')))
 	held = goes(some('held'), 'slide', '0,0', '26,0')
+	# the words get dark as the light comes to them; not as the rows are made anew with the next song, when nothing moves. The light words under them go once they are covered,
+	# and are there at once as the focus leaves. Each in its own group: of two such animations in one Kodi only takes back the first
+	moved = '[Container(%d).OnNext | Container(%d).OnPrevious]' % (id, id)
+	stays = lambda when, time, more='': not_lite(anim('Focus', 'fade', 100, 0, time, when, more), anim('Unfocus', 'fade', 100, 100, 0))
 	# at once, and nothing for the way back: its rows are made anew with each step it is carried, and as another becomes the selected one
-	selected = group('<animation effect="slide" start="0,0" end="26,0" time="0" condition="%s">Conditional</animation>' % some('held'), picture, group(vis('![%s]' % lit), plain), group(vis(lit), text(DARK, 'B3141418')))
+	selected = group('<animation effect="slide" start="0,0" end="26,0" time="0" condition="%s">Conditional</animation>' % some('held'), picture,
+		group(vis('![%s] | !%s + %s' % (lit, LITE, none('held'))), stays('![%s]' % moved, 0), group(stays(moved, 1, ' delay="180"'), plain)),
+		group(vis(lit), not_lite(anim('Focus', 'fade', 0, 100, 180, moved, OUTWARD), anim('Unfocus', 'fade', 100, 0, 180, None, OUTWARD)), text(DARK, 'B3141418')))
 	steps = ''.join(goes(' | '.join('Container(%d).Position(%d)' % (id, k) for k in range(n_, many)), 'slide', '0,0', '0,%d' % pitch, time=180) for n_ in range(1, many))
 	light = group(vis(has), not_lite('<animation effect="fade" start="0" end="100" time="120" reversible="false">Visible</animation>'), group(held, group(steps, '<control type="image">%s<texture border="14">lumen/card14.png</texture></control>' % box(0, 0, w, tall))), x=x, y=top)
 	# Kodi puts the rows of a list that has fewer than its cursor can go through around where that is at rest, the fourth: up to the top
