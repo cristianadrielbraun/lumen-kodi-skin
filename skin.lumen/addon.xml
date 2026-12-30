@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.74.2" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.75.0" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 		<import addon="plugin.video.lumen" version="0.57.1"/>
@@ -32,7 +32,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.74.2: In the source list's Shelves look, moving up and down between the shelves should be smooth now, and it is animated: the ring glides to the next shelf, the card you leave closes and the new one opens.</news>
+		<news>0.75.0: Opening a film, show or episode from its card is calmer. The ring no longer flies across the screen and turns into the Play button: it fades out with its card, the page's text comes in from below, and Play lights up where it is. Back does the reverse, and the ring comes back around the card you came from. This goes for the main page, the full lists, the Library, Surprise, and the rows on the pages of films and people. Lite is as before.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>

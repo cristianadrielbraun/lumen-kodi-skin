@@ -28,6 +28,10 @@
 				<disabledcolor>00FFFFFF</disabledcolor>
 				<texturefocus border="32,32,80,32" colordiffuse="lumen_focus">lumen/fill/l48.png</texturefocus>
 				<texturenofocus border="32,32,80,32" colordiffuse="lumen_focus">lumen/fill/l48.png</texturenofocus>
+				<include content="L_Lit_l">
+					<param name="where" value="$EXP[L_TripOpened]" />
+					<param name="by" value="24,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1160)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1160)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="48,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1163) | Control.HasFocus(1161) | Control.HasFocus(1157) | Control.HasFocus(1158) | Control.HasFocus(1162)] + ![Integer.IsGreater(Container(1159).NumItems,2) + Integer.IsEqual(Container(1159).CurrentItem,Container(1159).NumItems)]]">Conditional</animation>
@@ -51,6 +55,10 @@
 				<texturefocus border="32,32,80,32" colordiffuse="lumen_focus">lumen/fill/l48.png</texturefocus>
 				<texturenofocus border="32,32,80,32" colordiffuse="lumen_focus">lumen/fill/l48.png</texturenofocus>
 				<visible>Skin.HasSetting(lumen_trailers) + String.IsEqual(Window(Home).Property(lumen.show.trailer),Window(Home).Property(lumen.show.id)) + $EXP[L_ShowLoaded]</visible>
+				<include content="L_Lit_l">
+					<param name="where" value="$EXP[L_TripOpened]" />
+					<param name="by" value="24,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1163)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1163)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="48,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1161) | Control.HasFocus(1157) | Control.HasFocus(1158) | Control.HasFocus(1162)] + ![Integer.IsGreater(Container(1159).NumItems,2) + Integer.IsEqual(Container(1159).CurrentItem,Container(1159).NumItems) + !Control.IsVisible(1160)]] | [[Control.HasFocus(1160)] + Integer.IsGreater(Container(1159).NumItems,2) + Integer.IsEqual(Container(1159).CurrentItem,1) + !Control.IsVisible(1161) + !Control.IsVisible(1157) + !Control.IsVisible(1158) + !Control.IsVisible(1162)]">Conditional</animation>
@@ -74,6 +82,10 @@
 				<texturefocus border="32,32,96,32" colordiffuse="lumen_focus">lumen/fill/l64.png</texturefocus>
 				<texturenofocus border="32,32,96,32" colordiffuse="lumen_focus">lumen/fill/l64.png</texturenofocus>
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + !String.IsEmpty(Window(Home).Property(lumen.show.dl_label)) + $EXP[L_EpisodesLoaded]</visible>
+				<include content="L_Lit_l">
+					<param name="where" value="$EXP[L_TripOpened]" />
+					<param name="by" value="32,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1161)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1161)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="64,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1157) | Control.HasFocus(1158) | Control.HasFocus(1162)] + ![Integer.IsGreater(Container(1159).NumItems,2) + Integer.IsEqual(Container(1159).CurrentItem,Container(1159).NumItems) + !Control.IsVisible(1160) + !Control.IsVisible(1163)]] | [[Control.HasFocus(1160) | Control.HasFocus(1163)] + Integer.IsGreater(Container(1159).NumItems,2) + Integer.IsEqual(Container(1159).CurrentItem,1) + !Control.IsVisible(1157) + !Control.IsVisible(1158) + !Control.IsVisible(1162)]">Conditional</animation>
@@ -97,6 +109,10 @@
 				<texturefocus border="32,32,192,32" colordiffuse="lumen_focus">lumen/fill/l160.png</texturefocus>
 				<texturenofocus border="32,32,192,32" colordiffuse="lumen_focus">lumen/fill/l160.png</texturenofocus>
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</visible>
+				<include content="L_Lit_l">
+					<param name="where" value="$EXP[L_TripOpened]" />
+					<param name="by" value="80,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1157)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1157)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="160,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1158) | Control.HasFocus(1162)] + ![Integer.IsGreater(Container(1159).NumItems,2) + Integer.IsEqual(Container(1159).CurrentItem,Container(1159).NumItems) + !Control.IsVisible(1160) + !Control.IsVisible(1163) + !Control.IsVisible(1161)]] | [[Control.HasFocus(1160) | Control.HasFocus(1163) | Control.HasFocus(1161)] + Integer.IsGreater(Container(1159).NumItems,2) + Integer.IsEqual(Container(1159).CurrentItem,1) + !Control.IsVisible(1158) + !Control.IsVisible(1162)]">Conditional</animation>
@@ -119,6 +135,10 @@
 				<disabledcolor>00FFFFFF</disabledcolor>
 				<texturefocus border="32,32,128,32" colordiffuse="lumen_focus">lumen/fill/l96.png</texturefocus>
 				<texturenofocus border="32,32,128,32" colordiffuse="lumen_focus">lumen/fill/l96.png</texturenofocus>
+				<include content="L_Lit_l">
+					<param name="where" value="$EXP[L_TripOpened]" />
+					<param name="by" value="48,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1158)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1158)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="96,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1162)] + ![Integer.IsGreater(Container(1159).NumItems,2) + Integer.IsEqual(Container(1159).CurrentItem,Container(1159).NumItems) + !Control.IsVisible(1160) + !Control.IsVisible(1163) + !Control.IsVisible(1161) + !Control.IsVisible(1157)]] | [[Control.HasFocus(1160) | Control.HasFocus(1163) | Control.HasFocus(1161) | Control.HasFocus(1157)] + Integer.IsGreater(Container(1159).NumItems,2) + Integer.IsEqual(Container(1159).CurrentItem,1) + !Control.IsVisible(1162)]">Conditional</animation>
@@ -142,6 +162,10 @@
 				<texturefocus border="32,32,64,32" colordiffuse="lumen_focus">lumen/fill/l32.png</texturefocus>
 				<texturenofocus border="32,32,64,32" colordiffuse="lumen_focus">lumen/fill/l32.png</texturenofocus>
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.show.local))</visible>
+				<include content="L_Lit_l">
+					<param name="where" value="$EXP[L_TripOpened]" />
+					<param name="by" value="16,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1162)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1162)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="32,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1160) | Control.HasFocus(1163) | Control.HasFocus(1161) | Control.HasFocus(1157) | Control.HasFocus(1158)] + Integer.IsGreater(Container(1159).NumItems,2) + Integer.IsEqual(Container(1159).CurrentItem,1)]">Conditional</animation>
@@ -172,6 +196,9 @@
 				<disabledcolor>00FFFFFF</disabledcolor>
 				<texturefocus border="56,32,56,32" colordiffuse="lumen_focus">lumen/fill/m48.png</texturefocus>
 				<texturenofocus border="56,32,56,32" colordiffuse="lumen_focus">lumen/fill/m48.png</texturenofocus>
+				<include content="L_Lit_m">
+					<param name="where" value="$EXP[L_TripOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1160)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1160)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-24,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1163) | Control.HasFocus(1161) | Control.HasFocus(1157) | Control.HasFocus(1158) | Control.HasFocus(1162)] + Integer.IsGreater(Container(1159).NumItems,2) + Integer.IsEqual(Container(1159).CurrentItem,Container(1159).NumItems)]">Conditional</animation>
@@ -195,6 +222,9 @@
 				<texturefocus border="56,32,56,32" colordiffuse="lumen_focus">lumen/fill/m48.png</texturefocus>
 				<texturenofocus border="56,32,56,32" colordiffuse="lumen_focus">lumen/fill/m48.png</texturenofocus>
 				<visible>Skin.HasSetting(lumen_trailers) + String.IsEqual(Window(Home).Property(lumen.show.trailer),Window(Home).Property(lumen.show.id)) + $EXP[L_ShowLoaded]</visible>
+				<include content="L_Lit_m">
+					<param name="where" value="$EXP[L_TripOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1163)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1163)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-24,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1160)] + ![Integer.IsGreater(Container(1159).NumItems,2) + Integer.IsEqual(Container(1159).CurrentItem,1) + !Control.IsVisible(1161) + !Control.IsVisible(1157) + !Control.IsVisible(1158) + !Control.IsVisible(1162)]] | [[Control.HasFocus(1161) | Control.HasFocus(1157) | Control.HasFocus(1158) | Control.HasFocus(1162)] + Integer.IsGreater(Container(1159).NumItems,2) + Integer.IsEqual(Container(1159).CurrentItem,Container(1159).NumItems) + !Control.IsVisible(1160)]">Conditional</animation>
@@ -218,6 +248,9 @@
 				<texturefocus border="64,32,64,32" colordiffuse="lumen_focus">lumen/fill/m64.png</texturefocus>
 				<texturenofocus border="64,32,64,32" colordiffuse="lumen_focus">lumen/fill/m64.png</texturenofocus>
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + !String.IsEmpty(Window(Home).Property(lumen.show.dl_label)) + $EXP[L_EpisodesLoaded]</visible>
+				<include content="L_Lit_m">
+					<param name="where" value="$EXP[L_TripOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1161)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1161)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-32,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1160) | Control.HasFocus(1163)] + ![Integer.IsGreater(Container(1159).NumItems,2) + Integer.IsEqual(Container(1159).CurrentItem,1) + !Control.IsVisible(1157) + !Control.IsVisible(1158) + !Control.IsVisible(1162)]] | [[Control.HasFocus(1157) | Control.HasFocus(1158) | Control.HasFocus(1162)] + Integer.IsGreater(Container(1159).NumItems,2) + Integer.IsEqual(Container(1159).CurrentItem,Container(1159).NumItems) + !Control.IsVisible(1160) + !Control.IsVisible(1163)]">Conditional</animation>
@@ -241,6 +274,9 @@
 				<texturefocus border="112,32,112,32" colordiffuse="lumen_focus">lumen/fill/m160.png</texturefocus>
 				<texturenofocus border="112,32,112,32" colordiffuse="lumen_focus">lumen/fill/m160.png</texturenofocus>
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</visible>
+				<include content="L_Lit_m">
+					<param name="where" value="$EXP[L_TripOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1157)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1157)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-80,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1160) | Control.HasFocus(1163) | Control.HasFocus(1161)] + ![Integer.IsGreater(Container(1159).NumItems,2) + Integer.IsEqual(Container(1159).CurrentItem,1) + !Control.IsVisible(1158) + !Control.IsVisible(1162)]] | [[Control.HasFocus(1158) | Control.HasFocus(1162)] + Integer.IsGreater(Container(1159).NumItems,2) + Integer.IsEqual(Container(1159).CurrentItem,Container(1159).NumItems) + !Control.IsVisible(1160) + !Control.IsVisible(1163) + !Control.IsVisible(1161)]">Conditional</animation>
@@ -263,6 +299,9 @@
 				<disabledcolor>00FFFFFF</disabledcolor>
 				<texturefocus border="80,32,80,32" colordiffuse="lumen_focus">lumen/fill/m96.png</texturefocus>
 				<texturenofocus border="80,32,80,32" colordiffuse="lumen_focus">lumen/fill/m96.png</texturenofocus>
+				<include content="L_Lit_m">
+					<param name="where" value="$EXP[L_TripOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1158)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1158)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-48,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1160) | Control.HasFocus(1163) | Control.HasFocus(1161) | Control.HasFocus(1157)] + ![Integer.IsGreater(Container(1159).NumItems,2) + Integer.IsEqual(Container(1159).CurrentItem,1) + !Control.IsVisible(1162)]] | [[Control.HasFocus(1162)] + Integer.IsGreater(Container(1159).NumItems,2) + Integer.IsEqual(Container(1159).CurrentItem,Container(1159).NumItems) + !Control.IsVisible(1160) + !Control.IsVisible(1163) + !Control.IsVisible(1161) + !Control.IsVisible(1157)]">Conditional</animation>
@@ -286,6 +325,9 @@
 				<texturefocus border="48,32,48,32" colordiffuse="lumen_focus">lumen/fill/m32.png</texturefocus>
 				<texturenofocus border="48,32,48,32" colordiffuse="lumen_focus">lumen/fill/m32.png</texturenofocus>
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.show.local))</visible>
+				<include content="L_Lit_m">
+					<param name="where" value="$EXP[L_TripOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1162)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1162)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-16,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1160) | Control.HasFocus(1163) | Control.HasFocus(1161) | Control.HasFocus(1157) | Control.HasFocus(1158)] + ![Integer.IsGreater(Container(1159).NumItems,2) + Integer.IsEqual(Container(1159).CurrentItem,1)]]">Conditional</animation>
@@ -316,6 +358,10 @@
 				<disabledcolor>00FFFFFF</disabledcolor>
 				<texturefocus border="80,32,32,32" colordiffuse="lumen_focus">lumen/fill/r48.png</texturefocus>
 				<texturenofocus border="80,32,32,32" colordiffuse="lumen_focus">lumen/fill/r48.png</texturenofocus>
+				<include content="L_Lit_r">
+					<param name="where" value="$EXP[L_TripOpened]" />
+					<param name="by" value="-24,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1160)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1160)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-48,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1163) | Control.HasFocus(1161) | Control.HasFocus(1157) | Control.HasFocus(1158) | Control.HasFocus(1162)] + Integer.IsGreater(Container(1159).NumItems,2) + Integer.IsEqual(Container(1159).CurrentItem,Container(1159).NumItems)]">Conditional</animation>
@@ -339,6 +385,10 @@
 				<texturefocus border="80,32,32,32" colordiffuse="lumen_focus">lumen/fill/r48.png</texturefocus>
 				<texturenofocus border="80,32,32,32" colordiffuse="lumen_focus">lumen/fill/r48.png</texturenofocus>
 				<visible>Skin.HasSetting(lumen_trailers) + String.IsEqual(Window(Home).Property(lumen.show.trailer),Window(Home).Property(lumen.show.id)) + $EXP[L_ShowLoaded]</visible>
+				<include content="L_Lit_r">
+					<param name="where" value="$EXP[L_TripOpened]" />
+					<param name="by" value="-24,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1163)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1163)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-48,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1160)] + ![Integer.IsGreater(Container(1159).NumItems,2) + Integer.IsEqual(Container(1159).CurrentItem,1) + !Control.IsVisible(1161) + !Control.IsVisible(1157) + !Control.IsVisible(1158) + !Control.IsVisible(1162)]] | [[Control.HasFocus(1161) | Control.HasFocus(1157) | Control.HasFocus(1158) | Control.HasFocus(1162)] + Integer.IsGreater(Container(1159).NumItems,2) + Integer.IsEqual(Container(1159).CurrentItem,Container(1159).NumItems) + !Control.IsVisible(1160)]">Conditional</animation>
@@ -362,6 +412,10 @@
 				<texturefocus border="96,32,32,32" colordiffuse="lumen_focus">lumen/fill/r64.png</texturefocus>
 				<texturenofocus border="96,32,32,32" colordiffuse="lumen_focus">lumen/fill/r64.png</texturenofocus>
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + !String.IsEmpty(Window(Home).Property(lumen.show.dl_label)) + $EXP[L_EpisodesLoaded]</visible>
+				<include content="L_Lit_r">
+					<param name="where" value="$EXP[L_TripOpened]" />
+					<param name="by" value="-32,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1161)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1161)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-64,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1160) | Control.HasFocus(1163)] + ![Integer.IsGreater(Container(1159).NumItems,2) + Integer.IsEqual(Container(1159).CurrentItem,1) + !Control.IsVisible(1157) + !Control.IsVisible(1158) + !Control.IsVisible(1162)]] | [[Control.HasFocus(1157) | Control.HasFocus(1158) | Control.HasFocus(1162)] + Integer.IsGreater(Container(1159).NumItems,2) + Integer.IsEqual(Container(1159).CurrentItem,Container(1159).NumItems) + !Control.IsVisible(1160) + !Control.IsVisible(1163)]">Conditional</animation>
@@ -385,6 +439,10 @@
 				<texturefocus border="192,32,32,32" colordiffuse="lumen_focus">lumen/fill/r160.png</texturefocus>
 				<texturenofocus border="192,32,32,32" colordiffuse="lumen_focus">lumen/fill/r160.png</texturenofocus>
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</visible>
+				<include content="L_Lit_r">
+					<param name="where" value="$EXP[L_TripOpened]" />
+					<param name="by" value="-80,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1157)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1157)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-160,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1160) | Control.HasFocus(1163) | Control.HasFocus(1161)] + ![Integer.IsGreater(Container(1159).NumItems,2) + Integer.IsEqual(Container(1159).CurrentItem,1) + !Control.IsVisible(1158) + !Control.IsVisible(1162)]] | [[Control.HasFocus(1158) | Control.HasFocus(1162)] + Integer.IsGreater(Container(1159).NumItems,2) + Integer.IsEqual(Container(1159).CurrentItem,Container(1159).NumItems) + !Control.IsVisible(1160) + !Control.IsVisible(1163) + !Control.IsVisible(1161)]">Conditional</animation>
@@ -407,6 +465,10 @@
 				<disabledcolor>00FFFFFF</disabledcolor>
 				<texturefocus border="128,32,32,32" colordiffuse="lumen_focus">lumen/fill/r96.png</texturefocus>
 				<texturenofocus border="128,32,32,32" colordiffuse="lumen_focus">lumen/fill/r96.png</texturenofocus>
+				<include content="L_Lit_r">
+					<param name="where" value="$EXP[L_TripOpened]" />
+					<param name="by" value="-48,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1158)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1158)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-96,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1160) | Control.HasFocus(1163) | Control.HasFocus(1161) | Control.HasFocus(1157)] + ![Integer.IsGreater(Container(1159).NumItems,2) + Integer.IsEqual(Container(1159).CurrentItem,1) + !Control.IsVisible(1162)]] | [[Control.HasFocus(1162)] + Integer.IsGreater(Container(1159).NumItems,2) + Integer.IsEqual(Container(1159).CurrentItem,Container(1159).NumItems) + !Control.IsVisible(1160) + !Control.IsVisible(1163) + !Control.IsVisible(1161) + !Control.IsVisible(1157)]">Conditional</animation>
@@ -430,6 +492,10 @@
 				<texturefocus border="64,32,32,32" colordiffuse="lumen_focus">lumen/fill/r32.png</texturefocus>
 				<texturenofocus border="64,32,32,32" colordiffuse="lumen_focus">lumen/fill/r32.png</texturenofocus>
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.show.local))</visible>
+				<include content="L_Lit_r">
+					<param name="where" value="$EXP[L_TripOpened]" />
+					<param name="by" value="-16,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1162)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1162)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-32,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1160) | Control.HasFocus(1163) | Control.HasFocus(1161) | Control.HasFocus(1157) | Control.HasFocus(1158)] + ![Integer.IsGreater(Container(1159).NumItems,2) + Integer.IsEqual(Container(1159).CurrentItem,1)]]">Conditional</animation>
@@ -460,6 +526,9 @@
 				<disabledcolor>FF141418</disabledcolor>
 				<texturefocus />
 				<texturenofocus />
+				<include content="L_Lit_text">
+					<param name="where" value="$EXP[L_TripOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1160)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1160)]">Conditional</animation>
 			</control>
@@ -479,6 +548,9 @@
 				<texturefocus />
 				<texturenofocus />
 				<visible>Skin.HasSetting(lumen_trailers) + String.IsEqual(Window(Home).Property(lumen.show.trailer),Window(Home).Property(lumen.show.id)) + $EXP[L_ShowLoaded]</visible>
+				<include content="L_Lit_text">
+					<param name="where" value="$EXP[L_TripOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1163)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1163)]">Conditional</animation>
 			</control>
@@ -498,6 +570,9 @@
 				<texturefocus />
 				<texturenofocus />
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + !String.IsEmpty(Window(Home).Property(lumen.show.dl_label)) + $EXP[L_EpisodesLoaded]</visible>
+				<include content="L_Lit_text">
+					<param name="where" value="$EXP[L_TripOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1161)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1161)]">Conditional</animation>
 			</control>
@@ -517,6 +592,9 @@
 				<texturefocus />
 				<texturenofocus />
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</visible>
+				<include content="L_Lit_text">
+					<param name="where" value="$EXP[L_TripOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1157)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1157)]">Conditional</animation>
 			</control>
@@ -535,6 +613,9 @@
 				<disabledcolor>FF141418</disabledcolor>
 				<texturefocus />
 				<texturenofocus />
+				<include content="L_Lit_text">
+					<param name="where" value="$EXP[L_TripOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1158)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1158)]">Conditional</animation>
 			</control>
@@ -554,6 +635,9 @@
 				<texturefocus />
 				<texturenofocus />
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.show.local))</visible>
+				<include content="L_Lit_text">
+					<param name="where" value="$EXP[L_TripOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1162)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1162)]">Conditional</animation>
 			</control>
@@ -582,6 +666,10 @@
 				<disabledcolor>00FFFFFF</disabledcolor>
 				<texturefocus border="32,32,80,32" colordiffuse="lumen_focus">lumen/fill/l48.png</texturefocus>
 				<texturenofocus border="32,32,80,32" colordiffuse="lumen_focus">lumen/fill/l48.png</texturenofocus>
+				<include content="L_Lit_l">
+					<param name="where" value="$EXP[L_TripOpened]" />
+					<param name="by" value="24,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1180)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1180)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="48,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1184) | Control.HasFocus(1177) | Control.HasFocus(1189) | Control.HasFocus(1187) | Control.HasFocus(1182) | Control.HasFocus(1188) | Control.HasFocus(1183) | Control.HasFocus(1185) | Control.HasFocus(1186) | Control.HasFocus(1176)] + ![Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,Container(1179).NumItems)]]">Conditional</animation>
@@ -605,6 +693,10 @@
 				<texturefocus border="32,32,128,32" colordiffuse="lumen_focus">lumen/fill/l96.png</texturefocus>
 				<texturenofocus border="32,32,128,32" colordiffuse="lumen_focus">lumen/fill/l96.png</texturenofocus>
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.movie.versions)) + $EXP[L_MovieLoaded]</visible>
+				<include content="L_Lit_l">
+					<param name="where" value="$EXP[L_TripOpened]" />
+					<param name="by" value="48,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1184)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1184)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="96,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1177) | Control.HasFocus(1189) | Control.HasFocus(1187) | Control.HasFocus(1182) | Control.HasFocus(1188) | Control.HasFocus(1183) | Control.HasFocus(1185) | Control.HasFocus(1186) | Control.HasFocus(1176)] + ![Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,Container(1179).NumItems) + !Control.IsVisible(1180)]] | [[Control.HasFocus(1180)] + Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,1) + !Control.IsVisible(1177) + !Control.IsVisible(1189) + !Control.IsVisible(1187) + !Control.IsVisible(1182) + !Control.IsVisible(1188) + !Control.IsVisible(1183) + !Control.IsVisible(1185) + !Control.IsVisible(1186) + !Control.IsVisible(1176)]">Conditional</animation>
@@ -628,6 +720,10 @@
 				<texturefocus border="32,32,80,32" colordiffuse="lumen_focus">lumen/fill/l48.png</texturefocus>
 				<texturenofocus border="32,32,80,32" colordiffuse="lumen_focus">lumen/fill/l48.png</texturenofocus>
 				<visible>Skin.HasSetting(lumen_trailers) + String.IsEqual(Window(Home).Property(lumen.movie.trailer),Window(Home).Property(lumen.movie.id)) + $EXP[L_MovieLoaded]</visible>
+				<include content="L_Lit_l">
+					<param name="where" value="$EXP[L_TripOpened]" />
+					<param name="by" value="24,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1177)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1177)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="48,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1189) | Control.HasFocus(1187) | Control.HasFocus(1182) | Control.HasFocus(1188) | Control.HasFocus(1183) | Control.HasFocus(1185) | Control.HasFocus(1186) | Control.HasFocus(1176)] + ![Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,Container(1179).NumItems) + !Control.IsVisible(1180) + !Control.IsVisible(1184)]] | [[Control.HasFocus(1180) | Control.HasFocus(1184)] + Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,1) + !Control.IsVisible(1189) + !Control.IsVisible(1187) + !Control.IsVisible(1182) + !Control.IsVisible(1188) + !Control.IsVisible(1183) + !Control.IsVisible(1185) + !Control.IsVisible(1186) + !Control.IsVisible(1176)]">Conditional</animation>
@@ -651,6 +747,10 @@
 				<texturefocus border="32,32,96,32" colordiffuse="lumen_focus">lumen/fill/l64.png</texturefocus>
 				<texturenofocus border="32,32,96,32" colordiffuse="lumen_focus">lumen/fill/l64.png</texturenofocus>
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.movie.extras)) + $EXP[L_MovieLoaded]</visible>
+				<include content="L_Lit_l">
+					<param name="where" value="$EXP[L_TripOpened]" />
+					<param name="by" value="32,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1189)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1189)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="64,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1187) | Control.HasFocus(1182) | Control.HasFocus(1188) | Control.HasFocus(1183) | Control.HasFocus(1185) | Control.HasFocus(1186) | Control.HasFocus(1176)] + ![Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,Container(1179).NumItems) + !Control.IsVisible(1180) + !Control.IsVisible(1184) + !Control.IsVisible(1177)]] | [[Control.HasFocus(1180) | Control.HasFocus(1184) | Control.HasFocus(1177)] + Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,1) + !Control.IsVisible(1187) + !Control.IsVisible(1182) + !Control.IsVisible(1188) + !Control.IsVisible(1183) + !Control.IsVisible(1185) + !Control.IsVisible(1186) + !Control.IsVisible(1176)]">Conditional</animation>
@@ -674,6 +774,10 @@
 				<texturefocus border="32,32,160,32" colordiffuse="lumen_focus">lumen/fill/l128.png</texturefocus>
 				<texturenofocus border="32,32,160,32" colordiffuse="lumen_focus">lumen/fill/l128.png</texturenofocus>
 				<visible>String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done) | $EXP[L_MvLocal]</visible>
+				<include content="L_Lit_l">
+					<param name="where" value="$EXP[L_TripOpened]" />
+					<param name="by" value="64,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1187)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1187)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="128,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1182) | Control.HasFocus(1188) | Control.HasFocus(1183) | Control.HasFocus(1185) | Control.HasFocus(1186) | Control.HasFocus(1176)] + ![Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,Container(1179).NumItems) + !Control.IsVisible(1180) + !Control.IsVisible(1184) + !Control.IsVisible(1177) + !Control.IsVisible(1189)]] | [[Control.HasFocus(1180) | Control.HasFocus(1184) | Control.HasFocus(1177) | Control.HasFocus(1189)] + Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,1) + !Control.IsVisible(1182) + !Control.IsVisible(1188) + !Control.IsVisible(1183) + !Control.IsVisible(1185) + !Control.IsVisible(1186) + !Control.IsVisible(1176)]">Conditional</animation>
@@ -696,6 +800,10 @@
 				<disabledcolor>00FFFFFF</disabledcolor>
 				<texturefocus border="32,32,192,32" colordiffuse="lumen_focus">lumen/fill/l160.png</texturefocus>
 				<texturenofocus border="32,32,192,32" colordiffuse="lumen_focus">lumen/fill/l160.png</texturenofocus>
+				<include content="L_Lit_l">
+					<param name="where" value="$EXP[L_TripOpened]" />
+					<param name="by" value="80,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1182)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1182)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="160,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1188) | Control.HasFocus(1183) | Control.HasFocus(1185) | Control.HasFocus(1186) | Control.HasFocus(1176)] + ![Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,Container(1179).NumItems) + !Control.IsVisible(1180) + !Control.IsVisible(1184) + !Control.IsVisible(1177) + !Control.IsVisible(1189) + !Control.IsVisible(1187)]] | [[Control.HasFocus(1180) | Control.HasFocus(1184) | Control.HasFocus(1177) | Control.HasFocus(1189) | Control.HasFocus(1187)] + Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,1) + !Control.IsVisible(1188) + !Control.IsVisible(1183) + !Control.IsVisible(1185) + !Control.IsVisible(1186) + !Control.IsVisible(1176)]">Conditional</animation>
@@ -718,6 +826,10 @@
 				<disabledcolor>00FFFFFF</disabledcolor>
 				<texturefocus border="32,32,128,32" colordiffuse="lumen_focus">lumen/fill/l96.png</texturefocus>
 				<texturenofocus border="32,32,128,32" colordiffuse="lumen_focus">lumen/fill/l96.png</texturenofocus>
+				<include content="L_Lit_l">
+					<param name="where" value="$EXP[L_TripOpened]" />
+					<param name="by" value="48,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1188)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1188)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="96,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1183) | Control.HasFocus(1185) | Control.HasFocus(1186) | Control.HasFocus(1176)] + ![Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,Container(1179).NumItems) + !Control.IsVisible(1180) + !Control.IsVisible(1184) + !Control.IsVisible(1177) + !Control.IsVisible(1189) + !Control.IsVisible(1187) + !Control.IsVisible(1182)]] | [[Control.HasFocus(1180) | Control.HasFocus(1184) | Control.HasFocus(1177) | Control.HasFocus(1189) | Control.HasFocus(1187) | Control.HasFocus(1182)] + Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,1) + !Control.IsVisible(1183) + !Control.IsVisible(1185) + !Control.IsVisible(1186) + !Control.IsVisible(1176)]">Conditional</animation>
@@ -741,6 +853,10 @@
 				<texturefocus border="32,32,96,32" colordiffuse="lumen_focus">lumen/fill/l64.png</texturefocus>
 				<texturenofocus border="32,32,96,32" colordiffuse="lumen_focus">lumen/fill/l64.png</texturenofocus>
 				<visible>$EXP[L_MvDownloading] | !String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + [String.IsEmpty(Window(Home).Property(lumen.movie.dl_state)) | String.IsEqual(Window(Home).Property(lumen.movie.dl_state),failed)]</visible>
+				<include content="L_Lit_l">
+					<param name="where" value="$EXP[L_TripOpened]" />
+					<param name="by" value="32,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1183)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1183)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="64,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1185) | Control.HasFocus(1186) | Control.HasFocus(1176)] + ![Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,Container(1179).NumItems) + !Control.IsVisible(1180) + !Control.IsVisible(1184) + !Control.IsVisible(1177) + !Control.IsVisible(1189) + !Control.IsVisible(1187) + !Control.IsVisible(1182) + !Control.IsVisible(1188)]] | [[Control.HasFocus(1180) | Control.HasFocus(1184) | Control.HasFocus(1177) | Control.HasFocus(1189) | Control.HasFocus(1187) | Control.HasFocus(1182) | Control.HasFocus(1188)] + Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,1) + !Control.IsVisible(1185) + !Control.IsVisible(1186) + !Control.IsVisible(1176)]">Conditional</animation>
@@ -764,6 +880,10 @@
 				<texturefocus border="32,32,176,32" colordiffuse="lumen_focus">lumen/fill/l144.png</texturefocus>
 				<texturenofocus border="32,32,176,32" colordiffuse="lumen_focus">lumen/fill/l144.png</texturenofocus>
 				<visible>String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done)</visible>
+				<include content="L_Lit_l">
+					<param name="where" value="$EXP[L_TripOpened]" />
+					<param name="by" value="72,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1185)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1185)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="144,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1186) | Control.HasFocus(1176)] + ![Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,Container(1179).NumItems) + !Control.IsVisible(1180) + !Control.IsVisible(1184) + !Control.IsVisible(1177) + !Control.IsVisible(1189) + !Control.IsVisible(1187) + !Control.IsVisible(1182) + !Control.IsVisible(1188) + !Control.IsVisible(1183)]] | [[Control.HasFocus(1180) | Control.HasFocus(1184) | Control.HasFocus(1177) | Control.HasFocus(1189) | Control.HasFocus(1187) | Control.HasFocus(1182) | Control.HasFocus(1188) | Control.HasFocus(1183)] + Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,1) + !Control.IsVisible(1186) + !Control.IsVisible(1176)]">Conditional</animation>
@@ -787,6 +907,10 @@
 				<texturefocus border="32,32,192,32" colordiffuse="lumen_focus">lumen/fill/l160.png</texturefocus>
 				<texturenofocus border="32,32,192,32" colordiffuse="lumen_focus">lumen/fill/l160.png</texturenofocus>
 				<visible>String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done) + [String.IsEqual(Window(Home).Property(lumen.movie.subs_state),partial) | String.IsEqual(Window(Home).Property(lumen.movie.subs_state),none)]</visible>
+				<include content="L_Lit_l">
+					<param name="where" value="$EXP[L_TripOpened]" />
+					<param name="by" value="80,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1186)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1186)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="160,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1176)] + ![Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,Container(1179).NumItems) + !Control.IsVisible(1180) + !Control.IsVisible(1184) + !Control.IsVisible(1177) + !Control.IsVisible(1189) + !Control.IsVisible(1187) + !Control.IsVisible(1182) + !Control.IsVisible(1188) + !Control.IsVisible(1183) + !Control.IsVisible(1185)]] | [[Control.HasFocus(1180) | Control.HasFocus(1184) | Control.HasFocus(1177) | Control.HasFocus(1189) | Control.HasFocus(1187) | Control.HasFocus(1182) | Control.HasFocus(1188) | Control.HasFocus(1183) | Control.HasFocus(1185)] + Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,1) + !Control.IsVisible(1176)]">Conditional</animation>
@@ -810,6 +934,10 @@
 				<texturefocus border="32,32,64,32" colordiffuse="lumen_focus">lumen/fill/l32.png</texturefocus>
 				<texturenofocus border="32,32,64,32" colordiffuse="lumen_focus">lumen/fill/l32.png</texturenofocus>
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.movie.local))</visible>
+				<include content="L_Lit_l">
+					<param name="where" value="$EXP[L_TripOpened]" />
+					<param name="by" value="16,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1176)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1176)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="32,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1180) | Control.HasFocus(1184) | Control.HasFocus(1177) | Control.HasFocus(1189) | Control.HasFocus(1187) | Control.HasFocus(1182) | Control.HasFocus(1188) | Control.HasFocus(1183) | Control.HasFocus(1185) | Control.HasFocus(1186)] + Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,1)]">Conditional</animation>
@@ -840,6 +968,9 @@
 				<disabledcolor>00FFFFFF</disabledcolor>
 				<texturefocus border="56,32,56,32" colordiffuse="lumen_focus">lumen/fill/m48.png</texturefocus>
 				<texturenofocus border="56,32,56,32" colordiffuse="lumen_focus">lumen/fill/m48.png</texturenofocus>
+				<include content="L_Lit_m">
+					<param name="where" value="$EXP[L_TripOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1180)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1180)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-24,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1184) | Control.HasFocus(1177) | Control.HasFocus(1189) | Control.HasFocus(1187) | Control.HasFocus(1182) | Control.HasFocus(1188) | Control.HasFocus(1183) | Control.HasFocus(1185) | Control.HasFocus(1186) | Control.HasFocus(1176)] + Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,Container(1179).NumItems)]">Conditional</animation>
@@ -863,6 +994,9 @@
 				<texturefocus border="80,32,80,32" colordiffuse="lumen_focus">lumen/fill/m96.png</texturefocus>
 				<texturenofocus border="80,32,80,32" colordiffuse="lumen_focus">lumen/fill/m96.png</texturenofocus>
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.movie.versions)) + $EXP[L_MovieLoaded]</visible>
+				<include content="L_Lit_m">
+					<param name="where" value="$EXP[L_TripOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1184)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1184)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-48,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1180)] + ![Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,1) + !Control.IsVisible(1177) + !Control.IsVisible(1189) + !Control.IsVisible(1187) + !Control.IsVisible(1182) + !Control.IsVisible(1188) + !Control.IsVisible(1183) + !Control.IsVisible(1185) + !Control.IsVisible(1186) + !Control.IsVisible(1176)]] | [[Control.HasFocus(1177) | Control.HasFocus(1189) | Control.HasFocus(1187) | Control.HasFocus(1182) | Control.HasFocus(1188) | Control.HasFocus(1183) | Control.HasFocus(1185) | Control.HasFocus(1186) | Control.HasFocus(1176)] + Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,Container(1179).NumItems) + !Control.IsVisible(1180)]">Conditional</animation>
@@ -886,6 +1020,9 @@
 				<texturefocus border="56,32,56,32" colordiffuse="lumen_focus">lumen/fill/m48.png</texturefocus>
 				<texturenofocus border="56,32,56,32" colordiffuse="lumen_focus">lumen/fill/m48.png</texturenofocus>
 				<visible>Skin.HasSetting(lumen_trailers) + String.IsEqual(Window(Home).Property(lumen.movie.trailer),Window(Home).Property(lumen.movie.id)) + $EXP[L_MovieLoaded]</visible>
+				<include content="L_Lit_m">
+					<param name="where" value="$EXP[L_TripOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1177)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1177)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-24,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1180) | Control.HasFocus(1184)] + ![Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,1) + !Control.IsVisible(1189) + !Control.IsVisible(1187) + !Control.IsVisible(1182) + !Control.IsVisible(1188) + !Control.IsVisible(1183) + !Control.IsVisible(1185) + !Control.IsVisible(1186) + !Control.IsVisible(1176)]] | [[Control.HasFocus(1189) | Control.HasFocus(1187) | Control.HasFocus(1182) | Control.HasFocus(1188) | Control.HasFocus(1183) | Control.HasFocus(1185) | Control.HasFocus(1186) | Control.HasFocus(1176)] + Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,Container(1179).NumItems) + !Control.IsVisible(1180) + !Control.IsVisible(1184)]">Conditional</animation>
@@ -909,6 +1046,9 @@
 				<texturefocus border="64,32,64,32" colordiffuse="lumen_focus">lumen/fill/m64.png</texturefocus>
 				<texturenofocus border="64,32,64,32" colordiffuse="lumen_focus">lumen/fill/m64.png</texturenofocus>
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.movie.extras)) + $EXP[L_MovieLoaded]</visible>
+				<include content="L_Lit_m">
+					<param name="where" value="$EXP[L_TripOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1189)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1189)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-32,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1180) | Control.HasFocus(1184) | Control.HasFocus(1177)] + ![Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,1) + !Control.IsVisible(1187) + !Control.IsVisible(1182) + !Control.IsVisible(1188) + !Control.IsVisible(1183) + !Control.IsVisible(1185) + !Control.IsVisible(1186) + !Control.IsVisible(1176)]] | [[Control.HasFocus(1187) | Control.HasFocus(1182) | Control.HasFocus(1188) | Control.HasFocus(1183) | Control.HasFocus(1185) | Control.HasFocus(1186) | Control.HasFocus(1176)] + Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,Container(1179).NumItems) + !Control.IsVisible(1180) + !Control.IsVisible(1184) + !Control.IsVisible(1177)]">Conditional</animation>
@@ -932,6 +1072,9 @@
 				<texturefocus border="96,32,96,32" colordiffuse="lumen_focus">lumen/fill/m128.png</texturefocus>
 				<texturenofocus border="96,32,96,32" colordiffuse="lumen_focus">lumen/fill/m128.png</texturenofocus>
 				<visible>String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done) | $EXP[L_MvLocal]</visible>
+				<include content="L_Lit_m">
+					<param name="where" value="$EXP[L_TripOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1187)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1187)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-64,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1180) | Control.HasFocus(1184) | Control.HasFocus(1177) | Control.HasFocus(1189)] + ![Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,1) + !Control.IsVisible(1182) + !Control.IsVisible(1188) + !Control.IsVisible(1183) + !Control.IsVisible(1185) + !Control.IsVisible(1186) + !Control.IsVisible(1176)]] | [[Control.HasFocus(1182) | Control.HasFocus(1188) | Control.HasFocus(1183) | Control.HasFocus(1185) | Control.HasFocus(1186) | Control.HasFocus(1176)] + Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,Container(1179).NumItems) + !Control.IsVisible(1180) + !Control.IsVisible(1184) + !Control.IsVisible(1177) + !Control.IsVisible(1189)]">Conditional</animation>
@@ -954,6 +1097,9 @@
 				<disabledcolor>00FFFFFF</disabledcolor>
 				<texturefocus border="112,32,112,32" colordiffuse="lumen_focus">lumen/fill/m160.png</texturefocus>
 				<texturenofocus border="112,32,112,32" colordiffuse="lumen_focus">lumen/fill/m160.png</texturenofocus>
+				<include content="L_Lit_m">
+					<param name="where" value="$EXP[L_TripOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1182)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1182)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-80,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1180) | Control.HasFocus(1184) | Control.HasFocus(1177) | Control.HasFocus(1189) | Control.HasFocus(1187)] + ![Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,1) + !Control.IsVisible(1188) + !Control.IsVisible(1183) + !Control.IsVisible(1185) + !Control.IsVisible(1186) + !Control.IsVisible(1176)]] | [[Control.HasFocus(1188) | Control.HasFocus(1183) | Control.HasFocus(1185) | Control.HasFocus(1186) | Control.HasFocus(1176)] + Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,Container(1179).NumItems) + !Control.IsVisible(1180) + !Control.IsVisible(1184) + !Control.IsVisible(1177) + !Control.IsVisible(1189) + !Control.IsVisible(1187)]">Conditional</animation>
@@ -976,6 +1122,9 @@
 				<disabledcolor>00FFFFFF</disabledcolor>
 				<texturefocus border="80,32,80,32" colordiffuse="lumen_focus">lumen/fill/m96.png</texturefocus>
 				<texturenofocus border="80,32,80,32" colordiffuse="lumen_focus">lumen/fill/m96.png</texturenofocus>
+				<include content="L_Lit_m">
+					<param name="where" value="$EXP[L_TripOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1188)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1188)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-48,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1180) | Control.HasFocus(1184) | Control.HasFocus(1177) | Control.HasFocus(1189) | Control.HasFocus(1187) | Control.HasFocus(1182)] + ![Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,1) + !Control.IsVisible(1183) + !Control.IsVisible(1185) + !Control.IsVisible(1186) + !Control.IsVisible(1176)]] | [[Control.HasFocus(1183) | Control.HasFocus(1185) | Control.HasFocus(1186) | Control.HasFocus(1176)] + Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,Container(1179).NumItems) + !Control.IsVisible(1180) + !Control.IsVisible(1184) + !Control.IsVisible(1177) + !Control.IsVisible(1189) + !Control.IsVisible(1187) + !Control.IsVisible(1182)]">Conditional</animation>
@@ -999,6 +1148,9 @@
 				<texturefocus border="64,32,64,32" colordiffuse="lumen_focus">lumen/fill/m64.png</texturefocus>
 				<texturenofocus border="64,32,64,32" colordiffuse="lumen_focus">lumen/fill/m64.png</texturenofocus>
 				<visible>$EXP[L_MvDownloading] | !String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + [String.IsEmpty(Window(Home).Property(lumen.movie.dl_state)) | String.IsEqual(Window(Home).Property(lumen.movie.dl_state),failed)]</visible>
+				<include content="L_Lit_m">
+					<param name="where" value="$EXP[L_TripOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1183)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1183)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-32,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1180) | Control.HasFocus(1184) | Control.HasFocus(1177) | Control.HasFocus(1189) | Control.HasFocus(1187) | Control.HasFocus(1182) | Control.HasFocus(1188)] + ![Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,1) + !Control.IsVisible(1185) + !Control.IsVisible(1186) + !Control.IsVisible(1176)]] | [[Control.HasFocus(1185) | Control.HasFocus(1186) | Control.HasFocus(1176)] + Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,Container(1179).NumItems) + !Control.IsVisible(1180) + !Control.IsVisible(1184) + !Control.IsVisible(1177) + !Control.IsVisible(1189) + !Control.IsVisible(1187) + !Control.IsVisible(1182) + !Control.IsVisible(1188)]">Conditional</animation>
@@ -1022,6 +1174,9 @@
 				<texturefocus border="104,32,104,32" colordiffuse="lumen_focus">lumen/fill/m144.png</texturefocus>
 				<texturenofocus border="104,32,104,32" colordiffuse="lumen_focus">lumen/fill/m144.png</texturenofocus>
 				<visible>String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done)</visible>
+				<include content="L_Lit_m">
+					<param name="where" value="$EXP[L_TripOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1185)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1185)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-72,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1180) | Control.HasFocus(1184) | Control.HasFocus(1177) | Control.HasFocus(1189) | Control.HasFocus(1187) | Control.HasFocus(1182) | Control.HasFocus(1188) | Control.HasFocus(1183)] + ![Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,1) + !Control.IsVisible(1186) + !Control.IsVisible(1176)]] | [[Control.HasFocus(1186) | Control.HasFocus(1176)] + Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,Container(1179).NumItems) + !Control.IsVisible(1180) + !Control.IsVisible(1184) + !Control.IsVisible(1177) + !Control.IsVisible(1189) + !Control.IsVisible(1187) + !Control.IsVisible(1182) + !Control.IsVisible(1188) + !Control.IsVisible(1183)]">Conditional</animation>
@@ -1045,6 +1200,9 @@
 				<texturefocus border="112,32,112,32" colordiffuse="lumen_focus">lumen/fill/m160.png</texturefocus>
 				<texturenofocus border="112,32,112,32" colordiffuse="lumen_focus">lumen/fill/m160.png</texturenofocus>
 				<visible>String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done) + [String.IsEqual(Window(Home).Property(lumen.movie.subs_state),partial) | String.IsEqual(Window(Home).Property(lumen.movie.subs_state),none)]</visible>
+				<include content="L_Lit_m">
+					<param name="where" value="$EXP[L_TripOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1186)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1186)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-80,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1180) | Control.HasFocus(1184) | Control.HasFocus(1177) | Control.HasFocus(1189) | Control.HasFocus(1187) | Control.HasFocus(1182) | Control.HasFocus(1188) | Control.HasFocus(1183) | Control.HasFocus(1185)] + ![Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,1) + !Control.IsVisible(1176)]] | [[Control.HasFocus(1176)] + Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,Container(1179).NumItems) + !Control.IsVisible(1180) + !Control.IsVisible(1184) + !Control.IsVisible(1177) + !Control.IsVisible(1189) + !Control.IsVisible(1187) + !Control.IsVisible(1182) + !Control.IsVisible(1188) + !Control.IsVisible(1183) + !Control.IsVisible(1185)]">Conditional</animation>
@@ -1068,6 +1226,9 @@
 				<texturefocus border="48,32,48,32" colordiffuse="lumen_focus">lumen/fill/m32.png</texturefocus>
 				<texturenofocus border="48,32,48,32" colordiffuse="lumen_focus">lumen/fill/m32.png</texturenofocus>
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.movie.local))</visible>
+				<include content="L_Lit_m">
+					<param name="where" value="$EXP[L_TripOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1176)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1176)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-16,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1180) | Control.HasFocus(1184) | Control.HasFocus(1177) | Control.HasFocus(1189) | Control.HasFocus(1187) | Control.HasFocus(1182) | Control.HasFocus(1188) | Control.HasFocus(1183) | Control.HasFocus(1185) | Control.HasFocus(1186)] + ![Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,1)]]">Conditional</animation>
@@ -1098,6 +1259,10 @@
 				<disabledcolor>00FFFFFF</disabledcolor>
 				<texturefocus border="80,32,32,32" colordiffuse="lumen_focus">lumen/fill/r48.png</texturefocus>
 				<texturenofocus border="80,32,32,32" colordiffuse="lumen_focus">lumen/fill/r48.png</texturenofocus>
+				<include content="L_Lit_r">
+					<param name="where" value="$EXP[L_TripOpened]" />
+					<param name="by" value="-24,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1180)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1180)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-48,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1184) | Control.HasFocus(1177) | Control.HasFocus(1189) | Control.HasFocus(1187) | Control.HasFocus(1182) | Control.HasFocus(1188) | Control.HasFocus(1183) | Control.HasFocus(1185) | Control.HasFocus(1186) | Control.HasFocus(1176)] + Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,Container(1179).NumItems)]">Conditional</animation>
@@ -1121,6 +1286,10 @@
 				<texturefocus border="128,32,32,32" colordiffuse="lumen_focus">lumen/fill/r96.png</texturefocus>
 				<texturenofocus border="128,32,32,32" colordiffuse="lumen_focus">lumen/fill/r96.png</texturenofocus>
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.movie.versions)) + $EXP[L_MovieLoaded]</visible>
+				<include content="L_Lit_r">
+					<param name="where" value="$EXP[L_TripOpened]" />
+					<param name="by" value="-48,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1184)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1184)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-96,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1180)] + ![Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,1) + !Control.IsVisible(1177) + !Control.IsVisible(1189) + !Control.IsVisible(1187) + !Control.IsVisible(1182) + !Control.IsVisible(1188) + !Control.IsVisible(1183) + !Control.IsVisible(1185) + !Control.IsVisible(1186) + !Control.IsVisible(1176)]] | [[Control.HasFocus(1177) | Control.HasFocus(1189) | Control.HasFocus(1187) | Control.HasFocus(1182) | Control.HasFocus(1188) | Control.HasFocus(1183) | Control.HasFocus(1185) | Control.HasFocus(1186) | Control.HasFocus(1176)] + Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,Container(1179).NumItems) + !Control.IsVisible(1180)]">Conditional</animation>
@@ -1144,6 +1313,10 @@
 				<texturefocus border="80,32,32,32" colordiffuse="lumen_focus">lumen/fill/r48.png</texturefocus>
 				<texturenofocus border="80,32,32,32" colordiffuse="lumen_focus">lumen/fill/r48.png</texturenofocus>
 				<visible>Skin.HasSetting(lumen_trailers) + String.IsEqual(Window(Home).Property(lumen.movie.trailer),Window(Home).Property(lumen.movie.id)) + $EXP[L_MovieLoaded]</visible>
+				<include content="L_Lit_r">
+					<param name="where" value="$EXP[L_TripOpened]" />
+					<param name="by" value="-24,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1177)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1177)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-48,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1180) | Control.HasFocus(1184)] + ![Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,1) + !Control.IsVisible(1189) + !Control.IsVisible(1187) + !Control.IsVisible(1182) + !Control.IsVisible(1188) + !Control.IsVisible(1183) + !Control.IsVisible(1185) + !Control.IsVisible(1186) + !Control.IsVisible(1176)]] | [[Control.HasFocus(1189) | Control.HasFocus(1187) | Control.HasFocus(1182) | Control.HasFocus(1188) | Control.HasFocus(1183) | Control.HasFocus(1185) | Control.HasFocus(1186) | Control.HasFocus(1176)] + Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,Container(1179).NumItems) + !Control.IsVisible(1180) + !Control.IsVisible(1184)]">Conditional</animation>
@@ -1167,6 +1340,10 @@
 				<texturefocus border="96,32,32,32" colordiffuse="lumen_focus">lumen/fill/r64.png</texturefocus>
 				<texturenofocus border="96,32,32,32" colordiffuse="lumen_focus">lumen/fill/r64.png</texturenofocus>
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.movie.extras)) + $EXP[L_MovieLoaded]</visible>
+				<include content="L_Lit_r">
+					<param name="where" value="$EXP[L_TripOpened]" />
+					<param name="by" value="-32,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1189)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1189)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-64,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1180) | Control.HasFocus(1184) | Control.HasFocus(1177)] + ![Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,1) + !Control.IsVisible(1187) + !Control.IsVisible(1182) + !Control.IsVisible(1188) + !Control.IsVisible(1183) + !Control.IsVisible(1185) + !Control.IsVisible(1186) + !Control.IsVisible(1176)]] | [[Control.HasFocus(1187) | Control.HasFocus(1182) | Control.HasFocus(1188) | Control.HasFocus(1183) | Control.HasFocus(1185) | Control.HasFocus(1186) | Control.HasFocus(1176)] + Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,Container(1179).NumItems) + !Control.IsVisible(1180) + !Control.IsVisible(1184) + !Control.IsVisible(1177)]">Conditional</animation>
@@ -1190,6 +1367,10 @@
 				<texturefocus border="160,32,32,32" colordiffuse="lumen_focus">lumen/fill/r128.png</texturefocus>
 				<texturenofocus border="160,32,32,32" colordiffuse="lumen_focus">lumen/fill/r128.png</texturenofocus>
 				<visible>String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done) | $EXP[L_MvLocal]</visible>
+				<include content="L_Lit_r">
+					<param name="where" value="$EXP[L_TripOpened]" />
+					<param name="by" value="-64,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1187)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1187)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-128,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1180) | Control.HasFocus(1184) | Control.HasFocus(1177) | Control.HasFocus(1189)] + ![Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,1) + !Control.IsVisible(1182) + !Control.IsVisible(1188) + !Control.IsVisible(1183) + !Control.IsVisible(1185) + !Control.IsVisible(1186) + !Control.IsVisible(1176)]] | [[Control.HasFocus(1182) | Control.HasFocus(1188) | Control.HasFocus(1183) | Control.HasFocus(1185) | Control.HasFocus(1186) | Control.HasFocus(1176)] + Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,Container(1179).NumItems) + !Control.IsVisible(1180) + !Control.IsVisible(1184) + !Control.IsVisible(1177) + !Control.IsVisible(1189)]">Conditional</animation>
@@ -1212,6 +1393,10 @@
 				<disabledcolor>00FFFFFF</disabledcolor>
 				<texturefocus border="192,32,32,32" colordiffuse="lumen_focus">lumen/fill/r160.png</texturefocus>
 				<texturenofocus border="192,32,32,32" colordiffuse="lumen_focus">lumen/fill/r160.png</texturenofocus>
+				<include content="L_Lit_r">
+					<param name="where" value="$EXP[L_TripOpened]" />
+					<param name="by" value="-80,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1182)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1182)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-160,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1180) | Control.HasFocus(1184) | Control.HasFocus(1177) | Control.HasFocus(1189) | Control.HasFocus(1187)] + ![Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,1) + !Control.IsVisible(1188) + !Control.IsVisible(1183) + !Control.IsVisible(1185) + !Control.IsVisible(1186) + !Control.IsVisible(1176)]] | [[Control.HasFocus(1188) | Control.HasFocus(1183) | Control.HasFocus(1185) | Control.HasFocus(1186) | Control.HasFocus(1176)] + Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,Container(1179).NumItems) + !Control.IsVisible(1180) + !Control.IsVisible(1184) + !Control.IsVisible(1177) + !Control.IsVisible(1189) + !Control.IsVisible(1187)]">Conditional</animation>
@@ -1234,6 +1419,10 @@
 				<disabledcolor>00FFFFFF</disabledcolor>
 				<texturefocus border="128,32,32,32" colordiffuse="lumen_focus">lumen/fill/r96.png</texturefocus>
 				<texturenofocus border="128,32,32,32" colordiffuse="lumen_focus">lumen/fill/r96.png</texturenofocus>
+				<include content="L_Lit_r">
+					<param name="where" value="$EXP[L_TripOpened]" />
+					<param name="by" value="-48,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1188)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1188)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-96,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1180) | Control.HasFocus(1184) | Control.HasFocus(1177) | Control.HasFocus(1189) | Control.HasFocus(1187) | Control.HasFocus(1182)] + ![Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,1) + !Control.IsVisible(1183) + !Control.IsVisible(1185) + !Control.IsVisible(1186) + !Control.IsVisible(1176)]] | [[Control.HasFocus(1183) | Control.HasFocus(1185) | Control.HasFocus(1186) | Control.HasFocus(1176)] + Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,Container(1179).NumItems) + !Control.IsVisible(1180) + !Control.IsVisible(1184) + !Control.IsVisible(1177) + !Control.IsVisible(1189) + !Control.IsVisible(1187) + !Control.IsVisible(1182)]">Conditional</animation>
@@ -1257,6 +1446,10 @@
 				<texturefocus border="96,32,32,32" colordiffuse="lumen_focus">lumen/fill/r64.png</texturefocus>
 				<texturenofocus border="96,32,32,32" colordiffuse="lumen_focus">lumen/fill/r64.png</texturenofocus>
 				<visible>$EXP[L_MvDownloading] | !String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + [String.IsEmpty(Window(Home).Property(lumen.movie.dl_state)) | String.IsEqual(Window(Home).Property(lumen.movie.dl_state),failed)]</visible>
+				<include content="L_Lit_r">
+					<param name="where" value="$EXP[L_TripOpened]" />
+					<param name="by" value="-32,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1183)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1183)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-64,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1180) | Control.HasFocus(1184) | Control.HasFocus(1177) | Control.HasFocus(1189) | Control.HasFocus(1187) | Control.HasFocus(1182) | Control.HasFocus(1188)] + ![Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,1) + !Control.IsVisible(1185) + !Control.IsVisible(1186) + !Control.IsVisible(1176)]] | [[Control.HasFocus(1185) | Control.HasFocus(1186) | Control.HasFocus(1176)] + Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,Container(1179).NumItems) + !Control.IsVisible(1180) + !Control.IsVisible(1184) + !Control.IsVisible(1177) + !Control.IsVisible(1189) + !Control.IsVisible(1187) + !Control.IsVisible(1182) + !Control.IsVisible(1188)]">Conditional</animation>
@@ -1280,6 +1473,10 @@
 				<texturefocus border="176,32,32,32" colordiffuse="lumen_focus">lumen/fill/r144.png</texturefocus>
 				<texturenofocus border="176,32,32,32" colordiffuse="lumen_focus">lumen/fill/r144.png</texturenofocus>
 				<visible>String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done)</visible>
+				<include content="L_Lit_r">
+					<param name="where" value="$EXP[L_TripOpened]" />
+					<param name="by" value="-72,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1185)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1185)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-144,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1180) | Control.HasFocus(1184) | Control.HasFocus(1177) | Control.HasFocus(1189) | Control.HasFocus(1187) | Control.HasFocus(1182) | Control.HasFocus(1188) | Control.HasFocus(1183)] + ![Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,1) + !Control.IsVisible(1186) + !Control.IsVisible(1176)]] | [[Control.HasFocus(1186) | Control.HasFocus(1176)] + Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,Container(1179).NumItems) + !Control.IsVisible(1180) + !Control.IsVisible(1184) + !Control.IsVisible(1177) + !Control.IsVisible(1189) + !Control.IsVisible(1187) + !Control.IsVisible(1182) + !Control.IsVisible(1188) + !Control.IsVisible(1183)]">Conditional</animation>
@@ -1303,6 +1500,10 @@
 				<texturefocus border="192,32,32,32" colordiffuse="lumen_focus">lumen/fill/r160.png</texturefocus>
 				<texturenofocus border="192,32,32,32" colordiffuse="lumen_focus">lumen/fill/r160.png</texturenofocus>
 				<visible>String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done) + [String.IsEqual(Window(Home).Property(lumen.movie.subs_state),partial) | String.IsEqual(Window(Home).Property(lumen.movie.subs_state),none)]</visible>
+				<include content="L_Lit_r">
+					<param name="where" value="$EXP[L_TripOpened]" />
+					<param name="by" value="-80,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1186)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1186)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-160,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1180) | Control.HasFocus(1184) | Control.HasFocus(1177) | Control.HasFocus(1189) | Control.HasFocus(1187) | Control.HasFocus(1182) | Control.HasFocus(1188) | Control.HasFocus(1183) | Control.HasFocus(1185)] + ![Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,1) + !Control.IsVisible(1176)]] | [[Control.HasFocus(1176)] + Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,Container(1179).NumItems) + !Control.IsVisible(1180) + !Control.IsVisible(1184) + !Control.IsVisible(1177) + !Control.IsVisible(1189) + !Control.IsVisible(1187) + !Control.IsVisible(1182) + !Control.IsVisible(1188) + !Control.IsVisible(1183) + !Control.IsVisible(1185)]">Conditional</animation>
@@ -1326,6 +1527,10 @@
 				<texturefocus border="64,32,32,32" colordiffuse="lumen_focus">lumen/fill/r32.png</texturefocus>
 				<texturenofocus border="64,32,32,32" colordiffuse="lumen_focus">lumen/fill/r32.png</texturenofocus>
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.movie.local))</visible>
+				<include content="L_Lit_r">
+					<param name="where" value="$EXP[L_TripOpened]" />
+					<param name="by" value="-16,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1176)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1176)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-32,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1180) | Control.HasFocus(1184) | Control.HasFocus(1177) | Control.HasFocus(1189) | Control.HasFocus(1187) | Control.HasFocus(1182) | Control.HasFocus(1188) | Control.HasFocus(1183) | Control.HasFocus(1185) | Control.HasFocus(1186)] + ![Integer.IsGreater(Container(1179).NumItems,2) + Integer.IsEqual(Container(1179).CurrentItem,1)]]">Conditional</animation>
@@ -1356,6 +1561,9 @@
 				<disabledcolor>FF141418</disabledcolor>
 				<texturefocus />
 				<texturenofocus />
+				<include content="L_Lit_text">
+					<param name="where" value="$EXP[L_TripOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1180)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1180)]">Conditional</animation>
 			</control>
@@ -1375,6 +1583,9 @@
 				<texturefocus />
 				<texturenofocus />
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.movie.versions)) + $EXP[L_MovieLoaded]</visible>
+				<include content="L_Lit_text">
+					<param name="where" value="$EXP[L_TripOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1184)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1184)]">Conditional</animation>
 			</control>
@@ -1394,6 +1605,9 @@
 				<texturefocus />
 				<texturenofocus />
 				<visible>Skin.HasSetting(lumen_trailers) + String.IsEqual(Window(Home).Property(lumen.movie.trailer),Window(Home).Property(lumen.movie.id)) + $EXP[L_MovieLoaded]</visible>
+				<include content="L_Lit_text">
+					<param name="where" value="$EXP[L_TripOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1177)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1177)]">Conditional</animation>
 			</control>
@@ -1413,6 +1627,9 @@
 				<texturefocus />
 				<texturenofocus />
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.movie.extras)) + $EXP[L_MovieLoaded]</visible>
+				<include content="L_Lit_text">
+					<param name="where" value="$EXP[L_TripOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1189)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1189)]">Conditional</animation>
 			</control>
@@ -1432,6 +1649,9 @@
 				<texturefocus />
 				<texturenofocus />
 				<visible>String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done) | $EXP[L_MvLocal]</visible>
+				<include content="L_Lit_text">
+					<param name="where" value="$EXP[L_TripOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1187)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1187)]">Conditional</animation>
 			</control>
@@ -1450,6 +1670,9 @@
 				<disabledcolor>FF141418</disabledcolor>
 				<texturefocus />
 				<texturenofocus />
+				<include content="L_Lit_text">
+					<param name="where" value="$EXP[L_TripOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1182)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1182)]">Conditional</animation>
 			</control>
@@ -1468,6 +1691,9 @@
 				<disabledcolor>FF141418</disabledcolor>
 				<texturefocus />
 				<texturenofocus />
+				<include content="L_Lit_text">
+					<param name="where" value="$EXP[L_TripOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1188)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1188)]">Conditional</animation>
 			</control>
@@ -1487,6 +1713,9 @@
 				<texturefocus />
 				<texturenofocus />
 				<visible>$EXP[L_MvDownloading] | !String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + [String.IsEmpty(Window(Home).Property(lumen.movie.dl_state)) | String.IsEqual(Window(Home).Property(lumen.movie.dl_state),failed)]</visible>
+				<include content="L_Lit_text">
+					<param name="where" value="$EXP[L_TripOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1183)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1183)]">Conditional</animation>
 			</control>
@@ -1506,6 +1735,9 @@
 				<texturefocus />
 				<texturenofocus />
 				<visible>String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done)</visible>
+				<include content="L_Lit_text">
+					<param name="where" value="$EXP[L_TripOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1185)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1185)]">Conditional</animation>
 			</control>
@@ -1525,6 +1757,9 @@
 				<texturefocus />
 				<texturenofocus />
 				<visible>String.IsEqual(Window(Home).Property(lumen.movie.dl_state),done) + [String.IsEqual(Window(Home).Property(lumen.movie.subs_state),partial) | String.IsEqual(Window(Home).Property(lumen.movie.subs_state),none)]</visible>
+				<include content="L_Lit_text">
+					<param name="where" value="$EXP[L_TripOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1186)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1186)]">Conditional</animation>
 			</control>
@@ -1544,6 +1779,9 @@
 				<texturefocus />
 				<texturenofocus />
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.movie.local))</visible>
+				<include content="L_Lit_text">
+					<param name="where" value="$EXP[L_TripOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1176)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1176)]">Conditional</animation>
 			</control>
@@ -1573,6 +1811,10 @@
 				<disabledcolor>00FFFFFF</disabledcolor>
 				<texturefocus border="32,32,80,32" colordiffuse="lumen_focus">lumen/fill/l48.png</texturefocus>
 				<texturenofocus border="32,32,80,32" colordiffuse="lumen_focus">lumen/fill/l48.png</texturenofocus>
+				<include content="L_Lit_l">
+					<param name="where" value="$EXP[L_TripEpOpened]" />
+					<param name="by" value="24,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1190)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1190)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="48,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1184) | Control.HasFocus(1198) | Control.HasFocus(1193) | Control.HasFocus(1194) | Control.HasFocus(1196) | Control.HasFocus(1197) | Control.HasFocus(1191)] + ![Integer.IsGreater(Container(1189).NumItems,2) + Integer.IsEqual(Container(1189).CurrentItem,Container(1189).NumItems)]]">Conditional</animation>
@@ -1596,6 +1838,10 @@
 				<texturefocus border="32,32,128,32" colordiffuse="lumen_focus">lumen/fill/l96.png</texturefocus>
 				<texturenofocus border="32,32,128,32" colordiffuse="lumen_focus">lumen/fill/l96.png</texturenofocus>
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.ep.versions)) + $EXP[L_EpLoaded]</visible>
+				<include content="L_Lit_l">
+					<param name="where" value="$EXP[L_TripEpOpened]" />
+					<param name="by" value="48,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1184)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1184)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="96,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1198) | Control.HasFocus(1193) | Control.HasFocus(1194) | Control.HasFocus(1196) | Control.HasFocus(1197) | Control.HasFocus(1191)] + ![Integer.IsGreater(Container(1189).NumItems,2) + Integer.IsEqual(Container(1189).CurrentItem,Container(1189).NumItems) + !Control.IsVisible(1190)]] | [[Control.HasFocus(1190)] + Integer.IsGreater(Container(1189).NumItems,2) + Integer.IsEqual(Container(1189).CurrentItem,1) + !Control.IsVisible(1198) + !Control.IsVisible(1193) + !Control.IsVisible(1194) + !Control.IsVisible(1196) + !Control.IsVisible(1197) + !Control.IsVisible(1191)]">Conditional</animation>
@@ -1619,6 +1865,10 @@
 				<texturefocus border="32,32,160,32" colordiffuse="lumen_focus">lumen/fill/l128.png</texturefocus>
 				<texturenofocus border="32,32,160,32" colordiffuse="lumen_focus">lumen/fill/l128.png</texturenofocus>
 				<visible>String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done) | $EXP[L_EpLocal]</visible>
+				<include content="L_Lit_l">
+					<param name="where" value="$EXP[L_TripEpOpened]" />
+					<param name="by" value="64,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1198)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1198)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="128,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1193) | Control.HasFocus(1194) | Control.HasFocus(1196) | Control.HasFocus(1197) | Control.HasFocus(1191)] + ![Integer.IsGreater(Container(1189).NumItems,2) + Integer.IsEqual(Container(1189).CurrentItem,Container(1189).NumItems) + !Control.IsVisible(1190) + !Control.IsVisible(1184)]] | [[Control.HasFocus(1190) | Control.HasFocus(1184)] + Integer.IsGreater(Container(1189).NumItems,2) + Integer.IsEqual(Container(1189).CurrentItem,1) + !Control.IsVisible(1193) + !Control.IsVisible(1194) + !Control.IsVisible(1196) + !Control.IsVisible(1197) + !Control.IsVisible(1191)]">Conditional</animation>
@@ -1641,6 +1891,10 @@
 				<disabledcolor>00FFFFFF</disabledcolor>
 				<texturefocus border="32,32,192,32" colordiffuse="lumen_focus">lumen/fill/l160.png</texturefocus>
 				<texturenofocus border="32,32,192,32" colordiffuse="lumen_focus">lumen/fill/l160.png</texturenofocus>
+				<include content="L_Lit_l">
+					<param name="where" value="$EXP[L_TripEpOpened]" />
+					<param name="by" value="80,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1193)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1193)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="160,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1194) | Control.HasFocus(1196) | Control.HasFocus(1197) | Control.HasFocus(1191)] + ![Integer.IsGreater(Container(1189).NumItems,2) + Integer.IsEqual(Container(1189).CurrentItem,Container(1189).NumItems) + !Control.IsVisible(1190) + !Control.IsVisible(1184) + !Control.IsVisible(1198)]] | [[Control.HasFocus(1190) | Control.HasFocus(1184) | Control.HasFocus(1198)] + Integer.IsGreater(Container(1189).NumItems,2) + Integer.IsEqual(Container(1189).CurrentItem,1) + !Control.IsVisible(1194) + !Control.IsVisible(1196) + !Control.IsVisible(1197) + !Control.IsVisible(1191)]">Conditional</animation>
@@ -1664,6 +1918,10 @@
 				<texturefocus border="32,32,96,32" colordiffuse="lumen_focus">lumen/fill/l64.png</texturefocus>
 				<texturenofocus border="32,32,96,32" colordiffuse="lumen_focus">lumen/fill/l64.png</texturenofocus>
 				<visible>$EXP[L_EpDownloading] | !String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + [String.IsEmpty(Window(Home).Property(lumen.ep.dl_state)) | String.IsEqual(Window(Home).Property(lumen.ep.dl_state),failed)]</visible>
+				<include content="L_Lit_l">
+					<param name="where" value="$EXP[L_TripEpOpened]" />
+					<param name="by" value="32,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1194)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1194)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="64,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1196) | Control.HasFocus(1197) | Control.HasFocus(1191)] + ![Integer.IsGreater(Container(1189).NumItems,2) + Integer.IsEqual(Container(1189).CurrentItem,Container(1189).NumItems) + !Control.IsVisible(1190) + !Control.IsVisible(1184) + !Control.IsVisible(1198) + !Control.IsVisible(1193)]] | [[Control.HasFocus(1190) | Control.HasFocus(1184) | Control.HasFocus(1198) | Control.HasFocus(1193)] + Integer.IsGreater(Container(1189).NumItems,2) + Integer.IsEqual(Container(1189).CurrentItem,1) + !Control.IsVisible(1196) + !Control.IsVisible(1197) + !Control.IsVisible(1191)]">Conditional</animation>
@@ -1687,6 +1945,10 @@
 				<texturefocus border="32,32,176,32" colordiffuse="lumen_focus">lumen/fill/l144.png</texturefocus>
 				<texturenofocus border="32,32,176,32" colordiffuse="lumen_focus">lumen/fill/l144.png</texturenofocus>
 				<visible>String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done)</visible>
+				<include content="L_Lit_l">
+					<param name="where" value="$EXP[L_TripEpOpened]" />
+					<param name="by" value="72,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1196)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1196)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="144,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1197) | Control.HasFocus(1191)] + ![Integer.IsGreater(Container(1189).NumItems,2) + Integer.IsEqual(Container(1189).CurrentItem,Container(1189).NumItems) + !Control.IsVisible(1190) + !Control.IsVisible(1184) + !Control.IsVisible(1198) + !Control.IsVisible(1193) + !Control.IsVisible(1194)]] | [[Control.HasFocus(1190) | Control.HasFocus(1184) | Control.HasFocus(1198) | Control.HasFocus(1193) | Control.HasFocus(1194)] + Integer.IsGreater(Container(1189).NumItems,2) + Integer.IsEqual(Container(1189).CurrentItem,1) + !Control.IsVisible(1197) + !Control.IsVisible(1191)]">Conditional</animation>
@@ -1710,6 +1972,10 @@
 				<texturefocus border="32,32,192,32" colordiffuse="lumen_focus">lumen/fill/l160.png</texturefocus>
 				<texturenofocus border="32,32,192,32" colordiffuse="lumen_focus">lumen/fill/l160.png</texturenofocus>
 				<visible>String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done) + [String.IsEqual(Window(Home).Property(lumen.ep.subs_state),partial) | String.IsEqual(Window(Home).Property(lumen.ep.subs_state),none)]</visible>
+				<include content="L_Lit_l">
+					<param name="where" value="$EXP[L_TripEpOpened]" />
+					<param name="by" value="80,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1197)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1197)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="160,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1191)] + ![Integer.IsGreater(Container(1189).NumItems,2) + Integer.IsEqual(Container(1189).CurrentItem,Container(1189).NumItems) + !Control.IsVisible(1190) + !Control.IsVisible(1184) + !Control.IsVisible(1198) + !Control.IsVisible(1193) + !Control.IsVisible(1194) + !Control.IsVisible(1196)]] | [[Control.HasFocus(1190) | Control.HasFocus(1184) | Control.HasFocus(1198) | Control.HasFocus(1193) | Control.HasFocus(1194) | Control.HasFocus(1196)] + Integer.IsGreater(Container(1189).NumItems,2) + Integer.IsEqual(Container(1189).CurrentItem,1) + !Control.IsVisible(1191)]">Conditional</animation>
@@ -1733,6 +1999,10 @@
 				<texturefocus border="32,32,128,32" colordiffuse="lumen_focus">lumen/fill/l96.png</texturefocus>
 				<texturenofocus border="32,32,128,32" colordiffuse="lumen_focus">lumen/fill/l96.png</texturenofocus>
 				<visible>String.IsEmpty(Window(Home).Property(lumen.ep.from_show))</visible>
+				<include content="L_Lit_l">
+					<param name="where" value="$EXP[L_TripEpOpened]" />
+					<param name="by" value="48,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1191)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1191)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="96,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1190) | Control.HasFocus(1184) | Control.HasFocus(1198) | Control.HasFocus(1193) | Control.HasFocus(1194) | Control.HasFocus(1196) | Control.HasFocus(1197)] + Integer.IsGreater(Container(1189).NumItems,2) + Integer.IsEqual(Container(1189).CurrentItem,1)]">Conditional</animation>
@@ -1764,6 +2034,9 @@
 				<disabledcolor>00FFFFFF</disabledcolor>
 				<texturefocus border="56,32,56,32" colordiffuse="lumen_focus">lumen/fill/m48.png</texturefocus>
 				<texturenofocus border="56,32,56,32" colordiffuse="lumen_focus">lumen/fill/m48.png</texturenofocus>
+				<include content="L_Lit_m">
+					<param name="where" value="$EXP[L_TripEpOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1190)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1190)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-24,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1184) | Control.HasFocus(1198) | Control.HasFocus(1193) | Control.HasFocus(1194) | Control.HasFocus(1196) | Control.HasFocus(1197) | Control.HasFocus(1191)] + Integer.IsGreater(Container(1189).NumItems,2) + Integer.IsEqual(Container(1189).CurrentItem,Container(1189).NumItems)]">Conditional</animation>
@@ -1787,6 +2060,9 @@
 				<texturefocus border="80,32,80,32" colordiffuse="lumen_focus">lumen/fill/m96.png</texturefocus>
 				<texturenofocus border="80,32,80,32" colordiffuse="lumen_focus">lumen/fill/m96.png</texturenofocus>
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.ep.versions)) + $EXP[L_EpLoaded]</visible>
+				<include content="L_Lit_m">
+					<param name="where" value="$EXP[L_TripEpOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1184)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1184)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-48,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1190)] + ![Integer.IsGreater(Container(1189).NumItems,2) + Integer.IsEqual(Container(1189).CurrentItem,1) + !Control.IsVisible(1198) + !Control.IsVisible(1193) + !Control.IsVisible(1194) + !Control.IsVisible(1196) + !Control.IsVisible(1197) + !Control.IsVisible(1191)]] | [[Control.HasFocus(1198) | Control.HasFocus(1193) | Control.HasFocus(1194) | Control.HasFocus(1196) | Control.HasFocus(1197) | Control.HasFocus(1191)] + Integer.IsGreater(Container(1189).NumItems,2) + Integer.IsEqual(Container(1189).CurrentItem,Container(1189).NumItems) + !Control.IsVisible(1190)]">Conditional</animation>
@@ -1810,6 +2086,9 @@
 				<texturefocus border="96,32,96,32" colordiffuse="lumen_focus">lumen/fill/m128.png</texturefocus>
 				<texturenofocus border="96,32,96,32" colordiffuse="lumen_focus">lumen/fill/m128.png</texturenofocus>
 				<visible>String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done) | $EXP[L_EpLocal]</visible>
+				<include content="L_Lit_m">
+					<param name="where" value="$EXP[L_TripEpOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1198)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1198)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-64,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1190) | Control.HasFocus(1184)] + ![Integer.IsGreater(Container(1189).NumItems,2) + Integer.IsEqual(Container(1189).CurrentItem,1) + !Control.IsVisible(1193) + !Control.IsVisible(1194) + !Control.IsVisible(1196) + !Control.IsVisible(1197) + !Control.IsVisible(1191)]] | [[Control.HasFocus(1193) | Control.HasFocus(1194) | Control.HasFocus(1196) | Control.HasFocus(1197) | Control.HasFocus(1191)] + Integer.IsGreater(Container(1189).NumItems,2) + Integer.IsEqual(Container(1189).CurrentItem,Container(1189).NumItems) + !Control.IsVisible(1190) + !Control.IsVisible(1184)]">Conditional</animation>
@@ -1832,6 +2111,9 @@
 				<disabledcolor>00FFFFFF</disabledcolor>
 				<texturefocus border="112,32,112,32" colordiffuse="lumen_focus">lumen/fill/m160.png</texturefocus>
 				<texturenofocus border="112,32,112,32" colordiffuse="lumen_focus">lumen/fill/m160.png</texturenofocus>
+				<include content="L_Lit_m">
+					<param name="where" value="$EXP[L_TripEpOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1193)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1193)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-80,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1190) | Control.HasFocus(1184) | Control.HasFocus(1198)] + ![Integer.IsGreater(Container(1189).NumItems,2) + Integer.IsEqual(Container(1189).CurrentItem,1) + !Control.IsVisible(1194) + !Control.IsVisible(1196) + !Control.IsVisible(1197) + !Control.IsVisible(1191)]] | [[Control.HasFocus(1194) | Control.HasFocus(1196) | Control.HasFocus(1197) | Control.HasFocus(1191)] + Integer.IsGreater(Container(1189).NumItems,2) + Integer.IsEqual(Container(1189).CurrentItem,Container(1189).NumItems) + !Control.IsVisible(1190) + !Control.IsVisible(1184) + !Control.IsVisible(1198)]">Conditional</animation>
@@ -1855,6 +2137,9 @@
 				<texturefocus border="64,32,64,32" colordiffuse="lumen_focus">lumen/fill/m64.png</texturefocus>
 				<texturenofocus border="64,32,64,32" colordiffuse="lumen_focus">lumen/fill/m64.png</texturenofocus>
 				<visible>$EXP[L_EpDownloading] | !String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + [String.IsEmpty(Window(Home).Property(lumen.ep.dl_state)) | String.IsEqual(Window(Home).Property(lumen.ep.dl_state),failed)]</visible>
+				<include content="L_Lit_m">
+					<param name="where" value="$EXP[L_TripEpOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1194)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1194)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-32,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1190) | Control.HasFocus(1184) | Control.HasFocus(1198) | Control.HasFocus(1193)] + ![Integer.IsGreater(Container(1189).NumItems,2) + Integer.IsEqual(Container(1189).CurrentItem,1) + !Control.IsVisible(1196) + !Control.IsVisible(1197) + !Control.IsVisible(1191)]] | [[Control.HasFocus(1196) | Control.HasFocus(1197) | Control.HasFocus(1191)] + Integer.IsGreater(Container(1189).NumItems,2) + Integer.IsEqual(Container(1189).CurrentItem,Container(1189).NumItems) + !Control.IsVisible(1190) + !Control.IsVisible(1184) + !Control.IsVisible(1198) + !Control.IsVisible(1193)]">Conditional</animation>
@@ -1878,6 +2163,9 @@
 				<texturefocus border="104,32,104,32" colordiffuse="lumen_focus">lumen/fill/m144.png</texturefocus>
 				<texturenofocus border="104,32,104,32" colordiffuse="lumen_focus">lumen/fill/m144.png</texturenofocus>
 				<visible>String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done)</visible>
+				<include content="L_Lit_m">
+					<param name="where" value="$EXP[L_TripEpOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1196)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1196)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-72,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1190) | Control.HasFocus(1184) | Control.HasFocus(1198) | Control.HasFocus(1193) | Control.HasFocus(1194)] + ![Integer.IsGreater(Container(1189).NumItems,2) + Integer.IsEqual(Container(1189).CurrentItem,1) + !Control.IsVisible(1197) + !Control.IsVisible(1191)]] | [[Control.HasFocus(1197) | Control.HasFocus(1191)] + Integer.IsGreater(Container(1189).NumItems,2) + Integer.IsEqual(Container(1189).CurrentItem,Container(1189).NumItems) + !Control.IsVisible(1190) + !Control.IsVisible(1184) + !Control.IsVisible(1198) + !Control.IsVisible(1193) + !Control.IsVisible(1194)]">Conditional</animation>
@@ -1901,6 +2189,9 @@
 				<texturefocus border="112,32,112,32" colordiffuse="lumen_focus">lumen/fill/m160.png</texturefocus>
 				<texturenofocus border="112,32,112,32" colordiffuse="lumen_focus">lumen/fill/m160.png</texturenofocus>
 				<visible>String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done) + [String.IsEqual(Window(Home).Property(lumen.ep.subs_state),partial) | String.IsEqual(Window(Home).Property(lumen.ep.subs_state),none)]</visible>
+				<include content="L_Lit_m">
+					<param name="where" value="$EXP[L_TripEpOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1197)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1197)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-80,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1190) | Control.HasFocus(1184) | Control.HasFocus(1198) | Control.HasFocus(1193) | Control.HasFocus(1194) | Control.HasFocus(1196)] + ![Integer.IsGreater(Container(1189).NumItems,2) + Integer.IsEqual(Container(1189).CurrentItem,1) + !Control.IsVisible(1191)]] | [[Control.HasFocus(1191)] + Integer.IsGreater(Container(1189).NumItems,2) + Integer.IsEqual(Container(1189).CurrentItem,Container(1189).NumItems) + !Control.IsVisible(1190) + !Control.IsVisible(1184) + !Control.IsVisible(1198) + !Control.IsVisible(1193) + !Control.IsVisible(1194) + !Control.IsVisible(1196)]">Conditional</animation>
@@ -1924,6 +2215,9 @@
 				<texturefocus border="80,32,80,32" colordiffuse="lumen_focus">lumen/fill/m96.png</texturefocus>
 				<texturenofocus border="80,32,80,32" colordiffuse="lumen_focus">lumen/fill/m96.png</texturenofocus>
 				<visible>String.IsEmpty(Window(Home).Property(lumen.ep.from_show))</visible>
+				<include content="L_Lit_m">
+					<param name="where" value="$EXP[L_TripEpOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1191)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1191)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-48,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1190) | Control.HasFocus(1184) | Control.HasFocus(1198) | Control.HasFocus(1193) | Control.HasFocus(1194) | Control.HasFocus(1196) | Control.HasFocus(1197)] + ![Integer.IsGreater(Container(1189).NumItems,2) + Integer.IsEqual(Container(1189).CurrentItem,1)]]">Conditional</animation>
@@ -1955,6 +2249,10 @@
 				<disabledcolor>00FFFFFF</disabledcolor>
 				<texturefocus border="80,32,32,32" colordiffuse="lumen_focus">lumen/fill/r48.png</texturefocus>
 				<texturenofocus border="80,32,32,32" colordiffuse="lumen_focus">lumen/fill/r48.png</texturenofocus>
+				<include content="L_Lit_r">
+					<param name="where" value="$EXP[L_TripEpOpened]" />
+					<param name="by" value="-24,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1190)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1190)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-48,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1184) | Control.HasFocus(1198) | Control.HasFocus(1193) | Control.HasFocus(1194) | Control.HasFocus(1196) | Control.HasFocus(1197) | Control.HasFocus(1191)] + Integer.IsGreater(Container(1189).NumItems,2) + Integer.IsEqual(Container(1189).CurrentItem,Container(1189).NumItems)]">Conditional</animation>
@@ -1978,6 +2276,10 @@
 				<texturefocus border="128,32,32,32" colordiffuse="lumen_focus">lumen/fill/r96.png</texturefocus>
 				<texturenofocus border="128,32,32,32" colordiffuse="lumen_focus">lumen/fill/r96.png</texturenofocus>
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.ep.versions)) + $EXP[L_EpLoaded]</visible>
+				<include content="L_Lit_r">
+					<param name="where" value="$EXP[L_TripEpOpened]" />
+					<param name="by" value="-48,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1184)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1184)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-96,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1190)] + ![Integer.IsGreater(Container(1189).NumItems,2) + Integer.IsEqual(Container(1189).CurrentItem,1) + !Control.IsVisible(1198) + !Control.IsVisible(1193) + !Control.IsVisible(1194) + !Control.IsVisible(1196) + !Control.IsVisible(1197) + !Control.IsVisible(1191)]] | [[Control.HasFocus(1198) | Control.HasFocus(1193) | Control.HasFocus(1194) | Control.HasFocus(1196) | Control.HasFocus(1197) | Control.HasFocus(1191)] + Integer.IsGreater(Container(1189).NumItems,2) + Integer.IsEqual(Container(1189).CurrentItem,Container(1189).NumItems) + !Control.IsVisible(1190)]">Conditional</animation>
@@ -2001,6 +2303,10 @@
 				<texturefocus border="160,32,32,32" colordiffuse="lumen_focus">lumen/fill/r128.png</texturefocus>
 				<texturenofocus border="160,32,32,32" colordiffuse="lumen_focus">lumen/fill/r128.png</texturenofocus>
 				<visible>String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done) | $EXP[L_EpLocal]</visible>
+				<include content="L_Lit_r">
+					<param name="where" value="$EXP[L_TripEpOpened]" />
+					<param name="by" value="-64,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1198)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1198)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-128,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1190) | Control.HasFocus(1184)] + ![Integer.IsGreater(Container(1189).NumItems,2) + Integer.IsEqual(Container(1189).CurrentItem,1) + !Control.IsVisible(1193) + !Control.IsVisible(1194) + !Control.IsVisible(1196) + !Control.IsVisible(1197) + !Control.IsVisible(1191)]] | [[Control.HasFocus(1193) | Control.HasFocus(1194) | Control.HasFocus(1196) | Control.HasFocus(1197) | Control.HasFocus(1191)] + Integer.IsGreater(Container(1189).NumItems,2) + Integer.IsEqual(Container(1189).CurrentItem,Container(1189).NumItems) + !Control.IsVisible(1190) + !Control.IsVisible(1184)]">Conditional</animation>
@@ -2023,6 +2329,10 @@
 				<disabledcolor>00FFFFFF</disabledcolor>
 				<texturefocus border="192,32,32,32" colordiffuse="lumen_focus">lumen/fill/r160.png</texturefocus>
 				<texturenofocus border="192,32,32,32" colordiffuse="lumen_focus">lumen/fill/r160.png</texturenofocus>
+				<include content="L_Lit_r">
+					<param name="where" value="$EXP[L_TripEpOpened]" />
+					<param name="by" value="-80,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1193)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1193)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-160,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1190) | Control.HasFocus(1184) | Control.HasFocus(1198)] + ![Integer.IsGreater(Container(1189).NumItems,2) + Integer.IsEqual(Container(1189).CurrentItem,1) + !Control.IsVisible(1194) + !Control.IsVisible(1196) + !Control.IsVisible(1197) + !Control.IsVisible(1191)]] | [[Control.HasFocus(1194) | Control.HasFocus(1196) | Control.HasFocus(1197) | Control.HasFocus(1191)] + Integer.IsGreater(Container(1189).NumItems,2) + Integer.IsEqual(Container(1189).CurrentItem,Container(1189).NumItems) + !Control.IsVisible(1190) + !Control.IsVisible(1184) + !Control.IsVisible(1198)]">Conditional</animation>
@@ -2046,6 +2356,10 @@
 				<texturefocus border="96,32,32,32" colordiffuse="lumen_focus">lumen/fill/r64.png</texturefocus>
 				<texturenofocus border="96,32,32,32" colordiffuse="lumen_focus">lumen/fill/r64.png</texturenofocus>
 				<visible>$EXP[L_EpDownloading] | !String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + [String.IsEmpty(Window(Home).Property(lumen.ep.dl_state)) | String.IsEqual(Window(Home).Property(lumen.ep.dl_state),failed)]</visible>
+				<include content="L_Lit_r">
+					<param name="where" value="$EXP[L_TripEpOpened]" />
+					<param name="by" value="-32,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1194)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1194)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-64,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1190) | Control.HasFocus(1184) | Control.HasFocus(1198) | Control.HasFocus(1193)] + ![Integer.IsGreater(Container(1189).NumItems,2) + Integer.IsEqual(Container(1189).CurrentItem,1) + !Control.IsVisible(1196) + !Control.IsVisible(1197) + !Control.IsVisible(1191)]] | [[Control.HasFocus(1196) | Control.HasFocus(1197) | Control.HasFocus(1191)] + Integer.IsGreater(Container(1189).NumItems,2) + Integer.IsEqual(Container(1189).CurrentItem,Container(1189).NumItems) + !Control.IsVisible(1190) + !Control.IsVisible(1184) + !Control.IsVisible(1198) + !Control.IsVisible(1193)]">Conditional</animation>
@@ -2069,6 +2383,10 @@
 				<texturefocus border="176,32,32,32" colordiffuse="lumen_focus">lumen/fill/r144.png</texturefocus>
 				<texturenofocus border="176,32,32,32" colordiffuse="lumen_focus">lumen/fill/r144.png</texturenofocus>
 				<visible>String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done)</visible>
+				<include content="L_Lit_r">
+					<param name="where" value="$EXP[L_TripEpOpened]" />
+					<param name="by" value="-72,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1196)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1196)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-144,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1190) | Control.HasFocus(1184) | Control.HasFocus(1198) | Control.HasFocus(1193) | Control.HasFocus(1194)] + ![Integer.IsGreater(Container(1189).NumItems,2) + Integer.IsEqual(Container(1189).CurrentItem,1) + !Control.IsVisible(1197) + !Control.IsVisible(1191)]] | [[Control.HasFocus(1197) | Control.HasFocus(1191)] + Integer.IsGreater(Container(1189).NumItems,2) + Integer.IsEqual(Container(1189).CurrentItem,Container(1189).NumItems) + !Control.IsVisible(1190) + !Control.IsVisible(1184) + !Control.IsVisible(1198) + !Control.IsVisible(1193) + !Control.IsVisible(1194)]">Conditional</animation>
@@ -2092,6 +2410,10 @@
 				<texturefocus border="192,32,32,32" colordiffuse="lumen_focus">lumen/fill/r160.png</texturefocus>
 				<texturenofocus border="192,32,32,32" colordiffuse="lumen_focus">lumen/fill/r160.png</texturenofocus>
 				<visible>String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done) + [String.IsEqual(Window(Home).Property(lumen.ep.subs_state),partial) | String.IsEqual(Window(Home).Property(lumen.ep.subs_state),none)]</visible>
+				<include content="L_Lit_r">
+					<param name="where" value="$EXP[L_TripEpOpened]" />
+					<param name="by" value="-80,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1197)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1197)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-160,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1190) | Control.HasFocus(1184) | Control.HasFocus(1198) | Control.HasFocus(1193) | Control.HasFocus(1194) | Control.HasFocus(1196)] + ![Integer.IsGreater(Container(1189).NumItems,2) + Integer.IsEqual(Container(1189).CurrentItem,1) + !Control.IsVisible(1191)]] | [[Control.HasFocus(1191)] + Integer.IsGreater(Container(1189).NumItems,2) + Integer.IsEqual(Container(1189).CurrentItem,Container(1189).NumItems) + !Control.IsVisible(1190) + !Control.IsVisible(1184) + !Control.IsVisible(1198) + !Control.IsVisible(1193) + !Control.IsVisible(1194) + !Control.IsVisible(1196)]">Conditional</animation>
@@ -2115,6 +2437,10 @@
 				<texturefocus border="128,32,32,32" colordiffuse="lumen_focus">lumen/fill/r96.png</texturefocus>
 				<texturenofocus border="128,32,32,32" colordiffuse="lumen_focus">lumen/fill/r96.png</texturenofocus>
 				<visible>String.IsEmpty(Window(Home).Property(lumen.ep.from_show))</visible>
+				<include content="L_Lit_r">
+					<param name="where" value="$EXP[L_TripEpOpened]" />
+					<param name="by" value="-48,0" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1191)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1191)]">Conditional</animation>
 				<animation effect="slide" start="0,0" end="-96,0" time="100" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1190) | Control.HasFocus(1184) | Control.HasFocus(1198) | Control.HasFocus(1193) | Control.HasFocus(1194) | Control.HasFocus(1196) | Control.HasFocus(1197)] + ![Integer.IsGreater(Container(1189).NumItems,2) + Integer.IsEqual(Container(1189).CurrentItem,1)]]">Conditional</animation>
@@ -2146,6 +2472,9 @@
 				<disabledcolor>FF141418</disabledcolor>
 				<texturefocus />
 				<texturenofocus />
+				<include content="L_Lit_text">
+					<param name="where" value="$EXP[L_TripEpOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1190)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1190)]">Conditional</animation>
 			</control>
@@ -2165,6 +2494,9 @@
 				<texturefocus />
 				<texturenofocus />
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.ep.versions)) + $EXP[L_EpLoaded]</visible>
+				<include content="L_Lit_text">
+					<param name="where" value="$EXP[L_TripEpOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1184)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1184)]">Conditional</animation>
 			</control>
@@ -2184,6 +2516,9 @@
 				<texturefocus />
 				<texturenofocus />
 				<visible>String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done) | $EXP[L_EpLocal]</visible>
+				<include content="L_Lit_text">
+					<param name="where" value="$EXP[L_TripEpOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1198)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1198)]">Conditional</animation>
 			</control>
@@ -2202,6 +2537,9 @@
 				<disabledcolor>FF141418</disabledcolor>
 				<texturefocus />
 				<texturenofocus />
+				<include content="L_Lit_text">
+					<param name="where" value="$EXP[L_TripEpOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1193)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1193)]">Conditional</animation>
 			</control>
@@ -2221,6 +2559,9 @@
 				<texturefocus />
 				<texturenofocus />
 				<visible>$EXP[L_EpDownloading] | !String.IsEmpty(Window(Home).Property(lumen.dl.enabled)) + [String.IsEmpty(Window(Home).Property(lumen.ep.dl_state)) | String.IsEqual(Window(Home).Property(lumen.ep.dl_state),failed)]</visible>
+				<include content="L_Lit_text">
+					<param name="where" value="$EXP[L_TripEpOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1194)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1194)]">Conditional</animation>
 			</control>
@@ -2240,6 +2581,9 @@
 				<texturefocus />
 				<texturenofocus />
 				<visible>String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done)</visible>
+				<include content="L_Lit_text">
+					<param name="where" value="$EXP[L_TripEpOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1196)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1196)]">Conditional</animation>
 			</control>
@@ -2259,6 +2603,9 @@
 				<texturefocus />
 				<texturenofocus />
 				<visible>String.IsEqual(Window(Home).Property(lumen.ep.dl_state),done) + [String.IsEqual(Window(Home).Property(lumen.ep.subs_state),partial) | String.IsEqual(Window(Home).Property(lumen.ep.subs_state),none)]</visible>
+				<include content="L_Lit_text">
+					<param name="where" value="$EXP[L_TripEpOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1197)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1197)]">Conditional</animation>
 			</control>
@@ -2278,6 +2625,9 @@
 				<texturefocus />
 				<texturenofocus />
 				<visible>String.IsEmpty(Window(Home).Property(lumen.ep.from_show))</visible>
+				<include content="L_Lit_text">
+					<param name="where" value="$EXP[L_TripEpOpened]" />
+				</include>
 				<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1191)">Conditional</animation>
 				<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1191)]">Conditional</animation>
 			</control>

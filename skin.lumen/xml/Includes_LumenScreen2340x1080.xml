@@ -33,7 +33,6 @@
 	<constant name="S_high279">279</constant>
 	<constant name="S_high300">300</constant>
 	<constant name="S_high307">307</constant>
-	<constant name="S_high360">360</constant>
 	<constant name="S_high372">372</constant>
 	<constant name="S_high400">400</constant>
 	<constant name="S_high45">45</constant>
@@ -80,10 +79,7 @@
 	<constant name="S_right1900">2110</constant>
 	<constant name="S_right1920">2130</constant>
 	<constant name="S_right1920.00">2130</constant>
-	<constant name="S_right250">460</constant>
-	<constant name="S_right360">570</constant>
 	<constant name="S_right400">610</constant>
-	<constant name="S_right480">690</constant>
 	<constant name="S_right604">814</constant>
 	<constant name="S_right623">833</constant>
 	<constant name="S_right656">866</constant>

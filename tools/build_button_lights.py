@@ -29,6 +29,8 @@ XML = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 
 LITE = 'Skin.HasSetting(lumen_lite)'
 FILLS = (16, 32, 48, 64, 80, 96, 112, 128, 144, 160, 192, 224, 256, 320)  # the ways a light can grow: each has its pictures
 PARTS = ('l', 'm', 'r')
+# When a page opens out of a card: the light then fills its button from the middle, late (build_info_moves.py lights_up())
+OPENED = {1159: '$EXP[L_TripOpened]', 1179: '$EXP[L_TripOpened]', 1189: '$EXP[L_TripEpOpened]'}
 IN, OUT = 220, 100  # ms
 ROWS = {1159: 'Custom_1150_LumenShow.xml', 1179: 'Custom_1154_LumenMovie.xml', 1189: 'Custom_1155_LumenEpisode.xml', 1172: 'Custom_1157_LumenPerson.xml', 1700: 'Includes_Lumen.xml'}
 TAP = re.compile(r'\n\t*<include content="L_(?:Tap|TapHolds|Tapped|Works)">.*?</include>')
@@ -111,6 +113,9 @@ def light(row, b, ids, i, part, way):
 	picture, border = fill_picture(part, way) if part else ('', '')
 	out += ['<%s border="%s" colordiffuse="lumen_focus">%s</%s>' % (tag, border, picture, tag) if part else '<%s />' % tag for tag in ('texturefocus', 'texturenofocus')]
 	out += ['<visible>%s</visible>' % escape(v.text) for v in b.findall('visible')]
+	if int(row) in OPENED:
+		by = {'l': way // 2, 'r': -way // 2}.get(part)
+		out += ['<include content="L_Lit_%s">' % (part or 'text'), '<param name="where" value="%s" />' % OPENED[int(row)], *(['<param name="by" value="%d,0" />' % by] if by else []), '</include>']
 	out += seen('Control.HasFocus(%s)' % ids[i], part)
 	if part:
 		out += fills(part, way, *(ways(row, ids, i) if len(ids) > 1 else ('', '')), '!ControlGroup(%s).HasFocus()' % row)
@@ -189,7 +194,7 @@ def laid_out(lines):
 		if l.startswith('</'):
 			depth -= 1
 		out.append('\t' * depth + l)
-		if re.match(r'<(control|controls|includes|include name|window)\b[^>]*(?<!/)>$', l):
+		if re.match(r'<(control|controls|includes|include name|include content|window)\b[^>]*(?<!/)>$', l):
 			depth += 1
 	return out
 
