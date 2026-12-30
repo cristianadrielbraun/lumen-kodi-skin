@@ -466,6 +466,8 @@ def to_player():
 		if _get(at + '.kind') == 'album':  # the cover goes on from here (build_now_playing.py FROM)
 			_home().setProperty('lumen.np.from', 'below' if xbmc.getInfoLabel('Skin.String(lumen_album_page)') == 'below' else 'side')
 		_step_out(at)
+	elif xbmcgui.getCurrentWindowId() == 10000:  # out of the pill that is there while music plays, and into it again
+		_home().setProperty('lumen.np.from', 'pill')
 	xbmc.executebuiltin('ActivateWindow(visualisation)')
 
 
@@ -623,5 +625,5 @@ def press(do):
 	page = make(_get(at + '.key'))
 	songs = page and _all_songs(page, do == 'page_shuffle')
 	if songs:
-		music.play_all(songs, do == 'page_shuffle')
+		music.foreground(lambda: music.play_all(songs, do == 'page_shuffle'))
 	return None

@@ -173,7 +173,7 @@ def find_hero():
 
 
 def plays(item):
-	"""OK on this card plays it, a song or a station, and opens no page. A song's line on a page has its name as one or two (records.py _lines())."""
+	"""OK on this card plays it, a song or a station, and opens the player once it plays, no page. A song's line on a page has its name as one or two (records.py _lines())."""
 	return '[%s]' % ' | '.join(['String.IsEqual(%s,%s)' % (item % 'what', what) for what in ('song', 'radio')] + ['!String.IsEmpty(%s)' % (item % line) for line in ('one', 'two')])
 
 

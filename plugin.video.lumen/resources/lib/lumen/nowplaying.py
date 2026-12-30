@@ -82,14 +82,17 @@ def _write(kind, entries):
 	text = ''.join(['#EXTM3U\n', *entries] + [rowfiles.HIDDEN] * (2 - len(entries)))
 	name = '%s.%08x.m3u8' % (kind, zlib.crc32(text.encode()))
 	path = _folder(name)
-	if os.path.exists(path):
+	try:
 		os.utime(path)
-	else:
+	except FileNotFoundError:
 		os.makedirs(_folder(), exist_ok=True)
 		save(path, text)
 		old = sorted((f for f in os.scandir(_folder()) if f.name.startswith(kind + '.') and f.name.endswith('.m3u8')), key=lambda f: -f.stat().st_mtime)
 		for f in old[KEPT:]:
-			os.remove(f.path)
+			try:
+				os.remove(f.path)
+			except FileNotFoundError:  # by the service before this one, which hasn't ended yet
+				pass
 	return FOLDER + name
 
 
@@ -315,6 +318,7 @@ class Screen:
 		self.pause, self.player = pause, player
 		self.todo, self.lock, self.thread = queue.Queue(), threading.Lock(), None
 		self.queue, self.lyrics, self.song, self.window = Queue(), Lyrics(), None, None
+		self.fresh, self.went = False, 0  # the queue was read for the window that opened; when its list was sent to a song
 
 	def tell(self, what):
 		if not on():
@@ -341,7 +345,7 @@ class Screen:
 		while True:
 			is_open = _open()
 			try:
-				what = self.todo.get(timeout=.1 if is_open else .02)
+				what = self.todo.get(timeout=.1 if is_open and not self.fresh else .02)
 			except queue.Empty:
 				what = None
 			try:
@@ -363,13 +367,14 @@ class Screen:
 		what, _, more = what.partition('.')
 		if what == 'song':
 			self.started()
-		elif what in ('open', 'list'):
+		elif what in ('ready', 'open', 'list'):  # ready: the window is about to open (music.py foreground())
 			if what == 'list':
 				self.pause(.15)  # an album that is added says so for each song
 				while self._next('list'):
 					self.todo.get()
 			if self.queue.held is None:
 				self.queue.read()
+			self.fresh = self.fresh or what == 'open'
 			if what == 'open' and self.song is None:  # the service began while it played
 				self.started()
 		elif what == 'play':
@@ -454,9 +459,18 @@ class Screen:
 		else:
 			self.lyrics.put('')
 			threading.Thread(target=self._ask, args=(dict(it, duration=length), self.song), name='lumen-lyrics', daemon=True).start()
-		if card['cover'] and not art.of({'cover': card['cover']}, False).get('back'):  # it takes a while the first time
-			_set(back=art.of({'cover': card['cover']}, True).get('back') or '')
+		if card['cover'] and not art.of({'cover': card['cover']}, False).get('back'):  # it takes a while the first time, and the queue waits for nothing
+			threading.Thread(target=self._behind, args=(card['cover'], self.song), name='lumen-behind', daemon=True).start()
 		art.close()
+
+	def _behind(self, cover, song):
+		art = music.Artwork()
+		try:
+			back = art.of({'cover': cover}, True).get('back') or ''
+		finally:
+			art.close()
+		if song == self.song:
+			_set(back=back)
 
 	def _ask(self, it, song):
 		try:
@@ -477,6 +491,17 @@ class Screen:
 		if self.queue.moved():
 			self.queue.read()
 		self.follow()
+		if self.fresh:
+			self.place()
+
+	def place(self):
+		"""The queue beside the cover is seen from when it is at its song, not on its way there."""
+		if not self.side() and self.queue.items and not _get('radio'):
+			there = xbmc.getInfoLabel('Container(%d).CurrentItem' % LISTS['queue'][0]) == str(self.queue.at - self.queue.first + 1)
+			if not _is('Control.HasFocus(%d)' % LISTS['queue'][0]) and (not there or time.monotonic() - self.went < .28):
+				return
+		self.fresh = False
+		_set(placed='1')
 
 	def follow(self):
 		"""The list that is there stays with the music while nobody goes through it: on the song, or the line that is sung."""
@@ -496,6 +521,7 @@ class Screen:
 		try:
 			self.window = self.window or xbmcgui.Window(WINDOW)  # kept: Kodi crashes when a control is used after its window's object is gone
 			self.window.getControl(id).selectItem(row)
+			self.went = time.monotonic()
 		except (RuntimeError, AttributeError):  # it closed
 			self.window = None
 

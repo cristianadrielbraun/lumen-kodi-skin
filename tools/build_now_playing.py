@@ -16,6 +16,7 @@ comes to it. What they share is there once and moves from one's place to the oth
   lumen.np.at, row   the place of the song that plays, in the queue and in the list, which has only some of a long queue
   lumen.np.line      the line of the lyrics that is sung; lumen.np.lrow the row of the list it begins in
   lumen.np.held      a song of the queue is being moved
+  lumen.np.placed    the queue beside the cover is at the song that plays: until then it isn't seen, as Kodi reads it from its first song and goes down from there
   lumen.np.rest      nobody pressed a key for a while: the buttons are gone, and the next key only brings them back
   lumen.np.panel     the looks are open"""
 import os
@@ -142,7 +143,8 @@ def cover():
 				sizes.append(anim(kind, 'zoom', *ends('%.2f' % (100 * small / large), '100'), TIME, at, SMOOTH + corner))
 	moves = [not_lite(*slides), *(goes(when, 'slide', '0,0', '%d,%d' % (px - x, py - y)) for when, (px, py, _) in COVERS.items()), goes('%s + %s' % (MID, OPEN), 'slide', '0,0', '-%d,0' % OPENED[MID]),
 		not_lite(*sizes), *(goes(when, 'zoom', '100', '%.2f' % (100 * large / side), corner) for when, (_, _, large) in COVERS.items())]
-	own = nested(moves, image(x - side * 40 // 270, y - side * 40 // 270, side * 350 // 270, side * 350 // 270, 'lumen/shadow_cover.png', '99FFFFFF'), art(x, y, side, 'mask_record.png'))
+	comes = not_lite(anim('WindowOpen', 'fade', 0, 100, 260, none('from')), anim('WindowClose', 'fade', 100, 0, 200, none('from')))  # from nowhere: with the rest
+	own = nested([comes] + moves, image(x - side * 40 // 270, y - side * 40 // 270, side * 350 // 270, side * 350 // 270, 'lumen/shadow_cover.png', '99FFFFFF'), art(x, y, side, 'mask_record.png'))
 	return fades('!' + DISC, own)
 
 
@@ -288,7 +290,8 @@ def queue_list(id, x, w, shown):
 	pressed = 'Window(Home).Property(lumen.longpress)'
 	keeps = ''.join(anim(kind, 'fade', 100, 100, 0) for kind in ('Focus', 'Unfocus')) + '<onfocus>SetProperty(lumen.on.np,1,home)</onfocus><onunfocus>ClearProperty(lumen.on.np,home)</onunfocus>'
 	click = ''.join('<onclick condition="%s">%s</onclick>' % (when, tells('%s.$INFO[Container(%d).ListItem.Property(n)]' % (what, id))) for what, when in (('play', '!!String.IsEmpty(%s)' % pressed), ('menu', '!String.IsEmpty(%s)' % pressed)))
-	return fades(shown, words(x + 24, 66, w - 48, 48, 'L_PageTitle', '$LOCALIZE[31340]'), words(x + 24, 116, w - 48, 36, 'L_Meta', '$INFO[%s]' % prop('left'), DIM), group(up, light,
+	hides = ''.join(kind('<animation effect="fade" start="100" end="0" time="%d" condition="%s">Conditional</animation>' % (time, none('placed'))) for kind, time in ((not_lite, 200), (lite, 0))) if id == LISTS['queue'][0] else ''
+	return fades(shown, words(x + 24, 66, w - 48, 48, 'L_PageTitle', '$LOCALIZE[31340]'), words(x + 24, 116, w - 48, 36, 'L_Meta', '$INFO[%s]' % prop('left'), DIM), group(hides, up, light,
 		'<control type="fixedlist" id="%d">%s%s<orientation>vertical</orientation><focusposition>3</focusposition><movement>6</movement>%s<onup>noop</onup><ondown>noop</ondown><onright>noop</onright><onleft>%d</onleft>%s%s<onclick>ClearProperty(lumen.longpress,home)</onclick>%s'
 		'<preloaditems>2</preloaditems><itemlayout width="%d" height="%d">%s</itemlayout><focusedlayout width="%d" height="%d">%s</focusedlayout><content target="music" sortby="playlist">$INFO[%s]</content></control>' % (
 			id, box(x, top, w, pitch * many), vis(shown), use('L_Scroll', time='260'), ROW, leaves(), click, keeps, w, pitch, picture + plain, w, pitch, selected, prop('queue'))), by='80,0')
@@ -355,7 +358,7 @@ def hidden():
 
 
 def window():
-	clears = ''.join('<onunload condition="%s">ClearProperty(lumen.np.%s,home)</onunload>' % (some(name), name) for name in ('look', 'beside', 'panel', 'rest', 'held', 'from'))
+	clears = ''.join('<onunload condition="%s">ClearProperty(lumen.np.%s,home)</onunload>' % (some(name), name) for name in ('look', 'beside', 'panel', 'rest', 'held', 'from', 'placed', 'queue'))
 	alone = lambda *parts: group(vis('!Window.IsActive(musicosd)'), *parts)
 	comes = not_lite(anim('WindowOpen', 'fade', 0, 100, 260), anim('WindowClose', 'fade', 100, 0, 200))
 	# nothing fades Kodi's visualisation: as the page closes, black comes over it, which is beside the screen until then

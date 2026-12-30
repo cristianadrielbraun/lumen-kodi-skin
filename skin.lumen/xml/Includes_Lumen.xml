@@ -151,7 +151,7 @@
 		<param name="when">true</param>
 		<param name="what" />  <!-- the number of the row the card is in, as every row has a card that is the selected one; button...: no card dips -->
 		<param name="wait">true</param>  <!-- false: it has been waited for -->
-		<param name="whole">false</param>  <!-- when OK opens no page but plays a song: the card comes all the way up at once, as nothing would come that it could wait for -->
+		<param name="whole">false</param>  <!-- when OK opens no page but plays a song: the card comes all the way up at once, as the player opens only once the song has begun -->
 		<definition>
 			<onclick condition="[$PARAM[when]] + $PARAM[whole]">SetProperty(lumen.whole,1,home)</onclick>
 			<onclick condition="[$PARAM[when]] + ![$PARAM[whole]]">ClearProperty(lumen.whole,home)</onclick>

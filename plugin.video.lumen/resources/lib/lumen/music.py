@@ -36,11 +36,13 @@ STYLES_SETTING = 'lumen_music_styles'
 FIRST = 2601  # the first row's list (tools/build_music.py)
 PROPERTY = 'lumen.rows.music'  # Home property: its index
 PLAYING = 'lumen.mus.song'  # Home property: the path of the song that plays, as a card has it. In a card Kodi takes Player.FilenameAndPath for the card's own
+AWAITED = 'lumen.mus.awaited'  # Home property: who waits to show the player, until a song has begun (foreground())
 FOLDER = 'special://profile/addon_data/plugin.video.lumen/rows_music/'
 VERSION = 5  # bump when what a card holds changes
 MOST = 40  # cards in a row
 LINES = 8  # songs on a track card
 PLAYED = 60  # kept of what was played
+LONGEST = 20  # seconds that the player is waited for: a station can take some
 PLAIN = 'addon', 'list'  # rows that aren't Kodi's library's
 STYLES = (  # keep in sync with tools/build_music.py. None is part of another's name: the skin looks for them in STYLES_SETTING
 	('cover', 'Covers', 'Square covers, with the name below'),
@@ -893,6 +895,7 @@ def started(player):
 	path = xbmc.getInfoLabel('Player.FilenameAndPath')
 	known = _queued.get(path) or _queued.get(xbmc.getInfoLabel('MusicPlayer.Title'))
 	xbmcgui.Window(10000).setProperty(PLAYING, known['path'] if known else path)
+	xbmcgui.Window(10000).clearProperty(AWAITED)
 	it = rpc('Player.GetItem', playerid=0, properties=['title', 'artist', 'album', 'albumid', 'duration', 'thumbnail', 'fanart', 'art']).get('item') or {}
 	if (it.get('albumid') or 0) > 0:
 		note({'what': 'album', 'id': it['albumid']})
@@ -910,7 +913,7 @@ def note(it):
 	path = base('music', 'played.json')
 	os.makedirs(base('music'), exist_ok=True)
 	save(path, [dict(it, t=int(time.time()))] + [p for p in _read(path, []) if key(p) != key(it)][:PLAYED - 1])
-	wake('recent')
+	wake('recent', 3)  # not while the player opens: Home, on its way out, would come back without its place
 
 
 # --- a press on a card ------------------------------------------------------------------------------------------------
@@ -976,9 +979,35 @@ def act(items, n, spot=''):
 		if records.on() and _plays(it):
 			records.to_player()
 		else:
-			queue(items, n)
+			foreground(lambda: queue(items, n))
 	else:
 		page(it, spot)
+
+
+def foreground(start):
+	"""Play something, and show the player once its first song has begun: Kodi leaves that window again while nothing plays, and a song that was
+	playing would be seen there for a moment. Not when it takes too long, when something else was pressed, or in another window by then."""
+	from lumen import nowplaying, records
+	if not records.on():
+		return start()
+	home, mark = xbmcgui.Window(10000), os.urandom(4).hex()
+	there = lambda: (xbmcgui.getCurrentWindowId(), records.seen())
+	home.setProperty(AWAITED, mark)
+	began, here = time.monotonic(), there()
+	start()
+	while home.getProperty(AWAITED) == mark:
+		if time.monotonic() - began > LONGEST or there() != here:
+			return home.clearProperty(AWAITED)
+		xbmc.sleep(20)
+	if nowplaying.screen:
+		nowplaying.screen.tell('ready')
+	# a song pressed while the one before was still opening: that one began, and this one comes in its place
+	if not home.getProperty(AWAITED) and there() == here and records._until('Player.HasAudio', 3):
+		for _ in range(3):  # Kodi opens no window under a dialog, and its own can be up for a moment, or while a stream opened
+			records._until('!Window.IsActive(busydialog) + !Window.IsActive(busydialognocancel)', 2)
+			records.to_player()
+			if records._until('Window.IsActive(visualisation) | !Player.HasAudio', .6):
+				break
 
 
 def page(it, spot=''):
@@ -1080,8 +1109,10 @@ def songs_of(it):
 	if it['what'] == 'album':
 		got = rpc('AudioLibrary.GetSongs', filter={'albumid': it['id']}, properties=SONG + ['track', 'disc']).get('songs') or []
 		return [song(s) for s in sorted(got, key=lambda s: (s.get('disc') or 0, s.get('track') or 0))]
+	if it['what'] == 'artist':  # of a smart playlist of artists, which Kodi 22 doesn't play
+		return [song(s) for s in rpc('AudioLibrary.GetSongs', filter={'artistid': it['id']}, properties=SONG).get('songs') or []]
 	got = _list(it['path'])
-	return got['items'] if got['kind'] == 'songs' else [s for one in got['items'] if one['what'] == 'album' for s in songs_of(one)]
+	return got['items'] if got['kind'] == 'songs' else [s for one in got['items'] if one['what'] in ('album', 'artist') for s in songs_of(one)]
 
 
 def play(it, shuffled=False):
@@ -1144,11 +1175,11 @@ def menu(items, n, spot=''):
 		return page(it)
 	some = []
 	if what in ('song', 'radio'):
-		some.append((t('Play'), lambda: queue(items, n)))
+		some.append((t('Play'), lambda: foreground(lambda: queue(items, n))))
 	else:
-		some += [(t('Open'), lambda: page(it, spot)), (t('Play'), lambda: play(it)), (t('Shuffle'), lambda: play(it, True))]
+		some += [(t('Open'), lambda: page(it, spot)), (t('Play'), lambda: foreground(lambda: play(it))), (t('Shuffle'), lambda: foreground(lambda: play(it, True)))]
 	if what == 'song' and len(items) > 1:
-		some.append((t('Play only this one'), lambda: play(it)))
+		some.append((t('Play only this one'), lambda: foreground(lambda: play(it))))
 	if what == 'song' and xbmc.getCondVisibility('Player.HasAudio'):
 		some.append((t('Play next'), lambda: play_next(it)))
 	if what != 'radio':
