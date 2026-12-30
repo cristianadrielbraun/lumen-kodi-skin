@@ -1571,6 +1571,29 @@ def pointer_window():
 
 AHEAD = 'L_HomeLeavesAhead'  # tools/build_info_moves.py ahead()
 BUILT = (1154, 1150, 1157, 1153)  # the pages of a film, a show and a person, and the full list
+EPISODE = 1155  # an episode's page: a dialog, which closes by itself while it is only built, as what comes after it in a list of actions waits for that
+REST = 1188  # an empty page: what closes and opens beside it tells nobody that it did
+OF_BEFORE = 'lumen.movie.id', 'lumen.show.id', 'lumen.person.id', 'lumen.list.query'  # what those pages had: without it they ask for nothing as they are built
+VERSION = 'lumen.version'  # Home's property: the skin that those pages were built for
+UPDATED, IS_BUILT = '!String.IsEqual(Window(Home).Property(%s),System.AddonVersion(skin.lumen))' % VERSION, 'SetProperty(%s,$INFO[System.AddonVersion(skin.lumen)],home)' % VERSION
+
+
+def rest_page():
+	"""Custom_1188: see REST."""
+	return E('window', E('controls'), type='window', id=REST)
+
+
+LEAVE = {'Home': 1189, 'List': 1190, 'Film': 1191, 'Show': 1192, 'Person': 1193}  # the windows that do what a page keeps as it closes (build_info_moves.py leaves_by())
+ONLY_BUILT = 'lumen.leave.built'  # they are opened for Kodi to build them, and do nothing
+BUILDS_DIALOGS = ['SetProperty(%s,1,home)' % ONLY_BUILT, *('ActivateWindow(%d)' % id for id in (*LEAVE.values(), EPISODE)), 'ClearProperty(%s,home)' % ONLY_BUILT]
+
+
+def builds(*pages):
+	"""Actions of Home, or of a page that opens Home first: Kodi builds these pages and goes back to Home. Kodi forgets every page when it loads the skin again, and the
+	first card chosen after an update, to look at what is new, opened late. So they are built with that reload, in which everything stands still anyway (UPDATED); not with
+	the others, of the settings, which it would make longer. (While Home rests it could be seen: its backdrop fades in again.)"""
+	return [*('ClearProperty(%s,home)' % what for what in OF_BEFORE), 'ActivateWindow(%d)' % REST, *(way for page in pages for way in ('ReplaceWindow(%s)' % page, 'ReplaceWindow(%d)' % REST)),
+	        *BUILDS_DIALOGS, 'ActivateWindow(home)', 'ClearProperty(lumen.trip.turns,home)']  # the film's page sets that one
 
 
 def startup_window():
@@ -1581,11 +1604,11 @@ def startup_window():
 	Its first lines do nothing: they are the conditions of what Home does as it closes, for Kodi to work them out here, where nobody waits for a page (AHEAD).
 	For the same reason it opens the pages of BUILT once, and comes back: Kodi builds a page the first time it opens, in one go in which nothing moves, and then keeps it. They
 	are never drawn, and ask for nothing. First the picture has to be there: 2 gets the focus once the window has been drawn, as in build_pages.py holds(). (Such an empty
-	window can't wait here: Kodi doesn't hold for one yet, and none of the pages would open.) lumen.built is set from then on until the way to the start window. Should this ever
+	window can't wait here: Kodi doesn't hold for one yet, and none of the pages would open.) After an update: builds(). lumen.built is set from then on until the way to the start window. Should this ever
 	get stuck, the timer lumen_start goes there (build_foundation.py)."""
 	built = 'Window(Home).Property(lumen.built)'
 	button = lambda n, *more: E('control', E('width', '1'), E('height', '1'), E('texturefocus'), E('texturenofocus'), *more, type='button', id=str(n))
-	builds = ['SetProperty(lumen.built,1,home)', *('ReplaceWindow(%d)' % page for page in BUILT), 'ReplaceWindow(startup)']
+	builds = ['SetProperty(lumen.built,1,home)', *('ReplaceWindow(%d)' % page for page in BUILT), *BUILDS_DIALOGS, IS_BUILT, 'ReplaceWindow(startup)']
 	off, who = 'Skin.HasSetting(lumen_no_splash)', '!String.IsEmpty(Window(Home).Property(lumen.who))'
 	return E('window', E('defaultcontrol', '2', always='true'), E('include', AHEAD, condition='!' + LITE), E('onload', 'SetProperty(lumen.splash,1,home)', condition='!%s + !%s + !%s' % (LITE, off, who)),
 	         E('onload', 'SetFocus(1)', condition='String.IsEmpty(%s)' % built),
@@ -1616,6 +1639,7 @@ if __name__ == '__main__':
 			('DialogMediaSource.xml', dialog_media_source, 'add or edit a source'),
 			('FileBrowser.xml', file_browser, 'the file browser'),
 			('Pointer.xml', pointer_window, 'the mouse pointer'),
-			('Startup.xml', startup_window, 'the startup window')):
+			('Startup.xml', startup_window, 'the startup window'),
+			('Custom_1188_LumenRest.xml', rest_page, 'an empty page, beside which the others are built')):
 		write(name, build(), about)
 	print('ok')

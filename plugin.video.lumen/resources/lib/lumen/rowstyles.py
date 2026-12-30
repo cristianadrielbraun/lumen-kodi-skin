@@ -3,7 +3,10 @@
 The skin has a drawing for each style (tools/build_row_styles.py) and reads which row has which as Home loads, from one skin string, SETTING:
 1102spine.1204bill, the row's place on Home (tools/build_home.py: 1101 on for movies, 1201 on for shows) and its style, only those that
 don't have the look they come with. Places, not rows: a row that moves takes its style along, so the string changes with the order too.
-When it does the skin is loaded again."""
+When it does the skin is loaded again.
+
+BUILT_FOR says for how many rows of a page the skin has to build lists as Home loads, by fours: it has room for config.SLOTS, and each takes its time whether it is
+used or not."""
 import xbmc
 
 from lumen import config
@@ -12,6 +15,7 @@ from lumen.lang import t
 SETTING = 'lumen_styles'
 SINCE = 0, 52  # the skin's version that knows them
 FIRST = {'movie': 1101, 'tv': 1201}
+BUILT_FOR, BLOCK = 'lumen_slots_%s', 4  # keep in sync with tools/build_home.py; without it, an older add-on's, the skin builds all
 STYLES = (  # keep in sync with tools/build_row_styles.py
 	('poster', 'Posters', 'Upright posters'),
 	('wide', 'Wide', 'Wide pictures, with the name below'),
@@ -54,12 +58,28 @@ def told(rows):
 	return '.'.join('%d%s' % (FIRST[page] + n, of(row)) for page in config.PAGES for n, row in enumerate(rows[page][:config.SLOTS]) if of(row) != default(row))
 
 
+def room(rows):
+	"""Tell the skin for how many rows to build lists. True when a page has more than it has them for: it has to be loaded again. When it has
+	fewer, that goes with the next time Home is built."""
+	more = False
+	for page in config.PAGES:
+		name = BUILT_FOR % page
+		need, now = -(-min(len(rows[page]), config.SLOTS) // BLOCK) * BLOCK, xbmc.getInfoLabel('Skin.String(%s)' % name)
+		if now != str(need):
+			more = more or now.isdigit() and int(now) < need
+			xbmc.executebuiltin('Skin.SetString(%s,%d)' % (name, need))
+	return more
+
+
 def sync(rows):
-	"""Give the skin the rows' styles if they aren't what it has: it is loaded again, and comes back where it was."""
-	if not config.lumen_skin() or config.skin_before(*SINCE):
+	"""Give the skin the rows' styles if they aren't what it has, or room for more rows: it is loaded again, and comes back where it was."""
+	if not config.lumen_skin():
+		return
+	more = room(rows)
+	if config.skin_before(*SINCE):
 		return
 	from lumen import music
-	new, changed = told(rows), music.sync()  # the Music tab's have a string of their own
+	new, changed = told(rows), music.sync() or more  # the Music tab's have a string of their own
 	if new != xbmc.getInfoLabel('Skin.String(%s)' % SETTING):
 		xbmc.executebuiltin('Skin.SetString(%s,%s)' % (SETTING, new) if new else 'Skin.Reset(%s)' % SETTING)
 	elif not changed:

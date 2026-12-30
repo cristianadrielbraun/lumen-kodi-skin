@@ -285,7 +285,9 @@ def page():
 		'<control type="grouplist" id="%d"><width>1920</width><include condition="%s">L_MusicTallPage</include><height>%d</height><itemgap>%d</itemgap>' % (p['group'], IS_TALL, HEIGHT + PEEK, -PEEK),
 		use('L_Scroll', time=250), '<orientation>vertical</orientation>']
 	for i, r in enumerate(rows):
-		out.append('<include content="L_MusicRow">' + ''.join(home.param(k, v) for k, v in (
+		block = rows[i // home.BLOCK * home.BLOCK]['id']  # by fours, as many as there are: the skin string has each row (lumen/music.py told())
+		when = ' condition="String.IsEmpty(%s) | String.Contains(%s,%d)"' % (SETTING, SETTING, block) if i >= home.BLOCK else ''
+		out.append('<include content="L_MusicRow"%s>' % when + ''.join(home.param(k, v) for k, v in (
 			('id', str(r['id'])), ('title', r['title']), ('path', r['path']), ('shown', home.shown_condition(rows, i)), ('up', str(rows[i - 1]['id'] if i else p['tab'])), ('down', str(rows[i + 1]['id']) if i + 1 < len(rows) else 'noop'),
 			('back', 'SetFocus(%d)' % p['tab']), ('passed', home.on_rows(rows[i + 1:])), ('far', home.far_condition(rows, i)), ('cards', home.has_cards(r)), ('after', home.after_condition(rows, i)))) + '</include>')
 	return ''.join(out) + '</control></control>' + empty() + '</control></include>'

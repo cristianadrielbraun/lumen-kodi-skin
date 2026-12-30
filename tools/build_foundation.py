@@ -157,7 +157,7 @@ def timers():
 	           E('stop', stop),
 	           E('onstop', 'Dialog.Close(videoosd)'),
 	           E('onstop', 'Dialog.Close(musicosd)')),
-	         *focus_timers(), *turn_timer(), *peek_timer(), *searched_timer(), *from_music_timers(), *picks_timer(), *let_go_timers(), *warm_timer(), *curtain_timer(), *stopping_timer(), *splash_timer(), *who_timer(), *home_timer(), *opens_timer(), *leaves_timer(), *press_timer(), *works_timer(), *playing_timer())
+	         *focus_timers(), *turn_timer(), *peek_timer(), *searched_timer(), *from_music_timers(), *picks_timer(), *let_go_timers(), *warm_timer(), *curtain_timer(), *stopping_timer(), *splash_timer(), *who_timer(), *home_timer(), *film_timer(), *opens_timer(), *leaves_timer(), *press_timer(), *works_timer(), *playing_timer())
 
 
 def focus_timers():
@@ -277,6 +277,14 @@ def playing_timer():
 	        E('timer', E('name', 'lumen_np_rest'), E('description', 'Takes the buttons of the music player away after 10 seconds'),
 	          E('start', 'Window.IsActive(visualisation) + !Window.IsActive(musicosd) + !System.HasActiveModalDialog + System.IdleTime(10) + %s' % ' + '.join(np % n for n in ('rest', 'panel', 'held')), reset='true'),
 	          E('stop', '![%s] | !Window.IsActive(visualisation) | !System.IdleTime(9)' % np % 'rest'), E('onstart', 'SetFocus(3151)'))]
+
+
+def film_timer():
+	"""The first second of a film's page (Custom_1154): its rows are below the screen, and Kodi would draw all their posters in every picture of the page's opening,
+	and load them on the way (Includes_Lumen.xml L_MvBelow)."""
+	return [Comment("A film's page has just opened: what is below the screen waits (Includes_Lumen.xml L_MvBelow)"),
+	        E('timer', E('name', 'lumen_film'), E('description', "Counts the first second of a film's page"), E('start', 'false', reset='true'),
+	          E('stop', 'Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_film),1)'))]
 
 
 def home_timer():

@@ -228,6 +228,13 @@
 		<start>false</start>
 		<stop>false</stop>
 	</timer>
+	<!-- A film's page has just opened: what is below the screen waits (Includes_Lumen.xml L_MvBelow) -->
+	<timer>
+		<name>lumen_film</name>
+		<description>Counts the first second of a film's page</description>
+		<start reset="true">false</start>
+		<stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(lumen_film),1)</stop>
+	</timer>
 	<timer>
 		<name>lumen_opens</name>
 		<description>Counts the seconds a page waits in the dark for a video</description>

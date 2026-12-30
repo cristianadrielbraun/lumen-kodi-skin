@@ -27,6 +27,15 @@
 			<onfocus condition="!Control.IsVisible(1) + String.IsEmpty(Window(Home).Property(lumen.built))">ReplaceWindow(1150)</onfocus>
 			<onfocus condition="!Control.IsVisible(1) + String.IsEmpty(Window(Home).Property(lumen.built))">ReplaceWindow(1157)</onfocus>
 			<onfocus condition="!Control.IsVisible(1) + String.IsEmpty(Window(Home).Property(lumen.built))">ReplaceWindow(1153)</onfocus>
+			<onfocus condition="!Control.IsVisible(1) + String.IsEmpty(Window(Home).Property(lumen.built))">SetProperty(lumen.leave.built,1,home)</onfocus>
+			<onfocus condition="!Control.IsVisible(1) + String.IsEmpty(Window(Home).Property(lumen.built))">ActivateWindow(1189)</onfocus>
+			<onfocus condition="!Control.IsVisible(1) + String.IsEmpty(Window(Home).Property(lumen.built))">ActivateWindow(1190)</onfocus>
+			<onfocus condition="!Control.IsVisible(1) + String.IsEmpty(Window(Home).Property(lumen.built))">ActivateWindow(1191)</onfocus>
+			<onfocus condition="!Control.IsVisible(1) + String.IsEmpty(Window(Home).Property(lumen.built))">ActivateWindow(1192)</onfocus>
+			<onfocus condition="!Control.IsVisible(1) + String.IsEmpty(Window(Home).Property(lumen.built))">ActivateWindow(1193)</onfocus>
+			<onfocus condition="!Control.IsVisible(1) + String.IsEmpty(Window(Home).Property(lumen.built))">ActivateWindow(1155)</onfocus>
+			<onfocus condition="!Control.IsVisible(1) + String.IsEmpty(Window(Home).Property(lumen.built))">ClearProperty(lumen.leave.built,home)</onfocus>
+			<onfocus condition="!Control.IsVisible(1) + String.IsEmpty(Window(Home).Property(lumen.built))">SetProperty(lumen.version,$INFO[System.AddonVersion(skin.lumen)],home)</onfocus>
 			<onfocus condition="!Control.IsVisible(1) + String.IsEmpty(Window(Home).Property(lumen.built))">ReplaceWindow(startup)</onfocus>
 		</control>
 		<control type="image">

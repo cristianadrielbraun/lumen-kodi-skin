@@ -18,6 +18,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 	<onload condition="String.IsEqual(Window(Home).Property(lumen.nav.focus),1181) + String.IsEqual(Container(1181).ListItemAbsolute(0).Property(tmdb_id),Window(Home).Property(lumen.movie.id)) + Integer.IsGreater(Container(1181).NumItems,Window(Home).Property(lumen.nav.pos))">SetFocus(1181,$INFO[Window(Home).Property(lumen.nav.pos)],absolute)</onload>
 	<!-- from Home, a list or a person's page, and back: tools/build_info_moves.py -->
 	<onload>ClearProperty(lumen.info.opens,home)</onload>
+	<onload>Skin.TimerStart(lumen_film)</onload>  <!-- L_MvBelow -->
 	<onunload>SetProperty(lumen.trip.pressed,$INFO[Window(Home).Property(lumen.press)],home)</onunload>
 	<onunload>ClearProperty(lumen.press,home)</onunload>
 	<onunload>ClearProperty(lumen.working,home)</onunload>
@@ -30,7 +31,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 	<onload condition="String.IsEqual(Window(Home).Property(lumen.nav.focus),1191) + $EXP[L_MvRow1] + Integer.IsGreater(Container(1191).NumItems,Window(Home).Property(lumen.nav.pos))">SetFocus(1191,$INFO[Window(Home).Property(lumen.nav.pos)],absolute)</onload>
 	<onload condition="String.IsEqual(Window(Home).Property(lumen.nav.focus),1193) + $EXP[L_MvRow2] + Integer.IsGreater(Container(1193).NumItems,Window(Home).Property(lumen.nav.pos))">SetFocus(1193,$INFO[Window(Home).Property(lumen.nav.pos)],absolute)</onload>
 	<onload condition="String.IsEqual(Window(Home).Property(lumen.nav.focus),1195) + $EXP[L_MvRow3] + Integer.IsGreater(Container(1195).NumItems,Window(Home).Property(lumen.nav.pos))">SetFocus(1195,$INFO[Window(Home).Property(lumen.nav.pos)],absolute)</onload>
-	<include condition="!Skin.HasSetting(lumen_lite)">L_FilmLeaves</include>
+	<onunload condition="!Skin.HasSetting(lumen_lite) + Skin.TimerIsRunning(lumen_home)">ActivateWindow(1191)</onunload>  <!-- L_FilmLeaves: tools/build_info_moves.py leaves_by() -->
 	<include condition="!Skin.HasSetting(lumen_lite)">L_InfoOpens</include>
 	<controls>
 		<control type="group">  <!-- the whole page -->
@@ -464,6 +465,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 				<textcolor>CCFFFFFF</textcolor>
 				<label>$LOCALIZE[31829]</label>
 				<visible>!$EXP[L_MovieLoaded] | Integer.IsGreater(Container(1181).NumItems,0) + String.IsEqual(Container(1181).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))</visible>
+				<animation effect="fade" start="100" end="100" time="80" reversible="false">Hidden</animation>  <!-- the cards are there a picture after the rest: it blinked -->
 			</control>
 			<control type="group">
 				<include condition="!Skin.HasSetting(lumen_lite)">L_MvLower</include>

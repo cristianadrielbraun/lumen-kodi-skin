@@ -13,7 +13,7 @@ from xml.sax.saxutils import escape, quoteattr
 
 import build_library_tab as library
 import build_row_styles as styles
-from build_dialogs import around
+from build_dialogs import BUILT as BUILT_PAGES, IS_BUILT, UPDATED, around, builds
 
 ROOT = os.path.join(os.path.dirname(__file__), '..')
 OUT = os.path.join(ROOT, 'skin.lumen', 'xml', 'Home.xml')
@@ -70,6 +70,7 @@ SEARCH = 'Control.HasFocus(9001)'
 # title and its property path the file with the row's cards; no path: the row has no cards, so it is hidden and loads nothing.
 # The index is there from Kodi's start; lumen.rows names a new one when it changes.
 SLOTS = 24  # keep in sync with lumen/config.py
+BLOCK, BUILT_FOR = 4, 'lumen_slots_%s'  # rows are built by fours, for as many as the page has: the add-on's skin string for each page (rowstyles.py sync()). Without it all are
 INDEX = 9900
 INDEX_FILE = 'special://profile/addon_data/plugin.video.lumen/rows/index.m3u8'
 # Lazy rows: a row is shown and gets its path (slot_var), so that Kodi loads it, once the focus is within PRELOAD rows
@@ -400,6 +401,12 @@ def after_condition(rows, i):
 	return ' + '.join([slot(rows[i]['conf_page'], rows[i]['n'], 'Property(after)')] + near)
 
 
+def is_built(n, page):
+	"""For the include of the n-th row of a page (config.PAGES): the page has that many, or it is not known. None: always."""
+	before = (n - 1) // BLOCK * BLOCK
+	return 'String.IsEmpty(Skin.String({0})) | Integer.IsGreater(Skin.String({0}),{1})'.format(BUILT_FOR % page, before) if before else None
+
+
 LOOKS_OF_ROWS = {'L_LandscapeRow': 'L_HomeFirst', 'L_PosterRow': 'L_HomeRow'}  # what each is unless its user chose another look
 
 
@@ -504,11 +511,15 @@ def build():
 	for tab, _, on in reversed(starts):
 		w('\t<onload condition="%s">SetFocus(%d)</onload>' % (escape(first + ' + ' + on), tab))  # not by page: Kodi looks at all the conditions first
 	w('\t<onload condition="%s">NotifyAll(plugin.video.lumen,dl_watch)</onload>' % escape(PAGE % 'library'))
-	# Each of these that runs is sent to every control of Home (tools/sparing.py), at every return to it: so only when it changes something
+	# Each of these that runs is sent to every control of Home (about 0.45 M instructions), at every return to it: so only when it changes something
 	isnt = lambda name, value: escape('!String.IsEqual(Window(Home).Property(%s),%s)' % (name, value))
 	has = lambda name: escape('!String.IsEmpty(Window(Home).Property(%s))' % name)
 	w('\t<onload condition="%s">SetProperty(lumen.started,1,home)</onload>' % escape(first))
 	w('\t<onload condition="!Skin.TimerIsRunning(lumen_home)">Skin.TimerStart(lumen_home)</onload>')  # it is built (build_pages.py builds_home)
+	first_ = '!Skin.TimerIsRunning(lumen_home)'
+	w('\t<onload condition="%s">%s</onload>' % (first_, IS_BUILT))
+	for does in builds(*BUILT_PAGES):  # not while Home itself is built behind another page, which does it then (build_pages.py builds_home)
+		w('\t<onload condition="%s">%s</onload>' % (escape('%s + %s + String.IsEmpty(Window(Home).Property(lumen.building))' % (first_, UPDATED)), does))
 	w('\t<onload condition="%s">SetProperty(lumen.settings.under,0,home)</onload>' % isnt('lumen.settings.under', 0))
 	for lite, when in ((1, LITE), (0, '!' + LITE)):  # for the login (build_pages.py login_screen)
 		w('\t<onload condition="%s + %s">SetProperty(lumen.lite,%d,home)</onload>' % (escape(when), isnt('lumen.lite', lite), lite))
@@ -522,8 +533,7 @@ def build():
 	w('\t<onload condition="%s">$VAR[L_Run]action=music&amp;do=page_again)</onload>' % has('lumen.mus.again'))  # from the player, opened on an album's page
 	w('\t<onunload condition="!String.IsEmpty(Window(Home).Property(lumen.splash))">ClearProperty(lumen.splash,home)</onunload>')
 	w('\t<onunload condition="Player.HasMedia">Skin.TimerStart(lumen_to_video)</onunload>')  # Back returns to the video: held on, it must not stop it (Custom_1163)
-	w('\t<onunload>SetProperty(lumen.trip.pressed,$INFO[Window(Home).Property(lumen.press)],home)</onunload>')
-	w('\t<onunload>ClearProperty(lumen.press,home)</onunload>')  # Includes_Lumen.xml L_Press
+	w('\t<onunload condition="%s">ClearProperty(lumen.press,home)</onunload>' % LITE)  # Includes_Lumen.xml L_Press; else L_HomeLeaves
 	# to the settings and back (tools/build_pages.py: FROM_HOME)
 	w('\t<onload condition="%s">ClearProperty(lumen.settings.opens,home)</onload>' % has('lumen.settings.opens'))
 	w('\t<onunload condition="Window.Next(settings) + String.IsEmpty(Window(Home).Property(lumen.building))">SetProperty(lumen.settings.opens,1,home)</onunload>')
@@ -531,7 +541,7 @@ def build():
 	w('\t<onload condition="%s">ClearProperty(lumen.info.opens,home)</onload>' % has('lumen.info.opens'))
 	inc = lambda name: '<include condition="!%s">%s</include>' % (LITE, name)
 	wall_inc = lambda name: '<include condition="%s">%s</include>' % (escape('!' + LITE), name)  # each view of the Library tab has its own
-	w('\t' + inc('L_HomeLeaves'))
+	w('\t<onunload condition="!Skin.HasSetting(lumen_lite) + Skin.TimerIsRunning(lumen_home)">ActivateWindow(1189)</onunload>  <!-- L_HomeLeaves: tools/build_info_moves.py leaves_by() -->')
 	bare = lambda name: '<include condition="%s">%s</include>' % (escape(styles.IS_TALL), name)  # a row that takes the hero's place (build_row_styles.py)
 	moves = lambda name: inc(name) + (inc(name + 'Back') if name in ('L_HomeBar', 'L_HomeClock', 'L_HomeGear') else '')  # to and from the settings, and from an info page
 	w('\t' + inc('L_HomeOpens'))
@@ -624,7 +634,8 @@ def build():
 		for i, r in enumerate(rows) if p['page'] != 'search' else ():
 			up = str(p['tab']) if i == 0 else str(rows[i - 1]['id'])
 			down = str(rows[i + 1]['id']) if i + 1 < len(rows) else 'noop'
-			w('\t\t\t\t\t<include content="%s">' % (LOOKS_OF_ROWS[r['include']] if 'n' in r else r['include']))
+			when = is_built(r['n'], r['conf_page']) if 'n' in r else None
+			w('\t\t\t\t\t<include content="%s"%s>' % (LOOKS_OF_ROWS[r['include']] if 'n' in r else r['include'], ' condition="%s"' % escape(when) if when else ''))
 			for k, v in (('id', str(r['id'])), ('title', r['title']), ('path', r['path']), ('shown', shown_condition(rows, i)), ('up', up), ('down', down), ('back', 'SetFocus(%d)' % p['tab']), ('passed', on_rows(rows[i + 1:])), ('far', r.get('far') or far_condition(rows, i)), ('search', r.get('search', 'false')), ('home', 'true'), ('cards', has_cards(r) if 'n' in r else 'true'), *([('after', after_condition(rows, i))] if 'n' in r else []),
 			             ('autoscroll', autoscroll_condition(p, r))):
 				w('\t\t\t\t\t\t%s' % param(k, v))

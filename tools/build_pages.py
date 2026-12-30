@@ -11,7 +11,7 @@ show's page (the name, a text, the categories in a line, the rows under them); e
 """
 import math
 
-from build_dialogs import (E, write, control, child, box, include, item_icon, is_pov, POV_PICTURE, moving, tells_folder, folder_way, new_folder, AT_FIRST, ADDONS_AT, FOLDER_IN, FOLDER_BY, use, use_if, vis, label, image, beam, pill, heading, nav,
+from build_dialogs import (BUILT, IS_BUILT, UPDATED, builds, E, write, control, child, box, include, item_icon, is_pov, POV_PICTURE, moving, tells_folder, folder_way, new_folder, AT_FIRST, ADDONS_AT, FOLDER_IN, FOLDER_BY, use, use_if, vis, label, image, beam, pill, heading, nav,
                            button, pill_button, buttons_row, anim, effect, fitted, counts, around, rows, column,
                            column_opening, column_title, veil, veil_side, goes_first, dusk_window, height as height_of, heading_height, copies, ink_clocks, far_clocks, in_place, shade, WIDE_X, WIDE_W, LITE, SCREEN_W, SCREEN_H)
 from setting_art import DISC_BOX, LIT_AT, LIT_BOX, OFF_BOX, SHADES
@@ -476,11 +476,12 @@ def builds_home(*windows, when=None):
 	by far the largest, so the first way back to it stood still for a while. The settings pages, from where all of that is done, build it at once, as
 	part of the standstill there is anyway: to Home and back here, which Kodi does without a picture in between, and no page says that it was left (OPENS),
 	so nothing moves. The timer lumen_home says that Home was
-	built; it starts before the trip, so that there is only one whatever happens. Last of the page's onloads: they keep their order, and those of the
+	built; it starts before the trip, so that there is only one whatever happens. After an update the pages that Home leads to are built too (build_dialogs.py builds). Last of the page's onloads: they keep their order, and those of the
 	pages on the way come after all of these."""
 	first = ' + '.join('[%s]' % c for c in ('!Skin.TimerIsRunning(lumen_home)', when) if c)
 	does = lambda what, *more: E('onload', what, condition=' + '.join((first, *more)))
 	return [does('SetProperty(%s,$INFO[System.CurrentControlID],home)' % BUILDING), does('Skin.TimerStart(lumen_home)'), does('ActivateWindow(home)'),
+	        *[does(what, UPDATED) for what in (*builds(*BUILT), IS_BUILT)],
 	        *([] if windows == ('settings',) else [does('ActivateWindow(settings)', '!String.IsEqual(Window(Home).Property(%s),0)' % UNDER)]),
 	        *[does('ActivateWindow(%s)' % name, *(['Window.IsActive(%s)' % name] if len(windows) > 1 else [])) for name in windows],
 	        does('SetFocus($INFO[Window(Home).Property(%s)])' % BUILDING), does('ClearProperty(%s,home)' % BUILDING)]

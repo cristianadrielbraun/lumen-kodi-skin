@@ -12,6 +12,7 @@ the person page, Custom_1157).
 	<!-- its screen --><coordinates><left>S_x0</left></coordinates><!-- /screen -->
 	<zorder>-1</zorder>  <!-- under what else is open, as the curtain between it and the video, and the dark that a card's menu leaves behind (Custom_1167) -->
 	<defaultcontrol always="true">1190</defaultcontrol>
+	<onload condition="!String.IsEmpty(Window(Home).Property(lumen.leave.built))">Dialog.Close(1155,true)</onload>  <!-- opened only for Kodi to build it, before anybody needs it: tools/build_dialogs.py EPISODE -->
 	<onload>ClearProperty(lumen.ahead.label,home)</onload>
 	<onload>ClearProperty(lumen.ahead.key,home)</onload>  <!-- the plugin sets them for this title -->
 	<!-- back from a person's page (lumen/nav.py): on their card at once when the cast is still there, else once it is (Timers.xml) -->
@@ -479,6 +480,7 @@ the person page, Custom_1157).
 			<textcolor>CCFFFFFF</textcolor>
 			<label>$LOCALIZE[31829]</label>
 			<visible>!$EXP[L_EpLoaded] | Integer.IsGreater(Container(1192).NumItems,0) + String.IsEqual(Container(1192).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1192).ListItem.Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1192).ListItem.Property(episode),Window(Home).Property(lumen.ep.number))</visible>
+			<animation effect="fade" start="100" end="100" time="80" reversible="false">Hidden</animation>  <!-- as on the film's page (Custom_1154): it blinked -->
 		</control>
 		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_EpLower</include><include content="L_SkelPeople"><param name="left" value="20" /><param name="top" value="716" /><param name="visible" value="!$EXP[L_EpLoaded]" /></include></control>
 		<control type="list" id="1192">

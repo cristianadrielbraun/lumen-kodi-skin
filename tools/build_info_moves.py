@@ -34,9 +34,9 @@ import build_home as home
 import build_library_tab as library
 import build_row_styles as styles
 import fit_screens
-from build_dialogs import AHEAD, E, LITE, OUT as XML, anim, control, box, effect, image, include, label, use, use_if, vis, write
+from build_dialogs import AHEAD, E, LEAVE, LITE, ONLY_BUILT, OUT as XML, anim, control, box, effect, image, include, label, use, use_if, vis, write
 from build_pages import OUT, settled
-from sparing import spare, written as writes
+from whole_pixels import step_all
 import build_pages
 
 OPENS = 'lumen.info.opens'  # as build_pages.py's OPENS: holds only while the page opens
@@ -85,6 +85,7 @@ of_picks = lambda said: '[%s]' % ' | '.join('%s + %s' % (on, said(PICKS[media]))
 FLIGHT = 360  # the light's
 LIFTS = dict(tween='sine', easing='inout')  # it lifts off from one and settles on the other
 GOING, COMING = 420, 470  # how long the info page draws what was on Home, and Home its cards one by one before the row takes over
+GONE = 210  # by then the cards of the row that was left have faded out, also the chosen one
 GROWS = 400  # the picture
 # From a card to its page, as the user tuned it on 2026-12-30: nothing flies. What was there goes up with its ring and fades, what comes follows it from below, all
 # by the same way, the picture and the title carry over, and Play lights up in its place. Back is the same downwards.
@@ -341,12 +342,10 @@ def watched(here):
 
 
 def progress(e, told):
-	"""How far the card was watched, by what is left of it on the other page: a progress bar can't read that there, so a bar for each tenth."""
-	how_far = told('percent', False)
+	"""How far the card was watched, by what is left of it on the other page: a progress bar can't read that there, so it is a picture for each per cent
+	(make_textures.py watched_bars()), of the width that is nearest."""
 	x, y, w = (int(next(c.children[0] for c in e.children if c.tag == what)) for what in ('left', 'top', 'width'))
-	return control('group', *box(x, y), vis(told('percent', True)), image(0, 0, w, 8, 'lumen/bar.png', '59FFFFFF', 4), *[
-		image(0, 0, round(w * k / 10), 8, 'lumen/bar.png', 'FFFFFFFF', 4, ' + '.join(([] if k == 1 else ['Integer.IsGreater(%s,%d)' % (how_far, 10 * k - 6)]) + ([] if k == 10 else ['!Integer.IsGreater(%s,%d)' % (how_far, 10 * k + 4)])))
-		for k in range(1, 11)])
+	return image(x, y, w, 8, 'lumen/prog/w%d_$INFO[%s].png' % (188 if w < 230 else 360, told('percent', False)), None, None, told('percent', True))
 
 
 # --- Home, as it closes, and what the info page draws of it ----------------------------------------------------------------------------------
@@ -540,7 +539,7 @@ def gives_way(time, delay=None):
 
 
 def standing(where, time, *controls):
-	"""build_pages.py's visiting(), for the pages here."""
+	"""build_pages.py's visiting(), for the pages here. Kodi goes through what has faded out in every picture as through the rest, only without drawing it: so not much longer than it is seen."""
 	return control('group', vis(where), anim('Hidden', effect('fade', '100', '100', str(time))), *controls)
 
 
@@ -694,13 +693,13 @@ def home_left():
 	peek = include('L_CardBelow', poster(20, 20, 220, 330, '$INFO[%s]' % kept('$PARAM[of]' + NTH)), masked(POSTERS, 'lumen/white.png', '47000000', '!String.IsEqual(%s,%s)' % (kept('$PARAM[of]at'), NTH)), params={'c': '0', 'of': 'n'})
 	return [peek, *parts('L_PartOut', OPENED, at, flies=GOES_TO_EP), *flying(), *[card(OUT_OF[look], look, from_kept(look.name[0]), at(NTH), True, 'kept') for look in LOOKS],
 	        include('L_HomeTops', tops('$PARAM[where]'), params={'where': 'false'}), include('L_HomeSinks', sinking('$PARAM[where]'), params={'where': 'false', 'by': '0,-%d' % UP}), *other_sinks(), *bars(),
-	        include('L_HomeLeft', standing(OPENED, GOING, control('group', vis('!' + stage(WALLED)), use('L_HomeTops', where=FROM_HOME)), use('L_HomeSinks', where=FROM_HOME),
+	        include('L_HomeLeft', standing(OPENED, GOING, standing(OPENED, GONE, control('group', vis('!' + stage(WALLED)), use('L_HomeTops', where=FROM_HOME))), use('L_HomeSinks', where=FROM_HOME),
 		control('group', leaves_up(FROM_HOME), heading(home.ROWS_TOP - 10, '$INFO[%s]' % kept('title'), vis(stage(ROWS))), heading(home.ROWS_TOP - 10, '$INFO[Window(Home).Property(lumen.list.title)]', vis(stage(FULL)))),
 		control('group', vis(stage(KNOWN_FOR)), use('L_PersonLeft', where=FROM_PERSON, by='0,-%d' % UP, low='0,-%d' % UP)),
 		control('group', vis(stage(SURPRISE)),
 			control('group', leaves_up(FROM_HOME), *surprise_tabs(), label(40, int(next(c for c in BODY.iter('control') if 'why' in (c.findtext('label') or '')).findtext('top')), 1600, 40, 'L_Meta', 'E6FFFFFF', '$INFO[%s]' % kept('why')), surprise_buttons(), heading(PICKS_TOP - 50, '$INFO[%s]' % kept('title')))),
-		control('group', lowered(PICKS_TOP - CARDS, stage(SURPRISE)), lowered(KNOWN_TOP - CARDS, stage(KNOWN_FOR)), row_moves(OPENED),
-			*[control('group', vis(is_a(look)), *cards(OUT_OF[look], look, 'L_PartOut')) for look in LOOKS]), E('include', 'L_StyledLeft', condition=HAS_STYLES)))]
+		standing(OPENED, GONE, control('group', lowered(PICKS_TOP - CARDS, stage(SURPRISE)), lowered(KNOWN_TOP - CARDS, stage(KNOWN_FOR)), row_moves(OPENED),
+			*[control('group', vis(is_a(look)), *cards(OUT_OF[look], look, 'L_PartOut')) for look in LOOKS])), E('include', 'L_StyledLeft', condition=HAS_STYLES)))]
 
 
 def had(name):
@@ -1585,7 +1584,7 @@ class Style:
 		"""An include: such a card with what told() says of it."""
 		def said(e):
 			if e.attrs.get('type') == 'progress':
-				return tenths(e, told)
+				return progress(e, told)
 			extra = any(getattr(c, 'tag', '') == 'visible' and c.children == ['ListItem.Property(extra)'] for c in e.children)
 			was, of_extras[0] = of_extras[0], of_extras[0] or extra
 			there = lambda text: in_text(text, told, place).replace('!!String.IsEmpty(', 'String.IsEmpty(')
@@ -1606,16 +1605,6 @@ class Style:
 				anim('Conditional', effect('slide', '0,0', '%d,0' % (self.wide - self.pitch), '0'), condition=' | '.join(here(p) for p in range(min(c, self.stops)))) if c and self.wide != self.pitch else None, use(one, c=c)) for c in range(self.places)]),
 			control('group', *[anim('Conditional', effect('slide', '0,0', '%d,%d' % self.off(p), '0'), condition=here(p)) for p in range(1, self.stops)],
 				control('group', *chosen, E('include', selected), self.ring() if ring else None))]
-
-
-def tenths(e, told):
-	"""See progress(): the same for a bar anywhere; a long one in twentieths, as it gives way to the row's own."""
-	x, y, w = (int(next(c.children[0] for c in e.children if c.tag == what)) for what in ('left', 'top', 'width'))
-	how_far, n = told('percent', False), 20 if w > 500 else 10
-	each = 100 // n
-	return control('group', *box(x, y), vis(told('percent', True)), image(0, 0, w, 8, 'lumen/bar.png', '59FFFFFF', 4), *[
-		image(0, 0, round(w * k / n), 8, 'lumen/bar.png', 'FFFFFFFF', 4, ' + '.join(([] if k == 1 else ['Integer.IsGreater(%s,%d)' % (how_far, each * k - each // 2 - 1)]) + ([] if k == n else ['!Integer.IsGreater(%s,%d)' % (how_far, each * k + (each - 1) // 2)])))
-		for k in range(1, n + 1)])
 
 
 def styled():
@@ -1674,19 +1663,17 @@ def styled():
 		there = leaves() + ' + ' + on(look)
 		mine = [put('look', n, there), *[put('%s.%s' % (chosen, what), '$ESCINFO[%s]' % of_one('Container.ListItem', what), there + (' + ' + of_one('Container.ListItem', 'extra') if extras else '')) for what, extras in sorted(asked_for[chosen].items())],
 			*keeps(left, look.places, 'Container', there)]
-		mine = spare(mine)
-		# places further on than the other cards have. Not through spare(): home_leaves() empties it before, which these conditions wouldn't know
 		if n == 'facts':
 			mine.append(put('third', '$ESCVAR[L_TripThird]', there))
+		# places further on than the other cards have
 		mine += [put('at', p, '%s + Container.Position(%d)' % (there, p)) for p in range(max(other.stops for other in LOOKS), look.stops)]
 		add('Leaves', look, *mine)
 		add('LeavesAhead', look, *ahead(mine))
 		# the next row, by its number: few have such a look
 		under = '%s + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]]' % leaves()
-		def unless(name, value):
-			return put(name, '$ESCINFO[%s]' % value, '%s + !String.IsEqual(%s,%s)' % (under, kept(name), value))
-		theirs = [put('nlook', n, under), *[unless('%s.%s' % (next_one, what), of_one(list_of + '.ListItem', what)) for what in sorted(asked_for[next_one])],
-			*[unless('%s%d.%s' % (next_, c, what), of_one('%s.ListItemPosition(%d)' % (list_of, c), what)) for c in range(look.places) for what in sorted(asked_for[next_])]]
+		said = lambda name, value: put(name, '$ESCINFO[%s]' % value, under)
+		theirs = [put('nlook', n, under), *[said('%s.%s' % (next_one, what), of_one(list_of + '.ListItem', what)) for what in sorted(asked_for[next_one])],
+			*[said('%s%d.%s' % (next_, c, what), of_one('%s.ListItemPosition(%d)' % (list_of, c), what)) for c in range(look.places) for what in sorted(asked_for[next_])]]
 		out += [include('L_StyledNext_' + n, *theirs, params={'id': '0'}), include('L_StyledNextAhead_' + n, *ahead(theirs), params={'id': '0'})]
 		for id in styles.IDS:
 			if id not in styles.FIRST:
@@ -1695,7 +1682,7 @@ def styled():
 	# wide cards: L_PosterRow's neighbour, which the other file only knows on the search page
 	look = lambda c, what: '%s.ListItemPosition(%d).Property(%s)' % (list_of, c, what)
 	under = '%s + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]]' % leaves()
-	theirs = [put('nlook', 'wide', under), *[put('mw%d' % c, '$ESCINFO[%s]' % look(c, 'fanart'), '%s + !String.IsEqual(%s,%s)' % (under, kept('mw%d' % c), look(c, 'fanart'))) for c in range(WIDE.places)]]
+	theirs = [put('nlook', 'wide', under), *[put('mw%d' % c, '$ESCINFO[%s]' % look(c, 'fanart'), under) for c in range(WIDE.places)]]
 	out += [include('L_StyledNext_wide', *theirs, params={'id': '0'}), include('L_StyledNextAhead_wide', *ahead(theirs), params={'id': '0'})]
 	for id in styles.IDS:
 		if id not in styles.FIRST:
@@ -1709,12 +1696,12 @@ def styled():
 	bare = '[%s]' % ' | '.join(is_look(look) for look in looks if look.name in styles.BARE)
 	leaving = lambda page: standing('%s + $EXP[L_OnBare]' % page.back, 360, page.head(goes_down('%s + $EXP[L_OnBare]' % page.back)))
 	names['Under'] = [landing(COMING, from_there(UNDER, effect('fade', '0', '100', '1')), row_moves(UNDER), row_moves(UNCOVERED, True), *names['Under'])]
-	write('Includes_LumenTripStyles%s.xml' % ('Wide' if WIDER else ''), E('includes', E('expression', '[%s + %s]' % (stage(STYLED), bare), name='L_TripBareOut'), E('expression', '[$EXP[L_OnBare]]', name='L_TripOnBare'),
+	write('Includes_LumenTripStyles%s.xml' % ('Wide' if WIDER else ''), as_clicks(E('includes', E('expression', '[%s + %s]' % (stage(STYLED), bare), name='L_TripBareOut'), E('expression', '[$EXP[L_OnBare]]', name='L_TripOnBare'),
 		*out, *[include('L_Styled' + name, *([control('group', vis(stage(STYLED)), *body)] if name == 'Left' else body)) for name, body in names.items()],
 		include('L_BareWords', from_there('%s + $EXP[L_OnBare]' % CLOSING, effect('fade', '100', '0', '80'), slides('0,0', '0,%d' % (UP - 20), MOVES))),
 		include('L_BareArtUnder', from_there('%s + $EXP[L_OnBare]' % UNCOVERED, effect('fade', '100', '0', '260'))),
 		include('L_BareArt', from_there('%s + $EXP[L_OnBare]' % CLOSING, effect('fade', '100', '0', '260'))),  # Home has no picture there
-		include('L_FilmBare', leaving(FILM)), include('L_ShowBare', leaving(SERIES))), 'the same from the rows with another look (tools/build_row_styles.py)')
+		include('L_FilmBare', leaving(FILM)), include('L_ShowBare', leaving(SERIES)))), 'the same from the rows with another look (tools/build_row_styles.py)')
 
 
 # --- The walls of Home's Library tab ------------------------------------------------------------------------------------------------------------
@@ -1744,8 +1731,7 @@ def written(*controls):
 def ahead(actions):
 	"""The conditions of a closing window's actions, each on a line that does nothing, for the startup window (build_dialogs.py startup_window):
 	Kodi works a condition out the first time it meets it after the skin is loaded, and keeps it by its text, whichever window asks. Home's would be
-	worked out as the first page opens, which is the longest wait of all, and the questions spare() adds would make it longer (tools/sparing.py);
-	so it is done as Kodi starts. After a skin reload there is no startup window: there Home is closed once inside the reload (build_pages.py
+	worked out as the first page opens, which is the longest wait of all; so it is done as Kodi starts. After a skin reload there is no startup window: there Home is closed once inside the reload (build_pages.py
 	builds_home), or the first page pays for it. A list in one of the walls' files is named here as it is there, with Ahead after it."""
 	conds = list(dict.fromkeys(e.attrs['condition'] for e in actions if e.tag in ('onload', 'onunload') and e.attrs.get('condition')))
 	return [*[E('onload', 'Noop', condition=cond) for cond in conds], *[E('include', e.children[0] + 'Ahead', **e.attrs) for e in actions if e.tag == 'include']]
@@ -1885,10 +1871,7 @@ def walls(wall):
 
 
 def wall_file(wall, leave, places, body):
-	if writes(leave) & writes(home_leaves()):  # Home's list comes first and was spared without knowing of these (sparing.py)
-		raise SystemExit("the walls write what Home's own list writes: %s" % sorted(writes(leave) & writes(home_leaves())))
-	leave = spare(leave)
-	write('Includes_LumenTrip%s%s.xml' % (wall.name, 'Wide' if WIDER else ''), E('includes', *places_vars(places), *body, include('L_WallLeaves', *leave), include('L_WallLeavesAhead', *ahead(leave))), "from Home's Library tab to a title's page or a collection, and back")
+	write('Includes_LumenTrip%s%s.xml' % (wall.name, 'Wide' if WIDER else ''), as_clicks(E('includes', *places_vars(places), *body, include('L_WallLeaves', *leave), include('L_WallLeavesAhead', *ahead(leave)))), "from Home's Library tab to a title's page or a collection, and back")
 
 
 def lined(wall):
@@ -1958,7 +1941,8 @@ def home_leaves():
 	"""Home's onunload actions: what the info page, or the list, needs of it."""
 	there, picks = leaves(), leaves('Picks')
 	to_list = 'Window.Next(%d)' % LIST
-	out = [E('onunload', 'SetProperty(%s,1,home)' % OPENS, condition='%s + [%s + [%s | %s] | [%s] + [%s | %s]]' % (there, to_list, PAGES, ON_WALL, ' | '.join((home.PAGE % 'surprise', PAGES, ON_WALL)), same('movie', True), same('show', True))), E('onunload', 'SetProperty(%s,1,home)' % OPENS, condition='%s + %s' % (there, ON_OVER))]
+	out = [E('onunload', 'SetProperty(%spressed,$INFO[Window(Home).Property(lumen.press)],home)' % KEPT), E('onunload', 'ClearProperty(lumen.press,home)'),  # Includes_Lumen.xml L_Press
+	       E('onunload', 'SetProperty(%s,1,home)' % OPENS, condition='%s + [%s + [%s | %s] | [%s] + [%s | %s]]' % (there, to_list, PAGES, ON_WALL, ' | '.join((home.PAGE % 'surprise', PAGES, ON_WALL)), same('movie', True), same('show', True))), E('onunload', 'SetProperty(%s,1,home)' % OPENS, condition='%s + %s' % (there, ON_OVER))]
 	out += [put('stage', name, '%s + %s' % (there, on)) for name, on in ((ROWS, PAGES), (SURPRISE, home.PAGE % 'surprise'), (WALLED, ON_WALL), (TILED, ON_OVER))] + [put('stage', STYLED, there + ' + $EXP[L_OnStyledRow]'), E('onunload', 'ClearProperty(%srow,home)' % KEPT)]
 	out += [put('row', look.name, leaves(look.name.title())) for look in LOOKS] + [put('row', WIDE.name, picks), put('row', WALLED, WALL_LEAVES)]
 	out += [E('onunload', 'ClearProperty(%sat,home)' % KEPT)] + [put('at', p, '%s + Container.Position(%d)' % (there, p)) for p in range(max(look.stops for look in LOOKS))]
@@ -1971,6 +1955,28 @@ def home_leaves():
 	out += [put('title', '$ESCVAR[L_SurpriseRow]', picks), *[put(name, '$ESCVAR[L_Hero_%s]' % value, to_list) for name, value in (('logo', 'logo'), ('name', 'name'), ('plot', 'plot'))], put('turning', '1', '%s + [%s | %s]' % (to_list, PAGES, ON_WALL))]
 	out += [put('tile' + name, '$ESCINFO[Container(%d).ListItem.Property(%s)]' % (library.TOP_ONE, name), '%s + %s' % (there, ON_OVER)) for name in ('line', 'step')] + [E('onunload', 'ClearProperty(%s,home)' % library.GOES)]
 	return out + [k for look in LOOKS for k in keeps(look.name[0], look.places, 'Container', leaves(look.name.title()))] + [k for media, of in PICKS.items() for k in keeps('w', WIDE.places, of, '%s + %s' % (picks, home.ON_PICKS[media]))] + [E('include', 'L_WallLeaves', condition=A_WALL), E('include', 'L_StyledLeaves', condition=HAS_STYLES)]
+
+
+def leaves_by(name):
+	"""Custom_1189 and on (LEAVE): what a page keeps as it closes (L_HomeLeaves...), done by a button. Kodi sends each action of a window's own <onunload> to every control of the
+	page, and Home has some 8,000: its 70 were half of the picture in which the page changes, the longest of all. A button's only go to its window. The page opens this one as it
+	closes, and it isn't modal, as it has a <visible> (build_pages.py key_window()), so Container(..) and Control.HasFocus(..) are still the page's. It presses its button, whose
+	conditions Kodi looks at before it does the first action, as with an <onunload>, and is closed before the next page opens. Asking a condition is as dear as doing the action by now:
+	so none asks whether it would change anything. Not when Kodi takes the skin down, which closes the page
+	too: 21.3 crashed when the file of this window wasn't there any more. Hence Skin.TimerIsRunning(lumen_home) where the pages open it: that runs from when Home was first there, and
+	Kodi stops the skin's timers before it closes the windows."""
+	return E('window', E('visible', 'false'), E('defaultcontrol', '1', always='true'), E('onload', 'Action(Select,%d)' % LEAVE[name], condition='String.IsEmpty(Window(Home).Property(%s))' % ONLY_BUILT),
+		E('controls', E('control', E('width', '1'), E('height', '1'), E('texturefocus'), E('texturenofocus'), E('include', 'L_%sLeaves' % name, condition='!' + LITE), E('onclick', 'Dialog.Close(%d,true)' % LEAVE[name]), type='button', id='1')),
+		type='dialog', id=str(LEAVE[name]))
+
+
+def as_clicks(root):
+	"""For leaves_by(): what these files write for an <onunload> is that button's <onclick>."""
+	for e in root.children:
+		if hasattr(e, 'tag'):
+			e.tag = 'onclick' if e.tag == 'onunload' else e.tag
+			as_clicks(e)
+	return root
 
 
 def list_leaves():
@@ -2035,6 +2041,22 @@ def row_vars():
 	        *[var('L_TripNextName%d' % c, each(lambda r: '$INFO[%s.Label]' % place(r, c), [r for r in found if r['style'] == 'songs'])) for c in MUSIC_NAMES]]
 
 
+# the parts of the pages with text in them, for what they do by themselves: includes of animations alone
+TEXTED = re.compile(r'L_(Mv|Sh|Ep|ShEp)(Meta|Plot|PlotLower|Play|Button\d|Buttons|Lower|Lowest|Head|Cast)|L_Pn(Text|Button|Row)|L_Back(Meta|Plot|Hero)|L_HomeBarBack|L_ListHero')
+SMOOTH = re.compile('L_(EpFlies|EpFliesBack|RollBack|FoldBack|ListTurns)')  # a card or two that go far, each from any place to any other: many movements, few texts
+UPPER = re.compile('Meta|Plot|Head|Hero|Text')
+
+
+def in_steps(root):
+	"""What has text moves by whole pixels (whole_pixels.py). The words at the top of a page, which are two texts that change over, take the steps of their fades together, and
+	what is under them in the pictures between."""
+	def phase(e):
+		if e.tag == 'include':
+			return 0 if TEXTED.fullmatch(e.attrs['name']) and UPPER.search(e.attrs['name']) else 1
+		return 0 if e.attrs.get('type') == 'label' and any(getattr(c, 'tag', '') == 'font' and c.children[0] in ('L_Plot', 'L_Meta') for c in e.children) else None
+	step_all(root.children, TEXTED, phase, SMOOTH)
+
+
 def twice():
 	"""The names that two files give: Kodi would take either. But of the two files for the looks of the Library tab it loads one, as of those with
 	the Music tab and without."""
@@ -2055,12 +2077,16 @@ def twice_over():
 
 if __name__ == '__main__':
 	left, (film, film_leaves), (show, show_leaves), (someone, person_leaves) = home_left(), film_left(), show_left(), person_left()
-	home_leaves_ = spare(home_leaves())
+	home_leaves_ = home_leaves()
 	body = [*expressions(), *lights_up(), *over_to_page(), *backdrop(), *person_art(), *left, *film, *show, *someone, *person_moves(), *episode_moves(), *home_back(), *list_moves(), *folds(), *FILM.moves(), *SERIES.moves(),
 	        include('L_HomeLeaves', *home_leaves_), include(AHEAD, *ahead(home_leaves_)),
-	        include('L_ListLeaves', *spare(list_leaves())),
-	        include('L_FilmLeaves', *spare(film_leaves)), include('L_ShowLeaves', *spare(show_leaves)), include('L_PersonLeaves', *spare(person_leaves))]
-	write('Includes_LumenTrip%s.xml' % ('Wide' if WIDER else ''), E('includes', *row_vars(), *places_vars(), *body), 'from a card on Home to its page, and back')
+	        include('L_ListLeaves', *list_leaves()),
+	        include('L_FilmLeaves', *film_leaves), include('L_ShowLeaves', *show_leaves), include('L_PersonLeaves', *person_leaves)]
+	root = E('includes', *row_vars(), *places_vars(), *body)
+	in_steps(root)
+	write('Includes_LumenTrip%s.xml' % ('Wide' if WIDER else ''), as_clicks(root), 'from a card on Home to its page, and back')
+	for name, id in LEAVE.items():
+		write('Custom_%d_Lumen%sLeaves.xml' % (id, name), leaves_by(name), 'what %s keeps as it closes' % {'Home': 'Home', 'List': 'the full list'}.get(name, "the %s's page" % name.lower()))
 	for wall in WALLS:
 		walls(wall)
 	for wall in LINES:

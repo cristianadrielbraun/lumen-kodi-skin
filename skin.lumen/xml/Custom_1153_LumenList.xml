@@ -18,7 +18,7 @@ its letters and a Filter button. Ids: 1170 posters, 1600 the letters, 1406 the f
 	<onload>ClearProperty(lumen.info.opens,home)</onload>
 	<onunload>SetProperty(lumen.trip.pressed,$INFO[Window(Home).Property(lumen.press)],home)</onunload>
 	<onunload>ClearProperty(lumen.press,home)</onunload>
-	<include condition="!Skin.HasSetting(lumen_lite)">L_ListLeaves</include>
+	<onunload condition="!Skin.HasSetting(lumen_lite) + Skin.TimerIsRunning(lumen_home)">ActivateWindow(1190)</onunload>  <!-- L_ListLeaves: tools/build_info_moves.py leaves_by() -->
 	<include condition="!Skin.HasSetting(lumen_lite)">L_ListOpens</include>
 	<controls>
 		<control type="group">  <!-- the whole page -->

@@ -13,6 +13,30 @@
 	<onload condition="String.IsEqual(Window(Home).Property(lumen.page),library)">NotifyAll(plugin.video.lumen,dl_watch)</onload>
 	<onload condition="String.IsEmpty(Window(Home).Property(lumen.started))">SetProperty(lumen.started,1,home)</onload>
 	<onload condition="!Skin.TimerIsRunning(lumen_home)">Skin.TimerStart(lumen_home)</onload>
+	<onload condition="!Skin.TimerIsRunning(lumen_home)">SetProperty(lumen.version,$INFO[System.AddonVersion(skin.lumen)],home)</onload>
+	<onload condition="!Skin.TimerIsRunning(lumen_home) + !String.IsEqual(Window(Home).Property(lumen.version),System.AddonVersion(skin.lumen)) + String.IsEmpty(Window(Home).Property(lumen.building))">ClearProperty(lumen.movie.id,home)</onload>
+	<onload condition="!Skin.TimerIsRunning(lumen_home) + !String.IsEqual(Window(Home).Property(lumen.version),System.AddonVersion(skin.lumen)) + String.IsEmpty(Window(Home).Property(lumen.building))">ClearProperty(lumen.show.id,home)</onload>
+	<onload condition="!Skin.TimerIsRunning(lumen_home) + !String.IsEqual(Window(Home).Property(lumen.version),System.AddonVersion(skin.lumen)) + String.IsEmpty(Window(Home).Property(lumen.building))">ClearProperty(lumen.person.id,home)</onload>
+	<onload condition="!Skin.TimerIsRunning(lumen_home) + !String.IsEqual(Window(Home).Property(lumen.version),System.AddonVersion(skin.lumen)) + String.IsEmpty(Window(Home).Property(lumen.building))">ClearProperty(lumen.list.query,home)</onload>
+	<onload condition="!Skin.TimerIsRunning(lumen_home) + !String.IsEqual(Window(Home).Property(lumen.version),System.AddonVersion(skin.lumen)) + String.IsEmpty(Window(Home).Property(lumen.building))">ActivateWindow(1188)</onload>
+	<onload condition="!Skin.TimerIsRunning(lumen_home) + !String.IsEqual(Window(Home).Property(lumen.version),System.AddonVersion(skin.lumen)) + String.IsEmpty(Window(Home).Property(lumen.building))">ReplaceWindow(1154)</onload>
+	<onload condition="!Skin.TimerIsRunning(lumen_home) + !String.IsEqual(Window(Home).Property(lumen.version),System.AddonVersion(skin.lumen)) + String.IsEmpty(Window(Home).Property(lumen.building))">ReplaceWindow(1188)</onload>
+	<onload condition="!Skin.TimerIsRunning(lumen_home) + !String.IsEqual(Window(Home).Property(lumen.version),System.AddonVersion(skin.lumen)) + String.IsEmpty(Window(Home).Property(lumen.building))">ReplaceWindow(1150)</onload>
+	<onload condition="!Skin.TimerIsRunning(lumen_home) + !String.IsEqual(Window(Home).Property(lumen.version),System.AddonVersion(skin.lumen)) + String.IsEmpty(Window(Home).Property(lumen.building))">ReplaceWindow(1188)</onload>
+	<onload condition="!Skin.TimerIsRunning(lumen_home) + !String.IsEqual(Window(Home).Property(lumen.version),System.AddonVersion(skin.lumen)) + String.IsEmpty(Window(Home).Property(lumen.building))">ReplaceWindow(1157)</onload>
+	<onload condition="!Skin.TimerIsRunning(lumen_home) + !String.IsEqual(Window(Home).Property(lumen.version),System.AddonVersion(skin.lumen)) + String.IsEmpty(Window(Home).Property(lumen.building))">ReplaceWindow(1188)</onload>
+	<onload condition="!Skin.TimerIsRunning(lumen_home) + !String.IsEqual(Window(Home).Property(lumen.version),System.AddonVersion(skin.lumen)) + String.IsEmpty(Window(Home).Property(lumen.building))">ReplaceWindow(1153)</onload>
+	<onload condition="!Skin.TimerIsRunning(lumen_home) + !String.IsEqual(Window(Home).Property(lumen.version),System.AddonVersion(skin.lumen)) + String.IsEmpty(Window(Home).Property(lumen.building))">ReplaceWindow(1188)</onload>
+	<onload condition="!Skin.TimerIsRunning(lumen_home) + !String.IsEqual(Window(Home).Property(lumen.version),System.AddonVersion(skin.lumen)) + String.IsEmpty(Window(Home).Property(lumen.building))">SetProperty(lumen.leave.built,1,home)</onload>
+	<onload condition="!Skin.TimerIsRunning(lumen_home) + !String.IsEqual(Window(Home).Property(lumen.version),System.AddonVersion(skin.lumen)) + String.IsEmpty(Window(Home).Property(lumen.building))">ActivateWindow(1189)</onload>
+	<onload condition="!Skin.TimerIsRunning(lumen_home) + !String.IsEqual(Window(Home).Property(lumen.version),System.AddonVersion(skin.lumen)) + String.IsEmpty(Window(Home).Property(lumen.building))">ActivateWindow(1190)</onload>
+	<onload condition="!Skin.TimerIsRunning(lumen_home) + !String.IsEqual(Window(Home).Property(lumen.version),System.AddonVersion(skin.lumen)) + String.IsEmpty(Window(Home).Property(lumen.building))">ActivateWindow(1191)</onload>
+	<onload condition="!Skin.TimerIsRunning(lumen_home) + !String.IsEqual(Window(Home).Property(lumen.version),System.AddonVersion(skin.lumen)) + String.IsEmpty(Window(Home).Property(lumen.building))">ActivateWindow(1192)</onload>
+	<onload condition="!Skin.TimerIsRunning(lumen_home) + !String.IsEqual(Window(Home).Property(lumen.version),System.AddonVersion(skin.lumen)) + String.IsEmpty(Window(Home).Property(lumen.building))">ActivateWindow(1193)</onload>
+	<onload condition="!Skin.TimerIsRunning(lumen_home) + !String.IsEqual(Window(Home).Property(lumen.version),System.AddonVersion(skin.lumen)) + String.IsEmpty(Window(Home).Property(lumen.building))">ActivateWindow(1155)</onload>
+	<onload condition="!Skin.TimerIsRunning(lumen_home) + !String.IsEqual(Window(Home).Property(lumen.version),System.AddonVersion(skin.lumen)) + String.IsEmpty(Window(Home).Property(lumen.building))">ClearProperty(lumen.leave.built,home)</onload>
+	<onload condition="!Skin.TimerIsRunning(lumen_home) + !String.IsEqual(Window(Home).Property(lumen.version),System.AddonVersion(skin.lumen)) + String.IsEmpty(Window(Home).Property(lumen.building))">ActivateWindow(home)</onload>
+	<onload condition="!Skin.TimerIsRunning(lumen_home) + !String.IsEqual(Window(Home).Property(lumen.version),System.AddonVersion(skin.lumen)) + String.IsEmpty(Window(Home).Property(lumen.building))">ClearProperty(lumen.trip.turns,home)</onload>
 	<onload condition="!String.IsEqual(Window(Home).Property(lumen.settings.under),0)">SetProperty(lumen.settings.under,0,home)</onload>
 	<onload condition="Skin.HasSetting(lumen_lite) + !String.IsEqual(Window(Home).Property(lumen.lite),1)">SetProperty(lumen.lite,1,home)</onload>
 	<onload condition="!Skin.HasSetting(lumen_lite) + !String.IsEqual(Window(Home).Property(lumen.lite),0)">SetProperty(lumen.lite,0,home)</onload>
@@ -26,12 +50,11 @@
 	<onload condition="!String.IsEmpty(Window(Home).Property(lumen.mus.again))">$VAR[L_Run]action=music&amp;do=page_again)</onload>
 	<onunload condition="!String.IsEmpty(Window(Home).Property(lumen.splash))">ClearProperty(lumen.splash,home)</onunload>
 	<onunload condition="Player.HasMedia">Skin.TimerStart(lumen_to_video)</onunload>
-	<onunload>SetProperty(lumen.trip.pressed,$INFO[Window(Home).Property(lumen.press)],home)</onunload>
-	<onunload>ClearProperty(lumen.press,home)</onunload>
+	<onunload condition="Skin.HasSetting(lumen_lite)">ClearProperty(lumen.press,home)</onunload>
 	<onload condition="!String.IsEmpty(Window(Home).Property(lumen.settings.opens))">ClearProperty(lumen.settings.opens,home)</onload>
 	<onunload condition="Window.Next(settings) + String.IsEmpty(Window(Home).Property(lumen.building))">SetProperty(lumen.settings.opens,1,home)</onunload>
 	<onload condition="!String.IsEmpty(Window(Home).Property(lumen.info.opens))">ClearProperty(lumen.info.opens,home)</onload>
-	<include condition="!Skin.HasSetting(lumen_lite)">L_HomeLeaves</include>
+	<onunload condition="!Skin.HasSetting(lumen_lite) + Skin.TimerIsRunning(lumen_home)">ActivateWindow(1189)</onunload>  <!-- L_HomeLeaves: tools/build_info_moves.py leaves_by() -->
 	<include condition="!Skin.HasSetting(lumen_lite)">L_HomeOpens</include>
 	<controls>
 		<control type="group">  <!-- the whole page -->
@@ -177,7 +200,7 @@
 						<param name="after" value="Container(9900).ListItemAbsolute(6).Property(after) + [Control.HasFocus(1104) | Control.HasFocus(1105) | Control.HasFocus(1106) | Control.HasFocus(1107) | Control.HasFocus(1108) | Control.HasFocus(1109) | Control.HasFocus(1110) | Control.HasFocus(1111) | Control.HasFocus(1112) | Control.HasFocus(1113) | Control.HasFocus(1114) | Control.HasFocus(1115) | Control.HasFocus(1116) | Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124) | [!Skin.HasSetting(lumen_lite) + [Control.HasFocus(1103)]] | [!Container(9900).ListItemAbsolute(6).Property(path) + [Control.HasFocus(1102) | Control.HasFocus(1103) | !Container(9900).ListItemAbsolute(4).Property(path)]] | [String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(8).Property(hero)]]" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(0).Property(turns) + Container(9900).ListItemAbsolute(6).Property(hero)" />
 					</include>
-					<include content="L_HomeRow">
+					<include content="L_HomeRow" condition="String.IsEmpty(Skin.String(lumen_slots_movie)) | Integer.IsGreater(Skin.String(lumen_slots_movie),4)">
 						<param name="id" value="1105" />
 						<param name="title" value="$INFO[Container(9900).ListItemAbsolute(8).Label]" />
 						<param name="path" value="$VAR[L_Slot_movie_5]" />
@@ -193,7 +216,7 @@
 						<param name="after" value="Container(9900).ListItemAbsolute(8).Property(after) + [Control.HasFocus(1105) | Control.HasFocus(1106) | Control.HasFocus(1107) | Control.HasFocus(1108) | Control.HasFocus(1109) | Control.HasFocus(1110) | Control.HasFocus(1111) | Control.HasFocus(1112) | Control.HasFocus(1113) | Control.HasFocus(1114) | Control.HasFocus(1115) | Control.HasFocus(1116) | Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124) | [!Skin.HasSetting(lumen_lite) + [Control.HasFocus(1104)]] | [!Container(9900).ListItemAbsolute(8).Property(path) + [Control.HasFocus(1103) | Control.HasFocus(1104) | [!Container(9900).ListItemAbsolute(6).Property(path) + [Control.HasFocus(1102) | Control.HasFocus(1103) | !Container(9900).ListItemAbsolute(4).Property(path)]]]] | [String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(10).Property(hero)]]" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(0).Property(turns) + Container(9900).ListItemAbsolute(8).Property(hero)" />
 					</include>
-					<include content="L_HomeRow">
+					<include content="L_HomeRow" condition="String.IsEmpty(Skin.String(lumen_slots_movie)) | Integer.IsGreater(Skin.String(lumen_slots_movie),4)">
 						<param name="id" value="1106" />
 						<param name="title" value="$INFO[Container(9900).ListItemAbsolute(10).Label]" />
 						<param name="path" value="$VAR[L_Slot_movie_6]" />
@@ -209,7 +232,7 @@
 						<param name="after" value="Container(9900).ListItemAbsolute(10).Property(after) + [Control.HasFocus(1106) | Control.HasFocus(1107) | Control.HasFocus(1108) | Control.HasFocus(1109) | Control.HasFocus(1110) | Control.HasFocus(1111) | Control.HasFocus(1112) | Control.HasFocus(1113) | Control.HasFocus(1114) | Control.HasFocus(1115) | Control.HasFocus(1116) | Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124) | [!Skin.HasSetting(lumen_lite) + [Control.HasFocus(1105)]] | [!Container(9900).ListItemAbsolute(10).Property(path) + [Control.HasFocus(1104) | Control.HasFocus(1105) | [!Container(9900).ListItemAbsolute(8).Property(path) + [Control.HasFocus(1103) | Control.HasFocus(1104) | !Container(9900).ListItemAbsolute(6).Property(path)]]]] | [String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(12).Property(hero)]]" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(0).Property(turns) + Container(9900).ListItemAbsolute(10).Property(hero)" />
 					</include>
-					<include content="L_HomeRow">
+					<include content="L_HomeRow" condition="String.IsEmpty(Skin.String(lumen_slots_movie)) | Integer.IsGreater(Skin.String(lumen_slots_movie),4)">
 						<param name="id" value="1107" />
 						<param name="title" value="$INFO[Container(9900).ListItemAbsolute(12).Label]" />
 						<param name="path" value="$VAR[L_Slot_movie_7]" />
@@ -225,7 +248,7 @@
 						<param name="after" value="Container(9900).ListItemAbsolute(12).Property(after) + [Control.HasFocus(1107) | Control.HasFocus(1108) | Control.HasFocus(1109) | Control.HasFocus(1110) | Control.HasFocus(1111) | Control.HasFocus(1112) | Control.HasFocus(1113) | Control.HasFocus(1114) | Control.HasFocus(1115) | Control.HasFocus(1116) | Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124) | [!Skin.HasSetting(lumen_lite) + [Control.HasFocus(1106)]] | [!Container(9900).ListItemAbsolute(12).Property(path) + [Control.HasFocus(1105) | Control.HasFocus(1106) | [!Container(9900).ListItemAbsolute(10).Property(path) + [Control.HasFocus(1104) | Control.HasFocus(1105) | !Container(9900).ListItemAbsolute(8).Property(path)]]]] | [String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(14).Property(hero)]]" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(0).Property(turns) + Container(9900).ListItemAbsolute(12).Property(hero)" />
 					</include>
-					<include content="L_HomeRow">
+					<include content="L_HomeRow" condition="String.IsEmpty(Skin.String(lumen_slots_movie)) | Integer.IsGreater(Skin.String(lumen_slots_movie),4)">
 						<param name="id" value="1108" />
 						<param name="title" value="$INFO[Container(9900).ListItemAbsolute(14).Label]" />
 						<param name="path" value="$VAR[L_Slot_movie_8]" />
@@ -241,7 +264,7 @@
 						<param name="after" value="Container(9900).ListItemAbsolute(14).Property(after) + [Control.HasFocus(1108) | Control.HasFocus(1109) | Control.HasFocus(1110) | Control.HasFocus(1111) | Control.HasFocus(1112) | Control.HasFocus(1113) | Control.HasFocus(1114) | Control.HasFocus(1115) | Control.HasFocus(1116) | Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124) | [!Skin.HasSetting(lumen_lite) + [Control.HasFocus(1107)]] | [!Container(9900).ListItemAbsolute(14).Property(path) + [Control.HasFocus(1106) | Control.HasFocus(1107) | [!Container(9900).ListItemAbsolute(12).Property(path) + [Control.HasFocus(1105) | Control.HasFocus(1106) | !Container(9900).ListItemAbsolute(10).Property(path)]]]] | [String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(16).Property(hero)]]" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(0).Property(turns) + Container(9900).ListItemAbsolute(14).Property(hero)" />
 					</include>
-					<include content="L_HomeRow">
+					<include content="L_HomeRow" condition="String.IsEmpty(Skin.String(lumen_slots_movie)) | Integer.IsGreater(Skin.String(lumen_slots_movie),8)">
 						<param name="id" value="1109" />
 						<param name="title" value="$INFO[Container(9900).ListItemAbsolute(16).Label]" />
 						<param name="path" value="$VAR[L_Slot_movie_9]" />
@@ -257,7 +280,7 @@
 						<param name="after" value="Container(9900).ListItemAbsolute(16).Property(after) + [Control.HasFocus(1109) | Control.HasFocus(1110) | Control.HasFocus(1111) | Control.HasFocus(1112) | Control.HasFocus(1113) | Control.HasFocus(1114) | Control.HasFocus(1115) | Control.HasFocus(1116) | Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124) | [!Skin.HasSetting(lumen_lite) + [Control.HasFocus(1108)]] | [!Container(9900).ListItemAbsolute(16).Property(path) + [Control.HasFocus(1107) | Control.HasFocus(1108) | [!Container(9900).ListItemAbsolute(14).Property(path) + [Control.HasFocus(1106) | Control.HasFocus(1107) | !Container(9900).ListItemAbsolute(12).Property(path)]]]] | [String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(18).Property(hero)]]" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(0).Property(turns) + Container(9900).ListItemAbsolute(16).Property(hero)" />
 					</include>
-					<include content="L_HomeRow">
+					<include content="L_HomeRow" condition="String.IsEmpty(Skin.String(lumen_slots_movie)) | Integer.IsGreater(Skin.String(lumen_slots_movie),8)">
 						<param name="id" value="1110" />
 						<param name="title" value="$INFO[Container(9900).ListItemAbsolute(18).Label]" />
 						<param name="path" value="$VAR[L_Slot_movie_10]" />
@@ -273,7 +296,7 @@
 						<param name="after" value="Container(9900).ListItemAbsolute(18).Property(after) + [Control.HasFocus(1110) | Control.HasFocus(1111) | Control.HasFocus(1112) | Control.HasFocus(1113) | Control.HasFocus(1114) | Control.HasFocus(1115) | Control.HasFocus(1116) | Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124) | [!Skin.HasSetting(lumen_lite) + [Control.HasFocus(1109)]] | [!Container(9900).ListItemAbsolute(18).Property(path) + [Control.HasFocus(1108) | Control.HasFocus(1109) | [!Container(9900).ListItemAbsolute(16).Property(path) + [Control.HasFocus(1107) | Control.HasFocus(1108) | !Container(9900).ListItemAbsolute(14).Property(path)]]]] | [String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(20).Property(hero)]]" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(0).Property(turns) + Container(9900).ListItemAbsolute(18).Property(hero)" />
 					</include>
-					<include content="L_HomeRow">
+					<include content="L_HomeRow" condition="String.IsEmpty(Skin.String(lumen_slots_movie)) | Integer.IsGreater(Skin.String(lumen_slots_movie),8)">
 						<param name="id" value="1111" />
 						<param name="title" value="$INFO[Container(9900).ListItemAbsolute(20).Label]" />
 						<param name="path" value="$VAR[L_Slot_movie_11]" />
@@ -289,7 +312,7 @@
 						<param name="after" value="Container(9900).ListItemAbsolute(20).Property(after) + [Control.HasFocus(1111) | Control.HasFocus(1112) | Control.HasFocus(1113) | Control.HasFocus(1114) | Control.HasFocus(1115) | Control.HasFocus(1116) | Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124) | [!Skin.HasSetting(lumen_lite) + [Control.HasFocus(1110)]] | [!Container(9900).ListItemAbsolute(20).Property(path) + [Control.HasFocus(1109) | Control.HasFocus(1110) | [!Container(9900).ListItemAbsolute(18).Property(path) + [Control.HasFocus(1108) | Control.HasFocus(1109) | !Container(9900).ListItemAbsolute(16).Property(path)]]]] | [String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(22).Property(hero)]]" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(0).Property(turns) + Container(9900).ListItemAbsolute(20).Property(hero)" />
 					</include>
-					<include content="L_HomeRow">
+					<include content="L_HomeRow" condition="String.IsEmpty(Skin.String(lumen_slots_movie)) | Integer.IsGreater(Skin.String(lumen_slots_movie),8)">
 						<param name="id" value="1112" />
 						<param name="title" value="$INFO[Container(9900).ListItemAbsolute(22).Label]" />
 						<param name="path" value="$VAR[L_Slot_movie_12]" />
@@ -305,7 +328,7 @@
 						<param name="after" value="Container(9900).ListItemAbsolute(22).Property(after) + [Control.HasFocus(1112) | Control.HasFocus(1113) | Control.HasFocus(1114) | Control.HasFocus(1115) | Control.HasFocus(1116) | Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124) | [!Skin.HasSetting(lumen_lite) + [Control.HasFocus(1111)]] | [!Container(9900).ListItemAbsolute(22).Property(path) + [Control.HasFocus(1110) | Control.HasFocus(1111) | [!Container(9900).ListItemAbsolute(20).Property(path) + [Control.HasFocus(1109) | Control.HasFocus(1110) | !Container(9900).ListItemAbsolute(18).Property(path)]]]] | [String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(24).Property(hero)]]" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(0).Property(turns) + Container(9900).ListItemAbsolute(22).Property(hero)" />
 					</include>
-					<include content="L_HomeRow">
+					<include content="L_HomeRow" condition="String.IsEmpty(Skin.String(lumen_slots_movie)) | Integer.IsGreater(Skin.String(lumen_slots_movie),12)">
 						<param name="id" value="1113" />
 						<param name="title" value="$INFO[Container(9900).ListItemAbsolute(24).Label]" />
 						<param name="path" value="$VAR[L_Slot_movie_13]" />
@@ -321,7 +344,7 @@
 						<param name="after" value="Container(9900).ListItemAbsolute(24).Property(after) + [Control.HasFocus(1113) | Control.HasFocus(1114) | Control.HasFocus(1115) | Control.HasFocus(1116) | Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124) | [!Skin.HasSetting(lumen_lite) + [Control.HasFocus(1112)]] | [!Container(9900).ListItemAbsolute(24).Property(path) + [Control.HasFocus(1111) | Control.HasFocus(1112) | [!Container(9900).ListItemAbsolute(22).Property(path) + [Control.HasFocus(1110) | Control.HasFocus(1111) | !Container(9900).ListItemAbsolute(20).Property(path)]]]] | [String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(26).Property(hero)]]" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(0).Property(turns) + Container(9900).ListItemAbsolute(24).Property(hero)" />
 					</include>
-					<include content="L_HomeRow">
+					<include content="L_HomeRow" condition="String.IsEmpty(Skin.String(lumen_slots_movie)) | Integer.IsGreater(Skin.String(lumen_slots_movie),12)">
 						<param name="id" value="1114" />
 						<param name="title" value="$INFO[Container(9900).ListItemAbsolute(26).Label]" />
 						<param name="path" value="$VAR[L_Slot_movie_14]" />
@@ -337,7 +360,7 @@
 						<param name="after" value="Container(9900).ListItemAbsolute(26).Property(after) + [Control.HasFocus(1114) | Control.HasFocus(1115) | Control.HasFocus(1116) | Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124) | [!Skin.HasSetting(lumen_lite) + [Control.HasFocus(1113)]] | [!Container(9900).ListItemAbsolute(26).Property(path) + [Control.HasFocus(1112) | Control.HasFocus(1113) | [!Container(9900).ListItemAbsolute(24).Property(path) + [Control.HasFocus(1111) | Control.HasFocus(1112) | !Container(9900).ListItemAbsolute(22).Property(path)]]]] | [String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(28).Property(hero)]]" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(0).Property(turns) + Container(9900).ListItemAbsolute(26).Property(hero)" />
 					</include>
-					<include content="L_HomeRow">
+					<include content="L_HomeRow" condition="String.IsEmpty(Skin.String(lumen_slots_movie)) | Integer.IsGreater(Skin.String(lumen_slots_movie),12)">
 						<param name="id" value="1115" />
 						<param name="title" value="$INFO[Container(9900).ListItemAbsolute(28).Label]" />
 						<param name="path" value="$VAR[L_Slot_movie_15]" />
@@ -353,7 +376,7 @@
 						<param name="after" value="Container(9900).ListItemAbsolute(28).Property(after) + [Control.HasFocus(1115) | Control.HasFocus(1116) | Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124) | [!Skin.HasSetting(lumen_lite) + [Control.HasFocus(1114)]] | [!Container(9900).ListItemAbsolute(28).Property(path) + [Control.HasFocus(1113) | Control.HasFocus(1114) | [!Container(9900).ListItemAbsolute(26).Property(path) + [Control.HasFocus(1112) | Control.HasFocus(1113) | !Container(9900).ListItemAbsolute(24).Property(path)]]]] | [String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(30).Property(hero)]]" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(0).Property(turns) + Container(9900).ListItemAbsolute(28).Property(hero)" />
 					</include>
-					<include content="L_HomeRow">
+					<include content="L_HomeRow" condition="String.IsEmpty(Skin.String(lumen_slots_movie)) | Integer.IsGreater(Skin.String(lumen_slots_movie),12)">
 						<param name="id" value="1116" />
 						<param name="title" value="$INFO[Container(9900).ListItemAbsolute(30).Label]" />
 						<param name="path" value="$VAR[L_Slot_movie_16]" />
@@ -369,7 +392,7 @@
 						<param name="after" value="Container(9900).ListItemAbsolute(30).Property(after) + [Control.HasFocus(1116) | Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124) | [!Skin.HasSetting(lumen_lite) + [Control.HasFocus(1115)]] | [!Container(9900).ListItemAbsolute(30).Property(path) + [Control.HasFocus(1114) | Control.HasFocus(1115) | [!Container(9900).ListItemAbsolute(28).Property(path) + [Control.HasFocus(1113) | Control.HasFocus(1114) | !Container(9900).ListItemAbsolute(26).Property(path)]]]] | [String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(32).Property(hero)]]" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(0).Property(turns) + Container(9900).ListItemAbsolute(30).Property(hero)" />
 					</include>
-					<include content="L_HomeRow">
+					<include content="L_HomeRow" condition="String.IsEmpty(Skin.String(lumen_slots_movie)) | Integer.IsGreater(Skin.String(lumen_slots_movie),16)">
 						<param name="id" value="1117" />
 						<param name="title" value="$INFO[Container(9900).ListItemAbsolute(32).Label]" />
 						<param name="path" value="$VAR[L_Slot_movie_17]" />
@@ -385,7 +408,7 @@
 						<param name="after" value="Container(9900).ListItemAbsolute(32).Property(after) + [Control.HasFocus(1117) | Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124) | [!Skin.HasSetting(lumen_lite) + [Control.HasFocus(1116)]] | [!Container(9900).ListItemAbsolute(32).Property(path) + [Control.HasFocus(1115) | Control.HasFocus(1116) | [!Container(9900).ListItemAbsolute(30).Property(path) + [Control.HasFocus(1114) | Control.HasFocus(1115) | !Container(9900).ListItemAbsolute(28).Property(path)]]]] | [String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(34).Property(hero)]]" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(0).Property(turns) + Container(9900).ListItemAbsolute(32).Property(hero)" />
 					</include>
-					<include content="L_HomeRow">
+					<include content="L_HomeRow" condition="String.IsEmpty(Skin.String(lumen_slots_movie)) | Integer.IsGreater(Skin.String(lumen_slots_movie),16)">
 						<param name="id" value="1118" />
 						<param name="title" value="$INFO[Container(9900).ListItemAbsolute(34).Label]" />
 						<param name="path" value="$VAR[L_Slot_movie_18]" />
@@ -401,7 +424,7 @@
 						<param name="after" value="Container(9900).ListItemAbsolute(34).Property(after) + [Control.HasFocus(1118) | Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124) | [!Skin.HasSetting(lumen_lite) + [Control.HasFocus(1117)]] | [!Container(9900).ListItemAbsolute(34).Property(path) + [Control.HasFocus(1116) | Control.HasFocus(1117) | [!Container(9900).ListItemAbsolute(32).Property(path) + [Control.HasFocus(1115) | Control.HasFocus(1116) | !Container(9900).ListItemAbsolute(30).Property(path)]]]] | [String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(36).Property(hero)]]" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(0).Property(turns) + Container(9900).ListItemAbsolute(34).Property(hero)" />
 					</include>
-					<include content="L_HomeRow">
+					<include content="L_HomeRow" condition="String.IsEmpty(Skin.String(lumen_slots_movie)) | Integer.IsGreater(Skin.String(lumen_slots_movie),16)">
 						<param name="id" value="1119" />
 						<param name="title" value="$INFO[Container(9900).ListItemAbsolute(36).Label]" />
 						<param name="path" value="$VAR[L_Slot_movie_19]" />
@@ -417,7 +440,7 @@
 						<param name="after" value="Container(9900).ListItemAbsolute(36).Property(after) + [Control.HasFocus(1119) | Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124) | [!Skin.HasSetting(lumen_lite) + [Control.HasFocus(1118)]] | [!Container(9900).ListItemAbsolute(36).Property(path) + [Control.HasFocus(1117) | Control.HasFocus(1118) | [!Container(9900).ListItemAbsolute(34).Property(path) + [Control.HasFocus(1116) | Control.HasFocus(1117) | !Container(9900).ListItemAbsolute(32).Property(path)]]]] | [String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(38).Property(hero)]]" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(0).Property(turns) + Container(9900).ListItemAbsolute(36).Property(hero)" />
 					</include>
-					<include content="L_HomeRow">
+					<include content="L_HomeRow" condition="String.IsEmpty(Skin.String(lumen_slots_movie)) | Integer.IsGreater(Skin.String(lumen_slots_movie),16)">
 						<param name="id" value="1120" />
 						<param name="title" value="$INFO[Container(9900).ListItemAbsolute(38).Label]" />
 						<param name="path" value="$VAR[L_Slot_movie_20]" />
@@ -433,7 +456,7 @@
 						<param name="after" value="Container(9900).ListItemAbsolute(38).Property(after) + [Control.HasFocus(1120) | Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124) | [!Skin.HasSetting(lumen_lite) + [Control.HasFocus(1119)]] | [!Container(9900).ListItemAbsolute(38).Property(path) + [Control.HasFocus(1118) | Control.HasFocus(1119) | [!Container(9900).ListItemAbsolute(36).Property(path) + [Control.HasFocus(1117) | Control.HasFocus(1118) | !Container(9900).ListItemAbsolute(34).Property(path)]]]] | [String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(40).Property(hero)]]" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(0).Property(turns) + Container(9900).ListItemAbsolute(38).Property(hero)" />
 					</include>
-					<include content="L_HomeRow">
+					<include content="L_HomeRow" condition="String.IsEmpty(Skin.String(lumen_slots_movie)) | Integer.IsGreater(Skin.String(lumen_slots_movie),20)">
 						<param name="id" value="1121" />
 						<param name="title" value="$INFO[Container(9900).ListItemAbsolute(40).Label]" />
 						<param name="path" value="$VAR[L_Slot_movie_21]" />
@@ -449,7 +472,7 @@
 						<param name="after" value="Container(9900).ListItemAbsolute(40).Property(after) + [Control.HasFocus(1121) | Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124) | [!Skin.HasSetting(lumen_lite) + [Control.HasFocus(1120)]] | [!Container(9900).ListItemAbsolute(40).Property(path) + [Control.HasFocus(1119) | Control.HasFocus(1120) | [!Container(9900).ListItemAbsolute(38).Property(path) + [Control.HasFocus(1118) | Control.HasFocus(1119) | !Container(9900).ListItemAbsolute(36).Property(path)]]]] | [String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(42).Property(hero)]]" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(0).Property(turns) + Container(9900).ListItemAbsolute(40).Property(hero)" />
 					</include>
-					<include content="L_HomeRow">
+					<include content="L_HomeRow" condition="String.IsEmpty(Skin.String(lumen_slots_movie)) | Integer.IsGreater(Skin.String(lumen_slots_movie),20)">
 						<param name="id" value="1122" />
 						<param name="title" value="$INFO[Container(9900).ListItemAbsolute(42).Label]" />
 						<param name="path" value="$VAR[L_Slot_movie_22]" />
@@ -465,7 +488,7 @@
 						<param name="after" value="Container(9900).ListItemAbsolute(42).Property(after) + [Control.HasFocus(1122) | Control.HasFocus(1123) | Control.HasFocus(1124) | [!Skin.HasSetting(lumen_lite) + [Control.HasFocus(1121)]] | [!Container(9900).ListItemAbsolute(42).Property(path) + [Control.HasFocus(1120) | Control.HasFocus(1121) | [!Container(9900).ListItemAbsolute(40).Property(path) + [Control.HasFocus(1119) | Control.HasFocus(1120) | !Container(9900).ListItemAbsolute(38).Property(path)]]]] | [String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(44).Property(hero)]]" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(0).Property(turns) + Container(9900).ListItemAbsolute(42).Property(hero)" />
 					</include>
-					<include content="L_HomeRow">
+					<include content="L_HomeRow" condition="String.IsEmpty(Skin.String(lumen_slots_movie)) | Integer.IsGreater(Skin.String(lumen_slots_movie),20)">
 						<param name="id" value="1123" />
 						<param name="title" value="$INFO[Container(9900).ListItemAbsolute(44).Label]" />
 						<param name="path" value="$VAR[L_Slot_movie_23]" />
@@ -481,7 +504,7 @@
 						<param name="after" value="Container(9900).ListItemAbsolute(44).Property(after) + [Control.HasFocus(1123) | Control.HasFocus(1124) | [!Skin.HasSetting(lumen_lite) + [Control.HasFocus(1122)]] | [!Container(9900).ListItemAbsolute(44).Property(path) + [Control.HasFocus(1121) | Control.HasFocus(1122) | [!Container(9900).ListItemAbsolute(42).Property(path) + [Control.HasFocus(1120) | Control.HasFocus(1121) | !Container(9900).ListItemAbsolute(40).Property(path)]]]] | [String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(46).Property(hero)]]" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),movies) + Container(9900).ListItemAbsolute(0).Property(turns) + Container(9900).ListItemAbsolute(44).Property(hero)" />
 					</include>
-					<include content="L_HomeRow">
+					<include content="L_HomeRow" condition="String.IsEmpty(Skin.String(lumen_slots_movie)) | Integer.IsGreater(Skin.String(lumen_slots_movie),20)">
 						<param name="id" value="1124" />
 						<param name="title" value="$INFO[Container(9900).ListItemAbsolute(46).Label]" />
 						<param name="path" value="$VAR[L_Slot_movie_24]" />
@@ -576,7 +599,7 @@
 						<param name="after" value="Container(9900).ListItemAbsolute(7).Property(after) + [Control.HasFocus(1204) | Control.HasFocus(1205) | Control.HasFocus(1206) | Control.HasFocus(1207) | Control.HasFocus(1208) | Control.HasFocus(1209) | Control.HasFocus(1210) | Control.HasFocus(1211) | Control.HasFocus(1212) | Control.HasFocus(1213) | Control.HasFocus(1214) | Control.HasFocus(1215) | Control.HasFocus(1216) | Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224) | [!Skin.HasSetting(lumen_lite) + [Control.HasFocus(1203)]] | [!Container(9900).ListItemAbsolute(7).Property(path) + [Control.HasFocus(1202) | Control.HasFocus(1203) | !Container(9900).ListItemAbsolute(5).Property(path)]] | [String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(9).Property(hero)]]" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(1).Property(turns) + Container(9900).ListItemAbsolute(7).Property(hero)" />
 					</include>
-					<include content="L_HomeRow">
+					<include content="L_HomeRow" condition="String.IsEmpty(Skin.String(lumen_slots_tv)) | Integer.IsGreater(Skin.String(lumen_slots_tv),4)">
 						<param name="id" value="1205" />
 						<param name="title" value="$INFO[Container(9900).ListItemAbsolute(9).Label]" />
 						<param name="path" value="$VAR[L_Slot_tv_5]" />
@@ -592,7 +615,7 @@
 						<param name="after" value="Container(9900).ListItemAbsolute(9).Property(after) + [Control.HasFocus(1205) | Control.HasFocus(1206) | Control.HasFocus(1207) | Control.HasFocus(1208) | Control.HasFocus(1209) | Control.HasFocus(1210) | Control.HasFocus(1211) | Control.HasFocus(1212) | Control.HasFocus(1213) | Control.HasFocus(1214) | Control.HasFocus(1215) | Control.HasFocus(1216) | Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224) | [!Skin.HasSetting(lumen_lite) + [Control.HasFocus(1204)]] | [!Container(9900).ListItemAbsolute(9).Property(path) + [Control.HasFocus(1203) | Control.HasFocus(1204) | [!Container(9900).ListItemAbsolute(7).Property(path) + [Control.HasFocus(1202) | Control.HasFocus(1203) | !Container(9900).ListItemAbsolute(5).Property(path)]]]] | [String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(11).Property(hero)]]" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(1).Property(turns) + Container(9900).ListItemAbsolute(9).Property(hero)" />
 					</include>
-					<include content="L_HomeRow">
+					<include content="L_HomeRow" condition="String.IsEmpty(Skin.String(lumen_slots_tv)) | Integer.IsGreater(Skin.String(lumen_slots_tv),4)">
 						<param name="id" value="1206" />
 						<param name="title" value="$INFO[Container(9900).ListItemAbsolute(11).Label]" />
 						<param name="path" value="$VAR[L_Slot_tv_6]" />
@@ -608,7 +631,7 @@
 						<param name="after" value="Container(9900).ListItemAbsolute(11).Property(after) + [Control.HasFocus(1206) | Control.HasFocus(1207) | Control.HasFocus(1208) | Control.HasFocus(1209) | Control.HasFocus(1210) | Control.HasFocus(1211) | Control.HasFocus(1212) | Control.HasFocus(1213) | Control.HasFocus(1214) | Control.HasFocus(1215) | Control.HasFocus(1216) | Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224) | [!Skin.HasSetting(lumen_lite) + [Control.HasFocus(1205)]] | [!Container(9900).ListItemAbsolute(11).Property(path) + [Control.HasFocus(1204) | Control.HasFocus(1205) | [!Container(9900).ListItemAbsolute(9).Property(path) + [Control.HasFocus(1203) | Control.HasFocus(1204) | !Container(9900).ListItemAbsolute(7).Property(path)]]]] | [String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(13).Property(hero)]]" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(1).Property(turns) + Container(9900).ListItemAbsolute(11).Property(hero)" />
 					</include>
-					<include content="L_HomeRow">
+					<include content="L_HomeRow" condition="String.IsEmpty(Skin.String(lumen_slots_tv)) | Integer.IsGreater(Skin.String(lumen_slots_tv),4)">
 						<param name="id" value="1207" />
 						<param name="title" value="$INFO[Container(9900).ListItemAbsolute(13).Label]" />
 						<param name="path" value="$VAR[L_Slot_tv_7]" />
@@ -624,7 +647,7 @@
 						<param name="after" value="Container(9900).ListItemAbsolute(13).Property(after) + [Control.HasFocus(1207) | Control.HasFocus(1208) | Control.HasFocus(1209) | Control.HasFocus(1210) | Control.HasFocus(1211) | Control.HasFocus(1212) | Control.HasFocus(1213) | Control.HasFocus(1214) | Control.HasFocus(1215) | Control.HasFocus(1216) | Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224) | [!Skin.HasSetting(lumen_lite) + [Control.HasFocus(1206)]] | [!Container(9900).ListItemAbsolute(13).Property(path) + [Control.HasFocus(1205) | Control.HasFocus(1206) | [!Container(9900).ListItemAbsolute(11).Property(path) + [Control.HasFocus(1204) | Control.HasFocus(1205) | !Container(9900).ListItemAbsolute(9).Property(path)]]]] | [String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(15).Property(hero)]]" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(1).Property(turns) + Container(9900).ListItemAbsolute(13).Property(hero)" />
 					</include>
-					<include content="L_HomeRow">
+					<include content="L_HomeRow" condition="String.IsEmpty(Skin.String(lumen_slots_tv)) | Integer.IsGreater(Skin.String(lumen_slots_tv),4)">
 						<param name="id" value="1208" />
 						<param name="title" value="$INFO[Container(9900).ListItemAbsolute(15).Label]" />
 						<param name="path" value="$VAR[L_Slot_tv_8]" />
@@ -640,7 +663,7 @@
 						<param name="after" value="Container(9900).ListItemAbsolute(15).Property(after) + [Control.HasFocus(1208) | Control.HasFocus(1209) | Control.HasFocus(1210) | Control.HasFocus(1211) | Control.HasFocus(1212) | Control.HasFocus(1213) | Control.HasFocus(1214) | Control.HasFocus(1215) | Control.HasFocus(1216) | Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224) | [!Skin.HasSetting(lumen_lite) + [Control.HasFocus(1207)]] | [!Container(9900).ListItemAbsolute(15).Property(path) + [Control.HasFocus(1206) | Control.HasFocus(1207) | [!Container(9900).ListItemAbsolute(13).Property(path) + [Control.HasFocus(1205) | Control.HasFocus(1206) | !Container(9900).ListItemAbsolute(11).Property(path)]]]] | [String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(17).Property(hero)]]" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(1).Property(turns) + Container(9900).ListItemAbsolute(15).Property(hero)" />
 					</include>
-					<include content="L_HomeRow">
+					<include content="L_HomeRow" condition="String.IsEmpty(Skin.String(lumen_slots_tv)) | Integer.IsGreater(Skin.String(lumen_slots_tv),8)">
 						<param name="id" value="1209" />
 						<param name="title" value="$INFO[Container(9900).ListItemAbsolute(17).Label]" />
 						<param name="path" value="$VAR[L_Slot_tv_9]" />
@@ -656,7 +679,7 @@
 						<param name="after" value="Container(9900).ListItemAbsolute(17).Property(after) + [Control.HasFocus(1209) | Control.HasFocus(1210) | Control.HasFocus(1211) | Control.HasFocus(1212) | Control.HasFocus(1213) | Control.HasFocus(1214) | Control.HasFocus(1215) | Control.HasFocus(1216) | Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224) | [!Skin.HasSetting(lumen_lite) + [Control.HasFocus(1208)]] | [!Container(9900).ListItemAbsolute(17).Property(path) + [Control.HasFocus(1207) | Control.HasFocus(1208) | [!Container(9900).ListItemAbsolute(15).Property(path) + [Control.HasFocus(1206) | Control.HasFocus(1207) | !Container(9900).ListItemAbsolute(13).Property(path)]]]] | [String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(19).Property(hero)]]" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(1).Property(turns) + Container(9900).ListItemAbsolute(17).Property(hero)" />
 					</include>
-					<include content="L_HomeRow">
+					<include content="L_HomeRow" condition="String.IsEmpty(Skin.String(lumen_slots_tv)) | Integer.IsGreater(Skin.String(lumen_slots_tv),8)">
 						<param name="id" value="1210" />
 						<param name="title" value="$INFO[Container(9900).ListItemAbsolute(19).Label]" />
 						<param name="path" value="$VAR[L_Slot_tv_10]" />
@@ -672,7 +695,7 @@
 						<param name="after" value="Container(9900).ListItemAbsolute(19).Property(after) + [Control.HasFocus(1210) | Control.HasFocus(1211) | Control.HasFocus(1212) | Control.HasFocus(1213) | Control.HasFocus(1214) | Control.HasFocus(1215) | Control.HasFocus(1216) | Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224) | [!Skin.HasSetting(lumen_lite) + [Control.HasFocus(1209)]] | [!Container(9900).ListItemAbsolute(19).Property(path) + [Control.HasFocus(1208) | Control.HasFocus(1209) | [!Container(9900).ListItemAbsolute(17).Property(path) + [Control.HasFocus(1207) | Control.HasFocus(1208) | !Container(9900).ListItemAbsolute(15).Property(path)]]]] | [String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(21).Property(hero)]]" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(1).Property(turns) + Container(9900).ListItemAbsolute(19).Property(hero)" />
 					</include>
-					<include content="L_HomeRow">
+					<include content="L_HomeRow" condition="String.IsEmpty(Skin.String(lumen_slots_tv)) | Integer.IsGreater(Skin.String(lumen_slots_tv),8)">
 						<param name="id" value="1211" />
 						<param name="title" value="$INFO[Container(9900).ListItemAbsolute(21).Label]" />
 						<param name="path" value="$VAR[L_Slot_tv_11]" />
@@ -688,7 +711,7 @@
 						<param name="after" value="Container(9900).ListItemAbsolute(21).Property(after) + [Control.HasFocus(1211) | Control.HasFocus(1212) | Control.HasFocus(1213) | Control.HasFocus(1214) | Control.HasFocus(1215) | Control.HasFocus(1216) | Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224) | [!Skin.HasSetting(lumen_lite) + [Control.HasFocus(1210)]] | [!Container(9900).ListItemAbsolute(21).Property(path) + [Control.HasFocus(1209) | Control.HasFocus(1210) | [!Container(9900).ListItemAbsolute(19).Property(path) + [Control.HasFocus(1208) | Control.HasFocus(1209) | !Container(9900).ListItemAbsolute(17).Property(path)]]]] | [String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(23).Property(hero)]]" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(1).Property(turns) + Container(9900).ListItemAbsolute(21).Property(hero)" />
 					</include>
-					<include content="L_HomeRow">
+					<include content="L_HomeRow" condition="String.IsEmpty(Skin.String(lumen_slots_tv)) | Integer.IsGreater(Skin.String(lumen_slots_tv),8)">
 						<param name="id" value="1212" />
 						<param name="title" value="$INFO[Container(9900).ListItemAbsolute(23).Label]" />
 						<param name="path" value="$VAR[L_Slot_tv_12]" />
@@ -704,7 +727,7 @@
 						<param name="after" value="Container(9900).ListItemAbsolute(23).Property(after) + [Control.HasFocus(1212) | Control.HasFocus(1213) | Control.HasFocus(1214) | Control.HasFocus(1215) | Control.HasFocus(1216) | Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224) | [!Skin.HasSetting(lumen_lite) + [Control.HasFocus(1211)]] | [!Container(9900).ListItemAbsolute(23).Property(path) + [Control.HasFocus(1210) | Control.HasFocus(1211) | [!Container(9900).ListItemAbsolute(21).Property(path) + [Control.HasFocus(1209) | Control.HasFocus(1210) | !Container(9900).ListItemAbsolute(19).Property(path)]]]] | [String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(25).Property(hero)]]" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(1).Property(turns) + Container(9900).ListItemAbsolute(23).Property(hero)" />
 					</include>
-					<include content="L_HomeRow">
+					<include content="L_HomeRow" condition="String.IsEmpty(Skin.String(lumen_slots_tv)) | Integer.IsGreater(Skin.String(lumen_slots_tv),12)">
 						<param name="id" value="1213" />
 						<param name="title" value="$INFO[Container(9900).ListItemAbsolute(25).Label]" />
 						<param name="path" value="$VAR[L_Slot_tv_13]" />
@@ -720,7 +743,7 @@
 						<param name="after" value="Container(9900).ListItemAbsolute(25).Property(after) + [Control.HasFocus(1213) | Control.HasFocus(1214) | Control.HasFocus(1215) | Control.HasFocus(1216) | Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224) | [!Skin.HasSetting(lumen_lite) + [Control.HasFocus(1212)]] | [!Container(9900).ListItemAbsolute(25).Property(path) + [Control.HasFocus(1211) | Control.HasFocus(1212) | [!Container(9900).ListItemAbsolute(23).Property(path) + [Control.HasFocus(1210) | Control.HasFocus(1211) | !Container(9900).ListItemAbsolute(21).Property(path)]]]] | [String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(27).Property(hero)]]" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(1).Property(turns) + Container(9900).ListItemAbsolute(25).Property(hero)" />
 					</include>
-					<include content="L_HomeRow">
+					<include content="L_HomeRow" condition="String.IsEmpty(Skin.String(lumen_slots_tv)) | Integer.IsGreater(Skin.String(lumen_slots_tv),12)">
 						<param name="id" value="1214" />
 						<param name="title" value="$INFO[Container(9900).ListItemAbsolute(27).Label]" />
 						<param name="path" value="$VAR[L_Slot_tv_14]" />
@@ -736,7 +759,7 @@
 						<param name="after" value="Container(9900).ListItemAbsolute(27).Property(after) + [Control.HasFocus(1214) | Control.HasFocus(1215) | Control.HasFocus(1216) | Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224) | [!Skin.HasSetting(lumen_lite) + [Control.HasFocus(1213)]] | [!Container(9900).ListItemAbsolute(27).Property(path) + [Control.HasFocus(1212) | Control.HasFocus(1213) | [!Container(9900).ListItemAbsolute(25).Property(path) + [Control.HasFocus(1211) | Control.HasFocus(1212) | !Container(9900).ListItemAbsolute(23).Property(path)]]]] | [String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(29).Property(hero)]]" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(1).Property(turns) + Container(9900).ListItemAbsolute(27).Property(hero)" />
 					</include>
-					<include content="L_HomeRow">
+					<include content="L_HomeRow" condition="String.IsEmpty(Skin.String(lumen_slots_tv)) | Integer.IsGreater(Skin.String(lumen_slots_tv),12)">
 						<param name="id" value="1215" />
 						<param name="title" value="$INFO[Container(9900).ListItemAbsolute(29).Label]" />
 						<param name="path" value="$VAR[L_Slot_tv_15]" />
@@ -752,7 +775,7 @@
 						<param name="after" value="Container(9900).ListItemAbsolute(29).Property(after) + [Control.HasFocus(1215) | Control.HasFocus(1216) | Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224) | [!Skin.HasSetting(lumen_lite) + [Control.HasFocus(1214)]] | [!Container(9900).ListItemAbsolute(29).Property(path) + [Control.HasFocus(1213) | Control.HasFocus(1214) | [!Container(9900).ListItemAbsolute(27).Property(path) + [Control.HasFocus(1212) | Control.HasFocus(1213) | !Container(9900).ListItemAbsolute(25).Property(path)]]]] | [String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(31).Property(hero)]]" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(1).Property(turns) + Container(9900).ListItemAbsolute(29).Property(hero)" />
 					</include>
-					<include content="L_HomeRow">
+					<include content="L_HomeRow" condition="String.IsEmpty(Skin.String(lumen_slots_tv)) | Integer.IsGreater(Skin.String(lumen_slots_tv),12)">
 						<param name="id" value="1216" />
 						<param name="title" value="$INFO[Container(9900).ListItemAbsolute(31).Label]" />
 						<param name="path" value="$VAR[L_Slot_tv_16]" />
@@ -768,7 +791,7 @@
 						<param name="after" value="Container(9900).ListItemAbsolute(31).Property(after) + [Control.HasFocus(1216) | Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224) | [!Skin.HasSetting(lumen_lite) + [Control.HasFocus(1215)]] | [!Container(9900).ListItemAbsolute(31).Property(path) + [Control.HasFocus(1214) | Control.HasFocus(1215) | [!Container(9900).ListItemAbsolute(29).Property(path) + [Control.HasFocus(1213) | Control.HasFocus(1214) | !Container(9900).ListItemAbsolute(27).Property(path)]]]] | [String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(33).Property(hero)]]" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(1).Property(turns) + Container(9900).ListItemAbsolute(31).Property(hero)" />
 					</include>
-					<include content="L_HomeRow">
+					<include content="L_HomeRow" condition="String.IsEmpty(Skin.String(lumen_slots_tv)) | Integer.IsGreater(Skin.String(lumen_slots_tv),16)">
 						<param name="id" value="1217" />
 						<param name="title" value="$INFO[Container(9900).ListItemAbsolute(33).Label]" />
 						<param name="path" value="$VAR[L_Slot_tv_17]" />
@@ -784,7 +807,7 @@
 						<param name="after" value="Container(9900).ListItemAbsolute(33).Property(after) + [Control.HasFocus(1217) | Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224) | [!Skin.HasSetting(lumen_lite) + [Control.HasFocus(1216)]] | [!Container(9900).ListItemAbsolute(33).Property(path) + [Control.HasFocus(1215) | Control.HasFocus(1216) | [!Container(9900).ListItemAbsolute(31).Property(path) + [Control.HasFocus(1214) | Control.HasFocus(1215) | !Container(9900).ListItemAbsolute(29).Property(path)]]]] | [String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(35).Property(hero)]]" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(1).Property(turns) + Container(9900).ListItemAbsolute(33).Property(hero)" />
 					</include>
-					<include content="L_HomeRow">
+					<include content="L_HomeRow" condition="String.IsEmpty(Skin.String(lumen_slots_tv)) | Integer.IsGreater(Skin.String(lumen_slots_tv),16)">
 						<param name="id" value="1218" />
 						<param name="title" value="$INFO[Container(9900).ListItemAbsolute(35).Label]" />
 						<param name="path" value="$VAR[L_Slot_tv_18]" />
@@ -800,7 +823,7 @@
 						<param name="after" value="Container(9900).ListItemAbsolute(35).Property(after) + [Control.HasFocus(1218) | Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224) | [!Skin.HasSetting(lumen_lite) + [Control.HasFocus(1217)]] | [!Container(9900).ListItemAbsolute(35).Property(path) + [Control.HasFocus(1216) | Control.HasFocus(1217) | [!Container(9900).ListItemAbsolute(33).Property(path) + [Control.HasFocus(1215) | Control.HasFocus(1216) | !Container(9900).ListItemAbsolute(31).Property(path)]]]] | [String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(37).Property(hero)]]" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(1).Property(turns) + Container(9900).ListItemAbsolute(35).Property(hero)" />
 					</include>
-					<include content="L_HomeRow">
+					<include content="L_HomeRow" condition="String.IsEmpty(Skin.String(lumen_slots_tv)) | Integer.IsGreater(Skin.String(lumen_slots_tv),16)">
 						<param name="id" value="1219" />
 						<param name="title" value="$INFO[Container(9900).ListItemAbsolute(37).Label]" />
 						<param name="path" value="$VAR[L_Slot_tv_19]" />
@@ -816,7 +839,7 @@
 						<param name="after" value="Container(9900).ListItemAbsolute(37).Property(after) + [Control.HasFocus(1219) | Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224) | [!Skin.HasSetting(lumen_lite) + [Control.HasFocus(1218)]] | [!Container(9900).ListItemAbsolute(37).Property(path) + [Control.HasFocus(1217) | Control.HasFocus(1218) | [!Container(9900).ListItemAbsolute(35).Property(path) + [Control.HasFocus(1216) | Control.HasFocus(1217) | !Container(9900).ListItemAbsolute(33).Property(path)]]]] | [String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(39).Property(hero)]]" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(1).Property(turns) + Container(9900).ListItemAbsolute(37).Property(hero)" />
 					</include>
-					<include content="L_HomeRow">
+					<include content="L_HomeRow" condition="String.IsEmpty(Skin.String(lumen_slots_tv)) | Integer.IsGreater(Skin.String(lumen_slots_tv),16)">
 						<param name="id" value="1220" />
 						<param name="title" value="$INFO[Container(9900).ListItemAbsolute(39).Label]" />
 						<param name="path" value="$VAR[L_Slot_tv_20]" />
@@ -832,7 +855,7 @@
 						<param name="after" value="Container(9900).ListItemAbsolute(39).Property(after) + [Control.HasFocus(1220) | Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224) | [!Skin.HasSetting(lumen_lite) + [Control.HasFocus(1219)]] | [!Container(9900).ListItemAbsolute(39).Property(path) + [Control.HasFocus(1218) | Control.HasFocus(1219) | [!Container(9900).ListItemAbsolute(37).Property(path) + [Control.HasFocus(1217) | Control.HasFocus(1218) | !Container(9900).ListItemAbsolute(35).Property(path)]]]] | [String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(41).Property(hero)]]" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(1).Property(turns) + Container(9900).ListItemAbsolute(39).Property(hero)" />
 					</include>
-					<include content="L_HomeRow">
+					<include content="L_HomeRow" condition="String.IsEmpty(Skin.String(lumen_slots_tv)) | Integer.IsGreater(Skin.String(lumen_slots_tv),20)">
 						<param name="id" value="1221" />
 						<param name="title" value="$INFO[Container(9900).ListItemAbsolute(41).Label]" />
 						<param name="path" value="$VAR[L_Slot_tv_21]" />
@@ -848,7 +871,7 @@
 						<param name="after" value="Container(9900).ListItemAbsolute(41).Property(after) + [Control.HasFocus(1221) | Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224) | [!Skin.HasSetting(lumen_lite) + [Control.HasFocus(1220)]] | [!Container(9900).ListItemAbsolute(41).Property(path) + [Control.HasFocus(1219) | Control.HasFocus(1220) | [!Container(9900).ListItemAbsolute(39).Property(path) + [Control.HasFocus(1218) | Control.HasFocus(1219) | !Container(9900).ListItemAbsolute(37).Property(path)]]]] | [String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(43).Property(hero)]]" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(1).Property(turns) + Container(9900).ListItemAbsolute(41).Property(hero)" />
 					</include>
-					<include content="L_HomeRow">
+					<include content="L_HomeRow" condition="String.IsEmpty(Skin.String(lumen_slots_tv)) | Integer.IsGreater(Skin.String(lumen_slots_tv),20)">
 						<param name="id" value="1222" />
 						<param name="title" value="$INFO[Container(9900).ListItemAbsolute(43).Label]" />
 						<param name="path" value="$VAR[L_Slot_tv_22]" />
@@ -864,7 +887,7 @@
 						<param name="after" value="Container(9900).ListItemAbsolute(43).Property(after) + [Control.HasFocus(1222) | Control.HasFocus(1223) | Control.HasFocus(1224) | [!Skin.HasSetting(lumen_lite) + [Control.HasFocus(1221)]] | [!Container(9900).ListItemAbsolute(43).Property(path) + [Control.HasFocus(1220) | Control.HasFocus(1221) | [!Container(9900).ListItemAbsolute(41).Property(path) + [Control.HasFocus(1219) | Control.HasFocus(1220) | !Container(9900).ListItemAbsolute(39).Property(path)]]]] | [String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(45).Property(hero)]]" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(1).Property(turns) + Container(9900).ListItemAbsolute(43).Property(hero)" />
 					</include>
-					<include content="L_HomeRow">
+					<include content="L_HomeRow" condition="String.IsEmpty(Skin.String(lumen_slots_tv)) | Integer.IsGreater(Skin.String(lumen_slots_tv),20)">
 						<param name="id" value="1223" />
 						<param name="title" value="$INFO[Container(9900).ListItemAbsolute(45).Label]" />
 						<param name="path" value="$VAR[L_Slot_tv_23]" />
@@ -880,7 +903,7 @@
 						<param name="after" value="Container(9900).ListItemAbsolute(45).Property(after) + [Control.HasFocus(1223) | Control.HasFocus(1224) | [!Skin.HasSetting(lumen_lite) + [Control.HasFocus(1222)]] | [!Container(9900).ListItemAbsolute(45).Property(path) + [Control.HasFocus(1221) | Control.HasFocus(1222) | [!Container(9900).ListItemAbsolute(43).Property(path) + [Control.HasFocus(1220) | Control.HasFocus(1221) | !Container(9900).ListItemAbsolute(41).Property(path)]]]] | [String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(47).Property(hero)]]" />
 						<param name="autoscroll" value="ControlGroup(8999).HasFocus() + String.IsEqual(Window(Home).Property(lumen.page),tv) + Container(9900).ListItemAbsolute(1).Property(turns) + Container(9900).ListItemAbsolute(45).Property(hero)" />
 					</include>
-					<include content="L_HomeRow">
+					<include content="L_HomeRow" condition="String.IsEmpty(Skin.String(lumen_slots_tv)) | Integer.IsGreater(Skin.String(lumen_slots_tv),20)">
 						<param name="id" value="1224" />
 						<param name="title" value="$INFO[Container(9900).ListItemAbsolute(47).Label]" />
 						<param name="path" value="$VAR[L_Slot_tv_24]" />

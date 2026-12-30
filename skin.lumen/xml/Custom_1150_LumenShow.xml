@@ -19,7 +19,7 @@ Ids: 1159 button row (1160 Play, 1161 season download, 1157 Auto-download, 1158 
 	<onunload>SetProperty(lumen.trip.pressed,$INFO[Window(Home).Property(lumen.press)],home)</onunload>
 	<onunload>ClearProperty(lumen.press,home)</onunload>
 	<onunload>ClearProperty(lumen.working,home)</onunload>
-	<include condition="!Skin.HasSetting(lumen_lite)">L_ShowLeaves</include>
+	<onunload condition="!Skin.HasSetting(lumen_lite) + Skin.TimerIsRunning(lumen_home)">ActivateWindow(1192)</onunload>  <!-- L_ShowLeaves: tools/build_info_moves.py leaves_by() -->
 	<include condition="!Skin.HasSetting(lumen_lite)">L_InfoOpens</include>
 	<controls>
 		<control type="group">  <!-- the whole page -->

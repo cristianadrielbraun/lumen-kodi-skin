@@ -649,6 +649,26 @@ def progress_steps(w, h, folder):
 		save(big.resize((w, h), Image.BOX), '%s/p%d.png' % (folder, pct))
 
 
+def watched_bars(w, h, bar):
+	"""How far a card was watched, as Kodi draws the progress bar of one w wide (bar.png with border="4", white over 35 % white), a picture for each
+	per cent: prog/w188_37.png. For the cards that a page draws of the other one's as it opens (build_info_moves.py progress()): there the skin only has
+	it as a window's property, which a progress bar can't read."""
+	def drawn(wide):  # what Kodi makes of bar.png: its corners as they are, the rest stretched between them
+		out = Image.new('RGBA', (wide, h))
+		for x0, x1, to, size in ((0, 4, 0, 4), (4, 36, 4, wide - 8), (36, 40, wide - 4, 4)):
+			for y0, y1, top, high in ((0, 4, 0, 4), (4, 36, 4, h - 8), (36, 40, h - 4, 4)):
+				if size > 0 and high > 0:
+					out.paste(bar.crop((x0, y0, x1, y1)).resize((size, high), Image.BILINEAR), (to, top))
+		return out
+	track = drawn(w)
+	track.putalpha(track.getchannel('A').point(lambda a: round(a * 0x59 / 255)))
+	for pct in range(1, 101):
+		img = Image.new('RGBA', (w, h), (255, 255, 255, 0))
+		img.paste(track)
+		img.alpha_composite(drawn(max(8, round(w * pct / 100))))
+		save(img, 'prog/w%d_%d.png' % (w, pct))
+
+
 # Lumen's loading sign: its mark, the light circling behind the poster. LIGHT_SIZE px, of which the mark itself takes 100 / 140; the rest is
 # room for its glow. Kodi can move a picture but not cut the gap round the poster out of it, so the whole round is drawn, in frames.
 # Kodi shows one for at least LIGHT_TIME and changes only as it draws: two pictures of 60 a second, 2.4 s a round
@@ -1166,6 +1186,8 @@ def generate(shape):
 	save(beam_light(256, 16, 5), 'beam.png')
 	save(beam_light(256, 64, 64, 64), 'beam_glow.png')
 	save(rounded(40, 40, 8), 'bar.png')  # progress bar, border="8"
+	for wide in (188, 360):
+		watched_bars(wide, 8, rounded(40, 40, 8))
 	save(rounded(8, 24, 4), 'scrollbar.png')  # L_ScrollBar, 8 wide, border="0,4,0,4": square, squircle or round ends
 	save(gradient(WIDE, 700, False, [(0, 0), (0.55, 200), (1, 250)]), 'grad_bottom.png')
 	save(gradient(WIDE, 260, False, [(0, 170), (1, 0)]), 'grad_top.png')
@@ -1294,6 +1316,12 @@ def generate(shape):
 	# the season row's check pills
 	save(rounded(88, 88, 44, scale=88 / 64), 'disc.png')
 	save(rounded(32, 32, 5), 'skel_line.png')
+	# the two lines under each of ten faces, in one picture (Includes_Lumen.xml L_SkelPeople), as skel_line.png gives them; its width a multiple of 16
+	lines = Image.new('RGBA', (1712, 48), (255, 255, 255, 0))
+	for x in range(0, 1760, 176):
+		lines.paste(rounded(120, 20, 5), (x, 0))
+		lines.paste(rounded(84, 18, 5), (x, 30))
+	save(lines, 'skel_line_people.png')
 	for name in ('pill_check_fo.png', 'pill_check_nf.png', 'pill_check_sel.png'):
 		save(season_pill(name), name)
 	fills()

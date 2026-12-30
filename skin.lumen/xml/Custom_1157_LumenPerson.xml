@@ -15,7 +15,7 @@ Ids: 1172 button row (1173 Biography), 1171 known for, 1170 the group around the
 	<onload>ClearProperty(lumen.info.opens,home)</onload>
 	<onunload>SetProperty(lumen.trip.pressed,$INFO[Window(Home).Property(lumen.press)],home)</onunload>
 	<onunload>ClearProperty(lumen.press,home)</onunload>
-	<include condition="!Skin.HasSetting(lumen_lite)">L_PersonLeaves</include>
+	<onunload condition="!Skin.HasSetting(lumen_lite) + Skin.TimerIsRunning(lumen_home)">ActivateWindow(1193)</onunload>  <!-- L_PersonLeaves: tools/build_info_moves.py leaves_by() -->
 	<include condition="!Skin.HasSetting(lumen_lite)">L_PnOpens</include>
 	<controls>
 		<control type="group">  <!-- the whole page -->
