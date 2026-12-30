@@ -2557,7 +2557,10 @@ def card_down():
 	before the first of them. Anything but a card gets its OK."""
 	once = '!String.IsEqual(Window(Home).Property(lumen.held),ok)'  # as once_key
 	card = '%s + String.IsEmpty(Window(Home).Property(lumen.curtain)) + %s' % (once, CARD)
-	return key_window(1173, E('onload', 'SetProperty(lumen.dip,1,home)', condition=card), E('onload', 'SetProperty(lumen.press,$INFO[System.CurrentControlID],home)', condition=card), E('onload', 'ActivateWindow(1174)', condition=card),
+	from build_music import plays
+	song = plays('ListItem.Property(%s)')
+	return key_window(1173, E('onload', 'SetProperty(lumen.whole,1,home)', condition='%s + %s' % (card, song)), E('onload', 'ClearProperty(lumen.whole,home)', condition='%s + !%s' % (card, song)),
+	                  E('onload', 'SetProperty(lumen.dip,1,home)', condition=card), E('onload', 'SetProperty(lumen.press,$INFO[System.CurrentControlID],home)', condition=card), E('onload', 'ActivateWindow(1174)', condition=card),
 	                  E('onload', 'ActivateWindow(1176)', condition=card), E('onload', 'Action(Select)', condition='%s + ![%s]' % (once, card)))
 
 

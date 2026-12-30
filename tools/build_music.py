@@ -172,10 +172,15 @@ def find_hero():
 		'<control type="group">%s%s</control></control></include>' % (home.gives_way(home.SEARCH), words(40, 40, 490, 64, 'L_Menu', '"$INFO[Window(Home).Property(lumen.query_raw)]"', 'E6FFFFFF', when='!String.IsEmpty(Window(Home).Property(lumen.query_raw))')))
 
 
+def plays(item):
+	"""OK on this card plays it, a song or a station, and opens no page. A song's line on a page has its name as one or two (records.py _lines())."""
+	return '[%s]' % ' | '.join(['String.IsEqual(%s,%s)' % (item % 'what', what) for what in ('song', 'radio')] + ['!String.IsEmpty(%s)' % (item % line) for line in ('one', 'two')])
+
+
 def click():
 	"""L_MusicClick: OK opens an album, an artist, a list, and plays a song or a station; a long press opens a menu (lumen/music.py press())."""
 	does = '$VAR[L_Run]action=music&amp;row=$INFO[%s]&amp;n=$INFO[%s]%%s&amp;at=$INFO[Container(%s).Position]&amp;column=$INFO[Container(%s).Column]&amp;line=$INFO[Container(%s).Row])' % (CARD % 'row', CARD % 'n', ID, ID, ID)
-	return ('<include name="L_MusicClick"><definition>' + use('L_Press', what=ID, when='!' + LONG) + '<onclick condition="!%s">%s</onclick><onclick condition="%s">%s</onclick>' % (LONG, does % '', LONG, does % '&amp;do=menu') +
+	return ('<include name="L_MusicClick"><definition>' + use('L_Press', what=ID, when='!' + LONG, whole=plays(CARD)) + '<onclick condition="!%s">%s</onclick><onclick condition="%s">%s</onclick>' % (LONG, does % '', LONG, does % '&amp;do=menu') +
 		'<onclick>ClearProperty(lumen.longpress,home)</onclick></definition></include>')
 
 

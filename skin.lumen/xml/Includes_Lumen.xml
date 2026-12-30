@@ -151,23 +151,33 @@
 		<param name="when">true</param>
 		<param name="what" />  <!-- the number of the row the card is in, as every row has a card that is the selected one; button...: no card dips -->
 		<param name="wait">true</param>  <!-- false: it has been waited for -->
+		<param name="whole">false</param>  <!-- when OK opens no page but plays a song: the card comes all the way up at once, as nothing would come that it could wait for -->
 		<definition>
+			<onclick condition="[$PARAM[when]] + $PARAM[whole]">SetProperty(lumen.whole,1,home)</onclick>
+			<onclick condition="[$PARAM[when]] + ![$PARAM[whole]]">ClearProperty(lumen.whole,home)</onclick>
 			<onclick condition="[$PARAM[when]] + $PARAM[wait] + String.IsEmpty(Window(Home).Property(lumen.dipped))">SetProperty(lumen.dip,1,home)</onclick>
 			<onclick condition="$PARAM[when]">SetProperty(lumen.press,$PARAM[what],home)</onclick>
 			<onclick condition="[$PARAM[when]] + $PARAM[wait] + String.IsEmpty(Window(Home).Property(lumen.dipped))">ActivateWindow(1174)</onclick>
+			<onclick condition="[$PARAM[when]] + $PARAM[whole]">ClearProperty(lumen.press,home)</onclick>  <!-- it is up: else the next card gone to within the second would dip too -->
 		</definition>
 	</include>
 	<!-- Down to 94 % in 90 ms, and in 160 ms up again to 96.4 %, where it waits, as on the page the click was chosen on. First 97.24, for a picture. Then the
 	     one that goes to where it waits, and back when the card comes up; and what goes further down, over by then, from 95.5, which is 33 ms into it -->
+	<expression name="L_DipWhole">!String.IsEmpty(Window(Home).Property(lumen.whole))</expression>  <!-- the last of L_Pressed's: down the same way, and up to 100 % -->
 	<include name="L_Pressed">
 		<param name="when">$EXP[L_IsPressed]</param>
 		<definition>
 			<animation effect="zoom" start="97.24" end="97.24" center="$PARAM[mid]" time="1" reversible="false" condition="$PARAM[when] + !$EXP[L_DipDrawn]">Conditional</animation>
-			<animation effect="zoom" start="100" end="96.4" center="$PARAM[mid]" time="90" tween="cubic" easing="out" condition="$PARAM[when] + $EXP[L_DipDrawn]">Conditional</animation>
-			<animation type="Conditional" reversible="false" condition="$PARAM[when] + $EXP[L_DipDrawn]">
+			<animation effect="zoom" start="100" end="96.4" center="$PARAM[mid]" time="90" tween="cubic" easing="out" condition="$PARAM[when] + $EXP[L_DipDrawn] + !$EXP[L_DipWhole]">Conditional</animation>
+			<animation type="Conditional" reversible="false" condition="$PARAM[when] + $EXP[L_DipDrawn] + !$EXP[L_DipWhole]">
 				<effect type="zoom" start="95.5" end="100" center="$PARAM[mid]" time="90" tween="cubic" easing="out" />
 				<effect type="zoom" start="100" end="97.51" center="$PARAM[mid]" time="90" tween="cubic" easing="out" />
 				<effect type="zoom" start="100" end="102.554" center="$PARAM[mid]" time="160" delay="57" tween="cubic" easing="out" />
+			</animation>
+			<animation type="Conditional" reversible="false" condition="$PARAM[when] + $EXP[L_DipDrawn] + $EXP[L_DipWhole]">
+				<effect type="zoom" start="95.5" end="100" center="$PARAM[mid]" time="90" tween="cubic" easing="out" />
+				<effect type="zoom" start="100" end="94" center="$PARAM[mid]" time="90" tween="cubic" easing="out" />
+				<effect type="zoom" start="100" end="106.383" center="$PARAM[mid]" time="160" delay="57" tween="cubic" easing="out" />
 			</animation>
 		</definition>
 	</include>

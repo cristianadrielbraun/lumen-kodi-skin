@@ -1,3 +1,4 @@
+0.70.4: Pressing OK on a song, or a radio station, moves its row down and all the way back up in one go. It used to stop halfway for a second, with the song already playing.
 0.70.3: A list of choices, such as Corners in the settings, no longer shows the light on another row for a moment as it opens. 0.70.2 fixed only part of it: on slower devices the light could still flash on a row on the way to your current choice.
 0.70.2: A list of choices, such as Corners in the settings, opens with the light on your current choice. Before, the light showed on the first row for a moment and then jumped. The text of that choice is also dark from the start.
 0.70.1: Pressing OK on a card moves the card and its ring together, once. Before, the ring dipped alone, and on the Music tab the card then dipped a second time. Film and show cards, which hardly moved, now dip too.
