@@ -128,6 +128,62 @@
 			<effect type="slide" start="0,0" end="0,48" time="100" tween="sine" easing="in" />
 		</animation>
 	</include>
+	<include name="L_KeysTyped">
+		<control type="group">
+			<include>L_FieldIn</include>
+			<control type="label" id="311">
+				<left>360</left>
+				<top>310</top>
+				<width>1200</width>
+				<height>50</height>
+				<font>L_Header</font>
+				<textcolor>lumen_text</textcolor>
+				<selectedcolor>lumen_text</selectedcolor>
+				<align>center</align>
+				<aligny>center</aligny>
+			</control>
+			<control type="edit" id="312">
+				<left>360</left>
+				<top>376</top>
+				<width>1200</width>
+				<height>96</height>
+				<font>L_Search</font>
+				<textcolor>lumen_text</textcolor>
+				<focusedcolor>lumen_focus_text</focusedcolor>
+				<aligny>center</aligny>
+				<textoffsetx>40</textoffsetx>
+				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+				<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
+				<ondown condition="Control.IsVisible(106)">106</ondown>
+				<ondown condition="Control.IsVisible(105)">105</ondown>
+				<ondown condition="Control.IsVisible(104)">104</ondown>
+				<ondown condition="Control.IsVisible(103)">103</ondown>
+				<ondown condition="Control.IsVisible(102)">102</ondown>
+				<ondown condition="Control.IsVisible(101)">101</ondown>
+				<ondown>100</ondown>
+			</control>
+			<control type="label" id="313">
+				<left>360</left>
+				<top>484</top>
+				<width>90</width>
+				<height>36</height>
+				<font>L_Meta</font>
+				<textcolor>lumen_text_dim</textcolor>
+				<selectedcolor>lumen_text_dim</selectedcolor>
+				<aligny>center</aligny>
+			</control>
+			<control type="label" id="314">
+				<left>460</left>
+				<top>484</top>
+				<width>1100</width>
+				<height>36</height>
+				<font>L_Meta</font>
+				<textcolor>lumen_text</textcolor>
+				<selectedcolor>lumen_text</selectedcolor>
+				<aligny>center</aligny>
+			</control>
+		</control>
+	</include>
 	<include name="L_FieldIn">
 		<include condition="!Skin.HasSetting(lumen_lite)">L_FieldIn_Anim</include>
 	</include>

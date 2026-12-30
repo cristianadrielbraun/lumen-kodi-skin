@@ -2746,3 +2746,23 @@ msgstr "Qué sugerencias van antes de la lista, y en qué orden: activa o desact
 msgctxt "#31369"
 msgid "Pause"
 msgstr "Pausar"
+
+#: /xml/Home.xml
+msgctxt "#31371"
+msgid "What are you looking for?"
+msgstr "¿Qué buscas?"
+
+#: /xml/Home.xml
+msgctxt "#31372"
+msgid "What your search finds will show here."
+msgstr "Lo que encuentre tu búsqueda aparecerá aquí."
+
+#: /xml/Home.xml
+msgctxt "#31373"
+msgid "Recent searches"
+msgstr "Búsquedas recientes"
+
+#: /xml/Home.xml
+msgctxt "#31374"
+msgid "Clear searches"
+msgstr "Borrar búsquedas"

@@ -174,7 +174,7 @@ def find_row():
 
 def find_hero():
 	"""On the search page: the cover of a card of music, and what was looked for, which the search field says only while it has the focus."""
-	return ('<include name="L_FindHero"><control type="group">%s%s' % (home.layer('search', 0), use('L_MusicCrisp', page='search')) +
+	return ('<include name="L_FindHero"><control type="group">%s%s' % (home.layer('search', 0), '<control type="group"><visible>%s</visible>%s</control>' % (home.SEARCHED, use('L_MusicCrisp', page='search'))) +
 		'<control type="group">%s<control type="group"><include condition="!%s">L_HomeBarBack</include>%s</control></control></control></include>' % (home.gives_way(home.SEARCH), LITE, words(40, 40, 490, 64, 'L_Menu', '"$INFO[Window(Home).Property(lumen.query_raw)]"', 'E6FFFFFF', when='!String.IsEmpty(Window(Home).Property(lumen.query_raw))')))
 
 

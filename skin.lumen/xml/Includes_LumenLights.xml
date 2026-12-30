@@ -198,15 +198,31 @@
 		<value condition="Container(9001).HasNext | Container(9001).HasPrevious">lumen_focus</value>
 		<value>lumen_button</value>
 	</variable>
-	<variable name="L_Lit3200_48">
+	<variable name="L_Lit1330_48">
+		<value condition="Container(1330).HasNext | Container(1330).HasPrevious">lumen_focus_text</value>
+		<value>lumen_text</value>
+	</variable>
+	<variable name="L_Lit1330_49">
+		<value condition="Container(1330).HasNext | Container(1330).HasPrevious">lumen_focus</value>
+		<value>lumen_button</value>
+	</variable>
+	<variable name="L_Lit330_50">
+		<value condition="Container(330).HasNext | Container(330).HasPrevious">lumen_focus_text</value>
+		<value>lumen_text</value>
+	</variable>
+	<variable name="L_Lit330_51">
+		<value condition="Container(330).HasNext | Container(330).HasPrevious">lumen_focus</value>
+		<value>lumen_button</value>
+	</variable>
+	<variable name="L_Lit3200_52">
 		<value condition="Container(3200).HasNext | Container(3200).HasPrevious">lumen_focus</value>
 		<value>E6FFFFFF</value>
 	</variable>
-	<variable name="L_Lit3200_49">
+	<variable name="L_Lit3200_53">
 		<value condition="Container(3200).HasNext | Container(3200).HasPrevious">FF141416</value>
 		<value>FFFFFFFF</value>
 	</variable>
-	<variable name="L_Lit3200_50">
+	<variable name="L_Lit3200_54">
 		<value condition="Container(3200).HasNext | Container(3200).HasPrevious">lumen_focus</value>
 		<value>1FFFFFFF</value>
 	</variable>

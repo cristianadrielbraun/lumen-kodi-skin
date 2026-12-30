@@ -1731,7 +1731,7 @@
 								<include content="L_Tapped"><param name="id" value="3201" /></include>
 								<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 									<focusedcolor>FF141416</focusedcolor>
-									<texturefocus border="32" colordiffuse="$VAR[L_Lit3200_48]">lumen/pill.png</texturefocus>
+									<texturefocus border="32" colordiffuse="$VAR[L_Lit3200_52]">lumen/pill.png</texturefocus>
 								</include>
 								<!-- /light -->
 								<width>auto</width>
@@ -1752,8 +1752,8 @@
 								<include content="L_Tap"><param name="id" value="3202" /></include>
 								<include content="L_Tapped"><param name="id" value="3202" /></include>
 								<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
-									<focusedcolor>$VAR[L_Lit3200_49]</focusedcolor>
-									<texturefocus border="32" colordiffuse="$VAR[L_Lit3200_50]">lumen/pill.png</texturefocus>
+									<focusedcolor>$VAR[L_Lit3200_53]</focusedcolor>
+									<texturefocus border="32" colordiffuse="$VAR[L_Lit3200_54]">lumen/pill.png</texturefocus>
 								</include>
 								<!-- /light -->
 								<width>auto</width>

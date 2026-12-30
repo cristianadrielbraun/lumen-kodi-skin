@@ -4,63 +4,10 @@
 	<!-- its screen --><coordinates><left>S_x0</left><top>S_y0</top></coordinates><!-- /screen -->
 	<defaultcontrol always="true">120</defaultcontrol>
 	<include>L_DialogOpen</include>
-	<include content="L_Leaves_dim" />
 	<controls>
-		<include>L_Dim</include>
-		<control type="group">
-			<include>L_FieldIn</include>
-			<control type="label" id="311">
-				<left>360</left>
-				<top>310</top>
-				<width>1200</width>
-				<height>50</height>
-				<font>L_Header</font>
-				<textcolor>lumen_text</textcolor>
-				<selectedcolor>lumen_text</selectedcolor>
-				<align>center</align>
-				<aligny>center</aligny>
-			</control>
-			<control type="edit" id="312">
-				<left>360</left>
-				<top>376</top>
-				<width>1200</width>
-				<height>96</height>
-				<font>L_Search</font>
-				<textcolor>lumen_text</textcolor>
-				<focusedcolor>lumen_focus_text</focusedcolor>
-				<aligny>center</aligny>
-				<textoffsetx>40</textoffsetx>
-				<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
-				<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
-				<ondown condition="Control.IsVisible(106)">106</ondown>
-				<ondown condition="Control.IsVisible(105)">105</ondown>
-				<ondown condition="Control.IsVisible(104)">104</ondown>
-				<ondown condition="Control.IsVisible(103)">103</ondown>
-				<ondown condition="Control.IsVisible(102)">102</ondown>
-				<ondown condition="Control.IsVisible(101)">101</ondown>
-				<ondown>100</ondown>
-			</control>
-			<control type="label" id="313">
-				<left>360</left>
-				<top>484</top>
-				<width>90</width>
-				<height>36</height>
-				<font>L_Meta</font>
-				<textcolor>lumen_text_dim</textcolor>
-				<selectedcolor>lumen_text_dim</selectedcolor>
-				<aligny>center</aligny>
-			</control>
-			<control type="label" id="314">
-				<left>460</left>
-				<top>484</top>
-				<width>1100</width>
-				<height>36</height>
-				<font>L_Meta</font>
-				<textcolor>lumen_text</textcolor>
-				<selectedcolor>lumen_text</selectedcolor>
-				<aligny>center</aligny>
-			</control>
-		</control>
+		<include condition="String.IsEmpty(Window(Home).Property(lumen.typing))">L_Dim</include>
+		<include condition="!String.IsEmpty(Window(Home).Property(lumen.typing))">L_SearchTyped</include>
+		<include condition="String.IsEmpty(Window(Home).Property(lumen.typing))">L_KeysTyped</include>
 		<control type="group">
 			<include>L_SheetIn</include>
 			<control type="image">
@@ -96,7 +43,8 @@
 					<align>center</align>
 					<aligny>center</aligny>
 					<textoffsetx>0</textoffsetx>
-					<onup>312</onup>
+					<onup condition="!String.IsEmpty(Window(Home).Property(lumen.typing)) + !String.IsEmpty(Window(Home).Property(lumen.recent.1))">330</onup>
+					<onup condition="String.IsEmpty(Window(Home).Property(lumen.typing))">312</onup>
 					<ondown>120</ondown>
 					<onleft>300</onleft>
 					<onright condition="Control.IsVisible(101)">101</onright>
@@ -149,7 +97,8 @@
 					<align>center</align>
 					<aligny>center</aligny>
 					<textoffsetx>0</textoffsetx>
-					<onup>312</onup>
+					<onup condition="!String.IsEmpty(Window(Home).Property(lumen.typing)) + !String.IsEmpty(Window(Home).Property(lumen.recent.1))">330</onup>
+					<onup condition="String.IsEmpty(Window(Home).Property(lumen.typing))">312</onup>
 					<ondown condition="Control.IsVisible(121)">121</ondown>
 					<ondown>120</ondown>
 					<onleft>100</onleft>
@@ -203,7 +152,8 @@
 					<align>center</align>
 					<aligny>center</aligny>
 					<textoffsetx>0</textoffsetx>
-					<onup>312</onup>
+					<onup condition="!String.IsEmpty(Window(Home).Property(lumen.typing)) + !String.IsEmpty(Window(Home).Property(lumen.recent.1))">330</onup>
+					<onup condition="String.IsEmpty(Window(Home).Property(lumen.typing))">312</onup>
 					<ondown condition="Control.IsVisible(122)">122</ondown>
 					<ondown condition="Control.IsVisible(121)">121</ondown>
 					<ondown>120</ondown>
@@ -258,7 +208,8 @@
 					<align>center</align>
 					<aligny>center</aligny>
 					<textoffsetx>0</textoffsetx>
-					<onup>312</onup>
+					<onup condition="!String.IsEmpty(Window(Home).Property(lumen.typing)) + !String.IsEmpty(Window(Home).Property(lumen.recent.1))">330</onup>
+					<onup condition="String.IsEmpty(Window(Home).Property(lumen.typing))">312</onup>
 					<ondown condition="Control.IsVisible(123)">123</ondown>
 					<ondown condition="Control.IsVisible(122)">122</ondown>
 					<ondown condition="Control.IsVisible(121)">121</ondown>
@@ -314,7 +265,8 @@
 					<align>center</align>
 					<aligny>center</aligny>
 					<textoffsetx>0</textoffsetx>
-					<onup>312</onup>
+					<onup condition="!String.IsEmpty(Window(Home).Property(lumen.typing)) + !String.IsEmpty(Window(Home).Property(lumen.recent.1))">330</onup>
+					<onup condition="String.IsEmpty(Window(Home).Property(lumen.typing))">312</onup>
 					<ondown condition="Control.IsVisible(124)">124</ondown>
 					<ondown condition="Control.IsVisible(123)">123</ondown>
 					<ondown condition="Control.IsVisible(122)">122</ondown>
@@ -371,7 +323,8 @@
 					<align>center</align>
 					<aligny>center</aligny>
 					<textoffsetx>0</textoffsetx>
-					<onup>312</onup>
+					<onup condition="!String.IsEmpty(Window(Home).Property(lumen.typing)) + !String.IsEmpty(Window(Home).Property(lumen.recent.1))">330</onup>
+					<onup condition="String.IsEmpty(Window(Home).Property(lumen.typing))">312</onup>
 					<ondown condition="Control.IsVisible(125)">125</ondown>
 					<ondown condition="Control.IsVisible(124)">124</ondown>
 					<ondown condition="Control.IsVisible(123)">123</ondown>
@@ -429,7 +382,8 @@
 					<align>center</align>
 					<aligny>center</aligny>
 					<textoffsetx>0</textoffsetx>
-					<onup>312</onup>
+					<onup condition="!String.IsEmpty(Window(Home).Property(lumen.typing)) + !String.IsEmpty(Window(Home).Property(lumen.recent.1))">330</onup>
+					<onup condition="String.IsEmpty(Window(Home).Property(lumen.typing))">312</onup>
 					<ondown condition="Control.IsVisible(126)">126</ondown>
 					<ondown condition="Control.IsVisible(125)">125</ondown>
 					<ondown condition="Control.IsVisible(124)">124</ondown>
@@ -488,7 +442,8 @@
 					<align>center</align>
 					<aligny>center</aligny>
 					<textoffsetx>0</textoffsetx>
-					<onup>312</onup>
+					<onup condition="!String.IsEmpty(Window(Home).Property(lumen.typing)) + !String.IsEmpty(Window(Home).Property(lumen.recent.1))">330</onup>
+					<onup condition="String.IsEmpty(Window(Home).Property(lumen.typing))">312</onup>
 					<ondown condition="Control.IsVisible(127)">127</ondown>
 					<ondown condition="Control.IsVisible(126)">126</ondown>
 					<ondown condition="Control.IsVisible(125)">125</ondown>
@@ -548,7 +503,8 @@
 					<align>center</align>
 					<aligny>center</aligny>
 					<textoffsetx>0</textoffsetx>
-					<onup>312</onup>
+					<onup condition="!String.IsEmpty(Window(Home).Property(lumen.typing)) + !String.IsEmpty(Window(Home).Property(lumen.recent.1))">330</onup>
+					<onup condition="String.IsEmpty(Window(Home).Property(lumen.typing))">312</onup>
 					<ondown condition="Control.IsVisible(128)">128</ondown>
 					<ondown condition="Control.IsVisible(127)">127</ondown>
 					<ondown condition="Control.IsVisible(126)">126</ondown>
@@ -609,7 +565,8 @@
 					<align>center</align>
 					<aligny>center</aligny>
 					<textoffsetx>0</textoffsetx>
-					<onup>312</onup>
+					<onup condition="!String.IsEmpty(Window(Home).Property(lumen.typing)) + !String.IsEmpty(Window(Home).Property(lumen.recent.1))">330</onup>
+					<onup condition="String.IsEmpty(Window(Home).Property(lumen.typing))">312</onup>
 					<ondown condition="Control.IsVisible(129)">129</ondown>
 					<ondown condition="Control.IsVisible(128)">128</ondown>
 					<ondown condition="Control.IsVisible(127)">127</ondown>
@@ -671,7 +628,8 @@
 					<align>center</align>
 					<aligny>center</aligny>
 					<textoffsetx>0</textoffsetx>
-					<onup>312</onup>
+					<onup condition="!String.IsEmpty(Window(Home).Property(lumen.typing)) + !String.IsEmpty(Window(Home).Property(lumen.recent.1))">330</onup>
+					<onup condition="String.IsEmpty(Window(Home).Property(lumen.typing))">312</onup>
 					<ondown condition="Control.IsVisible(130)">130</ondown>
 					<ondown condition="Control.IsVisible(129)">129</ondown>
 					<ondown condition="Control.IsVisible(128)">128</ondown>
@@ -734,7 +692,8 @@
 					<align>center</align>
 					<aligny>center</aligny>
 					<textoffsetx>0</textoffsetx>
-					<onup>312</onup>
+					<onup condition="!String.IsEmpty(Window(Home).Property(lumen.typing)) + !String.IsEmpty(Window(Home).Property(lumen.recent.1))">330</onup>
+					<onup condition="String.IsEmpty(Window(Home).Property(lumen.typing))">312</onup>
 					<ondown condition="Control.IsVisible(131)">131</ondown>
 					<ondown condition="Control.IsVisible(130)">130</ondown>
 					<ondown condition="Control.IsVisible(129)">129</ondown>
@@ -798,7 +757,8 @@
 					<align>center</align>
 					<aligny>center</aligny>
 					<textoffsetx>0</textoffsetx>
-					<onup>312</onup>
+					<onup condition="!String.IsEmpty(Window(Home).Property(lumen.typing)) + !String.IsEmpty(Window(Home).Property(lumen.recent.1))">330</onup>
+					<onup condition="String.IsEmpty(Window(Home).Property(lumen.typing))">312</onup>
 					<ondown condition="Control.IsVisible(132)">132</ondown>
 					<ondown condition="Control.IsVisible(131)">131</ondown>
 					<ondown condition="Control.IsVisible(130)">130</ondown>
@@ -3685,7 +3645,8 @@
 					<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 					<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
 					<label>$LOCALIZE[20177]</label>
-					<onup>312</onup>
+					<onup condition="!String.IsEmpty(Window(Home).Property(lumen.typing)) + !String.IsEmpty(Window(Home).Property(lumen.recent.1))">330</onup>
+					<onup condition="String.IsEmpty(Window(Home).Property(lumen.typing))">312</onup>
 					<ondown condition="Control.IsVisible(301)">301</ondown>
 					<onleft condition="Control.IsVisible(112)">112</onleft>
 					<onleft condition="Control.IsVisible(111)">111</onleft>

@@ -494,6 +494,7 @@ def components():
 	# At the bottom edge (the keyboard, a game's cards): from below, and down again
 	c.append(include('L_SheetIn', E('include', 'L_SheetIn_Anim', condition='!' + LITE)))
 	c.append(include('L_SheetIn_Anim', anim('WindowOpen', effect('fade', '0', '100', '160'), rise('0,72', 300), reversible='false'), out('0,48')))
+	c.append(keys_typed())
 	c.append(include('L_FieldIn', E('include', 'L_FieldIn_Anim', condition='!' + LITE)))  # what is typed, above the keyboard
 	c.append(include('L_FieldIn_Anim', anim('WindowOpen', effect('fade', '0', '100', '180'), rise('0,-28', 280), reversible='false'), out('0,-14')))
 	# A column at the right: the title, the list and what is under it settle one after the other; it goes the way it came
@@ -1243,6 +1244,9 @@ def dialog_busy():
 
 # --- DialogKeyboard.xml --------------------------------------------------------------------------------------------
 
+SEARCHING = '!String.IsEmpty(Window(Home).Property(lumen.typing))'  # the keyboard is there for Home's search field (lumen/actions.py prompt())
+
+
 def dialog_keyboard():
 	"""DialogKeyboard.xml: Kodi's on-screen keyboard (WINDOW_DIALOG_KEYBOARD). Kodi's ids
 	(xbmc/dialogs/GUIDialogKeyboardGeneric.cpp): 311 heading, 312 the text (an edit control), 100-179 the character
@@ -1251,7 +1255,8 @@ def dialog_keyboard():
 	three marked selected while on), 305 / 306 cursor left / right, 307 IP address, 308 clear, 309 the layout (Kodi
 	writes its name), 310 show / hide password (Kodi shows it for passwords only), 313 / 314 the Chinese input
 	helpers. Lumen: a bottom sheet with the text above it; up and down keep the column, falling back to a row's last
-	key when the row is shorter."""
+	key when the row is shorter. For Home's search field the text is in that field, with the recent searches where the text is else,
+	and the page isn't darkened."""
 	COLS, ROWS = 13, 4
 	KW, KH, PX, PY = 96, 80, 106, 90
 	side_w, gap = 260, 48
@@ -1268,6 +1273,7 @@ def dialog_keyboard():
 	        (308, 4, '$LOCALIZE[192]'), (310, 4, None)]
 	side_of_row = {0: 300, 1: 301, 2: 309, 3: 307, 4: 308}
 	visible = lambda i: 'Control.IsVisible(%d)' % i
+	above = [(330, SEARCHING + ' + !String.IsEmpty(Window(Home).Property(lumen.recent.1))'), (312, SEARCHING[1:])]
 
 	def in_row(r, c):  # the key at column c of row r, or the row's last one before it
 		return [(kid(r, cc), visible(kid(r, cc))) for cc in range(c, 0, -1)] + [kid(r, 0)]
@@ -1280,7 +1286,7 @@ def dialog_keyboard():
 	keys = [control('group', later(r)) for r in range(ROWS + 1)]
 	for r in range(ROWS):
 		for c in range(COLS):
-			up = in_row(r - 1, c) if r else [312]
+			up = in_row(r - 1, c) if r else above
 			down = in_row(r + 1, c) if r < ROWS - 1 else [fn_at[c]]
 			left = [kid(r, c - 1)] if c else [side_of_row[r]]
 			right = ([(kid(r, c + 1), visible(kid(r, c + 1)))] if c < COLS - 1 else []) + [side_of_row[r]]
@@ -1300,28 +1306,33 @@ def dialog_keyboard():
 			keys[ROWS].children.append(key(f, x, fy, w, KH, *moves, text='$LOCALIZE[20182]', font='L_Menu'))
 	side_buttons = []
 	for i, (b, r, text) in enumerate(side):
-		up = [side[i - 1][0]] if i else [312]
+		up = [side[i - 1][0]] if i else above
 		down = [(side[i + 1][0], visible(side[i + 1][0]))] if i < len(side) - 1 else []
 		left = last_in_row(r) if r < ROWS else [8]
 		right = [kid(r, 0)] if r < ROWS else [304]
 		side_buttons.append(button(b, SX, KY + i * 76, side_w, 64, text,
 		                           *nav('onup', *up), *(nav('ondown', *down) if down else []), *nav('onleft', *left),
 		                           *nav('onright', *right)))
+	return E('window', E('defaultcontrol', kid(1, 0), always='true'), E('include', 'L_DialogOpen'),
+	         E('controls', E('include', 'L_Dim', condition=SEARCHING[1:]), E('include', 'L_SearchTyped', condition=SEARCHING), E('include', 'L_KeysTyped', condition=SEARCHING[1:]),
+	           control('group', E('include', 'L_SheetIn'), image(0, sheet_top, SCREEN_W, SCREEN_H - sheet_top + 64, 'lumen/panel.png', 'lumen_panel', '32'),
+	                   *keys, control('group', later(2), *side_buttons))),
+	         type='dialog')
+
+
+def keys_typed(sheet_top=560):
+	"""L_KeysTyped: what is typed, over the keyboard; the search of Home has it in its own field (build_home.py L_SearchTyped)."""
 	field_w = 1200
 	fx = (SCREEN_W - field_w) // 2
-	return E('window', E('defaultcontrol', kid(1, 0), always='true'), E('include', 'L_DialogOpen'),
-	         E('controls', E('include', 'L_Dim'), control('group', E('include', 'L_FieldIn'),
+	return include('L_KeysTyped', control('group', E('include', 'L_FieldIn'),
 	           label(fx, sheet_top - 250, field_w, 50, 'L_Header', 'lumen_text', None, '311', 'center'),
 	           control('edit', *box(fx, sheet_top - 184, field_w, 96), E('font', 'L_Search'), E('textcolor', 'lumen_text'),
 	                   E('focusedcolor', 'lumen_focus_text'), E('aligny', 'center'), E('textoffsetx', 40),
 	                   E('texturefocus', 'lumen/pill.png', border='32', colordiffuse='lumen_focus'),
 	                   E('texturenofocus', 'lumen/pill.png', border='32', colordiffuse='lumen_button'),
-	                   *nav('ondown', *in_row(0, 6)), id='312'),
+	                   *nav('ondown', *[(c, 'Control.IsVisible(%d)' % c) for c in range(106, 100, -1)], 100), id='312'),
 	           label(fx, sheet_top - 76, 90, 36, 'L_Meta', 'lumen_text_dim', None, '313'),
-	           label(fx + 100, sheet_top - 76, field_w - 100, 36, 'L_Meta', 'lumen_text', None, '314')),
-	           control('group', E('include', 'L_SheetIn'), image(0, sheet_top, SCREEN_W, SCREEN_H - sheet_top + 64, 'lumen/panel.png', 'lumen_panel', '32'),
-	                   *keys, control('group', later(2), *side_buttons))),
-	         type='dialog')
+	           label(fx + 100, sheet_top - 76, field_w - 100, 36, 'L_Meta', 'lumen_text', None, '314')))
 
 
 # --- DialogNumeric.xml ---------------------------------------------------------------------------------------------

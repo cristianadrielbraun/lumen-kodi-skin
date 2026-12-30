@@ -106,10 +106,9 @@ def _tell(paths):
 		_home().setProperty('lumen.find.' + name, paths.get(name) or '')
 
 
-def show(query):
-	"""Before the search page comes."""
+def show(query, page):
+	"""Before the results come. page: the one that it is looked for from; search: after another search."""
 	home = _home()
-	page = home.getProperty('lumen.page')
 	if page != 'search':  # a search after another stays as it was
 		home.setProperty('lumen.find.first', 'music' if page == 'music' or home.getProperty('lumen.find.from') == 'music' else '')
 	if not music.on():

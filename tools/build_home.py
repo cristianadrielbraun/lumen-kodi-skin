@@ -110,6 +110,17 @@ MUSIC_FIRST = 'String.IsEqual(Window(Home).Property(lumen.find.first),music)'
 # lumen.found.movie, .tv: some or none, once TMDb has answered (lumen/pages.py)
 
 
+# The search page before anything is looked for, and while the keyboard is there (lumen/actions.py prompt()): what it is for, and what was looked for lately. Coming from
+# a tab it always begins like this. lumen.typing: 1 while the keyboard is there, done from when it has gone until the results are
+HAS = '!String.IsEmpty(Window(Home).Property(%s))'
+KEYBOARD = 'Window.IsVisible(virtualkeyboard)'
+BAR_KEPT = 'lumen.query.bar'  # the bar's picture as it was before the search page
+SEARCHED = '%s + %s' % (HAS % 'lumen.query', (HAS % 'lumen.typing')[1:])  # there are results
+RECENT, RECENTS = 8, 1330  # how many (lumen/actions.py RECENT), and their row's id; in the keyboard's window 1000 less
+HAS_RECENT = HAS % 'lumen.recent.1'
+START_TOP = 196
+
+
 def something(media):
 	"""The row of films, or of shows, is there while it is asked for and when it has some, and to say that there is nothing when nothing else was found either: with an empty row
 	above it the first with cards would be off the screen, as Kodi goes to the top of the page for that one."""
@@ -229,7 +240,9 @@ def hero_vars(ps):
 		cards.append((cond, of))
 	shows = lambda parts, cards: [(cond, ''.join('$INFO[Container%s.%s]' % ('(%s)' % of if of else '', part) for part in parts)) for cond, of in cards]
 	for name, parts in HERO:
-		out.append(variable('L_Hero_' + name, shows(parts, cards)))
+		# the bar keeps the picture it had while there is nothing found yet: it only opens, and what it opens with lies over each other, so a picture that fades there shows lines
+		stays = [('%s + ![%s]' % (PAGE % 'search', SEARCHED), '$INFO[Window(Home).Property(%s)]' % BAR_KEPT)] if name == 'bar' else []
+		out.append(variable('L_Hero_' + name, stays + shows(parts, cards)))
 	# a long plot scrolls once nobody presses a key (Includes_Lumen.xml L_PlotText), but not where the hero turns to another title
 	turning = ' | '.join('%s + %s' % (PAGE % p['page'], turns(p['rows'][0])) for p in ps if 'n' in p['rows'][0])
 	out.append(expression('L_HomeRest', '$EXP[L_Rest] + ![%s + [%s]]' % (MENU, turning)))
@@ -269,7 +282,7 @@ TAB_TIME, TAB_BY = 340, 60  # how long a layer is on its way in, and from how fa
 TAB_AWAY, TAB_AWAY_BY = 140, 44  # the same for the page that is left: at one speed, as it is gone before it could slow down
 HERO_IDS = {'movies': 890, 'tv': 891, 'surprise': 892, 'surprisetv': 895, 'search': 894, 'music': 896}  # the logo's id begins like this; the Library tab says no title there; movies: also where there is one hero
 PICKS_HERO = {'movie': 'surprise', 'tv': 'surprisetv'}
-HERO_AT = {**{page: PAGE % page for page in ORDER if page in HERO_IDS}, **{name: '%s + %s' % (PAGE % 'surprise', ON_PICKS[media]) for media, name in PICKS_HERO.items()}}  # when each is on the screen
+HERO_AT = {**{page: PAGE % page + (' + ' + SEARCHED if page == 'search' else '') for page in ORDER if page in HERO_IDS}, **{name: '%s + %s' % (PAGE % 'surprise', ON_PICKS[media]) for media, name in PICKS_HERO.items()}}  # when each is on the screen
 
 
 def tab_step(at, by, time, effect='slide', more='', at_rest='0,0', back=''):
@@ -578,7 +591,8 @@ def build():
 		for media, name in PICKS_HERO.items() if page == 'surprise' else ((None, page),):
 			if media:
 				w('\t\t\t<control type="group"><visible>%s</visible>%s' % (ON_PICKS[media], tabs_('Picks', media, TAB_IN)))
-			w('\t\t\t<control type="group">%s%s%s</control>' % (tabs_('Rolls', media, 0) if media else '', inc('L_BackHero'), hero_text(name + '_', [param('ids', str(HERO_IDS[name]))], ' condition="%s"' % escape(on))))
+			only = '<visible>%s</visible>%s' % (escape(SEARCHED), inc('L_TabFades')) if page == 'search' else ''
+			w('\t\t\t<control type="group">%s%s%s</control>' % (tabs_('Rolls', media, 0) if media else only, inc('L_BackHero'), hero_text(name + '_', [param('ids', str(HERO_IDS[name]))], ' condition="%s"' % escape(on))))
 			if media:
 				w('\t\t\t</control>')
 		w('\t\t</control>')
@@ -594,7 +608,7 @@ def build():
 		w('\t\t<!-- Page: %s -->' % p['page'])
 		w('\t\t<control type="group">')
 		w('\t\t\t' + layer(p['page'], 2))
-		w('\t\t\t<control type="group">')
+		w('\t\t\t<control type="group">' + ('<visible>%s</visible>%s' % (escape(SEARCHED), inc('L_TabFades')) if p['page'] == 'search' else ''))
 		w('\t\t\t\t<top>%d</top>' % ROWS_TOP)
 		tall = bare('L_TallPage') if 'n' in rows[0] else ''
 		if tall:
@@ -619,6 +633,7 @@ def build():
 		w('\t\t\t</control>')
 		w('\t\t</control>')
 
+	w('\t\t' + search_start())
 	w('\t\t' + with_music('L_MusicPage'))
 	w('\t\t<!-- Page: surprise -->')
 	w('\t\t<control type="group">')
@@ -849,6 +864,11 @@ def tab_highlight(bar=PLAIN):
 	return marks(bar, False) + marks(bar, True)
 
 
+def stands(page):
+	"""The highlight is at this page's tab: on the search page it stays, faded out, at the one that you came from."""
+	return '%s | [%s + String.IsEqual(Window(Home).Property(lumen.query.from),%s)]' % (PAGE % page, PAGE % 'search', page)
+
+
 def marks(bar, white):
 	r, TABS = 32, bar.tabs
 	aside = [PLAYING, GEAR] if bar is WITH_MUSIC else [GEAR]
@@ -858,7 +878,7 @@ def marks(bar, white):
 	ways = []  # (x, width, x, width, when): one after the other, or in place of each other
 	for i in range(1, len(TABS)):
 		(_, xa, wa, _, _, _), (_, xb, wb, _, _, _) = TABS[i - 1], TABS[i]
-		ways.append((xa, wa, xb, wb, ' | '.join(PAGE % t[4] for t in TABS[i:]) + off_tabs))
+		ways.append((xa, wa, xb, wb, ' | '.join(stands(t[4]) for t in TABS[i:]) + off_tabs))
 	if white:
 		last, gear, on = TABS[-1][1:3], (GEAR_X, 2 * r), ON % GEAR
 		if bar is WITH_MUSIC:
@@ -879,7 +899,7 @@ def marks(bar, white):
 		if wa != wb:
 			end = ('%.3f' % (wb * 100.0 / wa)).rstrip('0').rstrip('.')
 			zooms.append(anim('zoom', end + ',100', cond, ' center="%d,72"' % (x1 + r), '100,100'))
-	wide = ' | '.join(PAGE % t[4] for t in TABS if t[2] > 2 * r) + off_tabs
+	wide = ' | '.join(stands(t[4]) for t in TABS if t[2] > 2 * r) + off_tabs
 	middle = left + ''.join(zooms) + fade_step('![%s]' % wide, 100, 0, 1, GLIDE)
 	# position follows the page (set when a tab gets focus), not the focus itself, so leaving the
 	# tabs (down into the rows, or to search) fades the pill out in place instead of sliding it back
@@ -889,7 +909,7 @@ def marks(bar, white):
 	names = [t[4] for t in TABS]
 	shifts = ''
 	for page, on in HIDEABLE:  # on a tab left of a hidden one: that tab moved right
-		earlier = ' | '.join(PAGE % n for n in names[:names.index(page)])
+		earlier = ' | '.join(stands(n) for n in names[:names.index(page)])
 		if earlier:
 			shifts += tab_step('%s + [%s]%s' % (on[1:], earlier, on_tabs), '%d,0' % DL_GAP, GLIDE)
 	return ['\t\t\t<!-- Tab highlight: %s -->' % name,
@@ -928,10 +948,15 @@ def top_bar(moves, bar=PLAIN):
 	w('\t' + image(140, 54, 36, 36, 'icon_search.png', DARK))
 	w('</control>')
 	w('<control type="label"><left>190</left><top>40</top><width>%d</width><height>64</height><aligny>center</aligny>'
-	  '<font>L_Menu</font><textcolor>%s</textcolor><label>$VAR[L_SearchLabel]</label>%s</control>' % (sx - 176, DARK, fade_out(NOT_SEARCH, 120)))
+	  '<font>L_Menu</font><textcolor>%s</textcolor><label>$VAR[L_SearchLabel]</label><visible>!String.IsEqual(Window(Home).Property(lumen.typing),1)</visible>%s</control>' % (sx - 176, DARK, fade_out(NOT_SEARCH, 120)))
 	w('<control type="button" id="9001"><left>%d</left><top>40</top><width>64</width><height>64</height><label /><texturefocus /><texturenofocus />' % sx)
-	w('\t<onfocus condition="!String.IsEmpty(Window(Home).Property(lumen.query))">SetProperty(lumen.page,search,home)</onfocus>')
-	w('\t<onclick>$VAR[L_Run]action=prompt)</onclick>')
+	# from a tab: a new search, on a page of its own, and the keyboard opens. From below, or back to Home, the page is there already
+	keeps = 'SetProperty(%s,$ESCVAR[L_Hero_bar],home)' % BAR_KEPT
+	new = [keeps, 'SetProperty(lumen.query.from,$INFO[Window(Home).Property(lumen.page)],home)', *('ClearProperty(lumen.%s,home)' % name for name in ('query', 'query_raw', 'query.mine', *('find.' + f[0] for f in FINDS))),
+		'SetProperty(lumen.page,search,home)', '$VAR[L_Run]action=prompt&auto=1)']
+	for action in new:
+		w('\t<onfocus condition="!%s">%s</onfocus>' % (PAGE % 'search', escape(action)))
+	w('\t<onclick condition="%s">%s</onclick><onclick>$VAR[L_Run]action=prompt)</onclick>' % (escape(SEARCHED), escape(keeps)))
 	w('\t<onright condition="%s">9004</onright><onright condition="%s">9005</onright><onright condition="%s">9002</onright>'
 	  '<onback>9002</onback>%s' % (escape(LIB_ON), escape('%s + %s' % (LIB_ON[1:], SP_ON)),
 	  escape('%s + %s' % (LIB_ON[1:], SP_ON[1:])), into_search(bar)))  # right: first visible tab; back: to Movies
@@ -986,6 +1011,9 @@ def top_bar(moves, bar=PLAIN):
 			tv = 'String.IsEqual(Window(Home).Property(lumen.rnd.media),tv)'
 			w('\t<ondown condition="%s + %s">1722</ondown>' % (on, tv))
 			on += ' + !' + tv
+		if page == 'search':
+			w('\t<ondown condition="%s + %s">%d</ondown>' % (on, escape('![%s] + %s' % (SEARCHED, HAS_RECENT)), RECENTS))
+			on += ' + ' + escape(SEARCHED)
 		w('\t<ondown condition="%s">%d</ondown>' % (on, rows))
 	for id, on in library.INTO:
 		w('\t<ondown condition="%s">%d</ondown>' % (escape('%s + %s' % (PAGE % 'library', on)), id))
@@ -1001,7 +1029,7 @@ def bars(bar):
 	inc = lambda name: '<include condition="!%s">%s</include>' % (LITE, name)
 	moves = lambda name: inc(name) + inc(name + 'Back')  # to and from the settings, and from an info page
 	return '\n'.join(['<?xml version="1.0" encoding="UTF-8"?>', '<!-- GENERATED by tools/build_home.py: the bar at the top of Home -->', '<includes>', '\t<include name="L_HomeBarGlass">',
-		*lite_snap(top_bar_background(bar)), '\t</include>', '\t<include name="L_HomeTopBar">', *lite_snap(top_bar(moves, bar)), '\t</include>', '</includes>']) + '\n'
+		*lite_snap(top_bar_background(bar)), '\t</include>', '\t<include name="L_HomeTopBar">', *lite_snap(top_bar(moves, bar)), '\t</include>', *typed(bar), '</includes>']) + '\n'
 
 
 
@@ -1010,16 +1038,54 @@ def bars(bar):
 TURNED = 'String.IsEmpty(Window(Home).Property(lumen.query.turns))'
 
 
+def recents(id, *more, does):
+	"""What was looked for lately, as buttons in a row, and one to forget it all. does: what a press on number n does."""
+	from build_dialogs import pill_button, E
+	buttons = [pill_button(id + n, '$INFO[Window(Home).Property(lumen.recent.%d)]' % n, HAS % ('lumen.recent.%d' % n), *[E('onclick', c) for c in does(n)]) for n in range(1, RECENT + 1)]
+	buttons.append(pill_button(id + RECENT + 1, '$LOCALIZE[31374]', HAS_RECENT, *[E('onclick', c) for c in does('clear')]))
+	return ('<control type="group"><top>%d</top><visible>%s</visible><control type="label"><width>1920</width><height>40</height><align>center</align><aligny>center</aligny><font>L_Meta</font><textcolor>99FFFFFF</textcolor><label>$LOCALIZE[31373]</label></control>'
+	        '<control type="grouplist" id="%d"><left>40</left><top>56</top><width>1840</width><height>64</height><orientation>horizontal</orientation><align>center</align><itemgap>16</itemgap><usecontrolcoords>true</usecontrolcoords>'
+	        '<include content="L_Scroll"><param name="time" value="200" /></include><defaultcontrol always="true">%d</defaultcontrol>%s%s</control></control>' % (START_TOP + 156, HAS_RECENT, id, id + 1, ''.join(more), '\n'.join('\n'.join(b.lines()) for b in buttons)))
+
+
+def search_start():
+	"""The search page while it has no results to show."""
+	run = lambda n: ('SetFocus(9001)',) * (n != 'clear') + ('$VAR[L_Run]action=prompt&n=%s)' % n,)
+	line = lambda top, height, font, colour, text: '<control type="label"><top>%d</top><width>1920</width><height>%d</height><align>center</align><aligny>center</aligny><font>%s</font><textcolor>%s</textcolor><label>%s</label></control>' % (START_TOP + top, height, font, colour, text)
+	return ('<control type="group">%s<control type="group"><visible>![%s]</visible><include condition="!%s">L_TabFades</include>' % (layer('search', 1), escape(SEARCHED), LITE) +
+	        line(0, 60, 'L_PageTitle', 'FFFFFFFF', '$LOCALIZE[31371]') + line(66, 40, 'L_Meta', 'B3FFFFFF', '$LOCALIZE[31372]') +
+	        '<control type="group"><visible>!%s</visible>%s</control></control></control>' % (KEYBOARD, recents(RECENTS, '<onup>9001</onup><onback>9001</onback><ondown>noop</ondown>', does=run)))
+
+
+def typed(bar):
+	"""L_SearchTyped, for the keyboard's window (build_dialogs.py): what is typed, in the search field of the top bar, and the recent searches where the page has them. The text's
+	place is where it stands with the tabs that are hidden: Kodi cuts an edit control's text off at where it is without its animations."""
+	out = ['\t<include name="L_SearchTyped">']
+	for k, shown in hidden_count():
+		out.append('\t\t<include condition="%s">L_SearchTyped%d</include>' % (escape(shown), k))
+	pick = lambda n: ('SetProperty(lumen.recent.pick,%s,home)' % n, 'Dialog.Close(virtualkeyboard)')
+	out += ['\t\t' + recents(RECENTS - 1000, '<onup>noop</onup><ondown>105</ondown>', does=pick), '\t</include>']
+	for k, _ in hidden_count():
+		x, w = 190 + DL_GAP * k, bar.search - 176
+		out.append(('\t<include name="L_SearchTyped%d"><control type="edit" id="312"><left>%d</left><top>40</top><width>%d</width><height>64</height><aligny>center</aligny><font>L_Menu</font><textcolor>%s</textcolor><focusedcolor>%s</focusedcolor>'
+			'<textoffsetx>0</textoffsetx><texturefocus /><texturenofocus /></control><control type="label"><left>%d</left><top>40</top><width>%d</width><height>64</height><aligny>center</aligny><font>L_Menu</font><textcolor>80141418</textcolor><label>$LOCALIZE[%d]</label>'
+			'<visible>String.IsEmpty(Control.GetLabel(312).index(1))</visible></control></include>') % (k, x, w, DARK, DARK, x, w, 31346 if bar is WITH_MUSIC else 31802))
+	return out
+
+
+INTO_START = '<ondown condition="%s">%d</ondown>' % (escape('![%s] + %s' % (SEARCHED, HAS_RECENT)), RECENTS)
+
+
 def into_search(bar):
 	"""Down from the search field: after a new search (actions.prompt()) to the first row, else to the row you were on."""
 	new, out, before = '!String.IsEmpty(Window(Home).Property(lumen.query.new))', [], []
 	rows = next(p for p in pages(bar is WITH_MUSIC) if p['page'] == 'search')['rows']
 	for i, r in enumerate(rows):  # not Control.IsVisible(): a list is visible in a hidden group too
 		there = '[%s]' % shown_condition(rows, i)
-		out.append('<ondown condition="%s">SetFocus(%d)</ondown>' % (escape(' + '.join([new] + ['!' + b for b in before] + [there])), r['id']))
+		out.append('<ondown condition="%s">SetFocus(%d)</ondown>' % (escape(' + '.join([new, SEARCHED] + ['!' + b for b in before] + [there])), r['id']))
 		before.append(there)
 	some = ' | '.join(before)
-	return ''.join(out) + '<ondown condition="%s">ClearProperty(lumen.query.new,home)</ondown><ondown condition="%s">1300</ondown>' % (escape('%s + [%s]' % (new, some)), escape(new[1:]))
+	return ''.join(out) + '<ondown condition="%s">ClearProperty(lumen.query.new,home)</ondown><ondown condition="%s">1300</ondown>%s' % (escape('%s + [%s]' % (new, some)), escape('%s + %s' % (new[1:], SEARCHED)), INTO_START)
 
 
 def search_rows(p):

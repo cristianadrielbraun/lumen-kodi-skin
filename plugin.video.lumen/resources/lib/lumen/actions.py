@@ -18,6 +18,7 @@ from lumen.pages import PROFILE, fresh
 
 HISTORY_FILE = os.path.join(PROFILE, 'search_history.json')
 HISTORY_MAX = 15
+FIELD_OPENS = .3  # s that the search field takes to open (tools/build_home.py)
 
 
 def _history():
@@ -34,51 +35,87 @@ def _save_history(queries):
 		json.dump(queries[:HISTORY_MAX], f, ensure_ascii=False)
 
 
-def prompt():
-	"""The skin's search field: pick a recent search or type a new one, publish it as Home properties. Recent searches are kept
-	newest first, without duplicates (case-insensitive)."""
-	from lumen import find, findmusic, music
-	sound = music.on()
-	threading.Thread(target=find.names, name='lumen-names', daemon=True).start()  # while you type
-	if sound:
-		threading.Thread(target=findmusic.names, name='lumen-music-names', daemon=True).start()
-	home = xbmcgui.Window(10000)
-	dialog = xbmcgui.Dialog()
-	history = _history()
-	query = None
-	if history:
-		options = [t('New search…')] + history + [t('Clear search history')]
-		choice = dialog.select(t('Search'), options)
-		if choice < 0:
-			return
-		if choice == len(options) - 1:
-			if dialog.yesno(t('Search'), t('Clear all %d recent searches?') % len(history)):
-				_save_history([])
-			return
-		if choice > 0:
-			query = history[choice - 1]
-	if query is None:
-		query = dialog.input(t('Search movies, TV shows and music') if sound else t('Search movies and TV shows'), home.getProperty('lumen.query_raw'))
-	query = (query or '').strip()
-	if not query:
+RECENT = 8  # how many recent searches the skin shows (tools/build_home.py RECENT)
+_asking = threading.Lock()
+
+
+def _show_history(home, history):
+	for n in range(RECENT):
+		home.setProperty('lumen.recent.%d' % (n + 1), history[n] if n < len(history) else '')
+
+
+def prompt(params):
+	"""The skin's search field. auto: the focus has just come to it from a tab, so its page is empty, and the keyboard opens by itself; n: a recent search was
+	pressed (its number, or clear). What is typed shows in the field itself (skin: DialogKeyboard.xml, while Home property lumen.typing is there), with the recent
+	searches over the keys; one of those closes the keyboard and says so in lumen.recent.pick. Recent searches are kept newest first, without duplicates
+	(case-insensitive)."""
+	if not _asking.acquire(blocking=False):  # OK while the keyboard is on its way
 		return
-	_save_history([query] + [q for q in history if q.lower() != query.lower()])
-	other = query != home.getProperty('lumen.query_raw')
+	try:
+		_prompt(params)
+	finally:
+		_asking.release()
+
+
+def _prompt(params):
+	from lumen import find, findmusic, music
+	home, began, sound = xbmcgui.Window(10000), time.time(), music.on()
+	history, pick, query = _history(), params.get('n'), None
+	_show_history(home, history)
+	try:
+		if not pick:
+			threading.Thread(target=find.names, name='lumen-names', daemon=True).start()  # while you type
+			if sound:
+				threading.Thread(target=findmusic.names, name='lumen-music-names', daemon=True).start()
+			if params.get('auto') and not config.lite():  # the field opens first, and whoever has gone on meanwhile isn't stopped
+				xbmc.sleep(max(1, int(1000 * (FIELD_OPENS - time.time() + began))))
+			if params.get('auto') and not xbmc.getCondVisibility('Window.IsActive(home) + Control.HasFocus(9001)'):
+				return
+			home.clearProperty('lumen.recent.pick')
+			home.setProperty('lumen.typing', '1')
+			query = xbmcgui.Dialog().input(t('Search movies, TV shows and music') if sound else t('Search movies and TV shows'), home.getProperty('lumen.query_raw'))
+			pick = home.getProperty('lumen.recent.pick')
+		if pick == 'clear':
+			if xbmcgui.Dialog().yesno(t('Search'), t('Clear all %d recent searches?') % len(history)):
+				_save_history([])
+				_show_history(home, [])
+				if xbmc.getCondVisibility('ControlGroup(1330).HasFocus()'):  # they had the focus
+					xbmc.executebuiltin('SetFocus(9001)')
+			return
+		if pick:
+			query = history[int(pick) - 1] if int(pick) <= len(history) else ''
+		query = (query or '').strip()
+		if query:
+			home.setProperty('lumen.typing', 'done')  # the page is still empty, but the field says it
+			_search(home, query, history)
+	finally:
+		home.clearProperty('lumen.typing')
+
+
+def _search(home, query, history):
+	"""Publish what is looked for as Home properties."""
+	from lumen import find, findmusic
+	history = [query] + [q for q in history if q.lower() != query.lower()]
+	_save_history(history)
+	_show_history(home, history)
+	before = home.getProperty('lumen.query_raw')  # none: from a tab, as the skin empties it then
+	other = query != before
 	comes = home.getProperty('lumen.page') != 'search'
 	new = other or comes  # from another page the rows may be in the other order
+	home.setProperty('lumen.query_raw', query)
 	if new:
 		home.setProperty('lumen.query.turns', '1')  # the page goes to its top (build_home.py TURNED)
 	try:
 		home.setProperty('lumen.query.mine', '1' if find.look(query) else '')  # first: whether the row of what you have is there
-		findmusic.show(query)
+		findmusic.show(query, home.getProperty('lumen.query.from') if not before else 'search')
 		if other:  # else its rows aren't asked again
 			for media in ('movie', 'tv'):
 				home.clearProperty('lumen.found.' + media)
 		if new:
 			home.setProperty('lumen.query.new', '1')  # Down goes to the first row again (build_home.py into_search())
-		home.setProperty('lumen.query_raw', query)
 		home.setProperty('lumen.query', quote_plus(query))
 		home.setProperty('lumen.page', 'search')
+		home.clearProperty('lumen.typing')
 		if new:
 			xbmc.sleep(220 if comes else 100)  # some pictures of the page without the rows; from another one it waits 110 ms to come (build_home.py layer())
 	finally:
@@ -119,7 +156,7 @@ ACTIONS = {  # what one returns, if anything, is called afterwards: something it
 	'nav_push': lambda p: _m('nav').push(p),
 	'nav_snap': lambda p: _m('nav').snap(p),
 	'nav_back': lambda p: _m('nav').back(),
-	'prompt': lambda p: prompt(),
+	'prompt': prompt,
 	'warm': lambda p: _m('warm').card(p),  # the focus rests on a card (Timers.xml)
 	# a card's click / long press, and its menu (Custom_1156)
 	'card_state': lambda p: _m('cardmenu').state(p),

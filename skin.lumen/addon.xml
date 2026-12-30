@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.85.0" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.86.0" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
-		<import addon="plugin.video.lumen" version="0.65.0"/>
+		<import addon="plugin.video.lumen" version="0.66.0"/>
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false">
 		<res width="1920" height="1536" aspect="1920:1536" folder="xml" />
@@ -32,7 +32,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.85.0: In the Library's two views with tabs, Manage is a tab of its own now: the last one, with only its folder, there with or without the overview. It has no second line of buttons, and an orange dot says that there are files to identify. And with Show overview off, the Library's sections show their titles again: since 0.74.0 they came up empty.</news>
+		<news>0.86.0: Search has a page of its own: when you move to the search field, the page you came from makes way for your recent searches, and the keyboard opens by itself. What you type shows in the field at the top, not in a second one in the middle of the page. Up from the keys takes you to the recent searches. With results on the page, OK on the field changes the search; coming from a tab starts a new one.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>
