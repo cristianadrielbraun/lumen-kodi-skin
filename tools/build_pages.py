@@ -2589,6 +2589,23 @@ def once_key(id, name, action):
 	return key_window(id, E('onload', 'Action(%s)' % action, condition='!String.IsEqual(Window(Home).Property(lumen.held),%s)' % name))
 
 
+def home_back():
+	"""Custom_1184: Back on Home. While something plays Kodi goes to the player with it (GUIWindowHome.cpp), before the page hears of the key.
+	With music that isn't wanted, as the way to the player is in the top bar: from the rows it goes to the page's tab, as their onback says. In the Library tab, where that depends on much more, the
+	service presses the key again as if held for a second, which Kodi leaves to the page (longpress.py press_back()); only there, as it may be busy.
+	A video that goes on behind Home has nothing there: to it, as ever."""
+	on = lambda *ids: '[%s]' % ' | '.join('Control.HasFocus(%d)' % id for id in ids)
+	page = lambda name: 'String.IsEqual(Window(Home).Property(lumen.page),%s)' % name
+	once, music = '!String.IsEqual(Window(Home).Property(lumen.held),back)', 'Player.HasAudio + !Player.HasVideo'
+	does = lambda action, *when: E('onload', action, condition=' + '.join((once, music) + when))
+	bar = on(9001, 9002, 9003, 9004, 9005, 9007, 9010, 9011)
+	rows = ['!' + bar, '!$EXP[L_CurtainHolds]']
+	tabs = {'search': 9001, 'tv': 9003, 'surprise': 9005, 'music': 9007}
+	return key_window(1184, does('SetFocus(9002)', on(9001)), does('SetFocus(9007)', on(9011)), *(does('SetFocus(%d)' % tab, *rows, page(name)) for name, tab in tabs.items()),
+	                  does('SetFocus(9002)', *rows, *('!' + page(name) for name in (*tabs, 'library'))), does('SetProperty(lumen.back,1,home)', '!' + bar, page('library')), does('NotifyAll(plugin.video.lumen,home.back)', '!' + bar, page('library')),
+	                  E('onload', 'Action(Back)', condition='%s + ![%s]' % (once, music)))
+
+
 def card_menu_vars():
 	card = lambda media: 'String.IsEqual(Window(Home).Property(lumen.card.media),%s)' % media
 	show = '$INFO[Window(Home).Property(lumen.show.title)]'
@@ -2640,6 +2657,7 @@ if __name__ == '__main__':
 			('Custom_1159_LumenInfoKey.xml', lambda: card_key(1159, 'info', 'Info'), 'the Info key on a card'),
 			('Custom_1160_LumenHeldOK.xml', lambda: card_key(1160, '1', 'ContextMenu', held_before()), 'a long OK press on a card'),
 			('Custom_1161_LumenBack.xml', lambda: once_key(1161, 'back', 'Back'), "Back, on the box: once, however long it is held"),
+			('Custom_1184_LumenHomeBack.xml', home_back, 'Back on Home, which music that plays has no part in'),
 			('Custom_1173_LumenOKCard.xml', card_down, 'OK goes down on a card, on the box'),
 			('Custom_1176_LumenOKAsked.xml', card_asked, 'the card is up again: what was the press'),
 			('Custom_1177_LumenOKWaits.xml', card_waits, 'until OK is let go or long'),

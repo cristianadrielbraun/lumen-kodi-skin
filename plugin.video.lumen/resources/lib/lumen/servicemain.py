@@ -699,6 +699,9 @@ class Service(xbmc.Monitor):
 			self.screen.told(method, data)
 		elif sender == 'plugin.video.lumen' and method.partition('.')[2].startswith('np.'):
 			self.screen.tell(method.partition('.np.')[2])
+		elif sender == 'plugin.video.lumen' and method.endswith('.home.back'):  # Kodi's Home keeps a Back to itself while music plays, but not one held for a second (Custom_1184)
+			from lumen import longpress
+			longpress.press_back()
 		elif sender == 'plugin.video.lumen' and method.endswith('dl_watch'):
 			self.watch_downloads()
 			if xbmc.getCondVisibility('Control.HasFocus(9004)'):  # Home's Library tab: the Overview lists no titles, whose posters it has

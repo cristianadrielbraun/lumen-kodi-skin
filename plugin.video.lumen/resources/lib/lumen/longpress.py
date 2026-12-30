@@ -24,6 +24,9 @@ So Lumen keeps a keymap in the profile (with Kodi's menu as the setting only wha
 - So does Back on all of Lumen's pages and menus: holding it no longer goes Home, as it does in the rest of Kodi. Not in dialogs
   that can open over a video: a Back held a little too long would reach the video next, and stop it.
 
+Back on Home (HOME_BACK) goes by way of a window of the skin's too, whatever the setting says: Kodi would go to the player with it while music plays.
+Then the service sends it again as a key held for a second (press_back()), which Kodi leaves to the page.
+
 A key that worked as it went down is still down when its menu has closed, and held on for a quarter of a second it would count as a
 long press on what is then in front: a card's menu would open again, or the video that Back on Home returns to would stop. So long
 presses there (LONG_OK, LONG_STOP) do nothing in the first second after a dialog or Home has gone (tools/build_foundation.py
@@ -36,9 +39,11 @@ nothing about OK there. OK works at once on those anyway.
 Like backstop.py, the file is written or removed to match the setting: sync() runs when the setting changes
 (action=longpress) and from the service's loop, and removes it when another skin is in use.
 """
+import json
 import os
 
 import xbmc
+import xbmcgui
 import xbmcvfs
 
 from lumen import config, paths
@@ -55,7 +60,8 @@ PAGES = ('window1150', 'window1154', 'window1157', 'skinsettings')
 OTHERS = ('window1101', 'settings', 'systemsettings', 'servicesettings', 'playersettings', 'mediasettings', 'interfacesettings', 'pvrsettings',
           'gamesettings', 'addonsettings', 'addoninformation', 'selectdialog', 'yesnodialog', 'okdialog', 'sliderdialog',
           'textviewer', 'shutdownmenu', 'videoosd', 'musicosd', 'fullscreeninfo', 'osdvideosettings', 'osdaudiosettings', 'osdsubtitlesettings')
-OK_CARD = 'ActivateWindow(1173)'
+OK_CARD, HOME_BACK = 'ActivateWindow(1173)', 'ActivateWindow(1184)'
+AGAIN = 'f15'  # Back again, from the service: a name that no key has, as with Back's own it would come by HOME_BACK once more
 OK, BACK, MENU, INFO_KEYS = ('return', 'enter'), ('browser_back', 'escape'), ('menu', 'c'), ('i', 'info')  # as keyboard.xml names them
 VIDEO = ('fullscreenvideo', 'visualisation')
 PLAYER = 'visualisation'  # the screen of the music that plays
@@ -83,18 +89,20 @@ def _press(keys, action):
 def keymap(setting, watched, cards=False):
 	"""The keymap for a value of the setting (off: OK does nothing more when it is held, and works at once on the cards too).
 	watched: on the box; cards: what a press on a card was can be asked (heldkeys.py lumen.keys)."""
-	player = _player(watched)
+	player, at_home = _player(watched), not config.skin_before(0, 71)  # it has the window for that
+	home_back = _press(BACK + ('backspace',), HOME_BACK) + _press((AGAIN,), 'Back') + _held((AGAIN,), 'Back')
 	videos = _section(VIDEOS, keyboard=_press(INFO_KEYS, INFO), remote=_press(('info',), INFO))
 	if setting == 'kodi':
-		return HEAD + '<keymap>\n%s</keymap>\n' % (videos + player)
+		return HEAD + '<keymap>\n%s</keymap>\n' % (videos + player + (_section('home', keyboard=home_back, remote=_press(('back',), HOME_BACK)) if at_home else ''))
 
 	def once(keys, action):
 		return _held(keys) + (_press(keys, action) if watched else [])
 	ok, back = once(OK, OK_ONCE), once(BACK, BACK_ONCE)
-	keys = (ok if setting == 'off' else _held(OK) + _press(OK, OK_CARD) if cards else _held(OK, LONG_OK)) + back + _held(MENU) + _press(MENU, CARD_MENU) + _press(INFO_KEYS, INFO)
+	keys = (ok if setting == 'off' else _held(OK) + _press(OK, OK_CARD) if cards else _held(OK, LONG_OK)) + _held(MENU) + _press(MENU, CARD_MENU) + _press(INFO_KEYS, INFO)
+	home = lambda w: at_home and w == 'home'
 	remote = _press(('menu', 'title'), CARD_MENU) + _press(('info',), INFO)
 	return HEAD + '<keymap>\n%s</keymap>\n' % ''.join(
-		[videos, player] + [_section(w, keyboard=keys, remote=remote) for w in CARDS] +
+		[videos, player] + [_section(w, keyboard=keys + (_held(BACK) + home_back if home(w) else back), remote=remote + (_press(('back',), HOME_BACK) if home(w) else [])) for w in CARDS] +
 		[_section(w, keyboard=lines) for windows, lines in (
 			(WAITS, _held(OK) + _press(OK, 'noop')), (MENUS, ok + back), (PAGES, ok + back + _held(MENU)), (OTHERS, ok), (VIDEO, _held(BACK, LONG_STOP))) for w in windows if w != PLAYER or not player])
 
@@ -107,6 +115,15 @@ def _player(watched):
 	return _section(PLAYER,
 		keyboard=_held(('left', 'right')) + arrows + _held(OK, LONG_OK) + _press(OK, 'Select') + _held(BACK, LONG_STOP) + _press(BACK + ('backspace',), 'Back') + _held(MENU) + _press(MENU, CARD_MENU) + _press(INFO_KEYS, 'noop'),
 		remote=arrows + _press(('select',), 'Select') + _press(('back',), 'Back') + _press(('menu', 'title'), CARD_MENU) + _press(('info',), 'noop'))
+
+
+def press_back():
+	"""Back on Home, held for so long that Kodi doesn't go to the player with it. Once for each press (Home property lumen.back): after an update the service from before it may hear of it too."""
+	home = xbmcgui.Window(10000)
+	if not home.getProperty('lumen.back'):
+		return
+	home.clearProperty('lumen.back')
+	xbmc.executeJSONRPC(json.dumps({'jsonrpc': '2.0', 'id': 1, 'method': 'Input.ButtonEvent', 'params': {'button': AGAIN, 'keymap': 'KB', 'holdtime': 1500}}))
 
 
 def old_keymap():

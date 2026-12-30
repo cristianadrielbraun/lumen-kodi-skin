@@ -1,3 +1,4 @@
+0.71.0: Pressing Back on the main page while music plays no longer opens the player. It goes up to the tabs, as it does when nothing plays. To open the player, use the small pill next to the tabs. If a video is still playing behind the main page, Back returns to it as before.
 0.70.5: The Now Playing screen has a Stop button for songs too, not only for radio stations. It ends the music and takes you back to where you were.
 0.70.4: Pressing OK on a song, or a radio station, moves its row down and all the way back up in one go. It used to stop halfway for a second, with the song already playing.
 0.70.3: A list of choices, such as Corners in the settings, no longer shows the light on another row for a moment as it opens. 0.70.2 fixed only part of it: on slower devices the light could still flash on a row on the way to your current choice.
