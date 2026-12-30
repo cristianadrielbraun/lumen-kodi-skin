@@ -794,6 +794,7 @@ ES = {
 	'Not synced': 'Sin sincronizar',
 	'Subtitles > Preferred language: %s': 'Subtítulos > Idioma preferido: %s',
 	'Show if files have subtitles in (up to %d)': 'Mostrar si los archivos tienen subtítulos en (hasta %d)',
+	'See all': 'Ver todo',
 	'See all %d': 'Ver todo (%d)',
 	'Subtitles in this file (%d)': 'Subtítulos (%d)',
 	'Audio in this file (%d)': 'Audio (%d)',

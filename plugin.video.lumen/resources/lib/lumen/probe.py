@@ -629,8 +629,8 @@ def audio_panel(res, langs):
 
 
 def _tracks_of(res, kind):
-	"""A check's subtitle ('s') or audio ('a') tracks; none for an older check, which didn't keep them."""
-	return _kept(res.get('subs') or ()) if kind == 's' else (_audio_tracks(res) or [] if res.get('aud') is not None else [])
+	"""A check's subtitle ('s') or audio ('a') tracks; an older check kept no subtitles, and of the audio perhaps the languages."""
+	return _kept(res.get('subs') or ()) if kind == 's' else _audio_tracks(res) or []
 
 
 def every(res, kind, langs):
@@ -644,23 +644,6 @@ def every(res, kind, langs):
 		if name not in names:
 			names.append(name)
 	return names
-
-
-def untold(res, kind, langs):
-	"""How many tracks every() names, when the source list's panel (panel, audio_panel) doesn't say them all; else 0."""
-	names, tracks = every(res, kind, langs), _tracks_of(res, kind)
-	mine = [track for track in tracks if any(in_language(track, lg) for lg in langs)]
-	if kind == 's':
-		if not langs:
-			told = 4
-		else:
-			looks = [look(res['subs'], lg) for lg in langs]
-			found = sum(got['state'] == 'yes' for got in looks)
-			several = found and any(got['state'] != 'yes' for got in looks) or not found and any(got['state'] == 'forced' for got in looks)
-			told = sum(len(got['kinds']) or got['state'] == 'forced' for got in looks) + min(len({_label(track) for track in tracks if track not in mine}), 4 if several else 6)
-	else:
-		told = 4 if not langs else min(len({_audio_label(track) for track in mine if not COMMENTARY.search(track['name'] or '')}), 3)
-	return len(names) if len(names) > told else 0
 
 
 def audio_codes(audio):

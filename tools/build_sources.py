@@ -20,7 +20,7 @@ The window's properties, set by sourcelist.py:
   while Play tries sources: src.start (set), src.start.head / src / note / count
 A row's: tile_q, tile_sub, hdr, kind, sound, size, codec, need (the Mbps), found, group, status, on (whose status it is), what, line, fname, section; the pills (build_srcpills.py), or un,
 what is said in their place; marks (the narrow list's two icons); cached, off (not cached); the panel's lower part: in_one (nothing to look inside: in_head, in_text) or in_two, with
-s_off | s_reading | s_done for the subtitles (s_head, s_text, s_all: See all 14, when they don't say it all) and a_ the same for the audio. What decides whether something shows is a property that is there or not: comparing one with
+s_off | s_reading | s_done for the subtitles (s_head, s_text, s_all: See all 14, when there are any) and a_ the same for the audio. What decides whether something shows is a property that is there or not: comparing one with
 a text is slow, and Kodi asks on every frame. Each look gets only what it shows (sourcelist.py LOOKS).
 It is over the curtain (Includes_LumenCurtain.xml), which has the picture and says what is being opened. Its parts come from the right, one after the other, and leave to the left when a
 source is opened, to the right on Back (L_SrcComes, L_SrcGoes).
@@ -250,7 +250,7 @@ def panel():
 			label(40, y + 42, 560, 50, 'L_Small', p(k + '_head'), '73FFFFFF', has(k + '_off'), aligny='top'))
 
 	def whole(id, k, y, h, *ways):
-		"""Behind a section that says less than there is (See all 14): what can be gone to, with the ring of the rows. OK opens the whole list."""
+		"""Behind a section with something in it (See all 14): what can be gone to, with the ring of the rows. OK opens the whole list."""
 		shows = '<animation effect="fade" time="140" condition="%s">VisibleChange</animation>' % NOT_LITE
 		return (group(shows, image(0, 0, 596, h, 'lumen/card22.png', '14FFFFFF', border=22), image(-7, -7, 610, h + 14, 'lumen/ring_landscape_row.png', border=32), x=22, y=y, when='Control.HasFocus(%d)' % id) +
 			'<control type="button" id="%d">%s<texturefocus /><texturenofocus /><label>%s</label><font>L_Small</font><textcolor>00FFFFFF</textcolor><focusedcolor>00FFFFFF</focusedcolor>%s%s%s%s</control>' % (

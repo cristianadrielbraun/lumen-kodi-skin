@@ -751,8 +751,8 @@ class SourceList(xbmcgui.WindowXMLDialog):
 					pills = range(1, len(langs) + 1)
 					props.update({p + '_done': '1', p + '_head': got[p + '_head'], p + '_text': wrap.lines(got[p + '_text'], *PANEL, most=2)})
 					if self.style == 'list':
-						count = probe.untold(res, p, langs)
-						props[p + '_all'] = t('See all %d') % count if count else ''
+						count = len(probe.every(res, p, langs))
+						props[p + '_all'] = t('See all %d') % count if count > 1 else t('See all') if count else ''
 					props.update(lane(p, [got.get(state % i, '') for i in pills], [got.get(code % i, '') for i in pills], *self.lanes[p]))
 		return props
 
