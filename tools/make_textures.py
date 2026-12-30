@@ -723,6 +723,7 @@ def icons():
 		save(sym_key(kind), 'kb_%s.png' % kind)
 	# the Home gear (64): white, a little dim; focused, dark on the focus colour (lumen_focus)
 	save(icon('gear', 128, (255, 255, 255, 170), box=90), 'gear_nf.png')
+	save(icon('gear', 128, (20, 20, 24, 255), box=90), 'gear_ink.png')  # on the tabs' light, as that arrives
 	save(on_disc('gear', 128, (221, 221, 226, 255), (20, 20, 24, 255), 90), 'gear_fo.png')
 
 # Kodi's Default*.png: the icon Kodi gives an item without art (the names are Kodi's: xbmc/ in its source, and its

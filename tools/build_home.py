@@ -655,6 +655,42 @@ def gives_way(condition, time=220):
 	return tab_step(condition, '0', time, 'fade', at_rest='100')
 
 
+PLAYS = 'Player.HasAudio'
+GEAR, GEAR_X = 9010, 1816
+PLAYING, PLAYING_X, PLAYING_W = 9011, 1368, 276  # what plays, beside the tabs with Music (build_music.py pill)
+ON = 'Control.HasFocus(%d)'
+GLIDE = 220  # ms from tab to tab
+DOWN = 'lumen.light.down.%d'  # Home's property: the focus left that one of the two downwards, so its light goes out where it is
+
+
+def went_down(id):
+	return '!String.IsEmpty(Window(Home).Property(%s))' % (DOWN % id)
+
+
+def leaves_down(id):
+	"""For the button: Down says so, before the focus goes; the next visit, or Left and Right, take it back."""
+	clear = 'ClearProperty(%s,home)' % (DOWN % id)
+	return '<onfocus>%s</onfocus><onleft>%s</onleft><onright>%s</onright><ondown>SetProperty(%s,1,home)</ondown>' % (clear, clear, clear, DOWN % id)
+
+
+def fade_step(condition, start, end, time, delay=0):
+	return '<animation effect="fade" start="%d" end="%d"%s time="%d" tween="cubic" easing="out" reversible="false" condition="%s">Conditional</animation>' % (
+		start, end, ' delay="%d"' % delay if delay else '', time, escape(condition))
+
+
+def hands_over(id):
+	"""The light that glides, at the settings icon or at what plays: from when it has arrived these have one of their own (rests), as they move
+	with other things than the tabs. If the focus goes down it doesn't come back into sight on its way to the tabs."""
+	on = ON % id
+	return fade_step(on, 100, 0, 1, GLIDE) + fade_step('!%s + %s' % (on, went_down(id)), 0, 100, 1, GLIDE)
+
+
+def rests(id):
+	"""That light of their own: there as the other has arrived, gone as it sets off again. Down: it fades where it is."""
+	on = ON % id
+	return fade_step(on, 0, 100, 1, GLIDE) + fade_step('!%s + !%s' % (on, went_down(id)), 100, 0, 1) + fade_step('!%s + %s' % (on, went_down(id)), 100, 0, GLIDE)
+
+
 def image(left, top, width, height, texture, color='FFFFFFFF', extra='', border=None):
 	b = ' border="%d"' % border if border else ''
 	return ('<control type="image"><left>%d</left><top>%d</top><width>%d</width><height>%d</height>'
@@ -687,10 +723,11 @@ def lite_snap(lines):
 
 	def both(m):
 		before, time, after, cond = m.groups()
-		if int(time) <= INSTANT:  # already instant
+		late = re.compile(r' ?delay="\d+"')
+		if int(time) <= INSTANT and not late.search(before + after):  # already instant
 			return m.group(0)
 		regular = '<animation %stime="%s"%scondition="[%s] + !%s">Conditional</animation>' % (before, time, after, cond, LITE)
-		lite = '<animation %stime="%d"%scondition="[%s] + %s">Conditional</animation>' % (before, INSTANT, after, cond, LITE)
+		lite = '<animation %stime="%d"%scondition="[%s] + %s">Conditional</animation>' % (late.sub('', before), INSTANT, late.sub('', after), cond, LITE)
 		return regular + lite
 	return [anim.sub(both, line) for line in lines]
 
@@ -767,50 +804,61 @@ def tab_highlight(bar=PLAIN):
 	Drawn at the first tab, then chained: step i moves it from tab i-1 to tab i and stays applied for every tab
 	from i on, so going to a neighbouring tab runs exactly one step (two zooms running at once, one reversing,
 	multiply and throw the middle bar off). Kodi applies the last listed animation first, so the steps are
-	listed last-to-first."""
+	listed last-to-first.
+	The white one also goes on to the settings icon, past the clock, and back, and with Music to what plays on its way there. Those have the
+	focus only with the last tab's page, so it goes from that tab, whatever the page."""
+	return marks(bar, False) + marks(bar, True)
+
+
+def marks(bar, white):
 	r, TABS = 32, bar.tabs
-	anim = lambda effect, to, cond, more='', rest='0,0': tab_step(cond, to, 220, effect, more, rest)
-	steps = []
+	aside = [PLAYING, GEAR] if bar is WITH_MUSIC else [GEAR]
+	off_tabs = ''.join(' | ' + ON % id for id in aside) if white else ''
+	on_tabs = ''.join(' + !' + ON % id for id in aside) if white else ''
+	anim = lambda effect, to, cond, more='', rest='0,0': tab_step(cond, to, GLIDE, effect, more, rest)
+	ways = []  # (x, width, x, width, when): one after the other, or in place of each other
 	for i in range(1, len(TABS)):
 		(_, xa, wa, _, _, _), (_, xb, wb, _, _, _) = TABS[i - 1], TABS[i]
-		cond = ' | '.join(PAGE % t[4] for t in TABS[i:])
-		steps.append((anim('slide', '%d,0' % (xb - xa), cond), anim('slide', '%d,0' % ((xb + wb) - (xa + wa)), cond)))
-	left, right = (''.join(st[j] for st in reversed(steps)) for j in range(2))
+		ways.append((xa, wa, xb, wb, ' | '.join(PAGE % t[4] for t in TABS[i:]) + off_tabs))
+	if white:
+		last, gear, on = TABS[-1][1:3], (GEAR_X, 2 * r), ON % GEAR
+		if bar is WITH_MUSIC:
+			playing = PLAYING_X, PLAYING_W
+			ways += [(*last, *playing, '%s | [%s + %s]' % (ON % PLAYING, on, PLAYS)), (*playing, *gear, '%s + %s' % (on, PLAYS)), (*last, *gear, '%s + !%s' % (on, PLAYS))]
+		else:
+			ways.append((*last, *gear, on))
+	left = ''.join(anim('slide', '%d,0' % (xb - xa), cond) for xa, wa, xb, wb, cond in reversed(ways))
+	right = ''.join(anim('slide', '%d,0' % ((xb + wb) - (xa + wa)), cond) for xa, wa, xb, wb, cond in reversed(ways))
 	(_, x1, w1, _, _, _) = TABS[0]
 	# Middle bar: a 1 px sliver at the left cap's inner edge while on an icon tab (2r wide: the caps alone make the
 	# circle), that slides with the left cap and stretches horizontally to fill the text tabs: zoomed about its own
 	# left edge, then slid (slides listed before zooms), so it moves as one piece with the caps
 	zooms = []
-	for i in range(1, len(TABS)):
-		wa, wb = (max(1, TABS[k][2] - 2 * r) for k in (i - 1, i))
+	for _, wa, _, wb, cond in ways:
+		wa, wb = (max(1, w - 2 * r) for w in (wa, wb))
 		if wa != wb:
-			cond = ' | '.join(PAGE % t[4] for t in TABS[i:])
 			end = ('%.3f' % (wb * 100.0 / wa)).rstrip('0').rstrip('.')
 			zooms.append(anim('zoom', end + ',100', cond, ' center="%d,72"' % (x1 + r), '100,100'))
-	middle = ''.join(st[0] for st in steps) + ''.join(zooms)
-	out = []
-	for name, hidden, color in (
-		# position follows the page (set when a tab gets focus), not the focus itself, so leaving the
-		# tabs (down into the rows, or to search) fades the pill out in place instead of sliding it back
-		('focused', '!ControlGroup(9000).HasFocus()', 'lumen_focus'),
+	middle = left + ''.join(zooms)
+	# position follows the page (set when a tab gets focus), not the focus itself, so leaving the
+	# tabs (down into the rows, or to search) fades the pill out in place instead of sliding it back
+	name, hidden, color = ('focused', ' + '.join(['!ControlGroup(9000).HasFocus()', *('!' + ON % id for id in aside)]), 'lumen_focus') if white else (
 		# on the settings icon the bar has none: the light has gone there
-		('current page', 'ControlGroup(9000).HasFocus() | %s | Control.HasFocus(9010) | String.IsEqual(Window(Home).Property(lumen.page),search)' % SEARCH, 'FF4A4A52'),
-	):
-		out.append('\t\t\t<!-- Tab highlight: %s -->' % name)
-		out.append('\t\t\t<control type="group">%s' % gives_way(hidden))
-		names = [t[4] for t in TABS]
-		shifts = ''
-		for name, on in HIDEABLE:  # on a tab left of a hidden one: that tab moved right
-			earlier = ' | '.join(PAGE % n for n in names[:names.index(name)])
-			if earlier:
-				shifts += tab_step('%s + [%s]' % (on[1:], earlier), '%d,0' % DL_GAP, 220)
-		out.append('\t\t\t<control type="group">' + shifts)
-		out.append('\t\t\t\t' + image(x1, 40, r, 64, 'pill_l.png', color, left))
-		out.append('\t\t\t\t' + image(x1 + r, 40, 1, 64, 'white.png', color, middle))
-		out.append('\t\t\t\t' + image(x1 + w1 - r, 40, r, 64, 'pill_r.png', color, right))
-		out.append('\t\t\t</control>')
-		out.append('\t\t\t</control>')
-	return out
+		'current page', 'ControlGroup(9000).HasFocus() | %s | Control.HasFocus(9010) | String.IsEqual(Window(Home).Property(lumen.page),search)' % SEARCH, 'FF4A4A52')
+	names = [t[4] for t in TABS]
+	shifts = ''
+	for page, on in HIDEABLE:  # on a tab left of a hidden one: that tab moved right
+		earlier = ' | '.join(PAGE % n for n in names[:names.index(page)])
+		if earlier:
+			shifts += tab_step('%s + [%s]%s' % (on[1:], earlier, on_tabs), '%d,0' % DL_GAP, GLIDE)
+	return ['\t\t\t<!-- Tab highlight: %s -->' % name,
+		'\t\t\t<control type="group">%s' % gives_way(hidden),
+		'\t\t\t<control type="group">' + (''.join(hands_over(id) for id in aside) if white else '') + shifts,
+		'\t\t\t\t' + image(x1, 40, r, 64, 'pill_l.png', color, left),
+		'\t\t\t\t' + image(x1 + r, 40, 1, 64, 'white.png', color, middle),
+		'\t\t\t\t' + image(x1 + w1 - r, 40, r, 64, 'pill_r.png', color, right),
+		'\t\t\t</control>',
+		'\t\t\t</control>']
 
 
 def top_bar(moves, bar=PLAIN):
@@ -818,6 +866,8 @@ def top_bar(moves, bar=PLAIN):
 	out = ['\t\t<!-- Top bar: search field that expands left, tabs, clock + settings -->',
 	       '\t\t<control type="group" id="8999">']
 	w = lambda line: out.append('\t\t\t' + line)
+	if bar is WITH_MUSIC:
+		w('<include>L_MusicPillUnder</include>')  # the light goes over it
 	w('<control type="group">' + moves('L_HomeBar'))
 	w('<control type="group">%s<!-- search: moves right with the bar while tabs are hidden -->' % shift_right('search'))
 	# collapsed search icon (+ faint pill while results are shown)
@@ -883,9 +933,12 @@ def top_bar(moves, bar=PLAIN):
 	w('<control type="label">' + moves('L_HomeClock') + '<left>1430</left><top>40</top><width>350</width><height>64</height><align>right</align><aligny>center</aligny>'
 	  '<font>L_Clock</font><textcolor>B3FFFFFF</textcolor><label>$INFO[System.Time]</label>'
 	  '<visible>!Skin.HasSetting(lumen_no_clock)</visible></control>')  # Lumen settings > Appearance > Show clock
-	w('<control type="button" id="9010">' + moves('L_HomeGear') + '<left>1816</left><top>40</top><width>64</width><height>64</height><label />'
-	  '<texturefocus>lumen/gear_fo.png</texturefocus><texturenofocus>lumen/gear_nf.png</texturenofocus>'
-	  '<onclick>ActivateWindow(1103)</onclick>%s<onleft>%d</onleft>' % ('<onleft condition="%s">9011</onleft>' % PLAYS if bar is WITH_MUSIC else '', TABS[-1][0]))
+	# the gear: white, dark as the light comes, then with a light of its own. Its pictures are one line (build_info_moves.py leaves it out)
+	at = GEAR_X, 40, 64, 64
+	on = ON % GEAR
+	w('<control type="group">' + moves('L_HomeGear') + image(*at, 'gear_nf.png', extra=gives_way(on)) + image(*at, 'gear_ink.png', extra=gives_way('!' + on)) + image(*at, 'gear_fo.png', extra=rests(GEAR)) + '</control>')
+	w('<control type="button" id="9010"><left>1816</left><top>40</top><width>64</width><height>64</height><label /><texturefocus /><texturenofocus />'
+	  '<onclick>ActivateWindow(1103)</onclick>%s%s<onleft>%d</onleft>' % (leaves_down(GEAR), '<onleft condition="%s">9011</onleft>' % PLAYS if bar is WITH_MUSIC else '', TABS[-1][0]))
 	for page, rows in (('movies', 1100), ('tv', 1200), ('surprise', 1721), ('search', 1300), *([('music', MUSIC_ROWS)] if bar is WITH_MUSIC else [])):
 		on = 'String.IsEqual(Window(Home).Property(lumen.page),%s)' % page
 		if page == 'surprise':  # land on the selected Movies / TV Shows tab
@@ -900,9 +953,6 @@ def top_bar(moves, bar=PLAIN):
 		w('<include>L_MusicPill</include>')
 	out.append('\t\t</control>')
 	return out
-
-
-PLAYS = 'Player.HasAudio'
 
 
 def bars(bar):

@@ -421,7 +421,7 @@ def bar(look):
 	"""Home's top bar, as it looks with the focus on a row."""
 	root = ET.fromstring('<r>%s</r>' % '\n'.join(home.top_bar_background(look) + unplayed(home.top_bar(lambda name: '', look))))
 	never = re.compile(r'Control\.HasFocus\(\d+\)|ControlGroup\(\d+\)\.HasFocus\(\)')
-	lasting = lambda cond: re.fullmatch(r'!Control\.HasFocus\(\d+\)|!ControlGroup\(\d+\)\.HasFocus\(\)', cond)  # always true on the other page
+	lasting = lambda cond: all(re.fullmatch(r'!Control\.HasFocus\(\d+\)|!ControlGroup\(\d+\)\.HasFocus\(\)', c) for c in cond.split(' + '))  # always true on the other page
 	def kept_ones(e):
 		for c in list(e):
 			if c.tag != 'control':
@@ -444,8 +444,8 @@ def bar(look):
 
 
 def unplayed(lines):
-	"""Without what plays, the pill beside the tabs: that isn't there while Home comes and goes (build_music.py pill)."""
-	return [line for line in lines if 'L_MusicPill' not in line]
+	"""Without what plays, the pill beside the tabs: that isn't there while Home comes and goes (build_music.py pill). And without the gear, which bar() draws."""
+	return [line for line in lines if 'L_MusicPill' not in line and 'lumen/gear_' not in line]
 
 
 def bars():
