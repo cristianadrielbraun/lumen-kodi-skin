@@ -1355,16 +1355,19 @@
 		<value condition="String.IsEqual(Container.ListItemPosition(4).Property(subs_code),LATAM)">lumen/subs_chip_wide.png</value>
 		<value>lumen/subs_chip.png</value>
 	</variable>
-	<expression name="L_TripOut">[[Window.Previous(home) + !String.IsEqual(Window(Home).Property(lumen.trip.stage),wall) + !String.IsEqual(Window(Home).Property(lumen.trip.way),toshow) | Window.Previous(1153) + !String.IsEqual(Window(Home).Property(lumen.trip.way),row)] + !String.IsEmpty(Window(Home).Property(lumen.info.opens))]</expression>
+	<expression name="L_TripOut">[[Window.Previous(home) + !String.IsEqual(Window(Home).Property(lumen.trip.stage),wall) + !String.IsEqual(Window(Home).Property(lumen.trip.stage),tile) + !String.IsEqual(Window(Home).Property(lumen.trip.way),toshow) | Window.Previous(1153) + !String.IsEqual(Window(Home).Property(lumen.trip.way),row)] + !String.IsEmpty(Window(Home).Property(lumen.info.opens))]</expression>
 	<expression name="L_TripToShow">[Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.info.opens)) + String.IsEqual(Window(Home).Property(lumen.trip.way),toshow)]</expression>
 	<expression name="L_TripWall">[Window.Previous(home) + String.IsEqual(Window(Home).Property(lumen.trip.stage),wall) + !String.IsEmpty(Window(Home).Property(lumen.info.opens))]</expression>
 	<expression name="L_TripOnWall">[Window.IsActive(home) + String.IsEqual(Window(Home).Property(lumen.page),library) + !String.IsEqual(Skin.String(lumen_library_view),details) + !String.IsEqual(Skin.String(lumen_library_view),details_side) + [Control.HasFocus(1414) | Control.HasFocus(1411) | Control.HasFocus(1412) | Control.HasFocus(1413) | Control.HasFocus(1457) | Control.HasFocus(1451) | Control.HasFocus(1452) | Control.HasFocus(1453) | Control.HasFocus(1456)]]</expression>
-	<expression name="L_TripOnLines">[Window.IsActive(home) + String.IsEqual(Window(Home).Property(lumen.page),library) + [![!String.IsEqual(Skin.String(lumen_library_view),details) + !String.IsEqual(Skin.String(lumen_library_view),details_side)] + [Control.HasFocus(1414) | Control.HasFocus(1411) | Control.HasFocus(1412) | Control.HasFocus(1413) | Control.HasFocus(1457) | Control.HasFocus(1451) | Control.HasFocus(1452) | Control.HasFocus(1453) | Control.HasFocus(1456)] | Control.HasFocus(1501)]]</expression>
+	<expression name="L_TripOnLines">[Window.IsActive(home) + String.IsEqual(Window(Home).Property(lumen.page),library) + ![!String.IsEqual(Skin.String(lumen_library_view),details) + !String.IsEqual(Skin.String(lumen_library_view),details_side)] + [Control.HasFocus(1414) | Control.HasFocus(1411) | Control.HasFocus(1412) | Control.HasFocus(1413) | Control.HasFocus(1457) | Control.HasFocus(1451) | Control.HasFocus(1452) | Control.HasFocus(1453) | Control.HasFocus(1456)]]</expression>
 	<expression name="L_TripWallLeaves">[Window.Next(1154) | Window.Next(1150) | Window.Next(1153)] + $EXP[L_TripOnWall]</expression>
 	<expression name="L_TripTitled">[Window.Previous(1157) + !String.IsEmpty(Window(Home).Property(lumen.info.opens)) + String.IsEqual(Window(Home).Property(lumen.trip.way),title)]</expression>
 	<expression name="L_TripMore">[Window.Previous(1149) + !String.IsEmpty(Window(Home).Property(lumen.info.opens)) + String.IsEqual(Window(Home).Property(lumen.trip.way),more)]</expression>
 	<expression name="L_TripLess">[Window.Previous(1149) + !String.IsEmpty(Window(Home).Property(lumen.info.opens)) + String.IsEqual(Window(Home).Property(lumen.trip.way),less)]</expression>
-	<expression name="L_TripOpened">[$EXP[L_TripOut] | $EXP[L_TripWall] | $EXP[L_TripTitled] | $EXP[L_TripMore]]</expression>
+	<expression name="L_TripOver">[Window.Previous(home) + String.IsEqual(Window(Home).Property(lumen.trip.stage),tile) + !String.IsEmpty(Window(Home).Property(lumen.info.opens))]</expression>
+	<expression name="L_TripOnOver">[Window.IsActive(home) + String.IsEqual(Window(Home).Property(lumen.page),library) + Control.HasFocus(1501)]</expression>
+	<expression name="L_TripOverBack">[!String.IsEmpty(Window(Home).Property(lumen.info.opens)) + String.IsEmpty(Window(Home).Property(lumen.trip.ep)) + $EXP[L_TripOnOver] + [Window.Previous(1154) + String.IsEqual(Container(1501).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id)) | Window.Previous(1150) + String.IsEqual(Container(1501).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id))]]</expression>
+	<expression name="L_TripOpened">[$EXP[L_TripOut] | $EXP[L_TripOver] | $EXP[L_TripWall] | $EXP[L_TripTitled] | $EXP[L_TripMore]]</expression>
 	<expression name="L_TripPerson">[!String.IsEmpty(Window(Home).Property(lumen.info.opens)) + [Window.Previous(1154) + String.IsEqual(Window(Home).Property(lumen.trip.way),cast) | String.IsEqual(Window(Home).Property(lumen.trip.way),episode)]]</expression>
 	<expression name="L_TripAgain">[Window.Previous(1157) + !String.IsEmpty(Window(Home).Property(lumen.info.opens)) + String.IsEqual(Window(Home).Property(lumen.trip.way),back)]</expression>
 	<expression name="L_TripCast">[$EXP[L_TripAgain] + String.IsEqual(Container(1181).ListItem.Property(person),Window(Home).Property(lumen.person.id)) + String.IsEqual(Container(1181).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))]</expression>
@@ -1379,10 +1382,10 @@
 	<expression name="L_TripFilm">[Window.Previous(1154) + !String.IsEmpty(Window(Home).Property(lumen.info.opens)) + !String.IsEqual(Window(Home).Property(lumen.trip.way),cast) + !String.IsEqual(Window(Home).Property(lumen.trip.way),all) + [[Window.IsActive(1153) + !$EXP[L_ListOther] | [String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),search)] | $EXP[L_TripOnWall]] + [!Window.IsActive(1157) | $EXP[L_PersonCards]] + String.IsEqual(Container.ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id)) | !Window.IsActive(1153) + !Window.IsActive(1157) + String.IsEqual(Window(Home).Property(lumen.page),surprise) + [!String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + String.IsEqual(Container(1710).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id)) | String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + String.IsEqual(Container(1715).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))]]]</expression>
 	<expression name="L_TripShow">[Window.Previous(1150) + !String.IsEmpty(Window(Home).Property(lumen.info.opens)) + !String.IsEqual(Window(Home).Property(lumen.trip.way),cast) + !String.IsEqual(Window(Home).Property(lumen.trip.way),all) + [[Window.IsActive(1153) + !$EXP[L_ListOther] | [String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),search)] | $EXP[L_TripOnWall]] + [!Window.IsActive(1157) | $EXP[L_PersonCards]] + String.IsEqual(Container.ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) | !Window.IsActive(1153) + !Window.IsActive(1157) + String.IsEqual(Window(Home).Property(lumen.page),surprise) + [!String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + String.IsEqual(Container(1710).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) | String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + String.IsEqual(Container(1715).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id))]]]</expression>
 	<expression name="L_TripBack">[[Window.Previous(1154) + !String.IsEmpty(Window(Home).Property(lumen.info.opens)) + !String.IsEqual(Window(Home).Property(lumen.trip.way),cast) + !String.IsEqual(Window(Home).Property(lumen.trip.way),all) + [[Window.IsActive(1153) + !$EXP[L_ListOther] | [String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),search)] | $EXP[L_TripOnWall]] + [!Window.IsActive(1157) | $EXP[L_PersonCards]] + String.IsEqual(Container.ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id)) | !Window.IsActive(1153) + !Window.IsActive(1157) + String.IsEqual(Window(Home).Property(lumen.page),surprise) + [!String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + String.IsEqual(Container(1710).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id)) | String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + String.IsEqual(Container(1715).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))]]] | [Window.Previous(1150) + !String.IsEmpty(Window(Home).Property(lumen.info.opens)) + !String.IsEqual(Window(Home).Property(lumen.trip.way),cast) + !String.IsEqual(Window(Home).Property(lumen.trip.way),all) + [[Window.IsActive(1153) + !$EXP[L_ListOther] | [String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),search)] | $EXP[L_TripOnWall]] + [!Window.IsActive(1157) | $EXP[L_PersonCards]] + String.IsEqual(Container.ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) | !Window.IsActive(1153) + !Window.IsActive(1157) + String.IsEqual(Window(Home).Property(lumen.page),surprise) + [!String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + String.IsEqual(Container(1710).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) | String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + String.IsEqual(Container(1715).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id))]]]]</expression>
-	<expression name="L_TripElse">[[Window.Previous(1154) | Window.Previous(1150) | Window.Previous(1157)] + !String.IsEmpty(Window(Home).Property(lumen.info.opens)) + String.IsEmpty(Window(Home).Property(lumen.trip.ep)) + Window.IsActive(home) + !$EXP[L_TripFilm] + !$EXP[L_TripShow]]</expression>
+	<expression name="L_TripElse">[[Window.Previous(1154) | Window.Previous(1150) | Window.Previous(1157)] + !String.IsEmpty(Window(Home).Property(lumen.info.opens)) + String.IsEmpty(Window(Home).Property(lumen.trip.ep)) + Window.IsActive(home) + !$EXP[L_TripFilm] + !$EXP[L_TripShow] + !$EXP[L_TripOverBack]]</expression>
 	<expression name="L_TripClosing">[$EXP[L_TripBack] | $EXP[L_TripElse]]</expression>
-	<expression name="L_TripFilmHome">[$EXP[L_TripFilm] | $EXP[L_TripElse] + Window.Previous(1154)]</expression>
-	<expression name="L_TripShowHome">[$EXP[L_TripShow] | $EXP[L_TripElse] + Window.Previous(1150)]</expression>
+	<expression name="L_TripFilmHome">[$EXP[L_TripFilm] | [$EXP[L_TripElse] | $EXP[L_TripOverBack]] + Window.Previous(1154)]</expression>
+	<expression name="L_TripShowHome">[$EXP[L_TripShow] | [$EXP[L_TripElse] | $EXP[L_TripOverBack]] + Window.Previous(1150)]</expression>
 	<expression name="L_TripSomeone">[$EXP[L_TripElse] + Window.Previous(1157)]</expression>
 	<expression name="L_TripRolls">[Window.Previous(1153) + !String.IsEmpty(Window(Home).Property(lumen.info.opens)) + !Window.IsActive(1153) + [$EXP[L_OnRow] | $EXP[L_TripOnWall]]]</expression>
 	<expression name="L_TripUnrolls">[[Window.Previous(home) | Window.Previous(1154) + String.IsEqual(Window(Home).Property(lumen.trip.way),all)] + !String.IsEmpty(Window(Home).Property(lumen.info.opens)) + Window.IsActive(1153)]</expression>
@@ -1395,13 +1398,1233 @@
 	<expression name="L_TripPlace4">[$EXP[L_TripInPlace] + [$EXP[L_MvAt1] + Container(1191).Position(4) | $EXP[L_MvAt2] + Container(1193).Position(4) | $EXP[L_MvAt3] + Container(1195).Position(4)] | !$EXP[L_TripInPlace] + Integer.IsEqual(Window(Home).Property(lumen.nav.pos),4)]</expression>
 	<expression name="L_TripPlace5">[$EXP[L_TripInPlace] + [$EXP[L_MvAt1] + Container(1191).Position(5) | $EXP[L_MvAt2] + Container(1193).Position(5) | $EXP[L_MvAt3] + Container(1195).Position(5)] | !$EXP[L_TripInPlace] + Integer.IsEqual(Window(Home).Property(lumen.nav.pos),5)]</expression>
 	<expression name="L_TripPlace6">[$EXP[L_TripInPlace] + [$EXP[L_MvAt1] + Container(1191).Position(6) | $EXP[L_MvAt2] + Container(1193).Position(6) | $EXP[L_MvAt3] + Container(1195).Position(6)] | !$EXP[L_TripInPlace] + Integer.IsGreaterOrEqual(Window(Home).Property(lumen.nav.pos),6)]</expression>
-	<expression name="L_TripComes">[[Window.Previous(1154) + !String.IsEmpty(Window(Home).Property(lumen.info.opens)) + !String.IsEqual(Window(Home).Property(lumen.trip.way),cast) + !String.IsEqual(Window(Home).Property(lumen.trip.way),all) + [[Window.IsActive(1153) + !$EXP[L_ListOther] | [String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),search)] | $EXP[L_TripOnWall]] + [!Window.IsActive(1157) | $EXP[L_PersonCards]] + String.IsEqual(Container.ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id)) | !Window.IsActive(1153) + !Window.IsActive(1157) + String.IsEqual(Window(Home).Property(lumen.page),surprise) + [!String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + String.IsEqual(Container(1710).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id)) | String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + String.IsEqual(Container(1715).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))]]] | [Window.Previous(1150) + !String.IsEmpty(Window(Home).Property(lumen.info.opens)) + !String.IsEqual(Window(Home).Property(lumen.trip.way),cast) + !String.IsEqual(Window(Home).Property(lumen.trip.way),all) + [[Window.IsActive(1153) + !$EXP[L_ListOther] | [String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),search)] | $EXP[L_TripOnWall]] + [!Window.IsActive(1157) | $EXP[L_PersonCards]] + String.IsEqual(Container.ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) | !Window.IsActive(1153) + !Window.IsActive(1157) + String.IsEqual(Window(Home).Property(lumen.page),surprise) + [!String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + String.IsEqual(Container(1710).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) | String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + String.IsEqual(Container(1715).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id))]]] | $EXP[L_TripElse] | [Window.Previous(1153) + !String.IsEmpty(Window(Home).Property(lumen.info.opens)) + !Window.IsActive(1153) + [$EXP[L_OnRow] | $EXP[L_TripOnWall]]]]</expression>
+	<expression name="L_TripComes">[[Window.Previous(1154) + !String.IsEmpty(Window(Home).Property(lumen.info.opens)) + !String.IsEqual(Window(Home).Property(lumen.trip.way),cast) + !String.IsEqual(Window(Home).Property(lumen.trip.way),all) + [[Window.IsActive(1153) + !$EXP[L_ListOther] | [String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),search)] | $EXP[L_TripOnWall]] + [!Window.IsActive(1157) | $EXP[L_PersonCards]] + String.IsEqual(Container.ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id)) | !Window.IsActive(1153) + !Window.IsActive(1157) + String.IsEqual(Window(Home).Property(lumen.page),surprise) + [!String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + String.IsEqual(Container(1710).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id)) | String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + String.IsEqual(Container(1715).ListItem.Property(tmdb_id),Window(Home).Property(lumen.movie.id))]]] | [Window.Previous(1150) + !String.IsEmpty(Window(Home).Property(lumen.info.opens)) + !String.IsEqual(Window(Home).Property(lumen.trip.way),cast) + !String.IsEqual(Window(Home).Property(lumen.trip.way),all) + [[Window.IsActive(1153) + !$EXP[L_ListOther] | [String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),search)] | $EXP[L_TripOnWall]] + [!Window.IsActive(1157) | $EXP[L_PersonCards]] + String.IsEqual(Container.ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) | !Window.IsActive(1153) + !Window.IsActive(1157) + String.IsEqual(Window(Home).Property(lumen.page),surprise) + [!String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + String.IsEqual(Container(1710).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) | String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + String.IsEqual(Container(1715).ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id))]]] | $EXP[L_TripElse] | $EXP[L_TripOverBack] | [Window.Previous(1153) + !String.IsEmpty(Window(Home).Property(lumen.info.opens)) + !Window.IsActive(1153) + [$EXP[L_OnRow] | $EXP[L_TripOnWall]]]]</expression>
 	<expression name="L_TripLogo">[Container.ListItem.Property(clearlogo) | !Window.IsActive(1153) + !Window.IsActive(1157) + String.IsEqual(Window(Home).Property(lumen.page),surprise) + [!String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + Container(1710).ListItem.Property(clearlogo) | String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + Container(1715).ListItem.Property(clearlogo)]]</expression>
 	<expression name="L_TripOnWide">[$EXP[L_OnWideRow] | Control.HasFocus(1303) | Control.HasFocus(1301) | Control.HasFocus(1302) | Control.HasFocus(1710) | Control.HasFocus(1715)]</expression>
 	<expression name="L_TripLeaves">[Window.Next(1154) | Window.Next(1150) | Window.Next(1153)]</expression>
 	<expression name="L_TripPicks">[Window.Next(1154) | Window.Next(1150) | Window.Next(1153)] + String.IsEqual(Window(Home).Property(lumen.page),surprise)</expression>
 	<expression name="L_TripPoster">[Window.Next(1154) | Window.Next(1150) | Window.Next(1153)] + [$EXP[L_OnPosterRow]]</expression>
 	<expression name="L_TripWide">[Window.Next(1154) | Window.Next(1150) | Window.Next(1153)] + [$EXP[L_OnWideRow] | Control.HasFocus(1303) | Control.HasFocus(1301) | Control.HasFocus(1302)]</expression>
+	<variable name="L_OverPicture">
+		<value condition="Window.IsActive(1154)">$INFO[Window(Home).Property(lumen.movie.fanart)]</value>
+		<value condition="Window.IsActive(1150)">$INFO[Window(Home).Property(lumen.show.fanart)]</value>
+		<value>$INFO[Container(1501).ListItem.Property(fanart)]</value>
+	</variable>
+	<include name="L_OverLeft">
+		<control type="group">
+			<visible>$EXP[L_TripOver]</visible>
+			<animation type="Hidden">
+				<effect type="fade" start="100" end="100" time="420" />
+			</animation>
+			<include content="L_HomeTops">
+				<param name="where" value="$EXP[L_TripOver]" />
+			</include>
+			<control type="group">
+				<animation type="Conditional" condition="$EXP[L_TripOver]">
+					<effect type="fade" start="0" end="100" time="114" />
+				</animation>
+				<control type="label">
+					<left>68</left>
+					<top>172</top>
+					<width>500</width>
+					<height>40</height>
+					<font>L_Header</font>
+					<textcolor>FFFFFFFF</textcolor>
+					<selectedcolor>FFFFFFFF</selectedcolor>
+					<aligny>center</aligny>
+					<label>$LOCALIZE[31279]</label>
+				</control>
+				<control type="label">
+					<left>68</left>
+					<top>488</top>
+					<width>840</width>
+					<height>36</height>
+					<font>L_Meta</font>
+					<textcolor>FFFFFFFF</textcolor>
+					<selectedcolor>FFFFFFFF</selectedcolor>
+					<aligny>center</aligny>
+					<label>$INFO[Window(Home).Property(lumen.trip.tileline)]</label>
+				</control>
+				<control type="image">
+					<left>68</left>
+					<top>540</top>
+					<width>480</width>
+					<height>8</height>
+					<texture>lumen/prog/$INFO[Window(Home).Property(lumen.trip.tilestep)].png</texture>
+					<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.tilestep))</visible>
+				</control>
+			</control>
+			<control type="group">
+				<visible>Window.IsActive(1154)</visible>
+				<control type="group">
+					<animation type="Conditional" condition="$EXP[L_TripOver]">
+						<effect type="fade" start="100" end="100" time="361" />
+						<effect type="fade" start="0" end="100" time="152" />
+					</animation>
+					<control type="image">
+						<left>30</left>
+						<top>578</top>
+						<width>48</width>
+						<height>48</height>
+						<texture>lumen/ring_tile_corner.png</texture>
+						<animation type="Conditional" condition="$EXP[L_TripOver]">
+							<effect type="slide" start="0,0" end="0,-438" time="380" tween="cubic" easing="in" />
+						</animation>
+					</control>
+					<control type="image">
+						<left>30</left>
+						<top>614</top>
+						<width>48</width>
+						<height>48</height>
+						<texture flipy="true">lumen/ring_tile_corner.png</texture>
+						<animation type="Conditional" condition="$EXP[L_TripOver]">
+							<effect type="slide" start="0,0" end="0,-72" time="380" tween="cubic" easing="in" />
+						</animation>
+					</control>
+					<control type="group">
+						<animation type="Conditional" condition="$EXP[L_TripOver]">
+							<effect type="slide" start="0,0" end="0,-438" time="380" tween="cubic" easing="in" />
+						</animation>
+						<control type="image">
+							<left>30</left>
+							<top>626</top>
+							<width>6</width>
+							<height>2</height>
+							<texture>lumen/white.png</texture>
+							<animation type="Conditional" condition="$EXP[L_TripOver]">
+								<effect type="zoom" start="100,100" end="100,17700.00" time="380" center="30,626" tween="cubic" easing="in" />
+							</animation>
+						</control>
+					</control>
+					<control type="image">
+						<left>152</left>
+						<top>578</top>
+						<width>48</width>
+						<height>48</height>
+						<texture flipx="true">lumen/ring_tile_corner.png</texture>
+						<animation type="Conditional" condition="$EXP[L_TripOver]">
+							<effect type="slide" start="0,0" end="750,-438" time="380" tween="cubic" easing="in" />
+						</animation>
+					</control>
+					<control type="image">
+						<left>152</left>
+						<top>614</top>
+						<width>48</width>
+						<height>48</height>
+						<texture flipx="true" flipy="true">lumen/ring_tile_corner.png</texture>
+						<animation type="Conditional" condition="$EXP[L_TripOver]">
+							<effect type="slide" start="0,0" end="750,-72" time="380" tween="cubic" easing="in" />
+						</animation>
+					</control>
+					<control type="group">
+						<animation type="Conditional" condition="$EXP[L_TripOver]">
+							<effect type="slide" start="0,0" end="750,-438" time="380" tween="cubic" easing="in" />
+						</animation>
+						<control type="image">
+							<left>194</left>
+							<top>626</top>
+							<width>6</width>
+							<height>2</height>
+							<texture>lumen/white.png</texture>
+							<animation type="Conditional" condition="$EXP[L_TripOver]">
+								<effect type="zoom" start="100,100" end="100,17700.00" time="380" center="194,626" tween="cubic" easing="in" />
+							</animation>
+						</control>
+					</control>
+					<control type="group">
+						<animation type="Conditional" condition="$EXP[L_TripOver]">
+							<effect type="slide" start="0,0" end="0,-438" time="380" tween="cubic" easing="in" />
+						</animation>
+						<control type="image">
+							<left>78</left>
+							<top>578</top>
+							<width>74</width>
+							<height>6</height>
+							<texture>lumen/white.png</texture>
+							<animation type="Conditional" condition="$EXP[L_TripOver]">
+								<effect type="zoom" start="100,100" end="1113.51,100" time="380" center="78,578" tween="cubic" easing="in" />
+							</animation>
+						</control>
+					</control>
+					<control type="group">
+						<animation type="Conditional" condition="$EXP[L_TripOver]">
+							<effect type="slide" start="0,0" end="0,-72" time="380" tween="cubic" easing="in" />
+						</animation>
+						<control type="image">
+							<left>78</left>
+							<top>656</top>
+							<width>74</width>
+							<height>6</height>
+							<texture>lumen/white.png</texture>
+							<animation type="Conditional" condition="$EXP[L_TripOver]">
+								<effect type="zoom" start="100,100" end="1113.51,100" time="380" center="78,656" tween="cubic" easing="in" />
+							</animation>
+						</control>
+					</control>
+				</control>
+			</control>
+			<control type="group">
+				<visible>Window.IsActive(1150) + !String.IsEqual(Window(Home).Property(lumen.trip.kind),episode)</visible>
+				<control type="group">
+					<animation type="Conditional" condition="$EXP[L_TripOver]">
+						<effect type="fade" start="100" end="100" time="361" />
+						<effect type="fade" start="0" end="100" time="152" />
+					</animation>
+					<control type="image">
+						<left>30</left>
+						<top>500</top>
+						<width>48</width>
+						<height>48</height>
+						<texture>lumen/ring_tile_corner.png</texture>
+						<animation type="Conditional" condition="$EXP[L_TripOver]">
+							<effect type="slide" start="0,0" end="0,-360" time="380" tween="cubic" easing="in" />
+						</animation>
+					</control>
+					<control type="image">
+						<left>30</left>
+						<top>536</top>
+						<width>48</width>
+						<height>48</height>
+						<texture flipy="true">lumen/ring_tile_corner.png</texture>
+						<animation type="Conditional" condition="$EXP[L_TripOver]">
+							<effect type="slide" start="0,0" end="0,6" time="380" tween="cubic" easing="in" />
+						</animation>
+					</control>
+					<control type="group">
+						<animation type="Conditional" condition="$EXP[L_TripOver]">
+							<effect type="slide" start="0,0" end="0,-360" time="380" tween="cubic" easing="in" />
+						</animation>
+						<control type="image">
+							<left>30</left>
+							<top>548</top>
+							<width>6</width>
+							<height>2</height>
+							<texture>lumen/white.png</texture>
+							<animation type="Conditional" condition="$EXP[L_TripOver]">
+								<effect type="zoom" start="100,100" end="100,17700.00" time="380" center="30,548" tween="cubic" easing="in" />
+							</animation>
+						</control>
+					</control>
+					<control type="image">
+						<left>152</left>
+						<top>500</top>
+						<width>48</width>
+						<height>48</height>
+						<texture flipx="true">lumen/ring_tile_corner.png</texture>
+						<animation type="Conditional" condition="$EXP[L_TripOver]">
+							<effect type="slide" start="0,0" end="750,-360" time="380" tween="cubic" easing="in" />
+						</animation>
+					</control>
+					<control type="image">
+						<left>152</left>
+						<top>536</top>
+						<width>48</width>
+						<height>48</height>
+						<texture flipx="true" flipy="true">lumen/ring_tile_corner.png</texture>
+						<animation type="Conditional" condition="$EXP[L_TripOver]">
+							<effect type="slide" start="0,0" end="750,6" time="380" tween="cubic" easing="in" />
+						</animation>
+					</control>
+					<control type="group">
+						<animation type="Conditional" condition="$EXP[L_TripOver]">
+							<effect type="slide" start="0,0" end="750,-360" time="380" tween="cubic" easing="in" />
+						</animation>
+						<control type="image">
+							<left>194</left>
+							<top>548</top>
+							<width>6</width>
+							<height>2</height>
+							<texture>lumen/white.png</texture>
+							<animation type="Conditional" condition="$EXP[L_TripOver]">
+								<effect type="zoom" start="100,100" end="100,17700.00" time="380" center="194,548" tween="cubic" easing="in" />
+							</animation>
+						</control>
+					</control>
+					<control type="group">
+						<animation type="Conditional" condition="$EXP[L_TripOver]">
+							<effect type="slide" start="0,0" end="0,-360" time="380" tween="cubic" easing="in" />
+						</animation>
+						<control type="image">
+							<left>78</left>
+							<top>500</top>
+							<width>74</width>
+							<height>6</height>
+							<texture>lumen/white.png</texture>
+							<animation type="Conditional" condition="$EXP[L_TripOver]">
+								<effect type="zoom" start="100,100" end="1113.51,100" time="380" center="78,500" tween="cubic" easing="in" />
+							</animation>
+						</control>
+					</control>
+					<control type="group">
+						<animation type="Conditional" condition="$EXP[L_TripOver]">
+							<effect type="slide" start="0,0" end="0,6" time="380" tween="cubic" easing="in" />
+						</animation>
+						<control type="image">
+							<left>78</left>
+							<top>578</top>
+							<width>74</width>
+							<height>6</height>
+							<texture>lumen/white.png</texture>
+							<animation type="Conditional" condition="$EXP[L_TripOver]">
+								<effect type="zoom" start="100,100" end="1113.51,100" time="380" center="78,578" tween="cubic" easing="in" />
+							</animation>
+						</control>
+					</control>
+				</control>
+			</control>
+			<control type="group">
+				<visible>String.IsEqual(Window(Home).Property(lumen.trip.kind),episode)</visible>
+				<animation type="Conditional" condition="$EXP[L_TripOver]">
+					<effect type="fade" start="0" end="100" time="130" />
+				</animation>
+				<control type="group">
+					<animation type="Conditional" condition="false">
+						<effect type="fade" start="100" end="100" time="1" />
+					</animation>
+					<control type="image">
+						<left>30</left>
+						<top>140</top>
+						<width>48</width>
+						<height>48</height>
+						<texture>lumen/ring_tile_corner.png</texture>
+					</control>
+					<control type="image">
+						<left>30</left>
+						<top>542</top>
+						<width>48</width>
+						<height>48</height>
+						<texture flipy="true">lumen/ring_tile_corner.png</texture>
+					</control>
+					<control type="group">
+						<control type="image">
+							<left>30</left>
+							<top>188</top>
+							<width>6</width>
+							<height>354</height>
+							<texture>lumen/white.png</texture>
+							<animation type="Conditional" condition="false">
+								<effect type="zoom" start="100,100" end="100,100.00" time="380" center="30,188" tween="cubic" easing="in" />
+							</animation>
+						</control>
+					</control>
+					<control type="image">
+						<left>902</left>
+						<top>140</top>
+						<width>48</width>
+						<height>48</height>
+						<texture flipx="true">lumen/ring_tile_corner.png</texture>
+					</control>
+					<control type="image">
+						<left>902</left>
+						<top>542</top>
+						<width>48</width>
+						<height>48</height>
+						<texture flipx="true" flipy="true">lumen/ring_tile_corner.png</texture>
+					</control>
+					<control type="group">
+						<control type="image">
+							<left>944</left>
+							<top>188</top>
+							<width>6</width>
+							<height>354</height>
+							<texture>lumen/white.png</texture>
+							<animation type="Conditional" condition="false">
+								<effect type="zoom" start="100,100" end="100,100.00" time="380" center="944,188" tween="cubic" easing="in" />
+							</animation>
+						</control>
+					</control>
+					<control type="group">
+						<control type="image">
+							<left>78</left>
+							<top>140</top>
+							<width>824</width>
+							<height>6</height>
+							<texture>lumen/white.png</texture>
+							<animation type="Conditional" condition="false">
+								<effect type="zoom" start="100,100" end="100.00,100" time="380" center="78,140" tween="cubic" easing="in" />
+							</animation>
+						</control>
+					</control>
+					<control type="group">
+						<control type="image">
+							<left>78</left>
+							<top>584</top>
+							<width>824</width>
+							<height>6</height>
+							<texture>lumen/white.png</texture>
+							<animation type="Conditional" condition="false">
+								<effect type="zoom" start="100,100" end="100.00,100" time="380" center="78,584" tween="cubic" easing="in" />
+							</animation>
+						</control>
+					</control>
+				</control>
+			</control>
+		</control>
+	</include>
+	<include name="L_OverBack">
+		<control type="group">
+			<visible>$EXP[L_TripOverBack]</visible>
+			<animation type="Hidden">
+				<effect type="fade" start="100" end="100" time="470" />
+			</animation>
+			<include condition="!Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_info_backdrop),large) + !String.IsEqual(Skin.String(lumen_info_backdrop),small) + !String.IsEqual(Skin.String(lumen_info_backdrop),card)">L_OverTileBack0</include>
+			<include condition="!Skin.HasSetting(lumen_lite) + String.IsEqual(Skin.String(lumen_info_backdrop),large)">L_OverTileBack1</include>
+			<include condition="!String.IsEqual(Skin.String(lumen_info_backdrop),card) + [Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_info_backdrop),small)]">L_OverTileBack2</include>
+			<include condition="String.IsEqual(Skin.String(lumen_info_backdrop),card)">L_OverTileBack3</include>
+			<control type="group">
+				<animation type="Conditional" condition="$EXP[L_TripOverBack]">
+					<effect type="fade" start="100" end="100" time="323" />
+					<effect type="fade" start="100" end="0" time="171" />
+				</animation>
+				<control type="label">
+					<left>68</left>
+					<top>172</top>
+					<width>500</width>
+					<height>40</height>
+					<font>L_Header</font>
+					<textcolor>FFFFFFFF</textcolor>
+					<selectedcolor>FFFFFFFF</selectedcolor>
+					<aligny>center</aligny>
+					<label>$LOCALIZE[31279]</label>
+				</control>
+				<control type="label">
+					<left>68</left>
+					<top>488</top>
+					<width>840</width>
+					<height>36</height>
+					<font>L_Meta</font>
+					<textcolor>FFFFFFFF</textcolor>
+					<selectedcolor>FFFFFFFF</selectedcolor>
+					<aligny>center</aligny>
+					<label>$INFO[Container(1501).ListItem.Property(line)]</label>
+				</control>
+				<control type="image">
+					<left>68</left>
+					<top>540</top>
+					<width>480</width>
+					<height>8</height>
+					<texture>lumen/prog/$INFO[Container(1501).ListItem.Property(step)].png</texture>
+					<visible>!String.IsEmpty(Container(1501).ListItem.Property(step))</visible>
+				</control>
+			</control>
+			<control type="image">
+				<left>68</left>
+				<top>320</top>
+				<width>440</width>
+				<height>150</height>
+				<aspectratio align="left" aligny="bottom">keep</aspectratio>
+				<texture background="true">$INFO[Container(1501).ListItem.Property(clearlogo)]</texture>
+				<animation type="Conditional" condition="$EXP[L_TripOverBack] + Window.Previous(1154)">
+					<effect type="slide" start="0,0" end="-28,-200" time="380" tween="cubic" easing="in" />
+					<effect type="zoom" start="100" end="133.33" time="380" center="68,470" tween="cubic" easing="in" />
+				</animation>
+				<animation type="Conditional" condition="$EXP[L_TripOverBack] + Window.Previous(1150)">
+					<effect type="slide" start="0,0" end="-28,-160" time="380" tween="cubic" easing="in" />
+					<effect type="zoom" start="100" end="146.67" time="380" center="68,470" tween="cubic" easing="in" />
+				</animation>
+			</control>
+			<control type="label">
+				<left>68</left>
+				<top>400</top>
+				<width>840</width>
+				<height>80</height>
+				<font>L_Title</font>
+				<textcolor>FFFFFFFF</textcolor>
+				<aligny>center</aligny>
+				<label>$INFO[Container(1501).ListItem.Property(name)]</label>
+				<animation type="Conditional" condition="$EXP[L_TripOverBack] + Window.Previous(1154)">
+					<effect type="slide" start="0,0" end="-28,-200" time="380" tween="cubic" easing="in" />
+				</animation>
+				<animation type="Conditional" condition="$EXP[L_TripOverBack] + Window.Previous(1150)">
+					<effect type="slide" start="0,0" end="-28,-160" time="380" tween="cubic" easing="in" />
+				</animation>
+			</control>
+			<control type="group">
+				<visible>$EXP[L_TripOverBack] + Window.Previous(1154)</visible>
+				<animation type="Hidden">
+					<effect type="fade" start="100" end="100" time="470" />
+				</animation>
+				<control type="group">
+					<animation type="Conditional" condition="$EXP[L_TripOverBack] + Window.Previous(1154)">
+						<effect type="fade" start="100" end="0" time="114" />
+					</animation>
+					<control type="image">
+						<left>30</left>
+						<top>140</top>
+						<width>48</width>
+						<height>48</height>
+						<texture>lumen/ring_tile_corner.png</texture>
+						<animation type="Conditional" condition="$EXP[L_TripOverBack] + Window.Previous(1154)">
+							<effect type="slide" start="0,0" end="0,438" time="380" tween="cubic" easing="in" />
+						</animation>
+					</control>
+					<control type="image">
+						<left>30</left>
+						<top>542</top>
+						<width>48</width>
+						<height>48</height>
+						<texture flipy="true">lumen/ring_tile_corner.png</texture>
+						<animation type="Conditional" condition="$EXP[L_TripOverBack] + Window.Previous(1154)">
+							<effect type="slide" start="0,0" end="0,72" time="380" tween="cubic" easing="in" />
+						</animation>
+					</control>
+					<control type="group">
+						<animation type="Conditional" condition="$EXP[L_TripOverBack] + Window.Previous(1154)">
+							<effect type="slide" start="0,0" end="0,438" time="380" tween="cubic" easing="in" />
+						</animation>
+						<control type="image">
+							<left>30</left>
+							<top>188</top>
+							<width>6</width>
+							<height>354</height>
+							<texture>lumen/white.png</texture>
+							<animation type="Conditional" condition="$EXP[L_TripOverBack] + Window.Previous(1154)">
+								<effect type="zoom" start="100,100" end="100,-3.39" time="380" center="30,188" tween="cubic" easing="in" />
+							</animation>
+						</control>
+					</control>
+					<control type="image">
+						<left>902</left>
+						<top>140</top>
+						<width>48</width>
+						<height>48</height>
+						<texture flipx="true">lumen/ring_tile_corner.png</texture>
+						<animation type="Conditional" condition="$EXP[L_TripOverBack] + Window.Previous(1154)">
+							<effect type="slide" start="0,0" end="-750,438" time="380" tween="cubic" easing="in" />
+						</animation>
+					</control>
+					<control type="image">
+						<left>902</left>
+						<top>542</top>
+						<width>48</width>
+						<height>48</height>
+						<texture flipx="true" flipy="true">lumen/ring_tile_corner.png</texture>
+						<animation type="Conditional" condition="$EXP[L_TripOverBack] + Window.Previous(1154)">
+							<effect type="slide" start="0,0" end="-750,72" time="380" tween="cubic" easing="in" />
+						</animation>
+					</control>
+					<control type="group">
+						<animation type="Conditional" condition="$EXP[L_TripOverBack] + Window.Previous(1154)">
+							<effect type="slide" start="0,0" end="-750,438" time="380" tween="cubic" easing="in" />
+						</animation>
+						<control type="image">
+							<left>944</left>
+							<top>188</top>
+							<width>6</width>
+							<height>354</height>
+							<texture>lumen/white.png</texture>
+							<animation type="Conditional" condition="$EXP[L_TripOverBack] + Window.Previous(1154)">
+								<effect type="zoom" start="100,100" end="100,-3.39" time="380" center="944,188" tween="cubic" easing="in" />
+							</animation>
+						</control>
+					</control>
+					<control type="group">
+						<animation type="Conditional" condition="$EXP[L_TripOverBack] + Window.Previous(1154)">
+							<effect type="slide" start="0,0" end="0,438" time="380" tween="cubic" easing="in" />
+						</animation>
+						<control type="image">
+							<left>78</left>
+							<top>140</top>
+							<width>824</width>
+							<height>6</height>
+							<texture>lumen/white.png</texture>
+							<animation type="Conditional" condition="$EXP[L_TripOverBack] + Window.Previous(1154)">
+								<effect type="zoom" start="100,100" end="8.98,100" time="380" center="78,140" tween="cubic" easing="in" />
+							</animation>
+						</control>
+					</control>
+					<control type="group">
+						<animation type="Conditional" condition="$EXP[L_TripOverBack] + Window.Previous(1154)">
+							<effect type="slide" start="0,0" end="0,72" time="380" tween="cubic" easing="in" />
+						</animation>
+						<control type="image">
+							<left>78</left>
+							<top>584</top>
+							<width>824</width>
+							<height>6</height>
+							<texture>lumen/white.png</texture>
+							<animation type="Conditional" condition="$EXP[L_TripOverBack] + Window.Previous(1154)">
+								<effect type="zoom" start="100,100" end="8.98,100" time="380" center="78,584" tween="cubic" easing="in" />
+							</animation>
+						</control>
+					</control>
+				</control>
+			</control>
+			<control type="group">
+				<visible>$EXP[L_TripOverBack] + Window.Previous(1150)</visible>
+				<animation type="Hidden">
+					<effect type="fade" start="100" end="100" time="470" />
+				</animation>
+				<control type="group">
+					<animation type="Conditional" condition="$EXP[L_TripOverBack] + Window.Previous(1150)">
+						<effect type="fade" start="100" end="0" time="114" />
+					</animation>
+					<control type="image">
+						<left>30</left>
+						<top>140</top>
+						<width>48</width>
+						<height>48</height>
+						<texture>lumen/ring_tile_corner.png</texture>
+						<animation type="Conditional" condition="$EXP[L_TripOverBack] + Window.Previous(1150)">
+							<effect type="slide" start="0,0" end="0,360" time="380" tween="cubic" easing="in" />
+						</animation>
+					</control>
+					<control type="image">
+						<left>30</left>
+						<top>542</top>
+						<width>48</width>
+						<height>48</height>
+						<texture flipy="true">lumen/ring_tile_corner.png</texture>
+						<animation type="Conditional" condition="$EXP[L_TripOverBack] + Window.Previous(1150)">
+							<effect type="slide" start="0,0" end="0,-6" time="380" tween="cubic" easing="in" />
+						</animation>
+					</control>
+					<control type="group">
+						<animation type="Conditional" condition="$EXP[L_TripOverBack] + Window.Previous(1150)">
+							<effect type="slide" start="0,0" end="0,360" time="380" tween="cubic" easing="in" />
+						</animation>
+						<control type="image">
+							<left>30</left>
+							<top>188</top>
+							<width>6</width>
+							<height>354</height>
+							<texture>lumen/white.png</texture>
+							<animation type="Conditional" condition="$EXP[L_TripOverBack] + Window.Previous(1150)">
+								<effect type="zoom" start="100,100" end="100,-3.39" time="380" center="30,188" tween="cubic" easing="in" />
+							</animation>
+						</control>
+					</control>
+					<control type="image">
+						<left>902</left>
+						<top>140</top>
+						<width>48</width>
+						<height>48</height>
+						<texture flipx="true">lumen/ring_tile_corner.png</texture>
+						<animation type="Conditional" condition="$EXP[L_TripOverBack] + Window.Previous(1150)">
+							<effect type="slide" start="0,0" end="-750,360" time="380" tween="cubic" easing="in" />
+						</animation>
+					</control>
+					<control type="image">
+						<left>902</left>
+						<top>542</top>
+						<width>48</width>
+						<height>48</height>
+						<texture flipx="true" flipy="true">lumen/ring_tile_corner.png</texture>
+						<animation type="Conditional" condition="$EXP[L_TripOverBack] + Window.Previous(1150)">
+							<effect type="slide" start="0,0" end="-750,-6" time="380" tween="cubic" easing="in" />
+						</animation>
+					</control>
+					<control type="group">
+						<animation type="Conditional" condition="$EXP[L_TripOverBack] + Window.Previous(1150)">
+							<effect type="slide" start="0,0" end="-750,360" time="380" tween="cubic" easing="in" />
+						</animation>
+						<control type="image">
+							<left>944</left>
+							<top>188</top>
+							<width>6</width>
+							<height>354</height>
+							<texture>lumen/white.png</texture>
+							<animation type="Conditional" condition="$EXP[L_TripOverBack] + Window.Previous(1150)">
+								<effect type="zoom" start="100,100" end="100,-3.39" time="380" center="944,188" tween="cubic" easing="in" />
+							</animation>
+						</control>
+					</control>
+					<control type="group">
+						<animation type="Conditional" condition="$EXP[L_TripOverBack] + Window.Previous(1150)">
+							<effect type="slide" start="0,0" end="0,360" time="380" tween="cubic" easing="in" />
+						</animation>
+						<control type="image">
+							<left>78</left>
+							<top>140</top>
+							<width>824</width>
+							<height>6</height>
+							<texture>lumen/white.png</texture>
+							<animation type="Conditional" condition="$EXP[L_TripOverBack] + Window.Previous(1150)">
+								<effect type="zoom" start="100,100" end="8.98,100" time="380" center="78,140" tween="cubic" easing="in" />
+							</animation>
+						</control>
+					</control>
+					<control type="group">
+						<animation type="Conditional" condition="$EXP[L_TripOverBack] + Window.Previous(1150)">
+							<effect type="slide" start="0,0" end="0,-6" time="380" tween="cubic" easing="in" />
+						</animation>
+						<control type="image">
+							<left>78</left>
+							<top>584</top>
+							<width>824</width>
+							<height>6</height>
+							<texture>lumen/white.png</texture>
+							<animation type="Conditional" condition="$EXP[L_TripOverBack] + Window.Previous(1150)">
+								<effect type="zoom" start="100,100" end="8.98,100" time="380" center="78,584" tween="cubic" easing="in" />
+							</animation>
+						</control>
+					</control>
+				</control>
+			</control>
+		</control>
+	</include>
+	<include name="L_OverGoBack">
+		<animation type="Conditional" condition="$EXP[L_TripOverBack]">
+			<effect type="fade" start="100" end="100" time="470" />
+			<effect type="fade" start="100" end="0" time="1" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_TripElse]">
+			<effect type="fade" start="100" end="100" time="280" />
+			<effect type="fade" start="100" end="0" time="200" />
+		</animation>
+	</include>
+	<include name="L_OverBeside">
+		<animation type="Conditional" condition="$EXP[L_TripOverBack]">
+			<effect type="fade" start="100" end="0" time="209" delay="95" />
+			<effect type="slide" start="0,0" end="$PARAM[by]" time="380" tween="cubic" easing="in" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_TripElse]">
+			<effect type="fade" start="100" end="100" time="280" />
+			<effect type="fade" start="100" end="0" time="200" />
+		</animation>
+	</include>
+	<include name="L_OverGrows0">
+		<animation type="Conditional" condition="$EXP[L_TripOver]">
+			<effect type="fade" start="100" end="0" time="180" delay="30" />
+			<effect type="zoom" start="100.000" end="46.875" time="380" center="75.29,210.59" tween="cubic" easing="in" />
+		</animation>
+	</include>
+	<include name="L_OverTileGoes0">
+		<control type="group">
+			<visible>$EXP[L_TripOver]</visible>
+			<animation type="Hidden">
+				<effect type="fade" start="100" end="100" time="380" />
+			</animation>
+			<control type="group">
+				<animation type="Conditional" condition="$EXP[L_TripOver]">
+					<effect type="fade" start="0" end="100" time="100" />
+					<effect type="zoom" start="213.333" end="100.000" time="380" center="75.29,210.59" tween="cubic" easing="in" />
+				</animation>
+				<control type="image">
+					<left>40</left>
+					<top>150</top>
+					<width>900</width>
+					<height>430</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="lumen/mask_tile.png" background="true">$VAR[L_OverPicture]</texture>
+				</control>
+				<control type="image">
+					<left>40</left>
+					<top>150</top>
+					<width>900</width>
+					<height>430</height>
+					<texture diffuse="lumen/mask_tile.png">lumen/bill_left.png</texture>
+				</control>
+				<control type="image">
+					<left>40</left>
+					<top>150</top>
+					<width>900</width>
+					<height>430</height>
+					<texture diffuse="lumen/mask_tile.png">lumen/grad_bottom.png</texture>
+				</control>
+			</control>
+		</control>
+	</include>
+	<include name="L_OverPage0">
+		<control type="group">
+			<visible>$EXP[L_TripOverBack] + Window.Previous(1154)</visible>
+			<animation type="Hidden">
+				<effect type="fade" start="100" end="100" time="380" />
+			</animation>
+			<control type="group">
+				<animation type="Conditional" condition="$EXP[L_TripOverBack] + Window.Previous(1154)">
+					<effect type="fade" start="0" end="100" time="100" delay="280" />
+					<effect type="zoom" start="46.875" end="100.000" time="380" center="75.29,210.59" tween="cubic" easing="in" />
+				</animation>
+				<control type="image">
+					<left>S_left0</left>
+					<top>0</top>
+					<width>S_wide1920</width>
+					<height>S_high1080</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture background="true" diffuse="lumen/bd_full.png">$INFO[Window(Home).Property(lumen.movie.fanart)]</texture>
+				</control>
+				<control type="image">
+					<left>S_left0</left>
+					<top>S_top0</top>
+					<width>S_wide1920</width>
+					<height>S_tall1080</height>
+					<texture colordiffuse="C70B0B0F">lumen/white.png</texture>
+					<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.scrolled))</visible>
+				</control>
+				<control type="group">
+					<animation type="Conditional" condition="$EXP[L_TripOverBack] + Window.Previous(1154)">
+						<effect type="fade" start="100" end="0" time="100" />
+					</animation>
+					<control type="image">
+						<left>S_left0</left>
+						<top>0</top>
+						<width>S_right400</width>
+						<height>S_high1080</height>
+						<texture>lumen/grad_left.png</texture>
+					</control>
+					<control type="image">
+						<left>S_left0</left>
+						<top>780</top>
+						<width>S_wide1920</width>
+						<height>S_high300</height>
+						<texture>lumen/grad_bottom.png</texture>
+					</control>
+				</control>
+			</control>
+		</control>
+		<control type="group">
+			<visible>$EXP[L_TripOverBack] + Window.Previous(1150)</visible>
+			<animation type="Hidden">
+				<effect type="fade" start="100" end="100" time="380" />
+			</animation>
+			<control type="group">
+				<animation type="Conditional" condition="$EXP[L_TripOverBack] + Window.Previous(1150)">
+					<effect type="fade" start="0" end="100" time="100" delay="280" />
+					<effect type="zoom" start="46.875" end="100.000" time="380" center="75.29,210.59" tween="cubic" easing="in" />
+				</animation>
+				<control type="image">
+					<left>S_left0</left>
+					<top>0</top>
+					<width>S_wide1920</width>
+					<height>S_high1080</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture background="true" diffuse="lumen/bd_full.png">$INFO[Window(Home).Property(lumen.show.fanart)]</texture>
+				</control>
+				<control type="group">
+					<animation type="Conditional" condition="$EXP[L_TripOverBack] + Window.Previous(1150)">
+						<effect type="fade" start="100" end="0" time="100" />
+					</animation>
+					<control type="image">
+						<left>S_left0</left>
+						<top>0</top>
+						<width>S_right400</width>
+						<height>S_high1080</height>
+						<texture>lumen/grad_left.png</texture>
+					</control>
+					<control type="image">
+						<left>S_left0</left>
+						<top>780</top>
+						<width>S_wide1920</width>
+						<height>S_high300</height>
+						<texture>lumen/grad_bottom.png</texture>
+					</control>
+				</control>
+			</control>
+		</control>
+	</include>
+	<include name="L_OverTileBack0">
+		<control type="group">
+			<animation type="Conditional" condition="$EXP[L_TripOverBack]">
+				<effect type="fade" start="100" end="0" time="80" delay="300" />
+				<effect type="zoom" start="100.000" end="213.333" time="380" center="75.29,210.59" tween="cubic" easing="in" />
+			</animation>
+			<control type="image">
+				<left>40</left>
+				<top>150</top>
+				<width>900</width>
+				<height>430</height>
+				<aspectratio scalediffuse="false">scale</aspectratio>
+				<texture diffuse="lumen/mask_tile.png" background="true">$VAR[L_OverPicture]</texture>
+			</control>
+			<control type="image">
+				<left>40</left>
+				<top>150</top>
+				<width>900</width>
+				<height>430</height>
+				<texture diffuse="lumen/mask_tile.png">lumen/bill_left.png</texture>
+			</control>
+			<control type="image">
+				<left>40</left>
+				<top>150</top>
+				<width>900</width>
+				<height>430</height>
+				<texture diffuse="lumen/mask_tile.png">lumen/grad_bottom.png</texture>
+			</control>
+		</control>
+	</include>
+	<include name="L_OverGrows1">
+		<animation type="Conditional" condition="$EXP[L_TripOver]">
+			<effect type="fade" start="100" end="0" time="180" delay="30" />
+			<effect type="zoom" start="100.000" end="62.500" time="380" center="-693.33,298.33" tween="cubic" easing="in" />
+		</animation>
+	</include>
+	<include name="L_OverTileGoes1">
+		<control type="group">
+			<visible>$EXP[L_TripOver]</visible>
+			<animation type="Hidden">
+				<effect type="fade" start="100" end="100" time="380" />
+			</animation>
+			<control type="group">
+				<animation type="Conditional" condition="$EXP[L_TripOver]">
+					<effect type="fade" start="0" end="100" time="100" />
+					<effect type="zoom" start="160.000" end="100.000" time="380" center="-693.33,298.33" tween="cubic" easing="in" />
+				</animation>
+				<control type="image">
+					<left>40</left>
+					<top>150</top>
+					<width>900</width>
+					<height>430</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="lumen/mask_tile.png" background="true">$VAR[L_OverPicture]</texture>
+				</control>
+				<control type="image">
+					<left>40</left>
+					<top>150</top>
+					<width>900</width>
+					<height>430</height>
+					<texture diffuse="lumen/mask_tile.png">lumen/bill_left.png</texture>
+				</control>
+				<control type="image">
+					<left>40</left>
+					<top>150</top>
+					<width>900</width>
+					<height>430</height>
+					<texture diffuse="lumen/mask_tile.png">lumen/grad_bottom.png</texture>
+				</control>
+			</control>
+		</control>
+	</include>
+	<include name="L_OverPage1">
+		<control type="group">
+			<visible>$EXP[L_TripOverBack] + Window.Previous(1154)</visible>
+			<animation type="Hidden">
+				<effect type="fade" start="100" end="100" time="380" />
+			</animation>
+			<control type="group">
+				<animation type="Conditional" condition="$EXP[L_TripOverBack] + Window.Previous(1154)">
+					<effect type="fade" start="0" end="100" time="100" delay="280" />
+					<effect type="zoom" start="62.500" end="100.000" time="380" center="-693.33,298.33" tween="cubic" easing="in" />
+				</animation>
+				<control type="image">
+					<left>480</left>
+					<top>0</top>
+					<width>S_right1440</width>
+					<height>810</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture background="true" diffuse="lumen/bd_large.png">$INFO[Window(Home).Property(lumen.movie.fanart)]</texture>
+				</control>
+				<control type="image">
+					<left>S_left0</left>
+					<top>S_top0</top>
+					<width>S_wide1920</width>
+					<height>S_tall1080</height>
+					<texture colordiffuse="C70B0B0F">lumen/white.png</texture>
+					<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.scrolled))</visible>
+				</control>
+			</control>
+		</control>
+		<control type="group">
+			<visible>$EXP[L_TripOverBack] + Window.Previous(1150)</visible>
+			<animation type="Hidden">
+				<effect type="fade" start="100" end="100" time="380" />
+			</animation>
+			<control type="group">
+				<animation type="Conditional" condition="$EXP[L_TripOverBack] + Window.Previous(1150)">
+					<effect type="fade" start="0" end="100" time="100" delay="280" />
+					<effect type="zoom" start="62.500" end="100.000" time="380" center="-693.33,298.33" tween="cubic" easing="in" />
+				</animation>
+				<control type="image">
+					<left>480</left>
+					<top>0</top>
+					<width>S_right1440</width>
+					<height>810</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture background="true" diffuse="lumen/bd_large.png">$INFO[Window(Home).Property(lumen.show.fanart)]</texture>
+				</control>
+			</control>
+		</control>
+	</include>
+	<include name="L_OverTileBack1">
+		<control type="group">
+			<animation type="Conditional" condition="$EXP[L_TripOverBack]">
+				<effect type="fade" start="100" end="0" time="80" delay="300" />
+				<effect type="zoom" start="100.000" end="160.000" time="380" center="-693.33,298.33" tween="cubic" easing="in" />
+			</animation>
+			<control type="image">
+				<left>40</left>
+				<top>150</top>
+				<width>900</width>
+				<height>430</height>
+				<aspectratio scalediffuse="false">scale</aspectratio>
+				<texture diffuse="lumen/mask_tile.png" background="true">$VAR[L_OverPicture]</texture>
+			</control>
+			<control type="image">
+				<left>40</left>
+				<top>150</top>
+				<width>900</width>
+				<height>430</height>
+				<texture diffuse="lumen/mask_tile.png">lumen/bill_left.png</texture>
+			</control>
+			<control type="image">
+				<left>40</left>
+				<top>150</top>
+				<width>900</width>
+				<height>430</height>
+				<texture diffuse="lumen/mask_tile.png">lumen/grad_bottom.png</texture>
+			</control>
+		</control>
+	</include>
+	<include name="L_OverGrows2">
+		<animation type="Conditional" condition="$EXP[L_TripOver]">
+			<effect type="fade" start="100" end="0" time="180" delay="30" />
+			<effect type="zoom" start="100.000" end="90.000" time="380" center="-7880.00,-51.25" tween="cubic" easing="in" />
+		</animation>
+	</include>
+	<include name="L_OverTileGoes2">
+		<control type="group">
+			<visible>$EXP[L_TripOver]</visible>
+			<animation type="Hidden">
+				<effect type="fade" start="100" end="100" time="380" />
+			</animation>
+			<control type="group">
+				<animation type="Conditional" condition="$EXP[L_TripOver]">
+					<effect type="fade" start="0" end="100" time="100" />
+					<effect type="zoom" start="111.111" end="100.000" time="380" center="-7880.00,-51.25" tween="cubic" easing="in" />
+				</animation>
+				<control type="image">
+					<left>40</left>
+					<top>150</top>
+					<width>900</width>
+					<height>430</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="lumen/mask_tile.png" background="true">$VAR[L_OverPicture]</texture>
+				</control>
+				<control type="image">
+					<left>40</left>
+					<top>150</top>
+					<width>900</width>
+					<height>430</height>
+					<texture diffuse="lumen/mask_tile.png">lumen/bill_left.png</texture>
+				</control>
+				<control type="image">
+					<left>40</left>
+					<top>150</top>
+					<width>900</width>
+					<height>430</height>
+					<texture diffuse="lumen/mask_tile.png">lumen/grad_bottom.png</texture>
+				</control>
+			</control>
+		</control>
+	</include>
+	<include name="L_OverPage2">
+		<control type="group">
+			<visible>$EXP[L_TripOverBack] + Window.Previous(1154)</visible>
+			<animation type="Hidden">
+				<effect type="fade" start="100" end="100" time="380" />
+			</animation>
+			<control type="group">
+				<animation type="Conditional" condition="$EXP[L_TripOverBack] + Window.Previous(1154)">
+					<effect type="fade" start="0" end="100" time="100" delay="280" />
+					<effect type="zoom" start="90.000" end="100.000" time="380" center="-7880.00,-51.25" tween="cubic" easing="in" />
+				</animation>
+				<control type="image">
+					<left>920</left>
+					<top>130</top>
+					<width>S_right1000</width>
+					<height>563</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture background="true" diffuse="lumen/bd_info.png">$INFO[Window(Home).Property(lumen.movie.fanart)]</texture>
+				</control>
+				<control type="image">
+					<left>920</left>
+					<top>-433</top>
+					<width>S_right1000</width>
+					<height>563</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture background="true" flipy="true" diffuse="lumen/bd_info_top.png">$INFO[Window(Home).Property(lumen.movie.fanart)]</texture>
+				</control>
+				<control type="image">
+					<left>S_left0</left>
+					<top>S_top0</top>
+					<width>S_wide1920</width>
+					<height>S_tall1080</height>
+					<texture colordiffuse="C70B0B0F">lumen/white.png</texture>
+					<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.scrolled))</visible>
+				</control>
+			</control>
+		</control>
+		<control type="group">
+			<visible>$EXP[L_TripOverBack] + Window.Previous(1150)</visible>
+			<animation type="Hidden">
+				<effect type="fade" start="100" end="100" time="380" />
+			</animation>
+			<control type="group">
+				<animation type="Conditional" condition="$EXP[L_TripOverBack] + Window.Previous(1150)">
+					<effect type="fade" start="0" end="100" time="100" delay="280" />
+					<effect type="zoom" start="90.000" end="100.000" time="380" center="-7880.00,-51.25" tween="cubic" easing="in" />
+				</animation>
+				<control type="image">
+					<left>920</left>
+					<top>130</top>
+					<width>S_right1000</width>
+					<height>563</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture background="true" diffuse="lumen/bd_info.png">$INFO[Window(Home).Property(lumen.show.fanart)]</texture>
+				</control>
+				<control type="image">
+					<left>920</left>
+					<top>-433</top>
+					<width>S_right1000</width>
+					<height>563</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture background="true" flipy="true" diffuse="lumen/bd_info_top.png">$INFO[Window(Home).Property(lumen.show.fanart)]</texture>
+				</control>
+			</control>
+		</control>
+	</include>
+	<include name="L_OverTileBack2">
+		<control type="group">
+			<animation type="Conditional" condition="$EXP[L_TripOverBack]">
+				<effect type="fade" start="100" end="0" time="80" delay="300" />
+				<effect type="zoom" start="100.000" end="111.111" time="380" center="-7880.00,-51.25" tween="cubic" easing="in" />
+			</animation>
+			<control type="image">
+				<left>40</left>
+				<top>150</top>
+				<width>900</width>
+				<height>430</height>
+				<aspectratio scalediffuse="false">scale</aspectratio>
+				<texture diffuse="lumen/mask_tile.png" background="true">$VAR[L_OverPicture]</texture>
+			</control>
+			<control type="image">
+				<left>40</left>
+				<top>150</top>
+				<width>900</width>
+				<height>430</height>
+				<texture diffuse="lumen/mask_tile.png">lumen/bill_left.png</texture>
+			</control>
+			<control type="image">
+				<left>40</left>
+				<top>150</top>
+				<width>900</width>
+				<height>430</height>
+				<texture diffuse="lumen/mask_tile.png">lumen/grad_bottom.png</texture>
+			</control>
+		</control>
+	</include>
+	<include name="L_OverGrows3">
+		<animation type="Conditional" condition="$EXP[L_TripOver]">
+			<effect type="fade" start="100" end="0" time="180" delay="30" />
+			<effect type="zoom" start="100.000" end="112.500" time="380" center="9400.00,257.00" tween="cubic" easing="in" />
+		</animation>
+	</include>
+	<include name="L_OverTileGoes3">
+		<control type="group">
+			<visible>$EXP[L_TripOver]</visible>
+			<animation type="Hidden">
+				<effect type="fade" start="100" end="100" time="380" />
+			</animation>
+			<control type="group">
+				<animation type="Conditional" condition="$EXP[L_TripOver]">
+					<effect type="fade" start="0" end="100" time="100" />
+					<effect type="zoom" start="88.889" end="100.000" time="380" center="9400.00,257.00" tween="cubic" easing="in" />
+				</animation>
+				<control type="image">
+					<left>40</left>
+					<top>150</top>
+					<width>900</width>
+					<height>430</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture diffuse="lumen/mask_tile.png" background="true">$VAR[L_OverPicture]</texture>
+				</control>
+				<control type="image">
+					<left>40</left>
+					<top>150</top>
+					<width>900</width>
+					<height>430</height>
+					<texture diffuse="lumen/mask_tile.png">lumen/bill_left.png</texture>
+				</control>
+				<control type="image">
+					<left>40</left>
+					<top>150</top>
+					<width>900</width>
+					<height>430</height>
+					<texture diffuse="lumen/mask_tile.png">lumen/grad_bottom.png</texture>
+				</control>
+			</control>
+		</control>
+	</include>
+	<include name="L_OverPage3">
+		<control type="group">
+			<visible>$EXP[L_TripOverBack] + Window.Previous(1154)</visible>
+			<animation type="Hidden">
+				<effect type="fade" start="100" end="100" time="380" />
+			</animation>
+			<control type="group">
+				<animation type="Conditional" condition="$EXP[L_TripOverBack] + Window.Previous(1154)">
+					<effect type="fade" start="0" end="100" time="100" delay="280" />
+					<effect type="zoom" start="112.500" end="100.000" time="380" center="9400.00,257.00" tween="cubic" easing="in" />
+				</animation>
+				<control type="image">
+					<left>1080</left>
+					<top>128</top>
+					<width>800</width>
+					<height>450</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture background="true" diffuse="lumen/card_backdrop.png">$INFO[Window(Home).Property(lumen.movie.fanart)]</texture>
+				</control>
+				<control type="image">
+					<left>S_left0</left>
+					<top>S_top0</top>
+					<width>S_wide1920</width>
+					<height>S_tall1080</height>
+					<texture colordiffuse="C70B0B0F">lumen/white.png</texture>
+					<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.scrolled))</visible>
+				</control>
+			</control>
+		</control>
+		<control type="group">
+			<visible>$EXP[L_TripOverBack] + Window.Previous(1150)</visible>
+			<animation type="Hidden">
+				<effect type="fade" start="100" end="100" time="380" />
+			</animation>
+			<control type="group">
+				<animation type="Conditional" condition="$EXP[L_TripOverBack] + Window.Previous(1150)">
+					<effect type="fade" start="0" end="100" time="100" delay="280" />
+					<effect type="zoom" start="112.500" end="100.000" time="380" center="9400.00,257.00" tween="cubic" easing="in" />
+				</animation>
+				<control type="image">
+					<left>1080</left>
+					<top>128</top>
+					<width>800</width>
+					<height>450</height>
+					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture background="true" diffuse="lumen/card_backdrop.png">$INFO[Window(Home).Property(lumen.show.fanart)]</texture>
+				</control>
+			</control>
+		</control>
+	</include>
+	<include name="L_OverTileBack3">
+		<control type="group">
+			<animation type="Conditional" condition="$EXP[L_TripOverBack]">
+				<effect type="fade" start="100" end="0" time="80" delay="300" />
+				<effect type="zoom" start="100.000" end="88.889" time="380" center="9400.00,257.00" tween="cubic" easing="in" />
+			</animation>
+			<control type="image">
+				<left>40</left>
+				<top>150</top>
+				<width>900</width>
+				<height>430</height>
+				<aspectratio scalediffuse="false">scale</aspectratio>
+				<texture diffuse="lumen/mask_tile.png" background="true">$VAR[L_OverPicture]</texture>
+			</control>
+			<control type="image">
+				<left>40</left>
+				<top>150</top>
+				<width>900</width>
+				<height>430</height>
+				<texture diffuse="lumen/mask_tile.png">lumen/bill_left.png</texture>
+			</control>
+			<control type="image">
+				<left>40</left>
+				<top>150</top>
+				<width>900</width>
+				<height>430</height>
+				<texture diffuse="lumen/mask_tile.png">lumen/grad_bottom.png</texture>
+			</control>
+		</control>
+	</include>
 	<include name="L_HomeArt00">
 		<control type="group">
 			<visible>$EXP[L_TripFolds]</visible>
@@ -1453,12 +2676,14 @@
 				</animation>
 			</control>
 		</control>
+		<include>L_OverTileGoes0</include>
 	</include>
 	<include name="L_InfoArt00">
 		<animation type="Conditional" condition="$EXP[L_TripOut]">
 			<effect type="fade" start="100" end="0" time="260" delay="160" />
 			<effect type="zoom" start="100.000" end="75.000" time="420" center="S_right1920.00,0.00" tween="cubic" easing="in" />
 		</animation>
+		<include>L_OverGrows0</include>
 		<include condition="!Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_library_view),details) + !String.IsEqual(Skin.String(lumen_library_view),details_side)">L_WallGrows0</include>
 		<animation type="Conditional" condition="[$EXP[L_TripTitled] | $EXP[L_TripAgain] | $EXP[L_TripMore] | $EXP[L_TripLess] | $EXP[L_TripFolds]]">
 			<effect type="fade" start="100" end="0" time="300" />
@@ -1612,6 +2837,7 @@
 				</control>
 			</control>
 		</control>
+		<include>L_OverPage0</include>
 		<control type="group">
 			<visible>Window.IsActive(home)</visible>
 			<control type="group">
@@ -1716,11 +2942,13 @@
 				</animation>
 			</control>
 		</control>
+		<include>L_OverTileGoes1</include>
 	</include>
 	<include name="L_InfoArt01">
 		<animation type="Conditional" condition="$EXP[L_TripOut]">
 			<effect type="fade" start="100" end="0" time="260" />
 		</animation>
+		<include>L_OverGrows1</include>
 		<include condition="!Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_library_view),details) + !String.IsEqual(Skin.String(lumen_library_view),details_side)">L_WallGrows1</include>
 		<animation type="Conditional" condition="[$EXP[L_TripTitled] | $EXP[L_TripAgain] | $EXP[L_TripMore] | $EXP[L_TripLess] | $EXP[L_TripFolds]]">
 			<effect type="fade" start="100" end="0" time="300" />
@@ -1783,6 +3011,7 @@
 				</control>
 			</control>
 		</control>
+		<include>L_OverPage1</include>
 		<control type="group">
 			<visible>Window.IsActive(home)</visible>
 			<control type="group">
@@ -1864,12 +3093,14 @@
 				</animation>
 			</control>
 		</control>
+		<include>L_OverTileGoes2</include>
 	</include>
 	<include name="L_InfoArt02">
 		<animation type="Conditional" condition="$EXP[L_TripOut]">
 			<effect type="fade" start="100" end="0" time="260" delay="160" />
 			<effect type="zoom" start="100.000" end="144.000" time="420" center="S_right1920.00,425.45" tween="cubic" easing="in" />
 		</animation>
+		<include>L_OverGrows2</include>
 		<include condition="!Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_library_view),details) + !String.IsEqual(Skin.String(lumen_library_view),details_side)">L_WallGrows2</include>
 		<animation type="Conditional" condition="[$EXP[L_TripTitled] | $EXP[L_TripAgain] | $EXP[L_TripMore] | $EXP[L_TripLess] | $EXP[L_TripFolds]]">
 			<effect type="fade" start="100" end="0" time="300" />
@@ -1949,6 +3180,7 @@
 				</control>
 			</control>
 		</control>
+		<include>L_OverPage2</include>
 		<control type="group">
 			<visible>Window.IsActive(home)</visible>
 			<control type="group">
@@ -2034,12 +3266,14 @@
 				</animation>
 			</control>
 		</control>
+		<include>L_OverTileGoes3</include>
 	</include>
 	<include name="L_InfoArt03">
 		<animation type="Conditional" condition="$EXP[L_TripOut]">
 			<effect type="fade" start="100" end="0" time="260" delay="160" />
 			<effect type="zoom" start="100.000" end="180.000" time="420" center="1830.00,288.00" tween="cubic" easing="in" />
 		</animation>
+		<include>L_OverGrows3</include>
 		<include condition="!Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_library_view),details) + !String.IsEqual(Skin.String(lumen_library_view),details_side)">L_WallGrows3</include>
 		<animation type="Conditional" condition="[$EXP[L_TripTitled] | $EXP[L_TripAgain] | $EXP[L_TripMore] | $EXP[L_TripLess] | $EXP[L_TripFolds]]">
 			<effect type="fade" start="100" end="0" time="300" />
@@ -2103,6 +3337,7 @@
 				</control>
 			</control>
 		</control>
+		<include>L_OverPage3</include>
 		<control type="group">
 			<visible>Window.IsActive(home)</visible>
 			<control type="group">
@@ -2204,12 +3439,14 @@
 				</animation>
 			</control>
 		</control>
+		<include>L_OverTileGoes0</include>
 	</include>
 	<include name="L_InfoArt10">
 		<animation type="Conditional" condition="$EXP[L_TripOut]">
 			<effect type="fade" start="100" end="0" time="260" delay="160" />
 			<effect type="zoom" start="100.000" end="44.792" time="420" center="S_right1920.00,271.70" tween="cubic" easing="in" />
 		</animation>
+		<include>L_OverGrows0</include>
 		<include condition="!Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_library_view),details) + !String.IsEqual(Skin.String(lumen_library_view),details_side)">L_WallGrows0</include>
 		<animation type="Conditional" condition="[$EXP[L_TripTitled] | $EXP[L_TripAgain] | $EXP[L_TripMore] | $EXP[L_TripLess] | $EXP[L_TripFolds]]">
 			<effect type="fade" start="100" end="0" time="300" />
@@ -2391,6 +3628,7 @@
 				</control>
 			</control>
 		</control>
+		<include>L_OverPage0</include>
 		<control type="group">
 			<visible>Window.IsActive(home)</visible>
 			<control type="group">
@@ -2518,12 +3756,14 @@
 				</animation>
 			</control>
 		</control>
+		<include>L_OverTileGoes1</include>
 	</include>
 	<include name="L_InfoArt11">
 		<animation type="Conditional" condition="$EXP[L_TripOut]">
 			<effect type="fade" start="100" end="0" time="260" delay="160" />
 			<effect type="zoom" start="100.000" end="59.722" time="420" center="S_right1920.00,372.41" tween="cubic" easing="in" />
 		</animation>
+		<include>L_OverGrows1</include>
 		<include condition="!Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_library_view),details) + !String.IsEqual(Skin.String(lumen_library_view),details_side)">L_WallGrows1</include>
 		<animation type="Conditional" condition="[$EXP[L_TripTitled] | $EXP[L_TripAgain] | $EXP[L_TripMore] | $EXP[L_TripLess] | $EXP[L_TripFolds]]">
 			<effect type="fade" start="100" end="0" time="300" />
@@ -2587,6 +3827,7 @@
 				</control>
 			</control>
 		</control>
+		<include>L_OverPage1</include>
 		<control type="group">
 			<visible>Window.IsActive(home)</visible>
 			<control type="group">
@@ -2688,12 +3929,14 @@
 				</animation>
 			</control>
 		</control>
+		<include>L_OverTileGoes2</include>
 	</include>
 	<include name="L_InfoArt12">
 		<animation type="Conditional" condition="$EXP[L_TripOut]">
 			<effect type="fade" start="100" end="0" time="260" delay="160" />
 			<effect type="zoom" start="100.000" end="86.000" time="420" center="S_right1920.00,272.86" tween="cubic" easing="in" />
 		</animation>
+		<include>L_OverGrows2</include>
 		<include condition="!Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_library_view),details) + !String.IsEqual(Skin.String(lumen_library_view),details_side)">L_WallGrows2</include>
 		<animation type="Conditional" condition="[$EXP[L_TripTitled] | $EXP[L_TripAgain] | $EXP[L_TripMore] | $EXP[L_TripLess] | $EXP[L_TripFolds]]">
 			<effect type="fade" start="100" end="0" time="300" />
@@ -2773,6 +4016,7 @@
 				</control>
 			</control>
 		</control>
+		<include>L_OverPage2</include>
 		<control type="group">
 			<visible>Window.IsActive(home)</visible>
 			<control type="group">
@@ -2874,12 +4118,14 @@
 				</animation>
 			</control>
 		</control>
+		<include>L_OverTileGoes3</include>
 	</include>
 	<include name="L_InfoArt13">
 		<animation type="Conditional" condition="$EXP[L_TripOut]">
 			<effect type="fade" start="100" end="0" time="260" delay="160" />
 			<effect type="zoom" start="100.000" end="107.500" time="420" center="1346.67,-165.33" tween="cubic" easing="in" />
 		</animation>
+		<include>L_OverGrows3</include>
 		<include condition="!Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_library_view),details) + !String.IsEqual(Skin.String(lumen_library_view),details_side)">L_WallGrows3</include>
 		<animation type="Conditional" condition="[$EXP[L_TripTitled] | $EXP[L_TripAgain] | $EXP[L_TripMore] | $EXP[L_TripLess] | $EXP[L_TripFolds]]">
 			<effect type="fade" start="100" end="0" time="300" />
@@ -2943,6 +4189,7 @@
 				</control>
 			</control>
 		</control>
+		<include>L_OverPage3</include>
 		<control type="group">
 			<visible>Window.IsActive(home)</visible>
 			<control type="group">
@@ -3028,12 +4275,14 @@
 				</animation>
 			</control>
 		</control>
+		<include>L_OverTileGoes0</include>
 	</include>
 	<include name="L_InfoArt20">
 		<animation type="Conditional" condition="$EXP[L_TripOut]">
 			<effect type="fade" start="100" end="0" time="260" delay="160" />
 			<effect type="zoom" start="100.000" end="41.667" time="420" center="1851.43,219.43" tween="cubic" easing="in" />
 		</animation>
+		<include>L_OverGrows0</include>
 		<include condition="!Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_library_view),details) + !String.IsEqual(Skin.String(lumen_library_view),details_side)">L_WallGrows0</include>
 		<animation type="Conditional" condition="[$EXP[L_TripTitled] | $EXP[L_TripAgain] | $EXP[L_TripMore] | $EXP[L_TripLess] | $EXP[L_TripFolds]]">
 			<effect type="fade" start="100" end="0" time="300" />
@@ -3215,6 +4464,7 @@
 				</control>
 			</control>
 		</control>
+		<include>L_OverPage0</include>
 		<control type="group">
 			<visible>Window.IsActive(home)</visible>
 			<control type="group">
@@ -3326,12 +4576,14 @@
 				</animation>
 			</control>
 		</control>
+		<include>L_OverTileGoes1</include>
 	</include>
 	<include name="L_InfoArt21">
 		<animation type="Conditional" condition="$EXP[L_TripOut]">
 			<effect type="fade" start="100" end="0" time="260" delay="160" />
 			<effect type="zoom" start="100.000" end="55.556" time="420" center="1830.00,288.00" tween="cubic" easing="in" />
 		</animation>
+		<include>L_OverGrows1</include>
 		<include condition="!Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_library_view),details) + !String.IsEqual(Skin.String(lumen_library_view),details_side)">L_WallGrows1</include>
 		<animation type="Conditional" condition="[$EXP[L_TripTitled] | $EXP[L_TripAgain] | $EXP[L_TripMore] | $EXP[L_TripLess] | $EXP[L_TripFolds]]">
 			<effect type="fade" start="100" end="0" time="300" />
@@ -3395,6 +4647,7 @@
 				</control>
 			</control>
 		</control>
+		<include>L_OverPage1</include>
 		<control type="group">
 			<visible>Window.IsActive(home)</visible>
 			<control type="group">
@@ -3480,12 +4733,14 @@
 				</animation>
 			</control>
 		</control>
+		<include>L_OverTileGoes2</include>
 	</include>
 	<include name="L_InfoArt22">
 		<animation type="Conditional" condition="$EXP[L_TripOut]">
 			<effect type="fade" start="100" end="0" time="260" delay="160" />
 			<effect type="zoom" start="100.000" end="80.000" time="420" center="1720.00,120.00" tween="cubic" easing="in" />
 		</animation>
+		<include>L_OverGrows2</include>
 		<include condition="!Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_library_view),details) + !String.IsEqual(Skin.String(lumen_library_view),details_side)">L_WallGrows2</include>
 		<animation type="Conditional" condition="[$EXP[L_TripTitled] | $EXP[L_TripAgain] | $EXP[L_TripMore] | $EXP[L_TripLess] | $EXP[L_TripFolds]]">
 			<effect type="fade" start="100" end="0" time="300" />
@@ -3565,6 +4820,7 @@
 				</control>
 			</control>
 		</control>
+		<include>L_OverPage2</include>
 		<control type="group">
 			<visible>Window.IsActive(home)</visible>
 			<control type="group">
@@ -3650,11 +4906,13 @@
 				</animation>
 			</control>
 		</control>
+		<include>L_OverTileGoes3</include>
 	</include>
 	<include name="L_InfoArt23">
 		<animation type="Conditional" condition="$EXP[L_TripOut]">
 			<effect type="fade" start="100" end="0" time="260" />
 		</animation>
+		<include>L_OverGrows3</include>
 		<include condition="!Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_library_view),details) + !String.IsEqual(Skin.String(lumen_library_view),details_side)">L_WallGrows3</include>
 		<animation type="Conditional" condition="[$EXP[L_TripTitled] | $EXP[L_TripAgain] | $EXP[L_TripMore] | $EXP[L_TripLess] | $EXP[L_TripFolds]]">
 			<effect type="fade" start="100" end="0" time="300" />
@@ -3717,6 +4975,7 @@
 				</control>
 			</control>
 		</control>
+		<include>L_OverPage3</include>
 		<control type="group">
 			<visible>Window.IsActive(home)</visible>
 			<control type="group">
@@ -18010,6 +19269,10 @@
 		<animation type="Conditional" condition="$EXP[L_TripOut] + String.IsEqual(Window(Home).Property(lumen.trip.stage),surprise)">
 			<effect type="slide" start="0,0" end="0,98" time="360" tween="cubic" easing="in" />
 		</animation>
+		<animation type="Conditional" condition="$EXP[L_TripOver]">
+			<effect type="slide" start="0,0" end="28,200" time="380" tween="cubic" easing="in" />
+			<effect type="zoom" start="100" end="75.00" time="380" center="0,270" tween="cubic" easing="in" />
+		</animation>
 		<animation type="Conditional" condition="$EXP[L_TripOut]">
 			<effect type="slide" start="0,0" end="0,40" time="360" tween="cubic" easing="in" />
 			<effect type="zoom" start="100" end="90" time="360" center="0,270" tween="cubic" easing="in" />
@@ -18027,6 +19290,9 @@
 	<include name="L_MvName">
 		<animation type="Conditional" condition="$EXP[L_TripOut] + String.IsEqual(Window(Home).Property(lumen.trip.stage),surprise)">
 			<effect type="slide" start="0,0" end="0,98" time="360" tween="cubic" easing="in" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_TripOver]">
+			<effect type="slide" start="0,0" end="28,200" time="380" tween="cubic" easing="in" />
 		</animation>
 		<animation type="Conditional" condition="$EXP[L_TripOut]">
 			<effect type="slide" start="0,0" end="0,40" time="360" tween="cubic" easing="in" />
@@ -18208,7 +19474,7 @@
 				<effect type="fade" start="100" end="100" time="420" />
 			</animation>
 			<control type="group">
-				<visible>!String.IsEqual(Window(Home).Property(lumen.trip.stage),person) + !String.IsEqual(Window(Home).Property(lumen.trip.stage),film) + !String.IsEqual(Window(Home).Property(lumen.trip.stage),wall)</visible>
+				<visible>!String.IsEqual(Window(Home).Property(lumen.trip.stage),person) + !String.IsEqual(Window(Home).Property(lumen.trip.stage),film) + !String.IsEqual(Window(Home).Property(lumen.trip.stage),wall) + !String.IsEqual(Window(Home).Property(lumen.trip.stage),tile)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripOut] + String.IsEqual(Window(Home).Property(lumen.trip.stage),surprise)">
 					<effect type="slide" start="0,0" end="0,98" time="360" tween="cubic" easing="in" />
 				</animation>
@@ -18241,8 +19507,12 @@
 				</control>
 			</control>
 			<control type="group">
-				<visible>!String.IsEqual(Window(Home).Property(lumen.trip.stage),film)</visible>
+				<visible>!String.IsEqual(Window(Home).Property(lumen.trip.stage),film) + !String.IsEqual(Window(Home).Property(lumen.trip.stage),tile)</visible>
 				<include>L_HomeLeft</include>
+			</control>
+			<control type="group">
+				<visible>String.IsEqual(Window(Home).Property(lumen.trip.stage),tile)</visible>
+				<include>L_OverLeft</include>
 			</control>
 			<include condition="!Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_library_view),details) + !String.IsEqual(Skin.String(lumen_library_view),details_side)">L_WallLeft</include>
 			<include condition="!Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_library_view),details) + !String.IsEqual(Skin.String(lumen_library_view),details_side)">L_WallToMv</include>
@@ -18368,6 +19638,10 @@
 		<animation type="Conditional" condition="$EXP[L_TripOut] + String.IsEqual(Window(Home).Property(lumen.trip.stage),surprise)">
 			<effect type="slide" start="0,0" end="0,98" time="360" tween="cubic" easing="in" />
 		</animation>
+		<animation type="Conditional" condition="$EXP[L_TripOver]">
+			<effect type="slide" start="0,0" end="28,160" time="380" tween="cubic" easing="in" />
+			<effect type="zoom" start="100" end="68.18" time="380" center="0,310" tween="cubic" easing="in" />
+		</animation>
 		<animation type="Conditional" condition="$EXP[L_TripOut]">
 			<effect type="slide" start="0,0" end="0,0" time="360" tween="cubic" easing="in" />
 			<effect type="zoom" start="100" end="90" time="360" center="0,310" tween="cubic" easing="in" />
@@ -18384,6 +19658,9 @@
 	<include name="L_ShName">
 		<animation type="Conditional" condition="$EXP[L_TripOut] + String.IsEqual(Window(Home).Property(lumen.trip.stage),surprise)">
 			<effect type="slide" start="0,0" end="0,98" time="360" tween="cubic" easing="in" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_TripOver]">
+			<effect type="slide" start="0,0" end="28,160" time="380" tween="cubic" easing="in" />
 		</animation>
 		<animation type="Conditional" condition="$EXP[L_TripOut]">
 			<effect type="slide" start="0,0" end="0,0" time="360" tween="cubic" easing="in" />
@@ -18598,7 +19875,7 @@
 				<effect type="fade" start="100" end="100" time="420" />
 			</animation>
 			<control type="group">
-				<visible>!String.IsEqual(Window(Home).Property(lumen.trip.stage),person) + !String.IsEqual(Window(Home).Property(lumen.trip.stage),film) + !String.IsEqual(Window(Home).Property(lumen.trip.stage),wall)</visible>
+				<visible>!String.IsEqual(Window(Home).Property(lumen.trip.stage),person) + !String.IsEqual(Window(Home).Property(lumen.trip.stage),film) + !String.IsEqual(Window(Home).Property(lumen.trip.stage),wall) + !String.IsEqual(Window(Home).Property(lumen.trip.stage),tile)</visible>
 				<animation type="Conditional" condition="$EXP[L_TripOut] + String.IsEqual(Window(Home).Property(lumen.trip.stage),surprise)">
 					<effect type="slide" start="0,0" end="0,98" time="360" tween="cubic" easing="in" />
 				</animation>
@@ -18631,8 +19908,12 @@
 				</control>
 			</control>
 			<control type="group">
-				<visible>!String.IsEqual(Window(Home).Property(lumen.trip.stage),film)</visible>
+				<visible>!String.IsEqual(Window(Home).Property(lumen.trip.stage),film) + !String.IsEqual(Window(Home).Property(lumen.trip.stage),tile)</visible>
 				<include>L_HomeLeft</include>
+			</control>
+			<control type="group">
+				<visible>String.IsEqual(Window(Home).Property(lumen.trip.stage),tile)</visible>
+				<include>L_OverLeft</include>
 			</control>
 			<include condition="!Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_library_view),details) + !String.IsEqual(Skin.String(lumen_library_view),details_side)">L_WallLeft</include>
 			<include condition="!Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_library_view),details) + !String.IsEqual(Skin.String(lumen_library_view),details_side)">L_WallToSh</include>
@@ -18755,11 +20036,12 @@
 		</control>
 	</include>
 	<include name="L_HomeLeaves">
-		<onunload condition="$EXP[L_TripLeaves] + [Window.Next(1153) + [[String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),search)] | $EXP[L_TripOnWall]] | [String.IsEqual(Window(Home).Property(lumen.page),surprise) | [String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),search)] | $EXP[L_TripOnWall]] + [[[Window.IsActive(1153) + !$EXP[L_ListOther] | [String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),search)] | $EXP[L_TripOnWall]] + [!Window.IsActive(1157) | $EXP[L_PersonCards]] + String.IsEqual(Window(Home).Property(lumen.movie.id),Container.ListItem.Property(tmdb_id)) | !Window.IsActive(1153) + !Window.IsActive(1157) + String.IsEqual(Window(Home).Property(lumen.page),surprise) + [!String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + String.IsEqual(Window(Home).Property(lumen.movie.id),Container(1710).ListItem.Property(tmdb_id)) | String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + String.IsEqual(Window(Home).Property(lumen.movie.id),Container(1715).ListItem.Property(tmdb_id))]] | [[Window.IsActive(1153) + !$EXP[L_ListOther] | [String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),search)] | $EXP[L_TripOnWall]] + [!Window.IsActive(1157) | $EXP[L_PersonCards]] + String.IsEqual(Window(Home).Property(lumen.show.id),Container.ListItem.Property(tmdb_id)) | !Window.IsActive(1153) + !Window.IsActive(1157) + String.IsEqual(Window(Home).Property(lumen.page),surprise) + [!String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + String.IsEqual(Window(Home).Property(lumen.show.id),Container(1710).ListItem.Property(tmdb_id)) | String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + String.IsEqual(Window(Home).Property(lumen.show.id),Container(1715).ListItem.Property(tmdb_id))]]]] + ![$EXP[L_TripLeaves] + $EXP[L_TripOnLines]] + !String.IsEqual(Window(Home).Property(lumen.info.opens),1)">SetProperty(lumen.info.opens,1,home)</onunload>
-		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_TripOnLines] + !String.IsEqual(Window(Home).Property(lumen.info.opens),1)">SetProperty(lumen.info.opens,1,home)</onunload>
-		<onunload condition="$EXP[L_TripLeaves] + [String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),search)] + ![$EXP[L_TripLeaves] + [$EXP[L_TripOnWall] | $EXP[L_OnStyledRow] | $EXP[L_TripOnLines]]] + !String.IsEqual(Window(Home).Property(lumen.trip.stage),rows)">SetProperty(lumen.trip.stage,rows,home)</onunload>
-		<onunload condition="$EXP[L_TripLeaves] + String.IsEqual(Window(Home).Property(lumen.page),surprise) + ![$EXP[L_TripLeaves] + [$EXP[L_TripOnWall] | $EXP[L_OnStyledRow] | $EXP[L_TripOnLines]]] + !String.IsEqual(Window(Home).Property(lumen.trip.stage),surprise)">SetProperty(lumen.trip.stage,surprise,home)</onunload>
-		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_TripOnWall] + ![$EXP[L_TripLeaves] + [$EXP[L_OnStyledRow] | $EXP[L_TripOnLines]]] + !String.IsEqual(Window(Home).Property(lumen.trip.stage),wall)">SetProperty(lumen.trip.stage,wall,home)</onunload>
+		<onunload condition="$EXP[L_TripLeaves] + [Window.Next(1153) + [[String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),search)] | $EXP[L_TripOnWall]] | [String.IsEqual(Window(Home).Property(lumen.page),surprise) | [String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),search)] | $EXP[L_TripOnWall]] + [[[Window.IsActive(1153) + !$EXP[L_ListOther] | [String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),search)] | $EXP[L_TripOnWall]] + [!Window.IsActive(1157) | $EXP[L_PersonCards]] + String.IsEqual(Window(Home).Property(lumen.movie.id),Container.ListItem.Property(tmdb_id)) | !Window.IsActive(1153) + !Window.IsActive(1157) + String.IsEqual(Window(Home).Property(lumen.page),surprise) + [!String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + String.IsEqual(Window(Home).Property(lumen.movie.id),Container(1710).ListItem.Property(tmdb_id)) | String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + String.IsEqual(Window(Home).Property(lumen.movie.id),Container(1715).ListItem.Property(tmdb_id))]] | [[Window.IsActive(1153) + !$EXP[L_ListOther] | [String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),search)] | $EXP[L_TripOnWall]] + [!Window.IsActive(1157) | $EXP[L_PersonCards]] + String.IsEqual(Window(Home).Property(lumen.show.id),Container.ListItem.Property(tmdb_id)) | !Window.IsActive(1153) + !Window.IsActive(1157) + String.IsEqual(Window(Home).Property(lumen.page),surprise) + [!String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + String.IsEqual(Window(Home).Property(lumen.show.id),Container(1710).ListItem.Property(tmdb_id)) | String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + String.IsEqual(Window(Home).Property(lumen.show.id),Container(1715).ListItem.Property(tmdb_id))]]]] + ![$EXP[L_TripLeaves] + [$EXP[L_TripOnLines] | $EXP[L_TripOnOver]]] + !String.IsEqual(Window(Home).Property(lumen.info.opens),1)">SetProperty(lumen.info.opens,1,home)</onunload>
+		<onunload condition="$EXP[L_TripLeaves] + [$EXP[L_TripOnLines] | $EXP[L_TripOnOver]] + !String.IsEqual(Window(Home).Property(lumen.info.opens),1)">SetProperty(lumen.info.opens,1,home)</onunload>
+		<onunload condition="$EXP[L_TripLeaves] + [String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),search)] + ![$EXP[L_TripLeaves] + [$EXP[L_TripOnWall] | $EXP[L_TripOnOver] | $EXP[L_OnStyledRow] | $EXP[L_TripOnLines]]] + !String.IsEqual(Window(Home).Property(lumen.trip.stage),rows)">SetProperty(lumen.trip.stage,rows,home)</onunload>
+		<onunload condition="$EXP[L_TripLeaves] + String.IsEqual(Window(Home).Property(lumen.page),surprise) + ![$EXP[L_TripLeaves] + [$EXP[L_TripOnWall] | $EXP[L_TripOnOver] | $EXP[L_OnStyledRow] | $EXP[L_TripOnLines]]] + !String.IsEqual(Window(Home).Property(lumen.trip.stage),surprise)">SetProperty(lumen.trip.stage,surprise,home)</onunload>
+		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_TripOnWall] + ![$EXP[L_TripLeaves] + [$EXP[L_TripOnOver] | $EXP[L_OnStyledRow] | $EXP[L_TripOnLines]]] + !String.IsEqual(Window(Home).Property(lumen.trip.stage),wall)">SetProperty(lumen.trip.stage,wall,home)</onunload>
+		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_TripOnOver] + ![$EXP[L_TripLeaves] + [$EXP[L_OnStyledRow] | $EXP[L_TripOnLines]]] + !String.IsEqual(Window(Home).Property(lumen.trip.stage),tile)">SetProperty(lumen.trip.stage,tile,home)</onunload>
 		<onunload condition="$EXP[L_TripLeaves] + [$EXP[L_OnStyledRow] | $EXP[L_TripOnLines]] + !String.IsEqual(Window(Home).Property(lumen.trip.stage),styled)">SetProperty(lumen.trip.stage,styled,home)</onunload>
 		<onunload condition="![$EXP[L_TripPoster]] + ![$EXP[L_TripWide]] + ![$EXP[L_TripPicks]] + ![$EXP[L_TripWallLeaves]] + !String.IsEmpty(Window(Home).Property(lumen.trip.row))">ClearProperty(lumen.trip.row,home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + ![$EXP[L_TripWide]] + ![$EXP[L_TripPicks]] + ![$EXP[L_TripWallLeaves]] + !String.IsEqual(Window(Home).Property(lumen.trip.row),poster)">SetProperty(lumen.trip.row,poster,home)</onunload>
@@ -18808,6 +20090,9 @@
 		<onunload condition="Window.Next(1153)">SetProperty(lumen.trip.name,$ESCVAR[L_Hero_name],home)</onunload>
 		<onunload condition="Window.Next(1153)">SetProperty(lumen.trip.plot,$ESCVAR[L_Hero_plot],home)</onunload>
 		<onunload condition="Window.Next(1153) + [[String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),search)] | $EXP[L_TripOnWall]] + !String.IsEqual(Window(Home).Property(lumen.trip.turning),1)">SetProperty(lumen.trip.turning,1,home)</onunload>
+		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_TripOnOver]">SetProperty(lumen.trip.tileline,$ESCINFO[Container(1501).ListItem.Property(line)],home)</onunload>
+		<onunload condition="$EXP[L_TripLeaves] + $EXP[L_TripOnOver]">SetProperty(lumen.trip.tilestep,$ESCINFO[Container(1501).ListItem.Property(step)],home)</onunload>
+		<onunload condition="!String.IsEmpty(Window(Home).Property(lumen.over.goes))">ClearProperty(lumen.over.goes,home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(0).Property(extra) + !String.IsEqual(Container.ListItemPosition(0).Property(badge),Window(Home).Property(lumen.trip.p0.badge))">SetProperty(lumen.trip.p0.badge,$ESCINFO[Container.ListItemPosition(0).Property(badge)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + !String.IsEqual(Container.ListItemPosition(0).Property(extra),Window(Home).Property(lumen.trip.p0.extra))">SetProperty(lumen.trip.p0.extra,$ESCINFO[Container.ListItemPosition(0).Property(extra)],home)</onunload>
 		<onunload condition="$EXP[L_TripPoster] + Container.ListItemPosition(0).Property(extra)">SetProperty(lumen.trip.p0.label,$ESCINFO[Container.ListItemPosition(0).Label],home)</onunload>
@@ -19093,11 +20378,12 @@
 		<include condition="!Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_library_view),details) + !String.IsEqual(Skin.String(lumen_library_view),details_side)">L_WallLeaves</include>
 	</include>
 	<include name="L_HomeLeavesAhead">
-		<onload condition="$EXP[L_TripLeaves] + [Window.Next(1153) + [[String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),search)] | $EXP[L_TripOnWall]] | [String.IsEqual(Window(Home).Property(lumen.page),surprise) | [String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),search)] | $EXP[L_TripOnWall]] + [[[Window.IsActive(1153) + !$EXP[L_ListOther] | [String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),search)] | $EXP[L_TripOnWall]] + [!Window.IsActive(1157) | $EXP[L_PersonCards]] + String.IsEqual(Window(Home).Property(lumen.movie.id),Container.ListItem.Property(tmdb_id)) | !Window.IsActive(1153) + !Window.IsActive(1157) + String.IsEqual(Window(Home).Property(lumen.page),surprise) + [!String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + String.IsEqual(Window(Home).Property(lumen.movie.id),Container(1710).ListItem.Property(tmdb_id)) | String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + String.IsEqual(Window(Home).Property(lumen.movie.id),Container(1715).ListItem.Property(tmdb_id))]] | [[Window.IsActive(1153) + !$EXP[L_ListOther] | [String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),search)] | $EXP[L_TripOnWall]] + [!Window.IsActive(1157) | $EXP[L_PersonCards]] + String.IsEqual(Window(Home).Property(lumen.show.id),Container.ListItem.Property(tmdb_id)) | !Window.IsActive(1153) + !Window.IsActive(1157) + String.IsEqual(Window(Home).Property(lumen.page),surprise) + [!String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + String.IsEqual(Window(Home).Property(lumen.show.id),Container(1710).ListItem.Property(tmdb_id)) | String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + String.IsEqual(Window(Home).Property(lumen.show.id),Container(1715).ListItem.Property(tmdb_id))]]]] + ![$EXP[L_TripLeaves] + $EXP[L_TripOnLines]] + !String.IsEqual(Window(Home).Property(lumen.info.opens),1)">Noop</onload>
-		<onload condition="$EXP[L_TripLeaves] + $EXP[L_TripOnLines] + !String.IsEqual(Window(Home).Property(lumen.info.opens),1)">Noop</onload>
-		<onload condition="$EXP[L_TripLeaves] + [String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),search)] + ![$EXP[L_TripLeaves] + [$EXP[L_TripOnWall] | $EXP[L_OnStyledRow] | $EXP[L_TripOnLines]]] + !String.IsEqual(Window(Home).Property(lumen.trip.stage),rows)">Noop</onload>
-		<onload condition="$EXP[L_TripLeaves] + String.IsEqual(Window(Home).Property(lumen.page),surprise) + ![$EXP[L_TripLeaves] + [$EXP[L_TripOnWall] | $EXP[L_OnStyledRow] | $EXP[L_TripOnLines]]] + !String.IsEqual(Window(Home).Property(lumen.trip.stage),surprise)">Noop</onload>
-		<onload condition="$EXP[L_TripLeaves] + $EXP[L_TripOnWall] + ![$EXP[L_TripLeaves] + [$EXP[L_OnStyledRow] | $EXP[L_TripOnLines]]] + !String.IsEqual(Window(Home).Property(lumen.trip.stage),wall)">Noop</onload>
+		<onload condition="$EXP[L_TripLeaves] + [Window.Next(1153) + [[String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),search)] | $EXP[L_TripOnWall]] | [String.IsEqual(Window(Home).Property(lumen.page),surprise) | [String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),search)] | $EXP[L_TripOnWall]] + [[[Window.IsActive(1153) + !$EXP[L_ListOther] | [String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),search)] | $EXP[L_TripOnWall]] + [!Window.IsActive(1157) | $EXP[L_PersonCards]] + String.IsEqual(Window(Home).Property(lumen.movie.id),Container.ListItem.Property(tmdb_id)) | !Window.IsActive(1153) + !Window.IsActive(1157) + String.IsEqual(Window(Home).Property(lumen.page),surprise) + [!String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + String.IsEqual(Window(Home).Property(lumen.movie.id),Container(1710).ListItem.Property(tmdb_id)) | String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + String.IsEqual(Window(Home).Property(lumen.movie.id),Container(1715).ListItem.Property(tmdb_id))]] | [[Window.IsActive(1153) + !$EXP[L_ListOther] | [String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),search)] | $EXP[L_TripOnWall]] + [!Window.IsActive(1157) | $EXP[L_PersonCards]] + String.IsEqual(Window(Home).Property(lumen.show.id),Container.ListItem.Property(tmdb_id)) | !Window.IsActive(1153) + !Window.IsActive(1157) + String.IsEqual(Window(Home).Property(lumen.page),surprise) + [!String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + String.IsEqual(Window(Home).Property(lumen.show.id),Container(1710).ListItem.Property(tmdb_id)) | String.IsEqual(Window(Home).Property(lumen.rnd.media),tv) + String.IsEqual(Window(Home).Property(lumen.show.id),Container(1715).ListItem.Property(tmdb_id))]]]] + ![$EXP[L_TripLeaves] + [$EXP[L_TripOnLines] | $EXP[L_TripOnOver]]] + !String.IsEqual(Window(Home).Property(lumen.info.opens),1)">Noop</onload>
+		<onload condition="$EXP[L_TripLeaves] + [$EXP[L_TripOnLines] | $EXP[L_TripOnOver]] + !String.IsEqual(Window(Home).Property(lumen.info.opens),1)">Noop</onload>
+		<onload condition="$EXP[L_TripLeaves] + [String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),search)] + ![$EXP[L_TripLeaves] + [$EXP[L_TripOnWall] | $EXP[L_TripOnOver] | $EXP[L_OnStyledRow] | $EXP[L_TripOnLines]]] + !String.IsEqual(Window(Home).Property(lumen.trip.stage),rows)">Noop</onload>
+		<onload condition="$EXP[L_TripLeaves] + String.IsEqual(Window(Home).Property(lumen.page),surprise) + ![$EXP[L_TripLeaves] + [$EXP[L_TripOnWall] | $EXP[L_TripOnOver] | $EXP[L_OnStyledRow] | $EXP[L_TripOnLines]]] + !String.IsEqual(Window(Home).Property(lumen.trip.stage),surprise)">Noop</onload>
+		<onload condition="$EXP[L_TripLeaves] + $EXP[L_TripOnWall] + ![$EXP[L_TripLeaves] + [$EXP[L_TripOnOver] | $EXP[L_OnStyledRow] | $EXP[L_TripOnLines]]] + !String.IsEqual(Window(Home).Property(lumen.trip.stage),wall)">Noop</onload>
+		<onload condition="$EXP[L_TripLeaves] + $EXP[L_TripOnOver] + ![$EXP[L_TripLeaves] + [$EXP[L_OnStyledRow] | $EXP[L_TripOnLines]]] + !String.IsEqual(Window(Home).Property(lumen.trip.stage),tile)">Noop</onload>
 		<onload condition="$EXP[L_TripLeaves] + [$EXP[L_OnStyledRow] | $EXP[L_TripOnLines]] + !String.IsEqual(Window(Home).Property(lumen.trip.stage),styled)">Noop</onload>
 		<onload condition="![$EXP[L_TripPoster]] + ![$EXP[L_TripWide]] + ![$EXP[L_TripPicks]] + ![$EXP[L_TripWallLeaves]] + !String.IsEmpty(Window(Home).Property(lumen.trip.row))">Noop</onload>
 		<onload condition="$EXP[L_TripPoster] + ![$EXP[L_TripWide]] + ![$EXP[L_TripPicks]] + ![$EXP[L_TripWallLeaves]] + !String.IsEqual(Window(Home).Property(lumen.trip.row),poster)">Noop</onload>
@@ -19131,6 +20417,8 @@
 		<onload condition="$EXP[L_TripPicks]">Noop</onload>
 		<onload condition="Window.Next(1153)">Noop</onload>
 		<onload condition="Window.Next(1153) + [[String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),search)] | $EXP[L_TripOnWall]] + !String.IsEqual(Window(Home).Property(lumen.trip.turning),1)">Noop</onload>
+		<onload condition="$EXP[L_TripLeaves] + $EXP[L_TripOnOver]">Noop</onload>
+		<onload condition="!String.IsEmpty(Window(Home).Property(lumen.over.goes))">Noop</onload>
 		<onload condition="$EXP[L_TripPoster] + Container.ListItemPosition(0).Property(extra) + !String.IsEqual(Container.ListItemPosition(0).Property(badge),Window(Home).Property(lumen.trip.p0.badge))">Noop</onload>
 		<onload condition="$EXP[L_TripPoster] + !String.IsEqual(Container.ListItemPosition(0).Property(extra),Window(Home).Property(lumen.trip.p0.extra))">Noop</onload>
 		<onload condition="$EXP[L_TripPoster] + Container.ListItemPosition(0).Property(extra)">Noop</onload>

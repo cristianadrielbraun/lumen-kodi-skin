@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.73.1" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.74.0" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
-		<import addon="plugin.video.lumen" version="0.56.1"/>
+		<import addon="plugin.video.lumen" version="0.57.0"/>
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false">
 		<res width="1920" height="1536" aspect="1920:1536" folder="xml" />
@@ -32,7 +32,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.73.1: The main page no longer shows for a moment between a page of music and the player. When you play something from an album, artist, playlist or genre, one page now fades into the other, and it's the same when you press Stop or Back.</news>
+		<news>0.74.0: In the Library tab's Overview, a tile now opens into its section instead of the whole page being replaced. Its posters fly to their places, with the ring, the name and the number, and Back brings them home again. In the Details views they land as small posters at the start of the lines, which every line has now. Continue grows into the page of the film or show, and back.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>

@@ -962,6 +962,139 @@
 	<expression name="L_OverRingY1">[ControlGroup(1500).HasFocus(1511) | ControlGroup(1500).HasFocus(1512) | ControlGroup(1500).HasFocus(1513) | ControlGroup(1500).HasFocus(1514) | ControlGroup(1500).HasFocus(1515) | ControlGroup(1500).HasFocus(1516) | ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),5) | String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]</expression>
 	<expression name="L_OverRingY2">[ControlGroup(1500).HasFocus(1514) | ControlGroup(1500).HasFocus(1515) | ControlGroup(1500).HasFocus(1516) | ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]</expression>
 	<expression name="L_OverRingY3">[ControlGroup(1500).HasFocus(1515) | ControlGroup(1500).HasFocus(1516) | ControlGroup(1500).HasFocus(1517) | ControlGroup(1500).HasFocus(1518)] + [String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]</expression>
+	<expression name="L_OverFrom0">[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !String.IsEmpty(Window(Home).Property(lumen.over.go))]</expression>
+	<expression name="L_OverFrom1">[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !!String.IsEmpty(Window(Home).Property(lumen.over.go))]</expression>
+	<expression name="L_OverFrom2">[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),1)]]</expression>
+	<expression name="L_OverFrom3">[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),2)]]</expression>
+	<expression name="L_OverFrom4">[String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),2)]]</expression>
+	<expression name="L_OverFrom5">[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),3)]]</expression>
+	<expression name="L_OverFrom6">[String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),3)]]</expression>
+	<expression name="L_OverFrom7">[String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),3)]]</expression>
+	<expression name="L_OverFrom8">[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),4)]]</expression>
+	<expression name="L_OverFrom9">[String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),4)]]</expression>
+	<expression name="L_OverFrom10">[String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),4)]]</expression>
+	<expression name="L_OverFrom11">[String.IsEqual(Window(Home).Property(lumen.over.left),4) + [String.IsEqual(Window(Home).Property(lumen.over.n),4)]]</expression>
+	<expression name="L_OverFrom12">[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]]</expression>
+	<expression name="L_OverFrom13">[String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]]</expression>
+	<expression name="L_OverFrom14">[String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]]</expression>
+	<expression name="L_OverFrom15">[String.IsEqual(Window(Home).Property(lumen.over.left),4) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),6)]]</expression>
+	<expression name="L_OverFrom16">[String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),6) + [String.IsEqual(Window(Home).Property(lumen.over.n),6)]]</expression>
+	<expression name="L_OverFrom17">[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]]</expression>
+	<expression name="L_OverFrom18">[String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]]</expression>
+	<expression name="L_OverFrom19">[String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]]</expression>
+	<expression name="L_OverFrom20">[String.IsEqual(Window(Home).Property(lumen.over.left),4) + [String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]]</expression>
+	<expression name="L_OverFrom21">[String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]]</expression>
+	<expression name="L_OverFrom22">[String.IsEqual(Window(Home).Property(lumen.over.left),6) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]]</expression>
+	<expression name="L_OverFrom23">[String.IsEqual(Window(Home).Property(lumen.over.left),7) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]]</expression>
+	<expression name="L_OverFrom24">[String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]</expression>
+	<expression name="L_OverFrom25">[String.IsEqual(Window(Home).Property(lumen.over.left),6) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]</expression>
+	<expression name="L_OverFrom26">[String.IsEqual(Window(Home).Property(lumen.over.left),7) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]</expression>
+	<expression name="L_OverFrom27">[String.IsEqual(Window(Home).Property(lumen.over.left),8) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]</expression>
+	<expression name="L_OverFromX964_916">[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !String.IsEmpty(Window(Home).Property(lumen.over.go))]</expression>
+	<expression name="L_OverFromX40_1840">[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !!String.IsEmpty(Window(Home).Property(lumen.over.go))] | [String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),1)]]</expression>
+	<expression name="L_OverFromX40_908">[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),2)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),4) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),6)]]</expression>
+	<expression name="L_OverFromX972_908">[String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),2)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),6) + [String.IsEqual(Window(Home).Property(lumen.over.n),6)]]</expression>
+	<expression name="L_OverFromX40_597">[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),3)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]]</expression>
+	<expression name="L_OverFromX661_597">[String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),3)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),6) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]]</expression>
+	<expression name="L_OverFromX1283_597">[String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),3)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),7) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]]</expression>
+	<expression name="L_OverFromX40_442">[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),4)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]</expression>
+	<expression name="L_OverFromX506_442">[String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),4)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),6) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]</expression>
+	<expression name="L_OverFromX972_442">[String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),4)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),7) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]</expression>
+	<expression name="L_OverFromX1438_442">[String.IsEqual(Window(Home).Property(lumen.over.left),4) + [String.IsEqual(Window(Home).Property(lumen.over.n),4)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),4) + [String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),8) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]</expression>
+	<expression name="L_OverFromY150_430">[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !String.IsEmpty(Window(Home).Property(lumen.over.go))] | [String.IsEqual(Window(Home).Property(lumen.over.left),new) + !!String.IsEmpty(Window(Home).Property(lumen.over.go))]</expression>
+	<expression name="L_OverFromY604_260">[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),1)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),2)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),2)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),3)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),3)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),3)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),4)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),4)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),4)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),4) + [String.IsEqual(Window(Home).Property(lumen.over.n),4)]]</expression>
+	<expression name="L_OverFromY604_205">[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),4) + [String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]]</expression>
+	<expression name="L_OverFromY833_205">[String.IsEqual(Window(Home).Property(lumen.over.left),4) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),6)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),6) + [String.IsEqual(Window(Home).Property(lumen.over.n),6)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),6) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),7) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),6) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),7) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),8) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]</expression>
+	<include name="L_OverKeeps">
+		<animation effect="fade" start="100" end="100" time="420">Hidden</animation>
+	</include>
+	<include name="L_OverAside">
+		<param name="ms" default="137" />
+		<definition>
+			<animation type="Conditional" condition="$PARAM[gone]" reversible="false">
+				<effect type="fade" start="100" end="0" time="$PARAM[ms]" />
+				<effect type="slide" start="0,0" end="$PARAM[by]" time="380" tween="cubic" easing="out" />
+			</animation>
+			<animation type="Conditional" condition="![$PARAM[gone]]" reversible="false">
+				<effect type="fade" start="0" end="100" time="209" delay="76" />
+				<effect type="slide" start="$PARAM[by]" end="0,0" time="380" tween="cubic" easing="out" />
+			</animation>
+		</definition>
+	</include>
+	<include name="L_OverItself">
+		<animation type="Conditional" condition="String.IsEqual(Window(Home).Property(lumen.over.left),$PARAM[tile]) + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | !String.IsEmpty(Window(Home).Property(lumen.over.hold))] + ![!String.IsEmpty(Window(Home).Property(lumen.over.plain))]" reversible="false">
+			<effect type="fade" start="100" end="0" time="0" />
+		</animation>
+		<animation type="Conditional" condition="String.IsEqual(Window(Home).Property(lumen.over.left),$PARAM[tile]) + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)] + !String.IsEmpty(Window(Home).Property(lumen.over.plain))" reversible="false">
+			<effect type="fade" start="100" end="0" time="114" />
+		</animation>
+		<animation type="Conditional" condition="![String.IsEqual(Window(Home).Property(lumen.over.left),$PARAM[tile]) + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)] + !String.IsEmpty(Window(Home).Property(lumen.over.plain))]" reversible="false">
+			<effect type="fade" start="0" end="100" time="171" delay="114" />
+		</animation>
+		<animation type="Conditional" condition="String.IsEqual(Window(Home).Property(lumen.over.was),$PARAM[tile]) + String.IsEqual(Window(Home).Property(lumen.over.hold),back)" reversible="false">
+			<effect type="fade" start="0" end="100" time="285" />
+		</animation>
+		<animation type="Conditional" condition="String.IsEqual(Window(Home).Property(lumen.over.left),$PARAM[tile]) + !String.IsEmpty(Window(Home).Property(lumen.over.soft)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | !String.IsEmpty(Window(Home).Property(lumen.over.hold))]" reversible="false">
+			<effect type="fade" start="0" end="100" time="209" delay="76" />
+		</animation>
+	</include>
+	<include name="L_OverRingHeld">
+		<animation type="Conditional" condition="!String.IsEmpty(Window(Home).Property(lumen.over.hold))" reversible="false">
+			<effect type="fade" start="100" end="0" time="0" />
+		</animation>
+	</include>
+	<include name="L_OverBar">
+		<param name="by" default="0,-20" />
+		<definition>
+			<animation type="Visible">
+				<effect type="fade" start="0" end="100" time="190" delay="133" />
+				<effect type="slide" start="$PARAM[by]" end="0,0" time="228" delay="80" tween="cubic" easing="out" />
+			</animation>
+			<animation type="Hidden">
+				<effect type="fade" start="100" end="0" time="114" />
+			</animation>
+		</definition>
+	</include>
+	<include name="L_OverHeld">
+		<animation type="Conditional" condition="[!String.IsEmpty(Window(Home).Property(lumen.over.hold)) | ![!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | !String.IsEmpty(Window(Home).Property(lumen.over.soft))]] + !String.IsEmpty(Window(Home).Property(lumen.over.cards))" reversible="false">
+			<effect type="fade" start="100" end="0" time="0" />
+		</animation>
+		<animation type="Conditional" condition="!String.IsEmpty(Window(Home).Property(lumen.over.soft)) + ![!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | !String.IsEmpty(Window(Home).Property(lumen.over.hold))] + !String.IsEmpty(Window(Home).Property(lumen.over.cards))" reversible="false">
+			<effect type="fade" start="100" end="0" time="114" />
+		</animation>
+		<animation type="Conditional" condition="[String.IsEqual(Window(Home).Property(lumen.over.hold),in) + String.IsEmpty(Window(Home).Property(lumen.over.list)) + ![!String.IsEmpty(Window(Home).Property(lumen.over.cards))]]" reversible="false">
+			<effect type="fade" start="100" end="0" time="0" />
+		</animation>
+		<animation type="Conditional" condition="[[String.IsEqual(Window(Home).Property(lumen.over.hold),back) | ![!String.IsEmpty(Window(Home).Property(lumen.lib.in))]] + ![!String.IsEmpty(Window(Home).Property(lumen.over.cards))]]" reversible="false">
+			<effect type="fade" start="100" end="0" time="114" />
+		</animation>
+		<animation type="Conditional" condition="![[String.IsEqual(Window(Home).Property(lumen.over.hold),in) + String.IsEmpty(Window(Home).Property(lumen.over.list)) + ![!String.IsEmpty(Window(Home).Property(lumen.over.cards))]] | [[String.IsEqual(Window(Home).Property(lumen.over.hold),back) | ![!String.IsEmpty(Window(Home).Property(lumen.lib.in))]] + ![!String.IsEmpty(Window(Home).Property(lumen.over.cards))]]]" reversible="false">
+			<effect type="fade" start="0" end="100" time="190" />
+		</animation>
+	</include>
+	<include name="L_OverHeldSoft">
+		<animation type="Conditional" condition="[String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" reversible="false">
+			<effect type="fade" start="100" end="0" time="0" />
+		</animation>
+		<animation type="Conditional" condition="[[String.IsEqual(Window(Home).Property(lumen.over.hold),back) | ![!String.IsEmpty(Window(Home).Property(lumen.lib.in))]]]" reversible="false">
+			<effect type="fade" start="100" end="0" time="114" />
+		</animation>
+		<animation type="Conditional" condition="![[String.IsEqual(Window(Home).Property(lumen.over.hold),in)] | [[String.IsEqual(Window(Home).Property(lumen.over.hold),back) | ![!String.IsEmpty(Window(Home).Property(lumen.lib.in))]]]]" reversible="false">
+			<effect type="fade" start="0" end="100" time="200" />
+		</animation>
+	</include>
+	<include name="L_OverHeldLines">
+		<animation type="Conditional" condition="[String.IsEqual(Window(Home).Property(lumen.over.hold),in) + String.IsEmpty(Window(Home).Property(lumen.over.list))]" reversible="false">
+			<effect type="fade" start="100" end="0" time="0" />
+		</animation>
+		<animation type="Conditional" condition="[[String.IsEqual(Window(Home).Property(lumen.over.hold),back) | ![!String.IsEmpty(Window(Home).Property(lumen.lib.in))]]]" reversible="false">
+			<effect type="fade" start="100" end="0" time="114" />
+		</animation>
+		<animation type="Conditional" condition="![[String.IsEqual(Window(Home).Property(lumen.over.hold),in) + String.IsEmpty(Window(Home).Property(lumen.over.list))] | [[String.IsEqual(Window(Home).Property(lumen.over.hold),back) | ![!String.IsEmpty(Window(Home).Property(lumen.lib.in))]]]]" reversible="false">
+			<effect type="fade" start="0" end="100" time="190" />
+			<effect type="slide" start="-24,0" end="0,0" time="260" tween="cubic" easing="out" />
+		</animation>
+	</include>
 	<include name="L_OverOpens">
 		<animation type="Conditional" condition="Control.HasFocus($PARAM[id])">
 			<effect type="slide" start="0,0" end="$PARAM[by],0" time="$PARAM[time]" tween="sine" easing="inout" />
@@ -1015,7 +1148,7 @@
 			<top>$PARAM[py]</top>
 			<width>$PARAM[w]</width>
 			<height>150</height>
-			<visible>String.IsEqual(Window(Home).Property(lumen.over.$PARAM[n].kind),downloads)</visible>
+			<visible>String.IsEqual(Window(Home).Property(lumen.over.$PARAM[n].kind),downloads) + ![String.IsEqual(Window(Home).Property(lumen.over.left),$PARAM[n]) + !String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
 			<control type="group">
 				<include content="L_OverOpens" condition="!Skin.HasSetting(lumen_lite)">
 					<param name="id" value="$PARAM[id]" />
@@ -1268,6 +1401,8 @@
 			<animation effect="fade" start="0" end="100" time="120" tween="cubic" easing="out" reversible="false" condition="[![!ControlGroup(1500).HasFocus]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
 			<animation effect="fade" start="100" end="0" time="1" tween="cubic" easing="out" reversible="false" condition="[!ControlGroup(1500).HasFocus] + Skin.HasSetting(lumen_lite)">Conditional</animation>
 			<animation effect="fade" start="0" end="100" time="1" tween="cubic" easing="out" reversible="false" condition="[![!ControlGroup(1500).HasFocus]] + Skin.HasSetting(lumen_lite)">Conditional</animation>
+			<include content="L_OverRingHeld" />
+			<include condition="!Skin.HasSetting(lumen_lite)">L_OverGoBack</include>
 			<control type="group">
 				<left>0</left>
 				<include content="L_GlideStep">
@@ -3050,11 +3185,7 @@
 			</include>
 			<control type="group" id="1500">
 				<visible>$EXP[L_LibraryOver]</visible>
-				<include content="L_TabDrifts" condition="!Skin.HasSetting(lumen_lite)">
-					<param name="here" value="$EXP[L_LibraryOver]" />
-					<param name="above" value="false" />
-					<param name="below" value="!$EXP[L_LibraryOver]" />
-				</include>
+				<include content="L_OverKeeps" condition="!Skin.HasSetting(lumen_lite)" />
 				<control type="group">
 					<control type="button" id="1502">
 						<left>0</left>
@@ -3321,6 +3452,98 @@
 					<top>150</top>
 					<width>900</width>
 					<height>430</height>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-60,0" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !String.IsEmpty(Window(Home).Property(lumen.over.go))] | [String.IsEqual(Window(Home).Property(lumen.over.left),new) + !!String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-47,-37" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),1)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),3)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-1,-60" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),2)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-56,-22" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),2)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="23,-56" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),3)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-57,-19" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),3)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="32,-51" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),4)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-32,-50" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),4)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-53,-28" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),4)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),7) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-57,-18" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),4) + [String.IsEqual(Window(Home).Property(lumen.over.n),4)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="24,-55" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-49,-35" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="0,-60" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),4) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),6)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-51,-31" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),6) + [String.IsEqual(Window(Home).Property(lumen.over.n),6)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="33,-50" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-34,-49" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-54,-26" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),8) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-58,-17" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),4) + [String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="15,-58" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-38,-46" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),6) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="22,-56" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-23,-55" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),6) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-47,-38" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),7) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
 					<visible allowhiddenfocus="true">!String.IsEmpty(Window(Home).Property(lumen.over.go))</visible>
 					<onfocus condition="!!String.IsEmpty(Window(Home).Property(lumen.over.go))">SetFocus(1502)</onfocus>
 					<orientation>horizontal</orientation>
@@ -3330,6 +3553,8 @@
 					<ondown condition="[String.IsEqual(Window(Home).Property(lumen.over.n),1) | String.IsEqual(Window(Home).Property(lumen.over.n),2) | String.IsEqual(Window(Home).Property(lumen.over.n),3) | String.IsEqual(Window(Home).Property(lumen.over.n),4) | String.IsEqual(Window(Home).Property(lumen.over.n),5) | String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]">1511</ondown>
 					<ondown>noop</ondown>
 					<onback>SetFocus(9004)</onback>
+					<include condition="!Skin.HasSetting(lumen_lite)">L_OverGoBack</include>
+					<onclick condition="String.IsEmpty(Window(Home).Property(lumen.curtain)) + $EXP[L_DoInfo] + !Skin.HasSetting(lumen_lite)">SetProperty(lumen.over.goes,1,home)</onclick>
 					<include content="L_RowClick">
 						<param name="id" value="1501" />
 					</include>
@@ -3501,6 +3726,98 @@
 					<width>900</width>
 					<height>430</height>
 					<visible>!String.IsEmpty(Window(Home).Property(lumen.over.go))</visible>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-60,0" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !String.IsEmpty(Window(Home).Property(lumen.over.go))] | [String.IsEqual(Window(Home).Property(lumen.over.left),new) + !!String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-47,-37" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),1)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),3)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-1,-60" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),2)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-56,-22" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),2)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="23,-56" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),3)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-57,-19" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),3)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="32,-51" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),4)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-32,-50" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),4)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-53,-28" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),4)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),7) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-57,-18" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),4) + [String.IsEqual(Window(Home).Property(lumen.over.n),4)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="24,-55" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-49,-35" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="0,-60" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),4) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),6)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-51,-31" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),6) + [String.IsEqual(Window(Home).Property(lumen.over.n),6)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="33,-50" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-34,-49" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-54,-26" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),8) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-58,-17" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),4) + [String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="15,-58" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-38,-46" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),6) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="22,-56" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-23,-55" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),6) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-47,-38" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),7) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
 					<include content="L_OverRingStill" condition="Skin.HasSetting(lumen_lite)">
 						<param name="id" value="1501" />
 						<param name="w" value="920" />
@@ -3513,6 +3830,105 @@
 					<width>916</width>
 					<height>430</height>
 					<visible>!String.IsEmpty(Window(Home).Property(lumen.over.go))</visible>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="47,-37" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),1)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),3)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="56,-22" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),2)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-1,-60" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),2)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="57,-19" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),3)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-24,-55" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),3)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="57,-18" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),4)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="53,-28" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),4)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="32,-51" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),4)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-32,-50" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),4) + [String.IsEqual(Window(Home).Property(lumen.over.n),4)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="48,-36" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-25,-54" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="51,-31" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),4) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),6)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="0,-60" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),6) + [String.IsEqual(Window(Home).Property(lumen.over.n),6)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="58,-17" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="54,-26" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="33,-50" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-34,-49" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),4) + [String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="38,-47" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),6) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-16,-58" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),7) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="46,-38" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),6) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="22,-56" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),7) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-23,-55" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),8) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverItself" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="tile" value="new" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="60,0" />
+						<param name="gone" value="!String.IsEmpty(Window(Home).Property(lumen.over.goes))" />
+						<param name="ms" value="240" />
+					</include>
+					<include content="L_OverBeside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="60,0" />
+					</include>
 					<control type="image">
 						<left>0</left>
 						<top>0</top>
@@ -3901,6 +4317,101 @@
 					<width>1840</width>
 					<height>430</height>
 					<visible>!!String.IsEmpty(Window(Home).Property(lumen.over.go))</visible>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="0,-60" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),1)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),3)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),6) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="47,-37" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),2)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-47,-37" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),2)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="52,-31" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),3)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-52,-31" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),3)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="53,-28" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),4)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="32,-51" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),4)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-32,-51" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),4)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-53,-28" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),4) + [String.IsEqual(Window(Home).Property(lumen.over.n),4)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="53,-29" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-53,-29" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="38,-46" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),4) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),6)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-38,-46" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),6) + [String.IsEqual(Window(Home).Property(lumen.over.n),6)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="54,-26" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="34,-50" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-34,-50" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-54,-26" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),4) + [String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="44,-41" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-44,-41" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),7) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="46,-38" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="23,-56" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),6) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-23,-56" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),7) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-46,-38" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),8) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverItself" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="tile" value="new" />
+					</include>
 					<control type="image">
 						<left>0</left>
 						<top>0</top>
@@ -4653,6 +5164,25 @@
 					<width>1840</width>
 					<height>260</height>
 					<visible>[String.IsEqual(Window(Home).Property(lumen.over.n),1)]</visible>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-47,37" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="0,60" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !!String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverItself" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="tile" value="1" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="47,37" />
+						<param name="gone" value="!String.IsEmpty(Window(Home).Property(lumen.over.goes))" />
+						<param name="ms" value="240" />
+					</include>
+					<include content="L_OverBeside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="47,37" />
+					</include>
 					<include content="L_OverTile">
 						<param name="n" value="1" />
 						<param name="id" value="1511" />
@@ -5736,6 +6266,29 @@
 					<width>908</width>
 					<height>260</height>
 					<visible>[String.IsEqual(Window(Home).Property(lumen.over.n),2)]</visible>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-56,22" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-47,37" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !!String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-60,0" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),2)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverItself" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="tile" value="1" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="1,60" />
+						<param name="gone" value="!String.IsEmpty(Window(Home).Property(lumen.over.goes))" />
+						<param name="ms" value="240" />
+					</include>
+					<include content="L_OverBeside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="1,60" />
+					</include>
 					<include content="L_OverTile">
 						<param name="n" value="1" />
 						<param name="id" value="1511" />
@@ -6403,6 +6956,29 @@
 					<width>908</width>
 					<height>260</height>
 					<visible>[String.IsEqual(Window(Home).Property(lumen.over.n),2)]</visible>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="1,60" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="47,37" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !!String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="60,0" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),2)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverItself" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="tile" value="2" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="56,22" />
+						<param name="gone" value="!String.IsEmpty(Window(Home).Property(lumen.over.goes))" />
+						<param name="ms" value="240" />
+					</include>
+					<include content="L_OverBeside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="56,22" />
+					</include>
 					<include content="L_OverTile">
 						<param name="n" value="2" />
 						<param name="id" value="1512" />
@@ -7070,6 +7646,29 @@
 					<width>597</width>
 					<height>260</height>
 					<visible>[String.IsEqual(Window(Home).Property(lumen.over.n),3)]</visible>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-57,19" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-52,31" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !!String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-60,0" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),3)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),3)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverItself" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="tile" value="1" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-23,56" />
+						<param name="gone" value="!String.IsEmpty(Window(Home).Property(lumen.over.goes))" />
+						<param name="ms" value="240" />
+					</include>
+					<include content="L_OverBeside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-23,56" />
+					</include>
 					<include content="L_OverTile">
 						<param name="n" value="1" />
 						<param name="id" value="1511" />
@@ -7529,6 +8128,33 @@
 					<width>597</width>
 					<height>260</height>
 					<visible>[String.IsEqual(Window(Home).Property(lumen.over.n),3)]</visible>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-47,37" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="0,60" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !!String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="60,0" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),3)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-60,0" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),3)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverItself" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="tile" value="2" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="47,37" />
+						<param name="gone" value="!String.IsEmpty(Window(Home).Property(lumen.over.goes))" />
+						<param name="ms" value="240" />
+					</include>
+					<include content="L_OverBeside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="47,37" />
+					</include>
 					<include content="L_OverTile">
 						<param name="n" value="2" />
 						<param name="id" value="1512" />
@@ -7988,6 +8614,29 @@
 					<width>597</width>
 					<height>260</height>
 					<visible>[String.IsEqual(Window(Home).Property(lumen.over.n),3)]</visible>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="24,55" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="52,31" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !!String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="60,0" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),3)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),3)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverItself" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="tile" value="3" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="57,19" />
+						<param name="gone" value="!String.IsEmpty(Window(Home).Property(lumen.over.goes))" />
+						<param name="ms" value="240" />
+					</include>
+					<include content="L_OverBeside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="57,19" />
+					</include>
 					<include content="L_OverTile">
 						<param name="n" value="3" />
 						<param name="id" value="1513" />
@@ -8447,6 +9096,29 @@
 					<width>442</width>
 					<height>260</height>
 					<visible>[String.IsEqual(Window(Home).Property(lumen.over.n),4)]</visible>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-57,18" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-53,28" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !!String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-60,0" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),4)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),4)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),4) + [String.IsEqual(Window(Home).Property(lumen.over.n),4)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverItself" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="tile" value="1" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-32,51" />
+						<param name="gone" value="!String.IsEmpty(Window(Home).Property(lumen.over.goes))" />
+						<param name="ms" value="240" />
+					</include>
+					<include content="L_OverBeside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-32,51" />
+					</include>
 					<include content="L_OverTile">
 						<param name="n" value="1" />
 						<param name="id" value="1511" />
@@ -8750,6 +9422,33 @@
 					<width>442</width>
 					<height>260</height>
 					<visible>[String.IsEqual(Window(Home).Property(lumen.over.n),4)]</visible>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-53,28" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-32,51" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !!String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="60,0" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),4)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-60,0" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),4)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),4) + [String.IsEqual(Window(Home).Property(lumen.over.n),4)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverItself" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="tile" value="2" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="32,50" />
+						<param name="gone" value="!String.IsEmpty(Window(Home).Property(lumen.over.goes))" />
+						<param name="ms" value="240" />
+					</include>
+					<include content="L_OverBeside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="32,50" />
+					</include>
 					<include content="L_OverTile">
 						<param name="n" value="2" />
 						<param name="id" value="1512" />
@@ -9053,6 +9752,33 @@
 					<width>442</width>
 					<height>260</height>
 					<visible>[String.IsEqual(Window(Home).Property(lumen.over.n),4)]</visible>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-32,51" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="32,51" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !!String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="60,0" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),4)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),4)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-60,0" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),4) + [String.IsEqual(Window(Home).Property(lumen.over.n),4)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverItself" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="tile" value="3" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="53,28" />
+						<param name="gone" value="!String.IsEmpty(Window(Home).Property(lumen.over.goes))" />
+						<param name="ms" value="240" />
+					</include>
+					<include content="L_OverBeside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="53,28" />
+					</include>
 					<include content="L_OverTile">
 						<param name="n" value="3" />
 						<param name="id" value="1513" />
@@ -9356,6 +10082,29 @@
 					<width>442</width>
 					<height>260</height>
 					<visible>[String.IsEqual(Window(Home).Property(lumen.over.n),4)]</visible>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="32,50" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="53,28" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !!String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="60,0" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),4)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),4)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),4)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverItself" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="tile" value="4" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="57,18" />
+						<param name="gone" value="!String.IsEmpty(Window(Home).Property(lumen.over.goes))" />
+						<param name="ms" value="240" />
+					</include>
+					<include content="L_OverBeside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="57,18" />
+					</include>
 					<include content="L_OverTile">
 						<param name="n" value="4" />
 						<param name="id" value="1514" />
@@ -9659,6 +10408,37 @@
 					<width>597</width>
 					<height>205</height>
 					<visible>[String.IsEqual(Window(Home).Property(lumen.over.n),5)]</visible>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-57,18" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-53,29" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !!String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-60,0" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-34,-50" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),4) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-59,-12" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverItself" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="tile" value="1" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-24,55" />
+						<param name="gone" value="!String.IsEmpty(Window(Home).Property(lumen.over.goes))" />
+						<param name="ms" value="240" />
+					</include>
+					<include content="L_OverBeside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-24,55" />
+					</include>
 					<include content="L_OverTile">
 						<param name="n" value="1" />
 						<param name="id" value="1511" />
@@ -10326,6 +11106,41 @@
 					<width>597</width>
 					<height>205</height>
 					<visible>[String.IsEqual(Window(Home).Property(lumen.over.n),5)]</visible>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-48,36" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="0,60" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !!String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="60,0" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-60,0" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="54,-26" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),4) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-54,-26" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverItself" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="tile" value="2" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="49,35" />
+						<param name="gone" value="!String.IsEmpty(Window(Home).Property(lumen.over.goes))" />
+						<param name="ms" value="240" />
+					</include>
+					<include content="L_OverBeside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="49,35" />
+					</include>
 					<include content="L_OverTile">
 						<param name="n" value="2" />
 						<param name="id" value="1512" />
@@ -10993,6 +11808,37 @@
 					<width>597</width>
 					<height>205</height>
 					<visible>[String.IsEqual(Window(Home).Property(lumen.over.n),5)]</visible>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="25,54" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="53,29" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !!String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="60,0" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="59,-12" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),4) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="34,-50" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverItself" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="tile" value="3" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="57,18" />
+						<param name="gone" value="!String.IsEmpty(Window(Home).Property(lumen.over.goes))" />
+						<param name="ms" value="240" />
+					</include>
+					<include content="L_OverBeside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="57,18" />
+					</include>
 					<include content="L_OverTile">
 						<param name="n" value="3" />
 						<param name="id" value="1513" />
@@ -11660,6 +12506,41 @@
 					<width>908</width>
 					<height>205</height>
 					<visible>[String.IsEqual(Window(Home).Property(lumen.over.n),5)]</visible>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-51,31" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-38,46" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !!String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="34,50" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-54,26" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-59,12" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-60,0" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverItself" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="tile" value="4" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="0,60" />
+						<param name="gone" value="!String.IsEmpty(Window(Home).Property(lumen.over.goes))" />
+						<param name="ms" value="240" />
+					</include>
+					<include content="L_OverBeside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="0,60" />
+					</include>
 					<include content="L_OverTile">
 						<param name="n" value="4" />
 						<param name="id" value="1514" />
@@ -12691,6 +13572,41 @@
 					<width>908</width>
 					<height>205</height>
 					<visible>[String.IsEqual(Window(Home).Property(lumen.over.n),5)]</visible>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="0,60" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="38,46" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !!String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="59,12" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="54,26" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-34,50" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="60,0" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),4) + [String.IsEqual(Window(Home).Property(lumen.over.n),5)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverItself" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="tile" value="5" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="51,31" />
+						<param name="gone" value="!String.IsEmpty(Window(Home).Property(lumen.over.goes))" />
+						<param name="ms" value="240" />
+					</include>
+					<include content="L_OverBeside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="51,31" />
+					</include>
 					<include content="L_OverTile">
 						<param name="n" value="5" />
 						<param name="id" value="1515" />
@@ -12712,6 +13628,61 @@
 					<width>442</width>
 					<height>205</height>
 					<visible>[String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]</visible>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-58,17" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-54,26" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !!String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-43,-42" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),6)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-59,-12" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),6) + [String.IsEqual(Window(Home).Property(lumen.over.n),6)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-60,0" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),4) + [String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-19,-57" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-57,-19" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),6) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-59,-10" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),7) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),8) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="0,-60" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-54,-26" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),6) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-58,-14" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),7) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverItself" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="tile" value="1" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-33,50" />
+						<param name="gone" value="!String.IsEmpty(Window(Home).Property(lumen.over.goes))" />
+						<param name="ms" value="240" />
+					</include>
+					<include content="L_OverBeside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-33,50" />
+					</include>
 					<include content="L_OverTile">
 						<param name="n" value="1" />
 						<param name="id" value="1511" />
@@ -13171,6 +14142,69 @@
 					<width>442</width>
 					<height>205</height>
 					<visible>[String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]</visible>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-54,26" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-34,50" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !!String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="43,-42" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),6)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-57,-19" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),6) + [String.IsEqual(Window(Home).Property(lumen.over.n),6)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="60,0" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-60,0" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),4) + [String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="52,-30" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-43,-42" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),6) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-58,-16" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),7) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="54,-26" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="0,-60" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),6) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-54,-26" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),7) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-58,-14" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),8) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverItself" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="tile" value="2" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="34,49" />
+						<param name="gone" value="!String.IsEmpty(Window(Home).Property(lumen.over.goes))" />
+						<param name="ms" value="240" />
+					</include>
+					<include content="L_OverBeside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="34,49" />
+					</include>
 					<include content="L_OverTile">
 						<param name="n" value="2" />
 						<param name="id" value="1512" />
@@ -13630,6 +14664,69 @@
 					<width>442</width>
 					<height>205</height>
 					<visible>[String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]</visible>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-33,50" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="34,50" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !!String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="57,-19" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),6)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-43,-42" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),6) + [String.IsEqual(Window(Home).Property(lumen.over.n),6)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="60,0" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-60,0" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),4) + [String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="58,-16" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="43,-42" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),6) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-52,-30" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),7) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="58,-14" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="54,-26" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),6) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="0,-60" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),7) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-54,-26" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),8) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverItself" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="tile" value="3" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="54,26" />
+						<param name="gone" value="!String.IsEmpty(Window(Home).Property(lumen.over.goes))" />
+						<param name="ms" value="240" />
+					</include>
+					<include content="L_OverBeside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="54,26" />
+					</include>
 					<include content="L_OverTile">
 						<param name="n" value="3" />
 						<param name="id" value="1513" />
@@ -14089,6 +15186,61 @@
 					<width>442</width>
 					<height>205</height>
 					<visible>[String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]</visible>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="34,49" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="54,26" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !!String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="59,-12" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),6)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="43,-42" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),6) + [String.IsEqual(Window(Home).Property(lumen.over.n),6)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="60,0" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),6) | String.IsEqual(Window(Home).Property(lumen.over.n),7) | String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="59,-10" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="57,-19" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),6) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="19,-57" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),7) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="58,-14" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),6) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="54,-26" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),7) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="0,-60" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),8) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverItself" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="tile" value="4" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="58,17" />
+						<param name="gone" value="!String.IsEmpty(Window(Home).Property(lumen.over.goes))" />
+						<param name="ms" value="240" />
+					</include>
+					<include content="L_OverBeside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="58,17" />
+					</include>
 					<include content="L_OverTile">
 						<param name="n" value="4" />
 						<param name="id" value="1514" />
@@ -14548,6 +15700,45 @@
 					<width>908</width>
 					<height>205</height>
 					<visible>[String.IsEqual(Window(Home).Property(lumen.over.n),6)]</visible>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-51,31" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-38,46" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !!String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-60,0" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),6) + [String.IsEqual(Window(Home).Property(lumen.over.n),6)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="43,42" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),6)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-43,42" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),6)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-57,19" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),6)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-59,12" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),4) + [String.IsEqual(Window(Home).Property(lumen.over.n),6)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverItself" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="tile" value="5" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="0,60" />
+						<param name="gone" value="!String.IsEmpty(Window(Home).Property(lumen.over.goes))" />
+						<param name="ms" value="240" />
+					</include>
+					<include content="L_OverBeside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="0,60" />
+					</include>
 					<include content="L_OverTile">
 						<param name="n" value="5" />
 						<param name="id" value="1515" />
@@ -14569,6 +15760,45 @@
 					<width>908</width>
 					<height>205</height>
 					<visible>[String.IsEqual(Window(Home).Property(lumen.over.n),6)]</visible>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="0,60" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="38,46" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !!String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="60,0" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),6)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="59,12" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),6)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="57,19" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),6)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="43,42" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),6)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-43,42" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),4) + [String.IsEqual(Window(Home).Property(lumen.over.n),6)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverItself" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="tile" value="6" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="51,31" />
+						<param name="gone" value="!String.IsEmpty(Window(Home).Property(lumen.over.goes))" />
+						<param name="ms" value="240" />
+					</include>
+					<include content="L_OverBeside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="51,31" />
+					</include>
 					<include content="L_OverTile">
 						<param name="n" value="6" />
 						<param name="id" value="1516" />
@@ -14590,6 +15820,45 @@
 					<width>597</width>
 					<height>205</height>
 					<visible>[String.IsEqual(Window(Home).Property(lumen.over.n),7)]</visible>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-53,28" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-44,41" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !!String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="19,57" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-52,30" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-58,16" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-59,10" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),4) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-60,0" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),6) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),7) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverItself" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="tile" value="5" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-15,58" />
+						<param name="gone" value="!String.IsEmpty(Window(Home).Property(lumen.over.goes))" />
+						<param name="ms" value="240" />
+					</include>
+					<include content="L_OverBeside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-15,58" />
+					</include>
 					<include content="L_OverTile">
 						<param name="n" value="5" />
 						<param name="id" value="1515" />
@@ -14611,6 +15880,49 @@
 					<width>597</width>
 					<height>205</height>
 					<visible>[String.IsEqual(Window(Home).Property(lumen.over.n),7)]</visible>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-38,47" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="0,60" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !!String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="57,19" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="43,42" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-43,42" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-57,19" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),4) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="60,0" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-60,0" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),7) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverItself" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="tile" value="6" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="38,46" />
+						<param name="gone" value="!String.IsEmpty(Window(Home).Property(lumen.over.goes))" />
+						<param name="ms" value="240" />
+					</include>
+					<include content="L_OverBeside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="38,46" />
+					</include>
 					<include content="L_OverTile">
 						<param name="n" value="6" />
 						<param name="id" value="1516" />
@@ -14632,6 +15944,45 @@
 					<width>597</width>
 					<height>205</height>
 					<visible>[String.IsEqual(Window(Home).Property(lumen.over.n),7)]</visible>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="16,58" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="44,41" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !!String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="59,10" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="58,16" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="52,30" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-19,57" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),4) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="60,0" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),6) + [String.IsEqual(Window(Home).Property(lumen.over.n),7)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverItself" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="tile" value="7" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="53,28" />
+						<param name="gone" value="!String.IsEmpty(Window(Home).Property(lumen.over.goes))" />
+						<param name="ms" value="240" />
+					</include>
+					<include content="L_OverBeside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="53,28" />
+					</include>
 					<include content="L_OverTile">
 						<param name="n" value="7" />
 						<param name="id" value="1517" />
@@ -14653,6 +16004,41 @@
 					<width>442</width>
 					<height>205</height>
 					<visible>[String.IsEqual(Window(Home).Property(lumen.over.n),8)]</visible>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-54,26" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !String.IsEmpty(Window(Home).Property(lumen.over.go))] | [String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-46,38" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !!String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="0,60" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-58,14" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-59,10" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),4) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-60,0" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),6) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),7) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),8) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverItself" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="tile" value="5" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-22,56" />
+						<param name="gone" value="!String.IsEmpty(Window(Home).Property(lumen.over.goes))" />
+						<param name="ms" value="240" />
+					</include>
+					<include content="L_OverBeside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-22,56" />
+					</include>
 					<include content="L_OverTile">
 						<param name="n" value="5" />
 						<param name="id" value="1515" />
@@ -14674,6 +16060,49 @@
 					<width>442</width>
 					<height>205</height>
 					<visible>[String.IsEqual(Window(Home).Property(lumen.over.n),8)]</visible>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-46,38" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-23,56" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !!String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="54,26" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="0,60" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-54,26" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-58,14" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),4) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="60,0" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-60,0" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),7) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),8) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverItself" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="tile" value="6" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="23,55" />
+						<param name="gone" value="!String.IsEmpty(Window(Home).Property(lumen.over.goes))" />
+						<param name="ms" value="240" />
+					</include>
+					<include content="L_OverBeside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="23,55" />
+					</include>
 					<include content="L_OverTile">
 						<param name="n" value="6" />
 						<param name="id" value="1516" />
@@ -14695,6 +16124,49 @@
 					<width>442</width>
 					<height>205</height>
 					<visible>[String.IsEqual(Window(Home).Property(lumen.over.n),8)]</visible>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-22,56" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="23,56" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !!String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="58,14" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="54,26" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="0,60" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-54,26" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),4) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="60,0" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),6) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="-60,0" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),8) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverItself" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="tile" value="7" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="47,38" />
+						<param name="gone" value="!String.IsEmpty(Window(Home).Property(lumen.over.goes))" />
+						<param name="ms" value="240" />
+					</include>
+					<include content="L_OverBeside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="47,38" />
+					</include>
 					<include content="L_OverTile">
 						<param name="n" value="7" />
 						<param name="id" value="1517" />
@@ -14716,6 +16188,45 @@
 					<width>442</width>
 					<height>205</height>
 					<visible>[String.IsEqual(Window(Home).Property(lumen.over.n),8)]</visible>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="23,55" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="46,38" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),new) + !!String.IsEmpty(Window(Home).Property(lumen.over.go))]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="59,10" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="58,14" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="54,26" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="0,60" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),4) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="60,0" />
+						<param name="gone" value="[[String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),6) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),7) + [String.IsEqual(Window(Home).Property(lumen.over.n),8)]]] + [!String.IsEmpty(Window(Home).Property(lumen.lib.in)) | String.IsEqual(Window(Home).Property(lumen.over.hold),in)]" />
+					</include>
+					<include content="L_OverItself" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="tile" value="8" />
+					</include>
+					<include content="L_OverAside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="54,26" />
+						<param name="gone" value="!String.IsEmpty(Window(Home).Property(lumen.over.goes))" />
+						<param name="ms" value="240" />
+					</include>
+					<include content="L_OverBeside" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="by" value="54,26" />
+					</include>
 					<include content="L_OverTile">
 						<param name="n" value="8" />
 						<param name="id" value="1518" />

@@ -626,6 +626,7 @@ def build():
 	w('\t\t\t<include>L_LibraryOverview</include>')
 	for on, name in library.VIEWS:
 		w('\t\t\t<include condition="%s">%s</include>' % (escape(on), name))
+	w('\t\t\t<include condition="!Skin.HasSetting(lumen_lite)">L_OverTrip</include>')
 	w('\t\t</control>')
 
 	# one ring for all the rows, over them (L_GlideRing): the focused row is always at the same place
@@ -644,7 +645,7 @@ def build():
 	w('\t\t<include condition="%s">L_StyledRings</include>' % escape(styles.STYLED))
 	w('\t\t' + with_music('L_MusicRings'))
 	w('\t\t</control>')
-	w('\t\t' + inc('L_CardsBack') + inc('L_HomeUnder') + inc('L_RollBack') + wall_inc('L_WallBack'))
+	w('\t\t' + inc('L_CardsBack') + inc('L_HomeUnder') + inc('L_RollBack') + inc('L_OverBack') + wall_inc('L_WallBack'))
 	w('\t\t</control>')
 
 	w('\t\t<include>L_HomeTopBar</include>')
@@ -731,7 +732,7 @@ def into(page, rows):
 	section back to the Overview first)."""
 	if page == 'library':
 		back = '%s + !%s' % (library.HAS_OVER, library.OVER)
-		return '<onclick condition="%s">ClearProperty(lumen.lib.in,home)</onclick>' % escape(back) + ''.join(
+		return '<onclick condition="%s">SetProperty(lumen.over.soft,1,home)</onclick><onclick condition="%s">ClearProperty(lumen.lib.in,home)</onclick>' % (escape(back), escape(back)) + ''.join(
 			'<onclick condition="%s">SetFocus(%d)</onclick>' % (escape('%s + ![%s]' % (on, back)), id) for id, on in library.INTO) + ''.join(
 			'<ondown condition="%s">%d</ondown>' % (escape(on), id) for id, on in library.INTO)
 	if page == 'music':

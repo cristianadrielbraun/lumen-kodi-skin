@@ -921,6 +921,7 @@
 			<include condition="String.IsEqual(Skin.String(lumen_library_view),columns)">L_LibraryColumns</include>
 			<include condition="String.IsEqual(Skin.String(lumen_library_view),details)">L_LibraryDetails</include>
 			<include condition="String.IsEqual(Skin.String(lumen_library_view),details_side)">L_LibraryDetailsSide</include>
+			<include condition="!Skin.HasSetting(lumen_lite)">L_OverTrip</include>
 		</control>
 		<!-- the ring -->
 		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_RingBack</include>
@@ -929,7 +930,7 @@
 		<include condition="!String.IsEmpty(Skin.String(lumen_styles))">L_StyledRings</include>
 		<include condition="Skin.HasSetting(lumen_music)">L_MusicRings</include>
 		</control>
-		<include condition="!Skin.HasSetting(lumen_lite)">L_CardsBack</include><include condition="!Skin.HasSetting(lumen_lite)">L_HomeUnder</include><include condition="!Skin.HasSetting(lumen_lite)">L_RollBack</include><include condition="!Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_library_view),details) + !String.IsEqual(Skin.String(lumen_library_view),details_side)">L_WallBack</include>
+		<include condition="!Skin.HasSetting(lumen_lite)">L_CardsBack</include><include condition="!Skin.HasSetting(lumen_lite)">L_HomeUnder</include><include condition="!Skin.HasSetting(lumen_lite)">L_RollBack</include><include condition="!Skin.HasSetting(lumen_lite)">L_OverBack</include><include condition="!Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_library_view),details) + !String.IsEqual(Skin.String(lumen_library_view),details_side)">L_WallBack</include>
 		</control>
 		<include>L_HomeTopBar</include>
 		<include condition="!Skin.HasSetting(lumen_lite)">L_Sunk</include>

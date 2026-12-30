@@ -8,16 +8,19 @@ them. publish() says which those are:
   lumen.over.<n>.name, .big, .line    its name, its number, and what it says under that
   lumen.over.<n>.warn      that line is in amber
   lumen.over.<n>.step      a bar this full (the picture's name: downloads._step)
-  lumen.over.<n>.p1 to p20 posters, the last one that came first: as many as lie over each other on the widest tile; three for the downloads
+  lumen.over.<n>.p1 to p28 posters, in the order of the section that the tile leads to, for them to become its first ones (go()): the last one that
+                           came first, unless that wall is sorted by title or year. As many as four rows of it have; three for the downloads
+  lumen.over.<n>.many      how many titles there are
   lumen.over.<n>.more<k>   how many titles there are besides k that are seen; empty: none. For each k that a tile of the skin has room for (SEEN)
-  lumen.over.new.p<n>, .more<k>    the same of what came last
+  lumen.over.new.p<n>, .more<k>    the same of what came last, always in that order
   lumen.over.new.big       how many titles you have: the tile shows the last ones, whenever they came
   lumen.over.go            there is something to go on with, that you have; it changes when that does. The tile is a list of that one card
                            (action=mine_continue), so that it opens as any card does
   lumen.manage.<n>.do, .name, .line, .icon    the n-th of what Manage has, from 1, for its section (identify.py: choices())
-go() is what the tiles do, and what leads back to them.
+go() is what the tiles do, and what leads back to them. The way there and back is one movement: tools/library_trip.py says how, and by which properties.
 """
 import os
+import threading
 import time
 import zlib
 
@@ -31,7 +34,9 @@ SLOTS = 8  # tiles the skin has room for, below the first two
 MANAGE = 8  # and what Manage's list has room for (tools/build_library_tab.py: CHOICES)
 HERE, TILES = 'lumen.lib.in', 1500  # set while one of the sections shows; the skin's group of tiles
 OFF = 'lumen_no_overview'
-POSTERS, LOADED = 20, 3  # on a tile (tools/build_library_tab.py: CARDS), and on the downloads'
+FLYING, LOADED = 28, 3  # posters that a tile takes to its section (tools/library_trip.py: TITLES), 20 of which it shows (build_library_tab.py: CARDS); on the downloads'
+TRIP = .38  # seconds from a tile to its section (tools/library_trip.py: T)
+OPENS, ROWS = .26, 5  # until a tile has opened under its light (build_library_tab.py: OPEN_MS); of the downloads that a poster can go to (library_trip.py: DL_ROWS)
 SEEN = (4, 5, 6, 8, 9, 14, 20)  # how many posters stay in sight with the focus, on tiles of the widths there are (tools/build_library_tab.py: in_line())
 NEW_SEEN = (5, 12)  # and on Recently added
 WAIT = 2.5  # seconds for a section to have its titles
@@ -44,6 +49,7 @@ MENU = 1440  # that menu
 # its lines from the top, and what each needs to be there
 LINES = (('all', ('lumen.lib.all',)), ('movies', ('lumen.lib.movies',)), ('tv', ('lumen.lib.shows',)), ('unwatched', ('lumen.lib.unwatched',)), ('sets', ('lumen.lib.sets',)),
          ('downloading', ('lumen.dl.enabled', 'lumen.lib.running')), ('downloaded', ('lumen.dl.enabled',)), ('manage', ('lumen.lib.rev',)))
+SORTED = ('movie', 'tv', 'all', 'both')  # the walls that can be in another order (mine.py: order())
 WALL = {'all': 'all', 'movies': 'movie', 'tv': 'tv'}  # a section's name as a wall's (browse.py)
 
 
@@ -101,9 +107,12 @@ def _downloads():
 		return dict(kind='downloading', name=t('Downloading'), big=mine._number(coming))
 	titles = list(dict.fromkeys(('tv' if job['media'] == 'episode' else 'movie', job['tmdb_id']) for job in done))  # a show once, however many episodes
 	known = downloads._titles(titles[:3 * LOADED])
-	posters = [poster for poster in (known[title].get('poster') for title in titles[:3 * LOADED]) if poster][:LOADED]
+	shown = [title for title in titles[:3 * LOADED] if known[title].get('poster')][:LOADED]
+	rows = [{('tv' if job['media'] == 'episode' else 'movie', job['tmdb_id']) for job in jobs} for jobs in (
+		[[job] for job in done] if _side() else [group['jobs'] for group in downloads.groups(downloads.status().get('jobs', []))])]
 	return dict(kind='downloads', name=t('Downloads'), big=mine._number(len(done)), line=t('%d failed') % failed if failed else '' if done else t('Nothing downloaded yet'),
-	            warn='1' if failed else '', **{'p%d' % n: poster for n, poster in enumerate(posters, 1)})
+	            warn='1' if failed else '', **{'p%d' % n: known[title]['poster'] for n, title in enumerate(shown, 1)},
+	            **{'r%d' % n: str(min(ROWS - 1, next((at for at, row in enumerate(rows) if title in row), 0))) for n, title in enumerate(shown, 1)})  # the row it is in, where it goes to
 
 
 def _more(tile, many, seen):
@@ -113,25 +122,46 @@ def _more(tile, many, seen):
 		mine._set('%smore%d' % (tile, k), '' if left < 1 else '%d' % left if left < 1000 else '%dk' % (left // 1000))  # there is room for three figures
 
 
+def _side():
+	"""The sections are in a menu, not in tabs."""
+	return xbmc.getInfoLabel('Skin.String(lumen_library_view)') in ('columns', 'details_side')
+
+
+def _sort(wall):
+	return xbmc.getInfoLabel('Skin.String(lumen_library_sort_%s)' % wall)
+
+
+def _first(some, wall=None):
+	"""The posters of the first of these titles, as that wall has them (mine.page()); None: the last ones that came."""
+	from lumen import mine
+	some, by = sorted(some, key=lambda title: title.added, reverse=True), mine.ORDERS.get(_sort(wall)) if wall else None
+	items = mine.shown(some if by else some[:FLYING])
+	if by:
+		items = [item for _, item in sorted(zip(some, items), key=lambda pair: by(*pair))[:FLYING]]
+	return [item['art'].get('poster') or '' for item in items]
+
+
 def _tiles(movies, shows):
 	"""[{kind, name...}] of what there is."""
 	from lumen import browse, downloads, identify, mine
-	last = lambda some: sorted(some, key=lambda title: title.added, reverse=True)[:POSTERS]
-	pictures = lambda some: {'p%d' % n: item['art'].get('poster') or '' for n, item in enumerate(mine.shown(some), 1)}
+	pictures = lambda some, wall: {'p%d' % n: poster for n, poster in enumerate(_first(some, wall), 1)}
 	out = []
 	unseen = [title for title in movies + shows if not title.done]
-	for kind, name, some in (('movies', t('Movies'), movies), ('tv', t('TV Shows'), shows), ('unwatched', t('Not watched'), unseen)):
+	for kind, name, some, wall in (('movies', t('Movies'), movies, 'movie'), ('tv', t('TV Shows'), shows, 'tv'),
+	                               ('unwatched', t('Not watched'), unseen, 'both' if _side() else 'all' if movies and shows else 'movie' if movies else 'tv')):
 		if some:
-			out.append(dict(kind=kind, name=name, big=mine._number(len(some)), many=len(some), **pictures(last(some))))
+			out.append(dict(kind=kind, name=name, big=mine._number(len(some)), many=len(some), **pictures(some, wall)))
 	sagas = browse.sagas(movies)
 	if sagas:
-		out.append(dict(kind='sets', name=t('Collections'), big=mine._number(len(sagas)), many=len(sagas), **{'p%d' % n: saga.poster or saga.yours[0].poster for n, saga in enumerate(sagas[:POSTERS], 1)}))
+		out.append(dict(kind='sets', name=t('Collections'), big=mine._number(len(sagas)), many=len(sagas), **{'p%d' % n: saga.poster or saga.yours[0].poster for n, saga in enumerate(sagas[:FLYING], 1)}))
 	on, jobs = downloads.enabled(), downloads.index().values()
 	if on:
 		out.append(_downloads())
-	missing = [len(gap.missing) for gap in browse.gaps().values() if gap.missing]
+	gaps = browse.gaps()
+	missing = [len(gap.missing) for gap in gaps.values() if gap.missing]
 	if missing:
-		out.append(dict(kind='missing', name=t('Missing episodes'), big=mine._number(sum(missing)), line=t('In 1 show') if len(missing) == 1 else t('In %d shows') % len(missing)))
+		some = [title for title in shows if title.tmdb in gaps and gaps[title.tmdb].missing]
+		out.append(dict(kind='missing', name=t('Missing episodes'), big=mine._number(sum(missing)), line=t('In 1 show') if len(missing) == 1 else t('In %d shows') % len(missing), many=len(some), **pictures(some, 'tv')))
 	if on and any(job['status'] == 'done' for job in jobs):
 		out.append(dict(kind='space', name=t('Space')))
 	left = len(identify.waiting())
@@ -142,7 +172,7 @@ def _tiles(movies, shows):
 def publish(sig, movies, shows, force=False):
 	"""Say what there is, when it has changed. sig: what the library's lists are made from (mine.py). force: also if not, as there are more details."""
 	from lumen import downloads
-	sig = sig, downloads.enabled(), _jobs()[1:], time.strftime('%j'), [_stamp(_row(media)) for media in config.PAGES]
+	sig = sig, _side(), [_sort(wall) for wall in SORTED], downloads.enabled(), _jobs()[1:], time.strftime('%j'), [_stamp(_row(media)) for media in config.PAGES]
 	if sig == _said['sig'] and not force:
 		return
 	from lumen import identify, mine
@@ -155,14 +185,15 @@ def publish(sig, movies, shows, force=False):
 	some = _tiles(movies, shows) if movies or shows else []
 	for n in range(SLOTS):
 		tile = some[n] if n < len(some) else {}
-		for what in ('kind', 'name', 'big', 'line', 'warn', *('p%d' % k for k in range(1, POSTERS + 1))):
+		for what in ('kind', 'name', 'big', 'line', 'warn', 'many', *('p%d' % k for k in range(1, FLYING + 1)), *('r%d' % k for k in range(1, LOADED + 1))):
 			mine._set('lumen.over.%d.%s' % (n + 1, what), str(tile.get(what) or ''))
 		_more('lumen.over.%d.' % (n + 1), tile.get('many') or 0, SEEN)
-	came = [item['art'].get('poster') or '' for item in mine.shown(sorted(movies + shows, key=lambda title: title.added, reverse=True)[:POSTERS])]
-	for n in range(POSTERS):
+	came = _first(movies + shows)
+	for n in range(FLYING):
 		mine._set('lumen.over.new.p%d' % (n + 1), came[n] if n < len(came) else '')
 	every = len(movies) + len(shows)
 	mine._set('lumen.over.new.big', mine._number(every) if every else '')
+	mine._set('lumen.over.new.many', str(every))
 	_more('lumen.over.new.', every, NEW_SEEN)
 	item = going_on() if some else None
 	mine._set('lumen.over.go', '%x' % zlib.crc32(str((item['path'], item.get('resume'), item.get('label2'), item['art'])).encode()) if item else '')
@@ -192,25 +223,121 @@ def _focus(control, *more):
 	xbmc.executebuiltin('SetFocus(%s)' % ','.join(str(one) for one in (control, *more)), True)
 
 
-def go(params):
-	"""action=mine_go: to a section of the library (to: a tile's kind, or recent), or back to the tiles (over)."""
-	to, home = params.get('to'), xbmcgui.Window(10000)
-	if to == 'over':
-		if config.skin_bool(OFF) or not home.getProperty('lumen.over.n'):
-			_focus(9004)
+def _tile(home, section, side):
+	"""The tile that a section goes back to: the one that led to it, or if you went on to another one, that one's: 'new', or 1 to 8."""
+	was = home.getProperty('lumen.over.left')
+	kinds = {home.getProperty('lumen.over.%d.kind' % n): str(n) for n in range(1, SLOTS + 1)}
+	if was and home.getProperty('lumen.over.section') == section and (was == 'new' or was in kinds.values()):
+		return was
+	return kinds.get({'downloading': 'downloads', 'downloaded': 'downloads'}.get(section, section)) or kinds.get(section) or 'new'
+
+
+def _sections(home, side):
+	"""The names of the sections that there are, as they are one after the other."""
+	if side:
+		return [name for name, needs in LINES if all(home.getProperty(one) for one in needs)]
+	from lumen import mine
+	there = {at: bool(home.getProperty(needs)) for at, needs in mine.WHERE}
+	there['movies'] = there.get('movies') or not home.getProperty('lumen.lib.shows')
+	return [at for at in TABS if there.get(at)]
+
+
+class Trip:
+	"""What the skin draws between a tile and its section (tools/library_trip.py). with: it is over by the end, whatever happens."""
+
+	def __init__(self, home, way, tile, section, side, to=None):
+		self.home, self.way, self.off = home, way, config.lite()
+		if self.off:
 			return
+		kind = home.getProperty('lumen.over.%s.kind' % tile)
+		titled = tile == 'new' or kind in ('movies', 'tv', 'unwatched', 'sets')
+		self.cards = titled or kind == 'missing'
+		some = _sections(home, side)
+		was = home.getProperty('lumen.over.left')
+		said = {'was': was if way == 'back' and was != tile else '', 'left': tile, 'section': section, 'cards': '1' if self.cards else '', 'grows': '' if titled or not self.cards else '1', 'plain': '' if titled else '1',
+		        'many': home.getProperty('lumen.over.%s.many' % tile),
+		        'to': to or str(some.index(section) if section in some else 0), 'list': ''}
+		for name, value in {**said, 'hold': way, 'trip': way}.items():  # trip last: everything starts then
+			home.setProperty('lumen.over.' + name, value)
+		home.clearProperty('lumen.over.soft')
+		self.since = time.monotonic()
+
+	def __enter__(self):
+		return self
+
+	def rest(self, seconds=TRIP):
+		"""Waits until so long after it began."""
+		if not self.off:
+			time.sleep(max(0, self.since + seconds - time.monotonic()))
+
+	def listed(self):
+		"""The section's list is there: what comes after the posters can come."""
+		if not self.off:
+			self.rest(.42 * TRIP)
+			self.home.setProperty('lumen.over.list', '1')
+
+	def __exit__(self, *_):
+		if self.off:
+			return
+		try:
+			if self.home.getProperty('lumen.over.trip') == self.way:
+				self.rest()
+				self.home.setProperty('lumen.over.list', '1')
+				self.home.clearProperty('lumen.over.hold')
+				time.sleep(.15)
+		finally:
+			for name in ('hold', 'trip', 'was'):
+				self.home.clearProperty('lumen.over.' + name)
+
+
+_going = threading.Lock()
+
+
+def go(params):
+	"""action=mine_go: to a section of the library (to: a tile's kind, or recent), or back to the tiles (over). A key on the way there waits for its end."""
+	with _going:
+		_go(params.get('to'), xbmcgui.Window(10000))
+
+
+def _back(home):
+	if config.skin_bool(OFF) or not home.getProperty('lumen.over.n'):
+		_focus(9004)
+		return
+	if not home.getProperty(HERE):
+		return  # a second Back while the first one went
+	side = _side()
+	section = xbmc.getInfoLabel('Container(%d).ListItem.Property(key)' % MENU) if side else home.getProperty('lumen.lib.at')
+	tile = _tile(home, section, side)
+	with Trip(home, 'back', tile, section, side):
 		home.clearProperty(HERE)
 		if _until('Control.IsVisible(%d)' % TILES):
-			_focus(TILES)
+			at = 1502 if tile == 'new' else 1510 + int(tile)
+			_focus(at)
+			until = time.monotonic() + OPENS
+			while not config.lite() and time.monotonic() < until and _is('Control.HasFocus(%d)' % at):  # the tile opens under what comes back, unless you go on
+				time.sleep(.02)
+
+
+def _go(to, home):
+	if to == 'over':
+		_back(home)
 		return
-	from urllib.parse import urlencode
-	from lumen import browse
-	side = xbmc.getInfoLabel('Skin.String(lumen_library_view)') in ('columns', 'details_side')
+	if home.getProperty(HERE):
+		return  # OK twice
+	side = _side()
 	there = lambda name: all(home.getProperty(needs) for needs in dict(LINES)[name])
 	everything = next((name for name in ('all', 'movies', 'tv') if there(name)), 'movies')
 	section, by = {'recent': (everything, {}), 'missing': ('tv', {'gaps': '1'}), 'unwatched': ('unwatched', {}) if side else (everything, {'only': 'unwatched'}),
 	               'downloading': ('downloading' if side else 'downloads', {}),
 	               'downloads': (('downloading' if there('downloading') else 'downloaded') if side else 'downloads', {})}.get(to, (to, {}))
+	tile = 'new' if to == 'recent' else next((str(n) for n in range(1, SLOTS + 1) if home.getProperty('lumen.over.%d.kind' % n) == to), 'new')
+	with Trip(home, 'in', tile, section, side, 'filter' if by and not side else None) as trip:
+		_open(to, home, trip, section, by, side, there)
+
+
+def _open(to, home, trip, section, by, side, there):
+	from urllib.parse import urlencode
+	from lumen import browse
 	wall = WALL.get(section)
 	if wall:
 		was = browse._chosen(wall), home.getProperty('lumen.lib.o.' + wall)
@@ -244,4 +371,8 @@ def go(params):
 		if wall:
 			home.clearProperty('lumen.lib.empty')
 	if shown and _until('Integer.IsGreater(Container(%d).NumItems,0) + Control.HasFocus(%d) | !Control.HasFocus(%d)' % (target, at, at), WAIT) and _is('Control.HasFocus(%d)' % at):
-		_focus(target, *((0, 'absolute') if other else ()))  # unless you went on meanwhile. Kodi keeps the line that the cursor was in, of what was there before
+		_focus(target, *(() if trip.off and not other else (0, 'absolute')))  # unless you went on meanwhile. From the first title on: the tile's posters are the first ones
+		trip.listed()
+		until = time.monotonic() + .2  # its ring and its card settle under what flew, unless you go on
+		while not trip.off and time.monotonic() < until and _is('Control.HasFocus(%d) + Integer.IsEqual(Container(%d).CurrentItem,1)' % (target, target)):
+			time.sleep(.02)

@@ -27,7 +27,9 @@ None of them may be another control's of Home: Kodi would send the cursor to eit
 import itertools
 import os
 import re
+import sys
 
+import library_trip as trip
 from build_dialogs import E, LITE, Comment, anim, box, control, effect, image, include, label, nav, pill, pill_button, row_light, row_list, use, use_if, vis, write
 
 VIEW = 'String.IsEqual(Skin.String(lumen_library_view),%s)'
@@ -165,10 +167,10 @@ def wall(id, bar, path, x, y, across, pitch, name, *more):
 	                E('focusedlayout', control('group', use('L_CardGlide', zoom='105', center='130,100', mid='130,185', id=str(id)),
 	                                           use('L_CardShadow', id=str(id), w='300', h='410', texture='shadow_poster.png'), E('include', 'L_WallPoster')), width=pitch, height=372),
 	                E('content', '$VAR[%s]' % path, target='videos', sortby='playlist'), id=id),
-	        control('group', moves('L_RingBack'), use('L_GlideRing', wall='true', of=str(id), left=str(x), top=str(y), pitch=str(pitch), drop='372', w='240', h='350', texture='ring_poster.png', zoom='105',
+	        control('group', moves('L_RingBack'), moves('L_OverRingHeld'), use('L_GlideRing', wall='true', of=str(id), left=str(x), top=str(y), pitch=str(pitch), drop='372', w='240', h='350', texture='ring_poster.png', zoom='105',
 	            center='130,100', mid='130,185', shown='%s + Integer.IsGreater(Container(%d).NumAllItems,0)' % (on_it, id))),
-	        control('group', moves('L_WallEdgeBack'), use('L_ScrollBar', id=str(bar), of=str(id), left='1890', top=str(y + 20), height=str(height - 50)),
-	                *letters(id, name, 1844, y, 44, height, across, 'true', x + pitch * across // 2))]
+	        held('L_OverHeldSoft', control('group', moves('L_WallEdgeBack'), use('L_ScrollBar', id=str(bar), of=str(id), left='1890', top=str(y + 20), height=str(height - 50)),
+	                *letters(id, name, 1844, y, 44, height, across, 'true', x + pitch * across // 2)))]
 
 
 # --- Letters ----------------------------------------------------------------------------------------------------------
@@ -342,7 +344,7 @@ def tabs():
 	has = [needs for _, _, _, needs, _, _ in TABS]
 	none = ['!' + h if h[0] != '!' else h[1:] for h in has]
 	bar = lambda n, when: control('image', *box(*BAR, 8 + PLACE * n, 72), E('texture', 'lumen/pill.png', border='32', colordiffuse='14FFFFFF'), vis(when))
-	in_tabs = 'ControlGroup(1400).HasFocus()'
+	in_tabs = '[ControlGroup(1400).HasFocus() + ![%s]]' % trip.HOLD  # on the way from the Overview the tab isn't lit: the title will be
 	some = lambda of, n: ' | '.join('[%s]' % ' + '.join(h if k in there else no for k, (h, no) in enumerate(zip(has[:of], none[:of]))) for there in itertools.combinations(range(of), n))  # n of the first ones
 	# how many tabs there are before the one that is open: at least so many
 	before = [' | '.join('[%s + [%s]]' % (AT % at, ' | '.join('[%s]' % ' + '.join(has[k] for k in there) for there in itertools.combinations(range(n), least)))
@@ -359,7 +361,7 @@ def tabs():
 			               *[control('label', E('width', 'auto', max=str(most)), E('height', h), E('font', font), E('textcolor', colour), E('aligny', 'center'), E('label', text))
 			                 for font, colour, text, most, h in (('L_Menu', name_colour, name, 160, 64), ('L_Meta', count_colour, count, 80, 66))])
 		colours = ('$VAR[L_LibraryDoneLight]', '$VAR[L_LibraryDoneDark]') if at == 'downloads' else (DIM, '99141418')
-		here = 'Control.HasFocus(%d)' % id
+		here = '[Control.HasFocus(%d) + ![%s]]' % (id, trip.HOLD)
 		left = nav('onleft', *[(TABS[m][0], has[m]) for m in range(n - 1, -1, -1)], 'noop')
 		right = nav('onright', *[(TABS[m][0], has[m]) for m in range(n + 1, len(TABS))], 1404 if at != 'downloads' else 1165)
 		buttons.append(control('group', E('width', PLACE), E('height', 64), vis(has[n]),
@@ -374,9 +376,18 @@ OUT = E('onback', RUN % 'mine_go&to=over', condition=HAS_OVER), E('onback', 'Set
 
 
 def section(*controls):
-	"""A view: the Overview goes up as it comes from below, and the other way around. It is hardly seen at first: the tab that was open the last time
-	gives way to the one you go to then (not with a delay: Kodi moves nothing in what waits)."""
-	return one_below_other(1, [OVER, '!' + OVER], *controls, wait=0, fade=320, tween='cubic')
+	"""A view. How it comes from the Overview, and goes back to it: library_trip.py; it is there as long as that lasts."""
+	return control('group', vis('!' + OVER), use_if('!' + LITE, 'L_OverKeeps'), *controls)
+
+
+def frame(*controls, by='0,-20'):
+	"""What is above or beside the titles, as the section opens and closes."""
+	return control('group', vis('!' + OVER), use_if('!' + LITE, 'L_OverBar', by=by), *controls)
+
+
+def held(how, *controls):
+	"""What isn't seen while the titles fly from the Overview, or back to it: L_OverHeld the titles, L_OverHeldLines those in lines, L_OverHeldSoft what goes with them."""
+	return control('group', moves(how), *controls)
 
 
 class Panel:
@@ -408,13 +419,19 @@ class Panel:
 PANEL, PANEL_SIDE = Panel(36, 246, 1080, 530, 650, 1180, 700, 6), Panel(456, 236, 880, 380, 480, 1396, 480, 9)
 
 
+LINE_PIC, LINE_X = (30, 6, 40, 60), 88  # the poster at the start of a line; where its name begins
+
+
 def lines(id, bar, path, name, p, *more):
 	"""The titles of a section one under the other: the name, the year, the picture's quality or how many episodes there are, how big its files are, and whether it was watched."""
 	of, count = 'Control.HasFocus(%d)' % id, (1080 - p.y) // p.row
 	def row(lit):
 		text, dim, amber = (DARK, 'B3141418', 'FF8A4B00') if lit else ('FFE6E6E8', DIM, 'FFF59E0B')
 		at = lambda x, w, what, colour, *more: label(x, 0, w, p.row, 'L_Meta', colour, '$INFO[ListItem.%s]' % what, None, *more)
-		return [label(30, 0, p.year - 50, p.row, 'L_MenuFocus' if lit else 'L_Menu', text, '$INFO[ListItem.Label]'), at(p.year, p.what - p.year - 10, 'Property(year)', dim),
+		picture = lambda texture, **attrs: control('image', *box(*LINE_PIC), E('aspectratio', 'scale', scalediffuse='false') if attrs.get('background') else None,
+		                                           E('texture', texture, diffuse='lumen/mask_poster_small.png', **attrs))
+		return [control('group', vis('![%s]' % trip.HOLD), picture('lumen/white.png', colordiffuse='26000000' if lit else '1FFFFFFF'), picture('$INFO[ListItem.Property(poster)]', background='true')),
+		        label(LINE_X, 0, p.year - LINE_X - 20, p.row, 'L_MenuFocus' if lit else 'L_Menu', text, '$INFO[ListItem.Label]'), at(p.year, p.what - p.year - 10, 'Property(year)', dim),
 		        at(p.what, p.w - 250 - p.what, 'Property(what)', dim, None, vis('!ListItem.Property(lacks)')), at(p.what, p.w - 250 - p.what, 'Property(what)', amber, None, vis('ListItem.Property(lacks)')),
 		        at(p.w - 240, 160, 'Property(size)', dim, 'right'), image(p.w - 62, 21, 30, 30, 'lumen/tick.png', text, None, 'ListItem.Property(watched)')]
 	return [control('list', *box(p.x, p.y, p.w, p.row * count), E('orientation', 'vertical'), *more, E('ondown', 'noop'), E('onright', TO_LETTER % (LETTERS[name] // 100, id), condition=letter_of(id)),
@@ -444,8 +461,9 @@ def library_wall(lined=False):
 		more = E('onup', tab), E('onleft', 'noop'), E('onback', 'SetFocus(%d)' % tab)
 		return lines(id, bar, path + 'Lines', name, PANEL, *more) if lined else wall(id, bar, path, 20, WALL_Y, 7, 262, name, *more)
 	y = PANEL.y if lined else WALL_Y + 20
-	return include('L_LibraryDetails' if lined else 'L_LibraryWall', section(comes(0, control('group', moves('L_HomeBarBack'), *tabs(), pills)),
-	               None if lined else comes(1, control('group', moves('L_WallTitleBack'), titled)), comes(2,
+	return include('L_LibraryDetails' if lined else 'L_LibraryWall', section(comes(0, frame(control('group', moves('L_HomeBarBack'), *tabs(), control('group', vis('![%s + %s]' % (AT % 'downloads', trip.HOLD)), pills)))),  # that group: the pills don't fade out as the downloads open
+	              
+	               None if lined else comes(1, held('L_OverHeldSoft', control('group', moves('L_WallTitleBack'), titled))), comes(2, held('L_OverHeldLines' if lined else 'L_OverHeld',
 	               *[side_by_side(n, [AT % at for _, at, *_ in TABS], *inside) for n, inside in enumerate((
 	                 [*of_tab(1414, 1416, 'L_LibraryAll', 1409, 'all'), *nothings(1414, y, 40, 'all', 'true')],
 	                 [control('group', moves('L_WallsBack'), vis('%s + %s' % (NO_MOVIES, MADE)), E('include', 'L_SwapIn'), *about(40, 290, '$LOCALIZE[31231]', '$LOCALIZE[31232]'),
@@ -454,7 +472,7 @@ def library_wall(lined=False):
 	                 [*of_tab(1412, 1419, 'L_LibraryShows', 1402, 'tv'), *nothings(1412, y, 40, 'tv', 'true')],
 	                 of_tab(1413, 1417, 'L_LibrarySets', 1408, 'sets'),
 	                 [control('group', moves('L_WallsBack'), E('include', 'L_DownloadsBody'))]))],
-	               PANEL.drawn('L_Library', [(id, AT % at) for id, at in ((1414, 'all'), (1411, 'movies'), (1412, 'tv'), (1413, 'sets'))]) if lined else None)))
+	               PANEL.drawn('L_Library', [(id, AT % at) for id, at in ((1414, 'all'), (1411, 'movies'), (1412, 'tv'), (1413, 'sets'))]) if lined else None))))
 
 
 # --- 2. A menu of the sections ------------------------------------------------------------------------------------------
@@ -533,8 +551,8 @@ def library_columns(lined=False):
 	                E('onright', 'noop'), pill_button(1163, '$VAR[L_DlPauseLabel]', paused, E('onclick', RUN % 'dl_pause'), E('onback', 1440)), id=1165)
 	space = control('grouplist', *box(1032, 144, 800, 64), E('orientation', 'horizontal'), E('align', 'right'), vis(IN % 'downloaded'), moves('L_TabFades'), E('onup', TAB), E('ondown', 1455), E('onleft', 1440),
 	                E('onright', 'noop'), pill_button(1164, FREE_UP, '%s + %s' % (IN % 'downloaded', HAS % 'lumen.lib.done'), E('onclick', RUN % 'space'), E('onback', 1440)), id=1166)
-	top = comes(0, control('group', moves('L_HomeBarBack'), label(64, 150, 380, 48, 'L_Search', 'FFFFFFFF', LIBRARY), order, pause, space), control('group', moves('L_WallTitleBack'), *titled))
-	side = comes(1, control('group', moves('L_WallSideBack'), side, disk))
+	top = comes(0, frame(control('group', moves('L_HomeBarBack'), label(64, 150, 380, 48, 'L_Search', 'FFFFFFFF', LIBRARY), order, pause, space)), held('L_OverHeldSoft', control('group', moves('L_WallTitleBack'), *titled)))
+	side = comes(1, frame(control('group', moves('L_WallSideBack'), side, disk), by='-30,0'))
 	beside = {}
 	for id, bar_id, path, key, name in walls:
 		ways = E('onup', 1405 if name != 'sets' else TAB), E('onleft', 1440), E('onback', 1440)
@@ -555,7 +573,7 @@ def library_columns(lined=False):
 	beside['manage'] = [*about(472, 236, None, '$LOCALIZE[31232]', vis('!' + ANY)),
 	                    control('group', anim('Conditional', effect('slide', '0,0', '0,148', 1), condition='!' + ANY), manage)]  # under those words, while they are there
 	out = [one_below_other(n, keys, *beside[key]) for n, (key, *_) in enumerate(SECTIONS)]
-	return include('L_LibraryDetailsSide' if lined else 'L_LibraryColumns', section(top, side, comes(2, *out, *([PANEL_SIDE.drawn('L_LibraryList', [(w[0], IN % w[3]) for w in walls])] if lined else []))))
+	return include('L_LibraryDetailsSide' if lined else 'L_LibraryColumns', section(top, side, comes(2, held('L_OverHeldLines' if lined else 'L_OverHeld', *out, *([PANEL_SIDE.drawn('L_LibraryList', [(w[0], IN % w[3]) for w in walls])] if lined else [])))))
 
 
 # --- 3. The Overview ------------------------------------------------------------------------------------------------
@@ -563,6 +581,7 @@ def library_columns(lined=False):
 GAP, FIRST_Y, FIRST_H, SLOTS_ = 24, 150, 430, 8
 CONTINUE_W = 900
 SLOT, TOP_ONE, NEW_ONE = 1511, 1501, 1502  # the first of the tiles below; Continue, Your library
+GOES = 'lumen.over.goes'  # Continue was chosen and its page opens (build_info_moves.py over_to_page()): the other tiles go already
 GO, TILE_N = HAS % 'lumen.over.go', PROP % 'lumen.over.n'
 # what OK does on each kind of tile
 DOES = {**{kind: 'mine_go&to=' + kind for kind in ('movies', 'tv', 'unwatched', 'sets', 'downloading', 'downloads', 'missing')}, 'space': 'space', 'manage': 'mine_manage'}
@@ -661,7 +680,7 @@ def tiles_ring():
 	         for right in (False, True)]
 	lines_ = [control('group', E('top', top), *moved('Y', down, at), *[control('group', E('left', RING_CORNER + round(k / (many - 1) * (inner(CONTINUE_W) - wide))), *moved('X', across, k / (many - 1)),
 	                                                                           line(0, 0, wide, RING_LINE)) for k in range(many)]) for top, at in ((0, 0), (h - RING_LINE, 1))]
-	return include('L_OverRing', control('group', *box(x, y, w, h), *fade_out('!ControlGroup(%d).HasFocus' % RING, 120), *sides, *lines_))
+	return include('L_OverRing', control('group', *box(x, y, w, h), *fade_out('!ControlGroup(%d).HasFocus' % RING, 120), use('L_OverRingHeld'), moves('L_OverGoBack'), *sides, *lines_))
 
 
 def tile_look(id, w, h):
@@ -757,7 +776,7 @@ def tile():
 	       include('L_OverFades', moving(effect('fade', '100', '0', '$PARAM[time]', tween='sine', easing='inout'))), \
 	       include('L_OverComes', anim('Conditional', effect('fade', '100', '0', '$PARAM[time]', tween='sine', easing='inout'), condition='!Control.HasFocus($PARAM[id])')), \
 	       include('L_OverGrows', moving(effect('zoom', '100', str(GROWN), str(OPEN_MS), center='auto', tween='sine', easing='inout'))), include('L_OverRingStill', image(-10, -10, '$PARAM[w]', '$PARAM[h]', 'lumen/ring_landscape_tile.png', None, '48', 'Control.HasFocus($PARAM[id])')), include('L_OverTile', *under,
-	               control('group', *box(0, '$PARAM[py]', '$PARAM[w]', 150), vis(KIND('$PARAM[n]', 'downloads')), *[poster_(k) for k in (3, 2, 1)]),
+	               control('group', *box(0, '$PARAM[py]', '$PARAM[w]', 150), vis('%s + ![%s + %s]' % (KIND('$PARAM[n]', 'downloads'), trip.is_('left', '$PARAM[n]'), trip.HOLD)), *[poster_(k) for k in (3, 2, 1)]),
 	               control('group', vis(a_titled), counter('$PARAM[bw]', says('big'))),
 	               sign('downloading', 'arrow_down'), sign('downloads', 'arrow_down', ' + String.IsEmpty(%s)' % of('p1')), sign('missing', 'tv'), sign('manage', 'folder'), sign('space', 'download'),
 	               label(28, 22, 300, 40, 'L_Header', 'E6FFFFFF', says('name')),
@@ -792,6 +811,15 @@ def overview():
 	def hidden(id, *more, when=None):
 		return control('button', *box(0, 0, 1, 1), E('label'), E('texturefocus'), E('texturenofocus'), E('visible', when, allowhiddenfocus='true') if when else None, *more, E('onback', 'SetFocus(%d)' % TAB), id=id)
 
+	places_of = trip.places(sys.modules[__name__])
+	def opens_out(tile, place, some=None):
+		"""What a tile does as one of them opens: tile: 1 to 8, new, or None for Continue; some: how many tiles there are where it is in this place."""
+		others = [(trip.from_which(other, ns if other == 'new' or some is None else [n for n in ns if n in some], sys.modules[__name__]), there) for there, who in places_of.items() for other, ns in who
+		          if other != tile and (other == 'new' or some is None or set(ns) & set(some))]
+		by = tile and '%d,%d' % trip.aside(place, (40, FIRST_Y, CONTINUE_W, FIRST_H))
+		return [*trip.away(place, others), *([use_if('!' + LITE, 'L_OverItself', tile=tile), use_if('!' + LITE, 'L_OverAside', by=by, gone='!String.IsEmpty(%s)' % (PROP % GOES), ms=240), use_if('!' + LITE, 'L_OverBeside', by=by)] if tile and not (tile == 'new' and place[0] == 40) else
+		        [use_if('!' + LITE, 'L_OverItself', tile=tile)] if tile else [])]
+
 	# Continue: a list of one card, which opens as any other does
 	art = lambda texture, **attrs: control('image', *box(0, 0, CONTINUE_W, FIRST_H), E('texture', texture, diffuse='lumen/mask_tile.png', **attrs), E('aspectratio', 'scale', scalediffuse='false') if attrs.get('background') else None)
 	card = [art('lumen/white.png', colordiffuse='1FFFFFFF'), art('$INFO[ListItem.Property(fanart)]', background='true'), art('lumen/bill_left.png'), art('lumen/grad_bottom.png'),
@@ -801,13 +829,13 @@ def overview():
 	        control('image', *box(28, 390, 480, 8), E('texture', 'lumen/prog/$INFO[ListItem.Property(step)].png'), vis('ListItem.Property(step)'))]
 	on_go = 'Control.HasFocus(%d)' % TOP_ONE
 	go = control('list', *box(40, FIRST_Y, CONTINUE_W, FIRST_H), E('visible', GO, allowhiddenfocus='true'), E('onfocus', 'SetFocus(%d)' % NEW_ONE, condition='!' + GO), E('orientation', 'horizontal'), E('onup', TAB), E('onleft', 'noop'), E('onright', NEW_ONE),
-	             *below_top(40 + CONTINUE_W / 2 - 60), E('onback', 'SetFocus(%d)' % TAB), use('L_RowClick', id=str(TOP_ONE)), E('itemlayout', *card, width=CONTINUE_W, height=FIRST_H),
+	             *below_top(40 + CONTINUE_W / 2 - 60), E('onback', 'SetFocus(%d)' % TAB), moves('L_OverGoBack'), E('onclick', 'SetProperty(%s,1,home)' % GOES, condition='String.IsEmpty(Window(Home).Property(lumen.curtain)) + $EXP[L_DoInfo] + !' + LITE), use('L_RowClick', id=str(TOP_ONE)), E('itemlayout', *card, width=CONTINUE_W, height=FIRST_H),
 	             E('focusedlayout', *card, width=CONTINUE_W, height=FIRST_H), E('content', '$VAR[L_OverGo]', target='videos', sortby='playlist'), id=TOP_ONE)
-	go_ring = control('group', *box(40, FIRST_Y, CONTINUE_W, FIRST_H), vis(GO), *tile_look(TOP_ONE, CONTINUE_W, FIRST_H)[1])
+	go_ring = control('group', *box(40, FIRST_Y, CONTINUE_W, FIRST_H), vis(GO), *opens_out(None, (40, FIRST_Y, CONTINUE_W, FIRST_H)), *tile_look(TOP_ONE, CONTINUE_W, FIRST_H)[1])
 
 	def recent(x, w, when):
 		under, ring_ = tile_look(NEW_ONE, w, FIRST_H)
-		return control('group', *box(x, FIRST_Y, w, FIRST_H), vis(when), *under, label(28, 22, 400, 40, 'L_Header', 'E6FFFFFF', LIBRARY),
+		return control('group', *box(x, FIRST_Y, w, FIRST_H), vis(when), *opens_out('new', (x, FIRST_Y, w, FIRST_H)), *under, label(28, 22, 400, 40, 'L_Header', 'E6FFFFFF', LIBRARY),
 		               counter(w - 56, '$INFO[%s]' % (PROP % 'lumen.over.new.big')),
 		               *posters(NEW_ONE, lambda what: PROP % ('lumen.over.new.' + what), 28, 84, w - 56, 206, 309, False), *ring_)
 	new = hidden(NEW_ONE, E('onup', TAB), *nav('onleft', (TOP_ONE, GO), 'noop'), E('onright', 'noop'),
@@ -829,8 +857,9 @@ def overview():
 		for k, place in enumerate(places[n]):
 			seen.setdefault((k, place), []).append(n)
 	for (k, (x, y, w, h)), some in seen.items():
-		drawn.append(control('group', *box(x, y, w, h), vis(any_(some)), use('L_OverTile', n=k + 1, id=SLOT + k, w=w, h=h, rw=w + 20, rh=h + 20, bw=w - 56, py=(h - 150) // 2, big=h // 2 - 42, **{'o%d' % (n_ + 1): by for n_, by in enumerate(opened(w))}), titled(k + 1, SLOT + k, w, h) if k < len(TITLED) else None))  # those come first
-	body = one_below_other(0, [OVER, '!' + OVER], control('group', new, *[slot(k) for k in range(SLOTS_)]), go, go_ring, recent(964, 916, GO), recent(40, 1840, '!' + GO), *drawn, use_if('!' + LITE, 'L_OverRing'))
+		drawn.append(control('group', *box(x, y, w, h), vis(any_(some)), *opens_out(k + 1, (x, y, w, h), some), use('L_OverTile', n=k + 1, id=SLOT + k, w=w, h=h, rw=w + 20, rh=h + 20, bw=w - 56, py=(h - 150) // 2, big=h // 2 - 42, **{'o%d' % (n_ + 1): by for n_, by in enumerate(opened(w))}), titled(k + 1, SLOT + k, w, h) if k < len(TITLED) else None))  # those come first
+	body = control('group', vis(OVER), use_if('!' + LITE, 'L_OverKeeps'), control('group', new, *[slot(k) for k in range(SLOTS_)]), go, go_ring, recent(964, 916, GO), recent(40, 1840, '!' + GO), *drawn, use_if('!' + LITE, 'L_OverRing'))
+	go.children[4:4] = [c for c in opens_out(None, (40, FIRST_Y, CONTINUE_W, FIRST_H)) if c]
 	body.attrs['id'] = 1500
 	body.children.append(E('defaultcontrol', TOP_ONE))
 	return include('L_LibraryOverview', comes(1, body))
@@ -853,16 +882,39 @@ def clashes():
 # Each view in a file of its own, which Kodi reads only while that view is chosen (Includes.xml; changing the view loads the skin again): the other
 # three were 550 KB that it read and kept for nothing.
 VIEW_FILES = {name: 'Includes_Lumen%s.xml' % name[2:] for _, name in VIEWS}
+TRIP_FILES = {name: 'Includes_LumenOverTrip%s.xml' % name[len('L_Library'):] for _, name in VIEWS}  # the same, and not in Lite
+
+
+def trips():
+	"""What flies between the Overview and its sections, in each view (library_trip.py): the lists, where their posters are, and the ring over the first of them."""
+	me = sys.modules[__name__]
+	def wall_of(x, y, across, pitch):
+		grown = lambda a, b, w, h: (x + 130 + (a - 130) * 1.05, y + 100 + (b - 100) * 1.05, w * 1.05, h * 1.05)
+		return dict(cells=[((x + 20 + c * pitch, y + 20 + r * 372, 220, 330), c, r) for r in range(4) for c in range(across)], first=grown(20, 20, 220, 330),
+		            ring=tuple(round(v) for v in grown(10, 10, 240, 350)), fades=False)
+	def lines_of(p):
+		px, py, pw, ph = LINE_PIC
+		cells = [((p.x + px, p.y + py + r * p.row, pw, ph), 0, r) for r in range((1536 - p.y) // p.row)]
+		return dict(cells=cells, first=cells[0][0], ring=(p.x - 12, p.y - 12, p.w + 24, p.row + 24), fades=True)
+	tabbed = dict(lists=[(id, AT % at) for id, at in ((1414, 'all'), (1411, 'movies'), (1412, 'tv'), (1413, 'sets'))], page=(20, 270, 1880, 810),
+	              to=((BAR[0] + 40, BAR[1] + 16), (BAR[0] + PLACE - 24, BAR[1] + 8), (PLACE, 0), len(TABS)), filter_=(1500, BAR[1] + 16), thumbs=(84, 368, 72, 108, 140), light=(56, 350, 668, 144))
+	menu = dict(lists=[(id, IN % key) for key, *_, id in SECTIONS[:5]], page=(452, 216, 1420, 864), to=((40 + 78, 236 + 20), (40 + 344, 236 + 12), (0, SIDE_ROW), len(SECTIONS)), filter_=None,
+	            thumbs=(470, 240, 178, 100, 128), light=(448, 222, 1392, 136))
+	for name, how in (('L_LibraryWall', dict(tabbed, **wall_of(20, WALL_Y, 7, 262))), ('L_LibraryColumns', dict(menu, **wall_of(452, 216, 5, 278))),
+	                  ('L_LibraryDetails', dict(tabbed, **lines_of(PANEL))), ('L_LibraryDetailsSide', dict(menu, **lines_of(PANEL_SIDE)))):
+		yield name, trip.flying(trip.Trip(me, name, **how))
 
 
 def main():
-	both = [Comment('The full-list page'), *list_tools(), Comment('The Overview'), *over_vars(), *ring_vars(), *tile(), tiles_ring(), overview(), Comment('The sections as tabs'), poster(), *wall_vars()]
+	both = [Comment('The full-list page'), *list_tools(), Comment('The Overview'), *over_vars(), *ring_vars(), *trip.expressions(sys.modules[__name__]), *trip.shared(), *tile(), tiles_ring(), overview(), Comment('The sections as tabs'), poster(), *wall_vars()]
 	views = [library_wall(), library_wall(True)]
 	both += [Comment('The sections in a menu'), *column_vars()]
 	views += [library_columns(), library_columns(True)]
 	write('Includes_LumenLibraryTab.xml', E('includes', *both), "Home's Library tab: the Overview, and what the four views of its sections share")
 	for view in views:
 		write(VIEW_FILES[view.attrs['name']], E('includes', view), "Home's Library tab: one of the four views of its sections (tools/build_library_tab.py)", was='Includes_LumenLibraryTab.xml')
+	for name, parts in trips():
+		write(TRIP_FILES[name], E('includes', *parts), 'From the Overview of the Library tab to a section in this view, and back (tools/library_trip.py)')
 
 
 if __name__ == '__main__':

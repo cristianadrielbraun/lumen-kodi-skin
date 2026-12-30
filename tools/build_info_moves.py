@@ -66,8 +66,9 @@ CHOSEN = 'String.IsEqual(Window(Home).Property(lumen.%s.id),%s.ListItem.Property
 # frame, and what it said before the click that sets the title still holds as the page closes: this one isn't asked before
 ON_THEM = 'String.IsEqual(Container(%d).ListItem.Property(person),Window(Home).Property(lumen.person.id))' % CAST + ' + ' + SAME % ('Container(%d)' % CAST, 'movie')
 EP_ON_THEM = ' + '.join('String.IsEqual(Container(%d).ListItem.Property(%s),Window(Home).Property(lumen.%s))' % (EP_CAST, a, b) for a, b in (('person', 'person.id'), ('tmdb_id', 'show.id'), ('season', 'ep.season'), ('episode', 'ep.number')))
+FROM_OVER, TO_OVER, ON_OVER = ('$EXP[L_Trip%s]' % name for name in ('Over', 'OverBack', 'OnOver'))  # the Overview's tile Continue (over_to_page()): on a page, from it; on Home, back to it; the focus is on it
 STYLED = 'styled'  # as stage: a row of Home with a look that isn't drawn here (build_row_styles.py): the page opens without its cards
-ROWS, FULL, SURPRISE, KNOWN_FOR, MORE_ROWS, WALLED = 'rows', 'list', 'surprise', 'person', 'film', 'wall'  # the stage the card was on
+ROWS, FULL, SURPRISE, KNOWN_FOR, MORE_ROWS, WALLED, TILED = 'rows', 'list', 'surprise', 'person', 'film', 'wall', 'tile'  # the stage the card was on
 ON_LIST = 'Window.IsActive(%d)' % LIST
 ON_PERSON = 'Window.IsActive(%d)' % PERSON
 ON_SURPRISE = '!%s + !%s + %s' % (ON_LIST, ON_PERSON, home.PAGE % 'surprise')
@@ -157,22 +158,25 @@ def expressions():
 	film, show = back(MOVIE, 'movie'), back(SHOW, 'show')
 	rolls = '[Window.Previous(%d) + %s + !%s + [$EXP[L_OnRow] | %s]]' % (LIST, OPENING, ON_LIST, ON_WALL)
 	there = '[%s]' % ' | '.join('Window.Next(%d)' % w for w in (MOVIE, SHOW, LIST))
-	elsewhere = '[[%s] + %s + String.IsEmpty(Window(Home).Property(%s)) + Window.IsActive(home) + !%s + !%s]' % (' | '.join('Window.Previous(%d)' % w for w in (MOVIE, SHOW, PERSON)), OPENING, EP_OPENS, FROM_MOVIE, FROM_SHOW)
+	elsewhere = '[[%s] + %s + String.IsEmpty(Window(Home).Property(%s)) + Window.IsActive(home) + !%s + !%s + !%s]' % (' | '.join('Window.Previous(%d)' % w for w in (MOVIE, SHOW, PERSON)), OPENING, EP_OPENS, FROM_MOVIE, FROM_SHOW, TO_OVER)
 	ids = ' | '.join('Control.HasFocus(%d)' % id for wall in WALLS for id in wall.ids)
-	walls, others = ('[Window.IsActive(home) + %s + %s]' % (ON_LIBRARY, what) for what in ('%s + [%s]' % (library.POSTERS, ids), '[!%s + [%s] | Control.HasFocus(%d)]' % ('[%s]' % library.POSTERS, ids, library.TOP_ONE)))
+	walls, others = ('[Window.IsActive(home) + %s + %s]' % (ON_LIBRARY, what) for what in ('%s + [%s]' % (library.POSTERS, ids), '!%s + [%s]' % ('[%s]' % library.POSTERS, ids)))
+	of_tile = 'String.IsEqual(Container(%d).ListItem.Property(tmdb_id),Window(Home).Property(lumen.%%s.id))' % library.TOP_ONE
+	to_tile = '[%s + String.IsEmpty(Window(Home).Property(%s)) + %s + [%s]]' % (OPENING, EP_OPENS, ON_OVER, ' | '.join('Window.Previous(%d) + %s' % (w, of_tile % what) for w, what in ((MOVIE, 'movie'), (SHOW, 'show'))))
 	wide = on_look(WIDE)
 	return [E('expression', what, name='L_Trip' + name) for name, what in (
-		('Out', '[[Window.Previous(home) + !%s + !%s | Window.Previous(%d) + !%s] + %s]' % (stage(WALLED), WAY('toshow'), LIST, WAY('row'), OPENING)), ('ToShow', '[Window.Previous(home) + %s + %s]' % (OPENING, WAY('toshow'))), ('Wall', '[Window.Previous(home) + %s + %s]' % (stage(WALLED), OPENING)), ('OnWall', walls), ('OnLines', others), ('WallLeaves', '%s + %s' % (there, ON_WALL)), ('Titled', '[Window.Previous(%d) + %s + %s]' % (PERSON, OPENING, WAY('title'))),
+		('Out', '[[Window.Previous(home) + !%s + !%s + !%s | Window.Previous(%d) + !%s] + %s]' % (stage(WALLED), stage(TILED), WAY('toshow'), LIST, WAY('row'), OPENING)), ('ToShow', '[Window.Previous(home) + %s + %s]' % (OPENING, WAY('toshow'))), ('Wall', '[Window.Previous(home) + %s + %s]' % (stage(WALLED), OPENING)), ('OnWall', walls), ('OnLines', others), ('WallLeaves', '%s + %s' % (there, ON_WALL)), ('Titled', '[Window.Previous(%d) + %s + %s]' % (PERSON, OPENING, WAY('title'))),
 		*((name, '[Window.Previous(%d) + %s + %s]' % (TURN, OPENING, WAY(way))) for name, way in (('More', 'more'), ('Less', 'less'))),
-		('Opened', '[%s | %s | %s | %s]' % (FROM_HOME, FROM_WALL, FROM_PERSON, FROM_FILM)), ('Person', '[%s + [Window.Previous(%d) + %s | %s]]' % (OPENING, MOVIE, WAY('cast'), WAY('episode'))),
+		('Over', '[Window.Previous(home) + %s + %s]' % (stage(TILED), OPENING)), ('OnOver', '[Window.IsActive(home) + %s + Control.HasFocus(%d)]' % (ON_LIBRARY, library.TOP_ONE)), ('OverBack', to_tile),
+		('Opened', '[%s | %s | %s | %s | %s]' % (FROM_HOME, FROM_OVER, FROM_WALL, FROM_PERSON, FROM_FILM)), ('Person', '[%s + [Window.Previous(%d) + %s | %s]]' % (OPENING, MOVIE, WAY('cast'), WAY('episode'))),
 		('Again', '[Window.Previous(%d) + %s + %s]' % (PERSON, OPENING, WAY('back'))), ('Cast', '[%s + %s]' % (FROM_THEM, ON_THEM)),
 		('EpAgain', '[!String.IsEmpty(Window(Home).Property(%s)) + %s]' % (EP_OPENS, WAY('back'))), ('EpCast', '[%s + %s]' % (EP_AGAIN, EP_ON_THEM)), *((name, '[!String.IsEmpty(Window(Home).Property(%s)) + %s]' % (EP_OPENS, WAY(way))) for name, way in (('EpIn', 'in'), ('EpHome', 'menu'))), ('EpOpened', '[%s | %s]' % (EP_IN, EP_HOME)),
 		*((name, '[Window.Previous(%d) + %s + !%s + !%s]' % (window, OPENING, WAY('cast'), WAY('episode'))) for name, window in (('FilmOff', MOVIE), ('ShowOff', SHOW))), ('Returns', '[%s | %s]' % (FILM_OFF, SHOW_OFF)),
 		('Film', film), ('Show', show), ('Back', '[%s | %s]' % (film, show)), ('Else', elsewhere), ('Closing', '[%s | %s]' % (BACK, ELSE)),
-		*((name, '[%s%s + Window.Previous(%d)]' % (same_title, ELSE, window)) for name, same_title, window in (('FilmHome', FROM_MOVIE + ' | ', MOVIE), ('ShowHome', FROM_SHOW + ' | ', SHOW), ('Someone', '', PERSON))),
+		*((name, '[%s%s + Window.Previous(%d)]' % (same_title, '[%s | %s]' % (ELSE, TO_OVER) if same_title else ELSE, window)) for name, same_title, window in (('FilmHome', FROM_MOVIE + ' | ', MOVIE), ('ShowHome', FROM_SHOW + ' | ', SHOW), ('Someone', '', PERSON))),
 		('Rolls', rolls), ('Unrolls', '[[Window.Previous(home) | Window.Previous(%d) + %s] + %s + %s]' % (MOVIE, WAY('all'), OPENING, ON_LIST)),
 		('Folds', '[Window.Previous(%d) + %s + %s]' % (LIST, OPENING, WAY('row'))), ('InPlace', '[%s + [%s]]' % (FOLDS, ' | '.join('$EXP[L_MvAt%d] + $EXP[L_MvRow%d]' % (n, n) for n in (1, 2, 3)))),
-		*(('Place%d' % p, '[%s + [%s] | !%s + %s]' % (IN_PLACE, ' | '.join('$EXP[L_MvAt%d] + Container(%d).Position(%d)' % (n + 1, id, p) for n, id in enumerate(MORE)), IN_PLACE, loads_at(p))) for p in range(POSTERS.stops)), ('Comes', '[%s | %s | %s | %s]' % (film, show, ELSE, rolls)),
+		*(('Place%d' % p, '[%s + [%s] | !%s + %s]' % (IN_PLACE, ' | '.join('$EXP[L_MvAt%d] + Container(%d).Position(%d)' % (n + 1, id, p) for n, id in enumerate(MORE)), IN_PLACE, loads_at(p))) for p in range(POSTERS.stops)), ('Comes', '[%s | %s | %s | %s | %s]' % (film, show, ELSE, TO_OVER, rolls)),
 		('Logo', '[Container.ListItem.Property(clearlogo) | %s + %s]' % (ON_SURPRISE, of_picks('{}.ListItem.Property(clearlogo)'.format))),
 		('OnWide', '[%s | %s]' % (wide, ' | '.join('Control.HasFocus(%d)' % of for of in home.SURPRISE.values()))), ('Leaves', there), ('Picks', '%s + %s' % (there, home.PAGE % 'surprise')), *((look.name.title(), '%s + [%s]' % (there, on_look(look))) for look in LOOKS))]
 
@@ -662,6 +666,7 @@ class Page:
 	def __init__(self, name, window, what, back, title, meta, plot, lines, buttons):
 		self.home = back and back.replace(']', 'Home]')  # on Home, also when the cursor there is on another title
 		self.name, self.window, self.what, self.back, self.title, self.meta, self.plot, self.lines, self.buttons = name, window, what, back, title, meta, plot, lines, buttons
+		self.logo_h = 200 if window == MOVIE else 220  # of the room for its logo
 		self.root = ET.parse(os.path.join(XML, {MOVIE: 'Custom_1154_LumenMovie.xml', SHOW: 'Custom_1150_LumenShow.xml', PERSON: 'Custom_1157_LumenPerson.xml', EPISODE: 'Custom_1155_LumenEpisode.xml'}[window])).getroot()
 		self.row = next(e for e in self.root.iter('control') if e.get('id') == str({MOVIE: 1179, SHOW: 1159, PERSON: 1172, EPISODE: 1189}[window]))
 
@@ -679,8 +684,8 @@ class Page:
 		under = again(effect('fade', '0', '100', '200', delay='80'), slides('0,-40', '0,0', 320, 20), settled(340))
 		rises = lambda k: again(effect('fade', '0', '100', '180', delay=str(100 + 20 * k)), slides('0,50', '0,0', 280, 60 + 20 * k), settled(340 + 20 * k))
 		return [
-			include('L_%sLogo' % n, low, from_there(FROM_HOME, slides('0,%d' % self.title, '0,0'), effect('zoom', '90', '100', str(FLIGHT), center='0,%d' % (310 - self.title), **OUT)), *anew, passes(slides('0,-%d' % TITLE_HOME, '0,0'), effect('zoom', '82', '100', str(FLIGHT), center='0,310', **OUT))),
-			include('L_%sName' % n, low, from_there(FROM_HOME, slides('0,%d' % self.title, '0,0')), *anew, passes(slides('0,-%d' % TITLE_HOME, '0,0'))),
+			include('L_%sLogo' % n, low, from_there(FROM_OVER, slides('%d,%d' % (TILE[0] + 28 - 40, TILE[1] + 320 - (310 - self.title)), '0,0', OVER_T), effect('zoom', '%.2f' % (15000 / self.logo_h), '100', str(OVER_T), center='0,%d' % (310 - self.title), **OUT)), from_there(FROM_HOME, slides('0,%d' % self.title, '0,0'), effect('zoom', '90', '100', str(FLIGHT), center='0,%d' % (310 - self.title), **OUT)), *anew, passes(slides('0,-%d' % TITLE_HOME, '0,0'), effect('zoom', '82', '100', str(FLIGHT), center='0,310', **OUT))),
+			include('L_%sName' % n, low, from_there(FROM_OVER, slides('%d,%d' % (TILE[0] + 28 - 40, TILE[1] + 290 - (280 - self.title)), '0,0', OVER_T)), from_there(FROM_HOME, slides('0,%d' % self.title, '0,0')), *anew, passes(slides('0,-%d' % TITLE_HOME, '0,0'))),
 			include('L_%sMeta' % n, low, comes(effect('fade', '0', '100', '160'), slides('0,%d' % (330 - self.meta), '0,0'), settled(FLIGHT)), under, passes(effect('fade', '0', '100', '160'), slides('0,-%d' % META_Y, '0,0'), settled(FLIGHT))),
 			include('L_%sPlot' % n, low, comes(effect('fade', '0', '100', '160'), slides('0,%d' % (374 - self.plot), '0,0'), settled(FLIGHT)), under, passes(effect('fade', '0', '100', '160'), slides('0,-%d' % PLOT_Y, '0,0'), settled(FLIGHT))),
 			include('L_%sLate' % n, comes(effect('fade', '0', '100', '200', delay='140')), again(effect('fade', '0', '100', '200', delay='140')), passes(effect('fade', '0', '100', '200', delay='140')),
@@ -689,8 +694,8 @@ class Page:
 			*[include('L_%sButton%d' % (n, k), comes(effect('fade', '0', '100', '160', **late(190 + 35 * k)), slides('-40,0', '0,0', 260, 190 + 35 * k), settled(450 + 35 * k)), passes(effect('fade', '0', '100', '160', **late(190 + 35 * k)), slides('-40,0', '0,0', 260, 190 + 35 * k), settled(450 + 35 * k)), rises(k), *under_it(1)) for k in range(1, 5)],
 			lower('Lower', 100, 110, *under_it()), lower('Lowest', 150),
 			*(row_again('Mv', FROM_THEM, TO_CAST) if self.window == MOVIE else []),
-			include('L_%sTrip' % n, use('L_PersonLeft', where=FROM_THEM) if self.window == MOVIE else None, use('L_PersonLands', where=FROM_THEM, there=TO_CAST, cast=CAST) if self.window == MOVIE else None, use('L_MoreTrip') if self.window == MOVIE else None, use('L_FoldBack') if self.window == MOVIE else None, use('L_ShFromEp') if self.window == SHOW else None, standing(OPENED, GOING, control('group', vis('!%s + !%s + !%s' % (stage(KNOWN_FOR), stage(MORE_ROWS), stage(WALLED))), low, *words('$INFO[%s]' % kept('meta'), 330, '$INFO[Window(Home).Property(lumen.%s.plot)]' % self.what, 374, 93, FROM_HOME, self.meta, self.plot)),
-				control('group', vis('!' + stage(MORE_ROWS)), E('include', 'L_HomeLeft')), E('include', 'L_WallLeft', condition=A_WALL), E('include', 'L_WallTo' + n, condition=A_WALL), *[light_goes(look, 40, self.buttons) for look in LOOKS], light_from_open(40, self.buttons)))]
+			include('L_%sTrip' % n, use('L_PersonLeft', where=FROM_THEM) if self.window == MOVIE else None, use('L_PersonLands', where=FROM_THEM, there=TO_CAST, cast=CAST) if self.window == MOVIE else None, use('L_MoreTrip') if self.window == MOVIE else None, use('L_FoldBack') if self.window == MOVIE else None, use('L_ShFromEp') if self.window == SHOW else None, standing(OPENED, GOING, control('group', vis('!%s + !%s + !%s + !%s' % (stage(KNOWN_FOR), stage(MORE_ROWS), stage(WALLED), stage(TILED))), low, *words('$INFO[%s]' % kept('meta'), 330, '$INFO[Window(Home).Property(lumen.%s.plot)]' % self.what, 374, 93, FROM_HOME, self.meta, self.plot)),
+				control('group', vis('!%s + !%s' % (stage(MORE_ROWS), stage(TILED))), E('include', 'L_HomeLeft')), control('group', vis(stage(TILED)), E('include', 'L_OverLeft')), E('include', 'L_WallLeft', condition=A_WALL), E('include', 'L_WallTo' + n, condition=A_WALL), *[light_goes(look, 40, self.buttons) for look in LOOKS], light_from_open(40, self.buttons)))]
 
 	def head(self, where):
 		"""Its title, as it leaves where nothing takes it over."""
@@ -1363,6 +1368,7 @@ def backdrop():
 	own, and over it L_ArtEdge: a full page's picture is dark at its left and its bottom, not black, which shows on the way. On Home L_PageArt and
 	L_HomePictureBack."""
 	out, lists = [], {name: [] for name in ('L_HomeArt', 'L_InfoArt', 'L_EpArtGrows', 'L_ArtEdge', 'L_EpArtEdge', 'L_PageArt', 'L_HomePictureBack')}
+	overs = []
 	for h, (home_is, of_home) in enumerate(pictures('L_Backdrop')):
 		for i, (info_is, of_info) in enumerate(pictures('L_InfoBackdrop')):
 			a, b = as_one(of_home), as_one(of_info)
@@ -1373,17 +1379,19 @@ def backdrop():
 			rims = edges(a[1] > 0) if full else []
 			parts_ = {
 				'L_HomeArt': [standing(FOLDS, 340, control('group', goes(FOLDS, 300), *still('$INFO[%s]' % kept('art'), of_home))), standing(FROM_HOME, waits + 200, control('group', from_there(FROM_HOME, effect('fade', '100', '0', '200', delay=str(waits)), zoom(1, up, centre)), *still('$INFO[%s]' % kept('art'), of_home)),
-					image(0, 0, SCREEN_W, SCREEN_H, 'lumen/white.png', '99000000', None, home.PAGE % 'search' + ' + ' + stage(ROWS), goes(FROM_HOME, 200)))],
-				'L_InfoArt': [from_there(FROM_HOME, effect('fade', '0', '100', '260'), zoom(down, 1, back)), E('include', 'L_WallGrows%d' % i, condition=A_WALL), from_there('[%s | %s | %s | %s | %s]' % (FROM_PERSON, FROM_THEM, FROM_FILM, TO_ROW, FOLDS), effect('fade', '0', '100', '300'))],
+					image(0, 0, SCREEN_W, SCREEN_H, 'lumen/white.png', '99000000', None, home.PAGE % 'search' + ' + ' + stage(ROWS), goes(FROM_HOME, 200))), E('include', 'L_OverTileGoes%d' % i)],
+				'L_InfoArt': [from_there(FROM_HOME, effect('fade', '0', '100', '260'), zoom(down, 1, back)), E('include', 'L_OverGrows%d' % i), E('include', 'L_WallGrows%d' % i, condition=A_WALL), from_there('[%s | %s | %s | %s | %s]' % (FROM_PERSON, FROM_THEM, FROM_FILM, TO_ROW, FOLDS), effect('fade', '0', '100', '300'))],
 				'L_EpArtGrows': [from_there(EP_HOME, effect('fade', '0', '100', '260'), zoom(down, 1, back))],
 				'L_EpArtEdge': [standing(EP_HOME, GROWS, control('group', goes(EP_HOME, GROWS), *rims))] if full else [],
 				'L_ArtEdge': [*([standing(FROM_HOME, GROWS, control('group', goes(FROM_HOME, GROWS), *rims))] if full else []), E('include', 'L_WallRims%d' % i, condition=A_WALL)],
 				'L_PageArt': [standing(there, 540, control('group', from_there(there, effect('fade', '100', '0', '200', delay='340' if not a[1] else '140'), zoom(1, down, back)),
 					*still('$INFO[Window(Home).Property(lumen.%s.fanart)]' % p.what, of_info), dimmed(vis(SCROLLED)) if p is FILM else None,
-					control('group', from_there(there, effect('fade', '0', '100', '100')), *rims) if full else None)) for p in (FILM, SERIES) for there in ['%s + !%s' % (p.back, ON_WALL)]] + [control('group', vis('Window.IsActive(home)'), landing(540, hidden(), control('group', from_there(UNCOVERED, effect('fade', '100', '0', '200', delay='340' if not a[1] else '140'), zoom(1, down, back)),
+					control('group', from_there(there, effect('fade', '0', '100', '100')), *rims) if full else None)) for p in (FILM, SERIES) for there in ['%s + !%s' % (p.back, ON_WALL)]] + [E('include', 'L_OverPage%d' % i), control('group', vis('Window.IsActive(home)'), landing(540, hidden(), control('group', from_there(UNCOVERED, effect('fade', '100', '0', '200', delay='340' if not a[1] else '140'), zoom(1, down, back)),
 					E('include', 'L_EpLast%d' % i),
 					control('group', from_there(UNCOVERED, effect('fade', '0', '100', '100')), *rims) if full else None)))],
 				'L_HomePictureBack': [from_there(BACK, effect('fade', '0', '100', '200'), zoom(up, 1, centre)), *covered((effect('fade', '100', '0', '200', delay='100'), zoom(1, up, centre)), (effect('fade', '0', '100', '200'), zoom(up, 1, centre)))]}
+			if not h:
+				overs += tile_pictures(i, b, of_info, rims)
 			for name, body in parts_.items():
 				if not body:
 					continue
@@ -1391,7 +1399,7 @@ def backdrop():
 				lists[name].append(E('include', '%s%d%d' % (name, h, i), condition='[%s] + [%s]' % (home_is, info_is)))
 	out += [include('L_EpLast%d' % i, *[control('group', vis(has), *still('$INFO[Window(Home).Property(lumen.%s)]' % art, of_info)) for has, art in ((HAS_STILL, 'ep.still'), (HAS_STILL[1:], 'show.fanart'))]) for i, (_, of_info) in enumerate(pictures('L_InfoBackdrop'))]
 	lists['L_HomePictureBack'].append(from_there('[%s | %s | %s]' % (ROLLS, UNROLLS, ELSE), effect('fade', '0', '100', '300')))
-	return [*out, *[include(name, *each) for name, each in lists.items()],
+	return [*overs, *out, *[include(name, *each) for name, each in lists.items()],
 	        include('L_InfoOpens', anim('WindowOpen', effect('fade', '40', '100', '200'), condition='![%s | %s | %s | %s | %s]' % (OPENED, FROM_THEM, TO_ROW, FOLDS, TO_SHOW)))]
 
 
@@ -1399,6 +1407,82 @@ def edges(top):
 	"""Black that softens a full picture's left and bottom edges, and its top one where Home's picture isn't at the top of the screen."""
 	return [image(0, 0, 400, SCREEN_H, 'lumen/grad_left.png'), image(0, SCREEN_H - 300, SCREEN_W, 300, 'lumen/grad_bottom.png'),
 	        control('image', *box(0, 0, SCREEN_W, 300), E('texture', 'lumen/grad_bottom.png', flipy='true')) if top else None]
+
+
+# --- The Overview's tile Continue ----------------------------------------------------------------------------------------------------------------
+
+OVER_T = 380  # as library_trip.py's T: the tiles go to their sections in this time
+TILE = 40, library.FIRST_Y, library.CONTINUE_W, library.FIRST_H
+AS_WIDE = TILE[0], TILE[1] + (TILE[3] - TILE[2] * 9 / 16) / 2, TILE[2], TILE[2] * 9 / 16  # its picture, whole: it shows the middle of it
+
+
+def tile_art(*more):
+	"""The tile's picture, with the dark that is over it, as build_library_tab.py has it."""
+	of = lambda texture, **attrs: control('image', *box(*TILE), E('aspectratio', 'scale', scalediffuse='false') if 'background' in attrs else None, E('texture', texture, diffuse='lumen/mask_tile.png', **attrs))
+	return [of('$VAR[L_OverPicture]', background='true'), of('lumen/bill_left.png'), of('lumen/grad_bottom.png')]
+
+
+def tile_pictures(i, b, of_info, rims):
+	"""The picture, from the tile to the page's place b, and back. L_OverTileGoes: the tile's, there from the first frame on, under the page's own (L_OverGrows), which only comes once the edges it has and the tile hasn't are near the screen's; L_OverPage, on
+	Home: the page's under the tile's (over_back())."""
+	(up, centre), (down, back) = grows(AS_WIDE, b), grows(b, AS_WIDE)
+	size = lambda start, end, middle: effect('zoom', '%.3f' % (100 * start), '%.3f' % (100 * end), str(OVER_T), center=middle, **OUT)
+	return [include('L_OverGrows%d' % i, from_there(FROM_OVER, effect('fade', '0', '100', '180', delay='170'), size(down, 1, back))),
+		include('L_OverTileGoes%d' % i, standing(FROM_OVER, OVER_T, control('group', goes(FROM_OVER, 100, size(1, up, centre), late=280), *tile_art()))),
+		include('L_OverPage%d' % i, *[standing(there, OVER_T, control('group', from_there(there, effect('fade', '100', '0', '100'), size(1, down, back)), *still('$INFO[Window(Home).Property(lumen.%s.fanart)]' % p.what, of_info), dimmed(vis(SCROLLED)) if p is FILM else None,
+			control('group', from_there(there, effect('fade', '0', '100', '100')), *rims) if rims else None)) for p in (FILM, SERIES) for there in ['%s + Window.Previous(%d)' % (TO_OVER, p.window)]]),
+		include('L_OverTileBack%d' % i, control('group', from_there(TO_OVER, effect('fade', '0', '100', '80'), size(up, 1, centre)), *tile_art()))]
+
+
+def ring_goes(where, a, b, *fades_):
+	"""The ring, from around a to around b: as library_trip.py ring(), corners that slide and lines that get longer. b's top can be a parameter: its lines there are as long at once."""
+	c, thick, out = library.RING_CORNER, library.RING_LINE, library.RING_OUT
+	(ax, ay, aw, ah), (bx, by, bw, bh) = ((x - out, y - out, w + 2 * out, h + 2 * out) for x, y, w, h in (a, b))
+	step = lambda x, y: from_there(where, slides('%g,%g' % (x, y), '0,0', OVER_T)) if x or y else None
+	pieces = []
+	for right in (0, 1):
+		dx = ax + right * aw - (bx + right * bw)
+		for low in (0, 1):
+			pieces.append(control('image', *box(bx + right * (bw - c), by + low * (bh - c), c, c), E('texture', 'lumen/ring_tile_corner.png', **({'flipx': 'true'} if right else {}), **({'flipy': 'true'} if low else {})), step(dx, ay + low * ah - (by + low * bh))))
+		x, y, h, was = bx + right * (bw - thick), by + c, max(2, bh - 2 * c), ah - 2 * c
+		pieces.append(control('group', step(dx, ay - by), image(x, y, thick, h, 'lumen/white.png', None, None, None, from_there(where, effect('zoom', '100,%.2f' % (100 * was / h), '100,100', str(OVER_T), center='%g,%g' % (x, y), **OUT)))))
+	for low in (0, 1):
+		x, y, w, was = bx + c, by + low * (bh - thick), max(2, bw - 2 * c), aw - 2 * c
+		pieces.append(control('group', step(ax - bx, ay + low * ah - (by + low * bh)), image(x, y, w, thick, 'lumen/white.png', None, None, None, from_there(where, effect('zoom', '%.2f,100' % (100 * was / w), '100,100', str(OVER_T), center='%g,%g' % (x, y), **OUT)))))
+	return control('group', from_there(where, *fades_), *pieces)
+
+
+def tile_words(line, step, *moves_):
+	"""What the tile says, but for its title."""
+	x, y = TILE[:2]
+	return control('group', *moves_, label(x + 28, y + 22, 500, 40, 'L_Header', 'FFFFFFFF', library.CONTINUE), label(x + 28, y + 338, 840, 36, 'L_Meta', 'FFFFFFFF', line),
+	               control('image', *box(x + 28, y + 390, 480, 8), E('texture', 'lumen/prog/%s.png' % step), vis('!String.IsEmpty(%s)' % step[6:-1])))
+
+
+def over_to_page():
+	"""From the tile to the page, and back. The other tiles go while the click waits for the tile to dip (build_library_tab.py GOES): the page, which would have to draw all of them, opens without."""
+	pill = lambda y: (40, y, PLAY, 64)
+	info = lambda what: '$INFO[Container(%d).ListItem.%s]' % (library.TOP_ONE, what)
+	x, y = TILE[0] + 28, TILE[1]
+	comes = lambda *effects: from_there(TO_OVER, *effects)
+	rings = [control('group', vis(what), ring_goes(FROM_OVER, TILE, pill(p.buttons), effect('fade', '100', '0', str(round(.4 * OVER_T)), delay=str(round(.55 * OVER_T)))))
+	         for p, what in ((FILM, 'Window.IsActive(%d)' % MOVIE), (SERIES, 'Window.IsActive(%d) + !%s' % (SHOW, AN_EPISODE)))]
+	still_ring = control('group', vis(AN_EPISODE), goes(FROM_OVER, 130), ring_goes('false', TILE, TILE, effect('fade', '100', '100', '1')))
+	logo = lambda h: from_there('%s + Window.Previous(%d)' % (TO_OVER, FILM.window if h == 200 else SERIES.window), slides('%d,%d' % (40 - x, 310 - (FILM if h == 200 else SERIES).title - (y + 320)), '0,0', OVER_T), effect('zoom', '%.2f' % (100 * h / 150), '100', str(OVER_T), center='%d,%d' % (x, y + 320), **OUT))
+	name = lambda p: from_there('%s + Window.Previous(%d)' % (TO_OVER, p.window), slides('%d,%d' % (40 - x, 280 - p.title - (y + 290)), '0,0', OVER_T))
+	art = [E('include', 'L_OverTileBack%d' % i, condition=info_is) for i, (info_is, _) in enumerate(pictures('L_InfoBackdrop'))]
+	return [var('L_OverPicture', [('Window.IsActive(%d)' % MOVIE, '$INFO[Window(Home).Property(lumen.movie.fanart)]'), ('Window.IsActive(%d)' % SHOW, '$INFO[Window(Home).Property(lumen.show.fanart)]'), (None, info('Property(fanart)'))]),
+		include('L_OverLeft', standing(FROM_OVER, GOING, use('L_HomeTops', where=FROM_OVER), tile_words('$INFO[%s]' % kept('tileline'), '$INFO[%s]' % kept('tilestep'), goes(FROM_OVER, round(.3 * OVER_T))), *rings, still_ring)),
+		include('L_OverBack', standing(TO_OVER, COMING, *art, tile_words(info('Property(line)'), info('Property(step)'), comes(effect('fade', '0', '100', str(round(.45 * OVER_T)), delay=str(round(.4 * OVER_T))))),
+			control('image', *box(x, y + 170, 440, 150), E('aspectratio', 'keep', align='left', aligny='bottom'), E('texture', info('Property(clearlogo)'), background='true'), logo(200), logo(220)),
+			control('label', *box(x, y + 250, 840, 80), E('font', 'L_Title'), E('textcolor', 'FFFFFFFF'), E('aligny', 'center'), E('label', info('Property(name)')), name(FILM), name(SERIES)),
+			*[standing('%s + Window.Previous(%d)' % (TO_OVER, p.window), COMING, ring_back(p)) for p in (FILM, SERIES)])),
+		include('L_OverGoBack', comes(effect('fade', '0', '100', '1', delay=str(COMING - 1))), from_there(ELSE, effect('fade', '0', '100', '200', delay='80'))),
+		include('L_OverBeside', comes(effect('fade', '0', '100', str(round(.55 * OVER_T)), delay=str(round(.2 * OVER_T))), slides('$PARAM[by]', '0,0', OVER_T)), from_there(ELSE, effect('fade', '0', '100', '200', delay='80')))]
+
+
+def ring_back(p):
+	return ring_goes('%s + Window.Previous(%d)' % (TO_OVER, p.window), (40, p.buttons, PLAY, 64), TILE, effect('fade', '0', '100', str(round(.3 * OVER_T))))
 
 
 # --- The walls of Home's Library tab ------------------------------------------------------------------------------------------------------------
@@ -1591,8 +1675,8 @@ def home_leaves():
 	"""Home's onunload actions: what the info page, or the list, needs of it."""
 	there, picks = leaves(), leaves('Picks')
 	to_list = 'Window.Next(%d)' % LIST
-	out = [E('onunload', 'SetProperty(%s,1,home)' % OPENS, condition='%s + [%s + [%s | %s] | [%s] + [%s | %s]]' % (there, to_list, PAGES, ON_WALL, ' | '.join((home.PAGE % 'surprise', PAGES, ON_WALL)), same('movie', True), same('show', True))), E('onunload', 'SetProperty(%s,1,home)' % OPENS, condition='%s + %s' % (there, ON_LINES))]
-	out += [put('stage', name, '%s + %s' % (there, on)) for name, on in ((ROWS, PAGES), (SURPRISE, home.PAGE % 'surprise'), (WALLED, ON_WALL))] + [put('stage', STYLED, '%s + [$EXP[L_OnStyledRow] | %s]' % (there, ON_LINES)), E('onunload', 'ClearProperty(%srow,home)' % KEPT)]
+	out = [E('onunload', 'SetProperty(%s,1,home)' % OPENS, condition='%s + [%s + [%s | %s] | [%s] + [%s | %s]]' % (there, to_list, PAGES, ON_WALL, ' | '.join((home.PAGE % 'surprise', PAGES, ON_WALL)), same('movie', True), same('show', True))), E('onunload', 'SetProperty(%s,1,home)' % OPENS, condition='%s + [%s | %s]' % (there, ON_LINES, ON_OVER))]
+	out += [put('stage', name, '%s + %s' % (there, on)) for name, on in ((ROWS, PAGES), (SURPRISE, home.PAGE % 'surprise'), (WALLED, ON_WALL), (TILED, ON_OVER))] + [put('stage', STYLED, '%s + [$EXP[L_OnStyledRow] | %s]' % (there, ON_LINES)), E('onunload', 'ClearProperty(%srow,home)' % KEPT)]
 	out += [put('row', look.name, leaves(look.name.title())) for look in LOOKS] + [put('row', WIDE.name, picks), put('row', WALLED, WALL_LEAVES)]
 	out += [E('onunload', 'ClearProperty(%sat,home)' % KEPT)] + [put('at', p, '%s + Container.Position(%d)' % (there, p)) for p in range(max(look.stops for look in LOOKS))]
 	# on a wall: its lists by their numbers, those of both looks, as Kodi gives a position as text without one only in its own windows of files (GUIControlsGUIInfo.cpp)
@@ -1600,6 +1684,7 @@ def home_leaves():
 	out += [put('kind', '$INFO[Container.ListItem.Property(dbtype)]', there), *[put(name, info % of, '%s + %s' % (picks, home.ON_PICKS[media])) for name, info in (('kind', '$INFO[%s.ListItem.Property(dbtype)]'), ('why', '$ESCINFO[%s.ListItem.Property(why)]')) for media, of in PICKS.items()]]
 	out += [put(name, '$ESCVAR[%s]' % value, there) for name, value in (('art', 'L_Hero_fanart'), ('bar', 'L_Hero_bar'), ('meta', 'L_Hero_meta'), ('title', 'L_TripTitle'), ('next', 'L_TripNext'), ('nat', 'L_TripNextAt'), *(('n%d' % c, 'L_TripNext%d' % c) for c in range(POSTERS.places)), ('nis', 'L_TripNextIs'))]
 	out += [put('title', '$ESCVAR[L_SurpriseRow]', picks), *[put(name, '$ESCVAR[L_Hero_%s]' % value, to_list) for name, value in (('logo', 'logo'), ('name', 'name'), ('plot', 'plot'))], put('turning', '1', '%s + [%s | %s]' % (to_list, PAGES, ON_WALL))]
+	out += [put('tile' + name, '$ESCINFO[Container(%d).ListItem.Property(%s)]' % (library.TOP_ONE, name), '%s + %s' % (there, ON_OVER)) for name in ('line', 'step')] + [E('onunload', 'ClearProperty(%s,home)' % library.GOES)]
 	return out + [k for look in LOOKS for k in keeps(look.name[0], look.places, 'Container', leaves(look.name.title()))] + [k for media, of in PICKS.items() for k in keeps('w', WIDE.places, of, '%s + %s' % (picks, home.ON_PICKS[media]))] + [E('include', 'L_WallLeaves', condition=A_WALL)]
 
 
@@ -1661,7 +1746,7 @@ def twice():
 	the Music tab and without."""
 	of = {}
 	for name in sorted(os.listdir(XML)):
-		if name.startswith('Includes') and not name.endswith('Wide.xml') and name not in ('Includes_LumenTripColumns.xml', 'Includes_LumenRowStyles.xml', 'Includes_LumenTopBarMusic.xml', 'Includes_LumenSlotsMusic.xml'):  # the latter is read before those it takes the place of
+		if name.startswith('Includes') and not name.endswith('Wide.xml') and name not in ('Includes_LumenTripColumns.xml', 'Includes_LumenOverTripColumns.xml', 'Includes_LumenOverTripDetails.xml', 'Includes_LumenOverTripDetailsSide.xml', 'Includes_LumenRowStyles.xml', 'Includes_LumenTopBarMusic.xml', 'Includes_LumenSlotsMusic.xml'):  # the latter is read before those it takes the place of
 			for e in ET.parse(os.path.join(XML, name)).getroot():
 				if e.tag in ('include', 'variable', 'expression') and e.get('name'):
 					of.setdefault((e.tag, e.get('name')), []).append(name)
@@ -1677,7 +1762,7 @@ def twice_over():
 if __name__ == '__main__':
 	left, (film, film_leaves), (show, show_leaves), (someone, person_leaves) = home_left(), film_left(), show_left(), person_left()
 	home_leaves_ = spare(home_leaves())
-	body = [*expressions(), *backdrop(), *person_art(), *left, *film, *show, *someone, *person_moves(), *episode_moves(), *home_back(), *list_moves(), *folds(), *FILM.moves(), *SERIES.moves(),
+	body = [*expressions(), *over_to_page(), *backdrop(), *person_art(), *left, *film, *show, *someone, *person_moves(), *episode_moves(), *home_back(), *list_moves(), *folds(), *FILM.moves(), *SERIES.moves(),
 	        include('L_HomeLeaves', *home_leaves_), include(AHEAD, *ahead(home_leaves_)),
 	        include('L_ListLeaves', *spare(list_leaves())),
 	        include('L_FilmLeaves', *spare(film_leaves)), include('L_ShowLeaves', *spare(show_leaves)), include('L_PersonLeaves', *spare(person_leaves))]

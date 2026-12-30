@@ -452,7 +452,18 @@
 						<top>0</top>
 						<width>216</width>
 						<height>64</height>
+						<texture border="32" colordiffuse="lumen_focus">lumen/pill.png</texture>
+						<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="[![ControlGroup(1400).HasFocus() + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+						<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="[![![ControlGroup(1400).HasFocus() + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+					</control>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>216</width>
+						<height>64</height>
 						<texture border="32" colordiffuse="FF4A4A52">lumen/pill.png</texture>
+						<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="[[ControlGroup(1400).HasFocus() + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+						<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="[![[ControlGroup(1400).HasFocus() + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
 					</control>
 				</control>
 				<control type="grouplist">
@@ -474,6 +485,8 @@
 							<orientation>horizontal</orientation>
 							<align>center</align>
 							<itemgap>10</itemgap>
+							<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1409) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="[![[Control.HasFocus(1409) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
 							<control type="label">
 								<width max="160">auto</width>
 								<height>64</height>
@@ -491,6 +504,33 @@
 								<label>$INFO[Window(Home).Property(lumen.lib.all)]</label>
 							</control>
 						</control>
+						<control type="grouplist">
+							<left>0</left>
+							<top>0</top>
+							<width>216</width>
+							<height>64</height>
+							<orientation>horizontal</orientation>
+							<align>center</align>
+							<itemgap>10</itemgap>
+							<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="[![Control.HasFocus(1409) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="[![![Control.HasFocus(1409) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+							<control type="label">
+								<width max="160">auto</width>
+								<height>64</height>
+								<font>L_Menu</font>
+								<textcolor>FF141418</textcolor>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31277]</label>
+							</control>
+							<control type="label">
+								<width max="80">auto</width>
+								<height>66</height>
+								<font>L_Meta</font>
+								<textcolor>99141418</textcolor>
+								<aligny>center</aligny>
+								<label>$INFO[Window(Home).Property(lumen.lib.all)]</label>
+							</control>
+						</control>
 					</control>
 					<control type="group">
 						<width>216</width>
@@ -504,6 +544,8 @@
 							<orientation>horizontal</orientation>
 							<align>center</align>
 							<itemgap>10</itemgap>
+							<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1401) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="[![[Control.HasFocus(1401) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
 							<control type="label">
 								<width max="160">auto</width>
 								<height>64</height>
@@ -521,6 +563,33 @@
 								<label>$INFO[Window(Home).Property(lumen.lib.movies)]</label>
 							</control>
 						</control>
+						<control type="grouplist">
+							<left>0</left>
+							<top>0</top>
+							<width>216</width>
+							<height>64</height>
+							<orientation>horizontal</orientation>
+							<align>center</align>
+							<itemgap>10</itemgap>
+							<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="[![Control.HasFocus(1401) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="[![![Control.HasFocus(1401) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+							<control type="label">
+								<width max="160">auto</width>
+								<height>64</height>
+								<font>L_Menu</font>
+								<textcolor>FF141418</textcolor>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31800]</label>
+							</control>
+							<control type="label">
+								<width max="80">auto</width>
+								<height>66</height>
+								<font>L_Meta</font>
+								<textcolor>99141418</textcolor>
+								<aligny>center</aligny>
+								<label>$INFO[Window(Home).Property(lumen.lib.movies)]</label>
+							</control>
+						</control>
 					</control>
 					<control type="group">
 						<width>216</width>
@@ -534,6 +603,8 @@
 							<orientation>horizontal</orientation>
 							<align>center</align>
 							<itemgap>10</itemgap>
+							<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1402) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="[![[Control.HasFocus(1402) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
 							<control type="label">
 								<width max="160">auto</width>
 								<height>64</height>
@@ -551,6 +622,33 @@
 								<label>$INFO[Window(Home).Property(lumen.lib.shows)]</label>
 							</control>
 						</control>
+						<control type="grouplist">
+							<left>0</left>
+							<top>0</top>
+							<width>216</width>
+							<height>64</height>
+							<orientation>horizontal</orientation>
+							<align>center</align>
+							<itemgap>10</itemgap>
+							<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="[![Control.HasFocus(1402) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="[![![Control.HasFocus(1402) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+							<control type="label">
+								<width max="160">auto</width>
+								<height>64</height>
+								<font>L_Menu</font>
+								<textcolor>FF141418</textcolor>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31801]</label>
+							</control>
+							<control type="label">
+								<width max="80">auto</width>
+								<height>66</height>
+								<font>L_Meta</font>
+								<textcolor>99141418</textcolor>
+								<aligny>center</aligny>
+								<label>$INFO[Window(Home).Property(lumen.lib.shows)]</label>
+							</control>
+						</control>
 					</control>
 					<control type="group">
 						<width>216</width>
@@ -564,6 +662,8 @@
 							<orientation>horizontal</orientation>
 							<align>center</align>
 							<itemgap>10</itemgap>
+							<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1408) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="[![[Control.HasFocus(1408) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
 							<control type="label">
 								<width max="160">auto</width>
 								<height>64</height>
@@ -581,6 +681,33 @@
 								<label>$INFO[Window(Home).Property(lumen.lib.sets)]</label>
 							</control>
 						</control>
+						<control type="grouplist">
+							<left>0</left>
+							<top>0</top>
+							<width>216</width>
+							<height>64</height>
+							<orientation>horizontal</orientation>
+							<align>center</align>
+							<itemgap>10</itemgap>
+							<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="[![Control.HasFocus(1408) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="[![![Control.HasFocus(1408) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+							<control type="label">
+								<width max="160">auto</width>
+								<height>64</height>
+								<font>L_Menu</font>
+								<textcolor>FF141418</textcolor>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31240]</label>
+							</control>
+							<control type="label">
+								<width max="80">auto</width>
+								<height>66</height>
+								<font>L_Meta</font>
+								<textcolor>99141418</textcolor>
+								<aligny>center</aligny>
+								<label>$INFO[Window(Home).Property(lumen.lib.sets)]</label>
+							</control>
+						</control>
 					</control>
 					<control type="group">
 						<width>216</width>
@@ -594,6 +721,8 @@
 							<orientation>horizontal</orientation>
 							<align>center</align>
 							<itemgap>10</itemgap>
+							<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1403) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="[![[Control.HasFocus(1403) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
 							<control type="label">
 								<width max="160">auto</width>
 								<height>64</height>
@@ -607,6 +736,33 @@
 								<height>66</height>
 								<font>L_Meta</font>
 								<textcolor>$VAR[L_LibraryDoneLight]</textcolor>
+								<aligny>center</aligny>
+								<label>$VAR[L_LibraryDone]</label>
+							</control>
+						</control>
+						<control type="grouplist">
+							<left>0</left>
+							<top>0</top>
+							<width>216</width>
+							<height>64</height>
+							<orientation>horizontal</orientation>
+							<align>center</align>
+							<itemgap>10</itemgap>
+							<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="[![Control.HasFocus(1403) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="[![![Control.HasFocus(1403) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+							<control type="label">
+								<width max="160">auto</width>
+								<height>64</height>
+								<font>L_Menu</font>
+								<textcolor>FF141418</textcolor>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31904]</label>
+							</control>
+							<control type="label">
+								<width max="80">auto</width>
+								<height>66</height>
+								<font>L_Meta</font>
+								<textcolor>$VAR[L_LibraryDoneDark]</textcolor>
 								<aligny>center</aligny>
 								<label>$VAR[L_LibraryDone]</label>
 							</control>
@@ -1772,7 +1928,18 @@
 						<top>0</top>
 						<width>216</width>
 						<height>64</height>
+						<texture border="32" colordiffuse="lumen_focus">lumen/pill.png</texture>
+						<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="[![ControlGroup(1400).HasFocus() + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+						<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="[![![ControlGroup(1400).HasFocus() + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+					</control>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>216</width>
+						<height>64</height>
 						<texture border="32" colordiffuse="FF4A4A52">lumen/pill.png</texture>
+						<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="[[ControlGroup(1400).HasFocus() + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+						<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="[![[ControlGroup(1400).HasFocus() + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
 					</control>
 				</control>
 				<control type="grouplist">
@@ -1794,6 +1961,8 @@
 							<orientation>horizontal</orientation>
 							<align>center</align>
 							<itemgap>10</itemgap>
+							<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1409) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="[![[Control.HasFocus(1409) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
 							<control type="label">
 								<width max="160">auto</width>
 								<height>64</height>
@@ -1811,6 +1980,33 @@
 								<label>$INFO[Window(Home).Property(lumen.lib.all)]</label>
 							</control>
 						</control>
+						<control type="grouplist">
+							<left>0</left>
+							<top>0</top>
+							<width>216</width>
+							<height>64</height>
+							<orientation>horizontal</orientation>
+							<align>center</align>
+							<itemgap>10</itemgap>
+							<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="[![Control.HasFocus(1409) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="[![![Control.HasFocus(1409) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+							<control type="label">
+								<width max="160">auto</width>
+								<height>64</height>
+								<font>L_Menu</font>
+								<textcolor>FF141418</textcolor>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31277]</label>
+							</control>
+							<control type="label">
+								<width max="80">auto</width>
+								<height>66</height>
+								<font>L_Meta</font>
+								<textcolor>99141418</textcolor>
+								<aligny>center</aligny>
+								<label>$INFO[Window(Home).Property(lumen.lib.all)]</label>
+							</control>
+						</control>
 					</control>
 					<control type="group">
 						<width>216</width>
@@ -1824,6 +2020,8 @@
 							<orientation>horizontal</orientation>
 							<align>center</align>
 							<itemgap>10</itemgap>
+							<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1401) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="[![[Control.HasFocus(1401) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
 							<control type="label">
 								<width max="160">auto</width>
 								<height>64</height>
@@ -1841,6 +2039,33 @@
 								<label>$INFO[Window(Home).Property(lumen.lib.movies)]</label>
 							</control>
 						</control>
+						<control type="grouplist">
+							<left>0</left>
+							<top>0</top>
+							<width>216</width>
+							<height>64</height>
+							<orientation>horizontal</orientation>
+							<align>center</align>
+							<itemgap>10</itemgap>
+							<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="[![Control.HasFocus(1401) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="[![![Control.HasFocus(1401) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+							<control type="label">
+								<width max="160">auto</width>
+								<height>64</height>
+								<font>L_Menu</font>
+								<textcolor>FF141418</textcolor>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31800]</label>
+							</control>
+							<control type="label">
+								<width max="80">auto</width>
+								<height>66</height>
+								<font>L_Meta</font>
+								<textcolor>99141418</textcolor>
+								<aligny>center</aligny>
+								<label>$INFO[Window(Home).Property(lumen.lib.movies)]</label>
+							</control>
+						</control>
 					</control>
 					<control type="group">
 						<width>216</width>
@@ -1854,6 +2079,8 @@
 							<orientation>horizontal</orientation>
 							<align>center</align>
 							<itemgap>10</itemgap>
+							<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1402) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="[![[Control.HasFocus(1402) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
 							<control type="label">
 								<width max="160">auto</width>
 								<height>64</height>
@@ -1871,6 +2098,33 @@
 								<label>$INFO[Window(Home).Property(lumen.lib.shows)]</label>
 							</control>
 						</control>
+						<control type="grouplist">
+							<left>0</left>
+							<top>0</top>
+							<width>216</width>
+							<height>64</height>
+							<orientation>horizontal</orientation>
+							<align>center</align>
+							<itemgap>10</itemgap>
+							<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="[![Control.HasFocus(1402) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="[![![Control.HasFocus(1402) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+							<control type="label">
+								<width max="160">auto</width>
+								<height>64</height>
+								<font>L_Menu</font>
+								<textcolor>FF141418</textcolor>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31801]</label>
+							</control>
+							<control type="label">
+								<width max="80">auto</width>
+								<height>66</height>
+								<font>L_Meta</font>
+								<textcolor>99141418</textcolor>
+								<aligny>center</aligny>
+								<label>$INFO[Window(Home).Property(lumen.lib.shows)]</label>
+							</control>
+						</control>
 					</control>
 					<control type="group">
 						<width>216</width>
@@ -1884,6 +2138,8 @@
 							<orientation>horizontal</orientation>
 							<align>center</align>
 							<itemgap>10</itemgap>
+							<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1408) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="[![[Control.HasFocus(1408) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
 							<control type="label">
 								<width max="160">auto</width>
 								<height>64</height>
@@ -1901,6 +2157,33 @@
 								<label>$INFO[Window(Home).Property(lumen.lib.sets)]</label>
 							</control>
 						</control>
+						<control type="grouplist">
+							<left>0</left>
+							<top>0</top>
+							<width>216</width>
+							<height>64</height>
+							<orientation>horizontal</orientation>
+							<align>center</align>
+							<itemgap>10</itemgap>
+							<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="[![Control.HasFocus(1408) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="[![![Control.HasFocus(1408) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+							<control type="label">
+								<width max="160">auto</width>
+								<height>64</height>
+								<font>L_Menu</font>
+								<textcolor>FF141418</textcolor>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31240]</label>
+							</control>
+							<control type="label">
+								<width max="80">auto</width>
+								<height>66</height>
+								<font>L_Meta</font>
+								<textcolor>99141418</textcolor>
+								<aligny>center</aligny>
+								<label>$INFO[Window(Home).Property(lumen.lib.sets)]</label>
+							</control>
+						</control>
 					</control>
 					<control type="group">
 						<width>216</width>
@@ -1914,6 +2197,8 @@
 							<orientation>horizontal</orientation>
 							<align>center</align>
 							<itemgap>10</itemgap>
+							<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="[[Control.HasFocus(1403) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="[![[Control.HasFocus(1403) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
 							<control type="label">
 								<width max="160">auto</width>
 								<height>64</height>
@@ -1927,6 +2212,33 @@
 								<height>66</height>
 								<font>L_Meta</font>
 								<textcolor>$VAR[L_LibraryDoneLight]</textcolor>
+								<aligny>center</aligny>
+								<label>$VAR[L_LibraryDone]</label>
+							</control>
+						</control>
+						<control type="grouplist">
+							<left>0</left>
+							<top>0</top>
+							<width>216</width>
+							<height>64</height>
+							<orientation>horizontal</orientation>
+							<align>center</align>
+							<itemgap>10</itemgap>
+							<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="[![Control.HasFocus(1403) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="[![![Control.HasFocus(1403) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+							<control type="label">
+								<width max="160">auto</width>
+								<height>64</height>
+								<font>L_Menu</font>
+								<textcolor>FF141418</textcolor>
+								<aligny>center</aligny>
+								<label>$LOCALIZE[31904]</label>
+							</control>
+							<control type="label">
+								<width max="80">auto</width>
+								<height>66</height>
+								<font>L_Meta</font>
+								<textcolor>$VAR[L_LibraryDoneDark]</textcolor>
 								<aligny>center</aligny>
 								<label>$VAR[L_LibraryDone]</label>
 							</control>
