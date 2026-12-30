@@ -7,6 +7,7 @@ Its rows are not those of rows.json (config.py): rows_music.json has them, and t
 updated before the skin has to go on giving the other one what it knows. A row has a kind (KINDS): of Kodi's library, asked over JSON-RPC, or
 addon, a folder of a music add-on, which Kodi reads as it does for its own windows. In addon_data/plugin.video.lumen/music:
   <row key>.json   a row's cards (_Rows), each with what (album, artist, genre, playlist, folder, song, radio), title, sub, facts, plot, cover...
+  known.json       songs of add-ons that were put in a playlist (playlists.py)
   played.json      what was played from an add-on, or from Lumen: Kodi remembers only the songs of its library that were played to their end
   art/             of each cover and artist's picture (artwork()): it blurred, for behind the page, and the slice of that behind the top bar
 and in rows_music the files Home reads, as rowfiles.py has them for the other rows.
@@ -36,7 +37,7 @@ FIRST = 2601  # the first row's list (tools/build_music.py)
 PROPERTY = 'lumen.rows.music'  # Home property: its index
 PLAYING = 'lumen.mus.song'  # Home property: the path of the song that plays, as a card has it. In a card Kodi takes Player.FilenameAndPath for the card's own
 FOLDER = 'special://profile/addon_data/plugin.video.lumen/rows_music/'
-VERSION = 4  # bump when what a card holds changes
+VERSION = 5  # bump when what a card holds changes
 MOST = 40  # cards in a row
 LINES = 8  # songs on a track card
 PLAYED = 60  # kept of what was played
@@ -175,14 +176,14 @@ def cards_of(row):
 		return KINDS[row['kind']][0]
 	if row['kind'] == 'genre':
 		return 'album'
-	if row['kind'] == 'list':
-		return 'song'
 	kinds = {item['what'] for item in (_read(_file(row['key']), {}).get('items') or [])}
+	if row['kind'] == 'list':  # a smart one can have albums or artists
+		return next(iter(kinds)) if len(kinds) == 1 else 'song'
 	return {'song': 'song', 'radio': 'radio'}.get(next(iter(kinds)), 'mixed') if len(kinds) == 1 else 'mixed'
 
 
 def default_style(row):
-	return 'round' if cards_of(row) in ('artist', 'radio') else 'songs' if row['kind'] in ('top', 'list') else 'cover'
+	return 'round' if cards_of(row) in ('artist', 'radio') else 'songs' if row['kind'] == 'top' or row['kind'] == 'list' and cards_of(row) == 'song' else 'cover'
 
 
 def for_row(row):
@@ -277,8 +278,9 @@ def _songs_of(album):
 	return _known[key]
 
 
-def album(it):
-	songs, artist = _songs_of(it['albumid']), it.get('displayartist') or _said(it.get('artist'))
+def album(it, lean=False):
+	"""lean: without its songs, which take a question to Kodi for each album."""
+	songs, artist = [] if lean else _songs_of(it['albumid']), it.get('displayartist') or _said(it.get('artist'))
 	cover, wide = _pictures(it)
 	year = it.get('year') or ''
 	return {'what': 'album', 'id': it['albumid'], 'title': it.get('title') or it['label'], 'sub': artist, 'year': year, 'plot': it.get('description') or '', 'cover': cover, 'wide': wide,
@@ -306,7 +308,7 @@ def song(it):
 	by = it.get('displayartist') or _said(it.get('artist'))
 	cover, wide = _pictures(it)
 	return {'what': 'song', 'id': it['songid'], 'title': it.get('title') or it['label'], 'sub': by, 'facts': _dots(by, it.get('album'), it.get('year') or '', clock(it.get('duration'))),
-		'time': clock(it.get('duration')), 'cover': cover, 'wide': wide, 'path': it.get('file') or '', 'album': it.get('albumid')}
+		'time': clock(it.get('duration')), 'cover': cover, 'wide': wide, 'path': it.get('file') or '', 'album': it.get('albumid'), 'album_name': it.get('album') or '', 'seconds': it.get('duration') or 0}
 
 
 def entry(it, by=''):
@@ -316,7 +318,7 @@ def entry(it, by=''):
 	who, seconds = _said(it.get('artist')), it.get('duration') or 0
 	what = 'folder' if it.get('filetype') == 'directory' else 'song' if seconds or it.get('album') else 'radio'
 	return {'what': what, 'title': title, 'sub': who or (by if what != 'song' else ''), 'facts': _dots(who, it.get('album'), it.get('year') or '', _said((it.get('genre') or [])[:2]) if isinstance(it.get('genre'), list) else it.get('genre'), clock(seconds), by),
-		'time': clock(seconds), 'seconds': seconds, 'plot': it.get('description') or '', 'cover': cover, 'wide': wide, 'path': it['file'], 'by': by}
+		'time': clock(seconds), 'seconds': seconds, 'plot': it.get('description') or '', 'cover': cover, 'wide': wide, 'path': it['file'], 'by': by, 'album_name': it.get('album') or ''}
 
 
 def _albums(method='AudioLibrary.GetAlbums', most=MOST, **more):
@@ -357,8 +359,7 @@ def fetch(row, old):
 	if kind == 'addon':
 		return [entry(it, row.get('by') or '') for it in rpc('Files.GetDirectory', directory=row['path'], media='music', properties=FILE, limits={'start': 0, 'end': MOST}).get('files') or []]
 	if kind == 'list':
-		return [song(dict(it, songid=it['id'])) if it.get('id') and it.get('type') == 'song' else entry(it) for it in
-			rpc('Files.GetDirectory', directory=row['path'], media='music', properties=FILE, limits={'start': 0, 'end': MOST}).get('files') or []]
+		return _list(row['path'])['items'][:MOST]
 	if kind == 'recent':
 		return recent()
 	if kind == 'added':
@@ -380,21 +381,70 @@ def fetch(row, old):
 		got = rpc('AudioLibrary.GetGenres', properties=['thumbnail'], sort=order('label'), limits={'start': 0, 'end': MOST}).get('genres') or []
 		return [_genre(it) for it in got if it.get('label')]
 	if kind == 'playlists':
-		got = rpc('Files.GetDirectory', directory='special://musicplaylists/', media='music', properties=['title', 'thumbnail'], limits={'start': 0, 'end': MOST}).get('files') or []
-		return [{'what': 'playlist', 'title': os.path.splitext(it['label'])[0], 'sub': t('Playlist'), 'facts': t('Playlist'), 'cover': '', 'wide': '', 'path': it['file']} for it in got]
+		from lumen import playlists
+		return [it for it in (playlist(path, name) for name, path in playlists.every()[:MOST]) if it]
 	raise ValueError('unknown row %s' % kind)
 
 
+def four(some):
+	"""The covers that stand for many cards: the first four that differ. Empty with fewer than that."""
+	covers = list(dict.fromkeys(it['cover'] for it in some if it.get('cover')))[:4]
+	return covers if len(covers) == 4 else []
+
+
+def genre_albums(id, most):
+	"""([albums, the newest first], how many there are)."""
+	got = rpc('AudioLibrary.GetAlbums', filter={'genreid': id}, properties=ALBUM + ['artistid'], sort={'method': 'year', 'order': 'descending'}, limits={'start': 0, 'end': most})
+	return got.get('albums') or [], (got.get('limits') or {}).get('total') or 0
+
+
 def _genre(it):
-	"""A genre, with the cover of one of its albums."""
+	"""A genre, with the covers of its newest albums."""
 	key = 'genre', it['genreid']
 	if key not in _known:
-		got = rpc('AudioLibrary.GetAlbums', filter={'genreid': it['genreid']}, properties=['thumbnail', 'fanart', 'art'], limits={'start': 0, 'end': 1})
-		_known[key] = (got.get('albums') or [{}])[0], (got.get('limits') or {}).get('total') or 0
-	one, count = _known[key]
-	cover, wide = _pictures(one)
+		got, count = genre_albums(it['genreid'], 24)
+		_known[key] = [album(a, lean=True) for a in got], count
+	some, count = _known[key]
 	said = many(count, '1 album', '%d albums')
-	return {'what': 'genre', 'id': it['genreid'], 'title': it['label'], 'sub': said, 'facts': said, 'cover': cover, 'wide': wide}
+	return {'what': 'genre', 'id': it['genreid'], 'title': it['label'], 'sub': said, 'facts': said, **_first(some)}
+
+
+def _first(some):
+	"""The pictures of what is made of many cards."""
+	return {'cover': next((it['cover'] for it in some if it.get('cover')), ''), 'wide': next((it['wide'] for it in some if it.get('wide')), ''), 'four': four(some)}
+
+
+def _list(path):
+	"""What is in a playlist (playlists.read()), read again only once it has changed."""
+	from lumen import playlists
+	stamp = playlists.stamp(path)
+	key = 'list', path, str(stamp)
+	if stamp and key in _known:
+		return _known[key]
+	got = playlists.read(path)
+	if stamp:
+		_known[key] = got
+	return got
+
+
+def list_facts(got):
+	"""How much is in it: 22 songs, 1 h 15 min."""
+	kind, one, more = {'songs': ('song', '1 song', '%d songs'), 'albums': ('album', '1 album', '%d albums'), 'artists': ('artist', '1 artist', '%d artists')}[got['kind']]
+	seconds = sum(it.get('seconds') or 0 for it in got['items']) if kind == 'song' and got['total'] == len(got['items']) else 0
+	return many(got['total'], one, more), long(seconds)
+
+
+def playlist(path, name):
+	"""None: there is nothing in it."""
+	try:
+		got = _list(path)
+	except (OSError, RuntimeError) as e:  # a list Kodi can't read
+		log('%s: %s' % (path, e), xbmc.LOGWARNING)
+		return None
+	if not got['items']:
+		return None
+	count, length = list_facts(got)
+	return {'what': 'playlist', 'title': name, 'sub': count, 'facts': _dots(t('Smart playlist') if got['smart'] else t('Playlist'), count, length), 'path': path, **_first(got['items'])}
 
 
 # --- pictures ---------------------------------------------------------------------------------------------------------
@@ -436,6 +486,51 @@ def _shrunk(data, wide):
 			for c in range(3):
 				out.append(sum(sum(line[3 * x * step + c:3 * (x + 1) * step + c:3]) for line in lines) // (step * len(lines)))
 	return nw, nh, out
+
+
+TILE = 240  # the most a cover takes of a picture of four
+
+
+def _square(data):
+	"""(width, its pixels as bytes) of a cover, cut to a square."""
+	from lumen import blur, jpegthumb
+	pil = blur.pillow()
+	if pil:
+		import io
+		img = pil.Image.open(io.BytesIO(data))
+		img.draft('RGB', (TILE, TILE))
+		img = img.convert('RGB')
+		side = min(img.size)
+		x, y = (img.width - side) // 2, (img.height - side) // 2
+		side = min(side, TILE)
+		return side, img.crop((x, y, img.width - x, img.height - y)).resize((side, side), pil.Image.LANCZOS).tobytes()
+	w, h, px = jpegthumb.quarters(data)
+	side = min(w, h)
+	x, y = (w - side) // 2, (h - side) // 2
+	return side, b''.join(bytes(px[3 * (w * k + x):3 * (w * k + x + side)]) for k in range(y, y + side))
+
+
+def _sized(px, w, side):
+	"""A square picture of another size: each point between the two nearest, first across, then down."""
+	if w == side:
+		return px
+	at = [min(w - 1, max(0, (k + .5) * w / side - .5)) for k in range(side)]
+	near = [(int(a), min(w - 1, int(a) + 1), int((a - int(a)) * 256)) for a in at]
+	across = [(3 * a + c, 3 * b + c, f) for a, b, f in near for c in range(3)]
+	lines = {}
+
+	def line(y):
+		if y not in lines:
+			row = px[3 * w * y:3 * w * (y + 1)]
+			lines[y] = [(row[a] * (256 - f) + row[b] * f) >> 8 for a, b, f in across]
+		return lines[y]
+	return b''.join(bytes((u * (256 - f) + v * f) >> 8 for u, v in zip(line(a), line(b))) for a, b, f in near)
+
+
+def _png(width, rows):
+	import struct
+	chunk = lambda kind, body: struct.pack('>I', len(body)) + kind + body + struct.pack('>I', zlib.crc32(kind + body) & 0xFFFFFFFF)
+	return (b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', width, len(rows), 8, 2, 0, 0, 0)) + chunk(b'IDAT', zlib.compress(b''.join(b'\0' + row for row in rows), 6)) + chunk(b'IEND', b''))
 
 
 def _colour(px):
@@ -485,6 +580,35 @@ class Artwork:
 			self.index = {'mark': self.mark}
 		self.changed = False
 
+	def whole(self, it, make):
+		"""A card with the picture it is shown with: four covers as one, when it has four. Until that is made, the first of them."""
+		some = it.get('four')
+		if not some:
+			return it
+		key = 'm%08x' % zlib.crc32('|'.join(some).encode())
+		if make and key not in self.index:
+			self.changed = True
+			try:
+				self.index[key] = self._four(some, key)
+			except Exception as e:
+				log('%s: %s' % (it['title'], e), xbmc.LOGDEBUG)
+				self.index[key] = False
+		return dict(it, cover=self.index.get(key) or it['cover'])
+
+	def _four(self, some, key):
+		os.makedirs(self.folder, exist_ok=True)
+		tiles = [_square(_bytes(url)) for url in some]
+		side = max(80, min(TILE, max(w for w, _ in tiles)))
+		tiles = [_sized(px, w, side) for w, px in tiles]
+		rows = [tiles[k][3 * side * y:3 * side * (y + 1)] + tiles[k + 1][3 * side * y:3 * side * (y + 1)] for k in (0, 2) for y in range(side)]
+		path = os.path.join(self.folder, '%s_four_%s.png' % (key, self.mark))
+		save(path, _png(2 * side, rows))
+		step = max(1, 2 * side // SMALL)  # what is behind it is made of it here, as its file could not be read without Pillow
+		small = [row[3 * x + c] for row in rows[step // 2::step] for x in range(step // 2, 2 * side, step) for c in range(3)]
+		wide = len(range(step // 2, 2 * side, step))
+		self.index['c%08x' % zlib.crc32(path.encode())] = self._from((wide, len(small) // 3 // wide, small), 'c%08x' % zlib.crc32(path.encode()), 'cover')
+		return path
+
 	def of(self, item, make):
 		"""{'back', 'bar', 'colour'} of a card's pictures; make: also those that aren't there yet, which takes a while."""
 		cover, wide = item.get('cover') or '', item.get('wide') or ''
@@ -505,10 +629,13 @@ class Artwork:
 
 	def _make(self, url, key, name):
 		os.makedirs(self.folder, exist_ok=True)
-		made, data = {}, _bytes(url)
+		data = _bytes(url)
 		if not data:
 			raise ValueError('empty')
-		small = _shrunk(data, SMALL if name == 'cover' else 80)
+		return self._from(_shrunk(data, SMALL if name == 'cover' else 80), key, name)
+
+	def _from(self, small, key, name):
+		made = {}
 
 		def keep(what, picture):
 			path = os.path.join(self.folder, '%s_%s_%s.png' % (key, what, self.mark))
@@ -530,7 +657,8 @@ class Artwork:
 def sweep():
 	"""Once a day: the pictures of what is in no row any more go, once they are old."""
 	folder, index = base('music', 'art'), _read(base('music', 'art', 'index.json'), {})
-	used = {'%s%08x' % (n, zlib.crc32(url.encode())) for row in rows() for it in _read(_file(row['key']), {}).get('items') or [] for n, url in (('c', it.get('cover') or ''), ('w', it.get('wide') or '')) if url}
+	art, some = Artwork(), [it for row in rows() for it in _read(_file(row['key']), {}).get('items') or []]
+	used = {'%s%08x' % (n, zlib.crc32(url.encode())) for it in some for n, url in (('c', it.get('cover') or ''), ('c', art.whole(it, False).get('cover') or ''), ('w', it.get('wide') or ''), ('m', '|'.join(it.get('four') or ()))) if url}
 	mark, before = index.get('mark') or '', time.time() - 30 * 86400
 	for f in os.scandir(folder) if os.path.isdir(folder) else ():
 		if f.name.endswith('.png') and f.stat().st_mtime < before and not (f.name.split('_')[0] in used and f.name.endswith(mark + '.png')):
@@ -538,7 +666,7 @@ def sweep():
 			os.remove(f.path)
 	if index:
 		save(os.path.join(folder, 'index.json'), index)
-	keep = {row['key'] + '.json' for row in rows()} | {'played.json'}
+	keep = {row['key'] + '.json' for row in rows()} | {'played.json', 'known.json'}
 	for f in os.scandir(base('music')) if os.path.isdir(base('music')) else ():
 		if f.is_file() and f.name not in keep:
 			os.remove(f.path)
@@ -549,11 +677,12 @@ def sweep():
 
 _lock = threading.Lock()
 ICONS = {'album': 'DefaultMusicAlbums.png', 'artist': 'DefaultMusicArtists.png', 'genre': 'DefaultMusicGenres.png', 'playlist': 'DefaultMusicPlaylists.png', 'folder': 'DefaultFolder.png',
-	'song': 'DefaultMusicSongs.png', 'radio': 'DefaultAddonMusic.png'}  # for what has no picture
+	'song': 'DefaultMusicSongs.png', 'all': 'DefaultMusicAlbums.png', 'radio': 'DefaultAddonMusic.png'}  # for what has no picture
 
 
 def card(it, n, row, style, art):
 	"""A card's properties. fanart: behind the page, its artist's picture or the cover, blurred, which then is also there as it is (crisp)."""
+	it = art.whole(it, False)
 	got = art.of(it, False)
 	wide = it.get('wide') or ''
 	props = {'dbtype': 'music', 'what': it['what'], 'n': str(n), 'whose': it.get('sub'), 'facts': it.get('facts'), 'plot': wrap.lines(it.get('plot') or ''), 'cover': it.get('cover'),
@@ -714,7 +843,7 @@ class Keeper:
 			for it in _read(_file(row['key']), {}).get('items') or []:
 				if self.pause(0.01):
 					return art.close()
-				art.of(it, True)
+				art.of(art.whole(it, True), True)
 		if art.changed:
 			art.close()
 			publish()
@@ -855,6 +984,14 @@ def page(it, spot=''):
 				return
 		except (RuntimeError, KeyError) as e:  # no longer in the library
 			log('%s %s: %s' % (it['what'], it['id'], e), xbmc.LOGWARNING)
+	elif records.many_on() and (it['what'] == 'playlist' or it['what'] == 'genre' and it.get('id')):
+		try:
+			if records.show('genre.%d' % it['id'] if it['what'] == 'genre' else records.folder_key(it, 'list'), spot):
+				return
+		except (OSError, RuntimeError, KeyError) as e:  # it is gone
+			log('%s: %s' % (it['title'], e), xbmc.LOGWARNING)
+	elif it['what'] == 'all':
+		return records.away(it['path'])
 	elif records.on() and it['what'] == 'folder':
 		found, key = None, records.folder_key(it)
 		xbmc.executebuiltin('ActivateWindow(busydialognocancel)')
@@ -930,7 +1067,21 @@ def play_next(it):
 	xbmcgui.Dialog().notification('Lumen', t('It plays next'), xbmcgui.NOTIFICATION_INFO, 2000, False)
 
 
+def songs_of(it):
+	"""The songs of a card that Lumen puts in the queue, or in a playlist, itself."""
+	if it['what'] == 'song':
+		return [it]
+	if it['what'] == 'album':
+		got = rpc('AudioLibrary.GetSongs', filter={'albumid': it['id']}, properties=SONG + ['track', 'disc']).get('songs') or []
+		return [song(s) for s in sorted(got, key=lambda s: (s.get('disc') or 0, s.get('track') or 0))]
+	got = _list(it['path'])
+	return got['items'] if got['kind'] == 'songs' else [s for one in got['items'] if one['what'] == 'album' for s in songs_of(one)]
+
+
 def play(it, shuffled=False):
+	if it['what'] == 'playlist':
+		some = songs_of(it)
+		return play_all(some, shuffled) if some else rpc('Player.Open', item=_item(it), options={'shuffled': shuffled})
 	if it['what'] in ('song', 'radio') and not it.get('id'):
 		return queue([it], 0)
 	rpc('Player.Open', item=_item(it), options={'shuffled': shuffled})
@@ -940,17 +1091,51 @@ def enqueue(it):
 	playing = xbmc.getCondVisibility('Player.HasAudio')
 	if not playing:
 		return play(it)
-	if it['what'] in ('song', 'radio') and not it.get('id'):
-		_queued.update({it['path']: it, it['title']: it})
-		xbmc.PlayList(xbmc.PLAYLIST_MUSIC).add(it['path'], _listitem(it))
-	else:
-		rpc('Playlist.Add', playlistid=0, item=_item(it))
+	for one in songs_of(it) or [it] if it['what'] == 'playlist' else [it]:
+		if one['what'] in ('song', 'radio') and not one.get('id'):
+			_queued.update({one['path']: one, one['title']: one})
+			xbmc.PlayList(xbmc.PLAYLIST_MUSIC).add(one['path'], _listitem(one))
+		else:
+			rpc('Playlist.Add', playlistid=0, item=_item(one))
 	xbmcgui.Dialog().notification('Lumen', t('Added to the queue'), xbmcgui.NOTIFICATION_INFO, 2000, False)
+
+
+def add_to(it):
+	"""Put a song or an album at the end of a playlist, or in a new one."""
+	from lumen import playlists, records
+	dialog, there = xbmcgui.Dialog(), playlists.every(change=True)
+	n = dialog.contextmenu([name for name, _ in there] + [t('New playlist')])
+	if n < 0:
+		return
+	name = there[n][0] if n < len(there) else dialog.input(t('New playlist'), defaultt=it['title'] if it['what'] == 'album' else '').strip()
+	if not name:
+		return
+	some = songs_of(it)
+	try:
+		if n < len(there):
+			playlists.add(there[n][1], some)
+		else:
+			playlists.create(name, some)
+	except OSError as e:
+		log('%s: %s' % (name, e), xbmc.LOGWARNING)
+		return dialog.notification('Lumen', t('Kodi could not write the playlist'), xbmcgui.NOTIFICATION_ERROR, 4000, False)
+	lists_changed()
+	if n < len(there):
+		records.changed(there[n][1])
+	dialog.notification('Lumen', t('Added to %s') % name, xbmcgui.NOTIFICATION_INFO, 2000, False)
+
+
+def lists_changed():
+	"""A playlist isn't as it was: the rows that show it."""
+	wake('playlists')
+	wake('list')
 
 
 def menu(items, n, spot=''):
 	from lumen import records
 	it, what = items[n], items[n]['what']
+	if what == 'all':
+		return page(it)
 	some = []
 	if what in ('song', 'radio'):
 		some.append((t('Play'), lambda: queue(items, n)))
@@ -962,6 +1147,8 @@ def menu(items, n, spot=''):
 		some.append((t('Play next'), lambda: play_next(it)))
 	if what != 'radio':
 		some.append((t('Add to the queue'), lambda: enqueue(it)))
+	if what == 'song' and it.get('path') or what == 'album' and it.get('id'):
+		some.append((t('Add to a playlist'), lambda: add_to(it)))
 	here = records.seen()  # the page that is there: it isn't offered
 	if what == 'song' and (it.get('album') or 0) > 0 and here != 'album.%d' % it['album']:
 		some.append((t('Open its album'), lambda: page({'what': 'album', 'id': it['album']})))
@@ -970,6 +1157,7 @@ def menu(items, n, spot=''):
 			rpc('AudioLibrary.GetSongDetails', songid=it['id'], properties=['artistid']).get('songdetails')) or {}
 		if who.get('artistid') and here != 'artist.%d' % who['artistid'][0]:
 			some.append((t('Open its artist'), lambda: page({'what': 'artist', 'id': who['artistid'][0]})))
+	some += records.own_menu(it, n)
 	chosen = xbmcgui.Dialog().contextmenu([name for name, _ in some])
 	if chosen >= 0:
 		some[chosen][1]()
@@ -1058,10 +1246,10 @@ def pick_genre():
 
 
 def pick_list():
-	got = rpc('Files.GetDirectory', directory='special://musicplaylists/', media='music').get('files') or []
+	from lumen import playlists
+	got = playlists.every()
 	if not got:
 		xbmcgui.Dialog().notification('Lumen', t('Kodi has no music playlists yet'), xbmcgui.NOTIFICATION_INFO, 3000, False)
 		return None
-	names = [os.path.splitext(g['label'])[0] for g in got]
-	n = xbmcgui.Dialog().select(t('One playlist'), names)
-	return list_row(got[n]['file'], names[n]) if n >= 0 else None
+	n = xbmcgui.Dialog().select(t('One playlist'), [name for name, _ in got])
+	return list_row(got[n][1], got[n][0]) if n >= 0 else None

@@ -1,4 +1,4 @@
-"""The pages of an album and of an artist: one window of the skin's (WINDOW, tools/build_records.py), over Home.
+"""The pages of an album, an artist, a playlist and a genre: one window of the skin's (WINDOW, tools/build_records.py), over Home.
 
 The window has two sides, a and b, which take turns: the page that is opened fills the one that isn't seen, and is seen once lumen.mus.at names it. What a side shows is
 in Home properties, lumen.mus.a.title..., and its songs and covers in lists of their own (addon_data/.../page_music), as the rows of Home are (rowfiles.py); the same
@@ -8,9 +8,15 @@ cards as Lumen reads them (music.py) are beside those in a .json, as a press onl
   lumen.mus.home      the spot on Home that the first page came from
   lumen.mus.deep      there is a page to go back to in the window: Back is asked of the add-on then (back()), else the skin closes it
   lumen.mus.stack     those pages, the last one last: the key of each, the control that had the focus, the place in its list, the spot of the page after it
-A page's key says all there is to make it again: album.12, artist.7, or folder.<crc>, an add-on's, of which PATHS knows the path."""
+A page's key says all there is to make it again: album.12, artist.7, genre.4, or list.<crc> and folder.<crc>, a playlist and an add-on's
+folder, of which PATHS knows the path. What a page is is its kind: album; artist; playlist, songs of many, each with its cover; genre, which is also how the albums
+or artists of a smart playlist are shown.
+
+A song of a playlist that can be changed is moved as one of the queue is (nowplaying.py): in the list as shown while button HOLDER has the focus, and in the playlist
+once it is put down."""
 import json
 import os
+import random
 import re
 import time
 import zlib
@@ -18,24 +24,31 @@ import zlib
 import xbmc
 import xbmcgui
 
-from lumen import config, music, rowfiles, wrap
+from lumen import config, music, playlists, rowfiles, wrap
 from lumen.lang import t
 from lumen.store import save
 
 WINDOW = 1180
-SINCE = 0, 66  # the skin's version that has the window
+SINCE, MANY = (0, 66), (0, 69)  # the skin's version that has the window, and playlists and genres in it
 FOLDER = 'special://profile/addon_data/plugin.video.lumen/page_music/'
 LISTS = {'a': 2700, 'b': 2800}
-SONGS, ALBUMS, PLAYED, MORE = 30, 40, 50, 60  # the lists' numbers on a side
+HOLDER = 2693  # has the focus while a song is moved
+SONGS, COLUMNS, ALBUMS, PLAYED, MORE, OF_GENRE, ARTISTS, GENRE_PLAYED, PEOPLE = EVERY = 30, 35, 40, 50, 60, 70, 75, 80, 85  # the lists' numbers on a side
 TOP = 12  # songs of an artist
 MOST = 200  # songs of an album or a folder
+ROW = 30  # albums and artists of a genre
+WALL = 12  # covers behind its name
 KEPT = 24  # lists on the disk: more than the pages one goes through before going back
-WORDS = 'kind', 'key', 'title', 'short', 'long', 'head', 'heads', 'who', 'facts', 'cover', 'icon', 'wide', 'back', 'plot', 'plot3', 'about', 'artist', 'songs', 'more', 'albums', 'played', 'played_title', 'low'
+WORDS = 'kind', 'key', 'title', 'short', 'long', 'head', 'heads', 'who', 'facts', 'cover', 'icon', 'wide', 'back', 'plot', 'plot3', 'about', 'artist', 'songs', 'more', 'albums', 'played', 'played_title', 'low', 'artists', 'people', *['wall%d' % n for n in range(WALL)]
 SONG = music.SONG + ['track', 'disc', 'playcount']
 
 
 def on():
 	return config.lumen_skin() and not config.skin_before(*SINCE)
+
+
+def many_on():
+	return on() and not config.skin_before(*MANY)
 
 
 def _home():
@@ -107,10 +120,9 @@ def _artist(id):
 	card, albums = music.artist(dict(it, label=it.get('label') or it.get('artist'))), [music.album(a) for a in music.albums_of(id, music.ALBUM)]
 	got = music.rpc('AudioLibrary.GetSongs', filter={'artistid': id}, properties=SONG, sort={'method': 'playcount', 'order': 'descending'}, limits={'start': 0, 'end': TOP})
 	songs, total = got.get('songs') or [], (got.get('limits') or {}).get('total') or 0
-	years = sorted({a['year'] for a in albums if a['year']})
-	facts = music._dots(card['facts'], music.many(total, '1 song', '%d songs') if total else '', years[0] if len(years) == 1 else t('%d to %d') % (years[0], years[-1]) if years else '')
+	facts = music._dots(card['facts'], music.many(total, '1 song', '%d songs') if total else '', _years(a['year'] for a in albums))
 	return {'kind': 'artist', 'key': 'artist.%d' % id, 'id': id, 'title': card['title'], 'who': '', 'facts': facts, 'text': card['plot'], 'cover': card['cover'], 'wide': card['wide'], 'what': 'artist',
-		'played_title': t('Most played songs') if any(s.get('playcount') for s in songs) else t('Songs'), 'lists': {'albums': albums, 'played': [dict(music.song(s), album_name=s.get('album') or '') for s in songs]}}
+		'played_title': t('Most played songs') if any(s.get('playcount') for s in songs) else t('Songs'), 'lists': {'albums': albums, 'played': [music.song(s) for s in songs]}}
 
 
 def _paths():
@@ -126,15 +138,73 @@ def _folder(key):
 	songs = [music.entry(it) for it in got]
 	if not songs or any(s['what'] != 'song' for s in songs):
 		return None
-	whose = {s['sub'] for s in songs}
+	whose, length = {s['sub'] for s in songs}, music.long(sum(s.get('seconds') or 0 for s in songs))
+	if len(whose) > 1:  # many artists': as a playlist
+		return _songs(key, card['title'], music._dots(card.get('by'), music.many(len(songs), '1 song', '%d songs'), length), songs, card.get('cover')) if many_on() else None
 	card = dict(card, sub=whose.pop() if len(whose) == 1 else '', facts=music._dots(got[0].get('year') or '' if len({it.get('year') for it in got}) == 1 else '', music.many(len(songs), '1 song', '%d songs'),
-		music.long(sum(s.get('seconds') or 0 for s in songs)), card.get('by')))
+		length, card.get('by')))
 	return dict(_record(card, [dict(s, number=n + 1, disc=0) for n, s in enumerate(songs)]), key=key)
 
 
-def folder_key(it):
-	"""Keep an add-on's folder where its page finds it."""
-	key, known = 'folder.%08x' % zlib.crc32(it['path'].encode()), music._read(_paths(), {})
+def _songs(key, title, facts, songs, cover=''):
+	"""A page of songs of many: a playlist's. Without a picture of its own (an add-on's folder may have one) it has those of four of its songs."""
+	seen, marked = {}, []
+	for s in songs:  # its mark stays with it as it is moved, also past the same song: Kodi knows it by that
+		path = '%08x' % zlib.crc32((s.get('path') or s['title']).encode())
+		seen[path] = seen.get(path, 0) + 1
+		marked.append(dict(s, under=music._dots(s.get('sub'), s.get('album_name')), mark='%s.%d' % (path, seen[path])))
+	songs = marked
+	return {'kind': 'playlist', 'key': key, 'title': title, 'who': '', 'facts': facts, 'text': '', 'wide': '', 'what': 'playlist', 'lists': {'songs': songs},
+		'cover': cover or next((s['cover'] for s in songs if s.get('cover')), ''), 'four': [] if cover else music.four(songs)}
+
+
+def _playlist(key):
+	card = music._read(_paths(), {})[key]
+	got = music._list(card['path'])
+	if not got['items']:
+		return None
+	count, length = music.list_facts(got)
+	name = t('Smart playlist') if got['smart'] else t('Playlist')
+	if got['kind'] == 'songs':
+		return _songs(key, card['title'], music._dots(name, count, length), got['items'])
+	years = got['kind'] == 'albums' and _years(it.get('year') for it in got['items'])
+	return _many(key, card['title'], music._dots(name, count, years), {'albums' if got['kind'] == 'albums' else 'people': got['items']})
+
+
+def _years(some):
+	years = sorted({y for y in some if y})
+	return '' if not years else str(years[0]) if len(years) == 1 else t('%d to %d') % (years[0], years[-1])
+
+
+def _many(key, title, facts, lists, played=''):
+	"""A page of many albums or artists: a genre's."""
+	first = lists.get('albums') or lists['people']
+	covers = list(dict.fromkeys(it['cover'] for it in first if it.get('cover')))[:WALL]
+	return {'kind': 'genre', 'key': key, 'title': title, 'who': '', 'facts': facts, 'text': '', 'what': 'genre', 'played_title': played, 'lists': lists, **music._first(first), 'wide': '',
+		'wall': [covers[n % len(covers)] for n in range(WALL)] if covers else []}  # few of them more than once
+
+
+def _genre(id):
+	name = {g['genreid']: g['label'] for g in music.rpc('AudioLibrary.GetGenres').get('genres') or []}[id]
+	of = {'genreid': id}
+	(got, count), every = music.genre_albums(id, ROW), music.rpc('AudioLibrary.GetAlbums', filter=of, properties=['year']).get('albums') or []
+	albums = [music.album(a, lean=True) for a in got]
+	if count > len(albums):
+		albums.append({'what': 'all', 'title': t('All %d albums') % count, 'path': 'musicdb://genres/%d/-1/' % id})
+	who = music.rpc('AudioLibrary.GetArtists', filter=of, albumartistsonly=True, properties=music.ARTIST, sort={'method': 'artist', 'order': 'ascending', 'ignorearticle': True}, limits={'start': 0, 'end': ROW})
+	songs = music.rpc('AudioLibrary.GetSongs', filter=of, properties=SONG, sort={'method': 'playcount', 'order': 'descending'}, limits={'start': 0, 'end': TOP})
+	total = lambda got: (got.get('limits') or {}).get('total') or 0
+	if not albums and not total(songs):
+		return None
+	facts = music._dots(music.many(count, '1 album', '%d albums'), music.many(total(who), '1 artist', '%d artists'), music.many(total(songs), '1 song', '%d songs'), _years(a['year'] for a in every))
+	some = songs.get('songs') or []
+	return dict(_many('genre.%d' % id, name, facts, {'albums': albums, 'artists': [music.artist(a) for a in who.get('artists') or []], 'played': [music.song(s) for s in some]},
+		t('Most played songs') if any(s.get('playcount') for s in some) else t('Songs')), id=id)
+
+
+def folder_key(it, kind='folder'):
+	"""Keep an add-on's folder, or a playlist, where its page finds it."""
+	key, known = '%s.%08x' % (kind, zlib.crc32(it['path'].encode())), music._read(_paths(), {})
 	if known.get(key) != it:
 		known.pop(key, None)
 		known[key] = it
@@ -144,25 +214,35 @@ def folder_key(it):
 
 
 def make(key):
+	"""None: there is nothing to make it of."""
 	kind, _, id = key.partition('.')
-	return _folder(key) if kind == 'folder' else (_album if kind == 'album' else _artist)(int(id))
+	return {'folder': _folder, 'list': _playlist}[kind](key) if kind in ('folder', 'list') else {'album': _album, 'artist': _artist, 'genre': _genre}[kind](int(id))
 
 
 # --- to the skin ------------------------------------------------------------------------------------------------------
 
 
 def _lines(name, items, owner, row, art):
+	many = not owner.startswith(('album.', 'artist.'))
 	for n, it in enumerate(items):
+		at = str(n)
 		if name in ('albums', 'more'):
 			props = music.card(it, n, None, 'cover', art)
-			props['whose'] = str(it.get('year') or '')
+			props['whose'] = it.get('sub') or '' if many else str(it.get('year') or '')
+		elif name in ('artists', 'people'):
+			props = music.card(it, n, None, 'round', art)
 		elif name == 'played':
 			props = music.card(it, n, None, 'songs', art)
-			props['whose'] = it.get('album_name') or ''
+			props['whose'] = music._dots(it.get('sub') if many else '', it.get('album_name'))
 		else:
-			props = {'dbtype': 'music', 'n': str(n), 'number': str(it['number']), 'time': it.get('time') or '', 'two' if it.get('under') else 'one': it['title'], 'under': it.get('under') or ''}
+			props = {'dbtype': 'music', 'n': str(n), 'time': it.get('time') or '', 'two' if it.get('under') else 'one': it['title'], 'under': it.get('under') or ''}
+			if 'number' in it:
+				props['number'] = str(it['number'])
+			else:  # of a playlist
+				props.update({'cover': it['cover']} if it.get('cover') else {'icon': 'lumen/cover_none.png'})
+				at = props['mark'] = it['mark']
 		props.update(owner=owner, row=row, file=it.get('path') or '')
-		yield rowfiles.entry(it['title'], '/%s,%s,%d' % (owner, name, n), {k: v for k, v in props.items() if v})
+		yield rowfiles.entry(it['title'], '/%s,%s,%s' % (owner, name, at), {k: v for k, v in props.items() if v})
 
 
 def _write(page, art):
@@ -194,21 +274,25 @@ def _tidy():
 
 
 def _fill(side, page, art):
+	page = art.whole(page, False)
 	lists, title, text, got = _write(page, art), page['title'], page['text'], art.of(page, False)
+	wide = page['kind'] == 'genre' and xbmc.getInfoLabel('Skin.String(lumen_artist_page)') == 'wide' or page['wide'] and page['kind'] == 'artist'
 	fits = '[CR]' not in wrap.lines(title, 620, 'L_PageTitle')  # beside the songs
-	large = '[CR]' not in wrap.lines(title, 1100 if page['wide'] and page['kind'] == 'artist' else 1480, 'L_Title')  # the other pages
+	large = '[CR]' not in wrap.lines(title, 1100 if wide else 1480, 'L_Title')  # the other pages
 	new = {'kind': page['kind'], 'key': page['key'], 'title': title, 'short': title if fits else '', 'long': '' if fits else wrap.lines(title, 620, 'L_Header', 2), 'head': title if large else '', 'heads': '' if large else wrap.lines(title, 1080, 'L_PageTitle', 2), 'who': page['who'], 'facts': page['facts'],
 		'cover': page['cover'], 'icon': '' if page['cover'] else music.ICONS[page['what']], 'wide': page['wide'], 'back': got.get('back'), 'plot': wrap.lines(text, 1080, 'L_Plot', 4), 'plot3': wrap.lines(text, 880, 'L_Plot', 3),
-		'about': text, 'artist': page.get('artist'), 'played_title': page.get('played_title'), 'low': '', **lists}
+		'about': text, 'artist': page.get('artist'), 'played_title': page.get('played_title'), 'low': '', **lists, **{'wall%d' % n: url for n, url in enumerate(page.get('wall') or [])}}
 	for name in WORDS:
 		_set('%s.%s' % (side, name), new.get(name) or '')
 
 
 def _sharpen(side, page, art):
 	"""What is made of its cover, once it is seen: that takes a while the first time."""
-	if art.of(page, False).get('back') is None and page['cover']:
+	if page['cover'] and art.of(art.whole(page, False), False).get('back') is None or page.get('four') and art.whole(page, False)['cover'] == page['cover']:
+		page = art.whole(page, True)
 		back = art.of(page, True).get('back')
 		if back and _get(side + '.key') == page['key']:
+			_set(side + '.cover', page['cover'])
 			_set(side + '.back', back)
 	art.close()
 
@@ -218,9 +302,9 @@ def _other():
 
 
 def _first(side, kind):
-	"""The button Play."""
+	"""The button Play; of a genre Shuffle."""
 	below = xbmc.getInfoLabel('Skin.String(lumen_album_page)') == 'below'
-	return LISTS[side] + (21 if kind == 'artist' else 15 if below else 11)
+	return LISTS[side] + (21 if kind == 'artist' else 25 if kind == 'genre' else 15 if below else 11)
 
 
 def _focus(id, place=None):
@@ -258,7 +342,10 @@ def spot_of(row, params):
 		name = (params.get('row') or '').split('.')[2:3]
 		if name == ['more']:
 			return 'more%d' % place
-		wide = xbmc.getInfoLabel('Skin.String(lumen_artist_page)') == 'wide' and _get(_get('at') + '.wide')
+		genre, wide = _get(_get('at') + '.kind') == 'genre', xbmc.getInfoLabel('Skin.String(lumen_artist_page)') == 'wide'
+		if genre:
+			return '%s%d' % ({'albums': 'genrew' if wide else 'genre', 'people': 'peoplew' if wide else 'people', 'artists': 'artists'}[name[0]], place) if name and name[0] in ('albums', 'people', 'artists') else ''
+		wide = wide and _get(_get('at') + '.wide')
 		return '%s%d' % ('lower' if wide else 'albums', place) if name == ['albums'] else ''
 	style = music.style_of(row)
 	return '' if style == 'songs' else 'twin%d_%d' % (column, line) if style == 'twin' else '%s%d' % (style, place)
@@ -309,7 +396,7 @@ def _from_the_top(side):
 	"""Kodi keeps a list's place when what is in it changes: an album would begin where the one before was left. Not with Control.Move,
 	which goes through a list of columns a column at a time."""
 	window = xbmcgui.Window(10000 + WINDOW)  # kept: Kodi crashes when a control is used after its window's object is gone
-	for name in (SONGS, ALBUMS, PLAYED, MORE):
+	for name in EVERY:
 		id = LISTS[side] + name
 		place = xbmc.getInfoLabel('Container(%d).CurrentItem' % id)
 		if place.isdigit() and int(place) > 1:
@@ -322,10 +409,10 @@ def _from_the_top(side):
 def _focused(side):
 	"""(control, place) of what has the focus, as numbers a side has them."""
 	n = LISTS[side]
-	for name in (SONGS, ALBUMS, PLAYED, MORE):
+	for name in EVERY:
 		if _is('Control.HasFocus(%d)' % (n + name)):
 			return name, int(xbmc.getInfoLabel('Container(%d).CurrentItem' % (n + name)) or 1) - 1
-	for button in range(11, 24):
+	for button in range(11, 27):
 		if _is('Control.HasFocus(%d)' % (n + button)):
 			return button, None
 	return None
@@ -364,7 +451,7 @@ def again():
 	_set('again', '')
 	if side not in LISTS or open_() or not _get(side + '.key'):
 		return
-	focus = json.loads(_get('held') or 'null')
+	focus = json.loads(_get('focus') or 'null')
 	_set('at', '')
 	_set('way', '')
 	_see(side, _get(side + '.kind'), False, (LISTS[side] + focus[0], focus[1]) if focus else None)
@@ -378,13 +465,126 @@ def to_player():
 			return xbmc.executebuiltin('Dialog.Close(%d)' % WINDOW)
 		if _get(at + '.kind') == 'album':  # the cover goes on from here (build_now_playing.py FROM)
 			_home().setProperty('lumen.np.from', 'below' if xbmc.getInfoLabel('Skin.String(lumen_album_page)') == 'below' else 'side')
-		_set('held', json.dumps(_focused(at)))
-		_set('again', at)
-		_set('way', '')
-		_set('at', '')
-		xbmc.executebuiltin('Dialog.Close(%d)' % WINDOW, True)
-		_until('!Window.IsActive(%d)' % WINDOW, 2)
+		_step_out(at)
 	xbmc.executebuiltin('ActivateWindow(visualisation)')
+
+
+def _step_out(at):
+	_set('focus', json.dumps(_focused(at)))
+	_set('again', at)
+	_set('way', '')
+	_set('at', '')
+	xbmc.executebuiltin('Dialog.Close(%d)' % WINDOW, True)
+	_until('!Window.IsActive(%d)' % WINDOW, 2)
+
+
+def away(path):
+	"""A list of Kodi's, from a page; Back from there comes to it again."""
+	if open_():
+		_step_out(_get('at'))
+	music.opens(path)
+
+
+# --- a playlist is changed ----------------------------------------------------------------------------------------------
+
+_move = {}  # the song that is being moved: its side, the songs as shown, where it was, where it is
+
+
+def _own():
+	"""The path of the playlist that is there, if it can be changed."""
+	key = seen()
+	path = (music._read(_paths(), {}).get(key) or {}).get('path') or '' if key.startswith('list.') else ''
+	return path if playlists.own(path) else ''
+
+
+def own_menu(it, n):
+	"""For the menu of a song, of a playlist that is there: [(name, what it does)]."""
+	path = _own() if it['what'] == 'song' else ''
+	if not path:
+		return []
+	some = [(t('Remove from the playlist'), lambda: _remove(path, n, it['path']))]
+	if len(cards(os.path.basename(_get(_get('at') + '.songs'))[:-5])) > 1:
+		some.insert(0, (t('Move'), lambda: xbmc.executebuiltin('NotifyAll(plugin.video.lumen,np.pick.%d)' % n)))
+	return some
+
+
+def _songs_list():
+	at = _get('at')
+	return LISTS[at] + (COLUMNS if xbmc.getInfoLabel('Skin.String(lumen_album_page)') == 'below' else SONGS)
+
+
+def _anew(place=None):
+	"""The page that is there, made again. place: the song that gets the focus."""
+	side, key, art = _get('at'), seen(), music.Artwork()
+	page = make(key) if key else None
+	if not page:
+		return back() if key else None
+	art.whole(page, True)  # before it is seen: the picture is there, and would change twice
+	_fill(side, page, art)
+	_sharpen(side, page, art)
+	if place is not None:
+		_focus(_songs_list(), max(0, min(place, len(page['lists']['songs']) - 1)))
+
+
+def _failed(e):
+	music.log('playlist: %s' % e, xbmc.LOGWARNING)
+	xbmcgui.Dialog().notification('Lumen', t('The playlist was changed elsewhere') if isinstance(e, playlists.Changed) else t('Kodi could not write the playlist'), xbmcgui.NOTIFICATION_ERROR, 4000, False)
+
+
+def _remove(path, n, file):
+	try:
+		playlists.remove(path, n, file)
+	except (OSError, playlists.Changed) as e:
+		_failed(e)
+	_anew(n)
+	music.lists_changed()
+
+
+def changed(path):
+	"""A playlist got more songs: its page has them, also one that is gone back to."""
+	key = 'list.%s' % playlists.key(path)
+	for side in LISTS:
+		if _get(side + '.key') == key and side != _get('at'):
+			_set(side + '.key', '')
+	if seen() == key:
+		_anew()
+
+
+def carry(what, more, others):
+	"""In the service's thread, one after the other (nowplaying.py Screen). what: pick, carry or put. others: more steps are waiting."""
+	if what == 'pick':
+		side, path = _get('at'), _own()
+		songs = cards(os.path.basename(_get(side + '.songs'))[:-5]) if path else []
+		if int(more) < len(songs):
+			_move.update(side=side, path=path, key=seen(), songs=songs, start=int(more), at=int(more), file=songs[int(more)]['path'])
+			_set('held', songs[int(more)]['mark'])
+			xbmc.executebuiltin('SetFocus(%d)' % HOLDER)
+		return
+	if not _move:
+		return
+	songs, at, art = _move['songs'], _move['at'], music.Artwork()
+	if seen() != _move['key']:  # the page was left
+		_move.clear()
+		return
+	if what == 'carry':
+		to = at + (-1 if more == 'up' else 1)
+		if 0 <= to < len(songs):
+			songs[at], songs[to], _move['at'] = songs[to], songs[at], to
+		if not others:
+			_set(_move['side'] + '.songs', _write({'key': _move['key'], 'lists': {'songs': songs}}, art)['songs'])
+	else:
+		start, path, file = _move['start'], _move['path'], _move['file']
+		_move.clear()
+		_focus(_songs_list(), at)
+		_set('held', '')
+		if at != start:
+			try:
+				playlists.move(path, start, at, file)
+			except (OSError, playlists.Changed) as e:
+				_failed(e)
+			_anew(at)
+			music.lists_changed()
+		_tidy()
 
 
 # --- a press --------------------------------------------------------------------------------------------------------------
@@ -395,12 +595,18 @@ def cards(row):
 	return music._read(music.base('page_music', os.path.basename(row) + '.json'), []) if row.startswith('page.') else []
 
 
-def _all_songs(page):
-	if page['kind'] == 'album':
+def _all_songs(page, mixed):
+	"""mixed: any of them, as many as can be played at once."""
+	if page['kind'] in ('album', 'playlist'):
 		return page['lists']['songs']
-	got = music.rpc('AudioLibrary.GetSongs', filter={'artistid': page['id']}, properties=SONG).get('songs') or []
+	if page['kind'] == 'genre' and 'id' not in page:  # a smart playlist's
+		of = [{'albumid' if it['what'] == 'album' else 'artistid': it['id']} for it in page['lists'].get('albums') or page['lists']['people']]
+	else:
+		of = [{'genreid' if page['kind'] == 'genre' else 'artistid': page['id']}]
+	limit = {'sort': {'method': 'random'}, 'limits': {'start': 0, 'end': playlists.MOST}} if mixed else {}
+	got = [s for one in of for s in music.rpc('AudioLibrary.GetSongs', filter=one, properties=SONG, **limit).get('songs') or []]
 	got.sort(key=lambda s: (-(s.get('year') or 0), s.get('album') or '', s.get('albumid') or 0, s.get('disc') or 0, s.get('track') or 0))
-	return [music.song(s) for s in got]
+	return [music.song(s) for s in ([] if mixed else got[:playlists.MOST]) or random.sample(got, min(len(got), playlists.MOST))]
 
 
 def press(do):
@@ -415,7 +621,7 @@ def press(do):
 	if do == 'page_artist':
 		return show('artist.%s' % _get(at + '.artist'))
 	page = make(_get(at + '.key'))
-	songs = page and _all_songs(page)
+	songs = page and _all_songs(page, do == 'page_shuffle')
 	if songs:
 		music.play_all(songs, do == 'page_shuffle')
 	return None

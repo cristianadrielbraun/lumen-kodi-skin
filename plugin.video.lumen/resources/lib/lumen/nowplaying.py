@@ -405,6 +405,9 @@ class Screen:
 				music.rpc('Playlist.Remove', playlistid=0, position=n)
 			self.queue.read()
 			self.top(self.queue.at - self.queue.first)
+		elif what in ('pick', 'carry_song', 'put'):  # of a playlist's page
+			from lumen import records
+			records.carry(what.partition('_')[0], more, self._next(what))
 		elif what == 'next':
 			_shift(int(more), self.queue.position() + 1)
 			self.queue.read()

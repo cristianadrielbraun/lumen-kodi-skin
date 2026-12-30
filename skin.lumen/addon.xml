@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.68.2" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.69.0" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
-		<import addon="plugin.video.lumen" version="0.51.0"/>
+		<import addon="plugin.video.lumen" version="0.52.0"/>
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false">
 		<res width="1920" height="1536" aspect="1920:1536" folder="xml" />
@@ -32,7 +32,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.68.2: On screens taller than 16:9 (16:10, 4:3) everything is where it is on a 16:9 one: the top bar is back at the top, instead of lower down, and the extra height shows more of the next row, or more rows in the Library and in lists.</news>
+		<news>0.69.0: Playlists and genres open on pages of their own from the Music tab. A playlist shows a picture made of four of its covers, how long it lasts, and each song with its cover and artist. A genre shows its newest albums, its artists and its most played songs, with Shuffle first. They follow the album and artist layouts you chose in the settings. Hold OK on a song to move it within the playlist or take it out, and on any song or album to add it to a playlist, or to a new one.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>

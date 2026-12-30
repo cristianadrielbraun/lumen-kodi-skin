@@ -467,6 +467,16 @@ def shade_base():
 	return dithered(np.stack([v * keep for v in PAGE], -1))
 
 
+def wall():
+	"""Over a genre's covers (build_records.py wall()): the page, which lets less of them be seen towards the left and the bottom."""
+	import numpy as np
+	x, y = base_grid()
+	keep = shade(x, y)
+	seen = .72 * smooth(np.clip((x - 820) / 620, 0, 1))[None, :] * (1 - smooth(np.clip((y - 170) / 400, 0, 1)))[:, None]
+	rgb = np.stack([v * keep for v in PAGE], -1)
+	return Image.fromarray(np.dstack([rgb, 255 * (1 - seen)]).round().astype(np.uint8), 'RGBA')
+
+
 WARM = (0xEA, 0xDB, 0xC0)  # the light in Lumen's mark
 
 
@@ -1083,6 +1093,7 @@ def generate(shape):
 	save(gradient(WIDE, 700, False, [(0, 0), (0.55, 200), (1, 250)]), 'grad_bottom.png')
 	save(gradient(WIDE, 260, False, [(0, 170), (1, 0)]), 'grad_top.png')
 	save(gradient(400, 16, True, [(0, 255), (1, 0)]), 'grad_left.png')  # a full backdrop's edge, on its way from Home
+	save(wall(), 'wall.png')
 	save(shade_base(), 'shade_base.png')  # Home and Lumen's pages: lumen_page with the darkening in
 	save(glow_page(), 'glow_page.png')  # the settings, the library and the TV's pages
 	save(glow_light(), 'glow_light.png')  # the settings' pages, but in Lite
