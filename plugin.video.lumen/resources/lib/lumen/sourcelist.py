@@ -416,7 +416,8 @@ class SourceList(xbmcgui.WindowXMLDialog):
 		self.filling = threading.Lock()
 		self.said = {}  # what the skin was told of the picks and the shelves (_tell)
 		wanted = not (config_off(PICKS_OFF) or self.prescrape or self.dl_mode == 'season')  # quick results only: the best may be still to come
-		self.picks = picks.choose(self.rows, self._subtitled) if wanted else []
+		self.dub = sublang.dub_lang(self.meta) if wanted and self.inside and 'dub' in picks.asked() else None  # the language of the pick about audio
+		self.picks = picks.choose(self.rows, self._subtitled, self._dubbed) if wanted else []
 		self.pick_ids = PICKS[max(3, len(self.picks))]
 		self.pick = 0  # the one the cursor was on
 		self.picking = bool(self.picks)
@@ -463,6 +464,14 @@ class SourceList(xbmcgui.WindowXMLDialog):
 		from lumen import probe
 		return probe.look(res['subs'], self.look[0])['state'] == 'yes'
 
+	def _dubbed(self, row):
+		"""It has audio in the user's language, in a title made in another one, as far as is known."""
+		res = self.dub and self._known(row)
+		if not res:
+			return False
+		from lumen import probe
+		return probe.audio_look(probe._audio_tracks(res) or [], self.dub)['state'] == 'yes'
+
 	def _known(self, row):
 		return row.get('check') or self.cache.get(check_key(row, self.meta))
 
@@ -480,9 +489,10 @@ class SourceList(xbmcgui.WindowXMLDialog):
 			if row:
 				checked = self._check_props(row)
 				un = self._unread(row, checked)
-				why = wrap.lines(picks.reason(rules[0], episode, last, sublang.in_sentence(self.look[0]) if self.look else ''), 350, 'L_Meta', most=3)
-				ticks = [picks.also(rule) for rule in rules[1:]]
-				props = {'title': picks.title(rules[0]), 'q': row['tile_q'], 'main': row['hdr'] or row['codec'] or row['kind'], 'kind': row['kind'], 'size': row['size'],
+				dub = sublang.plain(self.dub, True) if self.dub else ''
+				why = wrap.lines(picks.reason(rules[0], episode, last, sublang.in_sentence(self.look[0]) if self.look else '', dub), 350, 'L_Meta', most=3)
+				ticks = [picks.also(rule, dub) for rule in rules[1:]]
+				props = {'title': picks.title(rules[0], self.dub), 'q': row['tile_q'], 'main': row['hdr'] or row['codec'] or row['kind'], 'kind': row['kind'], 'size': row['size'],
 				         'more': '+%d' % len(ticks) if ticks else '', 'un': un, 'why%d' % (why.count('[CR]') + 1): why, 'sound': row['sound'] or '—',
 				         'group': row['group'] if len(ticks) < 2 else '', 'need': self._need(row) or '—', **{'t%d' % k: text for k, text in enumerate(ticks, 1)},
 				         **{k: v for k, v in checked.items() if k in PICK_PILLS and not un}}
@@ -837,7 +847,7 @@ class SourceList(xbmcgui.WindowXMLDialog):
 			self.cache.update(new)
 		if new and self.picks:
 			with self.painting:
-				picks.again(self.picks, self.rows, self._subtitled)
+				picks.again(self.picks, self.rows, self._subtitled, self._dubbed)
 			self._tell_picks()
 		for row in self.rows:
 			if new and not row.get('check') and check_key(row, self.meta) in new and 'li' in row:
@@ -861,7 +871,7 @@ class SourceList(xbmcgui.WindowXMLDialog):
 				_save_cache(self.cache)
 			self.cache_mtime = _cache_mtime()
 			with self.painting:
-				told = picks.again(self.picks, self.rows, self._subtitled)
+				told = picks.again(self.picks, self.rows, self._subtitled, self._dubbed)
 			for one, _ in told:  # what a card answers now too
 				self._tell_picks(one)
 			for twin in self.rows:  # the same file on another service: the same inside

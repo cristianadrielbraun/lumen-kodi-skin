@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.75.2" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.76.0" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
-		<import addon="plugin.video.lumen" version="0.57.1"/>
+		<import addon="plugin.video.lumen" version="0.58.0"/>
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false">
 		<res width="1920" height="1536" aspect="1920:1536" folder="xml" />
@@ -32,7 +32,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.75.2: In the Library tab, going between All and Movies now moves like every other change of tab. When both began with the same films, the posters only seemed to flicker. And the first time you open a tile of the Overview, its posters fan out as they do later, instead of all appearing at once at the end. A tab you open for the first time brings its titles in with the same kind of movement.</news>
+		<news>0.76.0: You can now choose the picks that come before the source list: Settings &gt; Playback &gt; Source list &gt; Choose picks. Switch each one on or off, put them in the order you like, and see beside them what an episode could show. The speed of the one about your connection is chosen there too. Two are new, and off until you switch them on: Best sound, and the best picture with audio in your language.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>

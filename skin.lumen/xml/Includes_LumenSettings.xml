@@ -1720,6 +1720,12 @@
 					<selected>!Skin.HasSetting(lumen_src_picks_off)</selected>
 					<onclick>Skin.ToggleSetting(lumen_src_picks_off)</onclick>
 				</control>
+				<control type="button" id="900">
+					<label>$LOCALIZE[31367]</label>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
+					<onclick>$VAR[L_Run]action=picks)</onclick>
+					<enable>!Skin.HasSetting(lumen_src_picks_off)</enable>
+				</control>
 			</control>
 			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
 				<param name="of" value="700" />
@@ -2697,6 +2703,7 @@
 		<value condition="Control.HasFocus(854)">$LOCALIZE[31719]</value>
 		<value condition="Control.HasFocus(898)">$LOCALIZE[31364]</value>
 		<value condition="Control.HasFocus(899)">$LOCALIZE[31366]</value>
+		<value condition="Control.HasFocus(900)">$LOCALIZE[31368]</value>
 		<value condition="Control.HasFocus(831)">$LOCALIZE[31945]</value>
 		<value condition="Control.HasFocus(832)">$LOCALIZE[31947]</value>
 		<value condition="Control.HasFocus(845)">$LOCALIZE[31985]</value>

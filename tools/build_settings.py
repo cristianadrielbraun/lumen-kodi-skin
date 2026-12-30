@@ -44,6 +44,7 @@ STRINGS = {
     'Unfold': 31358,
     'Shelves': 31359,
     'What the list of sources looks like when you press Play. OK shows a picture of each to choose from.': 31364,
+    'Choose picks': 31367, 'Which suggestions come before the list, and in what order: switch each one on or off and move it up or down, with a preview beside them. The speed of the one about your connection is chosen there too.': 31368,
     'Show picks first': 31365,
     'Before the list, up to four sources Lumen suggests, and why: the best picture, the release of your last episode, the best with your subtitles, a lighter file. Only files your debrid service has ready. A button under them opens the whole list. Off: the list opens at once.': 31366,
     'Basics': 31171, 'Metadata': 31749, 'Advanced': 31894, 'Rows': 31901, 'Surprise': 31902, 'Screen': 31172, 'Corners': 31726, 'Sources': 31751,
@@ -495,6 +496,8 @@ TABS = [
      dict(onclick='ActivateWindow(%d)' % SOURCE_LOOKS_WINDOW, label2=label2('lumen_src_look', list(SOURCE_LOOKS), 'list', lambda v: loc(SOURCE_LOOKS[v][0])))),
   (899, 'toggle', 'Show picks first', 'Before the list, up to four sources Lumen suggests, and why: the best picture, the release of your last episode, the best with your subtitles, a lighter file. Only files your debrid service has ready. A button under them opens the whole list. Off: the list opens at once.',
      dict(name='lumen_src_picks_off', invert=True)),
+  (900, 'action', 'Choose picks', 'Which suggestions come before the list, and in what order: switch each one on or off and move it up or down, with a preview beside them. The speed of the one about your connection is chosen there too.',
+     dict(onclick=PLUGIN % 'picks', enable='!Skin.HasSetting(lumen_src_picks_off)')),
  ]),
  ('playback', 'While watching', 'The controls over the video, Skip Intro, and the language of the audio.', [
   (831, 'toggle', 'Hide player controls automatically', 'Close the on-screen controls during playback after a few seconds without a key press.', dict(name='OSDAutoClose')),

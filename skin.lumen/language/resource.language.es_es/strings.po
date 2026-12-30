@@ -2732,3 +2732,13 @@ msgstr "Mostrar sugerencias primero"
 msgctxt "#31366"
 msgid "Before the list, up to four sources Lumen suggests, and why: the best picture, the release of your last episode, the best with your subtitles, a lighter file. Only files your debrid service has ready. A button under them opens the whole list. Off: the list opens at once."
 msgstr "Antes de la lista, hasta cuatro fuentes que Lumen sugiere, y por qué: la mejor imagen, la versión de tu último episodio, la mejor con tus subtítulos, un archivo más liviano. Solo archivos que tu servicio debrid tiene listos. Un botón debajo abre la lista completa. Desactivado: la lista se abre enseguida."
+
+#: /xml/Includes_LumenSettings.xml
+msgctxt "#31367"
+msgid "Choose picks"
+msgstr "Elegir sugerencias"
+
+#: /xml/Includes_LumenSettings.xml
+msgctxt "#31368"
+msgid "Which suggestions come before the list, and in what order: switch each one on or off and move it up or down, with a preview beside them. The speed of the one about your connection is chosen there too."
+msgstr "Qué sugerencias van antes de la lista, y en qué orden: activa o desactiva cada una y muévela hacia arriba o abajo, con una vista previa al lado. Ahí se elige también la velocidad de la que depende de tu conexión."

@@ -601,6 +601,27 @@ def audio_langs():
 	return [lang for _, lang in _audio_pairs(audio_keys())][:LOOK_MAX]
 
 
+def dub_lang(meta=None):
+	"""The language the user would hear a dubbed title in, for the source list's pick about audio: the first one looked for among the audio that isn't the
+	title's own, or else the first one of the subtitles. None: neither, or the title was made in it. meta: of the title; without, in general."""
+	key = next((k for k in audio_keys() if k != ORIGINAL), None)
+	lang = _made(key) if key else next(iter(look_langs()), None)
+	if lang and meta:
+		which = use(meta) or _title['now']
+		value = original_value(*which) if which else None
+		own = _made(value) if value else None
+		if own and (own['family'] or own['name']) == (lang['family'] or lang['name']):
+			return None
+	return lang
+
+
+def plain(lang, sentence=False):
+	"""Its name without a variant ('Spanish'). sentence: in_sentence()."""
+	from lumen.lang import t, ui_spanish
+	name = t(lang['family'] or lang['label'])
+	return name[:1].lower() + name[1:] if sentence and ui_spanish() else name
+
+
 def audio_label():
 	from lumen.lang import t
 	keys = audio_keys()
