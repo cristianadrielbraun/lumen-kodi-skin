@@ -174,7 +174,7 @@
 	<include name="L_SrcPicks3">
 		<control type="group">
 			<control type="group">
-				<left>110</left>
+				<left>40</left>
 				<top>566</top>
 				<width>700</width>
 				<height>400</height>
@@ -185,14 +185,14 @@
 				<control type="image">
 					<left>39</left>
 					<top>0</top>
-					<width>322</width>
+					<width>472</width>
 					<height>400</height>
 					<texture colordiffuse="FF16191F">lumen/white.png</texture>
 					<include content="L_SrcMove" condition="!Skin.HasSetting(lumen_lite)">
 						<param name="on" value="String.IsEqual(Window.Property(src.pick),1)" />
 						<param name="effect" value="zoom" />
 						<param name="start" value="100,100" />
-						<param name="end" value="193.1677,100" />
+						<param name="end" value="131.7797,100" />
 						<param name="time" value="220" />
 						<param name="back" value="220" />
 						<param name="delay" value="0" />
@@ -202,7 +202,7 @@
 						<param name="on" value="String.IsEqual(Window.Property(src.pick),1)" />
 						<param name="effect" value="zoom" />
 						<param name="start" value="100,100" />
-						<param name="end" value="193.1677,100" />
+						<param name="end" value="131.7797,100" />
 						<param name="time" value="0" />
 						<param name="back" value="0" />
 						<param name="delay" value="0" />
@@ -221,7 +221,7 @@
 						<param name="on" value="String.IsEqual(Window.Property(src.pick),1)" />
 						<param name="effect" value="slide" />
 						<param name="start" value="0,0" />
-						<param name="end" value="300,0" />
+						<param name="end" value="150,0" />
 						<param name="time" value="220" />
 						<param name="back" value="220" />
 						<param name="delay" value="0" />
@@ -231,14 +231,14 @@
 						<param name="on" value="String.IsEqual(Window.Property(src.pick),1)" />
 						<param name="effect" value="slide" />
 						<param name="start" value="0,0" />
-						<param name="end" value="300,0" />
+						<param name="end" value="150,0" />
 						<param name="time" value="0" />
 						<param name="back" value="0" />
 						<param name="delay" value="0" />
 						<param name="center" value="auto" />
 					</include>
 					<control type="image">
-						<left>360</left>
+						<left>510</left>
 						<top>0</top>
 						<width>40</width>
 						<height>400</height>
@@ -269,14 +269,14 @@
 					<control type="image">
 						<left>39</left>
 						<top>0</top>
-						<width>322</width>
+						<width>472</width>
 						<height>400</height>
 						<texture colordiffuse="FF282B33">lumen/white.png</texture>
 						<include content="L_SrcMove" condition="!Skin.HasSetting(lumen_lite)">
 							<param name="on" value="String.IsEqual(Window.Property(src.pick),1)" />
 							<param name="effect" value="zoom" />
 							<param name="start" value="100,100" />
-							<param name="end" value="193.1677,100" />
+							<param name="end" value="131.7797,100" />
 							<param name="time" value="220" />
 							<param name="back" value="220" />
 							<param name="delay" value="0" />
@@ -286,7 +286,7 @@
 							<param name="on" value="String.IsEqual(Window.Property(src.pick),1)" />
 							<param name="effect" value="zoom" />
 							<param name="start" value="100,100" />
-							<param name="end" value="193.1677,100" />
+							<param name="end" value="131.7797,100" />
 							<param name="time" value="0" />
 							<param name="back" value="0" />
 							<param name="delay" value="0" />
@@ -305,7 +305,7 @@
 							<param name="on" value="String.IsEqual(Window.Property(src.pick),1)" />
 							<param name="effect" value="slide" />
 							<param name="start" value="0,0" />
-							<param name="end" value="300,0" />
+							<param name="end" value="150,0" />
 							<param name="time" value="220" />
 							<param name="back" value="220" />
 							<param name="delay" value="0" />
@@ -315,14 +315,14 @@
 							<param name="on" value="String.IsEqual(Window.Property(src.pick),1)" />
 							<param name="effect" value="slide" />
 							<param name="start" value="0,0" />
-							<param name="end" value="300,0" />
+							<param name="end" value="150,0" />
 							<param name="time" value="0" />
 							<param name="back" value="0" />
 							<param name="delay" value="0" />
 							<param name="center" value="auto" />
 						</include>
 						<control type="image">
-							<left>360</left>
+							<left>510</left>
 							<top>0</top>
 							<width>40</width>
 							<height>400</height>
@@ -333,7 +333,7 @@
 				<control type="label">
 					<left>32</left>
 					<top>26</top>
-					<width>340</width>
+					<width>490</width>
 					<height>32</height>
 					<align>left</align>
 					<aligny>center</aligny>
@@ -357,7 +357,7 @@
 				<control type="label">
 					<left>32</left>
 					<top>176</top>
-					<width>352</width>
+					<width>502</width>
 					<height>38</height>
 					<align>left</align>
 					<aligny>center</aligny>
@@ -369,7 +369,7 @@
 				<control type="label">
 					<left>32</left>
 					<top>214</top>
-					<width>352</width>
+					<width>502</width>
 					<height>34</height>
 					<align>left</align>
 					<aligny>center</aligny>
@@ -381,7 +381,7 @@
 				<control type="label">
 					<left>32</left>
 					<top>276</top>
-					<width>340</width>
+					<width>490</width>
 					<height>38</height>
 					<align>left</align>
 					<aligny>center</aligny>
@@ -401,7 +401,7 @@
 				<control type="label">
 					<left>32</left>
 					<top>334</top>
-					<width>340</width>
+					<width>490</width>
 					<height>34</height>
 					<align>left</align>
 					<aligny>center</aligny>
@@ -691,14 +691,14 @@
 					<control type="group">
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.src.p1.more))</visible>
 						<control type="image">
-							<left>318</left>
+							<left>468</left>
 							<top>24</top>
 							<width>58</width>
 							<height>36</height>
 							<texture border="18" colordiffuse="26FFFFFF">lumen/pill52.png</texture>
 						</control>
 						<control type="label">
-							<left>318</left>
+							<left>468</left>
 							<top>24</top>
 							<width>58</width>
 							<height>36</height>
@@ -716,7 +716,7 @@
 					<animation effect="fade" start="100" end="100" time="0" reversible="false">Unfocus</animation>
 					<left>0</left>
 					<top>0</top>
-					<width>400</width>
+					<width>550</width>
 					<height>400</height>
 					<texturefocus />
 					<texturenofocus />
@@ -733,7 +733,7 @@
 				</control>
 			</control>
 			<control type="group">
-				<left>530</left>
+				<left>610</left>
 				<top>566</top>
 				<width>700</width>
 				<height>400</height>
@@ -744,7 +744,7 @@
 					<param name="on" value="String.IsEqual(Window.Property(src.pick),1)" />
 					<param name="effect" value="slide" />
 					<param name="start" value="0,0" />
-					<param name="end" value="300,0" />
+					<param name="end" value="150,0" />
 					<param name="time" value="220" />
 					<param name="back" value="220" />
 					<param name="delay" value="0" />
@@ -754,7 +754,7 @@
 					<param name="on" value="String.IsEqual(Window.Property(src.pick),1)" />
 					<param name="effect" value="slide" />
 					<param name="start" value="0,0" />
-					<param name="end" value="300,0" />
+					<param name="end" value="150,0" />
 					<param name="time" value="0" />
 					<param name="back" value="0" />
 					<param name="delay" value="0" />
@@ -764,14 +764,14 @@
 				<control type="image">
 					<left>39</left>
 					<top>0</top>
-					<width>322</width>
+					<width>472</width>
 					<height>400</height>
 					<texture colordiffuse="FF16191F">lumen/white.png</texture>
 					<include content="L_SrcMove" condition="!Skin.HasSetting(lumen_lite)">
 						<param name="on" value="String.IsEqual(Window.Property(src.pick),2)" />
 						<param name="effect" value="zoom" />
 						<param name="start" value="100,100" />
-						<param name="end" value="193.1677,100" />
+						<param name="end" value="131.7797,100" />
 						<param name="time" value="220" />
 						<param name="back" value="220" />
 						<param name="delay" value="0" />
@@ -781,7 +781,7 @@
 						<param name="on" value="String.IsEqual(Window.Property(src.pick),2)" />
 						<param name="effect" value="zoom" />
 						<param name="start" value="100,100" />
-						<param name="end" value="193.1677,100" />
+						<param name="end" value="131.7797,100" />
 						<param name="time" value="0" />
 						<param name="back" value="0" />
 						<param name="delay" value="0" />
@@ -800,7 +800,7 @@
 						<param name="on" value="String.IsEqual(Window.Property(src.pick),2)" />
 						<param name="effect" value="slide" />
 						<param name="start" value="0,0" />
-						<param name="end" value="300,0" />
+						<param name="end" value="150,0" />
 						<param name="time" value="220" />
 						<param name="back" value="220" />
 						<param name="delay" value="0" />
@@ -810,14 +810,14 @@
 						<param name="on" value="String.IsEqual(Window.Property(src.pick),2)" />
 						<param name="effect" value="slide" />
 						<param name="start" value="0,0" />
-						<param name="end" value="300,0" />
+						<param name="end" value="150,0" />
 						<param name="time" value="0" />
 						<param name="back" value="0" />
 						<param name="delay" value="0" />
 						<param name="center" value="auto" />
 					</include>
 					<control type="image">
-						<left>360</left>
+						<left>510</left>
 						<top>0</top>
 						<width>40</width>
 						<height>400</height>
@@ -848,14 +848,14 @@
 					<control type="image">
 						<left>39</left>
 						<top>0</top>
-						<width>322</width>
+						<width>472</width>
 						<height>400</height>
 						<texture colordiffuse="FF282B33">lumen/white.png</texture>
 						<include content="L_SrcMove" condition="!Skin.HasSetting(lumen_lite)">
 							<param name="on" value="String.IsEqual(Window.Property(src.pick),2)" />
 							<param name="effect" value="zoom" />
 							<param name="start" value="100,100" />
-							<param name="end" value="193.1677,100" />
+							<param name="end" value="131.7797,100" />
 							<param name="time" value="220" />
 							<param name="back" value="220" />
 							<param name="delay" value="0" />
@@ -865,7 +865,7 @@
 							<param name="on" value="String.IsEqual(Window.Property(src.pick),2)" />
 							<param name="effect" value="zoom" />
 							<param name="start" value="100,100" />
-							<param name="end" value="193.1677,100" />
+							<param name="end" value="131.7797,100" />
 							<param name="time" value="0" />
 							<param name="back" value="0" />
 							<param name="delay" value="0" />
@@ -884,7 +884,7 @@
 							<param name="on" value="String.IsEqual(Window.Property(src.pick),2)" />
 							<param name="effect" value="slide" />
 							<param name="start" value="0,0" />
-							<param name="end" value="300,0" />
+							<param name="end" value="150,0" />
 							<param name="time" value="220" />
 							<param name="back" value="220" />
 							<param name="delay" value="0" />
@@ -894,14 +894,14 @@
 							<param name="on" value="String.IsEqual(Window.Property(src.pick),2)" />
 							<param name="effect" value="slide" />
 							<param name="start" value="0,0" />
-							<param name="end" value="300,0" />
+							<param name="end" value="150,0" />
 							<param name="time" value="0" />
 							<param name="back" value="0" />
 							<param name="delay" value="0" />
 							<param name="center" value="auto" />
 						</include>
 						<control type="image">
-							<left>360</left>
+							<left>510</left>
 							<top>0</top>
 							<width>40</width>
 							<height>400</height>
@@ -912,7 +912,7 @@
 				<control type="label">
 					<left>32</left>
 					<top>26</top>
-					<width>340</width>
+					<width>490</width>
 					<height>32</height>
 					<align>left</align>
 					<aligny>center</aligny>
@@ -936,7 +936,7 @@
 				<control type="label">
 					<left>32</left>
 					<top>176</top>
-					<width>352</width>
+					<width>502</width>
 					<height>38</height>
 					<align>left</align>
 					<aligny>center</aligny>
@@ -948,7 +948,7 @@
 				<control type="label">
 					<left>32</left>
 					<top>214</top>
-					<width>352</width>
+					<width>502</width>
 					<height>34</height>
 					<align>left</align>
 					<aligny>center</aligny>
@@ -960,7 +960,7 @@
 				<control type="label">
 					<left>32</left>
 					<top>276</top>
-					<width>340</width>
+					<width>490</width>
 					<height>38</height>
 					<align>left</align>
 					<aligny>center</aligny>
@@ -980,7 +980,7 @@
 				<control type="label">
 					<left>32</left>
 					<top>334</top>
-					<width>340</width>
+					<width>490</width>
 					<height>34</height>
 					<align>left</align>
 					<aligny>center</aligny>
@@ -1270,14 +1270,14 @@
 					<control type="group">
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.src.p2.more))</visible>
 						<control type="image">
-							<left>318</left>
+							<left>468</left>
 							<top>24</top>
 							<width>58</width>
 							<height>36</height>
 							<texture border="18" colordiffuse="26FFFFFF">lumen/pill52.png</texture>
 						</control>
 						<control type="label">
-							<left>318</left>
+							<left>468</left>
 							<top>24</top>
 							<width>58</width>
 							<height>36</height>
@@ -1295,7 +1295,7 @@
 					<animation effect="fade" start="100" end="100" time="0" reversible="false">Unfocus</animation>
 					<left>0</left>
 					<top>0</top>
-					<width>400</width>
+					<width>550</width>
 					<height>400</height>
 					<texturefocus />
 					<texturenofocus />
@@ -1312,7 +1312,7 @@
 				</control>
 			</control>
 			<control type="group">
-				<left>950</left>
+				<left>1180</left>
 				<top>566</top>
 				<width>700</width>
 				<height>400</height>
@@ -1323,7 +1323,7 @@
 					<param name="on" value="String.IsEqual(Window.Property(src.pick),1) | String.IsEqual(Window.Property(src.pick),2)" />
 					<param name="effect" value="slide" />
 					<param name="start" value="0,0" />
-					<param name="end" value="300,0" />
+					<param name="end" value="150,0" />
 					<param name="time" value="220" />
 					<param name="back" value="220" />
 					<param name="delay" value="0" />
@@ -1333,7 +1333,7 @@
 					<param name="on" value="String.IsEqual(Window.Property(src.pick),1) | String.IsEqual(Window.Property(src.pick),2)" />
 					<param name="effect" value="slide" />
 					<param name="start" value="0,0" />
-					<param name="end" value="300,0" />
+					<param name="end" value="150,0" />
 					<param name="time" value="0" />
 					<param name="back" value="0" />
 					<param name="delay" value="0" />
@@ -1343,14 +1343,14 @@
 				<control type="image">
 					<left>39</left>
 					<top>0</top>
-					<width>322</width>
+					<width>472</width>
 					<height>400</height>
 					<texture colordiffuse="FF16191F">lumen/white.png</texture>
 					<include content="L_SrcMove" condition="!Skin.HasSetting(lumen_lite)">
 						<param name="on" value="String.IsEqual(Window.Property(src.pick),3)" />
 						<param name="effect" value="zoom" />
 						<param name="start" value="100,100" />
-						<param name="end" value="193.1677,100" />
+						<param name="end" value="131.7797,100" />
 						<param name="time" value="220" />
 						<param name="back" value="220" />
 						<param name="delay" value="0" />
@@ -1360,7 +1360,7 @@
 						<param name="on" value="String.IsEqual(Window.Property(src.pick),3)" />
 						<param name="effect" value="zoom" />
 						<param name="start" value="100,100" />
-						<param name="end" value="193.1677,100" />
+						<param name="end" value="131.7797,100" />
 						<param name="time" value="0" />
 						<param name="back" value="0" />
 						<param name="delay" value="0" />
@@ -1379,7 +1379,7 @@
 						<param name="on" value="String.IsEqual(Window.Property(src.pick),3)" />
 						<param name="effect" value="slide" />
 						<param name="start" value="0,0" />
-						<param name="end" value="300,0" />
+						<param name="end" value="150,0" />
 						<param name="time" value="220" />
 						<param name="back" value="220" />
 						<param name="delay" value="0" />
@@ -1389,14 +1389,14 @@
 						<param name="on" value="String.IsEqual(Window.Property(src.pick),3)" />
 						<param name="effect" value="slide" />
 						<param name="start" value="0,0" />
-						<param name="end" value="300,0" />
+						<param name="end" value="150,0" />
 						<param name="time" value="0" />
 						<param name="back" value="0" />
 						<param name="delay" value="0" />
 						<param name="center" value="auto" />
 					</include>
 					<control type="image">
-						<left>360</left>
+						<left>510</left>
 						<top>0</top>
 						<width>40</width>
 						<height>400</height>
@@ -1427,14 +1427,14 @@
 					<control type="image">
 						<left>39</left>
 						<top>0</top>
-						<width>322</width>
+						<width>472</width>
 						<height>400</height>
 						<texture colordiffuse="FF282B33">lumen/white.png</texture>
 						<include content="L_SrcMove" condition="!Skin.HasSetting(lumen_lite)">
 							<param name="on" value="String.IsEqual(Window.Property(src.pick),3)" />
 							<param name="effect" value="zoom" />
 							<param name="start" value="100,100" />
-							<param name="end" value="193.1677,100" />
+							<param name="end" value="131.7797,100" />
 							<param name="time" value="220" />
 							<param name="back" value="220" />
 							<param name="delay" value="0" />
@@ -1444,7 +1444,7 @@
 							<param name="on" value="String.IsEqual(Window.Property(src.pick),3)" />
 							<param name="effect" value="zoom" />
 							<param name="start" value="100,100" />
-							<param name="end" value="193.1677,100" />
+							<param name="end" value="131.7797,100" />
 							<param name="time" value="0" />
 							<param name="back" value="0" />
 							<param name="delay" value="0" />
@@ -1463,7 +1463,7 @@
 							<param name="on" value="String.IsEqual(Window.Property(src.pick),3)" />
 							<param name="effect" value="slide" />
 							<param name="start" value="0,0" />
-							<param name="end" value="300,0" />
+							<param name="end" value="150,0" />
 							<param name="time" value="220" />
 							<param name="back" value="220" />
 							<param name="delay" value="0" />
@@ -1473,14 +1473,14 @@
 							<param name="on" value="String.IsEqual(Window.Property(src.pick),3)" />
 							<param name="effect" value="slide" />
 							<param name="start" value="0,0" />
-							<param name="end" value="300,0" />
+							<param name="end" value="150,0" />
 							<param name="time" value="0" />
 							<param name="back" value="0" />
 							<param name="delay" value="0" />
 							<param name="center" value="auto" />
 						</include>
 						<control type="image">
-							<left>360</left>
+							<left>510</left>
 							<top>0</top>
 							<width>40</width>
 							<height>400</height>
@@ -1491,7 +1491,7 @@
 				<control type="label">
 					<left>32</left>
 					<top>26</top>
-					<width>340</width>
+					<width>490</width>
 					<height>32</height>
 					<align>left</align>
 					<aligny>center</aligny>
@@ -1515,7 +1515,7 @@
 				<control type="label">
 					<left>32</left>
 					<top>176</top>
-					<width>352</width>
+					<width>502</width>
 					<height>38</height>
 					<align>left</align>
 					<aligny>center</aligny>
@@ -1527,7 +1527,7 @@
 				<control type="label">
 					<left>32</left>
 					<top>214</top>
-					<width>352</width>
+					<width>502</width>
 					<height>34</height>
 					<align>left</align>
 					<aligny>center</aligny>
@@ -1539,7 +1539,7 @@
 				<control type="label">
 					<left>32</left>
 					<top>276</top>
-					<width>340</width>
+					<width>490</width>
 					<height>38</height>
 					<align>left</align>
 					<aligny>center</aligny>
@@ -1559,7 +1559,7 @@
 				<control type="label">
 					<left>32</left>
 					<top>334</top>
-					<width>340</width>
+					<width>490</width>
 					<height>34</height>
 					<align>left</align>
 					<aligny>center</aligny>
@@ -1849,14 +1849,14 @@
 					<control type="group">
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.src.p3.more))</visible>
 						<control type="image">
-							<left>318</left>
+							<left>468</left>
 							<top>24</top>
 							<width>58</width>
 							<height>36</height>
 							<texture border="18" colordiffuse="26FFFFFF">lumen/pill52.png</texture>
 						</control>
 						<control type="label">
-							<left>318</left>
+							<left>468</left>
 							<top>24</top>
 							<width>58</width>
 							<height>36</height>
@@ -1874,7 +1874,7 @@
 					<animation effect="fade" start="100" end="100" time="0" reversible="false">Unfocus</animation>
 					<left>0</left>
 					<top>0</top>
-					<width>400</width>
+					<width>550</width>
 					<height>400</height>
 					<texturefocus />
 					<texturenofocus />
@@ -1890,7 +1890,7 @@
 				</control>
 			</control>
 			<control type="group">
-				<left>102</left>
+				<left>32</left>
 				<top>558</top>
 				<include content="L_SrcMove" condition="!Skin.HasSetting(lumen_lite)">
 					<param name="on" value="Control.HasFocus(3301) | Control.HasFocus(3302) | Control.HasFocus(3303)" />
@@ -1916,7 +1916,7 @@
 					<param name="on" value="String.IsEqual(Window.Property(src.pick),2) | String.IsEqual(Window.Property(src.pick),3)" />
 					<param name="effect" value="slide" />
 					<param name="start" value="0,0" />
-					<param name="end" value="420,0" />
+					<param name="end" value="570,0" />
 					<param name="time" value="220" />
 					<param name="back" value="220" />
 					<param name="delay" value="0" />
@@ -1926,7 +1926,7 @@
 					<param name="on" value="String.IsEqual(Window.Property(src.pick),2) | String.IsEqual(Window.Property(src.pick),3)" />
 					<param name="effect" value="slide" />
 					<param name="start" value="0,0" />
-					<param name="end" value="420,0" />
+					<param name="end" value="570,0" />
 					<param name="time" value="0" />
 					<param name="back" value="0" />
 					<param name="delay" value="0" />
@@ -1936,7 +1936,7 @@
 					<param name="on" value="String.IsEqual(Window.Property(src.pick),3)" />
 					<param name="effect" value="slide" />
 					<param name="start" value="0,0" />
-					<param name="end" value="420,0" />
+					<param name="end" value="570,0" />
 					<param name="time" value="220" />
 					<param name="back" value="220" />
 					<param name="delay" value="0" />
@@ -1946,7 +1946,7 @@
 					<param name="on" value="String.IsEqual(Window.Property(src.pick),3)" />
 					<param name="effect" value="slide" />
 					<param name="start" value="0,0" />
-					<param name="end" value="420,0" />
+					<param name="end" value="570,0" />
 					<param name="time" value="0" />
 					<param name="back" value="0" />
 					<param name="delay" value="0" />
@@ -1980,7 +1980,7 @@
 	<include name="L_SrcPicks4">
 		<control type="group">
 			<control type="group">
-				<left>110</left>
+				<left>40</left>
 				<top>566</top>
 				<width>700</width>
 				<height>400</height>
@@ -1991,14 +1991,14 @@
 				<control type="image">
 					<left>39</left>
 					<top>0</top>
-					<width>235</width>
+					<width>282</width>
 					<height>400</height>
 					<texture colordiffuse="FF16191F">lumen/white.png</texture>
 					<include content="L_SrcMove" condition="!Skin.HasSetting(lumen_lite)">
 						<param name="on" value="String.IsEqual(Window.Property(src.pick),1)" />
 						<param name="effect" value="zoom" />
 						<param name="start" value="100,100" />
-						<param name="end" value="264.6809,100" />
+						<param name="end" value="220.5674,100" />
 						<param name="time" value="220" />
 						<param name="back" value="220" />
 						<param name="delay" value="0" />
@@ -2008,7 +2008,7 @@
 						<param name="on" value="String.IsEqual(Window.Property(src.pick),1)" />
 						<param name="effect" value="zoom" />
 						<param name="start" value="100,100" />
-						<param name="end" value="264.6809,100" />
+						<param name="end" value="220.5674,100" />
 						<param name="time" value="0" />
 						<param name="back" value="0" />
 						<param name="delay" value="0" />
@@ -2027,7 +2027,7 @@
 						<param name="on" value="String.IsEqual(Window.Property(src.pick),1)" />
 						<param name="effect" value="slide" />
 						<param name="start" value="0,0" />
-						<param name="end" value="387,0" />
+						<param name="end" value="340,0" />
 						<param name="time" value="220" />
 						<param name="back" value="220" />
 						<param name="delay" value="0" />
@@ -2037,14 +2037,14 @@
 						<param name="on" value="String.IsEqual(Window.Property(src.pick),1)" />
 						<param name="effect" value="slide" />
 						<param name="start" value="0,0" />
-						<param name="end" value="387,0" />
+						<param name="end" value="340,0" />
 						<param name="time" value="0" />
 						<param name="back" value="0" />
 						<param name="delay" value="0" />
 						<param name="center" value="auto" />
 					</include>
 					<control type="image">
-						<left>273</left>
+						<left>320</left>
 						<top>0</top>
 						<width>40</width>
 						<height>400</height>
@@ -2075,14 +2075,14 @@
 					<control type="image">
 						<left>39</left>
 						<top>0</top>
-						<width>235</width>
+						<width>282</width>
 						<height>400</height>
 						<texture colordiffuse="FF282B33">lumen/white.png</texture>
 						<include content="L_SrcMove" condition="!Skin.HasSetting(lumen_lite)">
 							<param name="on" value="String.IsEqual(Window.Property(src.pick),1)" />
 							<param name="effect" value="zoom" />
 							<param name="start" value="100,100" />
-							<param name="end" value="264.6809,100" />
+							<param name="end" value="220.5674,100" />
 							<param name="time" value="220" />
 							<param name="back" value="220" />
 							<param name="delay" value="0" />
@@ -2092,7 +2092,7 @@
 							<param name="on" value="String.IsEqual(Window.Property(src.pick),1)" />
 							<param name="effect" value="zoom" />
 							<param name="start" value="100,100" />
-							<param name="end" value="264.6809,100" />
+							<param name="end" value="220.5674,100" />
 							<param name="time" value="0" />
 							<param name="back" value="0" />
 							<param name="delay" value="0" />
@@ -2111,7 +2111,7 @@
 							<param name="on" value="String.IsEqual(Window.Property(src.pick),1)" />
 							<param name="effect" value="slide" />
 							<param name="start" value="0,0" />
-							<param name="end" value="387,0" />
+							<param name="end" value="340,0" />
 							<param name="time" value="220" />
 							<param name="back" value="220" />
 							<param name="delay" value="0" />
@@ -2121,14 +2121,14 @@
 							<param name="on" value="String.IsEqual(Window.Property(src.pick),1)" />
 							<param name="effect" value="slide" />
 							<param name="start" value="0,0" />
-							<param name="end" value="387,0" />
+							<param name="end" value="340,0" />
 							<param name="time" value="0" />
 							<param name="back" value="0" />
 							<param name="delay" value="0" />
 							<param name="center" value="auto" />
 						</include>
 						<control type="image">
-							<left>273</left>
+							<left>320</left>
 							<top>0</top>
 							<width>40</width>
 							<height>400</height>
@@ -2139,7 +2139,7 @@
 				<control type="label">
 					<left>32</left>
 					<top>26</top>
-					<width>253</width>
+					<width>300</width>
 					<height>32</height>
 					<align>left</align>
 					<aligny>center</aligny>
@@ -2163,7 +2163,7 @@
 				<control type="label">
 					<left>32</left>
 					<top>176</top>
-					<width>265</width>
+					<width>312</width>
 					<height>38</height>
 					<align>left</align>
 					<aligny>center</aligny>
@@ -2175,7 +2175,7 @@
 				<control type="label">
 					<left>32</left>
 					<top>214</top>
-					<width>265</width>
+					<width>312</width>
 					<height>34</height>
 					<align>left</align>
 					<aligny>center</aligny>
@@ -2187,7 +2187,7 @@
 				<control type="label">
 					<left>32</left>
 					<top>276</top>
-					<width>253</width>
+					<width>300</width>
 					<height>38</height>
 					<align>left</align>
 					<aligny>center</aligny>
@@ -2207,7 +2207,7 @@
 				<control type="label">
 					<left>32</left>
 					<top>334</top>
-					<width>253</width>
+					<width>300</width>
 					<height>34</height>
 					<align>left</align>
 					<aligny>center</aligny>
@@ -2497,14 +2497,14 @@
 					<control type="group">
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.src.p1.more))</visible>
 						<control type="image">
-							<left>231</left>
+							<left>278</left>
 							<top>24</top>
 							<width>58</width>
 							<height>36</height>
 							<texture border="18" colordiffuse="26FFFFFF">lumen/pill52.png</texture>
 						</control>
 						<control type="label">
-							<left>231</left>
+							<left>278</left>
 							<top>24</top>
 							<width>58</width>
 							<height>36</height>
@@ -2522,7 +2522,7 @@
 					<animation effect="fade" start="100" end="100" time="0" reversible="false">Unfocus</animation>
 					<left>0</left>
 					<top>0</top>
-					<width>313</width>
+					<width>360</width>
 					<height>400</height>
 					<texturefocus />
 					<texturenofocus />
@@ -2539,7 +2539,7 @@
 				</control>
 			</control>
 			<control type="group">
-				<left>443</left>
+				<left>420</left>
 				<top>566</top>
 				<width>700</width>
 				<height>400</height>
@@ -2550,7 +2550,7 @@
 					<param name="on" value="String.IsEqual(Window.Property(src.pick),1)" />
 					<param name="effect" value="slide" />
 					<param name="start" value="0,0" />
-					<param name="end" value="387,0" />
+					<param name="end" value="340,0" />
 					<param name="time" value="220" />
 					<param name="back" value="220" />
 					<param name="delay" value="0" />
@@ -2560,7 +2560,7 @@
 					<param name="on" value="String.IsEqual(Window.Property(src.pick),1)" />
 					<param name="effect" value="slide" />
 					<param name="start" value="0,0" />
-					<param name="end" value="387,0" />
+					<param name="end" value="340,0" />
 					<param name="time" value="0" />
 					<param name="back" value="0" />
 					<param name="delay" value="0" />
@@ -2570,14 +2570,14 @@
 				<control type="image">
 					<left>39</left>
 					<top>0</top>
-					<width>235</width>
+					<width>282</width>
 					<height>400</height>
 					<texture colordiffuse="FF16191F">lumen/white.png</texture>
 					<include content="L_SrcMove" condition="!Skin.HasSetting(lumen_lite)">
 						<param name="on" value="String.IsEqual(Window.Property(src.pick),2)" />
 						<param name="effect" value="zoom" />
 						<param name="start" value="100,100" />
-						<param name="end" value="264.6809,100" />
+						<param name="end" value="220.5674,100" />
 						<param name="time" value="220" />
 						<param name="back" value="220" />
 						<param name="delay" value="0" />
@@ -2587,7 +2587,7 @@
 						<param name="on" value="String.IsEqual(Window.Property(src.pick),2)" />
 						<param name="effect" value="zoom" />
 						<param name="start" value="100,100" />
-						<param name="end" value="264.6809,100" />
+						<param name="end" value="220.5674,100" />
 						<param name="time" value="0" />
 						<param name="back" value="0" />
 						<param name="delay" value="0" />
@@ -2606,7 +2606,7 @@
 						<param name="on" value="String.IsEqual(Window.Property(src.pick),2)" />
 						<param name="effect" value="slide" />
 						<param name="start" value="0,0" />
-						<param name="end" value="387,0" />
+						<param name="end" value="340,0" />
 						<param name="time" value="220" />
 						<param name="back" value="220" />
 						<param name="delay" value="0" />
@@ -2616,14 +2616,14 @@
 						<param name="on" value="String.IsEqual(Window.Property(src.pick),2)" />
 						<param name="effect" value="slide" />
 						<param name="start" value="0,0" />
-						<param name="end" value="387,0" />
+						<param name="end" value="340,0" />
 						<param name="time" value="0" />
 						<param name="back" value="0" />
 						<param name="delay" value="0" />
 						<param name="center" value="auto" />
 					</include>
 					<control type="image">
-						<left>273</left>
+						<left>320</left>
 						<top>0</top>
 						<width>40</width>
 						<height>400</height>
@@ -2654,14 +2654,14 @@
 					<control type="image">
 						<left>39</left>
 						<top>0</top>
-						<width>235</width>
+						<width>282</width>
 						<height>400</height>
 						<texture colordiffuse="FF282B33">lumen/white.png</texture>
 						<include content="L_SrcMove" condition="!Skin.HasSetting(lumen_lite)">
 							<param name="on" value="String.IsEqual(Window.Property(src.pick),2)" />
 							<param name="effect" value="zoom" />
 							<param name="start" value="100,100" />
-							<param name="end" value="264.6809,100" />
+							<param name="end" value="220.5674,100" />
 							<param name="time" value="220" />
 							<param name="back" value="220" />
 							<param name="delay" value="0" />
@@ -2671,7 +2671,7 @@
 							<param name="on" value="String.IsEqual(Window.Property(src.pick),2)" />
 							<param name="effect" value="zoom" />
 							<param name="start" value="100,100" />
-							<param name="end" value="264.6809,100" />
+							<param name="end" value="220.5674,100" />
 							<param name="time" value="0" />
 							<param name="back" value="0" />
 							<param name="delay" value="0" />
@@ -2690,7 +2690,7 @@
 							<param name="on" value="String.IsEqual(Window.Property(src.pick),2)" />
 							<param name="effect" value="slide" />
 							<param name="start" value="0,0" />
-							<param name="end" value="387,0" />
+							<param name="end" value="340,0" />
 							<param name="time" value="220" />
 							<param name="back" value="220" />
 							<param name="delay" value="0" />
@@ -2700,14 +2700,14 @@
 							<param name="on" value="String.IsEqual(Window.Property(src.pick),2)" />
 							<param name="effect" value="slide" />
 							<param name="start" value="0,0" />
-							<param name="end" value="387,0" />
+							<param name="end" value="340,0" />
 							<param name="time" value="0" />
 							<param name="back" value="0" />
 							<param name="delay" value="0" />
 							<param name="center" value="auto" />
 						</include>
 						<control type="image">
-							<left>273</left>
+							<left>320</left>
 							<top>0</top>
 							<width>40</width>
 							<height>400</height>
@@ -2718,7 +2718,7 @@
 				<control type="label">
 					<left>32</left>
 					<top>26</top>
-					<width>253</width>
+					<width>300</width>
 					<height>32</height>
 					<align>left</align>
 					<aligny>center</aligny>
@@ -2742,7 +2742,7 @@
 				<control type="label">
 					<left>32</left>
 					<top>176</top>
-					<width>265</width>
+					<width>312</width>
 					<height>38</height>
 					<align>left</align>
 					<aligny>center</aligny>
@@ -2754,7 +2754,7 @@
 				<control type="label">
 					<left>32</left>
 					<top>214</top>
-					<width>265</width>
+					<width>312</width>
 					<height>34</height>
 					<align>left</align>
 					<aligny>center</aligny>
@@ -2766,7 +2766,7 @@
 				<control type="label">
 					<left>32</left>
 					<top>276</top>
-					<width>253</width>
+					<width>300</width>
 					<height>38</height>
 					<align>left</align>
 					<aligny>center</aligny>
@@ -2786,7 +2786,7 @@
 				<control type="label">
 					<left>32</left>
 					<top>334</top>
-					<width>253</width>
+					<width>300</width>
 					<height>34</height>
 					<align>left</align>
 					<aligny>center</aligny>
@@ -3076,14 +3076,14 @@
 					<control type="group">
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.src.p2.more))</visible>
 						<control type="image">
-							<left>231</left>
+							<left>278</left>
 							<top>24</top>
 							<width>58</width>
 							<height>36</height>
 							<texture border="18" colordiffuse="26FFFFFF">lumen/pill52.png</texture>
 						</control>
 						<control type="label">
-							<left>231</left>
+							<left>278</left>
 							<top>24</top>
 							<width>58</width>
 							<height>36</height>
@@ -3101,7 +3101,7 @@
 					<animation effect="fade" start="100" end="100" time="0" reversible="false">Unfocus</animation>
 					<left>0</left>
 					<top>0</top>
-					<width>313</width>
+					<width>360</width>
 					<height>400</height>
 					<texturefocus />
 					<texturenofocus />
@@ -3118,7 +3118,7 @@
 				</control>
 			</control>
 			<control type="group">
-				<left>776</left>
+				<left>800</left>
 				<top>566</top>
 				<width>700</width>
 				<height>400</height>
@@ -3129,7 +3129,7 @@
 					<param name="on" value="String.IsEqual(Window.Property(src.pick),1) | String.IsEqual(Window.Property(src.pick),2)" />
 					<param name="effect" value="slide" />
 					<param name="start" value="0,0" />
-					<param name="end" value="387,0" />
+					<param name="end" value="340,0" />
 					<param name="time" value="220" />
 					<param name="back" value="220" />
 					<param name="delay" value="0" />
@@ -3139,7 +3139,7 @@
 					<param name="on" value="String.IsEqual(Window.Property(src.pick),1) | String.IsEqual(Window.Property(src.pick),2)" />
 					<param name="effect" value="slide" />
 					<param name="start" value="0,0" />
-					<param name="end" value="387,0" />
+					<param name="end" value="340,0" />
 					<param name="time" value="0" />
 					<param name="back" value="0" />
 					<param name="delay" value="0" />
@@ -3149,14 +3149,14 @@
 				<control type="image">
 					<left>39</left>
 					<top>0</top>
-					<width>235</width>
+					<width>282</width>
 					<height>400</height>
 					<texture colordiffuse="FF16191F">lumen/white.png</texture>
 					<include content="L_SrcMove" condition="!Skin.HasSetting(lumen_lite)">
 						<param name="on" value="String.IsEqual(Window.Property(src.pick),3)" />
 						<param name="effect" value="zoom" />
 						<param name="start" value="100,100" />
-						<param name="end" value="264.6809,100" />
+						<param name="end" value="220.5674,100" />
 						<param name="time" value="220" />
 						<param name="back" value="220" />
 						<param name="delay" value="0" />
@@ -3166,7 +3166,7 @@
 						<param name="on" value="String.IsEqual(Window.Property(src.pick),3)" />
 						<param name="effect" value="zoom" />
 						<param name="start" value="100,100" />
-						<param name="end" value="264.6809,100" />
+						<param name="end" value="220.5674,100" />
 						<param name="time" value="0" />
 						<param name="back" value="0" />
 						<param name="delay" value="0" />
@@ -3185,7 +3185,7 @@
 						<param name="on" value="String.IsEqual(Window.Property(src.pick),3)" />
 						<param name="effect" value="slide" />
 						<param name="start" value="0,0" />
-						<param name="end" value="387,0" />
+						<param name="end" value="340,0" />
 						<param name="time" value="220" />
 						<param name="back" value="220" />
 						<param name="delay" value="0" />
@@ -3195,14 +3195,14 @@
 						<param name="on" value="String.IsEqual(Window.Property(src.pick),3)" />
 						<param name="effect" value="slide" />
 						<param name="start" value="0,0" />
-						<param name="end" value="387,0" />
+						<param name="end" value="340,0" />
 						<param name="time" value="0" />
 						<param name="back" value="0" />
 						<param name="delay" value="0" />
 						<param name="center" value="auto" />
 					</include>
 					<control type="image">
-						<left>273</left>
+						<left>320</left>
 						<top>0</top>
 						<width>40</width>
 						<height>400</height>
@@ -3233,14 +3233,14 @@
 					<control type="image">
 						<left>39</left>
 						<top>0</top>
-						<width>235</width>
+						<width>282</width>
 						<height>400</height>
 						<texture colordiffuse="FF282B33">lumen/white.png</texture>
 						<include content="L_SrcMove" condition="!Skin.HasSetting(lumen_lite)">
 							<param name="on" value="String.IsEqual(Window.Property(src.pick),3)" />
 							<param name="effect" value="zoom" />
 							<param name="start" value="100,100" />
-							<param name="end" value="264.6809,100" />
+							<param name="end" value="220.5674,100" />
 							<param name="time" value="220" />
 							<param name="back" value="220" />
 							<param name="delay" value="0" />
@@ -3250,7 +3250,7 @@
 							<param name="on" value="String.IsEqual(Window.Property(src.pick),3)" />
 							<param name="effect" value="zoom" />
 							<param name="start" value="100,100" />
-							<param name="end" value="264.6809,100" />
+							<param name="end" value="220.5674,100" />
 							<param name="time" value="0" />
 							<param name="back" value="0" />
 							<param name="delay" value="0" />
@@ -3269,7 +3269,7 @@
 							<param name="on" value="String.IsEqual(Window.Property(src.pick),3)" />
 							<param name="effect" value="slide" />
 							<param name="start" value="0,0" />
-							<param name="end" value="387,0" />
+							<param name="end" value="340,0" />
 							<param name="time" value="220" />
 							<param name="back" value="220" />
 							<param name="delay" value="0" />
@@ -3279,14 +3279,14 @@
 							<param name="on" value="String.IsEqual(Window.Property(src.pick),3)" />
 							<param name="effect" value="slide" />
 							<param name="start" value="0,0" />
-							<param name="end" value="387,0" />
+							<param name="end" value="340,0" />
 							<param name="time" value="0" />
 							<param name="back" value="0" />
 							<param name="delay" value="0" />
 							<param name="center" value="auto" />
 						</include>
 						<control type="image">
-							<left>273</left>
+							<left>320</left>
 							<top>0</top>
 							<width>40</width>
 							<height>400</height>
@@ -3297,7 +3297,7 @@
 				<control type="label">
 					<left>32</left>
 					<top>26</top>
-					<width>253</width>
+					<width>300</width>
 					<height>32</height>
 					<align>left</align>
 					<aligny>center</aligny>
@@ -3321,7 +3321,7 @@
 				<control type="label">
 					<left>32</left>
 					<top>176</top>
-					<width>265</width>
+					<width>312</width>
 					<height>38</height>
 					<align>left</align>
 					<aligny>center</aligny>
@@ -3333,7 +3333,7 @@
 				<control type="label">
 					<left>32</left>
 					<top>214</top>
-					<width>265</width>
+					<width>312</width>
 					<height>34</height>
 					<align>left</align>
 					<aligny>center</aligny>
@@ -3345,7 +3345,7 @@
 				<control type="label">
 					<left>32</left>
 					<top>276</top>
-					<width>253</width>
+					<width>300</width>
 					<height>38</height>
 					<align>left</align>
 					<aligny>center</aligny>
@@ -3365,7 +3365,7 @@
 				<control type="label">
 					<left>32</left>
 					<top>334</top>
-					<width>253</width>
+					<width>300</width>
 					<height>34</height>
 					<align>left</align>
 					<aligny>center</aligny>
@@ -3655,14 +3655,14 @@
 					<control type="group">
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.src.p3.more))</visible>
 						<control type="image">
-							<left>231</left>
+							<left>278</left>
 							<top>24</top>
 							<width>58</width>
 							<height>36</height>
 							<texture border="18" colordiffuse="26FFFFFF">lumen/pill52.png</texture>
 						</control>
 						<control type="label">
-							<left>231</left>
+							<left>278</left>
 							<top>24</top>
 							<width>58</width>
 							<height>36</height>
@@ -3680,7 +3680,7 @@
 					<animation effect="fade" start="100" end="100" time="0" reversible="false">Unfocus</animation>
 					<left>0</left>
 					<top>0</top>
-					<width>313</width>
+					<width>360</width>
 					<height>400</height>
 					<texturefocus />
 					<texturenofocus />
@@ -3697,7 +3697,7 @@
 				</control>
 			</control>
 			<control type="group">
-				<left>1109</left>
+				<left>1180</left>
 				<top>566</top>
 				<width>700</width>
 				<height>400</height>
@@ -3708,7 +3708,7 @@
 					<param name="on" value="String.IsEqual(Window.Property(src.pick),1) | String.IsEqual(Window.Property(src.pick),2) | String.IsEqual(Window.Property(src.pick),3)" />
 					<param name="effect" value="slide" />
 					<param name="start" value="0,0" />
-					<param name="end" value="387,0" />
+					<param name="end" value="340,0" />
 					<param name="time" value="220" />
 					<param name="back" value="220" />
 					<param name="delay" value="0" />
@@ -3718,7 +3718,7 @@
 					<param name="on" value="String.IsEqual(Window.Property(src.pick),1) | String.IsEqual(Window.Property(src.pick),2) | String.IsEqual(Window.Property(src.pick),3)" />
 					<param name="effect" value="slide" />
 					<param name="start" value="0,0" />
-					<param name="end" value="387,0" />
+					<param name="end" value="340,0" />
 					<param name="time" value="0" />
 					<param name="back" value="0" />
 					<param name="delay" value="0" />
@@ -3728,14 +3728,14 @@
 				<control type="image">
 					<left>39</left>
 					<top>0</top>
-					<width>235</width>
+					<width>282</width>
 					<height>400</height>
 					<texture colordiffuse="FF16191F">lumen/white.png</texture>
 					<include content="L_SrcMove" condition="!Skin.HasSetting(lumen_lite)">
 						<param name="on" value="String.IsEqual(Window.Property(src.pick),4)" />
 						<param name="effect" value="zoom" />
 						<param name="start" value="100,100" />
-						<param name="end" value="264.6809,100" />
+						<param name="end" value="220.5674,100" />
 						<param name="time" value="220" />
 						<param name="back" value="220" />
 						<param name="delay" value="0" />
@@ -3745,7 +3745,7 @@
 						<param name="on" value="String.IsEqual(Window.Property(src.pick),4)" />
 						<param name="effect" value="zoom" />
 						<param name="start" value="100,100" />
-						<param name="end" value="264.6809,100" />
+						<param name="end" value="220.5674,100" />
 						<param name="time" value="0" />
 						<param name="back" value="0" />
 						<param name="delay" value="0" />
@@ -3764,7 +3764,7 @@
 						<param name="on" value="String.IsEqual(Window.Property(src.pick),4)" />
 						<param name="effect" value="slide" />
 						<param name="start" value="0,0" />
-						<param name="end" value="387,0" />
+						<param name="end" value="340,0" />
 						<param name="time" value="220" />
 						<param name="back" value="220" />
 						<param name="delay" value="0" />
@@ -3774,14 +3774,14 @@
 						<param name="on" value="String.IsEqual(Window.Property(src.pick),4)" />
 						<param name="effect" value="slide" />
 						<param name="start" value="0,0" />
-						<param name="end" value="387,0" />
+						<param name="end" value="340,0" />
 						<param name="time" value="0" />
 						<param name="back" value="0" />
 						<param name="delay" value="0" />
 						<param name="center" value="auto" />
 					</include>
 					<control type="image">
-						<left>273</left>
+						<left>320</left>
 						<top>0</top>
 						<width>40</width>
 						<height>400</height>
@@ -3812,14 +3812,14 @@
 					<control type="image">
 						<left>39</left>
 						<top>0</top>
-						<width>235</width>
+						<width>282</width>
 						<height>400</height>
 						<texture colordiffuse="FF282B33">lumen/white.png</texture>
 						<include content="L_SrcMove" condition="!Skin.HasSetting(lumen_lite)">
 							<param name="on" value="String.IsEqual(Window.Property(src.pick),4)" />
 							<param name="effect" value="zoom" />
 							<param name="start" value="100,100" />
-							<param name="end" value="264.6809,100" />
+							<param name="end" value="220.5674,100" />
 							<param name="time" value="220" />
 							<param name="back" value="220" />
 							<param name="delay" value="0" />
@@ -3829,7 +3829,7 @@
 							<param name="on" value="String.IsEqual(Window.Property(src.pick),4)" />
 							<param name="effect" value="zoom" />
 							<param name="start" value="100,100" />
-							<param name="end" value="264.6809,100" />
+							<param name="end" value="220.5674,100" />
 							<param name="time" value="0" />
 							<param name="back" value="0" />
 							<param name="delay" value="0" />
@@ -3848,7 +3848,7 @@
 							<param name="on" value="String.IsEqual(Window.Property(src.pick),4)" />
 							<param name="effect" value="slide" />
 							<param name="start" value="0,0" />
-							<param name="end" value="387,0" />
+							<param name="end" value="340,0" />
 							<param name="time" value="220" />
 							<param name="back" value="220" />
 							<param name="delay" value="0" />
@@ -3858,14 +3858,14 @@
 							<param name="on" value="String.IsEqual(Window.Property(src.pick),4)" />
 							<param name="effect" value="slide" />
 							<param name="start" value="0,0" />
-							<param name="end" value="387,0" />
+							<param name="end" value="340,0" />
 							<param name="time" value="0" />
 							<param name="back" value="0" />
 							<param name="delay" value="0" />
 							<param name="center" value="auto" />
 						</include>
 						<control type="image">
-							<left>273</left>
+							<left>320</left>
 							<top>0</top>
 							<width>40</width>
 							<height>400</height>
@@ -3876,7 +3876,7 @@
 				<control type="label">
 					<left>32</left>
 					<top>26</top>
-					<width>253</width>
+					<width>300</width>
 					<height>32</height>
 					<align>left</align>
 					<aligny>center</aligny>
@@ -3900,7 +3900,7 @@
 				<control type="label">
 					<left>32</left>
 					<top>176</top>
-					<width>265</width>
+					<width>312</width>
 					<height>38</height>
 					<align>left</align>
 					<aligny>center</aligny>
@@ -3912,7 +3912,7 @@
 				<control type="label">
 					<left>32</left>
 					<top>214</top>
-					<width>265</width>
+					<width>312</width>
 					<height>34</height>
 					<align>left</align>
 					<aligny>center</aligny>
@@ -3924,7 +3924,7 @@
 				<control type="label">
 					<left>32</left>
 					<top>276</top>
-					<width>253</width>
+					<width>300</width>
 					<height>38</height>
 					<align>left</align>
 					<aligny>center</aligny>
@@ -3944,7 +3944,7 @@
 				<control type="label">
 					<left>32</left>
 					<top>334</top>
-					<width>253</width>
+					<width>300</width>
 					<height>34</height>
 					<align>left</align>
 					<aligny>center</aligny>
@@ -4234,14 +4234,14 @@
 					<control type="group">
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.src.p4.more))</visible>
 						<control type="image">
-							<left>231</left>
+							<left>278</left>
 							<top>24</top>
 							<width>58</width>
 							<height>36</height>
 							<texture border="18" colordiffuse="26FFFFFF">lumen/pill52.png</texture>
 						</control>
 						<control type="label">
-							<left>231</left>
+							<left>278</left>
 							<top>24</top>
 							<width>58</width>
 							<height>36</height>
@@ -4259,7 +4259,7 @@
 					<animation effect="fade" start="100" end="100" time="0" reversible="false">Unfocus</animation>
 					<left>0</left>
 					<top>0</top>
-					<width>313</width>
+					<width>360</width>
 					<height>400</height>
 					<texturefocus />
 					<texturenofocus />
@@ -4275,7 +4275,7 @@
 				</control>
 			</control>
 			<control type="group">
-				<left>102</left>
+				<left>32</left>
 				<top>558</top>
 				<include content="L_SrcMove" condition="!Skin.HasSetting(lumen_lite)">
 					<param name="on" value="Control.HasFocus(3311) | Control.HasFocus(3312) | Control.HasFocus(3313) | Control.HasFocus(3314)" />
@@ -4301,7 +4301,7 @@
 					<param name="on" value="String.IsEqual(Window.Property(src.pick),2) | String.IsEqual(Window.Property(src.pick),3) | String.IsEqual(Window.Property(src.pick),4)" />
 					<param name="effect" value="slide" />
 					<param name="start" value="0,0" />
-					<param name="end" value="333,0" />
+					<param name="end" value="380,0" />
 					<param name="time" value="220" />
 					<param name="back" value="220" />
 					<param name="delay" value="0" />
@@ -4311,7 +4311,7 @@
 					<param name="on" value="String.IsEqual(Window.Property(src.pick),2) | String.IsEqual(Window.Property(src.pick),3) | String.IsEqual(Window.Property(src.pick),4)" />
 					<param name="effect" value="slide" />
 					<param name="start" value="0,0" />
-					<param name="end" value="333,0" />
+					<param name="end" value="380,0" />
 					<param name="time" value="0" />
 					<param name="back" value="0" />
 					<param name="delay" value="0" />
@@ -4321,7 +4321,7 @@
 					<param name="on" value="String.IsEqual(Window.Property(src.pick),3) | String.IsEqual(Window.Property(src.pick),4)" />
 					<param name="effect" value="slide" />
 					<param name="start" value="0,0" />
-					<param name="end" value="333,0" />
+					<param name="end" value="380,0" />
 					<param name="time" value="220" />
 					<param name="back" value="220" />
 					<param name="delay" value="0" />
@@ -4331,7 +4331,7 @@
 					<param name="on" value="String.IsEqual(Window.Property(src.pick),3) | String.IsEqual(Window.Property(src.pick),4)" />
 					<param name="effect" value="slide" />
 					<param name="start" value="0,0" />
-					<param name="end" value="333,0" />
+					<param name="end" value="380,0" />
 					<param name="time" value="0" />
 					<param name="back" value="0" />
 					<param name="delay" value="0" />
@@ -4341,7 +4341,7 @@
 					<param name="on" value="String.IsEqual(Window.Property(src.pick),4)" />
 					<param name="effect" value="slide" />
 					<param name="start" value="0,0" />
-					<param name="end" value="333,0" />
+					<param name="end" value="380,0" />
 					<param name="time" value="220" />
 					<param name="back" value="220" />
 					<param name="delay" value="0" />
@@ -4351,7 +4351,7 @@
 					<param name="on" value="String.IsEqual(Window.Property(src.pick),4)" />
 					<param name="effect" value="slide" />
 					<param name="start" value="0,0" />
-					<param name="end" value="333,0" />
+					<param name="end" value="380,0" />
 					<param name="time" value="0" />
 					<param name="back" value="0" />
 					<param name="delay" value="0" />
@@ -4396,7 +4396,7 @@
 					<texturefocus border="26" colordiffuse="14FFFFFF">lumen/pill52.png</texturefocus>
 				</include>
 				<!-- /light -->
-				<left>110</left>
+				<left>40</left>
 				<top>998</top>
 				<width>auto</width>
 				<height>52</height>
@@ -4422,7 +4422,7 @@
 			<!-- its light -->
 			<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 				<control type="button">
-					<left>110</left>
+					<left>40</left>
 					<top>998</top>
 					<enable>false</enable>
 					<width>auto</width>

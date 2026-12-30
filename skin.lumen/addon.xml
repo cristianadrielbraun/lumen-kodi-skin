@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.76.0" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.76.1" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 		<import addon="plugin.video.lumen" version="0.58.0"/>
@@ -32,7 +32,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.76.0: You can now choose the picks that come before the source list: Settings &gt; Playback &gt; Source list &gt; Choose picks. Switch each one on or off, put them in the order you like, and see beside them what an episode could show. The speed of the one about your connection is chosen there too. Two are new, and off until you switch them on: Best sound, and the best picture with audio in your language.</news>
+		<news>0.76.1: The source list and its picks now use the whole width of the screen, as the other pages do. They used to leave more room empty at the sides, most of all at the left. Rows, columns and cards are wider, and in the List look the name of the release at the right is no longer cut off where it says that it is the same as last episode's.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>

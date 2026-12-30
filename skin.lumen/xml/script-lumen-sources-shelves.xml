@@ -460,7 +460,7 @@
 									<effect type="fade" start="25" end="25" time="0" />
 								</animation>
 								<control type="label">
-									<left>110</left>
+									<left>40</left>
 									<top>24</top>
 									<width>210</width>
 									<height>70</height>
@@ -472,7 +472,7 @@
 									<scroll>false</scroll>
 								</control>
 								<control type="label">
-									<left>112</left>
+									<left>42</left>
 									<top>92</top>
 									<width>210</width>
 									<height>34</height>
@@ -489,9 +489,9 @@
 									<animation effect="fade" start="100" end="100" time="0" reversible="false">Focus</animation>
 									<animation effect="fade" start="100" end="100" time="0" reversible="false">Unfocus</animation>
 									<animation effect="slide" start="-322,0" end="-322,0" time="0" reversible="false" condition="Integer.IsLess(Container(3110).NumItems,3)">Conditional</animation>
-									<left>310</left>
+									<left>240</left>
 									<top>0</top>
-									<width>1610</width>
+									<width>1680</width>
 									<height>290</height>
 									<orientation>horizontal</orientation>
 									<scrolltime tween="cubic" easing="out">260</scrolltime>
@@ -870,7 +870,7 @@
 									<effect type="fade" start="55" end="55" time="0" />
 								</animation>
 								<control type="label">
-									<left>110</left>
+									<left>40</left>
 									<top>24</top>
 									<width>210</width>
 									<height>70</height>
@@ -882,7 +882,7 @@
 									<scroll>false</scroll>
 								</control>
 								<control type="label">
-									<left>112</left>
+									<left>42</left>
 									<top>92</top>
 									<width>210</width>
 									<height>34</height>
@@ -899,9 +899,9 @@
 									<animation effect="fade" start="100" end="100" time="0" reversible="false">Focus</animation>
 									<animation effect="fade" start="100" end="100" time="0" reversible="false">Unfocus</animation>
 									<animation effect="slide" start="-322,0" end="-322,0" time="0" reversible="false" condition="Integer.IsLess(Container(3120).NumItems,3)">Conditional</animation>
-									<left>310</left>
+									<left>240</left>
 									<top>0</top>
-									<width>1610</width>
+									<width>1680</width>
 									<height>290</height>
 									<orientation>horizontal</orientation>
 									<scrolltime tween="cubic" easing="out">260</scrolltime>
@@ -1278,7 +1278,7 @@
 									<effect type="fade" start="55" end="55" time="0" />
 								</animation>
 								<control type="label">
-									<left>110</left>
+									<left>40</left>
 									<top>24</top>
 									<width>210</width>
 									<height>70</height>
@@ -1290,7 +1290,7 @@
 									<scroll>false</scroll>
 								</control>
 								<control type="label">
-									<left>112</left>
+									<left>42</left>
 									<top>92</top>
 									<width>210</width>
 									<height>34</height>
@@ -1307,9 +1307,9 @@
 									<animation effect="fade" start="100" end="100" time="0" reversible="false">Focus</animation>
 									<animation effect="fade" start="100" end="100" time="0" reversible="false">Unfocus</animation>
 									<animation effect="slide" start="-322,0" end="-322,0" time="0" reversible="false" condition="Integer.IsLess(Container(3130).NumItems,3)">Conditional</animation>
-									<left>310</left>
+									<left>240</left>
 									<top>0</top>
-									<width>1610</width>
+									<width>1680</width>
 									<height>290</height>
 									<orientation>horizontal</orientation>
 									<scrolltime tween="cubic" easing="out">260</scrolltime>
@@ -1669,7 +1669,7 @@
 									<effect type="fade" start="55" end="55" time="0" />
 								</animation>
 								<control type="label">
-									<left>110</left>
+									<left>40</left>
 									<top>24</top>
 									<width>210</width>
 									<height>70</height>
@@ -1681,7 +1681,7 @@
 									<scroll>false</scroll>
 								</control>
 								<control type="label">
-									<left>112</left>
+									<left>42</left>
 									<top>92</top>
 									<width>210</width>
 									<height>34</height>
@@ -1698,9 +1698,9 @@
 									<animation effect="fade" start="100" end="100" time="0" reversible="false">Focus</animation>
 									<animation effect="fade" start="100" end="100" time="0" reversible="false">Unfocus</animation>
 									<animation effect="slide" start="-322,0" end="-322,0" time="0" reversible="false" condition="Integer.IsLess(Container(3140).NumItems,3)">Conditional</animation>
-									<left>310</left>
+									<left>240</left>
 									<top>0</top>
-									<width>1610</width>
+									<width>1680</width>
 									<height>290</height>
 									<orientation>horizontal</orientation>
 									<scrolltime tween="cubic" easing="out">260</scrolltime>
@@ -2038,7 +2038,7 @@
 						</control>
 					</control>
 					<control type="group">
-						<left>322</left>
+						<left>252</left>
 						<top>221</top>
 						<include content="L_GlideStep" condition="!Skin.HasSetting(lumen_lite)">
 							<param name="at" value="Control.HasFocus(3120) | Control.HasFocus(3130) | Control.HasFocus(3140)" />
@@ -2114,9 +2114,9 @@
 					<param name="whole" value="340" />
 				</include>
 				<control type="grouplist">
-					<left>110</left>
+					<left>40</left>
 					<top>46</top>
-					<width>1400</width>
+					<width>1520</width>
 					<height>70</height>
 					<orientation>horizontal</orientation>
 					<itemgap>18</itemgap>
@@ -2167,7 +2167,7 @@
 					</control>
 				</control>
 				<control type="label">
-					<left>110</left>
+					<left>40</left>
 					<top>124</top>
 					<width>1070</width>
 					<height>40</height>
@@ -2179,7 +2179,7 @@
 					<scroll>false</scroll>
 				</control>
 				<control type="label">
-					<left>1510</left>
+					<left>1580</left>
 					<top>66</top>
 					<width>300</width>
 					<height>40</height>
@@ -2202,7 +2202,7 @@
 						<param name="whole" value="380" />
 					</include>
 					<control type="grouplist" id="3000">
-						<left>1210</left>
+						<left>1280</left>
 						<top>122</top>
 						<width>600</width>
 						<height>52</height>
@@ -2241,7 +2241,7 @@
 					<!-- its light -->
 					<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 						<control type="grouplist">
-							<left>1210</left>
+							<left>1280</left>
 							<top>122</top>
 							<width>600</width>
 							<height>52</height>
@@ -2274,7 +2274,7 @@
 							</control>
 						</control>
 						<control type="grouplist">
-							<left>1210</left>
+							<left>1280</left>
 							<top>122</top>
 							<width>600</width>
 							<height>52</height>
@@ -2305,7 +2305,7 @@
 							</control>
 						</control>
 						<control type="grouplist">
-							<left>1210</left>
+							<left>1280</left>
 							<top>122</top>
 							<width>600</width>
 							<height>52</height>
@@ -2338,7 +2338,7 @@
 							</control>
 						</control>
 						<control type="grouplist">
-							<left>1210</left>
+							<left>1280</left>
 							<top>122</top>
 							<width>600</width>
 							<height>52</height>
@@ -2372,7 +2372,7 @@
 					<!-- /light -->
 				</control>
 				<control type="label">
-					<left>110</left>
+					<left>40</left>
 					<top>294</top>
 					<width>1070</width>
 					<height>100</height>

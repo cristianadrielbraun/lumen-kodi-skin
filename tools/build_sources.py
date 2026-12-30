@@ -40,6 +40,8 @@ for _id, _text in re.findall(r'msgctxt "#(\d+)"\nmsgid "([^"]*)"', open(os.path.
 LOOKS = {'list': '', 'unfold': '-unfold', 'shelves': '-shelves', 'one': '-one'}
 NOT_LITE = '!' + LITE
 WHITE, INK, LIT = 'FFFFFFFF', 'FF141418', 'lumen_focus'
+LEFT, RIGHT, BAR = 40, 1880, 1890  # the page's sides, and its scroll bar's, as every other page's
+WHOLE = RIGHT - LEFT
 OUT = ' tween="cubic" easing="out"'
 PICKS = 'String.IsEqual(Window.Property(src.stage),picks)'
 LEAVES = '$EXP[L_Curtain] + $EXP[L_CurtainOpens]'
@@ -100,11 +102,11 @@ def header(wide):
 	word = lambda font, colour, text, when: '<control type="label"><width>auto</width><height>70</height><aligny>center</aligny><font>%s</font><textcolor>%s</textcolor><label>%s</label>%s</control>' % (font, colour, text, vis(when))
 	show, se = '!String.IsEmpty(%s)' % (WIN % 'show'), '!String.IsEmpty(%s)' % (WIN % 'se')
 	return group(comes(0),
-		'<control type="grouplist">%s<orientation>horizontal</orientation><itemgap>18</itemgap><usecontrolcoords>false</usecontrolcoords>' % box(110, 46, 1400, 70),
+		'<control type="grouplist">%s<orientation>horizontal</orientation><itemgap>18</itemgap><usecontrolcoords>false</usecontrolcoords>' % box(LEFT, 46, WHOLE - 320, 70),
 		word('L_Search', '8CFFFFFF', said('show'), show), word('L_Header', '4DFFFFFF', '·', show), word('L_PageTitle', WHITE, said('title'), None),
 		word('L_Header', '4DFFFFFF', '·', se), word('L_Header', '8CFFFFFF', said('se'), se), '</control>',
-		label(110, 124, wide, 40, 'L_Meta', '%s$INFO[%s,   ·   [COLOR E6FFFFFF],[/COLOR]]' % (said('meta'), WIN % 'mode'), '99FFFFFF'),
-		label(1510, 66, 300, 40, 'L_Clock', '$INFO[System.Time]', 'BFFFFFFF', align='right'))
+		label(LEFT, 124, wide, 40, 'L_Meta', '%s$INFO[%s,   ·   [COLOR E6FFFFFF],[/COLOR]]' % (said('meta'), WIN % 'mode'), '99FFFFFF'),
+		label(RIGHT - 300, 66, 300, 40, 'L_Clock', '$INFO[System.Time]', 'BFFFFFFF', align='right'))
 
 
 def chip(id, inset, font, cached=None, when=None):
@@ -156,7 +158,9 @@ def opening():
 C = dict(text=WHITE, dim='80FFFFFF', soft='99FFFFFF', lane=WHITE, chiptext='FF141416', ring='47FFFFFF')  # the selected row's too: it has the ring, and is a little lighter
 
 # the ring around a row: {its picture: x, y, w, h around the first one, and from one row to the next}. The one of Unfold also has what makes the open row lighter
-RINGS = {'row': (103, 283, 1084, 114, 110), 'line': (108, 288, 1704, 268, 80), 'slim': (1248, 254, 564, 96, 96)}
+LIST, PANEL = 1170, 640  # List: its rows' width and the panel's, with the scroll bar between them
+SLIM = 590  # One at a time's list
+RINGS = {'row': (LEFT - 7, 283, LIST + 14, 114, 110), 'line': (LEFT - 2, 288, WHOLE + 4, 268, 80), 'slim': (RIGHT - SLIM - 2, 254, SLIM + 4, 96, 96)}
 
 
 class Rows:
@@ -187,7 +191,7 @@ def pills(x, y, c, extra=''):
 	return (group(use('L_SrcRowPills', lane=c['lane'], chiptext=c['chiptext'], ring=c['ring']), x=x - 150, y=y - 56) + label(x, y, 420, 34, 'L_Small', '$INFO[ListItem.Property(un)]', c['dim']) + extra)
 
 
-NOTHING = label(110, 294, 1070, 100, 'L_Plot', '$LOCALIZE[31838]', '99FFFFFF', EMPTY, aligny='top')
+NOTHING = label(LEFT, 294, 1070, 100, 'L_Plot', '$LOCALIZE[31838]', '99FFFFFF', EMPTY, aligny='top')
 UP = E('onup', 3000)
 
 
@@ -202,23 +206,23 @@ def list_cells():
 	p = lambda what: '$INFO[ListItem.Property(%s)]' % what
 	return (words(14, 18, 112, 36, 'L_SrcQ', p('tile_q'), c['text'], 'center', when=P % 'tile_sub') + words(14, 14, 112, 72, 'L_SrcQ', p('tile_q'), c['text'], 'center', when='!' + P % 'tile_sub') +
 		words(16, 54, 108, 22, 'L_SrcTag', p('tile_sub'), c['dim'], 'center') +
-		words(150, 16, 690, 38, 'L_SrcL1', '$INFO[ListItem.Label]$INFO[ListItem.Label2,   [COLOR %s],[/COLOR]]' % c['soft'], c['text']) +
-		words(150, 56, 640, 28, 'L_SrcL2', p('l2'), c['dim'], when='!%s + !%s + !%s' % tuple(P % k for k in ('ps', 'pa', 'nochk'))) +
+		words(150, 16, LIST - 380, 38, 'L_SrcL1', '$INFO[ListItem.Label]$INFO[ListItem.Label2,   [COLOR %s],[/COLOR]]' % c['soft'], c['text']) +
+		words(150, 56, LIST - 506, 28, 'L_SrcL2', p('l2'), c['dim'], when='!%s + !%s + !%s' % tuple(P % k for k in ('ps', 'pa', 'nochk'))) +
 		# looking inside failed: where the pills would be, the subtitle icon and why
-		group(image(0, 4, 26, 26, 'lumen/src_subs.png', c['dim']), words(36, 0, 604, 34, 'L_SrcL2', p('nochk'), c['dim']), x=150, y=56, when=P % 'nochk') +
-		words(834, 16, 150, 38, 'L_SrcL1', p('size'), c['text'], 'right') + words(804, 56, 180, 28, 'L_SrcL2', p('prov'), c['dim'], 'right') +
-		use('L_SrcRowPills', lane=c['lane'], chiptext=c['chiptext'], ring=c['ring']) + image(1000, 33, 34, 34, 'lumen/src_cached.png', c['text'], P % 'cached'))
+		group(image(0, 4, 26, 26, 'lumen/src_subs.png', c['dim']), words(36, 0, LIST - 542, 34, 'L_SrcL2', p('nochk'), c['dim']), x=150, y=56, when=P % 'nochk') +
+		words(LIST - 236, 16, 150, 38, 'L_SrcL1', p('size'), c['text'], 'right') + words(LIST - 346, 56, 260, 28, 'L_SrcL2', p('prov'), c['dim'], 'right') +
+		use('L_SrcRowPills', lane=c['lane'], chiptext=c['chiptext'], ring=c['ring']) + image(LIST - 70, 33, 34, 34, 'lumen/src_cached.png', c['text'], P % 'cached'))
 
 
 def list_look():
 	rows = Rows()
-	card = image(0, 0, 1070, 100, 'lumen/card_src.png', border='128,0,22,0')
+	card = image(0, 0, LIST, 100, 'lumen/card_src.png', border='128,0,22,0')
 	listed = group(comes(40),
-		label(116, 252, 1060, 32, 'L_Small', '$INFO[%s]' % of(3100, 'section'), '73FFFFFF'),  # the section of the focused row
-		use('L_ScrollBar', id=60, of=3100, left=1191, top=294, height=760),  # more sources than fit: a bar between the list and the panel
-		rows.list(110, 290, 1070, 790, UP, E('ondown', 'noop'), E('onright', 3201), E('onleft', 'noop'),
-			'<itemlayout height="110" width="1070">%s%s</itemlayout><focusedlayout height="110" width="1070">%s</focusedlayout>' % (card, list_cells(), card + lighter(1070, 100) + list_cells())), rows.ring('row'), NOTHING)
-	return chips(110, 182, 1070, E('ondown', 3100), 3201) + listed + group(comes(80), group(panel(), x=1210, y=128, when='!' + EMPTY))
+		label(LEFT + 6, 252, LIST - 10, 32, 'L_Small', '$INFO[%s]' % of(3100, 'section'), '73FFFFFF'),  # the section of the focused row
+		use('L_ScrollBar', id=60, of=3100, left=LEFT + LIST + 11, top=294, height=760),  # more sources than fit: a bar between the list and the panel
+		rows.list(LEFT, 290, LIST, 790, UP, E('ondown', 'noop'), E('onright', 3201), E('onleft', 'noop'),
+			'<itemlayout height="110" width="%d">%s%s</itemlayout><focusedlayout height="110" width="%d">%s</focusedlayout>' % (LIST, card, list_cells(), LIST, card + lighter(LIST, 100) + list_cells())), rows.ring('row'), NOTHING)
+	return chips(LEFT, 182, LIST, E('ondown', 3100), 3201) + listed + group(comes(80), group(panel(), x=RIGHT - PANEL, y=128, when='!' + EMPTY))
 
 
 def panel():
@@ -248,14 +252,15 @@ def panel():
 
 
 ROW, OPEN = 80, 272  # a line, and the open one
+QUALITY, PICTURE, KIND, SOUND, INSIDE, SIZE = COLUMNS = (28, 140), (170, 320), (510, 330), (860, 340), (1220, 420), (WHOLE - 190, 162)  # x, width
 
 
 def unfold_cells(open=False):
 	c, soft, p = C, 'B3FFFFFF', lambda what: '$INFO[ListItem.Property(%s)]' % what
 	detail = '<include condition="%s">L_SrcUnfoldText</include>' % NOT_LITE
-	return (label(28, 20, 140, 40, 'L_Header', p('tile_q'), c['text']) + label(170, 20, 290, 40, 'L_SrcL1', p('hdr'), c['text']) + label(170, 20, 290, 40, 'L_Card', p('plain'), c['dim']) +
-		label(470, 20, 300, 40, 'L_Card', p('kind'), soft) + label(780, 20, 320, 40, 'L_Card', p('sound'), soft) + label(1510, 20, 162, 40, 'L_SrcL1', p('size'), c['text'], align='right') +
-		pills(1110, 23, c) + (group(detail, label(170, 80, 1474, 28, 'L_Small', p('fname'), c['dim']), label(170, 110, 1474, 36, 'L_Meta', p('line'), c['text'])) if open else ''))
+	return (label(QUALITY[0], 20, QUALITY[1], 40, 'L_Header', p('tile_q'), c['text']) + label(PICTURE[0], 20, PICTURE[1], 40, 'L_SrcL1', p('hdr'), c['text']) + label(PICTURE[0], 20, PICTURE[1], 40, 'L_Card', p('plain'), c['dim']) +
+		label(KIND[0], 20, KIND[1], 40, 'L_Card', p('kind'), soft) + label(SOUND[0], 20, SOUND[1], 40, 'L_Card', p('sound'), soft) + label(SIZE[0], 20, SIZE[1], 40, 'L_SrcL1', p('size'), c['text'], align='right') +
+		pills(INSIDE[0], 23, c) + (group(detail, label(170, 80, WHOLE - 226, 28, 'L_Small', p('fname'), c['dim']), label(170, 110, WHOLE - 226, 36, 'L_Meta', p('line'), c['text'])) if open else ''))
 
 
 def unfold_look():
@@ -263,8 +268,8 @@ def unfold_look():
 	buttons are real ones over the list, in the open row's place; Play is lit while the list itself has the focus, as OK plays."""
 	rows = Rows((3202, 3203))
 	dim = '<animation effect="fade" start="50" end="50" time="0" condition="ListItem.Property(off)">Conditional</animation>'
-	line = image(28, 79, 1644, 1, 'lumen/white.png', '17FFFFFF')
-	first = image(28, -1, 1644, 1, 'lumen/white.png', '40FFFFFF', P % 'starts')  # of its quality, or of those that aren't cached
+	line = image(28, 79, WHOLE - 56, 1, 'lumen/white.png', '17FFFFFF')
+	first = image(28, -1, WHOLE - 56, 1, 'lumen/white.png', '40FFFFFF', P % 'starts')  # of its quality, or of those that aren't cached
 	closed = group(dim, unfold_cells()) + line + first
 	opened = '<control type="group"><include condition="%s">L_SrcUnfolds</include>%s</control>' % (NOT_LITE, unfold_cells(True))
 	marks = lambda *names: ''.join(E('onup' if up else 'ondown', what) for up in (True, False) for what in ('SetFocus(3100)', 'Action(%s)' % ('Up' if up else 'Down')))
@@ -280,15 +285,15 @@ def unfold_look():
 		inside(3202, loc('Download'), vis(HAS_DOWNLOAD)) +
 		inside(3203, loc('More')) + '</control>')
 	parts = ['<animation effect="fade" start="0" end="100" delay="70" time="200" reversible="false" condition="%s + Integer.Is%s(Container(3100).CurrentItem)">Conditional</animation>' % (NOT_LITE, way) for way in ('Odd', 'Even')]
-	heads = ''.join(label(110 + x, 250, w, 32, 'L_Small', text, '73FFFFFF') for x, w, text in (
-		(28, 140, loc('Quality')), (170, 290, loc('Picture')), (470, 300, loc('Source')), (780, 320, loc('Sound')), (1110, 380, said('inside')))) + label(1610, 250, 172, 32, 'L_Small', loc('Size'), '73FFFFFF', align='right')
-	return (chips(110, 176, 1300, E('ondown', 3100), font='L_Card') + group(comes(80), label(1410, 186, 400, 32, 'L_Small', '$INFO[%s]' % of(3100, 'section'), '99FFFFFF', align='right'), group(heads, when='!' + EMPTY),
+	heads = ''.join(label(LEFT + x, 250, w, 32, 'L_Small', text, '73FFFFFF') for (x, w), text in zip(COLUMNS, (loc('Quality'), loc('Picture'), loc('Source'), loc('Sound'), said('inside')))) + label(
+		LEFT + SIZE[0], 250, SIZE[1], 32, 'L_Small', loc('Size'), '73FFFFFF', align='right')
+	return (chips(LEFT, 176, 1400, E('ondown', 3100), font='L_Card') + group(comes(80), label(RIGHT - 400, 186, 400, 32, 'L_Small', '$INFO[%s]' % of(3100, 'section'), '99FFFFFF', align='right'), group(heads, when='!' + EMPTY),
 		rows.ring('line'),
-		rows.list(110, 290, 1700, 790, UP, E('ondown', 'noop'), E('onleft', 'noop'), E('onright', 3202, condition='Control.IsVisible(3202)'), E('onright', 3203),
-			'<itemlayout height="%d" width="1700">%s</itemlayout><focusedlayout height="%d" width="1700" condition="%s">%s</focusedlayout><focusedlayout height="%d" width="1700" condition="!%s">%s</focusedlayout>' % (
-				ROW, closed, OPEN, escape(rows.has), opened, ROW, escape(rows.has), closed)),
-		use('L_ScrollBar', id=60, of=3100, left=1826, top=294, height=760),
-		group(use('L_RowSteps', of=3100, at='Position', by='0,%d' % ROW, first='false', step='L_SnapStep'), group(*parts, line_of), x=110, y=290,
+		rows.list(LEFT, 290, WHOLE, 790, UP, E('ondown', 'noop'), E('onleft', 'noop'), E('onright', 3202, condition='Control.IsVisible(3202)'), E('onright', 3203),
+			'<itemlayout height="%d" width="%d">%s</itemlayout><focusedlayout height="%d" width="%d" condition="%s">%s</focusedlayout><focusedlayout height="%d" width="%d" condition="!%s">%s</focusedlayout>' % (
+				ROW, WHOLE, closed, OPEN, WHOLE, escape(rows.has), opened, ROW, WHOLE, escape(rows.has), closed)),
+		use('L_ScrollBar', id=60, of=3100, left=BAR, top=294, height=760),
+		group(use('L_RowSteps', of=3100, at='Position', by='0,%d' % ROW, first='false', step='L_SnapStep'), group(*parts, line_of), x=LEFT, y=290,
 			when='%s + !%s + !Container(3100).ListItem.Property(full)' % (rows.has, EMPTY)), NOTHING))
 
 
@@ -296,6 +301,7 @@ def unfold_look():
 
 
 CARD, WIDE, TALL, GAP = 300, 690, 256, 22
+CARDS = LEFT + 200  # where a shelf's cards begin, after its quality
 PITCH, PEEK, HEAD_TALL = 300, 105, 200  # from shelf to shelf, how much of the last one is seen over the one with the focus, and the page's head over them
 
 
@@ -412,7 +418,7 @@ def shelf_ring():
 	steps = ((others, '0,%d' % PEEK, ROWED), (at('Integer.IsGreater(Container(%d).Position,0)'), '%d,0' % (CARD + GAP), 180), (at('Integer.IsGreater(Container(%d).Position,1)'), '%d,0' % (CARD + GAP), 180),
 		(at(FEW), '-%d,0' % (CARD + GAP), 180))
 	return group(*(use(step, when, at=on, by=by, time=time) for on, by, time in steps for step, when in (('L_GlideStep', NOT_LITE), ('L_SnapStep', LITE))),
-		image(0, 0, 706, 272, 'lumen/ring_landscape_src.png', border=40, when=' | '.join(has(id) for id in SHELVES)), x=322, y=HEAD_TALL + 15 + 6)
+		image(0, 0, 706, 272, 'lumen/ring_landscape_src.png', border=40, when=' | '.join(has(id) for id in SHELVES)), x=CARDS + 12, y=HEAD_TALL + 15 + 6)
 
 
 FEW = 'Integer.IsLess(Container(%d).NumItems,3)'  # Kodi begins such a list at its second place
@@ -431,10 +437,10 @@ def shelves_look():
 		# one that has gone past the top, after some 30 ms, isn't drawn; it is there again before the focus can come back to it
 		past = ('<visible allowhiddenfocus="true">%s + ![%s]</visible>' % (escape(there(n)), at(*SHELVES[n + 2:])) + '<animation effect="fade" start="100" end="100" time="%d" condition="%s">Hidden</animation>' % (90, NOT_LITE)) if n < 2 else vis(there(n))
 		out.append('<control type="group">%s' % past + group((shelf_dims(at(*SHELVES[n + 1:]), 25) if n < 3 else '') + (shelf_dims(at(*SHELVES[:n]), 55) if n else ''),
-			label(110, 24, 210, 70, 'L_OSDTitle', said('sh%d.q' % (n + 1))), label(112, 92, 210, 34, 'L_Card', said('sh%d.n' % (n + 1)), '8CFFFFFF'),
+			label(LEFT, 24, 210, 70, 'L_OSDTitle', said('sh%d.q' % (n + 1))), label(LEFT + 2, 92, 210, 34, 'L_Card', said('sh%d.n' % (n + 1)), '8CFFFFFF'),
 			'<control type="fixedlist" id="%d"><focusposition>1</focusposition><movement>1</movement>%s%s%s<orientation>horizontal</orientation><scrolltime tween="cubic" easing="out">%d</scrolltime>%s%s<onleft>noop</onleft><onright>noop</onright>' % (
 				id, ''.join('<animation effect="fade" start="100" end="100" time="0" reversible="false">%s</animation>' % k for k in ('Focus', 'Unfocus')),
-				'<animation effect="slide" start="-%d,0" end="-%d,0" time="0" reversible="false" condition="%s">Conditional</animation>' % (CARD + GAP, CARD + GAP, FEW % id), box(310, 0, 1610, 290), ROWED, up, down) +
+				'<animation effect="slide" start="-%d,0" end="-%d,0" time="0" reversible="false" condition="%s">Conditional</animation>' % (CARD + GAP, CARD + GAP, FEW % id), box(CARDS, 0, 1920 - CARDS, 290), ROWED, up, down) +
 			'<itemlayout width="%d" height="290">%s</itemlayout><focusedlayout width="%d" height="290">%s</focusedlayout></control>' % (CARD + GAP, cards(closed), CARD + GAP, cards(opened)),
 			y=15 + n * PITCH) + '</control>')
 	others = at(*SHELVES[1:])
@@ -445,7 +451,7 @@ def shelves_look():
 		'<control type="grouplist">%s<orientation>vertical</orientation><control type="group"><height>%d</height>%s</control></control>' % (box(0, 0, 1920, HEAD_TALL), HEAD_TALL, use('L_DimBackdrop', art=said('fanart'))),
 		when='!' + PICKS)
 	return (shelf_clocks() + group(comes(80), group(*(shelf_goes(at(*SHELVES[n:]), PEEK - PITCH if n == 1 else -PITCH) for n in (1, 2, 3)), *out, y=HEAD_TALL), shelf_ring()), head,
-		chips(1210, 122, 600, E('ondown', SHELVES[0]), only_cached=True, align='right') + NOTHING)
+		chips(RIGHT - 600, 122, 600, E('ondown', SHELVES[0]), only_cached=True, align='right') + NOTHING)
 
 
 # --- One at a time ---------------------------------------------------------------------------------------------------------
@@ -455,9 +461,9 @@ def one_cells():
 	c = C
 	p = lambda what: '$INFO[ListItem.Property(%s)]' % what
 	busy = '<animation effect="fade" start="100" end="25" time="600" pulse="true" condition="ListItem.Property(marks_busy)">Conditional</animation>'
-	return (label(24, 14, 100, 36, 'L_SrcQ', p('tile_q'), c['text']) + label(126, 14, 300, 36, 'L_SrcL1', p('main'), c['text']) + label(126, 48, 330, 30, 'L_SrcL2', p('kind'), c['soft']) +
-		label(396, 14, 140, 36, 'L_SrcL1', p('size'), c['text'], align='right') +
-		group(busy, '<control type="image">%s<aspectratio align="right">keep</aspectratio><texture colordiffuse="%s">$INFO[ListItem.Property(marks),lumen/pills/m_,.png]</texture></control>' % (box(456, 48, 80, 34), c['lane']), when=P % 'marks'))
+	return (label(24, 14, 100, 36, 'L_SrcQ', p('tile_q'), c['text']) + label(126, 14, SLIM - 260, 36, 'L_SrcL1', p('main'), c['text']) + label(126, 48, SLIM - 230, 30, 'L_SrcL2', p('kind'), c['soft']) +
+		label(SLIM - 164, 14, 140, 36, 'L_SrcL1', p('size'), c['text'], align='right') +
+		group(busy, '<control type="image">%s<aspectratio align="right">keep</aspectratio><texture colordiffuse="%s">$INFO[ListItem.Property(marks),lumen/pills/m_,.png]</texture></control>' % (box(SLIM - 104, 48, 80, 34), c['lane']), when=P % 'marks'))
 
 
 def one_look():
@@ -468,20 +474,20 @@ def one_look():
 	fact = lambda x, w, name, what: label(x, 414, w, 30, 'L_Small', name, '8CFFFFFF') + label(x, 444, w, 42, 'L_Header', p(what))
 	big = group(turn, label(-8, 0, 1080, 240, 'L_SrcBig', p('tile_q')), label(0, 254, 1080, 72, 'L_OSDTitle', p('hero')), label(0, 336, 1080, 40, 'L_Clock', p('what'), 'BFFFFFFF'),
 		group(fact(0, 170, loc('Size'), 'size'), fact(190, 320, loc('Sound'), 'sound'), fact(530, 250, loc('Needs'), 'need'), fact(800, 280, p('on'), 'status'), when='!' + of(3100, 'full')),
-		'<include>L_SrcBigPills</include>', label(0, 536, 1000, 34, 'L_Meta', p('un'), '99FFFFFF'), label(0, 588, 1080, 32, 'L_Small', p('fname'), '80FFFFFF'), x=110, y=210, when='!' + EMPTY)
-	pane = group(chips(1250, 176, 570, E('ondown', 3100), inset=14, gap=8, font='L_Small', cached='Cached'),
-		group(comes(80), rows.list(1250, 256, 560, 824, UP, E('ondown', 'noop'), E('onleft', 3201), E('onright', 'noop'),
-				'<itemlayout height="96" width="560">%s</itemlayout><focusedlayout height="96" width="560">%s</focusedlayout>' % (group(dim, one_cells()), lighter(560, 92) + one_cells())),
+		'<include>L_SrcBigPills</include>', label(0, 536, 1000, 34, 'L_Meta', p('un'), '99FFFFFF'), label(0, 588, 1080, 32, 'L_Small', p('fname'), '80FFFFFF'), x=LEFT, y=210, when='!' + EMPTY)
+	pane = group(chips(RIGHT - SLIM, 176, SLIM + 10, E('ondown', 3100), inset=14, gap=8, font='L_Small', cached='Cached'),
+		group(comes(80), rows.list(RIGHT - SLIM, 256, SLIM, 824, UP, E('ondown', 'noop'), E('onleft', 3201), E('onright', 'noop'),
+				'<itemlayout height="96" width="%d">%s</itemlayout><focusedlayout height="96" width="%d">%s</focusedlayout>' % (SLIM, group(dim, one_cells()), SLIM, lighter(SLIM, 92) + one_cells())),
 			rows.ring('slim'),
-			use('L_ScrollBar', id=60, of=3100, left=1826, top=260, height=790), group(label(0, 0, 560, 60, 'L_Meta', '$LOCALIZE[31838]', '99FFFFFF', EMPTY), x=1250, y=262)))
-	return group(comes(40), big, group(buttons(110, 914, 1080, UP, E('onright', 3100), E('onleft', 'noop'), E('ondown', 'noop')), when='!' + EMPTY)) + pane
+			use('L_ScrollBar', id=60, of=3100, left=BAR, top=260, height=790), group(label(0, 0, 560, 60, 'L_Meta', '$LOCALIZE[31838]', '99FFFFFF', EMPTY), x=RIGHT - SLIM, y=262)))
+	return group(comes(40), big, group(buttons(LEFT, 914, 1080, UP, E('onright', 3100), E('onleft', 'noop'), E('ondown', 'noop')), when='!' + EMPTY)) + pane
 
 
 # --- The picks -------------------------------------------------------------------------------------------------------------
 
 
 PICK, PICK_GAP, PICK_TALL = 700, 20, 400
-PICK_SETS = {3: (3301, 3, 400), 4: (3311, 4, 313)}  # {name: the first one's id, how many, how wide one is}
+PICK_SETS = {n: (first, n, (WHOLE - PICK - (n - 1) * PICK_GAP) // (n - 1)) for n, first in ((3, 3301), (4, 3311))}  # {name: the first one's id, how many, how wide one is}
 LOADED = 'Window(Home).Property(lumen.src.picks)'  # which of them the window reads as it loads: 3, 4, or none, without picks. It is half of the window
 
 
@@ -490,7 +496,7 @@ def picks():
 	their shape while it grows: the left end stays, the right one goes along, and what is between them is stretched."""
 	return group(*['<include condition="%s">L_SrcPicks%d</include>' % (escape('String.IsEqual(%s,%d)' % (LOADED, n)), n) for n in PICK_SETS],
 		'<control type="button" id="3390">%s<width>auto</width><height>52</height><font>L_Meta</font><textcolor>BFFFFFFF</textcolor><focusedcolor>FF141416</focusedcolor><textoffsetx>28</textoffsetx><aligny>center</aligny>%s%s%s%s%s<onleft>noop</onleft><onright>noop</onright><ondown>SendClick(3390)</ondown></control>' % (
-			'<left>110</left><top>998</top>', E('texturefocus', 'lumen/pill52.png', border=26, colordiffuse=LIT), E('texturenofocus', 'lumen/pill52.png', border=26, colordiffuse='14FFFFFF'), E('label', said('all')),
+			'<left>%d</left><top>998</top>' % LEFT, E('texturefocus', 'lumen/pill52.png', border=26, colordiffuse=LIT), E('texturenofocus', 'lumen/pill52.png', border=26, colordiffuse='14FFFFFF'), E('label', said('all')),
 			''.join(E('onup', base + n - 1, condition='String.IsEqual(%s,%d) + %sString.IsEqual(%s,4)' % (WIN % 'pick', n, no, WIN % 'picks')) for base, no in ((3301, '!'), (3311, '')) for n in range(1, 5 if base == 3311 else 4)), ''))
 
 
@@ -525,7 +531,7 @@ def picks_of(base, most, w):
 		there = '!String.IsEmpty(%s)' % (WIN % ('p%d.title' % (n + 1)))
 		right = E('onright', id + 1, condition=there) + E('onright', 'noop', condition='![%s]' % there) if n < most else E('onright', 'noop')
 		still = ''.join('<animation effect="fade" start="100" end="100" time="0" reversible="false">%s</animation>' % k for k in ('Focus', 'Unfocus'))
-		out.append('<control type="group">%s%s%s%s</control>' % (box(110 + (n - 1) * (w + PICK_GAP), 566, PICK, PICK_TALL), use('L_Tapped', id=id),
+		out.append('<control type="group">%s%s%s%s</control>' % (box(LEFT + (n - 1) * (w + PICK_GAP), 566, PICK, PICK_TALL), use('L_Tapped', id=id),
 			moves(' | '.join(is_open(k) for k in range(1, n)), 'slide', '0,0', '%d,0' % by) if n > 1 else '', ''.join((
 				vis('!String.IsEmpty(%s)' % (WIN % (q + 'title'))), plate('FF16191F'), group(moves(focus, 'fade', 0, 100), plate('FF282B33')), texts(), badge,
 				'<control type="button" id="%d">%s%s<texturefocus /><texturenofocus /><label />%s%s%s<onup>noop</onup><ondown>3390</ondown><onfocus>SetProperty(src.pick,%d)</onfocus></control>' % (
@@ -534,7 +540,7 @@ def picks_of(base, most, w):
 	ids = range(base, base + most)
 	past = ''.join(moves(' | '.join(is_open(k) for k in range(n, most + 1)), 'slide', '0,0', '%d,0' % (w + PICK_GAP)) for n in range(2, most + 1))
 	out.append(group(moves(' | '.join('Control.HasFocus(%d)' % id for id in ids), 'fade', 0, 100, 120), past,
-		'<control type="group">%s%s%s</control>' % (box(0, 0, PICK + 16, PICK_TALL + 16), ''.join(use('L_Tapped', id=id) for id in ids), image(0, 0, PICK + 16, PICK_TALL + 16, 'lumen/ring_landscape_pick.png', border=44)), x=102, y=558))
+		'<control type="group">%s%s%s</control>' % (box(0, 0, PICK + 16, PICK_TALL + 16), ''.join(use('L_Tapped', id=id) for id in ids), image(0, 0, PICK + 16, PICK_TALL + 16, 'lumen/ring_landscape_pick.png', border=44)), x=LEFT - 8, y=558))
 	return group(*out)
 
 
