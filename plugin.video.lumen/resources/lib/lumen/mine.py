@@ -13,10 +13,8 @@ and the rest from Home properties, publish():
   lumen.lib.tab            there is something in the tab: in Kodi's library, or downloads are on
   lumen.lib.all            how many movies and shows, when there are both
   lumen.lib.movies, .shows, .unwatched, .running, .done, .sets, .gaps    how many there are, as it is written; empty for none
-  lumen.lib.unknown        how many files Kodi couldn't identify, for the Manage button (identify.py, whose action is mine_manage)
+  lumen.lib.unknown        how many files Kodi couldn't identify, for Manage (identify.py, whose action is mine_manage)
   lumen.lib.at             the wall that is open under the tabs: all, movies, tv, sets, downloads or manage
-  lumen.lib.beside         the one that Manage was opened from: its tab and its buttons stay (the skin sets it)
-  lumen.lib.tiled          Manage was opened from its tile (overview.py), not from its button
   lumen.lib.rev            changes when the lists have to load again (v in their addresses, and each card's rev: a wall that has these stays)
   lumen.lib.only.<wall>    as mine_order's only; a wall's order is a skin setting, lumen_library_sort_<wall>
   lumen.lib.o.<wall>       another one for now, as it goes in its address: what the Overview's Recently added leads to

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.84.0" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.85.0" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
-		<import addon="plugin.video.lumen" version="0.64.0"/>
+		<import addon="plugin.video.lumen" version="0.65.0"/>
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false">
 		<res width="1920" height="1536" aspect="1920:1536" folder="xml" />
@@ -32,7 +32,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.84.0: The selected card on Home no longer stays small and dark in its ring after a song has ended or when you come back: it lights up again by itself. When a row such as Recently played appears above the one you are on, the page stays with your row, where the ring used to end up around nothing. And Play on an album, a playlist or a genre says Pause while that is what plays: it pauses and goes on, in place of starting over.</news>
+		<news>0.85.0: In the Library's two views with tabs, Manage is a tab of its own now: the last one, with only its folder, there with or without the overview. It has no second line of buttons, and an orange dot says that there are files to identify. And with Show overview off, the Library's sections show their titles again: since 0.74.0 they came up empty.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>

@@ -1758,7 +1758,7 @@ def around_wall(wall):
 		parts_ = library.library_wall() if tabbed else library.library_columns()
 		ids = lambda *wanted: [c for c in all_controls(parts_) if c.attrs.get('id') in wanted]
 		if tabbed:
-			return [up(*written(*library.tabs(), *[control('group', vis(when), one) for when, one in zip(('$EXP[L_LibraryButtons]', '!$EXP[L_LibraryButtons]'), ids(1404, 1415))]),
+			return [up(*written(*library.tabs(), control('group', vis('$EXP[L_LibraryButtons]'), *ids(1404))),
 			           *([] if lined else [title(*where, *wide, when, E('align', 'right')) for where, wide, when in library.TITLE_LINES])), *edge(off(110, '40,0'))]
 		order, side = ids(1404)[0], [control('label', *box(64, 150, 380, 48), E('font', 'L_Search'), E('textcolor', 'FFFFFFFF'), E('aligny', 'center'), E('label', library.LIBRARY))]
 		return [up(*(sectioned(c) for c in written(order)), *([label(472, library.CAPTION, 1100, 40, 'L_Header', 'E6FFFFFF', name, None, None, vis('String.IsEqual(%s,%s)' % (kept('section'), key))) for key, name, *_ in library.SECTIONS] if lined else

@@ -28,7 +28,7 @@ PROP = 'Window(Home).Property(lumen.over.%s)'
 is_ = lambda what, value: 'String.IsEqual(%s,%s)' % (PROP % what, value)
 HOLD, FLIES = '!String.IsEmpty(%s)' % (PROP % 'hold'), '!String.IsEmpty(%s)' % (PROP % 'trip')
 IN, BACK = is_('trip', 'in'), is_('trip', 'back')
-HERE = '!String.IsEmpty(Window(Home).Property(lumen.lib.in))'  # a section shows
+HERE = '!$EXP[L_LibraryOver]'  # a section shows: one was opened, or there is no Overview
 SOFT = '!String.IsEmpty(%s)' % (PROP % 'soft')
 GROWS, PLAIN = ('!String.IsEmpty(%s)' % (PROP % what) for what in ('grows', 'plain'))
 CARDS = '!String.IsEmpty(%s)' % (PROP % 'cards')
@@ -62,7 +62,7 @@ def between(rect, start, end, delay=0, *more):
 
 class Trip:
 	"""lib: build_library_tab. name: of the view. cells: (rect of the n-th title's picture, column, row); first: that of the first one while it has the focus;
-	manage: (x, y, width) of what Manage has; sign: where the drawing of the menu's first line is, None without a menu; page: what the tile's surface opens out to; ring: where the ring ends, and whether it fades there into a light; to(n): where the n-th tab's, or line's, name is."""
+	manage: (x, y, width) of what Manage has; sign: where the drawing of the menu's first line is, or Manage's if its tab were the first; page: what the tile's surface opens out to; ring: where the ring ends, and whether it fades there into a light; to(n): where the n-th tab's, or line's, name is."""
 
 	def __init__(self, lib, name, lists, cells, first, page, ring, fades, to, filter_, thumbs, light, manage, sign):
 		self.lib, self.name, self.lists, self.cells, self.first, self.page, self.ring, self.fades = lib, name, lists, cells, first, page, ring, fades
@@ -269,18 +269,16 @@ def names(trip):
 		if trip.filter:
 			for when, by in lib.FEWER:  # the tabs are in the middle: with fewer of them the first one is further to the right
 				for way, ends in ((IN, ((0, 0), (by, 0))), (BACK, ((by, 0), (0, 0)))):
-					stopped.append(plays(slide(*ends), condition='%s + ![%s | %s] + [%s]' % (way, is_('to', 'filter'), is_('to', 'manage'), when)))
+					stopped.append(plays(slide(*ends), condition='%s + !%s + [%s]' % (way, is_('to', 'filter'), when)))
 			far = (trip.filter[0] - end[0], trip.filter[1] - end[1])
 			for way, ends in ((IN, ((0, 0), far)), (BACK, (far, (0, 0)))):
 				stopped.append(plays(slide(*ends), condition='%s + %s' % (way, is_('to', 'filter'))))
-			far = (345 - end[0], trip.filter[1] - end[1])  # Manage's button, after the filter's
-			for way, ends in ((IN, ((0, 0), far)), (BACK, (far, (0, 0)))):
-				stopped.append(plays(slide(*ends), condition='%s + %s' % (way, is_('to', 'manage'))))
 		seen = '%s + %s' % (shown, when) if when else shown
-		if trip.filter and what == 'Big':  # a pill says no number: it stays where it is, and goes
+		if trip.filter:  # a button says no number, and Manage's tab no name: they stay where they are, and go
+			other = is_('to', 'filter') if what == 'Big' else '$EXP[L_OverToManage]'
 			stays = [plays(slide((from_(*place)[0] - end[0], from_(*place)[1] - end[1]), (from_(*place)[0] - end[0], from_(*place)[1] - end[1]), 0), condition='%s + $EXP[L_OverFrom%d]' % (FLIES, n)) for n, place in enumerate(every)]
-			alone = '%s + %s' % (seen, is_('to', 'filter'))
-			seen += ' + ![%s]' % is_('to', 'filter')
+			alone = '%s + %s' % (seen, other)
+			seen += ' + ![%s]' % other
 			return control('group', *whole(), control('group', *whole(), vis(alone), plays(fade(100, 0, .3 * T), condition=IN), plays(fade(0, 100, .3 * T, .6 * T), condition=BACK), *stays,
 			                                          label(end[0], end[1], w, high, font, colour, '$VAR[L_OverSays%s]' % what, None, align)), moving(seen, moves, stopped, end, w, high, font, colour, what, align))
 		return moving(seen, moves, stopped, end, w, high, font, colour, what, align)
@@ -335,18 +333,19 @@ def managed(trip):
 			moves += [plays(*between(cell, start, cell, lag, fade(0, 100, .3 * T, lag)), condition='%s + $EXP[L_OverFrom%d]' % (IN, n)),
 			          plays(*between(cell, cell, start, back, fade(100, 0, .3 * T, .55 * T + back)), condition='%s + $EXP[L_OverFrom%d]' % (BACK, n))]
 		out.append(control('group', *whole(), vis('%s + !String.IsEmpty(Window(Home).Property(lumen.manage.%d.do))' % (shown, k + 1)), *moves, image(*cell, '$INFO[Window(Home).Property(lumen.manage.%d.icon)]' % (k + 1))))
-	end = trip.sign or sign(some[0][1])  # it is gone before it would cross the name, which goes to its right
+	end = trip.sign  # in the menu it is gone before it would cross the name, which goes to its right
 	moves, stopped = [], []
 	for n, place in some:
 		start = sign(place)
-		to = trip.sign or start
-		moves += [plays(*between(end, start, to, 0, fade(100, 0, .3 * T, .1 * T if trip.sign else 0)), condition='%s + $EXP[L_OverFrom%d]' % (IN, n)),
-		          plays(*between(end, to, start, 0, fade(0, 100, .4 * T, (.15 if trip.sign else .5) * T)), condition='%s + $EXP[L_OverFrom%d]' % (BACK, n))]
-	if trip.sign:
-		_, _, step, stops = trip.to
-		for n in range(1, stops):
-			far = step[0] * n, step[1] * n
-			stopped += [plays(slide(*ends), condition='%s + %s' % (way, is_('to', n))) for way, ends in ((IN, ((0, 0), far)), (BACK, (far, (0, 0))))]
+		to = trip.sign
+		moves += [plays(*between(end, start, to, 0, fade(100, 0, .3 * T, (.55 if trip.filter else .1) * T)), condition='%s + $EXP[L_OverFrom%d]' % (IN, n)),
+		          plays(*between(end, to, start, 0, fade(0, 100, .4 * T, .15 * T)), condition='%s + $EXP[L_OverFrom%d]' % (BACK, n))]
+	_, _, step, stops = trip.to
+	for n in range(1, stops):
+		far = step[0] * n, step[1] * n
+		stopped += [plays(slide(*ends), condition='%s + %s' % (way, is_('to', n))) for way, ends in ((IN, ((0, 0), far)), (BACK, (far, (0, 0))))]
+	for when, by in lib.FEWER if trip.filter else ():
+		stopped += [plays(slide(*ends), condition='%s + [%s]' % (way, when)) for way, ends in ((IN, ((0, 0), (by, 0))), (BACK, ((by, 0), (0, 0))))]
 	out.append(control('group', *whole(), vis(shown), *stopped, control('group', *whole(), vis(shown), *moves, image(*end, 'lumen/lib_folder.png', '59FFFFFF'))))
 	for n, (tx, ty, tw, th) in some:
 		here = '%s + $EXP[L_OverFrom%d]' % (shown, n)
@@ -438,6 +437,7 @@ def shared():
 	        include('L_OverItself', held('%s + [%s | %s] + ![%s]' % (is_('left', '$PARAM[tile]'), HERE, HOLD, PLAIN), fade(100, 0, 0)),
 	                *(lambda gone: (held(gone, fade(100, 0, .3 * T)), held('![%s]' % gone, fade(0, 100, .45 * T, .3 * T))))('%s + [%s | %s] + %s' % (is_('left', '$PARAM[tile]'), HERE, is_('hold', 'in'), PLAIN)),
 	                held('%s + %s' % (is_('was', '$PARAM[tile]'), is_('hold', 'back')), fade(0, 100, .75 * T)), held('%s + %s + ![%s | %s]' % (is_('left', '$PARAM[tile]'), SOFT, HERE, HOLD), fade(0, 100, .55 * T, .2 * T))),
+	        include('L_OverButtonsHeld', held('%s + !$EXP[L_LibraryButtons]' % HOLD, fade(100, 0, 0))),  # not hidden: what goes with the section before it would else only go once they are there
 	        include('L_OverRingHeld', held(HOLD, fade(100, 0, 0))),
 	        # the bar with the tabs, the menu: from above, or from the left
 	        include('L_OverBar', anim('Visible', fade(0, 100, .5 * T, .35 * T), effect('slide', '$PARAM[by]', '0,0', at(.6), **late(.21 * T), **OUT)), anim('Hidden', fade(100, 0, .3 * T)), params={'by': '0,-20'}),

@@ -299,7 +299,7 @@ def looks(corner, w, h):
 	top = pill(686, 30, 634, G4, 84) + pill(770, 40, 64, G1) + ''.join(c(x, 72, 11, '#8A8A92') for x in (728, 802, 878)) + bar(954, 63, 100) + bar(1136, 63, 140) + bar(1670, 63, 108) + c(1848, 72, 15, '#8A8A92')
 	wall = lambda x, y, across, step, down=3: ''.join(poster(n * 11 + k, x + k * step, y + n * 372) for n in range(down) for k in range(across))
 	pills = lambda *some, y=144: ''.join(pill(x, y, w_, G2) + bar(x + 36, y + 23, w_ - 72) for x, w_ in some)
-	tabs_ = pill(710, 140, 500, G4, 72) + pill(714, 144, 246, L) + bar(768, 167, 138, f=BG) + bar(1016, 167, 138) + pills((44, 186), (238, 144), (390, 186), y=226)
+	tabs_ = pill(666, 140, 588, G4, 72) + pill(670, 144, 246, L) + bar(724, 167, 138, f=BG) + bar(972, 167, 138) + r(1190, 162, 32, 28, 7, '#8A8A92') + pills((44, 186), (238, 144), y=226)
 	menu = (bar(64, 163, 190, 22, '#D0D0D4') + pill(40, 236, 372, L, 80) + ''.join(r(70, y + 26, 28, 28, 7, f) + bar(120, y + 31, w_, f=f) + bar(340, y + 31, 40, f=f)
 		for y, w_, f in ((236, 130, BG), (324, 150, '#8A8A92'), (412, 176, '#8A8A92'), (500, 160, '#8A8A92'), (588, 140, '#8A8A92'))) + bar(472, 166, 130, 20, '#D0D0D4') + pills((1462, 242), (1720, 144)))
 	def lines(x, y, w_, year, what, many=11):
