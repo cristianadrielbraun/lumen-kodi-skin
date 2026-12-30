@@ -7095,72 +7095,75 @@
 	</include>
 	<include name="L_TripBarPlain">
 		<control type="group">
-			<left>686</left>
-			<top>30</top>
 			<visible>!Skin.HasSetting(lumen_no_library) + !Skin.HasSetting(lumen_no_surprise)</visible>
+			<animation effect="fade" start="0" end="100" delay="280" time="1" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(9001)">Conditional</animation>
 			<control type="image">
-				<left>0</left>
-				<top>0</top>
+				<left>686</left>
+				<top>30</top>
 				<width>634</width>
 				<height>84</height>
 				<texture border="42" colordiffuse="FF2B2B30">lumen/bar_pill.png</texture>
 			</control>
 			<control type="image">
+				<left>686</left>
+				<top>30</top>
 				<width>634</width>
 				<height>84</height>
 				<texture background="true" diffuse="lumen/bar_mask.png">$INFO[Window(Home).Property(lumen.trip.bar)]</texture>
 			</control>
 			<control type="image">
-				<left>0</left>
-				<top>0</top>
+				<left>686</left>
+				<top>30</top>
 				<width>634</width>
 				<height>84</height>
 				<texture border="42" colordiffuse="2EFFFFFF">lumen/bar_edge.png</texture>
 			</control>
 		</control>
 		<control type="group">
-			<left>686</left>
-			<top>30</top>
 			<visible>[!Skin.HasSetting(lumen_no_library) + Skin.HasSetting(lumen_no_surprise)] | [Skin.HasSetting(lumen_no_library) + !Skin.HasSetting(lumen_no_surprise)]</visible>
+			<animation effect="fade" start="0" end="100" delay="280" time="1" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(9001)">Conditional</animation>
 			<control type="image">
-				<left>76</left>
-				<top>0</top>
+				<left>762</left>
+				<top>30</top>
 				<width>558</width>
 				<height>84</height>
 				<texture border="42" colordiffuse="FF2B2B30">lumen/bar_pill.png</texture>
 			</control>
 			<control type="image">
+				<left>686</left>
+				<top>30</top>
 				<width>634</width>
 				<height>84</height>
 				<texture background="true" diffuse="lumen/bar_mask1.png">$INFO[Window(Home).Property(lumen.trip.bar)]</texture>
 			</control>
 			<control type="image">
-				<left>76</left>
-				<top>0</top>
+				<left>762</left>
+				<top>30</top>
 				<width>558</width>
 				<height>84</height>
 				<texture border="42" colordiffuse="2EFFFFFF">lumen/bar_edge.png</texture>
 			</control>
 		</control>
 		<control type="group">
-			<left>686</left>
-			<top>30</top>
 			<visible>Skin.HasSetting(lumen_no_library) + Skin.HasSetting(lumen_no_surprise)</visible>
+			<animation effect="fade" start="0" end="100" delay="280" time="1" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(9001)">Conditional</animation>
 			<control type="image">
-				<left>152</left>
-				<top>0</top>
+				<left>838</left>
+				<top>30</top>
 				<width>482</width>
 				<height>84</height>
 				<texture border="42" colordiffuse="FF2B2B30">lumen/bar_pill.png</texture>
 			</control>
 			<control type="image">
+				<left>686</left>
+				<top>30</top>
 				<width>634</width>
 				<height>84</height>
 				<texture background="true" diffuse="lumen/bar_mask2.png">$INFO[Window(Home).Property(lumen.trip.bar)]</texture>
 			</control>
 			<control type="image">
-				<left>152</left>
-				<top>0</top>
+				<left>838</left>
+				<top>30</top>
 				<width>482</width>
 				<height>84</height>
 				<texture border="42" colordiffuse="2EFFFFFF">lumen/bar_edge.png</texture>
@@ -7302,72 +7305,75 @@
 	</include>
 	<include name="L_TripBarMusic">
 		<control type="group">
-			<left>566</left>
-			<top>30</top>
 			<visible>!Skin.HasSetting(lumen_no_library) + !Skin.HasSetting(lumen_no_surprise)</visible>
+			<animation effect="fade" start="0" end="100" delay="280" time="1" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(9001)">Conditional</animation>
 			<control type="image">
-				<left>0</left>
-				<top>0</top>
+				<left>566</left>
+				<top>30</top>
 				<width>786</width>
 				<height>84</height>
 				<texture border="42" colordiffuse="FF2B2B30">lumen/bar_pill.png</texture>
 			</control>
 			<control type="image">
+				<left>566</left>
+				<top>30</top>
 				<width>786</width>
 				<height>84</height>
 				<texture background="true" diffuse="lumen/bar_mask_music.png">$INFO[Window(Home).Property(lumen.trip.bar)]</texture>
 			</control>
 			<control type="image">
-				<left>0</left>
-				<top>0</top>
+				<left>566</left>
+				<top>30</top>
 				<width>786</width>
 				<height>84</height>
 				<texture border="42" colordiffuse="2EFFFFFF">lumen/bar_edge.png</texture>
 			</control>
 		</control>
 		<control type="group">
-			<left>566</left>
-			<top>30</top>
 			<visible>[!Skin.HasSetting(lumen_no_library) + Skin.HasSetting(lumen_no_surprise)] | [Skin.HasSetting(lumen_no_library) + !Skin.HasSetting(lumen_no_surprise)]</visible>
+			<animation effect="fade" start="0" end="100" delay="280" time="1" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(9001)">Conditional</animation>
 			<control type="image">
-				<left>76</left>
-				<top>0</top>
+				<left>642</left>
+				<top>30</top>
 				<width>710</width>
 				<height>84</height>
 				<texture border="42" colordiffuse="FF2B2B30">lumen/bar_pill.png</texture>
 			</control>
 			<control type="image">
+				<left>566</left>
+				<top>30</top>
 				<width>786</width>
 				<height>84</height>
 				<texture background="true" diffuse="lumen/bar_mask_music1.png">$INFO[Window(Home).Property(lumen.trip.bar)]</texture>
 			</control>
 			<control type="image">
-				<left>76</left>
-				<top>0</top>
+				<left>642</left>
+				<top>30</top>
 				<width>710</width>
 				<height>84</height>
 				<texture border="42" colordiffuse="2EFFFFFF">lumen/bar_edge.png</texture>
 			</control>
 		</control>
 		<control type="group">
-			<left>566</left>
-			<top>30</top>
 			<visible>Skin.HasSetting(lumen_no_library) + Skin.HasSetting(lumen_no_surprise)</visible>
+			<animation effect="fade" start="0" end="100" delay="280" time="1" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(9001)">Conditional</animation>
 			<control type="image">
-				<left>152</left>
-				<top>0</top>
+				<left>718</left>
+				<top>30</top>
 				<width>634</width>
 				<height>84</height>
 				<texture border="42" colordiffuse="FF2B2B30">lumen/bar_pill.png</texture>
 			</control>
 			<control type="image">
+				<left>566</left>
+				<top>30</top>
 				<width>786</width>
 				<height>84</height>
 				<texture background="true" diffuse="lumen/bar_mask_music2.png">$INFO[Window(Home).Property(lumen.trip.bar)]</texture>
 			</control>
 			<control type="image">
-				<left>152</left>
-				<top>0</top>
+				<left>718</left>
+				<top>30</top>
 				<width>634</width>
 				<height>84</height>
 				<texture border="42" colordiffuse="2EFFFFFF">lumen/bar_edge.png</texture>

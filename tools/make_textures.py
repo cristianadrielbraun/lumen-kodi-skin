@@ -25,7 +25,7 @@ OUT = os.path.join(os.path.dirname(__file__), '..', 'skin.lumen', 'media', 'lume
 SS = 8  # supersampling for smooth edges: shapes are drawn SS times larger, then box-filtered down (each pixel takes
 # its exact coverage; Lanczos left ringing along small curves)
 GLASS = (686, 30, 634, 84)  # x, y, w, h of the glass bar behind the tabs (keep in sync with build_home.py)
-GLASS_WIDE = (110, 30, 1210, 84)  # same bar, grown left to hold the open search field
+BAR_BESIDE = 60  # px of the bar beside its left end that are stretched as it opens for the search field (keep in sync with build_home.py)
 
 
 SHAPES = ('round', 'soft', 'square')
@@ -84,7 +84,7 @@ def rrect(d, box, radius=0, fill=None, outline=None, width=1):
 
 
 def save(img, name):
-	if name.startswith(('fill/', 'pill.', 'pill52', 'pill_')):  # zoomed as they are pressed, what is clear beside an edge is mixed into it: white, not black
+	if name.startswith(('fill/', 'pill.', 'pill52', 'pill_', 'bar_beside')):  # zoomed as they are pressed or as the search field opens, what is clear beside an edge is mixed into it: white, not black
 		clear = Image.new('RGBA', img.size, (255, 255, 255, 0))
 		clear.paste(img, mask=img.getchannel('A').point(lambda a: 255 if a else 0))
 		img = clear
@@ -1180,28 +1180,31 @@ def generate(shape):
 	save(rounded(360, 360, face_r(360), exact=True), 'mask_face.png')
 	card_ring('ring_face.png', 260, 260, face_r(240) and face_r(240) + 10, 4)
 	save(ring(240, 240, face_r(240), 2, exact=True), 'ring_face_new.png')
-	# Top bar pill. Normal: pill-sized blurred backdrop (mask) + thin edge. Search open: solid grey pill
-	# built from parts (9-slice body + left cap) so it can expand without squashing the round ends.
+	# Top bar pill: a blurred slice of the backdrop, drawn through masks, with a thin edge
 	gx, gy, gw, gh = GLASS
 	bar_r = around(32, (gh - 64) // 2)  # round its tabs (pill_l / pill_r: 64 px pills, 10 px in): gh / 2 in Round
-	save(rounded(gw, gh, bar_r, exact=True), 'bar_mask.png')
-	# the same bar with 1 or 2 hidden tabs (Downloads / Surprise): cut from the left by one tab (76 px) each, on the
-	# full-size canvas so the blurred slice drawn through it stays aligned with the backdrop behind
-	for k in (1, 2):
-		cut = Image.new('RGBA', (gw, gh), (0, 0, 0, 0))
-		cut.alpha_composite(rounded(gw - 76 * k, gh, bar_r, exact=True), (76 * k, 0))
-		save(cut, 'bar_mask%d.png' % k)
-	wide = 786  # the same with the Music tab in it (build_home.py WITH_MUSIC)
-	for k in range(3):
-		cut = Image.new('RGBA', (wide, gh), (0, 0, 0, 0))
-		cut.alpha_composite(rounded(wide - 76 * k, gh, bar_r, exact=True), (76 * k, 0))
-		save(cut, 'bar_mask_music%s.png' % (k or ''))
+	# with 0, 1 or 2 hidden tabs (Library / Surprise): cut from the left by one tab (76 px) each, on the full-size canvas so the blurred
+	# slice drawn through it stays aligned with the backdrop behind. And in parts, for while search is open (build_home.py top_bar_background): the round left end, which goes
+	# left as search opens, all the rest, and what is beside the end, which opens. The end and that go on for some px, below what is drawn after them
+	for name, wide in ('', gw), ('_music', 786):  # with the Music tab in it: build_home.py WITH_MUSIC
+		for k in range(3):
+			cut, end = 76 * k, 76 * k + gh // 2
+			whole = Image.new('RGBA', (wide, gh), (0, 0, 0, 0))
+			whole.alpha_composite(rounded(wide - cut, gh, bar_r, exact=True), (cut, 0))
+			save(whole, 'bar_mask%s%s.png' % (name, k or ''))
+			for part, x0, x1 in ('end', cut, end + 4), ('body', end, wide), ('beside', end - 1, end + BAR_BESIDE + 4):
+				piece = Image.new('RGBA', (wide, gh), (0, 0, 0, 0))
+				piece.paste((255,) * 4 if part == 'beside' else whole.crop((x0, 0, x1, gh)), (x0, 0, x1, gh))
+				save(piece, 'bar_%s%s%s.png' % (part, name, k or ''))
 	save(rounded(gh, gh, bar_r, exact=True), 'bar_pill.png')  # 9-slice, border = gh/2
 	save(rounded(gh, gh, bar_r, exact=True).crop((0, 0, gh // 2, gh)), 'bar_cap_l.png')
 	save(rounded(gh, gh, bar_r, exact=True).crop((gh // 2, 0, gh, gh)), 'bar_cap_r.png')
 	edge = Image.new('RGBA', (gh * SS, gh * SS), (0, 0, 0, 0))
 	rrect(ImageDraw.Draw(edge), (0, 0, gh * SS - 1, gh * SS - 1), bar_r * SS, outline=(255, 255, 255, 255), width=2 * SS)
-	save(edge.resize((gh, gh), Image.BOX), 'bar_edge.png')  # 9-slice, border = gh/2
+	edge = edge.resize((gh, gh), Image.BOX)
+	save(edge, 'bar_edge.png')  # 9-slice, border = gh/2
+	save(edge.crop((0, 0, gh // 2, gh)), 'bar_edge_l.png')
+	save(edge.crop((gh // 2, 0, gh, gh)), 'bar_edge_r.png')
 	# Search bar caps, so the expand animation never squashes the round ends.
 	pill = rounded(64, 64, 32)
 	save(pill.crop((0, 0, 32, 64)), 'pill_l.png')

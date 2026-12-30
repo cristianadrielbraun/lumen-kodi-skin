@@ -21,6 +21,7 @@ OUT = os.path.join(ROOT, 'skin.lumen', 'xml', 'Home.xml')
 ROWS_TOP = 530
 GLASS = (686, 30, 634, 84)  # x, y, w, h; keep in sync with make_textures.py and lumen/bar.py
 GLASS_WIDE = (110, 30, 1210, 84)  # grown left while search is focused
+BAR_BESIDE = 60  # px of the glass beside its left end that are stretched for each half of what opens; keep in sync with make_textures.py
 MOVIES, TV_SHOWS = '$LOCALIZE[31800]', '$LOCALIZE[31801]'  # skin strings (language/*/strings.po)
 # Tab pills as rendered (x, width) at L_Menu size; the sliding highlight is built from these.
 # Tabs: (button id, x, width, label, page, row group below). Widths fit the labels at L_Menu size.
@@ -763,39 +764,44 @@ def lite_snap(lines):
 
 
 def top_bar_background(bar=PLAIN):
-	"""Pill behind search + tabs: pre-blurred backdrop slice normally; solid grey that grows left with the
-	search field while search is focused (no blur is drawn during the animation)."""
+	"""Pill behind search + tabs: a slice of the backdrop, blurred beforehand (lumen/bar.py), with a thin edge. While search is focused its left end is further
+	left, and that is all that changes: from its round left end on the pill stays as it is, nothing of it fades. What opens between the two is the slice
+	again, from beside the end: one half begins there at the end that has moved, the other, mirrored, where the end was, so they go on in the same colours at
+	both places and in the middle. Each half is drawn together to nothing while search is closed. It is few px of the slice, stretched: more of them would
+	be a line in other colours as it is nearly closed. With search closed the pill is one piece: where parts lie over each other there
+	would be a line as it fades with the page. What lies over something else is opaque, but the edge,
+	whose pieces only touch."""
 	gx, gy, gw, gh = bar.glass
 	r = gh // 2
-	wx = GLASS_WIDE[0]
-	travel = gx - wx
-	split = gx + r
+	travel = gx - GLASS_WIDE[0]
+	grey, line = 'FF2B2B30', '2EFFFFFF'
+	goes = tab_step(SEARCH, '%d,0' % -travel, 280)
+	grows = lambda x, full='100': tab_step(NOT_SEARCH, '0,100', 280, 'zoom', ' center="%d,72"' % x, full + ',100')
+	wide = '%g' % (travel * 50 / BAR_BESIDE)  # %: each half, of what it is drawn from
+	# one piece or in parts, changed in one frame, as they look the same (1 ms: Kodi leaves out the delay of what takes none)
+	whole = fade_step(SEARCH, 100, 0, 0) + fade_step(NOT_SEARCH, 0, 100, 1, 280)
+	parts = fade_step(SEARCH, 0, 100, 0) + fade_step(NOT_SEARCH, 100, 0, 1, 280)
 	out = []
 	for k, shown in hidden_count():
-		# k hidden tabs: the bar starts k tab widths further right (mask cut from the left, so the blurred slice
+		# k hidden tabs: the bar starts k tab widths further right (the masks are cut from the left, so the blurred slice
 		# keeps its place over the backdrop); only one of the three groups is ever visible
-		cut, mask = DL_GAP * k, 'bar_mask%s%s.png' % (bar.name, k or '')
-		out.append('\t\t<!-- Top bar pill (%d hidden tabs) -->' % k)
-		out.append('\t\t<control type="group"><left>%d</left><top>%d</top><visible>%s</visible>%s' % (gx, gy, escape(shown), fade_out(SEARCH)))
-		out.append('\t\t\t' + image(cut, 0, gw - cut, gh, 'bar_pill.png', 'FF2B2B30', border=r))
-		out.append('\t\t\t<control type="image"><width>%d</width><height>%d</height><include content="L_FadeTime"><param name="time" value="300" /></include>'
-		           '<texture background="true" diffuse="lumen/%s">$VAR[L_Hero_bar]</texture><include condition="%s">L_BareFades</include>%s</control>' % (gw, gh, mask, escape(styles.IS_TALL), '<include>L_MusicBareFades</include>' if bar is WITH_MUSIC else ''))
-		out.append('\t\t\t' + image(cut, 0, gw - cut, gh, 'bar_edge.png', '2EFFFFFF', border=r))
+		left, at = gx + DL_GAP * k, gx + DL_GAP * k + r  # the pill's left side, and where its round end is over
+		def glass(x, part, more='', flip=''):
+			return ('\t\t\t<control type="image"><left>%d</left><top>%d</top><width>%d</width><height>%d</height><include content="L_FadeTime"><param name="time" value="300" /></include>'
+			        '<texture background="true"%s diffuse="lumen/bar_%s%s%s.png">$VAR[L_Hero_bar]</texture><include condition="%s">L_BareFades</include>%s%s</control>' % (
+			        x, gy, gw, gh, flip, part, bar.name, k or '', escape(styles.IS_TALL), '<include>L_MusicBareFades</include>' if bar is WITH_MUSIC else '', more))
+		first, last = left - travel + r, gx + gw - r  # where the opened part begins, and the pill's right end
+		out += ['\t\t<!-- Top bar pill (%d hidden tabs) -->' % k, '\t\t<control type="group"><visible>%s</visible>%s' % (escape(shown), whole),
+			'\t\t\t' + image(left, gy, gx + gw - left, gh, 'bar_pill.png', grey, border=r), glass(gx, 'mask'), '\t\t\t' + image(left, gy, gx + gw - left, gh, 'bar_edge.png', line, border=r),
+			'\t\t</control>', '\t\t<control type="group"><visible>%s</visible>%s' % (escape(shown), parts),
+			'\t\t\t' + image(first - 4, gy, travel + 8, gh, 'white.png', grey, grows(at)),
+			glass(gx - travel, 'beside', tab_step(NOT_SEARCH, '%d,0' % travel, 280) + grows(first, wide)), glass(2 * at - gx - gw, 'beside', grows(at, wide), ' flipx="true"'),
+			'\t\t\t' + image(left, gy, r, gh, 'bar_cap_l.png', grey, goes), glass(gx, 'end', goes),
+			'\t\t\t' + image(at, gy, last - at, gh, 'white.png', grey), '\t\t\t' + image(last, gy, r, gh, 'bar_cap_r.png', grey), glass(gx, 'body'),
+			'\t\t\t' + image(left, gy, r, gh, 'bar_edge_l.png', line, goes), '\t\t\t' + image(last, gy, r, gh, 'bar_edge_r.png', line)]
+		for y in (gy, gy + gh - 2):
+			out += ['\t\t\t' + image(at, y, last - at, 2, 'white.png', line), '\t\t\t' + image(first, y, travel, 2, 'white.png', line, grows(at))]
 		out.append('\t\t</control>')
-	grey = 'FF2B2B30'
-	shrink = tab_step(NOT_SEARCH, '0,100', 280, 'zoom', ' center="%d,72"' % split, '100,100')
-	slide = tab_step(NOT_SEARCH, '%d,0' % travel, 280)
-	# body split into rect + right cap so no grey piece overlaps another (overlaps show while fading)
-	for k, shown in hidden_count():
-		cut = DL_GAP * k
-		out.append('\t\t' + image(split + cut, gy, gw - 2 * r - cut, gh, 'white.png', grey,
-		                            fade_out(NOT_SEARCH, 280) + '<visible>%s</visible>' % escape(shown)))
-	out.append('\t\t' + image(gx + gw - r, gy, r, gh, 'bar_cap_r.png', grey, fade_out(NOT_SEARCH, 280)))
-	# the part that grows left moves right with the search field while tabs are hidden
-	out.append('\t\t<control type="group">%s' % shift_right('search'))
-	out.append('\t\t\t' + image(wx + r, gy, travel, gh, 'white.png', grey, shrink + fade_out(NOT_SEARCH, 280)))
-	out.append('\t\t\t' + image(wx, gy, r, gh, 'bar_cap_l.png', grey, slide + fade_out(NOT_SEARCH, 280)))
-	out.append('\t\t</control>')
 	return out
 
 
