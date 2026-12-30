@@ -490,7 +490,14 @@ def flying():
 				e.children += moves_
 		return drawn_
 	lies = lambda by, when: anim('Conditional', effect('slide', '0,0', by, '1'), condition=when)
-	pressed = lambda c, top: from_there('%s + %s' % (TO_EP, PRESSED), effect('zoom', DOWN_TO, '100', '280', center=middle(WIDE, c, top), **OUT))
+	pressed = from_there('%s + %s' % (TO_EP, PRESSED), effect('zoom', DOWN_TO, '100', '280', center='%d,%d' % WIDE.centre, **OUT))  # in a group at the card's place: from there
+	SOFT = {'tween': 'sine', 'easing': 'inout'}
+	def flight(c, p, by, back=False, comes=True):
+		"""Between the places c and p, and by so much up or down, in an arc: across first and then down, and the same way back. comes: it ends where it is."""
+		x, across, up = WIDE.pitch * (c - p), *((SOFT, OUT) if back else (OUT, SOFT))
+		if not x:
+			return [slides('0,%d' % by, '0,0', MOVES) if comes else slides('0,0', '0,%d' % by, MOVES)]
+		return [effect('slide', *(('%d,%d' % d, '0,0') if comes else ('0,0', '%d,%d' % d)), str(MOVES), **how) for d, how in (((x, 0), across), ((0, by), up))]
 	leaves_ = says(card('L_CardFlies', WIDE, from_kept('w'), 'true', True, 'kept'), goes(TO_EP, 160))
 	comes_ = says(card('L_CardFliesBack', WIDE, from_list, 'true', True, 'list'), from_there(FROM_SHOW, effect('fade', '0', '100', '160', delay='160')))
 	return [leaves_, comes_, *[card('L_Episode' + name, WIDE, of_page(which), str(name == 'Flies').lower(), name == 'Flies', 'list_episode' + ('' if name == 'Comes' else name.lower())) for name, which in from_it.items()],
@@ -498,13 +505,13 @@ def flying():
 			standing(TO_EP, GOING, *[control('group', vis('%s + %s' % (there, when)), anim('Visible', effect('fade', '0', '100', '120')), *place(c, EPISODES_TOP), from_there(TO_EP, *from_below()), use(name, c=n))
 				for c, when, name, n in [(c, '![%s | %s]' % (to(c), scrolled) if c < ends[-1] else '![%s]' % scrolled, 'L_EpisodeComes', c) for c in range(WIDE.places)] + [(c, far(e), 'L_EpisodeBefore' if c < e else 'L_EpisodeAfter', abs(e - c)) for e in ends for c in range(min(e + 2, WIDE.places)) if c != e]]),
 			control('group', vis('%s | %s + !$EXP[L_EpisodesLoaded] + Control.HasFocus(1160)' % (TO_EP, GOES_TO_EP)), anim('Hidden', effect('fade', '100', '100', str(GOING))),
-				*[control('group', vis(at(c)), *place(c, CARDS), *[lies(away(p, c, down), to(p)) for p in stops], *[from_there('%s + %s' % (TO_EP, to(p)), slides(away(c, p, -down), '0,0', MOVES)) for p in stops],
-					control('group', pressed(c, CARDS), use('L_CardFlies', c=c))) for c in stops],
-				*[control('group', vis('%s + %s' % (there, to(p))), anim('Visible', effect('fade', '0', '100', '120')), *place(p, EPISODES_TOP), *[from_there('%s + %s' % (TO_EP, at(c)), slides(away(c, p, -down), '0,0', MOVES)) for c in stops],
-					control('group', pressed(p, EPISODES_TOP), from_there(TO_EP, effect('fade', '0', '100', '200', delay='120')), E('include', 'L_EpisodeFlies'))) for p in stops])),
+				*[control('group', vis(at(c)), *place(c, CARDS), *[lies(away(p, c, down), to(p)) for p in stops], *[from_there('%s + %s' % (TO_EP, to(p)), *flight(c, p, -down)) for p in stops],
+					control('group', pressed, use('L_CardFlies', c=c))) for c in stops],
+				*[control('group', vis('%s + %s' % (there, to(p))), anim('Visible', effect('fade', '0', '100', '120')), *place(p, EPISODES_TOP), *[from_there('%s + %s' % (TO_EP, at(c)), *flight(c, p, -down)) for c in stops],
+					control('group', pressed, from_there(TO_EP, effect('fade', '0', '100', '200', delay='120')), E('include', 'L_EpisodeFlies'))) for p in stops])),
 		include('L_EpFliesBack', standing('%s + %s' % (FROM_SHOW, FLIES), COMING,
-			*[control('group', vis(here(c)), *place(c, CARDS), *[from_there('%s + %s' % (FROM_SHOW, had('e%d' % p)), slides(away(p, c, down), '0,0', MOVES)) for p in stops], use('L_CardFliesBack', c=c)) for c in stops],
-			*[control('group', vis(had('e%d' % p)), *place(p, EPISODES_TOP), *[from_there('%s + %s' % (FROM_SHOW, here(c)), slides('0,0', away(c, p, -down), MOVES)) for c in stops], control('group', goes(FROM_SHOW, 160, late=60), use('L_TripEpisode', c=p))) for p in stops]))]
+			*[control('group', vis(here(c)), *place(c, CARDS), *[from_there('%s + %s' % (FROM_SHOW, had('e%d' % p)), *flight(p, c, down, True)) for p in stops], use('L_CardFliesBack', c=c)) for c in stops],
+			*[control('group', vis(had('e%d' % p)), *place(p, EPISODES_TOP), *[from_there('%s + %s' % (FROM_SHOW, here(c)), *flight(c, p, -down, True, False)) for c in stops], control('group', goes(FROM_SHOW, 160, late=60), use('L_TripEpisode', c=p))) for p in stops]))]
 
 
 def leaves_up(where, time=120):

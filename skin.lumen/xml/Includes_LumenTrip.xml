@@ -7266,17 +7266,20 @@
 					<effect type="slide" start="0,0" end="0,-140" time="400" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripToEp] + [String.IsEqual(Window(Home).Property(lumen.trip.to),1)]">
-					<effect type="slide" start="0,0" end="-428,-140" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="-428,0" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="0,-140" time="400" tween="sine" easing="inout" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripToEp] + [String.IsEqual(Window(Home).Property(lumen.trip.to),2)]">
-					<effect type="slide" start="0,0" end="-856,-140" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="-856,0" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="0,-140" time="400" tween="sine" easing="inout" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripToEp] + [[Integer.IsGreater(Window(Home).Property(lumen.trip.to),2)]]">
-					<effect type="slide" start="0,0" end="-1284,-140" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="-1284,0" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="0,-140" time="400" tween="sine" easing="inout" />
 				</animation>
 				<control type="group">
 					<animation type="Conditional" condition="$EXP[L_TripToEp] + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
-						<effect type="zoom" start="100" end="96.4" time="280" center="240,702" tween="cubic" easing="in" />
+						<effect type="zoom" start="100" end="96.4" time="280" center="220,132" tween="cubic" easing="in" />
 					</animation>
 					<include content="L_CardFlies">
 						<param name="c" value="0" />
@@ -7302,20 +7305,23 @@
 					<effect type="slide" start="0,0" end="856,140" time="1" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripToEp] + [String.IsEqual(Window(Home).Property(lumen.trip.to),0)]">
-					<effect type="slide" start="0,0" end="428,-140" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="428,0" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="0,-140" time="400" tween="sine" easing="inout" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripToEp] + [String.IsEqual(Window(Home).Property(lumen.trip.to),1)]">
 					<effect type="slide" start="0,0" end="0,-140" time="400" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripToEp] + [String.IsEqual(Window(Home).Property(lumen.trip.to),2)]">
-					<effect type="slide" start="0,0" end="-428,-140" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="-428,0" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="0,-140" time="400" tween="sine" easing="inout" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripToEp] + [[Integer.IsGreater(Window(Home).Property(lumen.trip.to),2)]]">
-					<effect type="slide" start="0,0" end="-856,-140" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="-856,0" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="0,-140" time="400" tween="sine" easing="inout" />
 				</animation>
 				<control type="group">
 					<animation type="Conditional" condition="$EXP[L_TripToEp] + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
-						<effect type="zoom" start="100" end="96.4" time="280" center="668,702" tween="cubic" easing="in" />
+						<effect type="zoom" start="100" end="96.4" time="280" center="220,132" tween="cubic" easing="in" />
 					</animation>
 					<include content="L_CardFlies">
 						<param name="c" value="1" />
@@ -7341,20 +7347,23 @@
 					<effect type="slide" start="0,0" end="428,140" time="1" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripToEp] + [String.IsEqual(Window(Home).Property(lumen.trip.to),0)]">
-					<effect type="slide" start="0,0" end="856,-140" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="856,0" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="0,-140" time="400" tween="sine" easing="inout" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripToEp] + [String.IsEqual(Window(Home).Property(lumen.trip.to),1)]">
-					<effect type="slide" start="0,0" end="428,-140" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="428,0" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="0,-140" time="400" tween="sine" easing="inout" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripToEp] + [String.IsEqual(Window(Home).Property(lumen.trip.to),2)]">
 					<effect type="slide" start="0,0" end="0,-140" time="400" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripToEp] + [[Integer.IsGreater(Window(Home).Property(lumen.trip.to),2)]]">
-					<effect type="slide" start="0,0" end="-428,-140" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="-428,0" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="0,-140" time="400" tween="sine" easing="inout" />
 				</animation>
 				<control type="group">
 					<animation type="Conditional" condition="$EXP[L_TripToEp] + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
-						<effect type="zoom" start="100" end="96.4" time="280" center="1096,702" tween="cubic" easing="in" />
+						<effect type="zoom" start="100" end="96.4" time="280" center="220,132" tween="cubic" easing="in" />
 					</animation>
 					<include content="L_CardFlies">
 						<param name="c" value="2" />
@@ -7380,20 +7389,23 @@
 					<effect type="slide" start="0,0" end="0,140" time="1" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripToEp] + [String.IsEqual(Window(Home).Property(lumen.trip.to),0)]">
-					<effect type="slide" start="0,0" end="1284,-140" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="1284,0" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="0,-140" time="400" tween="sine" easing="inout" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripToEp] + [String.IsEqual(Window(Home).Property(lumen.trip.to),1)]">
-					<effect type="slide" start="0,0" end="856,-140" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="856,0" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="0,-140" time="400" tween="sine" easing="inout" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripToEp] + [String.IsEqual(Window(Home).Property(lumen.trip.to),2)]">
-					<effect type="slide" start="0,0" end="428,-140" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="428,0" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="0,-140" time="400" tween="sine" easing="inout" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripToEp] + [[Integer.IsGreater(Window(Home).Property(lumen.trip.to),2)]]">
 					<effect type="slide" start="0,0" end="0,-140" time="400" tween="cubic" easing="in" />
 				</animation>
 				<control type="group">
 					<animation type="Conditional" condition="$EXP[L_TripToEp] + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
-						<effect type="zoom" start="100" end="96.4" time="280" center="1524,702" tween="cubic" easing="in" />
+						<effect type="zoom" start="100" end="96.4" time="280" center="220,132" tween="cubic" easing="in" />
 					</animation>
 					<include content="L_CardFlies">
 						<param name="c" value="3" />
@@ -7413,17 +7425,20 @@
 					<effect type="slide" start="0,0" end="0,-140" time="400" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripToEp] + String.IsEqual(Window(Home).Property(lumen.trip.at),1)">
-					<effect type="slide" start="0,0" end="428,-140" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="428,0" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="0,-140" time="400" tween="sine" easing="inout" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripToEp] + String.IsEqual(Window(Home).Property(lumen.trip.at),2)">
-					<effect type="slide" start="0,0" end="856,-140" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="856,0" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="0,-140" time="400" tween="sine" easing="inout" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripToEp] + String.IsEqual(Window(Home).Property(lumen.trip.at),3)">
-					<effect type="slide" start="0,0" end="1284,-140" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="1284,0" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="0,-140" time="400" tween="sine" easing="inout" />
 				</animation>
 				<control type="group">
 					<animation type="Conditional" condition="$EXP[L_TripToEp] + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
-						<effect type="zoom" start="100" end="96.4" time="280" center="240,842" tween="cubic" easing="in" />
+						<effect type="zoom" start="100" end="96.4" time="280" center="220,132" tween="cubic" easing="in" />
 					</animation>
 					<animation type="Conditional" condition="$EXP[L_TripToEp]">
 						<effect type="fade" start="100" end="100" time="320" />
@@ -7442,20 +7457,23 @@
 				<width>428</width>
 				<height>310</height>
 				<animation type="Conditional" condition="$EXP[L_TripToEp] + String.IsEqual(Window(Home).Property(lumen.trip.at),0)">
-					<effect type="slide" start="0,0" end="-428,-140" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="-428,0" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="0,-140" time="400" tween="sine" easing="inout" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripToEp] + String.IsEqual(Window(Home).Property(lumen.trip.at),1)">
 					<effect type="slide" start="0,0" end="0,-140" time="400" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripToEp] + String.IsEqual(Window(Home).Property(lumen.trip.at),2)">
-					<effect type="slide" start="0,0" end="428,-140" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="428,0" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="0,-140" time="400" tween="sine" easing="inout" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripToEp] + String.IsEqual(Window(Home).Property(lumen.trip.at),3)">
-					<effect type="slide" start="0,0" end="856,-140" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="856,0" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="0,-140" time="400" tween="sine" easing="inout" />
 				</animation>
 				<control type="group">
 					<animation type="Conditional" condition="$EXP[L_TripToEp] + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
-						<effect type="zoom" start="100" end="96.4" time="280" center="668,842" tween="cubic" easing="in" />
+						<effect type="zoom" start="100" end="96.4" time="280" center="220,132" tween="cubic" easing="in" />
 					</animation>
 					<animation type="Conditional" condition="$EXP[L_TripToEp]">
 						<effect type="fade" start="100" end="100" time="320" />
@@ -7474,20 +7492,23 @@
 				<width>428</width>
 				<height>310</height>
 				<animation type="Conditional" condition="$EXP[L_TripToEp] + String.IsEqual(Window(Home).Property(lumen.trip.at),0)">
-					<effect type="slide" start="0,0" end="-856,-140" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="-856,0" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="0,-140" time="400" tween="sine" easing="inout" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripToEp] + String.IsEqual(Window(Home).Property(lumen.trip.at),1)">
-					<effect type="slide" start="0,0" end="-428,-140" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="-428,0" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="0,-140" time="400" tween="sine" easing="inout" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripToEp] + String.IsEqual(Window(Home).Property(lumen.trip.at),2)">
 					<effect type="slide" start="0,0" end="0,-140" time="400" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripToEp] + String.IsEqual(Window(Home).Property(lumen.trip.at),3)">
-					<effect type="slide" start="0,0" end="428,-140" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="428,0" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="0,-140" time="400" tween="sine" easing="inout" />
 				</animation>
 				<control type="group">
 					<animation type="Conditional" condition="$EXP[L_TripToEp] + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
-						<effect type="zoom" start="100" end="96.4" time="280" center="1096,842" tween="cubic" easing="in" />
+						<effect type="zoom" start="100" end="96.4" time="280" center="220,132" tween="cubic" easing="in" />
 					</animation>
 					<animation type="Conditional" condition="$EXP[L_TripToEp]">
 						<effect type="fade" start="100" end="100" time="320" />
@@ -7506,20 +7527,23 @@
 				<width>428</width>
 				<height>310</height>
 				<animation type="Conditional" condition="$EXP[L_TripToEp] + String.IsEqual(Window(Home).Property(lumen.trip.at),0)">
-					<effect type="slide" start="0,0" end="-1284,-140" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="-1284,0" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="0,-140" time="400" tween="sine" easing="inout" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripToEp] + String.IsEqual(Window(Home).Property(lumen.trip.at),1)">
-					<effect type="slide" start="0,0" end="-856,-140" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="-856,0" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="0,-140" time="400" tween="sine" easing="inout" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripToEp] + String.IsEqual(Window(Home).Property(lumen.trip.at),2)">
-					<effect type="slide" start="0,0" end="-428,-140" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="-428,0" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="0,-140" time="400" tween="sine" easing="inout" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripToEp] + String.IsEqual(Window(Home).Property(lumen.trip.at),3)">
 					<effect type="slide" start="0,0" end="0,-140" time="400" tween="cubic" easing="in" />
 				</animation>
 				<control type="group">
 					<animation type="Conditional" condition="$EXP[L_TripToEp] + [!String.IsEmpty(Window(Home).Property(lumen.trip.pressed)) + !String.StartsWith(Window(Home).Property(lumen.trip.pressed),button)]">
-						<effect type="zoom" start="100" end="96.4" time="280" center="1524,842" tween="cubic" easing="in" />
+						<effect type="zoom" start="100" end="96.4" time="280" center="220,132" tween="cubic" easing="in" />
 					</animation>
 					<animation type="Conditional" condition="$EXP[L_TripToEp]">
 						<effect type="fade" start="100" end="100" time="320" />
@@ -7546,13 +7570,16 @@
 					<effect type="slide" start="0,0" end="0,140" time="400" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripShow] + String.IsEqual(Window(Home).Property(lumen.trip.from),e1)">
-					<effect type="slide" start="0,0" end="428,140" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="428,0" time="400" tween="sine" easing="inout" />
+					<effect type="slide" start="0,0" end="0,140" time="400" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripShow] + String.IsEqual(Window(Home).Property(lumen.trip.from),e2)">
-					<effect type="slide" start="0,0" end="856,140" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="856,0" time="400" tween="sine" easing="inout" />
+					<effect type="slide" start="0,0" end="0,140" time="400" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripShow] + String.IsEqual(Window(Home).Property(lumen.trip.from),e3)">
-					<effect type="slide" start="0,0" end="1284,140" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="1284,0" time="400" tween="sine" easing="inout" />
+					<effect type="slide" start="0,0" end="0,140" time="400" tween="cubic" easing="in" />
 				</animation>
 				<include content="L_CardFliesBack">
 					<param name="c" value="0" />
@@ -7565,16 +7592,19 @@
 				<width>428</width>
 				<height>310</height>
 				<animation type="Conditional" condition="$EXP[L_TripShow] + String.IsEqual(Window(Home).Property(lumen.trip.from),e0)">
-					<effect type="slide" start="0,0" end="-428,140" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="-428,0" time="400" tween="sine" easing="inout" />
+					<effect type="slide" start="0,0" end="0,140" time="400" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripShow] + String.IsEqual(Window(Home).Property(lumen.trip.from),e1)">
 					<effect type="slide" start="0,0" end="0,140" time="400" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripShow] + String.IsEqual(Window(Home).Property(lumen.trip.from),e2)">
-					<effect type="slide" start="0,0" end="428,140" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="428,0" time="400" tween="sine" easing="inout" />
+					<effect type="slide" start="0,0" end="0,140" time="400" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripShow] + String.IsEqual(Window(Home).Property(lumen.trip.from),e3)">
-					<effect type="slide" start="0,0" end="856,140" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="856,0" time="400" tween="sine" easing="inout" />
+					<effect type="slide" start="0,0" end="0,140" time="400" tween="cubic" easing="in" />
 				</animation>
 				<include content="L_CardFliesBack">
 					<param name="c" value="1" />
@@ -7587,16 +7617,19 @@
 				<width>428</width>
 				<height>310</height>
 				<animation type="Conditional" condition="$EXP[L_TripShow] + String.IsEqual(Window(Home).Property(lumen.trip.from),e0)">
-					<effect type="slide" start="0,0" end="-856,140" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="-856,0" time="400" tween="sine" easing="inout" />
+					<effect type="slide" start="0,0" end="0,140" time="400" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripShow] + String.IsEqual(Window(Home).Property(lumen.trip.from),e1)">
-					<effect type="slide" start="0,0" end="-428,140" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="-428,0" time="400" tween="sine" easing="inout" />
+					<effect type="slide" start="0,0" end="0,140" time="400" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripShow] + String.IsEqual(Window(Home).Property(lumen.trip.from),e2)">
 					<effect type="slide" start="0,0" end="0,140" time="400" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripShow] + String.IsEqual(Window(Home).Property(lumen.trip.from),e3)">
-					<effect type="slide" start="0,0" end="428,140" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="428,0" time="400" tween="sine" easing="inout" />
+					<effect type="slide" start="0,0" end="0,140" time="400" tween="cubic" easing="in" />
 				</animation>
 				<include content="L_CardFliesBack">
 					<param name="c" value="2" />
@@ -7609,13 +7642,16 @@
 				<width>428</width>
 				<height>310</height>
 				<animation type="Conditional" condition="$EXP[L_TripShow] + String.IsEqual(Window(Home).Property(lumen.trip.from),e0)">
-					<effect type="slide" start="0,0" end="-1284,140" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="-1284,0" time="400" tween="sine" easing="inout" />
+					<effect type="slide" start="0,0" end="0,140" time="400" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripShow] + String.IsEqual(Window(Home).Property(lumen.trip.from),e1)">
-					<effect type="slide" start="0,0" end="-856,140" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="-856,0" time="400" tween="sine" easing="inout" />
+					<effect type="slide" start="0,0" end="0,140" time="400" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripShow] + String.IsEqual(Window(Home).Property(lumen.trip.from),e2)">
-					<effect type="slide" start="0,0" end="-428,140" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="0,0" end="-428,0" time="400" tween="sine" easing="inout" />
+					<effect type="slide" start="0,0" end="0,140" time="400" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripShow] + String.IsEqual(Window(Home).Property(lumen.trip.from),e3)">
 					<effect type="slide" start="0,0" end="0,140" time="400" tween="cubic" easing="in" />
@@ -7634,13 +7670,16 @@
 					<effect type="slide" start="0,-140" end="0,0" time="400" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripShow] + Container.Position(1)">
-					<effect type="slide" start="428,-140" end="0,0" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="428,0" end="0,0" time="400" tween="sine" easing="inout" />
+					<effect type="slide" start="0,-140" end="0,0" time="400" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripShow] + Container.Position(2)">
-					<effect type="slide" start="856,-140" end="0,0" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="856,0" end="0,0" time="400" tween="sine" easing="inout" />
+					<effect type="slide" start="0,-140" end="0,0" time="400" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripShow] + Container.Position(3)">
-					<effect type="slide" start="1284,-140" end="0,0" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="1284,0" end="0,0" time="400" tween="sine" easing="inout" />
+					<effect type="slide" start="0,-140" end="0,0" time="400" tween="cubic" easing="in" />
 				</animation>
 				<control type="group">
 					<animation type="Conditional" condition="$EXP[L_TripShow]">
@@ -7659,16 +7698,19 @@
 				<width>428</width>
 				<height>310</height>
 				<animation type="Conditional" condition="$EXP[L_TripShow] + Container.Position(0)">
-					<effect type="slide" start="-428,-140" end="0,0" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="-428,0" end="0,0" time="400" tween="sine" easing="inout" />
+					<effect type="slide" start="0,-140" end="0,0" time="400" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripShow] + Container.Position(1)">
 					<effect type="slide" start="0,-140" end="0,0" time="400" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripShow] + Container.Position(2)">
-					<effect type="slide" start="428,-140" end="0,0" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="428,0" end="0,0" time="400" tween="sine" easing="inout" />
+					<effect type="slide" start="0,-140" end="0,0" time="400" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripShow] + Container.Position(3)">
-					<effect type="slide" start="856,-140" end="0,0" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="856,0" end="0,0" time="400" tween="sine" easing="inout" />
+					<effect type="slide" start="0,-140" end="0,0" time="400" tween="cubic" easing="in" />
 				</animation>
 				<control type="group">
 					<animation type="Conditional" condition="$EXP[L_TripShow]">
@@ -7687,16 +7729,19 @@
 				<width>428</width>
 				<height>310</height>
 				<animation type="Conditional" condition="$EXP[L_TripShow] + Container.Position(0)">
-					<effect type="slide" start="-856,-140" end="0,0" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="-856,0" end="0,0" time="400" tween="sine" easing="inout" />
+					<effect type="slide" start="0,-140" end="0,0" time="400" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripShow] + Container.Position(1)">
-					<effect type="slide" start="-428,-140" end="0,0" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="-428,0" end="0,0" time="400" tween="sine" easing="inout" />
+					<effect type="slide" start="0,-140" end="0,0" time="400" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripShow] + Container.Position(2)">
 					<effect type="slide" start="0,-140" end="0,0" time="400" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripShow] + Container.Position(3)">
-					<effect type="slide" start="428,-140" end="0,0" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="428,0" end="0,0" time="400" tween="sine" easing="inout" />
+					<effect type="slide" start="0,-140" end="0,0" time="400" tween="cubic" easing="in" />
 				</animation>
 				<control type="group">
 					<animation type="Conditional" condition="$EXP[L_TripShow]">
@@ -7715,13 +7760,16 @@
 				<width>428</width>
 				<height>310</height>
 				<animation type="Conditional" condition="$EXP[L_TripShow] + Container.Position(0)">
-					<effect type="slide" start="-1284,-140" end="0,0" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="-1284,0" end="0,0" time="400" tween="sine" easing="inout" />
+					<effect type="slide" start="0,-140" end="0,0" time="400" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripShow] + Container.Position(1)">
-					<effect type="slide" start="-856,-140" end="0,0" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="-856,0" end="0,0" time="400" tween="sine" easing="inout" />
+					<effect type="slide" start="0,-140" end="0,0" time="400" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripShow] + Container.Position(2)">
-					<effect type="slide" start="-428,-140" end="0,0" time="400" tween="cubic" easing="in" />
+					<effect type="slide" start="-428,0" end="0,0" time="400" tween="sine" easing="inout" />
+					<effect type="slide" start="0,-140" end="0,0" time="400" tween="cubic" easing="in" />
 				</animation>
 				<animation type="Conditional" condition="$EXP[L_TripShow] + Container.Position(3)">
 					<effect type="slide" start="0,-140" end="0,0" time="400" tween="cubic" easing="in" />
