@@ -813,7 +813,12 @@
 				<animation effect="fade" start="100" end="100" delay="200" time="1">Visible</animation>
 			</control>
 			<control type="group" id="78$PARAM[of]3">
+				<visible>Control.IsVisible(78$PARAM[of]4)</visible>
 				<animation effect="fade" start="100" end="100" delay="200" time="1" reversible="false">WindowOpen</animation>
+				<animation effect="fade" start="100" end="100" delay="200" time="1" reversible="false">Visible</animation>
+			</control>
+			<control type="group" id="78$PARAM[of]4">
+				<animation effect="fade" start="100" end="100" delay="1" time="1" reversible="false">WindowOpen</animation>
 			</control>
 		</definition>
 	</include>

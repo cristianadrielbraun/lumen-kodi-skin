@@ -588,7 +588,9 @@ def components():
 	c.append(include('L_InkUnder', vis(moving + ' + Control.IsVisible($PARAM[of])'), params={'of': '0'}))  # not under a dialog (remembers), where the clocks can't be read
 	c.append(include('L_InkOver', fade('Focus', '0', '100'), fade('Unfocus', '100', '0'), params={'of': '0'}))
 	c.append(include('L_ListClocks', *[clock('78$PARAM[of]%d' % which, '!Control.HasFocus($PARAM[of]) | Integer.Is%s(Container($PARAM[of]).CurrentItem)' % kind, 200) for which, kind in ((1, 'Odd'), (2, 'Even'))],
-	                 control('group', E('animation', 'WindowOpen', effect='fade', start='100', end='100', delay='200', time='1', reversible='false'), id='78$PARAM[of]3'),
+	                 # counted from the second picture (4 comes after 3): the first one can take longer than all of it
+	                 control('group', vis('Control.IsVisible(78$PARAM[of]4)'), *[E('animation', kind, effect='fade', start='100', end='100', delay='200', time='1', reversible='false') for kind in ('WindowOpen', 'Visible')], id='78$PARAM[of]3'),
+	                 control('group', E('animation', 'WindowOpen', effect='fade', start='100', end='100', delay='1', time='1', reversible='false'), id='78$PARAM[of]4'),
 	                 params={'of': '0'}))
 	c.extend(ink_vars())
 	c.append(include('L_RowFocusLite', E('texturefocus', 'lumen/list_pill.png', border='32', colordiffuse='lumen_focus')))
