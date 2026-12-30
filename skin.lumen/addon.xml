@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.81.1" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.82.0" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
-		<import addon="plugin.video.lumen" version="0.61.0"/>
+		<import addon="plugin.video.lumen" version="0.62.0"/>
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false">
 		<res width="1920" height="1536" aspect="1920:1536" folder="xml" />
@@ -32,7 +32,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.81.1: When you move to search in Home's top bar, the bar no longer turns darker for a moment, nor does it lose its border. The tabs stay as they are, and only the left end of the bar slides out to make room for the search field.</news>
+		<news>0.82.0: In the source list's List look, the panel can open all the subtitles and all the audio a file has. When there are more than fit, it says "See all 19": go up from Play to them and press OK. The languages to look for are no longer in the More menu; they are in Lumen's settings.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>

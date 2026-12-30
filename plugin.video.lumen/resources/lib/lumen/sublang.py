@@ -529,8 +529,7 @@ def look_label():
 
 
 def pick_look():
-	"""action=subs_look (Lumen settings > Playback > Sources > Show if files have subtitles in, and the source list's More menu): up to
-	LOOK_MAX languages. True when it changed."""
+	"""action=subs_look (Lumen settings > Playback > Sources > Show if files have subtitles in): up to LOOK_MAX languages."""
 	import xbmcgui
 	from lumen.lang import t
 	now = current()
@@ -541,7 +540,7 @@ def pick_look():
 	chosen = xbmcgui.Dialog().multiselect(t('Show if files have subtitles in (up to %d)') % LOOK_MAX, [l for _, l in opts],
 	                                      preselect=[keys.index(k) for k in before if k in keys])
 	if chosen is None:
-		return False
+		return
 	picked, langs = [], []
 	for key in [keys[i] for i in sorted(chosen)] or [SUBS]:
 		got = _look([key])
@@ -554,11 +553,10 @@ def pick_look():
 		xbmcgui.Dialog().notification(t('Up to %d languages') % LOOK_MAX, ', '.join(shown(l) for l in langs),
 		                              xbmcgui.NOTIFICATION_INFO, 5000)
 	if picked == before:
-		return False
+		return
 	_set(LOOK_SETTING, '|'.join(picked))
 	xbmc.sleep(100)
 	publish_look()
-	return True
 
 
 def publish_look():
@@ -638,8 +636,7 @@ def audio_label():
 
 
 def pick_audio():
-	"""action=audio_look (Lumen settings > Playback > Sources > Show if files have audio in, and the source list's More menu): up to LOOK_MAX
-	languages. True when it changed."""
+	"""action=audio_look (Lumen settings > Playback > Sources > Show if files have audio in): up to LOOK_MAX languages."""
 	import xbmcgui
 	from lumen.lang import t
 	opts = [(ORIGINAL, t("Each title's original language"))] + [o for o in options() if o[0] != KODI]
@@ -648,7 +645,7 @@ def pick_audio():
 	chosen = xbmcgui.Dialog().multiselect(t('Show if files have audio in (up to %d)') % LOOK_MAX, [l for _, l in opts],
 	                                      preselect=[keys.index(k) for k in before if k in keys])
 	if chosen is None:
-		return False
+		return
 	picked, seen = [], set()
 	for key in [keys[i] for i in sorted(chosen)] or [ORIGINAL]:
 		if key != ORIGINAL:
@@ -663,11 +660,10 @@ def pick_audio():
 		xbmcgui.Dialog().notification(t('Up to %d languages') % LOOK_MAX, ', '.join(
 			t('Original language') if k == ORIGINAL else shown(_made(k)) for k in picked), xbmcgui.NOTIFICATION_INFO, 5000)
 	if picked == before:
-		return False
+		return
 	_set(AUDIO_SETTING, '|'.join(picked))
 	xbmc.sleep(100)
 	publish_look()
-	return True
 
 
 def publish():

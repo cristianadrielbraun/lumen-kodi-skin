@@ -20,11 +20,11 @@ The window's properties, set by sourcelist.py:
   while Play tries sources: src.start (set), src.start.head / src / note / count
 A row's: tile_q, tile_sub, hdr, kind, sound, size, codec, need (the Mbps), found, group, status, on (whose status it is), what, line, fname, section; the pills (build_srcpills.py), or un,
 what is said in their place; marks (the narrow list's two icons); cached, off (not cached); the panel's lower part: in_one (nothing to look inside: in_head, in_text) or in_two, with
-s_off | s_reading | s_done for the subtitles (s_head, s_text) and a_ the same for the audio. What decides whether something shows is a property that is there or not: comparing one with
+s_off | s_reading | s_done for the subtitles (s_head, s_text, s_all: See all 14, when they don't say it all) and a_ the same for the audio. What decides whether something shows is a property that is there or not: comparing one with
 a text is slow, and Kodi asks on every frame. Each look gets only what it shows (sourcelist.py LOOKS).
 It is over the curtain (Includes_LumenCurtain.xml), which has the picture and says what is being opened. Its parts come from the right, one after the other, and leave to the left when a
 source is opened, to the right on Back (L_SrcComes, L_SrcGoes).
-Ids: 3001-3005 quality chips, 3006 cached only, 3100 list (3110, 3120, 3130, 3140: the shelves), 3201 Play (or Download; Unfold's other one is 3204), 3202 Download, 3203 More, 3301-3304 the picks, or 3311-3314
+Ids: 3001-3005 quality chips, 3006 cached only, 3100 list (3110, 3120, 3130, 3140: the shelves), 3201 Play (or Download; Unfold's other one is 3204), 3202 Download, 3203 More, 3211 and 3212 List's subtitles and audio, 3301-3304 the picks, or 3311-3314
 when there are four, 3390 to the list."""
 import os
 import re
@@ -245,9 +245,18 @@ def panel():
 
 	def inside(k, title, y):
 		"""Its heading, which says what was found, the pills under it, and the other languages."""
-		return (label(40, y, 560, 36, 'L_SrcHead', p(k + '_head'), WHITE, has(k + '_done'), still=False) + label(40, y, 560, 36, 'L_SrcHead', title, '99FFFFFF', has(k + '_off')) +
+		return (label(40, y, 560, 36, 'L_SrcHead', p(k + '_head'), WHITE, has(k + '_done'), still=False) + label(400, y + 48, 200, 34, 'L_Small', p(k + '_all'), 'B3FFFFFF', align='right') + label(40, y, 560, 36, 'L_SrcHead', title, '99FFFFFF', has(k + '_off')) +
 			label(40, y, 560, 36, 'L_SrcHead', p(k + '_head'), '99FFFFFF', has(k + '_reading'), more=reading(k)) +
 			label(40, y + 42, 560, 50, 'L_Small', p(k + '_head'), '73FFFFFF', has(k + '_off'), aligny='top'))
+
+	def whole(id, k, y, h, *ways):
+		"""Behind a section that says less than there is (See all 14): what can be gone to, with the ring of the rows. OK opens the whole list."""
+		shows = '<animation effect="fade" time="140" condition="%s">VisibleChange</animation>' % NOT_LITE
+		return (group(shows, image(0, 0, 596, h, 'lumen/card22.png', '14FFFFFF', border=22), image(-7, -7, 610, h + 14, 'lumen/ring_landscape_row.png', border=32), x=22, y=y, when='Control.HasFocus(%d)' % id) +
+			'<control type="button" id="%d">%s<texturefocus /><texturenofocus /><label>%s</label><font>L_Small</font><textcolor>00FFFFFF</textcolor><focusedcolor>00FFFFFF</focusedcolor>%s%s%s%s</control>' % (
+				id, box(22, y, 596, h), title_of[k], E('onleft', 3100), E('onright', 'noop'), ''.join(ways), vis(has(k + '_all'))))
+	title_of = {'s': loc('Subtitles'), 'a': loc('Audio')}
+	up_to = lambda *ids: ''.join(E('onup', id, condition='Control.IsVisible(%d)' % id) for id in ids) + UP
 	scrolled = lambda y, h, lines, text, var, when: use('L_PlotText', left=40, top=y, width=560, font='L_Small', color='A6FFFFFF', lines=lines, height=h, plot=p(text), scrolled='$VAR[%s]' % var, visible=has(when), rest='$EXP[L_RestSources]')
 	return (image(0, 0, 640, 912, 'lumen/card30.png', 'FF14171D', border=30) +
 		'<control type="image">%s<aspectratio scalediffuse="false">scale</aspectratio><texture background="true" diffuse="lumen/mask_still.png">%s</texture></control>' % (box(0, 0, 640, 344), said('fanart')) +
@@ -255,8 +264,9 @@ def panel():
 		fact(0, loc('Source'), 'source') + fact(1, loc('Sound'), 'sound') + fact(2, loc('Needs'), 'need') + fact(3, loc('Found by'), 'found') + fact(4, p('on'), 'status') +
 		# nothing to look inside (not cached, checks off, unreadable): one block
 		label(40, 542, 560, 36, 'L_SrcHead', p('in_head'), 'E6FFFFFF', has('in_one')) + scrolled(588, 103, 96, 'in_text', 'L_SrcTextScrolled', 'in_one') +
-		inside('s', loc('Subtitles'), 542) + scrolled(636, 53, 48, 's_text', 'L_SrcSubsScrolled', 's_done') + inside('a', loc('Audio'), 692) + '<include>L_SrcCardPills</include>' +
-		buttons_and_more(40, 812, 560, 3100, UP))
+		whole(3211, 's', 529, 154, UP, E('ondown', 3212, condition='Control.IsVisible(3212)'), E('ondown', 3201)) + whole(3212, 'a', 688, 104, up_to(3211), E('ondown', 3201)) +
+		inside('s', loc('Subtitles'), 532) + scrolled(626, 53, 48, 's_text', 'L_SrcSubsScrolled', 's_done') + inside('a', loc('Audio'), 694) + '<include>L_SrcCardPills</include>' +
+		buttons_and_more(40, 812, 560, 3100, up_to(3212, 3211)))
 
 
 # --- Unfold ----------------------------------------------------------------------------------------------------------------

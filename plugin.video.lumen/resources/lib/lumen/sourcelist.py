@@ -49,6 +49,7 @@ LOOKS = {'list': ('script-lumen-sources.xml', 9), 'unfold': ('script-lumen-sourc
 PICKS_OFF = 'lumen_src_picks_off'  # Lumen settings > Playback > Source list > Show picks first
 LIST, PRIMARY, DOWNLOAD, MORE, TOGGLE = 3100, 3201, 3202, 3203, 3006
 SHELVES = 3110, 3120, 3130, 3140
+TRACKS = {3211: 's', 3212: 'a'}  # List's panel: the subtitles and the audio, which open all there are
 PICKS = {3: (3301, 3302, 3303), 4: (3311, 3312, 3313, 3314)}  # by which set of cards the window has
 ALL = 3390  # from the picks to the list
 CHIPS = {3001: None, 3002: '4K', 3003: '1080p', 3004: '720p', 3005: 'SD'}
@@ -749,6 +750,9 @@ class SourceList(xbmcgui.WindowXMLDialog):
 					state, code = ('ls%d', 'lc%d') if p == 's' else ('as%d', 'ac%d')
 					pills = range(1, len(langs) + 1)
 					props.update({p + '_done': '1', p + '_head': got[p + '_head'], p + '_text': wrap.lines(got[p + '_text'], *PANEL, most=2)})
+					if self.style == 'list':
+						count = probe.untold(res, p, langs)
+						props[p + '_all'] = t('See all %d') % count if count else ''
 					props.update(lane(p, [got.get(state % i, '') for i in pills], [got.get(code % i, '') for i in pills], *self.lanes[p]))
 		return props
 
@@ -981,11 +985,8 @@ class SourceList(xbmcgui.WindowXMLDialog):
 			options.append((t('Choose a file from the pack'), 'browse'))
 		if str(row['item'].get('url', '')).startswith('magnet'):
 			options.append((t('Add to your debrid cloud'), 'cloud'))
-		if self.subs_on:
-			options.append((t('Show if files have subtitles in…'), 'look'))
-		if self.audio_on:
-			options.append((t('Show if files have audio in…'), 'alook'))
 		if not options:
+			xbmcgui.Dialog().notification(t('More'), t('There is nothing more to do with this source.'), xbmcgui.NOTIFICATION_INFO, 3000, False)
 			return
 		names = [o[0] for o in options]
 		choice = dropup.choose(names) if self.style == 'list' else xbmcgui.Dialog().contextmenu(names)
@@ -997,8 +998,6 @@ class SourceList(xbmcgui.WindowXMLDialog):
 			row.pop('failed', None)
 			self.cache.pop(check_key(row, self.meta), None)
 			threading.Thread(target=self._check, args=(row, True), name=CHECK_THREAD, daemon=True).start()
-		elif action in ('look', 'alook'):
-			self._change_look(audio=action == 'alook')
 		elif action == 'download':
 			self._choose(row, '1')
 		elif action == 'season':
@@ -1013,35 +1012,16 @@ class SourceList(xbmcgui.WindowXMLDialog):
 			from modules.debrid import Source
 			Source(row['item'], self.meta).manual_add_magnet_to_cloud()
 
-	def _change_look(self, audio=False):
-		"""More > Show if files have subtitles in / audio in: the same settings as Lumen settings'; the rows show them
-		at once from what their checks kept (older checks, which kept one language's answer, are checked again when
-		rested on)."""
-		from lumen import sublang
-		if audio:
-			if sublang.pick_audio():
-				self.alook = sublang.audio_langs()
-				self._look_props()
-				self._show_all()
+	def _tracks(self, kind):
+		"""The panel's subtitles or audio, chosen: all that the file has, one below the other."""
+		from lumen import probe
+		row = self._row()
+		res = self._known(row) if row else None
+		if not res:
 			return
-		if not sublang.pick_look():
-			return
-		self.look = sublang.look_langs()
-		self.cache = _load_cache()
-		for row in self.rows:
-			if row.get('check') and row['check'].get('subs') is None and row['check'].get('state') in ('yes', 'no', 'forced'):
-				row.pop('check')
-		self._look_props()
-		self._show_all()
-
-	def _show_all(self):
-		"""Other languages to look for: every row's pills, those around the cursor now, the rest in their turn (_watch)."""
-		for row in self.rows:
-			if 'li' in row:
-				row['due'] = True
-		self._paint()
-		if self.picks:
-			self._tell_picks()
+		names = probe.every(res, kind, self.look if kind == 's' else self.alook)
+		if names:
+			xbmcgui.Dialog().select((t('Subtitles in this file (%d)') if kind == 's' else t('Audio in this file (%d)')) % len(names), names)
 
 	def onClick(self, cid):
 		self.moved = time.time()
@@ -1056,6 +1036,8 @@ class SourceList(xbmcgui.WindowXMLDialog):
 			self._choose(self._row(), '1')
 		elif cid == MORE:
 			self._more()
+		elif cid in TRACKS:
+			self._tracks(TRACKS[cid])
 		elif cid in CHIPS:
 			self.filter = CHIPS[cid]
 			self._fill()

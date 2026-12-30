@@ -1492,9 +1492,85 @@
 							<param name="visible" value="Container(3100).ListItem.Property(in_one)" />
 							<param name="rest" value="$EXP[L_RestSources]" />
 						</include>
+						<control type="group">
+							<left>22</left>
+							<top>529</top>
+							<visible>Control.HasFocus(3211)</visible>
+							<animation effect="fade" time="140" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>596</width>
+								<height>154</height>
+								<texture border="22" colordiffuse="14FFFFFF">lumen/card22.png</texture>
+							</control>
+							<control type="image">
+								<left>-7</left>
+								<top>-7</top>
+								<width>610</width>
+								<height>168</height>
+								<texture border="32">lumen/ring_landscape_row.png</texture>
+							</control>
+						</control>
+						<control type="button" id="3211">
+							<left>22</left>
+							<top>529</top>
+							<width>596</width>
+							<height>154</height>
+							<texturefocus />
+							<texturenofocus />
+							<label>$LOCALIZE[31950]</label>
+							<font>L_Small</font>
+							<textcolor>00FFFFFF</textcolor>
+							<focusedcolor>00FFFFFF</focusedcolor>
+							<onleft>3100</onleft>
+							<onright>noop</onright>
+							<onup>3000</onup>
+							<ondown condition="Control.IsVisible(3212)">3212</ondown>
+							<ondown>3201</ondown>
+							<visible>Container(3100).ListItem.Property(s_all)</visible>
+						</control>
+						<control type="group">
+							<left>22</left>
+							<top>688</top>
+							<visible>Control.HasFocus(3212)</visible>
+							<animation effect="fade" time="140" condition="!Skin.HasSetting(lumen_lite)">VisibleChange</animation>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>596</width>
+								<height>104</height>
+								<texture border="22" colordiffuse="14FFFFFF">lumen/card22.png</texture>
+							</control>
+							<control type="image">
+								<left>-7</left>
+								<top>-7</top>
+								<width>610</width>
+								<height>118</height>
+								<texture border="32">lumen/ring_landscape_row.png</texture>
+							</control>
+						</control>
+						<control type="button" id="3212">
+							<left>22</left>
+							<top>688</top>
+							<width>596</width>
+							<height>104</height>
+							<texturefocus />
+							<texturenofocus />
+							<label>$LOCALIZE[31844]</label>
+							<font>L_Small</font>
+							<textcolor>00FFFFFF</textcolor>
+							<focusedcolor>00FFFFFF</focusedcolor>
+							<onleft>3100</onleft>
+							<onright>noop</onright>
+							<onup condition="Control.IsVisible(3211)">3211</onup>
+							<onup>3000</onup>
+							<ondown>3201</ondown>
+							<visible>Container(3100).ListItem.Property(a_all)</visible>
+						</control>
 						<control type="label">
 							<left>40</left>
-							<top>542</top>
+							<top>532</top>
 							<width>560</width>
 							<height>36</height>
 							<align>left</align>
@@ -1505,8 +1581,20 @@
 							<visible>Container(3100).ListItem.Property(s_done)</visible>
 						</control>
 						<control type="label">
+							<left>400</left>
+							<top>580</top>
+							<width>200</width>
+							<height>34</height>
+							<align>right</align>
+							<aligny>center</aligny>
+							<font>L_Small</font>
+							<textcolor>B3FFFFFF</textcolor>
+							<label>$INFO[Container(3100).ListItem.Property(s_all)]</label>
+							<scroll>false</scroll>
+						</control>
+						<control type="label">
 							<left>40</left>
-							<top>542</top>
+							<top>532</top>
 							<width>560</width>
 							<height>36</height>
 							<align>left</align>
@@ -1519,7 +1607,7 @@
 						</control>
 						<control type="label">
 							<left>40</left>
-							<top>542</top>
+							<top>532</top>
 							<width>560</width>
 							<height>36</height>
 							<align>left</align>
@@ -1533,7 +1621,7 @@
 						</control>
 						<control type="label">
 							<left>40</left>
-							<top>584</top>
+							<top>574</top>
 							<width>560</width>
 							<height>50</height>
 							<align>left</align>
@@ -1546,7 +1634,7 @@
 						</control>
 						<include content="L_PlotText">
 							<param name="left" value="40" />
-							<param name="top" value="636" />
+							<param name="top" value="626" />
 							<param name="width" value="560" />
 							<param name="font" value="L_Small" />
 							<param name="color" value="A6FFFFFF" />
@@ -1559,7 +1647,7 @@
 						</include>
 						<control type="label">
 							<left>40</left>
-							<top>692</top>
+							<top>694</top>
 							<width>560</width>
 							<height>36</height>
 							<align>left</align>
@@ -1570,8 +1658,20 @@
 							<visible>Container(3100).ListItem.Property(a_done)</visible>
 						</control>
 						<control type="label">
+							<left>400</left>
+							<top>742</top>
+							<width>200</width>
+							<height>34</height>
+							<align>right</align>
+							<aligny>center</aligny>
+							<font>L_Small</font>
+							<textcolor>B3FFFFFF</textcolor>
+							<label>$INFO[Container(3100).ListItem.Property(a_all)]</label>
+							<scroll>false</scroll>
+						</control>
+						<control type="label">
 							<left>40</left>
-							<top>692</top>
+							<top>694</top>
 							<width>560</width>
 							<height>36</height>
 							<align>left</align>
@@ -1584,7 +1684,7 @@
 						</control>
 						<control type="label">
 							<left>40</left>
-							<top>692</top>
+							<top>694</top>
 							<width>560</width>
 							<height>36</height>
 							<align>left</align>
@@ -1598,7 +1698,7 @@
 						</control>
 						<control type="label">
 							<left>40</left>
-							<top>734</top>
+							<top>736</top>
 							<width>560</width>
 							<height>50</height>
 							<align>left</align>
@@ -1622,6 +1722,8 @@
 							</include>
 							<onleft>3100</onleft>
 							<onright>3203</onright>
+							<onup condition="Control.IsVisible(3212)">3212</onup>
+							<onup condition="Control.IsVisible(3211)">3211</onup>
 							<onup>3000</onup>
 							<control type="button" id="3201">
 								<!-- its light -->
@@ -1909,6 +2011,8 @@
 							<onleft>3201</onleft>
 							<onright>noop</onright>
 							<ondown>noop</ondown>
+							<onup condition="Control.IsVisible(3212)">3212</onup>
+							<onup condition="Control.IsVisible(3211)">3211</onup>
 							<onup>3000</onup>
 						</control>
 						<!-- its light -->
