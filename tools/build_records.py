@@ -308,12 +308,15 @@ def ring(id, top, style='cover'):
 	return use('L_GlideRing', set=id, next='Container(%d).OnNext' % id, prev='Container(%d).OnPrevious' % id, left=20, top=top, shown='Control.HasFocus(%d)' % id, pitch=298, w=290, h=290, texture='ring_square_cover.png', zoom=105, center='155,90', mid=music.MIDDLE['cover'])
 
 
-def behind(side):
-	"""The cover, softened; the artist's large picture, when that is the look of their page."""
+BARE = 'String.IsEmpty(%s)' % prop('veil')  # over the veil the same comes and goes at once: a fade would be darker halfway
+
+
+def behind(side, of='at'):
+	"""The cover, softened; the artist's large picture, when that is the look of their page. of: the property that names the side."""
 	own = lambda name: prop('%s.%s' % (side, name))
 	large = '%s + %s + %s' % (WIDE, is_(side + '.kind', 'artist'), some(side + '.wide'))
-	return group(vis(is_('at', side)), not_lite(anim('Hidden', 'fade', 100, 0, 300), anim('Visible', 'fade', 0, 100, 300)),
-		group(not_lite('<control type="image">%s<aspectratio>scale</aspectratio><fadetime>300</fadetime><texture background="true" colordiffuse="6EFFFFFF">$INFO[%s]</texture></control>' % (box(0, 0, 1920, 1080), own('back'))), when='![%s]' % large),
+	return group(vis(is_(of, side)), not_lite(anim('Hidden', 'fade', 100, 0, 300, BARE), anim('Visible', 'fade', 0, 100, 300, BARE)) if of == 'at' else '',
+		group(not_lite('<control type="image">%s<aspectratio>scale</aspectratio>%s colordiffuse="6EFFFFFF">$INFO[%s]</texture></control>' % (box(0, 0, 1920, 1080), '<fadetime>300</fadetime><texture background="true"' if of == 'at' else '<texture', own('back'))), when='![%s]' % large),
 		only(WIDE, group(use('L_InfoBackdrop', art='$INFO[%s]' % own('wide')), when=large)), only(WIDE, wall(side)))
 
 
@@ -325,6 +328,12 @@ def wall(side):
 	goes = lambda time: '<animation effect="fade" start="100" end="0" time="%d" condition="%s">Conditional</animation>' % (time, some(side + '.low'))
 	fades = ''.join('<include content="L_NotLite" condition="%s">%s</include>' % (when, goes(time)) for when, time in (('!' + LITE, 260), (LITE, 1)))
 	return group(vis(is_(side + '.kind', 'genre')), group(fades + '<animation effect="rotate" start="8" end="8" center="1435,322" time="0" condition="true">Conditional</animation>', *tiles), image(0, 0, 1920, 1080, 'lumen/wall.png'))
+
+
+def veil():
+	"""L_RecordsVeil: what is behind a page, over Home (build_home.py) and under the player (build_now_playing.py), from when a page closes for the
+	player until it is there again (lumen/records.py): a page is a dialog on Home, and Home would be seen between the two."""
+	return ('<include name="L_RecordsVeil">' + group(vis(some('veil')), not_lite(anim('Hidden', 'fade', 100, 0, 200)), '<include>L_ShadedPage</include>', *(behind(side, 'veil') for side in SIDES)) + '</include>')
 
 
 def window():
@@ -341,7 +350,7 @@ def window():
 		only('![%s]' % BELOW, cover_at(side, 'side', '[%s | %s]' % tuple(is_(side + '.kind', kind) for kind in ('album', 'playlist')))),
 		cover_at(side, 'below', '[%s + %s] | [%s + [%s | %s]]' % (is_(side + '.kind', 'genre'), '!' + WIDE, BELOW, *(is_(side + '.kind', kind) for kind in ('album', 'playlist')))),
 		cover_at(side, 'round', '%s + ![%s + %s]' % (is_(side + '.kind', 'artist'), WIDE, some(side + '.wide')))))
-	base = group(vis(some('at')), not_lite(anim('Hidden', 'fade', 100, 0, 240), anim('Visible', 'fade', 0, 100, 240)), '<include>L_ShadedPage</include>', *map(behind, SIDES))
+	base = group(vis(some('at')), not_lite(anim('Hidden', 'fade', 100, 0, 240, BARE), anim('Visible', 'fade', 0, 100, 240, BARE)), '<include>L_ShadedPage</include>', *map(behind, SIDES))
 	return ('<window type="dialog" id="%d"><defaultcontrol always="true">%d</defaultcontrol><onload>ClearProperty(lumen.press,home)</onload><onunload>ClearProperty(lumen.mus.at,home)</onunload><onunload>ClearProperty(lumen.mus.held,home)</onunload>' % (WINDOW, GROUP) +
 		'<animation effect="fade" start="100" end="100" time="%d" condition="!%s">WindowClose</animation><controls>' % (TIME, LITE) + base +
 		'<control type="group" id="%d">%s%s</control>' % (GROUP, starts, ''.join(map(page, SIDES))) + ''.join(map(covers, SIDES)) + holds + back + '</controls></window>')
@@ -359,6 +368,6 @@ def write(name, about, text):
 
 
 if __name__ == '__main__':
-	write('Includes_LumenRecords.xml', 'what the pages of an album, an artist, a playlist and a genre are made of', '<includes>%s%s%s</includes>' % (''.join(map(expressions, SIDES)), lists(), flights()))
+	write('Includes_LumenRecords.xml', 'what the pages of an album, an artist, a playlist and a genre are made of', '<includes>%s%s%s%s</includes>' % (''.join(map(expressions, SIDES)), lists(), flights(), veil()))
 	write('Custom_%d_LumenRecords.xml' % WINDOW, 'the pages of an album, an artist, a playlist and a genre', window())
 	print('ok')

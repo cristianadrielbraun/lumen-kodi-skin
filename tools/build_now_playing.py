@@ -143,7 +143,7 @@ def cover():
 				sizes.append(anim(kind, 'zoom', *ends('%.2f' % (100 * small / large), '100'), TIME, at, SMOOTH + corner))
 	moves = [not_lite(*slides), *(goes(when, 'slide', '0,0', '%d,%d' % (px - x, py - y)) for when, (px, py, _) in COVERS.items()), goes('%s + %s' % (MID, OPEN), 'slide', '0,0', '-%d,0' % OPENED[MID]),
 		not_lite(*sizes), *(goes(when, 'zoom', '100', '%.2f' % (100 * large / side), corner) for when, (_, _, large) in COVERS.items())]
-	comes = not_lite(anim('WindowOpen', 'fade', 0, 100, 260, none('from')), anim('WindowClose', 'fade', 100, 0, 200, none('from')))  # from nowhere: with the rest
+	comes = not_lite(anim('WindowOpen', 'fade', 0, 100, 260, none('from')), anim('WindowClose', 'fade', 100, 0, 200, '!' + is_('from', 'pill')))  # from nowhere: with the rest
 	own = nested([comes] + moves, image(x - side * 40 // 270, y - side * 40 // 270, side * 350 // 270, side * 350 // 270, 'lumen/shadow_cover.png', '99FFFFFF'), art(x, y, side, 'mask_record.png'))
 	return fades('!' + DISC, own)
 
@@ -364,8 +364,12 @@ def window():
 	# nothing fades Kodi's visualisation: as the page closes, black comes over it, which is beside the screen until then
 	black = group(vis('Visualisation.Enabled + ' + PHOTO), not_lite('<animation type="WindowClose"><effect type="slide" start="1920,0" end="1920,0" time="200" /><effect type="fade" start="0" end="100" time="180" /></animation>'),
 		image(-1920, 0, 1920, 1080, 'lumen/white.png', 'FF000000'))
+	# what was behind the page this was opened from, while one goes over into the other; else it is beside the screen
+	aside = '<animation effect="slide" start="0,0" end="-5000,0" time="0" condition="true">Conditional</animation>'
+	under = not_lite(group(aside, '<animation type="WindowOpen"><effect type="slide" start="5000,0" end="5000,0" time="280" /><effect type="slide" start="0,0" end="-5000,0" delay="280" time="0" /></animation>',
+		'<animation effect="slide" start="5000,0" end="5000,0" time="220">WindowClose</animation>', '<include>L_RecordsVeil</include>'))
 	return ('<window><defaultcontrol always="true">%d</defaultcontrol><onload>%s</onload>%s<controls>' % (PLAY, tells('open'), clears) +
-		group(comes, behind()) + black + alone(group(comes, record()), cover(), group(comes, said(), '<control type="group" id="%d">%s</control>' % (ALL, buttons() + beside()), panel())) + ''.join(hidden()) + '</controls></window>')
+		under + group(comes, behind()) + black + alone(group(comes, record()), cover(), group(comes, said(), '<control type="group" id="%d">%s</control>' % (ALL, buttons() + beside()), panel())) + ''.join(hidden()) + '</controls></window>')
 
 
 def write(name, about, text):

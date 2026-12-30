@@ -351,6 +351,7 @@ def start_picture():
 	        '\t\t\t<visible>!String.IsEmpty(Window(Home).Property(lumen.splash)) + ![%s]</visible>' % cards,
 	        '\t\t\t<animation effect="fade" start="100" end="0" time="400" tween="sine" easing="inout">Hidden</animation>',
 	        '\t\t</control>',
+	        '\t\t<include condition="Skin.HasSetting(lumen_music)">L_RecordsVeil</include>  <!-- between a page of music and the player: tools/build_records.py -->',
 	        '\t\t<include condition="!%s">L_WhoIsHere</include>  <!-- from the login: tools/build_pages.py -->' % LITE]
 
 
@@ -501,6 +502,7 @@ def build():
 	w('\t<onload condition="%s">ClearProperty(lumen.nav,home)</onload>' % has('lumen.nav'))
 	# nor does a card there wait for its row any more; but the episode page's cast may, when that page opened over Home
 	w('\t<onload condition="%s + !String.IsEqual(Window(Home).Property(lumen.nav.focus),1192)">ClearProperty(lumen.nav.focus,home)</onload>' % has('lumen.nav.focus'))
+	w('\t<onload condition="%s">AlarmClock(lumen_veil,ClearProperty(lumen.mus.veil,home),00:04,silent)</onload>' % has('lumen.mus.veil'))  # should that page not come
 	w('\t<onload condition="%s">$VAR[L_Run]action=music&amp;do=page_again)</onload>' % has('lumen.mus.again'))  # from the player, opened on an album's page
 	w('\t<onunload condition="!String.IsEmpty(Window(Home).Property(lumen.splash))">ClearProperty(lumen.splash,home)</onunload>')
 	w('\t<onunload condition="Player.HasMedia">Skin.TimerStart(lumen_to_video)</onunload>')  # Back returns to the video: held on, it must not stop it (Custom_1163)

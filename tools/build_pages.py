@@ -660,7 +660,7 @@ def home_moves():
 	# from the login: under the face of who was chosen, until that goes
 	up = lambda by, time: from_there('$EXP[L_WhoCovers] + !' + LITE, effect('slide', '0,%d' % by, '0,0', time, **OUT))
 	down = lambda by, delay, time='360', *more: from_there(FROM_SETTINGS, effect('fade', '0', '100', '200', delay=str(delay)), effect('slide', '0,%d' % by, '0,0', time, delay=str(delay), **OUT), settled(delay + int(time)), *more)
-	return [include('L_HomeOpens', anim('WindowOpen', effect('fade', '40', '100', '200'), condition='![%s] + String.IsEmpty(Window(Home).Property(lumen.info.opens)) + String.IsEmpty(Window(Home).Property(lumen.splash)) + String.IsEmpty(Window(Home).Property(lumen.who))' % FROM_SETTINGS)),  # as L_PageFade_Anim; not under the start picture (build_home.py), it would dim that too
+	return [include('L_HomeOpens', anim('WindowOpen', effect('fade', '40', '100', '200'), condition='![%s] + String.IsEmpty(Window(Home).Property(lumen.info.opens)) + String.IsEmpty(Window(Home).Property(lumen.splash)) + String.IsEmpty(Window(Home).Property(lumen.who)) + String.IsEmpty(Window(Home).Property(lumen.mus.veil))' % FROM_SETTINGS)),  # as L_PageFade_Anim; nor under what covers it from the player to a page of music (build_records.py veil()); not under the start picture (build_home.py), it would dim that too
 	        include('L_HomePicture', away(0), from_there(FROM_SETTINGS, effect('zoom', '106', '100', '460', center='1920,0', **OUT))),
 	        include('L_HomeBar', away(-60), down(-80, 20), up(-28, '460')),
 	        include('L_HomeWords', away(-50), down(-56, 80), up(28, '460')),

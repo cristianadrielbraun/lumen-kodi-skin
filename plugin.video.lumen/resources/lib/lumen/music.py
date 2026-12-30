@@ -1003,11 +1003,7 @@ def foreground(start):
 		nowplaying.screen.tell('ready')
 	# a song pressed while the one before was still opening: that one began, and this one comes in its place
 	if not home.getProperty(AWAITED) and there() == here and records._until('Player.HasAudio', 3):
-		for _ in range(3):  # Kodi opens no window under a dialog, and its own can be up for a moment, or while a stream opened
-			records._until('!Window.IsActive(busydialog) + !Window.IsActive(busydialognocancel)', 2)
-			records.to_player()
-			if records._until('Window.IsActive(visualisation) | !Player.HasAudio', .6):
-				break
+		records.to_player()
 
 
 def page(it, spot=''):

@@ -450,11 +450,16 @@ def again():
 	side = _get('again')
 	_set('again', '')
 	if side not in LISTS or open_() or not _get(side + '.key'):
-		return
+		return _set('veil', '')
 	focus = json.loads(_get('focus') or 'null')
 	_set('at', '')
 	_set('way', '')
-	_see(side, _get(side + '.kind'), False, (LISTS[side] + focus[0], focus[1]) if focus else None)
+	try:
+		_see(side, _get(side + '.kind'), False, (LISTS[side] + focus[0], focus[1]) if focus else None)
+		xbmc.sleep(300)  # it fades in over the veil
+	finally:
+		if not _get('again'):  # not gone again by now
+			_set('veil', '')
 
 
 def to_player():
@@ -468,12 +473,21 @@ def to_player():
 		_step_out(at)
 	elif xbmcgui.getCurrentWindowId() == 10000:  # out of the pill that is there while music plays, and into it again
 		_home().setProperty('lumen.np.from', 'pill')
-	xbmc.executebuiltin('ActivateWindow(visualisation)')
+	for _ in range(3):  # Kodi opens no window under a dialog, and its own can be up for a moment, or while a stream opened
+		_until('!Window.IsActive(busydialog) + !Window.IsActive(busydialognocancel)', 2)
+		xbmc.executebuiltin('ActivateWindow(visualisation)')
+		if _until('Window.IsActive(visualisation) | !Player.HasAudio', .6):
+			break
+	if _get('again') and not _is('Window.IsActive(visualisation)') and xbmcgui.getCurrentWindowId() == 10000:  # it ended, or Kodi won't: the page is there again
+		again()
 
 
 def _step_out(at):
+	xbmc.executebuiltin('CancelAlarm(lumen_veil,true)')
+	_set('veil', at)  # what is behind the page stays, over Home (build_records.py veil()): drawn below the page first, as its picture has to be there
 	_set('focus', json.dumps(_focused(at)))
 	_set('again', at)
+	xbmc.sleep(80)
 	_set('way', '')
 	_set('at', '')
 	xbmc.executebuiltin('Dialog.Close(%d)' % WINDOW, True)

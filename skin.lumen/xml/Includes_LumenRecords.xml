@@ -4271,4 +4271,663 @@
 			</include>
 		</definition>
 	</include>
+	<include name="L_RecordsVeil">
+		<control type="group">
+			<visible>!String.IsEmpty(Window(Home).Property(lumen.mus.veil))</visible>
+			<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+				<animation effect="fade" start="100" end="0" time="200" reversible="false">Hidden</animation>
+			</include>
+			<include>L_ShadedPage</include>
+			<control type="group">
+				<visible>String.IsEqual(Window(Home).Property(lumen.mus.veil),a)</visible>
+				<control type="group">
+					<visible>![String.IsEqual(Skin.String(lumen_artist_page),wide) + String.IsEqual(Window(Home).Property(lumen.mus.a.kind),artist) + !String.IsEmpty(Window(Home).Property(lumen.mus.a.wide))]</visible>
+					<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+						<control type="image">
+							<left>S_left0</left>
+							<top>0</top>
+							<width>S_wide1920</width>
+							<height>S_high1080</height>
+							<aspectratio>scale</aspectratio>
+							<texture colordiffuse="6EFFFFFF">$INFO[Window(Home).Property(lumen.mus.a.back)]</texture>
+						</control>
+					</include>
+				</control>
+				<include content="L_NotLite" condition="String.IsEqual(Skin.String(lumen_artist_page),wide)">
+					<control type="group">
+						<visible>String.IsEqual(Skin.String(lumen_artist_page),wide) + String.IsEqual(Window(Home).Property(lumen.mus.a.kind),artist) + !String.IsEmpty(Window(Home).Property(lumen.mus.a.wide))</visible>
+						<include content="L_InfoBackdrop">
+							<param name="art" value="$INFO[Window(Home).Property(lumen.mus.a.wide)]"/>
+						</include>
+					</control>
+				</include>
+				<include content="L_NotLite" condition="String.IsEqual(Skin.String(lumen_artist_page),wide)">
+					<control type="group">
+						<visible>String.IsEqual(Window(Home).Property(lumen.mus.a.kind),genre)</visible>
+						<control type="group">
+							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+								<animation effect="fade" start="100" end="0" time="260" condition="!String.IsEmpty(Window(Home).Property(lumen.mus.a.low))">Conditional</animation>
+							</include>
+							<include content="L_NotLite" condition="Skin.HasSetting(lumen_lite)">
+								<animation effect="fade" start="100" end="0" time="1" condition="!String.IsEmpty(Window(Home).Property(lumen.mus.a.low))">Conditional</animation>
+							</include>
+							<animation effect="rotate" start="8" end="8" center="1435,322" time="0" condition="true">Conditional</animation>
+							<control type="image">
+								<left>870</left>
+								<top>-130</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.a.wall0)]</texture>
+							</control>
+							<control type="image">
+								<left>1096</left>
+								<top>-130</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.a.wall3)]</texture>
+							</control>
+							<control type="image">
+								<left>1322</left>
+								<top>-130</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.a.wall6)]</texture>
+							</control>
+							<control type="image">
+								<left>1548</left>
+								<top>-130</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.a.wall9)]</texture>
+							</control>
+							<control type="image">
+								<left>1774</left>
+								<top>-130</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.a.wall0)]</texture>
+							</control>
+							<control type="image">
+								<left>2000</left>
+								<top>-130</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.a.wall3)]</texture>
+							</control>
+							<control type="image">
+								<left>2226</left>
+								<top>-130</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.a.wall6)]</texture>
+							</control>
+							<control type="image">
+								<left>2452</left>
+								<top>-130</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.a.wall9)]</texture>
+							</control>
+							<control type="image">
+								<left>2678</left>
+								<top>-130</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.a.wall0)]</texture>
+							</control>
+							<control type="image">
+								<left>2904</left>
+								<top>-130</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.a.wall3)]</texture>
+							</control>
+							<control type="image">
+								<left>870</left>
+								<top>96</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.a.wall5)]</texture>
+							</control>
+							<control type="image">
+								<left>1096</left>
+								<top>96</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.a.wall8)]</texture>
+							</control>
+							<control type="image">
+								<left>1322</left>
+								<top>96</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.a.wall11)]</texture>
+							</control>
+							<control type="image">
+								<left>1548</left>
+								<top>96</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.a.wall2)]</texture>
+							</control>
+							<control type="image">
+								<left>1774</left>
+								<top>96</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.a.wall5)]</texture>
+							</control>
+							<control type="image">
+								<left>2000</left>
+								<top>96</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.a.wall8)]</texture>
+							</control>
+							<control type="image">
+								<left>2226</left>
+								<top>96</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.a.wall11)]</texture>
+							</control>
+							<control type="image">
+								<left>2452</left>
+								<top>96</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.a.wall2)]</texture>
+							</control>
+							<control type="image">
+								<left>2678</left>
+								<top>96</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.a.wall5)]</texture>
+							</control>
+							<control type="image">
+								<left>2904</left>
+								<top>96</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.a.wall8)]</texture>
+							</control>
+							<control type="image">
+								<left>870</left>
+								<top>322</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.a.wall10)]</texture>
+							</control>
+							<control type="image">
+								<left>1096</left>
+								<top>322</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.a.wall1)]</texture>
+							</control>
+							<control type="image">
+								<left>1322</left>
+								<top>322</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.a.wall4)]</texture>
+							</control>
+							<control type="image">
+								<left>1548</left>
+								<top>322</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.a.wall7)]</texture>
+							</control>
+							<control type="image">
+								<left>1774</left>
+								<top>322</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.a.wall10)]</texture>
+							</control>
+							<control type="image">
+								<left>2000</left>
+								<top>322</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.a.wall1)]</texture>
+							</control>
+							<control type="image">
+								<left>2226</left>
+								<top>322</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.a.wall4)]</texture>
+							</control>
+							<control type="image">
+								<left>2452</left>
+								<top>322</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.a.wall7)]</texture>
+							</control>
+							<control type="image">
+								<left>2678</left>
+								<top>322</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.a.wall10)]</texture>
+							</control>
+							<control type="image">
+								<left>2904</left>
+								<top>322</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.a.wall1)]</texture>
+							</control>
+							<control type="image">
+								<left>870</left>
+								<top>548</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.a.wall3)]</texture>
+							</control>
+							<control type="image">
+								<left>1096</left>
+								<top>548</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.a.wall6)]</texture>
+							</control>
+							<control type="image">
+								<left>1322</left>
+								<top>548</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.a.wall9)]</texture>
+							</control>
+							<control type="image">
+								<left>1548</left>
+								<top>548</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.a.wall0)]</texture>
+							</control>
+							<control type="image">
+								<left>1774</left>
+								<top>548</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.a.wall3)]</texture>
+							</control>
+							<control type="image">
+								<left>2000</left>
+								<top>548</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.a.wall6)]</texture>
+							</control>
+							<control type="image">
+								<left>2226</left>
+								<top>548</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.a.wall9)]</texture>
+							</control>
+							<control type="image">
+								<left>2452</left>
+								<top>548</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.a.wall0)]</texture>
+							</control>
+							<control type="image">
+								<left>2678</left>
+								<top>548</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.a.wall3)]</texture>
+							</control>
+							<control type="image">
+								<left>2904</left>
+								<top>548</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.a.wall6)]</texture>
+							</control>
+						</control>
+						<control type="image">
+							<left>S_left0</left>
+							<top>0</top>
+							<width>S_wide1920</width>
+							<height>S_high1080</height>
+							<texture>lumen/wall.png</texture>
+						</control>
+					</control>
+				</include>
+			</control>
+			<control type="group">
+				<visible>String.IsEqual(Window(Home).Property(lumen.mus.veil),b)</visible>
+				<control type="group">
+					<visible>![String.IsEqual(Skin.String(lumen_artist_page),wide) + String.IsEqual(Window(Home).Property(lumen.mus.b.kind),artist) + !String.IsEmpty(Window(Home).Property(lumen.mus.b.wide))]</visible>
+					<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+						<control type="image">
+							<left>S_left0</left>
+							<top>0</top>
+							<width>S_wide1920</width>
+							<height>S_high1080</height>
+							<aspectratio>scale</aspectratio>
+							<texture colordiffuse="6EFFFFFF">$INFO[Window(Home).Property(lumen.mus.b.back)]</texture>
+						</control>
+					</include>
+				</control>
+				<include content="L_NotLite" condition="String.IsEqual(Skin.String(lumen_artist_page),wide)">
+					<control type="group">
+						<visible>String.IsEqual(Skin.String(lumen_artist_page),wide) + String.IsEqual(Window(Home).Property(lumen.mus.b.kind),artist) + !String.IsEmpty(Window(Home).Property(lumen.mus.b.wide))</visible>
+						<include content="L_InfoBackdrop">
+							<param name="art" value="$INFO[Window(Home).Property(lumen.mus.b.wide)]"/>
+						</include>
+					</control>
+				</include>
+				<include content="L_NotLite" condition="String.IsEqual(Skin.String(lumen_artist_page),wide)">
+					<control type="group">
+						<visible>String.IsEqual(Window(Home).Property(lumen.mus.b.kind),genre)</visible>
+						<control type="group">
+							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+								<animation effect="fade" start="100" end="0" time="260" condition="!String.IsEmpty(Window(Home).Property(lumen.mus.b.low))">Conditional</animation>
+							</include>
+							<include content="L_NotLite" condition="Skin.HasSetting(lumen_lite)">
+								<animation effect="fade" start="100" end="0" time="1" condition="!String.IsEmpty(Window(Home).Property(lumen.mus.b.low))">Conditional</animation>
+							</include>
+							<animation effect="rotate" start="8" end="8" center="1435,322" time="0" condition="true">Conditional</animation>
+							<control type="image">
+								<left>870</left>
+								<top>-130</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.b.wall0)]</texture>
+							</control>
+							<control type="image">
+								<left>1096</left>
+								<top>-130</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.b.wall3)]</texture>
+							</control>
+							<control type="image">
+								<left>1322</left>
+								<top>-130</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.b.wall6)]</texture>
+							</control>
+							<control type="image">
+								<left>1548</left>
+								<top>-130</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.b.wall9)]</texture>
+							</control>
+							<control type="image">
+								<left>1774</left>
+								<top>-130</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.b.wall0)]</texture>
+							</control>
+							<control type="image">
+								<left>2000</left>
+								<top>-130</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.b.wall3)]</texture>
+							</control>
+							<control type="image">
+								<left>2226</left>
+								<top>-130</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.b.wall6)]</texture>
+							</control>
+							<control type="image">
+								<left>2452</left>
+								<top>-130</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.b.wall9)]</texture>
+							</control>
+							<control type="image">
+								<left>2678</left>
+								<top>-130</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.b.wall0)]</texture>
+							</control>
+							<control type="image">
+								<left>2904</left>
+								<top>-130</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.b.wall3)]</texture>
+							</control>
+							<control type="image">
+								<left>870</left>
+								<top>96</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.b.wall5)]</texture>
+							</control>
+							<control type="image">
+								<left>1096</left>
+								<top>96</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.b.wall8)]</texture>
+							</control>
+							<control type="image">
+								<left>1322</left>
+								<top>96</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.b.wall11)]</texture>
+							</control>
+							<control type="image">
+								<left>1548</left>
+								<top>96</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.b.wall2)]</texture>
+							</control>
+							<control type="image">
+								<left>1774</left>
+								<top>96</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.b.wall5)]</texture>
+							</control>
+							<control type="image">
+								<left>2000</left>
+								<top>96</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.b.wall8)]</texture>
+							</control>
+							<control type="image">
+								<left>2226</left>
+								<top>96</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.b.wall11)]</texture>
+							</control>
+							<control type="image">
+								<left>2452</left>
+								<top>96</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.b.wall2)]</texture>
+							</control>
+							<control type="image">
+								<left>2678</left>
+								<top>96</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.b.wall5)]</texture>
+							</control>
+							<control type="image">
+								<left>2904</left>
+								<top>96</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.b.wall8)]</texture>
+							</control>
+							<control type="image">
+								<left>870</left>
+								<top>322</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.b.wall10)]</texture>
+							</control>
+							<control type="image">
+								<left>1096</left>
+								<top>322</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.b.wall1)]</texture>
+							</control>
+							<control type="image">
+								<left>1322</left>
+								<top>322</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.b.wall4)]</texture>
+							</control>
+							<control type="image">
+								<left>1548</left>
+								<top>322</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.b.wall7)]</texture>
+							</control>
+							<control type="image">
+								<left>1774</left>
+								<top>322</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.b.wall10)]</texture>
+							</control>
+							<control type="image">
+								<left>2000</left>
+								<top>322</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.b.wall1)]</texture>
+							</control>
+							<control type="image">
+								<left>2226</left>
+								<top>322</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.b.wall4)]</texture>
+							</control>
+							<control type="image">
+								<left>2452</left>
+								<top>322</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.b.wall7)]</texture>
+							</control>
+							<control type="image">
+								<left>2678</left>
+								<top>322</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.b.wall10)]</texture>
+							</control>
+							<control type="image">
+								<left>2904</left>
+								<top>322</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.b.wall1)]</texture>
+							</control>
+							<control type="image">
+								<left>870</left>
+								<top>548</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.b.wall3)]</texture>
+							</control>
+							<control type="image">
+								<left>1096</left>
+								<top>548</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.b.wall6)]</texture>
+							</control>
+							<control type="image">
+								<left>1322</left>
+								<top>548</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.b.wall9)]</texture>
+							</control>
+							<control type="image">
+								<left>1548</left>
+								<top>548</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.b.wall0)]</texture>
+							</control>
+							<control type="image">
+								<left>1774</left>
+								<top>548</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.b.wall3)]</texture>
+							</control>
+							<control type="image">
+								<left>2000</left>
+								<top>548</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.b.wall6)]</texture>
+							</control>
+							<control type="image">
+								<left>2226</left>
+								<top>548</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.b.wall9)]</texture>
+							</control>
+							<control type="image">
+								<left>2452</left>
+								<top>548</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.b.wall0)]</texture>
+							</control>
+							<control type="image">
+								<left>2678</left>
+								<top>548</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.b.wall3)]</texture>
+							</control>
+							<control type="image">
+								<left>2904</left>
+								<top>548</top>
+								<width>212</width>
+								<height>212</height>
+								<texture diffuse="lumen/mask_cover.png">$INFO[Window(Home).Property(lumen.mus.b.wall6)]</texture>
+							</control>
+						</control>
+						<control type="image">
+							<left>S_left0</left>
+							<top>0</top>
+							<width>S_wide1920</width>
+							<height>S_high1080</height>
+							<texture>lumen/wall.png</texture>
+						</control>
+					</control>
+				</include>
+			</control>
+		</control>
+	</include>
 </includes>

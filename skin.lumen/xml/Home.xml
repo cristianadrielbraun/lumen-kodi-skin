@@ -18,6 +18,7 @@
 	<onload condition="!Skin.HasSetting(lumen_lite) + !String.IsEqual(Window(Home).Property(lumen.lite),0)">SetProperty(lumen.lite,0,home)</onload>
 	<onload condition="!String.IsEmpty(Window(Home).Property(lumen.nav))">ClearProperty(lumen.nav,home)</onload>
 	<onload condition="!String.IsEmpty(Window(Home).Property(lumen.nav.focus)) + !String.IsEqual(Window(Home).Property(lumen.nav.focus),1192)">ClearProperty(lumen.nav.focus,home)</onload>
+	<onload condition="!String.IsEmpty(Window(Home).Property(lumen.mus.veil))">AlarmClock(lumen_veil,ClearProperty(lumen.mus.veil,home),00:04,silent)</onload>
 	<onload condition="!String.IsEmpty(Window(Home).Property(lumen.mus.again))">$VAR[L_Run]action=music&amp;do=page_again)</onload>
 	<onunload condition="!String.IsEmpty(Window(Home).Property(lumen.splash))">ClearProperty(lumen.splash,home)</onunload>
 	<onunload condition="Player.HasMedia">Skin.TimerStart(lumen_to_video)</onunload>
@@ -939,6 +940,7 @@
 			<visible>!String.IsEmpty(Window(Home).Property(lumen.splash)) + ![Integer.IsGreater(Container(1101).NumItems,0) | Integer.IsGreater(Container(1102).NumItems,0) | Integer.IsGreater(Container(1103).NumItems,0) | Integer.IsGreater(Container(1201).NumItems,0) | Integer.IsGreater(Container(1202).NumItems,0) | Integer.IsGreater(Container(1203).NumItems,0) | Integer.IsGreater(Container(2601).NumItems,0) | Integer.IsGreater(Container(2602).NumItems,0)]</visible>
 			<animation effect="fade" start="100" end="0" time="400" tween="sine" easing="inout">Hidden</animation>
 		</control>
+		<include condition="Skin.HasSetting(lumen_music)">L_RecordsVeil</include>  <!-- between a page of music and the player: tools/build_records.py -->
 		<include condition="!Skin.HasSetting(lumen_lite)">L_WhoIsHere</include>  <!-- from the login: tools/build_pages.py -->
 	</controls>
 </window>

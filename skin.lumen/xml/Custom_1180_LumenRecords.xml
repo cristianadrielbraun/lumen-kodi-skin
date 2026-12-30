@@ -11,15 +11,15 @@
 		<control type="group">
 			<visible>!String.IsEmpty(Window(Home).Property(lumen.mus.at))</visible>
 			<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
-				<animation effect="fade" start="100" end="0" time="240" reversible="false">Hidden</animation>
-				<animation effect="fade" start="0" end="100" time="240" reversible="false">Visible</animation>
+				<animation effect="fade" start="100" end="0" time="240" reversible="false" condition="String.IsEmpty(Window(Home).Property(lumen.mus.veil))">Hidden</animation>
+				<animation effect="fade" start="0" end="100" time="240" reversible="false" condition="String.IsEmpty(Window(Home).Property(lumen.mus.veil))">Visible</animation>
 			</include>
 			<include>L_ShadedPage</include>
 			<control type="group">
 				<visible>String.IsEqual(Window(Home).Property(lumen.mus.at),a)</visible>
 				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
-					<animation effect="fade" start="100" end="0" time="300" reversible="false">Hidden</animation>
-					<animation effect="fade" start="0" end="100" time="300" reversible="false">Visible</animation>
+					<animation effect="fade" start="100" end="0" time="300" reversible="false" condition="String.IsEmpty(Window(Home).Property(lumen.mus.veil))">Hidden</animation>
+					<animation effect="fade" start="0" end="100" time="300" reversible="false" condition="String.IsEmpty(Window(Home).Property(lumen.mus.veil))">Visible</animation>
 				</include>
 				<control type="group">
 					<visible>![String.IsEqual(Skin.String(lumen_artist_page),wide) + String.IsEqual(Window(Home).Property(lumen.mus.a.kind),artist) + !String.IsEmpty(Window(Home).Property(lumen.mus.a.wide))]</visible>
@@ -348,8 +348,8 @@
 			<control type="group">
 				<visible>String.IsEqual(Window(Home).Property(lumen.mus.at),b)</visible>
 				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
-					<animation effect="fade" start="100" end="0" time="300" reversible="false">Hidden</animation>
-					<animation effect="fade" start="0" end="100" time="300" reversible="false">Visible</animation>
+					<animation effect="fade" start="100" end="0" time="300" reversible="false" condition="String.IsEmpty(Window(Home).Property(lumen.mus.veil))">Hidden</animation>
+					<animation effect="fade" start="0" end="100" time="300" reversible="false" condition="String.IsEmpty(Window(Home).Property(lumen.mus.veil))">Visible</animation>
 				</include>
 				<control type="group">
 					<visible>![String.IsEqual(Skin.String(lumen_artist_page),wide) + String.IsEqual(Window(Home).Property(lumen.mus.b.kind),artist) + !String.IsEmpty(Window(Home).Property(lumen.mus.b.wide))]</visible>
