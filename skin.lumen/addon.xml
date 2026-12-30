@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.79.1" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.80.0" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 		<import addon="plugin.video.lumen" version="0.60.1"/>
@@ -32,7 +32,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.79.1: In the source list's List look, the menu of the three dots opens upwards out of them, right over the button. It used to be pushed into the corner of the screen.</news>
+		<news>0.80.0: Opening a film or show now has the full movement in every look. Rows with another style than posters (Spines, Unfold, the big billboard, fact cards and the others) used to vanish at once; now the card you chose grows and fades as it goes up, with the ones beside it, and Back brings them home the same way. The Library's two views with lines do the same, where the lines used to appear all at once over the page on the way back, and a collection's poster grows out of its line. Lite is as before.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>

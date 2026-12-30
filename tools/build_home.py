@@ -514,7 +514,7 @@ def build():
 	# to a film's or a show's page and back (tools/build_info_moves.py)
 	w('\t<onload condition="%s">ClearProperty(lumen.info.opens,home)</onload>' % has('lumen.info.opens'))
 	inc = lambda name: '<include condition="!%s">%s</include>' % (LITE, name)
-	wall_inc = lambda name: '<include condition="%s">%s</include>' % (escape('!%s + %s' % (LITE, library.POSTERS)), name)  # of the Library tab's two views with walls
+	wall_inc = lambda name: '<include condition="%s">%s</include>' % (escape('!' + LITE), name)  # each view of the Library tab has its own
 	w('\t' + inc('L_HomeLeaves'))
 	bare = lambda name: '<include condition="%s">%s</include>' % (escape(styles.IS_TALL), name)  # a row that takes the hero's place (build_row_styles.py)
 	moves = lambda name: inc(name) + (inc(name + 'Back') if name in ('L_HomeBar', 'L_HomeClock', 'L_HomeGear') else '')  # to and from the settings, and from an info page

@@ -32,12 +32,18 @@
 	<!-- the other looks of the rows of Movies and TV Shows, when one has one (Manage rows): before the files that say how it is without -->
 	<include file="Includes_LumenRowStyles.xml" condition="!String.IsEmpty(Skin.String(lumen_styles))" />
 	<include file="Includes_LumenHomeTabs.xml" condition="!Skin.HasSetting(lumen_lite)" />
+	<include file="Includes_LumenTripStyles.xml" condition="![!String.IsEqual(Skin.AspectRatio,16:9)] + !Skin.HasSetting(lumen_lite) + !String.IsEmpty(Skin.String(lumen_styles))" />
+	<!-- its screen --><include file="Includes_LumenTripStylesWide.xml" condition="[!String.IsEqual(Skin.AspectRatio,16:9)] + !Skin.HasSetting(lumen_lite) + !String.IsEmpty(Skin.String(lumen_styles))" /><!-- /screen -->
 	<include file="Includes_LumenTrip.xml" condition="![!String.IsEqual(Skin.AspectRatio,16:9)] + !Skin.HasSetting(lumen_lite)" />
 	<!-- its screen --><include file="Includes_LumenTripWide.xml" condition="[!String.IsEqual(Skin.AspectRatio,16:9)] + !Skin.HasSetting(lumen_lite)" /><!-- /screen -->
 	<include file="Includes_LumenTripTabs.xml" condition="![!String.IsEqual(Skin.AspectRatio,16:9)] + !Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_library_view),columns) + !String.IsEqual(Skin.String(lumen_library_view),details) + !String.IsEqual(Skin.String(lumen_library_view),details_side)" />
 	<!-- its screen --><include file="Includes_LumenTripTabsWide.xml" condition="[!String.IsEqual(Skin.AspectRatio,16:9)] + !Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_library_view),columns) + !String.IsEqual(Skin.String(lumen_library_view),details) + !String.IsEqual(Skin.String(lumen_library_view),details_side)" /><!-- /screen -->
 	<include file="Includes_LumenTripColumns.xml" condition="![!String.IsEqual(Skin.AspectRatio,16:9)] + !Skin.HasSetting(lumen_lite) + String.IsEqual(Skin.String(lumen_library_view),columns)" />
 	<!-- its screen --><include file="Includes_LumenTripColumnsWide.xml" condition="[!String.IsEqual(Skin.AspectRatio,16:9)] + !Skin.HasSetting(lumen_lite) + String.IsEqual(Skin.String(lumen_library_view),columns)" /><!-- /screen -->
+	<include file="Includes_LumenTripDetails.xml" condition="![!String.IsEqual(Skin.AspectRatio,16:9)] + !Skin.HasSetting(lumen_lite) + String.IsEqual(Skin.String(lumen_library_view),details)" />
+	<!-- its screen --><include file="Includes_LumenTripDetailsWide.xml" condition="[!String.IsEqual(Skin.AspectRatio,16:9)] + !Skin.HasSetting(lumen_lite) + String.IsEqual(Skin.String(lumen_library_view),details)" /><!-- /screen -->
+	<include file="Includes_LumenTripDetailsSide.xml" condition="![!String.IsEqual(Skin.AspectRatio,16:9)] + !Skin.HasSetting(lumen_lite) + String.IsEqual(Skin.String(lumen_library_view),details_side)" />
+	<!-- its screen --><include file="Includes_LumenTripDetailsSideWide.xml" condition="[!String.IsEqual(Skin.AspectRatio,16:9)] + !Skin.HasSetting(lumen_lite) + String.IsEqual(Skin.String(lumen_library_view),details_side)" /><!-- /screen -->
 	<include file="Includes_Lumen.xml" />
 	<include file="Includes_LumenCurtain.xml" />
 	<include file="Includes_LumenSrcPills.xml" />

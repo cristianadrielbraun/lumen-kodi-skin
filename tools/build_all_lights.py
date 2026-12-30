@@ -333,7 +333,7 @@ def main():
 		edits[name].append((after.end, '\n' + '\n'.join(indent([START, OPEN, *made, CLOSE, END], depth))))
 
 	for name, text in skin.texts.items():
-		if name in ('Includes_LumenButtons.xml', 'Includes_LumenTrip.xml', 'Includes_LumenTripTabs.xml', 'Includes_LumenTripColumns.xml', 'Defaults.xml'):
+		if name in ('Includes_LumenButtons.xml', 'Includes_LumenTrip.xml', 'Includes_LumenTripTabs.xml', 'Includes_LumenTripColumns.xml', 'Includes_LumenTripDetails.xml', 'Includes_LumenTripDetailsSide.xml', 'Defaults.xml'):
 			continue
 		root = parse(text)
 		in_rows = set()

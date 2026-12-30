@@ -1223,155 +1223,49 @@
 							<param name="below" value="String.IsEqual(Container(1440).ListItem.Property(key),movies) | String.IsEqual(Container(1440).ListItem.Property(key),tv) | String.IsEqual(Container(1440).ListItem.Property(key),unwatched) | String.IsEqual(Container(1440).ListItem.Property(key),sets) | String.IsEqual(Container(1440).ListItem.Property(key),downloading) | String.IsEqual(Container(1440).ListItem.Property(key),downloaded) | String.IsEqual(Container(1440).ListItem.Property(key),manage)" />
 						</include>
 						<control type="group">
-							<include content="L_TitlesArrive" condition="!Skin.HasSetting(lumen_lite)">
-								<param name="id" value="1457" />
-							</include>
-							<include content="L_ListClocks" condition="!Skin.HasSetting(lumen_lite)">
-								<param name="of" value="1457" />
-							</include>
-							<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
-								<param name="of" value="1457" />
-								<param name="left" value="456" />
-								<param name="top" value="236" />
-								<param name="w" value="880" />
-								<param name="h" value="72" />
-								<param name="at" value="Position" />
-								<param name="by" value="0,72" />
-								<param name="first" value="false" />
-								<param name="texture" value="lumen/list_pill.png" />
-								<param name="colour" value="lumen_focus" />
-								<param name="border" value="32" />
-								<param name="shown" value="Control.HasFocus(1457) + Integer.IsGreater(Container(1457).NumAllItems,0)" />
-							</include>
-							<control type="list" id="1457">
-								<left>456</left>
-								<top>236</top>
-								<width>880</width>
-								<height>S_by72n792</height>
-								<orientation>vertical</orientation>
-								<onup>1405</onup>
-								<onleft>1440</onleft>
-								<onback>1440</onback>
-								<ondown>noop</ondown>
-								<onright condition="!String.IsEmpty(Container(1457).ListItem.Property(jump))">SetFocus(22$INFO[Container(1457).ListItem.Property(jump)])</onright>
-								<onright condition="!!String.IsEmpty(Container(1457).ListItem.Property(jump))">noop</onright>
-								<pagecontrol>1467</pagecontrol>
-								<include content="L_RowClick">
+							<include condition="!Skin.HasSetting(lumen_lite)">L_WallsBack</include>
+							<control type="group">
+								<include content="L_TitlesArrive" condition="!Skin.HasSetting(lumen_lite)">
 									<param name="id" value="1457" />
 								</include>
-								<include content="L_Scroll">
-									<param name="time" value="200" />
+								<include content="L_ListClocks" condition="!Skin.HasSetting(lumen_lite)">
+									<param name="of" value="1457" />
 								</include>
-								<preloaditems>1</preloaditems>
-								<itemlayout width="880" height="72">
-									<control type="group">
-										<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
-										<control type="image">
-											<left>30</left>
-											<top>6</top>
-											<width>40</width>
-											<height>60</height>
-											<texture diffuse="lumen/mask_poster_small.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
-										</control>
-										<control type="image">
-											<left>30</left>
-											<top>6</top>
-											<width>40</width>
-											<height>60</height>
-											<aspectratio scalediffuse="false">scale</aspectratio>
-											<texture diffuse="lumen/mask_poster_small.png" background="true">$INFO[ListItem.Property(poster)]</texture>
-										</control>
-									</control>
-									<control type="label">
-										<left>88</left>
-										<top>0</top>
-										<width>272</width>
-										<height>72</height>
-										<font>L_Menu</font>
-										<textcolor>FFE6E6E8</textcolor>
-										<selectedcolor>FFE6E6E8</selectedcolor>
-										<aligny>center</aligny>
-										<label>$INFO[ListItem.Label]</label>
-									</control>
-									<control type="label">
-										<left>380</left>
-										<top>0</top>
-										<width>90</width>
-										<height>72</height>
-										<font>L_Meta</font>
-										<textcolor>99FFFFFF</textcolor>
-										<selectedcolor>99FFFFFF</selectedcolor>
-										<aligny>center</aligny>
-										<label>$INFO[ListItem.Property(year)]</label>
-									</control>
-									<control type="label">
-										<left>480</left>
-										<top>0</top>
-										<width>150</width>
-										<height>72</height>
-										<font>L_Meta</font>
-										<textcolor>99FFFFFF</textcolor>
-										<selectedcolor>99FFFFFF</selectedcolor>
-										<aligny>center</aligny>
-										<label>$INFO[ListItem.Property(what)]</label>
-										<visible>!ListItem.Property(lacks)</visible>
-									</control>
-									<control type="label">
-										<left>480</left>
-										<top>0</top>
-										<width>150</width>
-										<height>72</height>
-										<font>L_Meta</font>
-										<textcolor>FFF59E0B</textcolor>
-										<selectedcolor>FFF59E0B</selectedcolor>
-										<aligny>center</aligny>
-										<label>$INFO[ListItem.Property(what)]</label>
-										<visible>ListItem.Property(lacks)</visible>
-									</control>
-									<control type="label">
-										<left>640</left>
-										<top>0</top>
-										<width>160</width>
-										<height>72</height>
-										<font>L_Meta</font>
-										<textcolor>99FFFFFF</textcolor>
-										<selectedcolor>99FFFFFF</selectedcolor>
-										<align>right</align>
-										<aligny>center</aligny>
-										<label>$INFO[ListItem.Property(size)]</label>
-									</control>
-									<control type="image">
-										<left>818</left>
-										<top>21</top>
-										<width>30</width>
-										<height>30</height>
-										<texture colordiffuse="FFE6E6E8">lumen/tick.png</texture>
-										<visible>ListItem.Property(watched)</visible>
-									</control>
-								</itemlayout>
-								<focusedlayout width="880" height="72">
-									<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)">
-										<param name="left" value="0" />
-										<param name="top" value="0" />
-										<param name="w" value="880" />
-										<param name="h" value="72" />
-										<param name="texture" value="lumen/list_pill.png" />
-										<param name="colour" value="lumen_focus" />
-										<param name="border" value="32" />
-										<param name="on" value="[Control.HasFocus(1457) | [!Control.IsVisible(1457) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1457))]]" />
+								<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+									<param name="of" value="1457" />
+									<param name="left" value="456" />
+									<param name="top" value="236" />
+									<param name="w" value="880" />
+									<param name="h" value="72" />
+									<param name="at" value="Position" />
+									<param name="by" value="0,72" />
+									<param name="first" value="false" />
+									<param name="texture" value="lumen/list_pill.png" />
+									<param name="colour" value="lumen_focus" />
+									<param name="border" value="32" />
+									<param name="shown" value="Control.HasFocus(1457) + Integer.IsGreater(Container(1457).NumAllItems,0)" />
+								</include>
+								<control type="list" id="1457">
+									<left>456</left>
+									<top>236</top>
+									<width>880</width>
+									<height>S_by72n792</height>
+									<orientation>vertical</orientation>
+									<onup>1405</onup>
+									<onleft>1440</onleft>
+									<onback>1440</onback>
+									<ondown>noop</ondown>
+									<onright condition="!String.IsEmpty(Container(1457).ListItem.Property(jump))">SetFocus(22$INFO[Container(1457).ListItem.Property(jump)])</onright>
+									<onright condition="!!String.IsEmpty(Container(1457).ListItem.Property(jump))">noop</onright>
+									<pagecontrol>1467</pagecontrol>
+									<include content="L_RowClick">
+										<param name="id" value="1457" />
 									</include>
-									<control type="image">
-										<left>0</left>
-										<top>0</top>
-										<width>880</width>
-										<height>72</height>
-										<texture border="32" colordiffuse="26FFFFFF">lumen/list_pill.png</texture>
-										<visible>![Control.HasFocus(1457) | [!Control.IsVisible(1457) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1457))]]</visible>
-									</control>
-									<control type="group">
-										<include content="L_InkUnder">
-											<param name="of" value="1457" />
-										</include>
+									<include content="L_Scroll">
+										<param name="time" value="200" />
+									</include>
+									<preloaditems>1</preloaditems>
+									<itemlayout width="880" height="72">
 										<control type="group">
 											<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
 											<control type="image">
@@ -1456,100 +1350,30 @@
 											<texture colordiffuse="FFE6E6E8">lumen/tick.png</texture>
 											<visible>ListItem.Property(watched)</visible>
 										</control>
-									</control>
-									<control type="group">
-										<visible>![Control.HasFocus(1457) | [!Control.IsVisible(1457) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1457))]]</visible>
-										<control type="group">
-											<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
-											<control type="image">
-												<left>30</left>
-												<top>6</top>
-												<width>40</width>
-												<height>60</height>
-												<texture diffuse="lumen/mask_poster_small.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
-											</control>
-											<control type="image">
-												<left>30</left>
-												<top>6</top>
-												<width>40</width>
-												<height>60</height>
-												<aspectratio scalediffuse="false">scale</aspectratio>
-												<texture diffuse="lumen/mask_poster_small.png" background="true">$INFO[ListItem.Property(poster)]</texture>
-											</control>
-										</control>
-										<control type="label">
-											<left>88</left>
-											<top>0</top>
-											<width>272</width>
-											<height>72</height>
-											<font>L_Menu</font>
-											<textcolor>FFE6E6E8</textcolor>
-											<selectedcolor>FFE6E6E8</selectedcolor>
-											<aligny>center</aligny>
-											<label>$INFO[ListItem.Label]</label>
-										</control>
-										<control type="label">
-											<left>380</left>
-											<top>0</top>
-											<width>90</width>
-											<height>72</height>
-											<font>L_Meta</font>
-											<textcolor>99FFFFFF</textcolor>
-											<selectedcolor>99FFFFFF</selectedcolor>
-											<aligny>center</aligny>
-											<label>$INFO[ListItem.Property(year)]</label>
-										</control>
-										<control type="label">
-											<left>480</left>
-											<top>0</top>
-											<width>150</width>
-											<height>72</height>
-											<font>L_Meta</font>
-											<textcolor>99FFFFFF</textcolor>
-											<selectedcolor>99FFFFFF</selectedcolor>
-											<aligny>center</aligny>
-											<label>$INFO[ListItem.Property(what)]</label>
-											<visible>!ListItem.Property(lacks)</visible>
-										</control>
-										<control type="label">
-											<left>480</left>
-											<top>0</top>
-											<width>150</width>
-											<height>72</height>
-											<font>L_Meta</font>
-											<textcolor>FFF59E0B</textcolor>
-											<selectedcolor>FFF59E0B</selectedcolor>
-											<aligny>center</aligny>
-											<label>$INFO[ListItem.Property(what)]</label>
-											<visible>ListItem.Property(lacks)</visible>
-										</control>
-										<control type="label">
-											<left>640</left>
-											<top>0</top>
-											<width>160</width>
-											<height>72</height>
-											<font>L_Meta</font>
-											<textcolor>99FFFFFF</textcolor>
-											<selectedcolor>99FFFFFF</selectedcolor>
-											<align>right</align>
-											<aligny>center</aligny>
-											<label>$INFO[ListItem.Property(size)]</label>
-										</control>
-										<control type="image">
-											<left>818</left>
-											<top>21</top>
-											<width>30</width>
-											<height>30</height>
-											<texture colordiffuse="FFE6E6E8">lumen/tick.png</texture>
-											<visible>ListItem.Property(watched)</visible>
-										</control>
-									</control>
-									<control type="group">
-										<include content="L_InkOver">
-											<param name="of" value="1457" />
+									</itemlayout>
+									<focusedlayout width="880" height="72">
+										<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)">
+											<param name="left" value="0" />
+											<param name="top" value="0" />
+											<param name="w" value="880" />
+											<param name="h" value="72" />
+											<param name="texture" value="lumen/list_pill.png" />
+											<param name="colour" value="lumen_focus" />
+											<param name="border" value="32" />
+											<param name="on" value="[Control.HasFocus(1457) | [!Control.IsVisible(1457) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1457))]]" />
 										</include>
+										<control type="image">
+											<left>0</left>
+											<top>0</top>
+											<width>880</width>
+											<height>72</height>
+											<texture border="32" colordiffuse="26FFFFFF">lumen/list_pill.png</texture>
+											<visible>![Control.HasFocus(1457) | [!Control.IsVisible(1457) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1457))]]</visible>
+										</control>
 										<control type="group">
-											<visible>[Control.HasFocus(1457) | [!Control.IsVisible(1457) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1457))]]</visible>
+											<include content="L_InkUnder">
+												<param name="of" value="1457" />
+											</include>
 											<control type="group">
 												<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
 												<control type="image">
@@ -1557,7 +1381,7 @@
 													<top>6</top>
 													<width>40</width>
 													<height>60</height>
-													<texture diffuse="lumen/mask_poster_small.png" colordiffuse="26000000">lumen/white.png</texture>
+													<texture diffuse="lumen/mask_poster_small.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
 												</control>
 												<control type="image">
 													<left>30</left>
@@ -1573,9 +1397,9 @@
 												<top>0</top>
 												<width>272</width>
 												<height>72</height>
-												<font>L_MenuFocus</font>
-												<textcolor>FF141418</textcolor>
-												<selectedcolor>FF141418</selectedcolor>
+												<font>L_Menu</font>
+												<textcolor>FFE6E6E8</textcolor>
+												<selectedcolor>FFE6E6E8</selectedcolor>
 												<aligny>center</aligny>
 												<label>$INFO[ListItem.Label]</label>
 											</control>
@@ -1585,8 +1409,8 @@
 												<width>90</width>
 												<height>72</height>
 												<font>L_Meta</font>
-												<textcolor>B3141418</textcolor>
-												<selectedcolor>B3141418</selectedcolor>
+												<textcolor>99FFFFFF</textcolor>
+												<selectedcolor>99FFFFFF</selectedcolor>
 												<aligny>center</aligny>
 												<label>$INFO[ListItem.Property(year)]</label>
 											</control>
@@ -1596,8 +1420,8 @@
 												<width>150</width>
 												<height>72</height>
 												<font>L_Meta</font>
-												<textcolor>B3141418</textcolor>
-												<selectedcolor>B3141418</selectedcolor>
+												<textcolor>99FFFFFF</textcolor>
+												<selectedcolor>99FFFFFF</selectedcolor>
 												<aligny>center</aligny>
 												<label>$INFO[ListItem.Property(what)]</label>
 												<visible>!ListItem.Property(lacks)</visible>
@@ -1608,8 +1432,8 @@
 												<width>150</width>
 												<height>72</height>
 												<font>L_Meta</font>
-												<textcolor>FF8A4B00</textcolor>
-												<selectedcolor>FF8A4B00</selectedcolor>
+												<textcolor>FFF59E0B</textcolor>
+												<selectedcolor>FFF59E0B</selectedcolor>
 												<aligny>center</aligny>
 												<label>$INFO[ListItem.Property(what)]</label>
 												<visible>ListItem.Property(lacks)</visible>
@@ -1620,8 +1444,8 @@
 												<width>160</width>
 												<height>72</height>
 												<font>L_Meta</font>
-												<textcolor>B3141418</textcolor>
-												<selectedcolor>B3141418</selectedcolor>
+												<textcolor>99FFFFFF</textcolor>
+												<selectedcolor>99FFFFFF</selectedcolor>
 												<align>right</align>
 												<aligny>center</aligny>
 												<label>$INFO[ListItem.Property(size)]</label>
@@ -1631,118 +1455,300 @@
 												<top>21</top>
 												<width>30</width>
 												<height>30</height>
-												<texture colordiffuse="FF141418">lumen/tick.png</texture>
+												<texture colordiffuse="FFE6E6E8">lumen/tick.png</texture>
 												<visible>ListItem.Property(watched)</visible>
 											</control>
 										</control>
-									</control>
-								</focusedlayout>
-								<content target="videos" sortby="playlist">$VAR[L_LibraryListAllLines]</content>
-								<animation type="Focus" reversible="false">
-									<effect type="fade" start="100" end="100" time="0" />
-								</animation>
-								<animation type="Unfocus" reversible="false">
-									<effect type="fade" start="100" end="100" time="0" />
-								</animation>
-								<onfocus>SetProperty(lumen.on.Includes_LumenLibraryTab.1457,1,home)</onfocus>
-								<onunfocus>ClearProperty(lumen.on.Includes_LumenLibraryTab.1457,home)</onunfocus>
+										<control type="group">
+											<visible>![Control.HasFocus(1457) | [!Control.IsVisible(1457) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1457))]]</visible>
+											<control type="group">
+												<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
+												<control type="image">
+													<left>30</left>
+													<top>6</top>
+													<width>40</width>
+													<height>60</height>
+													<texture diffuse="lumen/mask_poster_small.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
+												</control>
+												<control type="image">
+													<left>30</left>
+													<top>6</top>
+													<width>40</width>
+													<height>60</height>
+													<aspectratio scalediffuse="false">scale</aspectratio>
+													<texture diffuse="lumen/mask_poster_small.png" background="true">$INFO[ListItem.Property(poster)]</texture>
+												</control>
+											</control>
+											<control type="label">
+												<left>88</left>
+												<top>0</top>
+												<width>272</width>
+												<height>72</height>
+												<font>L_Menu</font>
+												<textcolor>FFE6E6E8</textcolor>
+												<selectedcolor>FFE6E6E8</selectedcolor>
+												<aligny>center</aligny>
+												<label>$INFO[ListItem.Label]</label>
+											</control>
+											<control type="label">
+												<left>380</left>
+												<top>0</top>
+												<width>90</width>
+												<height>72</height>
+												<font>L_Meta</font>
+												<textcolor>99FFFFFF</textcolor>
+												<selectedcolor>99FFFFFF</selectedcolor>
+												<aligny>center</aligny>
+												<label>$INFO[ListItem.Property(year)]</label>
+											</control>
+											<control type="label">
+												<left>480</left>
+												<top>0</top>
+												<width>150</width>
+												<height>72</height>
+												<font>L_Meta</font>
+												<textcolor>99FFFFFF</textcolor>
+												<selectedcolor>99FFFFFF</selectedcolor>
+												<aligny>center</aligny>
+												<label>$INFO[ListItem.Property(what)]</label>
+												<visible>!ListItem.Property(lacks)</visible>
+											</control>
+											<control type="label">
+												<left>480</left>
+												<top>0</top>
+												<width>150</width>
+												<height>72</height>
+												<font>L_Meta</font>
+												<textcolor>FFF59E0B</textcolor>
+												<selectedcolor>FFF59E0B</selectedcolor>
+												<aligny>center</aligny>
+												<label>$INFO[ListItem.Property(what)]</label>
+												<visible>ListItem.Property(lacks)</visible>
+											</control>
+											<control type="label">
+												<left>640</left>
+												<top>0</top>
+												<width>160</width>
+												<height>72</height>
+												<font>L_Meta</font>
+												<textcolor>99FFFFFF</textcolor>
+												<selectedcolor>99FFFFFF</selectedcolor>
+												<align>right</align>
+												<aligny>center</aligny>
+												<label>$INFO[ListItem.Property(size)]</label>
+											</control>
+											<control type="image">
+												<left>818</left>
+												<top>21</top>
+												<width>30</width>
+												<height>30</height>
+												<texture colordiffuse="FFE6E6E8">lumen/tick.png</texture>
+												<visible>ListItem.Property(watched)</visible>
+											</control>
+										</control>
+										<control type="group">
+											<include content="L_InkOver">
+												<param name="of" value="1457" />
+											</include>
+											<control type="group">
+												<visible>[Control.HasFocus(1457) | [!Control.IsVisible(1457) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1457))]]</visible>
+												<control type="group">
+													<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
+													<control type="image">
+														<left>30</left>
+														<top>6</top>
+														<width>40</width>
+														<height>60</height>
+														<texture diffuse="lumen/mask_poster_small.png" colordiffuse="26000000">lumen/white.png</texture>
+													</control>
+													<control type="image">
+														<left>30</left>
+														<top>6</top>
+														<width>40</width>
+														<height>60</height>
+														<aspectratio scalediffuse="false">scale</aspectratio>
+														<texture diffuse="lumen/mask_poster_small.png" background="true">$INFO[ListItem.Property(poster)]</texture>
+													</control>
+												</control>
+												<control type="label">
+													<left>88</left>
+													<top>0</top>
+													<width>272</width>
+													<height>72</height>
+													<font>L_MenuFocus</font>
+													<textcolor>FF141418</textcolor>
+													<selectedcolor>FF141418</selectedcolor>
+													<aligny>center</aligny>
+													<label>$INFO[ListItem.Label]</label>
+												</control>
+												<control type="label">
+													<left>380</left>
+													<top>0</top>
+													<width>90</width>
+													<height>72</height>
+													<font>L_Meta</font>
+													<textcolor>B3141418</textcolor>
+													<selectedcolor>B3141418</selectedcolor>
+													<aligny>center</aligny>
+													<label>$INFO[ListItem.Property(year)]</label>
+												</control>
+												<control type="label">
+													<left>480</left>
+													<top>0</top>
+													<width>150</width>
+													<height>72</height>
+													<font>L_Meta</font>
+													<textcolor>B3141418</textcolor>
+													<selectedcolor>B3141418</selectedcolor>
+													<aligny>center</aligny>
+													<label>$INFO[ListItem.Property(what)]</label>
+													<visible>!ListItem.Property(lacks)</visible>
+												</control>
+												<control type="label">
+													<left>480</left>
+													<top>0</top>
+													<width>150</width>
+													<height>72</height>
+													<font>L_Meta</font>
+													<textcolor>FF8A4B00</textcolor>
+													<selectedcolor>FF8A4B00</selectedcolor>
+													<aligny>center</aligny>
+													<label>$INFO[ListItem.Property(what)]</label>
+													<visible>ListItem.Property(lacks)</visible>
+												</control>
+												<control type="label">
+													<left>640</left>
+													<top>0</top>
+													<width>160</width>
+													<height>72</height>
+													<font>L_Meta</font>
+													<textcolor>B3141418</textcolor>
+													<selectedcolor>B3141418</selectedcolor>
+													<align>right</align>
+													<aligny>center</aligny>
+													<label>$INFO[ListItem.Property(size)]</label>
+												</control>
+												<control type="image">
+													<left>818</left>
+													<top>21</top>
+													<width>30</width>
+													<height>30</height>
+													<texture colordiffuse="FF141418">lumen/tick.png</texture>
+													<visible>ListItem.Property(watched)</visible>
+												</control>
+											</control>
+										</control>
+									</focusedlayout>
+									<content target="videos" sortby="playlist">$VAR[L_LibraryListAllLines]</content>
+									<animation type="Focus" reversible="false">
+										<effect type="fade" start="100" end="100" time="0" />
+									</animation>
+									<animation type="Unfocus" reversible="false">
+										<effect type="fade" start="100" end="100" time="0" />
+									</animation>
+									<onfocus>SetProperty(lumen.on.Includes_LumenLibraryTab.1457,1,home)</onfocus>
+									<onunfocus>ClearProperty(lumen.on.Includes_LumenLibraryTab.1457,home)</onunfocus>
+								</control>
 							</control>
 						</control>
-						<include content="L_ScrollBar">
-							<param name="id" value="1467" />
-							<param name="of" value="1457" />
-							<param name="left" value="1890" />
-							<param name="top" value="236" />
-							<param name="height" value="S_by72n792" />
-						</include>
 						<control type="group">
-							<visible>true + !String.IsEmpty(Window(Home).Property(lumen.jump.all))</visible>
-							<include>L_SwapIn</include>
-							<control type="label">
-								<left>1342</left>
-								<top>248</top>
-								<width>44</width>
-								<height>768</height>
-								<font>L_Small</font>
-								<textcolor>80FFFFFF</textcolor>
-								<align>center</align>
-								<aligny>center</aligny>
-								<wrapmultiline>true</wrapmultiline>
-								<label>$INFO[Window(Home).Property(lumen.jump.all)]</label>
-								<visible>!ControlGroup(2200).HasFocus()</visible>
-							</control>
-							<control type="grouplist" id="2200">
-								<left>1342</left>
-								<top>248</top>
-								<width>44</width>
-								<height>768</height>
-								<visible allowhiddenfocus="true">ControlGroup(2200).HasFocus()</visible>
-								<orientation>vertical</orientation>
-								<align>center</align>
-								<itemgap>0</itemgap>
-								<onleft>1457</onleft>
-								<onright>noop</onright>
-								<onup>noop</onup>
-								<ondown>noop</ondown>
-								<include content="L_LettersSmall">
-									<param name="base" value="22" />
-									<param name="wall" value="all" />
-									<param name="of" value="1457" />
-									<param name="how" value="across=1&amp;lines=11" />
-								</include>
-							</control>
-							<!-- its light -->
-							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
-								<control type="grouplist">
+							<include condition="!Skin.HasSetting(lumen_lite)">L_WallEdgeBack</include>
+							<include content="L_ScrollBar">
+								<param name="id" value="1467" />
+								<param name="of" value="1457" />
+								<param name="left" value="1890" />
+								<param name="top" value="236" />
+								<param name="height" value="S_by72n792" />
+							</include>
+							<control type="group">
+								<visible>true + !String.IsEmpty(Window(Home).Property(lumen.jump.all))</visible>
+								<include>L_SwapIn</include>
+								<control type="label">
 									<left>1342</left>
 									<top>248</top>
 									<width>44</width>
 									<height>768</height>
+									<font>L_Small</font>
+									<textcolor>80FFFFFF</textcolor>
+									<align>center</align>
+									<aligny>center</aligny>
+									<wrapmultiline>true</wrapmultiline>
+									<label>$INFO[Window(Home).Property(lumen.jump.all)]</label>
+									<visible>!ControlGroup(2200).HasFocus()</visible>
+								</control>
+								<control type="grouplist" id="2200">
+									<left>1342</left>
+									<top>248</top>
+									<width>44</width>
+									<height>768</height>
+									<visible allowhiddenfocus="true">ControlGroup(2200).HasFocus()</visible>
 									<orientation>vertical</orientation>
 									<align>center</align>
 									<itemgap>0</itemgap>
-									<visible allowhiddenfocus="true">ControlGroup(2200).HasFocus()</visible>
-									<include content="L_LettersSmallLit">
-									<param name="base" value="22" />
-									<param name="wall" value="all" />
-									<param name="of" value="1457" />
-									<param name="how" value="across=1&amp;lines=11" />
+									<onleft>1457</onleft>
+									<onright>noop</onright>
+									<onup>noop</onup>
+									<ondown>noop</ondown>
+									<include content="L_LettersSmall">
+										<param name="base" value="22" />
+										<param name="wall" value="all" />
+										<param name="of" value="1457" />
+										<param name="how" value="across=1&amp;lines=11" />
+									</include>
+								</control>
+								<!-- its light -->
+								<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+									<control type="grouplist">
+										<left>1342</left>
+										<top>248</top>
+										<width>44</width>
+										<height>768</height>
+										<orientation>vertical</orientation>
+										<align>center</align>
+										<itemgap>0</itemgap>
+										<visible allowhiddenfocus="true">ControlGroup(2200).HasFocus()</visible>
+										<include content="L_LettersSmallLit">
+										<param name="base" value="22" />
+										<param name="wall" value="all" />
+										<param name="of" value="1457" />
+										<param name="how" value="across=1&amp;lines=11" />
+									</include>
+									</control>
 								</include>
-								</control>
-							</include>
-							<!-- /light -->
-							<control type="group">
-								<left>776</left>
-								<top>482</top>
-								<width>240</width>
-								<height>240</height>
-								<visible>ControlGroup(2200).HasFocus()</visible>
-								<include>L_SwapIn</include>
-								<control type="image">
-									<left>0</left>
-									<top>0</top>
+								<!-- /light -->
+								<control type="group">
+									<left>776</left>
+									<top>482</top>
 									<width>240</width>
 									<height>240</height>
-									<texture border="32" colordiffuse="E61C1C22">lumen/panel.png</texture>
-								</control>
-								<control type="image">
-									<left>0</left>
-									<top>0</top>
-									<width>240</width>
-									<height>240</height>
-									<texture border="32" colordiffuse="lumen_edge">lumen/card_edge.png</texture>
-								</control>
-								<control type="label">
-									<left>0</left>
-									<top>0</top>
-									<width>240</width>
-									<height>240</height>
-									<font>L_Title</font>
-									<textcolor>FFFFFFFF</textcolor>
-									<selectedcolor>FFFFFFFF</selectedcolor>
-									<align>center</align>
-									<aligny>center</aligny>
-									<label>$INFO[Window(Home).Property(lumen.jump.big)]</label>
+									<visible>ControlGroup(2200).HasFocus()</visible>
+									<include>L_SwapIn</include>
+									<control type="image">
+										<left>0</left>
+										<top>0</top>
+										<width>240</width>
+										<height>240</height>
+										<texture border="32" colordiffuse="E61C1C22">lumen/panel.png</texture>
+									</control>
+									<control type="image">
+										<left>0</left>
+										<top>0</top>
+										<width>240</width>
+										<height>240</height>
+										<texture border="32" colordiffuse="lumen_edge">lumen/card_edge.png</texture>
+									</control>
+									<control type="label">
+										<left>0</left>
+										<top>0</top>
+										<width>240</width>
+										<height>240</height>
+										<font>L_Title</font>
+										<textcolor>FFFFFFFF</textcolor>
+										<selectedcolor>FFFFFFFF</selectedcolor>
+										<align>center</align>
+										<aligny>center</aligny>
+										<label>$INFO[Window(Home).Property(lumen.jump.big)]</label>
+									</control>
 								</control>
 							</control>
 						</control>
@@ -1786,155 +1792,49 @@
 							<param name="below" value="String.IsEqual(Container(1440).ListItem.Property(key),tv) | String.IsEqual(Container(1440).ListItem.Property(key),unwatched) | String.IsEqual(Container(1440).ListItem.Property(key),sets) | String.IsEqual(Container(1440).ListItem.Property(key),downloading) | String.IsEqual(Container(1440).ListItem.Property(key),downloaded) | String.IsEqual(Container(1440).ListItem.Property(key),manage)" />
 						</include>
 						<control type="group">
-							<include content="L_TitlesArrive" condition="!Skin.HasSetting(lumen_lite)">
-								<param name="id" value="1451" />
-							</include>
-							<include content="L_ListClocks" condition="!Skin.HasSetting(lumen_lite)">
-								<param name="of" value="1451" />
-							</include>
-							<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
-								<param name="of" value="1451" />
-								<param name="left" value="456" />
-								<param name="top" value="236" />
-								<param name="w" value="880" />
-								<param name="h" value="72" />
-								<param name="at" value="Position" />
-								<param name="by" value="0,72" />
-								<param name="first" value="false" />
-								<param name="texture" value="lumen/list_pill.png" />
-								<param name="colour" value="lumen_focus" />
-								<param name="border" value="32" />
-								<param name="shown" value="Control.HasFocus(1451) + Integer.IsGreater(Container(1451).NumAllItems,0)" />
-							</include>
-							<control type="list" id="1451">
-								<left>456</left>
-								<top>236</top>
-								<width>880</width>
-								<height>S_by72n792</height>
-								<orientation>vertical</orientation>
-								<onup>1405</onup>
-								<onleft>1440</onleft>
-								<onback>1440</onback>
-								<ondown>noop</ondown>
-								<onright condition="!String.IsEmpty(Container(1451).ListItem.Property(jump))">SetFocus(16$INFO[Container(1451).ListItem.Property(jump)])</onright>
-								<onright condition="!!String.IsEmpty(Container(1451).ListItem.Property(jump))">noop</onright>
-								<pagecontrol>1461</pagecontrol>
-								<include content="L_RowClick">
+							<include condition="!Skin.HasSetting(lumen_lite)">L_WallsBack</include>
+							<control type="group">
+								<include content="L_TitlesArrive" condition="!Skin.HasSetting(lumen_lite)">
 									<param name="id" value="1451" />
 								</include>
-								<include content="L_Scroll">
-									<param name="time" value="200" />
+								<include content="L_ListClocks" condition="!Skin.HasSetting(lumen_lite)">
+									<param name="of" value="1451" />
 								</include>
-								<preloaditems>1</preloaditems>
-								<itemlayout width="880" height="72">
-									<control type="group">
-										<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
-										<control type="image">
-											<left>30</left>
-											<top>6</top>
-											<width>40</width>
-											<height>60</height>
-											<texture diffuse="lumen/mask_poster_small.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
-										</control>
-										<control type="image">
-											<left>30</left>
-											<top>6</top>
-											<width>40</width>
-											<height>60</height>
-											<aspectratio scalediffuse="false">scale</aspectratio>
-											<texture diffuse="lumen/mask_poster_small.png" background="true">$INFO[ListItem.Property(poster)]</texture>
-										</control>
-									</control>
-									<control type="label">
-										<left>88</left>
-										<top>0</top>
-										<width>272</width>
-										<height>72</height>
-										<font>L_Menu</font>
-										<textcolor>FFE6E6E8</textcolor>
-										<selectedcolor>FFE6E6E8</selectedcolor>
-										<aligny>center</aligny>
-										<label>$INFO[ListItem.Label]</label>
-									</control>
-									<control type="label">
-										<left>380</left>
-										<top>0</top>
-										<width>90</width>
-										<height>72</height>
-										<font>L_Meta</font>
-										<textcolor>99FFFFFF</textcolor>
-										<selectedcolor>99FFFFFF</selectedcolor>
-										<aligny>center</aligny>
-										<label>$INFO[ListItem.Property(year)]</label>
-									</control>
-									<control type="label">
-										<left>480</left>
-										<top>0</top>
-										<width>150</width>
-										<height>72</height>
-										<font>L_Meta</font>
-										<textcolor>99FFFFFF</textcolor>
-										<selectedcolor>99FFFFFF</selectedcolor>
-										<aligny>center</aligny>
-										<label>$INFO[ListItem.Property(what)]</label>
-										<visible>!ListItem.Property(lacks)</visible>
-									</control>
-									<control type="label">
-										<left>480</left>
-										<top>0</top>
-										<width>150</width>
-										<height>72</height>
-										<font>L_Meta</font>
-										<textcolor>FFF59E0B</textcolor>
-										<selectedcolor>FFF59E0B</selectedcolor>
-										<aligny>center</aligny>
-										<label>$INFO[ListItem.Property(what)]</label>
-										<visible>ListItem.Property(lacks)</visible>
-									</control>
-									<control type="label">
-										<left>640</left>
-										<top>0</top>
-										<width>160</width>
-										<height>72</height>
-										<font>L_Meta</font>
-										<textcolor>99FFFFFF</textcolor>
-										<selectedcolor>99FFFFFF</selectedcolor>
-										<align>right</align>
-										<aligny>center</aligny>
-										<label>$INFO[ListItem.Property(size)]</label>
-									</control>
-									<control type="image">
-										<left>818</left>
-										<top>21</top>
-										<width>30</width>
-										<height>30</height>
-										<texture colordiffuse="FFE6E6E8">lumen/tick.png</texture>
-										<visible>ListItem.Property(watched)</visible>
-									</control>
-								</itemlayout>
-								<focusedlayout width="880" height="72">
-									<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)">
-										<param name="left" value="0" />
-										<param name="top" value="0" />
-										<param name="w" value="880" />
-										<param name="h" value="72" />
-										<param name="texture" value="lumen/list_pill.png" />
-										<param name="colour" value="lumen_focus" />
-										<param name="border" value="32" />
-										<param name="on" value="[Control.HasFocus(1451) | [!Control.IsVisible(1451) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1451))]]" />
+								<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+									<param name="of" value="1451" />
+									<param name="left" value="456" />
+									<param name="top" value="236" />
+									<param name="w" value="880" />
+									<param name="h" value="72" />
+									<param name="at" value="Position" />
+									<param name="by" value="0,72" />
+									<param name="first" value="false" />
+									<param name="texture" value="lumen/list_pill.png" />
+									<param name="colour" value="lumen_focus" />
+									<param name="border" value="32" />
+									<param name="shown" value="Control.HasFocus(1451) + Integer.IsGreater(Container(1451).NumAllItems,0)" />
+								</include>
+								<control type="list" id="1451">
+									<left>456</left>
+									<top>236</top>
+									<width>880</width>
+									<height>S_by72n792</height>
+									<orientation>vertical</orientation>
+									<onup>1405</onup>
+									<onleft>1440</onleft>
+									<onback>1440</onback>
+									<ondown>noop</ondown>
+									<onright condition="!String.IsEmpty(Container(1451).ListItem.Property(jump))">SetFocus(16$INFO[Container(1451).ListItem.Property(jump)])</onright>
+									<onright condition="!!String.IsEmpty(Container(1451).ListItem.Property(jump))">noop</onright>
+									<pagecontrol>1461</pagecontrol>
+									<include content="L_RowClick">
+										<param name="id" value="1451" />
 									</include>
-									<control type="image">
-										<left>0</left>
-										<top>0</top>
-										<width>880</width>
-										<height>72</height>
-										<texture border="32" colordiffuse="26FFFFFF">lumen/list_pill.png</texture>
-										<visible>![Control.HasFocus(1451) | [!Control.IsVisible(1451) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1451))]]</visible>
-									</control>
-									<control type="group">
-										<include content="L_InkUnder">
-											<param name="of" value="1451" />
-										</include>
+									<include content="L_Scroll">
+										<param name="time" value="200" />
+									</include>
+									<preloaditems>1</preloaditems>
+									<itemlayout width="880" height="72">
 										<control type="group">
 											<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
 											<control type="image">
@@ -2019,100 +1919,30 @@
 											<texture colordiffuse="FFE6E6E8">lumen/tick.png</texture>
 											<visible>ListItem.Property(watched)</visible>
 										</control>
-									</control>
-									<control type="group">
-										<visible>![Control.HasFocus(1451) | [!Control.IsVisible(1451) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1451))]]</visible>
-										<control type="group">
-											<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
-											<control type="image">
-												<left>30</left>
-												<top>6</top>
-												<width>40</width>
-												<height>60</height>
-												<texture diffuse="lumen/mask_poster_small.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
-											</control>
-											<control type="image">
-												<left>30</left>
-												<top>6</top>
-												<width>40</width>
-												<height>60</height>
-												<aspectratio scalediffuse="false">scale</aspectratio>
-												<texture diffuse="lumen/mask_poster_small.png" background="true">$INFO[ListItem.Property(poster)]</texture>
-											</control>
-										</control>
-										<control type="label">
-											<left>88</left>
-											<top>0</top>
-											<width>272</width>
-											<height>72</height>
-											<font>L_Menu</font>
-											<textcolor>FFE6E6E8</textcolor>
-											<selectedcolor>FFE6E6E8</selectedcolor>
-											<aligny>center</aligny>
-											<label>$INFO[ListItem.Label]</label>
-										</control>
-										<control type="label">
-											<left>380</left>
-											<top>0</top>
-											<width>90</width>
-											<height>72</height>
-											<font>L_Meta</font>
-											<textcolor>99FFFFFF</textcolor>
-											<selectedcolor>99FFFFFF</selectedcolor>
-											<aligny>center</aligny>
-											<label>$INFO[ListItem.Property(year)]</label>
-										</control>
-										<control type="label">
-											<left>480</left>
-											<top>0</top>
-											<width>150</width>
-											<height>72</height>
-											<font>L_Meta</font>
-											<textcolor>99FFFFFF</textcolor>
-											<selectedcolor>99FFFFFF</selectedcolor>
-											<aligny>center</aligny>
-											<label>$INFO[ListItem.Property(what)]</label>
-											<visible>!ListItem.Property(lacks)</visible>
-										</control>
-										<control type="label">
-											<left>480</left>
-											<top>0</top>
-											<width>150</width>
-											<height>72</height>
-											<font>L_Meta</font>
-											<textcolor>FFF59E0B</textcolor>
-											<selectedcolor>FFF59E0B</selectedcolor>
-											<aligny>center</aligny>
-											<label>$INFO[ListItem.Property(what)]</label>
-											<visible>ListItem.Property(lacks)</visible>
-										</control>
-										<control type="label">
-											<left>640</left>
-											<top>0</top>
-											<width>160</width>
-											<height>72</height>
-											<font>L_Meta</font>
-											<textcolor>99FFFFFF</textcolor>
-											<selectedcolor>99FFFFFF</selectedcolor>
-											<align>right</align>
-											<aligny>center</aligny>
-											<label>$INFO[ListItem.Property(size)]</label>
-										</control>
-										<control type="image">
-											<left>818</left>
-											<top>21</top>
-											<width>30</width>
-											<height>30</height>
-											<texture colordiffuse="FFE6E6E8">lumen/tick.png</texture>
-											<visible>ListItem.Property(watched)</visible>
-										</control>
-									</control>
-									<control type="group">
-										<include content="L_InkOver">
-											<param name="of" value="1451" />
+									</itemlayout>
+									<focusedlayout width="880" height="72">
+										<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)">
+											<param name="left" value="0" />
+											<param name="top" value="0" />
+											<param name="w" value="880" />
+											<param name="h" value="72" />
+											<param name="texture" value="lumen/list_pill.png" />
+											<param name="colour" value="lumen_focus" />
+											<param name="border" value="32" />
+											<param name="on" value="[Control.HasFocus(1451) | [!Control.IsVisible(1451) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1451))]]" />
 										</include>
+										<control type="image">
+											<left>0</left>
+											<top>0</top>
+											<width>880</width>
+											<height>72</height>
+											<texture border="32" colordiffuse="26FFFFFF">lumen/list_pill.png</texture>
+											<visible>![Control.HasFocus(1451) | [!Control.IsVisible(1451) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1451))]]</visible>
+										</control>
 										<control type="group">
-											<visible>[Control.HasFocus(1451) | [!Control.IsVisible(1451) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1451))]]</visible>
+											<include content="L_InkUnder">
+												<param name="of" value="1451" />
+											</include>
 											<control type="group">
 												<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
 												<control type="image">
@@ -2120,7 +1950,7 @@
 													<top>6</top>
 													<width>40</width>
 													<height>60</height>
-													<texture diffuse="lumen/mask_poster_small.png" colordiffuse="26000000">lumen/white.png</texture>
+													<texture diffuse="lumen/mask_poster_small.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
 												</control>
 												<control type="image">
 													<left>30</left>
@@ -2136,9 +1966,9 @@
 												<top>0</top>
 												<width>272</width>
 												<height>72</height>
-												<font>L_MenuFocus</font>
-												<textcolor>FF141418</textcolor>
-												<selectedcolor>FF141418</selectedcolor>
+												<font>L_Menu</font>
+												<textcolor>FFE6E6E8</textcolor>
+												<selectedcolor>FFE6E6E8</selectedcolor>
 												<aligny>center</aligny>
 												<label>$INFO[ListItem.Label]</label>
 											</control>
@@ -2148,8 +1978,8 @@
 												<width>90</width>
 												<height>72</height>
 												<font>L_Meta</font>
-												<textcolor>B3141418</textcolor>
-												<selectedcolor>B3141418</selectedcolor>
+												<textcolor>99FFFFFF</textcolor>
+												<selectedcolor>99FFFFFF</selectedcolor>
 												<aligny>center</aligny>
 												<label>$INFO[ListItem.Property(year)]</label>
 											</control>
@@ -2159,8 +1989,8 @@
 												<width>150</width>
 												<height>72</height>
 												<font>L_Meta</font>
-												<textcolor>B3141418</textcolor>
-												<selectedcolor>B3141418</selectedcolor>
+												<textcolor>99FFFFFF</textcolor>
+												<selectedcolor>99FFFFFF</selectedcolor>
 												<aligny>center</aligny>
 												<label>$INFO[ListItem.Property(what)]</label>
 												<visible>!ListItem.Property(lacks)</visible>
@@ -2171,8 +2001,8 @@
 												<width>150</width>
 												<height>72</height>
 												<font>L_Meta</font>
-												<textcolor>FF8A4B00</textcolor>
-												<selectedcolor>FF8A4B00</selectedcolor>
+												<textcolor>FFF59E0B</textcolor>
+												<selectedcolor>FFF59E0B</selectedcolor>
 												<aligny>center</aligny>
 												<label>$INFO[ListItem.Property(what)]</label>
 												<visible>ListItem.Property(lacks)</visible>
@@ -2183,8 +2013,8 @@
 												<width>160</width>
 												<height>72</height>
 												<font>L_Meta</font>
-												<textcolor>B3141418</textcolor>
-												<selectedcolor>B3141418</selectedcolor>
+												<textcolor>99FFFFFF</textcolor>
+												<selectedcolor>99FFFFFF</selectedcolor>
 												<align>right</align>
 												<aligny>center</aligny>
 												<label>$INFO[ListItem.Property(size)]</label>
@@ -2194,118 +2024,300 @@
 												<top>21</top>
 												<width>30</width>
 												<height>30</height>
-												<texture colordiffuse="FF141418">lumen/tick.png</texture>
+												<texture colordiffuse="FFE6E6E8">lumen/tick.png</texture>
 												<visible>ListItem.Property(watched)</visible>
 											</control>
 										</control>
-									</control>
-								</focusedlayout>
-								<content target="videos" sortby="playlist">$VAR[L_LibraryListMoviesLines]</content>
-								<animation type="Focus" reversible="false">
-									<effect type="fade" start="100" end="100" time="0" />
-								</animation>
-								<animation type="Unfocus" reversible="false">
-									<effect type="fade" start="100" end="100" time="0" />
-								</animation>
-								<onfocus>SetProperty(lumen.on.Includes_LumenLibraryTab.1451,1,home)</onfocus>
-								<onunfocus>ClearProperty(lumen.on.Includes_LumenLibraryTab.1451,home)</onunfocus>
+										<control type="group">
+											<visible>![Control.HasFocus(1451) | [!Control.IsVisible(1451) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1451))]]</visible>
+											<control type="group">
+												<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
+												<control type="image">
+													<left>30</left>
+													<top>6</top>
+													<width>40</width>
+													<height>60</height>
+													<texture diffuse="lumen/mask_poster_small.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
+												</control>
+												<control type="image">
+													<left>30</left>
+													<top>6</top>
+													<width>40</width>
+													<height>60</height>
+													<aspectratio scalediffuse="false">scale</aspectratio>
+													<texture diffuse="lumen/mask_poster_small.png" background="true">$INFO[ListItem.Property(poster)]</texture>
+												</control>
+											</control>
+											<control type="label">
+												<left>88</left>
+												<top>0</top>
+												<width>272</width>
+												<height>72</height>
+												<font>L_Menu</font>
+												<textcolor>FFE6E6E8</textcolor>
+												<selectedcolor>FFE6E6E8</selectedcolor>
+												<aligny>center</aligny>
+												<label>$INFO[ListItem.Label]</label>
+											</control>
+											<control type="label">
+												<left>380</left>
+												<top>0</top>
+												<width>90</width>
+												<height>72</height>
+												<font>L_Meta</font>
+												<textcolor>99FFFFFF</textcolor>
+												<selectedcolor>99FFFFFF</selectedcolor>
+												<aligny>center</aligny>
+												<label>$INFO[ListItem.Property(year)]</label>
+											</control>
+											<control type="label">
+												<left>480</left>
+												<top>0</top>
+												<width>150</width>
+												<height>72</height>
+												<font>L_Meta</font>
+												<textcolor>99FFFFFF</textcolor>
+												<selectedcolor>99FFFFFF</selectedcolor>
+												<aligny>center</aligny>
+												<label>$INFO[ListItem.Property(what)]</label>
+												<visible>!ListItem.Property(lacks)</visible>
+											</control>
+											<control type="label">
+												<left>480</left>
+												<top>0</top>
+												<width>150</width>
+												<height>72</height>
+												<font>L_Meta</font>
+												<textcolor>FFF59E0B</textcolor>
+												<selectedcolor>FFF59E0B</selectedcolor>
+												<aligny>center</aligny>
+												<label>$INFO[ListItem.Property(what)]</label>
+												<visible>ListItem.Property(lacks)</visible>
+											</control>
+											<control type="label">
+												<left>640</left>
+												<top>0</top>
+												<width>160</width>
+												<height>72</height>
+												<font>L_Meta</font>
+												<textcolor>99FFFFFF</textcolor>
+												<selectedcolor>99FFFFFF</selectedcolor>
+												<align>right</align>
+												<aligny>center</aligny>
+												<label>$INFO[ListItem.Property(size)]</label>
+											</control>
+											<control type="image">
+												<left>818</left>
+												<top>21</top>
+												<width>30</width>
+												<height>30</height>
+												<texture colordiffuse="FFE6E6E8">lumen/tick.png</texture>
+												<visible>ListItem.Property(watched)</visible>
+											</control>
+										</control>
+										<control type="group">
+											<include content="L_InkOver">
+												<param name="of" value="1451" />
+											</include>
+											<control type="group">
+												<visible>[Control.HasFocus(1451) | [!Control.IsVisible(1451) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1451))]]</visible>
+												<control type="group">
+													<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
+													<control type="image">
+														<left>30</left>
+														<top>6</top>
+														<width>40</width>
+														<height>60</height>
+														<texture diffuse="lumen/mask_poster_small.png" colordiffuse="26000000">lumen/white.png</texture>
+													</control>
+													<control type="image">
+														<left>30</left>
+														<top>6</top>
+														<width>40</width>
+														<height>60</height>
+														<aspectratio scalediffuse="false">scale</aspectratio>
+														<texture diffuse="lumen/mask_poster_small.png" background="true">$INFO[ListItem.Property(poster)]</texture>
+													</control>
+												</control>
+												<control type="label">
+													<left>88</left>
+													<top>0</top>
+													<width>272</width>
+													<height>72</height>
+													<font>L_MenuFocus</font>
+													<textcolor>FF141418</textcolor>
+													<selectedcolor>FF141418</selectedcolor>
+													<aligny>center</aligny>
+													<label>$INFO[ListItem.Label]</label>
+												</control>
+												<control type="label">
+													<left>380</left>
+													<top>0</top>
+													<width>90</width>
+													<height>72</height>
+													<font>L_Meta</font>
+													<textcolor>B3141418</textcolor>
+													<selectedcolor>B3141418</selectedcolor>
+													<aligny>center</aligny>
+													<label>$INFO[ListItem.Property(year)]</label>
+												</control>
+												<control type="label">
+													<left>480</left>
+													<top>0</top>
+													<width>150</width>
+													<height>72</height>
+													<font>L_Meta</font>
+													<textcolor>B3141418</textcolor>
+													<selectedcolor>B3141418</selectedcolor>
+													<aligny>center</aligny>
+													<label>$INFO[ListItem.Property(what)]</label>
+													<visible>!ListItem.Property(lacks)</visible>
+												</control>
+												<control type="label">
+													<left>480</left>
+													<top>0</top>
+													<width>150</width>
+													<height>72</height>
+													<font>L_Meta</font>
+													<textcolor>FF8A4B00</textcolor>
+													<selectedcolor>FF8A4B00</selectedcolor>
+													<aligny>center</aligny>
+													<label>$INFO[ListItem.Property(what)]</label>
+													<visible>ListItem.Property(lacks)</visible>
+												</control>
+												<control type="label">
+													<left>640</left>
+													<top>0</top>
+													<width>160</width>
+													<height>72</height>
+													<font>L_Meta</font>
+													<textcolor>B3141418</textcolor>
+													<selectedcolor>B3141418</selectedcolor>
+													<align>right</align>
+													<aligny>center</aligny>
+													<label>$INFO[ListItem.Property(size)]</label>
+												</control>
+												<control type="image">
+													<left>818</left>
+													<top>21</top>
+													<width>30</width>
+													<height>30</height>
+													<texture colordiffuse="FF141418">lumen/tick.png</texture>
+													<visible>ListItem.Property(watched)</visible>
+												</control>
+											</control>
+										</control>
+									</focusedlayout>
+									<content target="videos" sortby="playlist">$VAR[L_LibraryListMoviesLines]</content>
+									<animation type="Focus" reversible="false">
+										<effect type="fade" start="100" end="100" time="0" />
+									</animation>
+									<animation type="Unfocus" reversible="false">
+										<effect type="fade" start="100" end="100" time="0" />
+									</animation>
+									<onfocus>SetProperty(lumen.on.Includes_LumenLibraryTab.1451,1,home)</onfocus>
+									<onunfocus>ClearProperty(lumen.on.Includes_LumenLibraryTab.1451,home)</onunfocus>
+								</control>
 							</control>
 						</control>
-						<include content="L_ScrollBar">
-							<param name="id" value="1461" />
-							<param name="of" value="1451" />
-							<param name="left" value="1890" />
-							<param name="top" value="236" />
-							<param name="height" value="S_by72n792" />
-						</include>
 						<control type="group">
-							<visible>true + !String.IsEmpty(Window(Home).Property(lumen.jump.movie))</visible>
-							<include>L_SwapIn</include>
-							<control type="label">
-								<left>1342</left>
-								<top>248</top>
-								<width>44</width>
-								<height>768</height>
-								<font>L_Small</font>
-								<textcolor>80FFFFFF</textcolor>
-								<align>center</align>
-								<aligny>center</aligny>
-								<wrapmultiline>true</wrapmultiline>
-								<label>$INFO[Window(Home).Property(lumen.jump.movie)]</label>
-								<visible>!ControlGroup(1600).HasFocus()</visible>
-							</control>
-							<control type="grouplist" id="1600">
-								<left>1342</left>
-								<top>248</top>
-								<width>44</width>
-								<height>768</height>
-								<visible allowhiddenfocus="true">ControlGroup(1600).HasFocus()</visible>
-								<orientation>vertical</orientation>
-								<align>center</align>
-								<itemgap>0</itemgap>
-								<onleft>1451</onleft>
-								<onright>noop</onright>
-								<onup>noop</onup>
-								<ondown>noop</ondown>
-								<include content="L_LettersSmall">
-									<param name="base" value="16" />
-									<param name="wall" value="movie" />
-									<param name="of" value="1451" />
-									<param name="how" value="across=1&amp;lines=11" />
-								</include>
-							</control>
-							<!-- its light -->
-							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
-								<control type="grouplist">
+							<include condition="!Skin.HasSetting(lumen_lite)">L_WallEdgeBack</include>
+							<include content="L_ScrollBar">
+								<param name="id" value="1461" />
+								<param name="of" value="1451" />
+								<param name="left" value="1890" />
+								<param name="top" value="236" />
+								<param name="height" value="S_by72n792" />
+							</include>
+							<control type="group">
+								<visible>true + !String.IsEmpty(Window(Home).Property(lumen.jump.movie))</visible>
+								<include>L_SwapIn</include>
+								<control type="label">
 									<left>1342</left>
 									<top>248</top>
 									<width>44</width>
 									<height>768</height>
+									<font>L_Small</font>
+									<textcolor>80FFFFFF</textcolor>
+									<align>center</align>
+									<aligny>center</aligny>
+									<wrapmultiline>true</wrapmultiline>
+									<label>$INFO[Window(Home).Property(lumen.jump.movie)]</label>
+									<visible>!ControlGroup(1600).HasFocus()</visible>
+								</control>
+								<control type="grouplist" id="1600">
+									<left>1342</left>
+									<top>248</top>
+									<width>44</width>
+									<height>768</height>
+									<visible allowhiddenfocus="true">ControlGroup(1600).HasFocus()</visible>
 									<orientation>vertical</orientation>
 									<align>center</align>
 									<itemgap>0</itemgap>
-									<visible allowhiddenfocus="true">ControlGroup(1600).HasFocus()</visible>
-									<include content="L_LettersSmallLit">
-									<param name="base" value="16" />
-									<param name="wall" value="movie" />
-									<param name="of" value="1451" />
-									<param name="how" value="across=1&amp;lines=11" />
+									<onleft>1451</onleft>
+									<onright>noop</onright>
+									<onup>noop</onup>
+									<ondown>noop</ondown>
+									<include content="L_LettersSmall">
+										<param name="base" value="16" />
+										<param name="wall" value="movie" />
+										<param name="of" value="1451" />
+										<param name="how" value="across=1&amp;lines=11" />
+									</include>
+								</control>
+								<!-- its light -->
+								<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+									<control type="grouplist">
+										<left>1342</left>
+										<top>248</top>
+										<width>44</width>
+										<height>768</height>
+										<orientation>vertical</orientation>
+										<align>center</align>
+										<itemgap>0</itemgap>
+										<visible allowhiddenfocus="true">ControlGroup(1600).HasFocus()</visible>
+										<include content="L_LettersSmallLit">
+										<param name="base" value="16" />
+										<param name="wall" value="movie" />
+										<param name="of" value="1451" />
+										<param name="how" value="across=1&amp;lines=11" />
+									</include>
+									</control>
 								</include>
-								</control>
-							</include>
-							<!-- /light -->
-							<control type="group">
-								<left>776</left>
-								<top>482</top>
-								<width>240</width>
-								<height>240</height>
-								<visible>ControlGroup(1600).HasFocus()</visible>
-								<include>L_SwapIn</include>
-								<control type="image">
-									<left>0</left>
-									<top>0</top>
+								<!-- /light -->
+								<control type="group">
+									<left>776</left>
+									<top>482</top>
 									<width>240</width>
 									<height>240</height>
-									<texture border="32" colordiffuse="E61C1C22">lumen/panel.png</texture>
-								</control>
-								<control type="image">
-									<left>0</left>
-									<top>0</top>
-									<width>240</width>
-									<height>240</height>
-									<texture border="32" colordiffuse="lumen_edge">lumen/card_edge.png</texture>
-								</control>
-								<control type="label">
-									<left>0</left>
-									<top>0</top>
-									<width>240</width>
-									<height>240</height>
-									<font>L_Title</font>
-									<textcolor>FFFFFFFF</textcolor>
-									<selectedcolor>FFFFFFFF</selectedcolor>
-									<align>center</align>
-									<aligny>center</aligny>
-									<label>$INFO[Window(Home).Property(lumen.jump.big)]</label>
+									<visible>ControlGroup(1600).HasFocus()</visible>
+									<include>L_SwapIn</include>
+									<control type="image">
+										<left>0</left>
+										<top>0</top>
+										<width>240</width>
+										<height>240</height>
+										<texture border="32" colordiffuse="E61C1C22">lumen/panel.png</texture>
+									</control>
+									<control type="image">
+										<left>0</left>
+										<top>0</top>
+										<width>240</width>
+										<height>240</height>
+										<texture border="32" colordiffuse="lumen_edge">lumen/card_edge.png</texture>
+									</control>
+									<control type="label">
+										<left>0</left>
+										<top>0</top>
+										<width>240</width>
+										<height>240</height>
+										<font>L_Title</font>
+										<textcolor>FFFFFFFF</textcolor>
+										<selectedcolor>FFFFFFFF</selectedcolor>
+										<align>center</align>
+										<aligny>center</aligny>
+										<label>$INFO[Window(Home).Property(lumen.jump.big)]</label>
+									</control>
 								</control>
 							</control>
 						</control>
@@ -2349,155 +2361,49 @@
 							<param name="below" value="String.IsEqual(Container(1440).ListItem.Property(key),unwatched) | String.IsEqual(Container(1440).ListItem.Property(key),sets) | String.IsEqual(Container(1440).ListItem.Property(key),downloading) | String.IsEqual(Container(1440).ListItem.Property(key),downloaded) | String.IsEqual(Container(1440).ListItem.Property(key),manage)" />
 						</include>
 						<control type="group">
-							<include content="L_TitlesArrive" condition="!Skin.HasSetting(lumen_lite)">
-								<param name="id" value="1452" />
-							</include>
-							<include content="L_ListClocks" condition="!Skin.HasSetting(lumen_lite)">
-								<param name="of" value="1452" />
-							</include>
-							<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
-								<param name="of" value="1452" />
-								<param name="left" value="456" />
-								<param name="top" value="236" />
-								<param name="w" value="880" />
-								<param name="h" value="72" />
-								<param name="at" value="Position" />
-								<param name="by" value="0,72" />
-								<param name="first" value="false" />
-								<param name="texture" value="lumen/list_pill.png" />
-								<param name="colour" value="lumen_focus" />
-								<param name="border" value="32" />
-								<param name="shown" value="Control.HasFocus(1452) + Integer.IsGreater(Container(1452).NumAllItems,0)" />
-							</include>
-							<control type="list" id="1452">
-								<left>456</left>
-								<top>236</top>
-								<width>880</width>
-								<height>S_by72n792</height>
-								<orientation>vertical</orientation>
-								<onup>1405</onup>
-								<onleft>1440</onleft>
-								<onback>1440</onback>
-								<ondown>noop</ondown>
-								<onright condition="!String.IsEmpty(Container(1452).ListItem.Property(jump))">SetFocus(18$INFO[Container(1452).ListItem.Property(jump)])</onright>
-								<onright condition="!!String.IsEmpty(Container(1452).ListItem.Property(jump))">noop</onright>
-								<pagecontrol>1462</pagecontrol>
-								<include content="L_RowClick">
+							<include condition="!Skin.HasSetting(lumen_lite)">L_WallsBack</include>
+							<control type="group">
+								<include content="L_TitlesArrive" condition="!Skin.HasSetting(lumen_lite)">
 									<param name="id" value="1452" />
 								</include>
-								<include content="L_Scroll">
-									<param name="time" value="200" />
+								<include content="L_ListClocks" condition="!Skin.HasSetting(lumen_lite)">
+									<param name="of" value="1452" />
 								</include>
-								<preloaditems>1</preloaditems>
-								<itemlayout width="880" height="72">
-									<control type="group">
-										<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
-										<control type="image">
-											<left>30</left>
-											<top>6</top>
-											<width>40</width>
-											<height>60</height>
-											<texture diffuse="lumen/mask_poster_small.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
-										</control>
-										<control type="image">
-											<left>30</left>
-											<top>6</top>
-											<width>40</width>
-											<height>60</height>
-											<aspectratio scalediffuse="false">scale</aspectratio>
-											<texture diffuse="lumen/mask_poster_small.png" background="true">$INFO[ListItem.Property(poster)]</texture>
-										</control>
-									</control>
-									<control type="label">
-										<left>88</left>
-										<top>0</top>
-										<width>272</width>
-										<height>72</height>
-										<font>L_Menu</font>
-										<textcolor>FFE6E6E8</textcolor>
-										<selectedcolor>FFE6E6E8</selectedcolor>
-										<aligny>center</aligny>
-										<label>$INFO[ListItem.Label]</label>
-									</control>
-									<control type="label">
-										<left>380</left>
-										<top>0</top>
-										<width>90</width>
-										<height>72</height>
-										<font>L_Meta</font>
-										<textcolor>99FFFFFF</textcolor>
-										<selectedcolor>99FFFFFF</selectedcolor>
-										<aligny>center</aligny>
-										<label>$INFO[ListItem.Property(year)]</label>
-									</control>
-									<control type="label">
-										<left>480</left>
-										<top>0</top>
-										<width>150</width>
-										<height>72</height>
-										<font>L_Meta</font>
-										<textcolor>99FFFFFF</textcolor>
-										<selectedcolor>99FFFFFF</selectedcolor>
-										<aligny>center</aligny>
-										<label>$INFO[ListItem.Property(what)]</label>
-										<visible>!ListItem.Property(lacks)</visible>
-									</control>
-									<control type="label">
-										<left>480</left>
-										<top>0</top>
-										<width>150</width>
-										<height>72</height>
-										<font>L_Meta</font>
-										<textcolor>FFF59E0B</textcolor>
-										<selectedcolor>FFF59E0B</selectedcolor>
-										<aligny>center</aligny>
-										<label>$INFO[ListItem.Property(what)]</label>
-										<visible>ListItem.Property(lacks)</visible>
-									</control>
-									<control type="label">
-										<left>640</left>
-										<top>0</top>
-										<width>160</width>
-										<height>72</height>
-										<font>L_Meta</font>
-										<textcolor>99FFFFFF</textcolor>
-										<selectedcolor>99FFFFFF</selectedcolor>
-										<align>right</align>
-										<aligny>center</aligny>
-										<label>$INFO[ListItem.Property(size)]</label>
-									</control>
-									<control type="image">
-										<left>818</left>
-										<top>21</top>
-										<width>30</width>
-										<height>30</height>
-										<texture colordiffuse="FFE6E6E8">lumen/tick.png</texture>
-										<visible>ListItem.Property(watched)</visible>
-									</control>
-								</itemlayout>
-								<focusedlayout width="880" height="72">
-									<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)">
-										<param name="left" value="0" />
-										<param name="top" value="0" />
-										<param name="w" value="880" />
-										<param name="h" value="72" />
-										<param name="texture" value="lumen/list_pill.png" />
-										<param name="colour" value="lumen_focus" />
-										<param name="border" value="32" />
-										<param name="on" value="[Control.HasFocus(1452) | [!Control.IsVisible(1452) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1452))]]" />
+								<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+									<param name="of" value="1452" />
+									<param name="left" value="456" />
+									<param name="top" value="236" />
+									<param name="w" value="880" />
+									<param name="h" value="72" />
+									<param name="at" value="Position" />
+									<param name="by" value="0,72" />
+									<param name="first" value="false" />
+									<param name="texture" value="lumen/list_pill.png" />
+									<param name="colour" value="lumen_focus" />
+									<param name="border" value="32" />
+									<param name="shown" value="Control.HasFocus(1452) + Integer.IsGreater(Container(1452).NumAllItems,0)" />
+								</include>
+								<control type="list" id="1452">
+									<left>456</left>
+									<top>236</top>
+									<width>880</width>
+									<height>S_by72n792</height>
+									<orientation>vertical</orientation>
+									<onup>1405</onup>
+									<onleft>1440</onleft>
+									<onback>1440</onback>
+									<ondown>noop</ondown>
+									<onright condition="!String.IsEmpty(Container(1452).ListItem.Property(jump))">SetFocus(18$INFO[Container(1452).ListItem.Property(jump)])</onright>
+									<onright condition="!!String.IsEmpty(Container(1452).ListItem.Property(jump))">noop</onright>
+									<pagecontrol>1462</pagecontrol>
+									<include content="L_RowClick">
+										<param name="id" value="1452" />
 									</include>
-									<control type="image">
-										<left>0</left>
-										<top>0</top>
-										<width>880</width>
-										<height>72</height>
-										<texture border="32" colordiffuse="26FFFFFF">lumen/list_pill.png</texture>
-										<visible>![Control.HasFocus(1452) | [!Control.IsVisible(1452) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1452))]]</visible>
-									</control>
-									<control type="group">
-										<include content="L_InkUnder">
-											<param name="of" value="1452" />
-										</include>
+									<include content="L_Scroll">
+										<param name="time" value="200" />
+									</include>
+									<preloaditems>1</preloaditems>
+									<itemlayout width="880" height="72">
 										<control type="group">
 											<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
 											<control type="image">
@@ -2582,100 +2488,30 @@
 											<texture colordiffuse="FFE6E6E8">lumen/tick.png</texture>
 											<visible>ListItem.Property(watched)</visible>
 										</control>
-									</control>
-									<control type="group">
-										<visible>![Control.HasFocus(1452) | [!Control.IsVisible(1452) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1452))]]</visible>
-										<control type="group">
-											<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
-											<control type="image">
-												<left>30</left>
-												<top>6</top>
-												<width>40</width>
-												<height>60</height>
-												<texture diffuse="lumen/mask_poster_small.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
-											</control>
-											<control type="image">
-												<left>30</left>
-												<top>6</top>
-												<width>40</width>
-												<height>60</height>
-												<aspectratio scalediffuse="false">scale</aspectratio>
-												<texture diffuse="lumen/mask_poster_small.png" background="true">$INFO[ListItem.Property(poster)]</texture>
-											</control>
-										</control>
-										<control type="label">
-											<left>88</left>
-											<top>0</top>
-											<width>272</width>
-											<height>72</height>
-											<font>L_Menu</font>
-											<textcolor>FFE6E6E8</textcolor>
-											<selectedcolor>FFE6E6E8</selectedcolor>
-											<aligny>center</aligny>
-											<label>$INFO[ListItem.Label]</label>
-										</control>
-										<control type="label">
-											<left>380</left>
-											<top>0</top>
-											<width>90</width>
-											<height>72</height>
-											<font>L_Meta</font>
-											<textcolor>99FFFFFF</textcolor>
-											<selectedcolor>99FFFFFF</selectedcolor>
-											<aligny>center</aligny>
-											<label>$INFO[ListItem.Property(year)]</label>
-										</control>
-										<control type="label">
-											<left>480</left>
-											<top>0</top>
-											<width>150</width>
-											<height>72</height>
-											<font>L_Meta</font>
-											<textcolor>99FFFFFF</textcolor>
-											<selectedcolor>99FFFFFF</selectedcolor>
-											<aligny>center</aligny>
-											<label>$INFO[ListItem.Property(what)]</label>
-											<visible>!ListItem.Property(lacks)</visible>
-										</control>
-										<control type="label">
-											<left>480</left>
-											<top>0</top>
-											<width>150</width>
-											<height>72</height>
-											<font>L_Meta</font>
-											<textcolor>FFF59E0B</textcolor>
-											<selectedcolor>FFF59E0B</selectedcolor>
-											<aligny>center</aligny>
-											<label>$INFO[ListItem.Property(what)]</label>
-											<visible>ListItem.Property(lacks)</visible>
-										</control>
-										<control type="label">
-											<left>640</left>
-											<top>0</top>
-											<width>160</width>
-											<height>72</height>
-											<font>L_Meta</font>
-											<textcolor>99FFFFFF</textcolor>
-											<selectedcolor>99FFFFFF</selectedcolor>
-											<align>right</align>
-											<aligny>center</aligny>
-											<label>$INFO[ListItem.Property(size)]</label>
-										</control>
-										<control type="image">
-											<left>818</left>
-											<top>21</top>
-											<width>30</width>
-											<height>30</height>
-											<texture colordiffuse="FFE6E6E8">lumen/tick.png</texture>
-											<visible>ListItem.Property(watched)</visible>
-										</control>
-									</control>
-									<control type="group">
-										<include content="L_InkOver">
-											<param name="of" value="1452" />
+									</itemlayout>
+									<focusedlayout width="880" height="72">
+										<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)">
+											<param name="left" value="0" />
+											<param name="top" value="0" />
+											<param name="w" value="880" />
+											<param name="h" value="72" />
+											<param name="texture" value="lumen/list_pill.png" />
+											<param name="colour" value="lumen_focus" />
+											<param name="border" value="32" />
+											<param name="on" value="[Control.HasFocus(1452) | [!Control.IsVisible(1452) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1452))]]" />
 										</include>
+										<control type="image">
+											<left>0</left>
+											<top>0</top>
+											<width>880</width>
+											<height>72</height>
+											<texture border="32" colordiffuse="26FFFFFF">lumen/list_pill.png</texture>
+											<visible>![Control.HasFocus(1452) | [!Control.IsVisible(1452) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1452))]]</visible>
+										</control>
 										<control type="group">
-											<visible>[Control.HasFocus(1452) | [!Control.IsVisible(1452) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1452))]]</visible>
+											<include content="L_InkUnder">
+												<param name="of" value="1452" />
+											</include>
 											<control type="group">
 												<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
 												<control type="image">
@@ -2683,7 +2519,7 @@
 													<top>6</top>
 													<width>40</width>
 													<height>60</height>
-													<texture diffuse="lumen/mask_poster_small.png" colordiffuse="26000000">lumen/white.png</texture>
+													<texture diffuse="lumen/mask_poster_small.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
 												</control>
 												<control type="image">
 													<left>30</left>
@@ -2699,9 +2535,9 @@
 												<top>0</top>
 												<width>272</width>
 												<height>72</height>
-												<font>L_MenuFocus</font>
-												<textcolor>FF141418</textcolor>
-												<selectedcolor>FF141418</selectedcolor>
+												<font>L_Menu</font>
+												<textcolor>FFE6E6E8</textcolor>
+												<selectedcolor>FFE6E6E8</selectedcolor>
 												<aligny>center</aligny>
 												<label>$INFO[ListItem.Label]</label>
 											</control>
@@ -2711,8 +2547,8 @@
 												<width>90</width>
 												<height>72</height>
 												<font>L_Meta</font>
-												<textcolor>B3141418</textcolor>
-												<selectedcolor>B3141418</selectedcolor>
+												<textcolor>99FFFFFF</textcolor>
+												<selectedcolor>99FFFFFF</selectedcolor>
 												<aligny>center</aligny>
 												<label>$INFO[ListItem.Property(year)]</label>
 											</control>
@@ -2722,8 +2558,8 @@
 												<width>150</width>
 												<height>72</height>
 												<font>L_Meta</font>
-												<textcolor>B3141418</textcolor>
-												<selectedcolor>B3141418</selectedcolor>
+												<textcolor>99FFFFFF</textcolor>
+												<selectedcolor>99FFFFFF</selectedcolor>
 												<aligny>center</aligny>
 												<label>$INFO[ListItem.Property(what)]</label>
 												<visible>!ListItem.Property(lacks)</visible>
@@ -2734,8 +2570,8 @@
 												<width>150</width>
 												<height>72</height>
 												<font>L_Meta</font>
-												<textcolor>FF8A4B00</textcolor>
-												<selectedcolor>FF8A4B00</selectedcolor>
+												<textcolor>FFF59E0B</textcolor>
+												<selectedcolor>FFF59E0B</selectedcolor>
 												<aligny>center</aligny>
 												<label>$INFO[ListItem.Property(what)]</label>
 												<visible>ListItem.Property(lacks)</visible>
@@ -2746,8 +2582,8 @@
 												<width>160</width>
 												<height>72</height>
 												<font>L_Meta</font>
-												<textcolor>B3141418</textcolor>
-												<selectedcolor>B3141418</selectedcolor>
+												<textcolor>99FFFFFF</textcolor>
+												<selectedcolor>99FFFFFF</selectedcolor>
 												<align>right</align>
 												<aligny>center</aligny>
 												<label>$INFO[ListItem.Property(size)]</label>
@@ -2757,118 +2593,300 @@
 												<top>21</top>
 												<width>30</width>
 												<height>30</height>
-												<texture colordiffuse="FF141418">lumen/tick.png</texture>
+												<texture colordiffuse="FFE6E6E8">lumen/tick.png</texture>
 												<visible>ListItem.Property(watched)</visible>
 											</control>
 										</control>
-									</control>
-								</focusedlayout>
-								<content target="videos" sortby="playlist">$VAR[L_LibraryListShowsLines]</content>
-								<animation type="Focus" reversible="false">
-									<effect type="fade" start="100" end="100" time="0" />
-								</animation>
-								<animation type="Unfocus" reversible="false">
-									<effect type="fade" start="100" end="100" time="0" />
-								</animation>
-								<onfocus>SetProperty(lumen.on.Includes_LumenLibraryTab.1452,1,home)</onfocus>
-								<onunfocus>ClearProperty(lumen.on.Includes_LumenLibraryTab.1452,home)</onunfocus>
+										<control type="group">
+											<visible>![Control.HasFocus(1452) | [!Control.IsVisible(1452) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1452))]]</visible>
+											<control type="group">
+												<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
+												<control type="image">
+													<left>30</left>
+													<top>6</top>
+													<width>40</width>
+													<height>60</height>
+													<texture diffuse="lumen/mask_poster_small.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
+												</control>
+												<control type="image">
+													<left>30</left>
+													<top>6</top>
+													<width>40</width>
+													<height>60</height>
+													<aspectratio scalediffuse="false">scale</aspectratio>
+													<texture diffuse="lumen/mask_poster_small.png" background="true">$INFO[ListItem.Property(poster)]</texture>
+												</control>
+											</control>
+											<control type="label">
+												<left>88</left>
+												<top>0</top>
+												<width>272</width>
+												<height>72</height>
+												<font>L_Menu</font>
+												<textcolor>FFE6E6E8</textcolor>
+												<selectedcolor>FFE6E6E8</selectedcolor>
+												<aligny>center</aligny>
+												<label>$INFO[ListItem.Label]</label>
+											</control>
+											<control type="label">
+												<left>380</left>
+												<top>0</top>
+												<width>90</width>
+												<height>72</height>
+												<font>L_Meta</font>
+												<textcolor>99FFFFFF</textcolor>
+												<selectedcolor>99FFFFFF</selectedcolor>
+												<aligny>center</aligny>
+												<label>$INFO[ListItem.Property(year)]</label>
+											</control>
+											<control type="label">
+												<left>480</left>
+												<top>0</top>
+												<width>150</width>
+												<height>72</height>
+												<font>L_Meta</font>
+												<textcolor>99FFFFFF</textcolor>
+												<selectedcolor>99FFFFFF</selectedcolor>
+												<aligny>center</aligny>
+												<label>$INFO[ListItem.Property(what)]</label>
+												<visible>!ListItem.Property(lacks)</visible>
+											</control>
+											<control type="label">
+												<left>480</left>
+												<top>0</top>
+												<width>150</width>
+												<height>72</height>
+												<font>L_Meta</font>
+												<textcolor>FFF59E0B</textcolor>
+												<selectedcolor>FFF59E0B</selectedcolor>
+												<aligny>center</aligny>
+												<label>$INFO[ListItem.Property(what)]</label>
+												<visible>ListItem.Property(lacks)</visible>
+											</control>
+											<control type="label">
+												<left>640</left>
+												<top>0</top>
+												<width>160</width>
+												<height>72</height>
+												<font>L_Meta</font>
+												<textcolor>99FFFFFF</textcolor>
+												<selectedcolor>99FFFFFF</selectedcolor>
+												<align>right</align>
+												<aligny>center</aligny>
+												<label>$INFO[ListItem.Property(size)]</label>
+											</control>
+											<control type="image">
+												<left>818</left>
+												<top>21</top>
+												<width>30</width>
+												<height>30</height>
+												<texture colordiffuse="FFE6E6E8">lumen/tick.png</texture>
+												<visible>ListItem.Property(watched)</visible>
+											</control>
+										</control>
+										<control type="group">
+											<include content="L_InkOver">
+												<param name="of" value="1452" />
+											</include>
+											<control type="group">
+												<visible>[Control.HasFocus(1452) | [!Control.IsVisible(1452) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1452))]]</visible>
+												<control type="group">
+													<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
+													<control type="image">
+														<left>30</left>
+														<top>6</top>
+														<width>40</width>
+														<height>60</height>
+														<texture diffuse="lumen/mask_poster_small.png" colordiffuse="26000000">lumen/white.png</texture>
+													</control>
+													<control type="image">
+														<left>30</left>
+														<top>6</top>
+														<width>40</width>
+														<height>60</height>
+														<aspectratio scalediffuse="false">scale</aspectratio>
+														<texture diffuse="lumen/mask_poster_small.png" background="true">$INFO[ListItem.Property(poster)]</texture>
+													</control>
+												</control>
+												<control type="label">
+													<left>88</left>
+													<top>0</top>
+													<width>272</width>
+													<height>72</height>
+													<font>L_MenuFocus</font>
+													<textcolor>FF141418</textcolor>
+													<selectedcolor>FF141418</selectedcolor>
+													<aligny>center</aligny>
+													<label>$INFO[ListItem.Label]</label>
+												</control>
+												<control type="label">
+													<left>380</left>
+													<top>0</top>
+													<width>90</width>
+													<height>72</height>
+													<font>L_Meta</font>
+													<textcolor>B3141418</textcolor>
+													<selectedcolor>B3141418</selectedcolor>
+													<aligny>center</aligny>
+													<label>$INFO[ListItem.Property(year)]</label>
+												</control>
+												<control type="label">
+													<left>480</left>
+													<top>0</top>
+													<width>150</width>
+													<height>72</height>
+													<font>L_Meta</font>
+													<textcolor>B3141418</textcolor>
+													<selectedcolor>B3141418</selectedcolor>
+													<aligny>center</aligny>
+													<label>$INFO[ListItem.Property(what)]</label>
+													<visible>!ListItem.Property(lacks)</visible>
+												</control>
+												<control type="label">
+													<left>480</left>
+													<top>0</top>
+													<width>150</width>
+													<height>72</height>
+													<font>L_Meta</font>
+													<textcolor>FF8A4B00</textcolor>
+													<selectedcolor>FF8A4B00</selectedcolor>
+													<aligny>center</aligny>
+													<label>$INFO[ListItem.Property(what)]</label>
+													<visible>ListItem.Property(lacks)</visible>
+												</control>
+												<control type="label">
+													<left>640</left>
+													<top>0</top>
+													<width>160</width>
+													<height>72</height>
+													<font>L_Meta</font>
+													<textcolor>B3141418</textcolor>
+													<selectedcolor>B3141418</selectedcolor>
+													<align>right</align>
+													<aligny>center</aligny>
+													<label>$INFO[ListItem.Property(size)]</label>
+												</control>
+												<control type="image">
+													<left>818</left>
+													<top>21</top>
+													<width>30</width>
+													<height>30</height>
+													<texture colordiffuse="FF141418">lumen/tick.png</texture>
+													<visible>ListItem.Property(watched)</visible>
+												</control>
+											</control>
+										</control>
+									</focusedlayout>
+									<content target="videos" sortby="playlist">$VAR[L_LibraryListShowsLines]</content>
+									<animation type="Focus" reversible="false">
+										<effect type="fade" start="100" end="100" time="0" />
+									</animation>
+									<animation type="Unfocus" reversible="false">
+										<effect type="fade" start="100" end="100" time="0" />
+									</animation>
+									<onfocus>SetProperty(lumen.on.Includes_LumenLibraryTab.1452,1,home)</onfocus>
+									<onunfocus>ClearProperty(lumen.on.Includes_LumenLibraryTab.1452,home)</onunfocus>
+								</control>
 							</control>
 						</control>
-						<include content="L_ScrollBar">
-							<param name="id" value="1462" />
-							<param name="of" value="1452" />
-							<param name="left" value="1890" />
-							<param name="top" value="236" />
-							<param name="height" value="S_by72n792" />
-						</include>
 						<control type="group">
-							<visible>true + !String.IsEmpty(Window(Home).Property(lumen.jump.tv))</visible>
-							<include>L_SwapIn</include>
-							<control type="label">
-								<left>1342</left>
-								<top>248</top>
-								<width>44</width>
-								<height>768</height>
-								<font>L_Small</font>
-								<textcolor>80FFFFFF</textcolor>
-								<align>center</align>
-								<aligny>center</aligny>
-								<wrapmultiline>true</wrapmultiline>
-								<label>$INFO[Window(Home).Property(lumen.jump.tv)]</label>
-								<visible>!ControlGroup(1800).HasFocus()</visible>
-							</control>
-							<control type="grouplist" id="1800">
-								<left>1342</left>
-								<top>248</top>
-								<width>44</width>
-								<height>768</height>
-								<visible allowhiddenfocus="true">ControlGroup(1800).HasFocus()</visible>
-								<orientation>vertical</orientation>
-								<align>center</align>
-								<itemgap>0</itemgap>
-								<onleft>1452</onleft>
-								<onright>noop</onright>
-								<onup>noop</onup>
-								<ondown>noop</ondown>
-								<include content="L_LettersSmall">
-									<param name="base" value="18" />
-									<param name="wall" value="tv" />
-									<param name="of" value="1452" />
-									<param name="how" value="across=1&amp;lines=11" />
-								</include>
-							</control>
-							<!-- its light -->
-							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
-								<control type="grouplist">
+							<include condition="!Skin.HasSetting(lumen_lite)">L_WallEdgeBack</include>
+							<include content="L_ScrollBar">
+								<param name="id" value="1462" />
+								<param name="of" value="1452" />
+								<param name="left" value="1890" />
+								<param name="top" value="236" />
+								<param name="height" value="S_by72n792" />
+							</include>
+							<control type="group">
+								<visible>true + !String.IsEmpty(Window(Home).Property(lumen.jump.tv))</visible>
+								<include>L_SwapIn</include>
+								<control type="label">
 									<left>1342</left>
 									<top>248</top>
 									<width>44</width>
 									<height>768</height>
+									<font>L_Small</font>
+									<textcolor>80FFFFFF</textcolor>
+									<align>center</align>
+									<aligny>center</aligny>
+									<wrapmultiline>true</wrapmultiline>
+									<label>$INFO[Window(Home).Property(lumen.jump.tv)]</label>
+									<visible>!ControlGroup(1800).HasFocus()</visible>
+								</control>
+								<control type="grouplist" id="1800">
+									<left>1342</left>
+									<top>248</top>
+									<width>44</width>
+									<height>768</height>
+									<visible allowhiddenfocus="true">ControlGroup(1800).HasFocus()</visible>
 									<orientation>vertical</orientation>
 									<align>center</align>
 									<itemgap>0</itemgap>
-									<visible allowhiddenfocus="true">ControlGroup(1800).HasFocus()</visible>
-									<include content="L_LettersSmallLit">
-									<param name="base" value="18" />
-									<param name="wall" value="tv" />
-									<param name="of" value="1452" />
-									<param name="how" value="across=1&amp;lines=11" />
+									<onleft>1452</onleft>
+									<onright>noop</onright>
+									<onup>noop</onup>
+									<ondown>noop</ondown>
+									<include content="L_LettersSmall">
+										<param name="base" value="18" />
+										<param name="wall" value="tv" />
+										<param name="of" value="1452" />
+										<param name="how" value="across=1&amp;lines=11" />
+									</include>
+								</control>
+								<!-- its light -->
+								<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+									<control type="grouplist">
+										<left>1342</left>
+										<top>248</top>
+										<width>44</width>
+										<height>768</height>
+										<orientation>vertical</orientation>
+										<align>center</align>
+										<itemgap>0</itemgap>
+										<visible allowhiddenfocus="true">ControlGroup(1800).HasFocus()</visible>
+										<include content="L_LettersSmallLit">
+										<param name="base" value="18" />
+										<param name="wall" value="tv" />
+										<param name="of" value="1452" />
+										<param name="how" value="across=1&amp;lines=11" />
+									</include>
+									</control>
 								</include>
-								</control>
-							</include>
-							<!-- /light -->
-							<control type="group">
-								<left>776</left>
-								<top>482</top>
-								<width>240</width>
-								<height>240</height>
-								<visible>ControlGroup(1800).HasFocus()</visible>
-								<include>L_SwapIn</include>
-								<control type="image">
-									<left>0</left>
-									<top>0</top>
+								<!-- /light -->
+								<control type="group">
+									<left>776</left>
+									<top>482</top>
 									<width>240</width>
 									<height>240</height>
-									<texture border="32" colordiffuse="E61C1C22">lumen/panel.png</texture>
-								</control>
-								<control type="image">
-									<left>0</left>
-									<top>0</top>
-									<width>240</width>
-									<height>240</height>
-									<texture border="32" colordiffuse="lumen_edge">lumen/card_edge.png</texture>
-								</control>
-								<control type="label">
-									<left>0</left>
-									<top>0</top>
-									<width>240</width>
-									<height>240</height>
-									<font>L_Title</font>
-									<textcolor>FFFFFFFF</textcolor>
-									<selectedcolor>FFFFFFFF</selectedcolor>
-									<align>center</align>
-									<aligny>center</aligny>
-									<label>$INFO[Window(Home).Property(lumen.jump.big)]</label>
+									<visible>ControlGroup(1800).HasFocus()</visible>
+									<include>L_SwapIn</include>
+									<control type="image">
+										<left>0</left>
+										<top>0</top>
+										<width>240</width>
+										<height>240</height>
+										<texture border="32" colordiffuse="E61C1C22">lumen/panel.png</texture>
+									</control>
+									<control type="image">
+										<left>0</left>
+										<top>0</top>
+										<width>240</width>
+										<height>240</height>
+										<texture border="32" colordiffuse="lumen_edge">lumen/card_edge.png</texture>
+									</control>
+									<control type="label">
+										<left>0</left>
+										<top>0</top>
+										<width>240</width>
+										<height>240</height>
+										<font>L_Title</font>
+										<textcolor>FFFFFFFF</textcolor>
+										<selectedcolor>FFFFFFFF</selectedcolor>
+										<align>center</align>
+										<aligny>center</aligny>
+										<label>$INFO[Window(Home).Property(lumen.jump.big)]</label>
+									</control>
 								</control>
 							</control>
 						</control>
@@ -2912,155 +2930,49 @@
 							<param name="below" value="String.IsEqual(Container(1440).ListItem.Property(key),sets) | String.IsEqual(Container(1440).ListItem.Property(key),downloading) | String.IsEqual(Container(1440).ListItem.Property(key),downloaded) | String.IsEqual(Container(1440).ListItem.Property(key),manage)" />
 						</include>
 						<control type="group">
-							<include content="L_TitlesArrive" condition="!Skin.HasSetting(lumen_lite)">
-								<param name="id" value="1453" />
-							</include>
-							<include content="L_ListClocks" condition="!Skin.HasSetting(lumen_lite)">
-								<param name="of" value="1453" />
-							</include>
-							<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
-								<param name="of" value="1453" />
-								<param name="left" value="456" />
-								<param name="top" value="236" />
-								<param name="w" value="880" />
-								<param name="h" value="72" />
-								<param name="at" value="Position" />
-								<param name="by" value="0,72" />
-								<param name="first" value="false" />
-								<param name="texture" value="lumen/list_pill.png" />
-								<param name="colour" value="lumen_focus" />
-								<param name="border" value="32" />
-								<param name="shown" value="Control.HasFocus(1453) + Integer.IsGreater(Container(1453).NumAllItems,0)" />
-							</include>
-							<control type="list" id="1453">
-								<left>456</left>
-								<top>236</top>
-								<width>880</width>
-								<height>S_by72n792</height>
-								<orientation>vertical</orientation>
-								<onup>1405</onup>
-								<onleft>1440</onleft>
-								<onback>1440</onback>
-								<ondown>noop</ondown>
-								<onright condition="!String.IsEmpty(Container(1453).ListItem.Property(jump))">SetFocus(21$INFO[Container(1453).ListItem.Property(jump)])</onright>
-								<onright condition="!!String.IsEmpty(Container(1453).ListItem.Property(jump))">noop</onright>
-								<pagecontrol>1463</pagecontrol>
-								<include content="L_RowClick">
+							<include condition="!Skin.HasSetting(lumen_lite)">L_WallsBack</include>
+							<control type="group">
+								<include content="L_TitlesArrive" condition="!Skin.HasSetting(lumen_lite)">
 									<param name="id" value="1453" />
 								</include>
-								<include content="L_Scroll">
-									<param name="time" value="200" />
+								<include content="L_ListClocks" condition="!Skin.HasSetting(lumen_lite)">
+									<param name="of" value="1453" />
 								</include>
-								<preloaditems>1</preloaditems>
-								<itemlayout width="880" height="72">
-									<control type="group">
-										<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
-										<control type="image">
-											<left>30</left>
-											<top>6</top>
-											<width>40</width>
-											<height>60</height>
-											<texture diffuse="lumen/mask_poster_small.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
-										</control>
-										<control type="image">
-											<left>30</left>
-											<top>6</top>
-											<width>40</width>
-											<height>60</height>
-											<aspectratio scalediffuse="false">scale</aspectratio>
-											<texture diffuse="lumen/mask_poster_small.png" background="true">$INFO[ListItem.Property(poster)]</texture>
-										</control>
-									</control>
-									<control type="label">
-										<left>88</left>
-										<top>0</top>
-										<width>272</width>
-										<height>72</height>
-										<font>L_Menu</font>
-										<textcolor>FFE6E6E8</textcolor>
-										<selectedcolor>FFE6E6E8</selectedcolor>
-										<aligny>center</aligny>
-										<label>$INFO[ListItem.Label]</label>
-									</control>
-									<control type="label">
-										<left>380</left>
-										<top>0</top>
-										<width>90</width>
-										<height>72</height>
-										<font>L_Meta</font>
-										<textcolor>99FFFFFF</textcolor>
-										<selectedcolor>99FFFFFF</selectedcolor>
-										<aligny>center</aligny>
-										<label>$INFO[ListItem.Property(year)]</label>
-									</control>
-									<control type="label">
-										<left>480</left>
-										<top>0</top>
-										<width>150</width>
-										<height>72</height>
-										<font>L_Meta</font>
-										<textcolor>99FFFFFF</textcolor>
-										<selectedcolor>99FFFFFF</selectedcolor>
-										<aligny>center</aligny>
-										<label>$INFO[ListItem.Property(what)]</label>
-										<visible>!ListItem.Property(lacks)</visible>
-									</control>
-									<control type="label">
-										<left>480</left>
-										<top>0</top>
-										<width>150</width>
-										<height>72</height>
-										<font>L_Meta</font>
-										<textcolor>FFF59E0B</textcolor>
-										<selectedcolor>FFF59E0B</selectedcolor>
-										<aligny>center</aligny>
-										<label>$INFO[ListItem.Property(what)]</label>
-										<visible>ListItem.Property(lacks)</visible>
-									</control>
-									<control type="label">
-										<left>640</left>
-										<top>0</top>
-										<width>160</width>
-										<height>72</height>
-										<font>L_Meta</font>
-										<textcolor>99FFFFFF</textcolor>
-										<selectedcolor>99FFFFFF</selectedcolor>
-										<align>right</align>
-										<aligny>center</aligny>
-										<label>$INFO[ListItem.Property(size)]</label>
-									</control>
-									<control type="image">
-										<left>818</left>
-										<top>21</top>
-										<width>30</width>
-										<height>30</height>
-										<texture colordiffuse="FFE6E6E8">lumen/tick.png</texture>
-										<visible>ListItem.Property(watched)</visible>
-									</control>
-								</itemlayout>
-								<focusedlayout width="880" height="72">
-									<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)">
-										<param name="left" value="0" />
-										<param name="top" value="0" />
-										<param name="w" value="880" />
-										<param name="h" value="72" />
-										<param name="texture" value="lumen/list_pill.png" />
-										<param name="colour" value="lumen_focus" />
-										<param name="border" value="32" />
-										<param name="on" value="[Control.HasFocus(1453) | [!Control.IsVisible(1453) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1453))]]" />
+								<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+									<param name="of" value="1453" />
+									<param name="left" value="456" />
+									<param name="top" value="236" />
+									<param name="w" value="880" />
+									<param name="h" value="72" />
+									<param name="at" value="Position" />
+									<param name="by" value="0,72" />
+									<param name="first" value="false" />
+									<param name="texture" value="lumen/list_pill.png" />
+									<param name="colour" value="lumen_focus" />
+									<param name="border" value="32" />
+									<param name="shown" value="Control.HasFocus(1453) + Integer.IsGreater(Container(1453).NumAllItems,0)" />
+								</include>
+								<control type="list" id="1453">
+									<left>456</left>
+									<top>236</top>
+									<width>880</width>
+									<height>S_by72n792</height>
+									<orientation>vertical</orientation>
+									<onup>1405</onup>
+									<onleft>1440</onleft>
+									<onback>1440</onback>
+									<ondown>noop</ondown>
+									<onright condition="!String.IsEmpty(Container(1453).ListItem.Property(jump))">SetFocus(21$INFO[Container(1453).ListItem.Property(jump)])</onright>
+									<onright condition="!!String.IsEmpty(Container(1453).ListItem.Property(jump))">noop</onright>
+									<pagecontrol>1463</pagecontrol>
+									<include content="L_RowClick">
+										<param name="id" value="1453" />
 									</include>
-									<control type="image">
-										<left>0</left>
-										<top>0</top>
-										<width>880</width>
-										<height>72</height>
-										<texture border="32" colordiffuse="26FFFFFF">lumen/list_pill.png</texture>
-										<visible>![Control.HasFocus(1453) | [!Control.IsVisible(1453) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1453))]]</visible>
-									</control>
-									<control type="group">
-										<include content="L_InkUnder">
-											<param name="of" value="1453" />
-										</include>
+									<include content="L_Scroll">
+										<param name="time" value="200" />
+									</include>
+									<preloaditems>1</preloaditems>
+									<itemlayout width="880" height="72">
 										<control type="group">
 											<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
 											<control type="image">
@@ -3145,100 +3057,30 @@
 											<texture colordiffuse="FFE6E6E8">lumen/tick.png</texture>
 											<visible>ListItem.Property(watched)</visible>
 										</control>
-									</control>
-									<control type="group">
-										<visible>![Control.HasFocus(1453) | [!Control.IsVisible(1453) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1453))]]</visible>
-										<control type="group">
-											<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
-											<control type="image">
-												<left>30</left>
-												<top>6</top>
-												<width>40</width>
-												<height>60</height>
-												<texture diffuse="lumen/mask_poster_small.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
-											</control>
-											<control type="image">
-												<left>30</left>
-												<top>6</top>
-												<width>40</width>
-												<height>60</height>
-												<aspectratio scalediffuse="false">scale</aspectratio>
-												<texture diffuse="lumen/mask_poster_small.png" background="true">$INFO[ListItem.Property(poster)]</texture>
-											</control>
-										</control>
-										<control type="label">
-											<left>88</left>
-											<top>0</top>
-											<width>272</width>
-											<height>72</height>
-											<font>L_Menu</font>
-											<textcolor>FFE6E6E8</textcolor>
-											<selectedcolor>FFE6E6E8</selectedcolor>
-											<aligny>center</aligny>
-											<label>$INFO[ListItem.Label]</label>
-										</control>
-										<control type="label">
-											<left>380</left>
-											<top>0</top>
-											<width>90</width>
-											<height>72</height>
-											<font>L_Meta</font>
-											<textcolor>99FFFFFF</textcolor>
-											<selectedcolor>99FFFFFF</selectedcolor>
-											<aligny>center</aligny>
-											<label>$INFO[ListItem.Property(year)]</label>
-										</control>
-										<control type="label">
-											<left>480</left>
-											<top>0</top>
-											<width>150</width>
-											<height>72</height>
-											<font>L_Meta</font>
-											<textcolor>99FFFFFF</textcolor>
-											<selectedcolor>99FFFFFF</selectedcolor>
-											<aligny>center</aligny>
-											<label>$INFO[ListItem.Property(what)]</label>
-											<visible>!ListItem.Property(lacks)</visible>
-										</control>
-										<control type="label">
-											<left>480</left>
-											<top>0</top>
-											<width>150</width>
-											<height>72</height>
-											<font>L_Meta</font>
-											<textcolor>FFF59E0B</textcolor>
-											<selectedcolor>FFF59E0B</selectedcolor>
-											<aligny>center</aligny>
-											<label>$INFO[ListItem.Property(what)]</label>
-											<visible>ListItem.Property(lacks)</visible>
-										</control>
-										<control type="label">
-											<left>640</left>
-											<top>0</top>
-											<width>160</width>
-											<height>72</height>
-											<font>L_Meta</font>
-											<textcolor>99FFFFFF</textcolor>
-											<selectedcolor>99FFFFFF</selectedcolor>
-											<align>right</align>
-											<aligny>center</aligny>
-											<label>$INFO[ListItem.Property(size)]</label>
-										</control>
-										<control type="image">
-											<left>818</left>
-											<top>21</top>
-											<width>30</width>
-											<height>30</height>
-											<texture colordiffuse="FFE6E6E8">lumen/tick.png</texture>
-											<visible>ListItem.Property(watched)</visible>
-										</control>
-									</control>
-									<control type="group">
-										<include content="L_InkOver">
-											<param name="of" value="1453" />
+									</itemlayout>
+									<focusedlayout width="880" height="72">
+										<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)">
+											<param name="left" value="0" />
+											<param name="top" value="0" />
+											<param name="w" value="880" />
+											<param name="h" value="72" />
+											<param name="texture" value="lumen/list_pill.png" />
+											<param name="colour" value="lumen_focus" />
+											<param name="border" value="32" />
+											<param name="on" value="[Control.HasFocus(1453) | [!Control.IsVisible(1453) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1453))]]" />
 										</include>
+										<control type="image">
+											<left>0</left>
+											<top>0</top>
+											<width>880</width>
+											<height>72</height>
+											<texture border="32" colordiffuse="26FFFFFF">lumen/list_pill.png</texture>
+											<visible>![Control.HasFocus(1453) | [!Control.IsVisible(1453) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1453))]]</visible>
+										</control>
 										<control type="group">
-											<visible>[Control.HasFocus(1453) | [!Control.IsVisible(1453) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1453))]]</visible>
+											<include content="L_InkUnder">
+												<param name="of" value="1453" />
+											</include>
 											<control type="group">
 												<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
 												<control type="image">
@@ -3246,7 +3088,7 @@
 													<top>6</top>
 													<width>40</width>
 													<height>60</height>
-													<texture diffuse="lumen/mask_poster_small.png" colordiffuse="26000000">lumen/white.png</texture>
+													<texture diffuse="lumen/mask_poster_small.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
 												</control>
 												<control type="image">
 													<left>30</left>
@@ -3262,9 +3104,9 @@
 												<top>0</top>
 												<width>272</width>
 												<height>72</height>
-												<font>L_MenuFocus</font>
-												<textcolor>FF141418</textcolor>
-												<selectedcolor>FF141418</selectedcolor>
+												<font>L_Menu</font>
+												<textcolor>FFE6E6E8</textcolor>
+												<selectedcolor>FFE6E6E8</selectedcolor>
 												<aligny>center</aligny>
 												<label>$INFO[ListItem.Label]</label>
 											</control>
@@ -3274,8 +3116,8 @@
 												<width>90</width>
 												<height>72</height>
 												<font>L_Meta</font>
-												<textcolor>B3141418</textcolor>
-												<selectedcolor>B3141418</selectedcolor>
+												<textcolor>99FFFFFF</textcolor>
+												<selectedcolor>99FFFFFF</selectedcolor>
 												<aligny>center</aligny>
 												<label>$INFO[ListItem.Property(year)]</label>
 											</control>
@@ -3285,8 +3127,8 @@
 												<width>150</width>
 												<height>72</height>
 												<font>L_Meta</font>
-												<textcolor>B3141418</textcolor>
-												<selectedcolor>B3141418</selectedcolor>
+												<textcolor>99FFFFFF</textcolor>
+												<selectedcolor>99FFFFFF</selectedcolor>
 												<aligny>center</aligny>
 												<label>$INFO[ListItem.Property(what)]</label>
 												<visible>!ListItem.Property(lacks)</visible>
@@ -3297,8 +3139,8 @@
 												<width>150</width>
 												<height>72</height>
 												<font>L_Meta</font>
-												<textcolor>FF8A4B00</textcolor>
-												<selectedcolor>FF8A4B00</selectedcolor>
+												<textcolor>FFF59E0B</textcolor>
+												<selectedcolor>FFF59E0B</selectedcolor>
 												<aligny>center</aligny>
 												<label>$INFO[ListItem.Property(what)]</label>
 												<visible>ListItem.Property(lacks)</visible>
@@ -3309,8 +3151,8 @@
 												<width>160</width>
 												<height>72</height>
 												<font>L_Meta</font>
-												<textcolor>B3141418</textcolor>
-												<selectedcolor>B3141418</selectedcolor>
+												<textcolor>99FFFFFF</textcolor>
+												<selectedcolor>99FFFFFF</selectedcolor>
 												<align>right</align>
 												<aligny>center</aligny>
 												<label>$INFO[ListItem.Property(size)]</label>
@@ -3320,118 +3162,300 @@
 												<top>21</top>
 												<width>30</width>
 												<height>30</height>
-												<texture colordiffuse="FF141418">lumen/tick.png</texture>
+												<texture colordiffuse="FFE6E6E8">lumen/tick.png</texture>
 												<visible>ListItem.Property(watched)</visible>
 											</control>
 										</control>
-									</control>
-								</focusedlayout>
-								<content target="videos" sortby="playlist">$VAR[L_LibraryListUnwatchedLines]</content>
-								<animation type="Focus" reversible="false">
-									<effect type="fade" start="100" end="100" time="0" />
-								</animation>
-								<animation type="Unfocus" reversible="false">
-									<effect type="fade" start="100" end="100" time="0" />
-								</animation>
-								<onfocus>SetProperty(lumen.on.Includes_LumenLibraryTab.1453,1,home)</onfocus>
-								<onunfocus>ClearProperty(lumen.on.Includes_LumenLibraryTab.1453,home)</onunfocus>
+										<control type="group">
+											<visible>![Control.HasFocus(1453) | [!Control.IsVisible(1453) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1453))]]</visible>
+											<control type="group">
+												<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
+												<control type="image">
+													<left>30</left>
+													<top>6</top>
+													<width>40</width>
+													<height>60</height>
+													<texture diffuse="lumen/mask_poster_small.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
+												</control>
+												<control type="image">
+													<left>30</left>
+													<top>6</top>
+													<width>40</width>
+													<height>60</height>
+													<aspectratio scalediffuse="false">scale</aspectratio>
+													<texture diffuse="lumen/mask_poster_small.png" background="true">$INFO[ListItem.Property(poster)]</texture>
+												</control>
+											</control>
+											<control type="label">
+												<left>88</left>
+												<top>0</top>
+												<width>272</width>
+												<height>72</height>
+												<font>L_Menu</font>
+												<textcolor>FFE6E6E8</textcolor>
+												<selectedcolor>FFE6E6E8</selectedcolor>
+												<aligny>center</aligny>
+												<label>$INFO[ListItem.Label]</label>
+											</control>
+											<control type="label">
+												<left>380</left>
+												<top>0</top>
+												<width>90</width>
+												<height>72</height>
+												<font>L_Meta</font>
+												<textcolor>99FFFFFF</textcolor>
+												<selectedcolor>99FFFFFF</selectedcolor>
+												<aligny>center</aligny>
+												<label>$INFO[ListItem.Property(year)]</label>
+											</control>
+											<control type="label">
+												<left>480</left>
+												<top>0</top>
+												<width>150</width>
+												<height>72</height>
+												<font>L_Meta</font>
+												<textcolor>99FFFFFF</textcolor>
+												<selectedcolor>99FFFFFF</selectedcolor>
+												<aligny>center</aligny>
+												<label>$INFO[ListItem.Property(what)]</label>
+												<visible>!ListItem.Property(lacks)</visible>
+											</control>
+											<control type="label">
+												<left>480</left>
+												<top>0</top>
+												<width>150</width>
+												<height>72</height>
+												<font>L_Meta</font>
+												<textcolor>FFF59E0B</textcolor>
+												<selectedcolor>FFF59E0B</selectedcolor>
+												<aligny>center</aligny>
+												<label>$INFO[ListItem.Property(what)]</label>
+												<visible>ListItem.Property(lacks)</visible>
+											</control>
+											<control type="label">
+												<left>640</left>
+												<top>0</top>
+												<width>160</width>
+												<height>72</height>
+												<font>L_Meta</font>
+												<textcolor>99FFFFFF</textcolor>
+												<selectedcolor>99FFFFFF</selectedcolor>
+												<align>right</align>
+												<aligny>center</aligny>
+												<label>$INFO[ListItem.Property(size)]</label>
+											</control>
+											<control type="image">
+												<left>818</left>
+												<top>21</top>
+												<width>30</width>
+												<height>30</height>
+												<texture colordiffuse="FFE6E6E8">lumen/tick.png</texture>
+												<visible>ListItem.Property(watched)</visible>
+											</control>
+										</control>
+										<control type="group">
+											<include content="L_InkOver">
+												<param name="of" value="1453" />
+											</include>
+											<control type="group">
+												<visible>[Control.HasFocus(1453) | [!Control.IsVisible(1453) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1453))]]</visible>
+												<control type="group">
+													<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
+													<control type="image">
+														<left>30</left>
+														<top>6</top>
+														<width>40</width>
+														<height>60</height>
+														<texture diffuse="lumen/mask_poster_small.png" colordiffuse="26000000">lumen/white.png</texture>
+													</control>
+													<control type="image">
+														<left>30</left>
+														<top>6</top>
+														<width>40</width>
+														<height>60</height>
+														<aspectratio scalediffuse="false">scale</aspectratio>
+														<texture diffuse="lumen/mask_poster_small.png" background="true">$INFO[ListItem.Property(poster)]</texture>
+													</control>
+												</control>
+												<control type="label">
+													<left>88</left>
+													<top>0</top>
+													<width>272</width>
+													<height>72</height>
+													<font>L_MenuFocus</font>
+													<textcolor>FF141418</textcolor>
+													<selectedcolor>FF141418</selectedcolor>
+													<aligny>center</aligny>
+													<label>$INFO[ListItem.Label]</label>
+												</control>
+												<control type="label">
+													<left>380</left>
+													<top>0</top>
+													<width>90</width>
+													<height>72</height>
+													<font>L_Meta</font>
+													<textcolor>B3141418</textcolor>
+													<selectedcolor>B3141418</selectedcolor>
+													<aligny>center</aligny>
+													<label>$INFO[ListItem.Property(year)]</label>
+												</control>
+												<control type="label">
+													<left>480</left>
+													<top>0</top>
+													<width>150</width>
+													<height>72</height>
+													<font>L_Meta</font>
+													<textcolor>B3141418</textcolor>
+													<selectedcolor>B3141418</selectedcolor>
+													<aligny>center</aligny>
+													<label>$INFO[ListItem.Property(what)]</label>
+													<visible>!ListItem.Property(lacks)</visible>
+												</control>
+												<control type="label">
+													<left>480</left>
+													<top>0</top>
+													<width>150</width>
+													<height>72</height>
+													<font>L_Meta</font>
+													<textcolor>FF8A4B00</textcolor>
+													<selectedcolor>FF8A4B00</selectedcolor>
+													<aligny>center</aligny>
+													<label>$INFO[ListItem.Property(what)]</label>
+													<visible>ListItem.Property(lacks)</visible>
+												</control>
+												<control type="label">
+													<left>640</left>
+													<top>0</top>
+													<width>160</width>
+													<height>72</height>
+													<font>L_Meta</font>
+													<textcolor>B3141418</textcolor>
+													<selectedcolor>B3141418</selectedcolor>
+													<align>right</align>
+													<aligny>center</aligny>
+													<label>$INFO[ListItem.Property(size)]</label>
+												</control>
+												<control type="image">
+													<left>818</left>
+													<top>21</top>
+													<width>30</width>
+													<height>30</height>
+													<texture colordiffuse="FF141418">lumen/tick.png</texture>
+													<visible>ListItem.Property(watched)</visible>
+												</control>
+											</control>
+										</control>
+									</focusedlayout>
+									<content target="videos" sortby="playlist">$VAR[L_LibraryListUnwatchedLines]</content>
+									<animation type="Focus" reversible="false">
+										<effect type="fade" start="100" end="100" time="0" />
+									</animation>
+									<animation type="Unfocus" reversible="false">
+										<effect type="fade" start="100" end="100" time="0" />
+									</animation>
+									<onfocus>SetProperty(lumen.on.Includes_LumenLibraryTab.1453,1,home)</onfocus>
+									<onunfocus>ClearProperty(lumen.on.Includes_LumenLibraryTab.1453,home)</onunfocus>
+								</control>
 							</control>
 						</control>
-						<include content="L_ScrollBar">
-							<param name="id" value="1463" />
-							<param name="of" value="1453" />
-							<param name="left" value="1890" />
-							<param name="top" value="236" />
-							<param name="height" value="S_by72n792" />
-						</include>
 						<control type="group">
-							<visible>true + !String.IsEmpty(Window(Home).Property(lumen.jump.both))</visible>
-							<include>L_SwapIn</include>
-							<control type="label">
-								<left>1342</left>
-								<top>248</top>
-								<width>44</width>
-								<height>768</height>
-								<font>L_Small</font>
-								<textcolor>80FFFFFF</textcolor>
-								<align>center</align>
-								<aligny>center</aligny>
-								<wrapmultiline>true</wrapmultiline>
-								<label>$INFO[Window(Home).Property(lumen.jump.both)]</label>
-								<visible>!ControlGroup(2100).HasFocus()</visible>
-							</control>
-							<control type="grouplist" id="2100">
-								<left>1342</left>
-								<top>248</top>
-								<width>44</width>
-								<height>768</height>
-								<visible allowhiddenfocus="true">ControlGroup(2100).HasFocus()</visible>
-								<orientation>vertical</orientation>
-								<align>center</align>
-								<itemgap>0</itemgap>
-								<onleft>1453</onleft>
-								<onright>noop</onright>
-								<onup>noop</onup>
-								<ondown>noop</ondown>
-								<include content="L_LettersSmall">
-									<param name="base" value="21" />
-									<param name="wall" value="both" />
-									<param name="of" value="1453" />
-									<param name="how" value="across=1&amp;lines=11" />
-								</include>
-							</control>
-							<!-- its light -->
-							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
-								<control type="grouplist">
+							<include condition="!Skin.HasSetting(lumen_lite)">L_WallEdgeBack</include>
+							<include content="L_ScrollBar">
+								<param name="id" value="1463" />
+								<param name="of" value="1453" />
+								<param name="left" value="1890" />
+								<param name="top" value="236" />
+								<param name="height" value="S_by72n792" />
+							</include>
+							<control type="group">
+								<visible>true + !String.IsEmpty(Window(Home).Property(lumen.jump.both))</visible>
+								<include>L_SwapIn</include>
+								<control type="label">
 									<left>1342</left>
 									<top>248</top>
 									<width>44</width>
 									<height>768</height>
+									<font>L_Small</font>
+									<textcolor>80FFFFFF</textcolor>
+									<align>center</align>
+									<aligny>center</aligny>
+									<wrapmultiline>true</wrapmultiline>
+									<label>$INFO[Window(Home).Property(lumen.jump.both)]</label>
+									<visible>!ControlGroup(2100).HasFocus()</visible>
+								</control>
+								<control type="grouplist" id="2100">
+									<left>1342</left>
+									<top>248</top>
+									<width>44</width>
+									<height>768</height>
+									<visible allowhiddenfocus="true">ControlGroup(2100).HasFocus()</visible>
 									<orientation>vertical</orientation>
 									<align>center</align>
 									<itemgap>0</itemgap>
-									<visible allowhiddenfocus="true">ControlGroup(2100).HasFocus()</visible>
-									<include content="L_LettersSmallLit">
-									<param name="base" value="21" />
-									<param name="wall" value="both" />
-									<param name="of" value="1453" />
-									<param name="how" value="across=1&amp;lines=11" />
+									<onleft>1453</onleft>
+									<onright>noop</onright>
+									<onup>noop</onup>
+									<ondown>noop</ondown>
+									<include content="L_LettersSmall">
+										<param name="base" value="21" />
+										<param name="wall" value="both" />
+										<param name="of" value="1453" />
+										<param name="how" value="across=1&amp;lines=11" />
+									</include>
+								</control>
+								<!-- its light -->
+								<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+									<control type="grouplist">
+										<left>1342</left>
+										<top>248</top>
+										<width>44</width>
+										<height>768</height>
+										<orientation>vertical</orientation>
+										<align>center</align>
+										<itemgap>0</itemgap>
+										<visible allowhiddenfocus="true">ControlGroup(2100).HasFocus()</visible>
+										<include content="L_LettersSmallLit">
+										<param name="base" value="21" />
+										<param name="wall" value="both" />
+										<param name="of" value="1453" />
+										<param name="how" value="across=1&amp;lines=11" />
+									</include>
+									</control>
 								</include>
-								</control>
-							</include>
-							<!-- /light -->
-							<control type="group">
-								<left>776</left>
-								<top>482</top>
-								<width>240</width>
-								<height>240</height>
-								<visible>ControlGroup(2100).HasFocus()</visible>
-								<include>L_SwapIn</include>
-								<control type="image">
-									<left>0</left>
-									<top>0</top>
+								<!-- /light -->
+								<control type="group">
+									<left>776</left>
+									<top>482</top>
 									<width>240</width>
 									<height>240</height>
-									<texture border="32" colordiffuse="E61C1C22">lumen/panel.png</texture>
-								</control>
-								<control type="image">
-									<left>0</left>
-									<top>0</top>
-									<width>240</width>
-									<height>240</height>
-									<texture border="32" colordiffuse="lumen_edge">lumen/card_edge.png</texture>
-								</control>
-								<control type="label">
-									<left>0</left>
-									<top>0</top>
-									<width>240</width>
-									<height>240</height>
-									<font>L_Title</font>
-									<textcolor>FFFFFFFF</textcolor>
-									<selectedcolor>FFFFFFFF</selectedcolor>
-									<align>center</align>
-									<aligny>center</aligny>
-									<label>$INFO[Window(Home).Property(lumen.jump.big)]</label>
+									<visible>ControlGroup(2100).HasFocus()</visible>
+									<include>L_SwapIn</include>
+									<control type="image">
+										<left>0</left>
+										<top>0</top>
+										<width>240</width>
+										<height>240</height>
+										<texture border="32" colordiffuse="E61C1C22">lumen/panel.png</texture>
+									</control>
+									<control type="image">
+										<left>0</left>
+										<top>0</top>
+										<width>240</width>
+										<height>240</height>
+										<texture border="32" colordiffuse="lumen_edge">lumen/card_edge.png</texture>
+									</control>
+									<control type="label">
+										<left>0</left>
+										<top>0</top>
+										<width>240</width>
+										<height>240</height>
+										<font>L_Title</font>
+										<textcolor>FFFFFFFF</textcolor>
+										<selectedcolor>FFFFFFFF</selectedcolor>
+										<align>center</align>
+										<aligny>center</aligny>
+										<label>$INFO[Window(Home).Property(lumen.jump.big)]</label>
+									</control>
 								</control>
 							</control>
 						</control>
@@ -3475,155 +3499,49 @@
 							<param name="below" value="String.IsEqual(Container(1440).ListItem.Property(key),downloading) | String.IsEqual(Container(1440).ListItem.Property(key),downloaded) | String.IsEqual(Container(1440).ListItem.Property(key),manage)" />
 						</include>
 						<control type="group">
-							<include content="L_TitlesArrive" condition="!Skin.HasSetting(lumen_lite)">
-								<param name="id" value="1456" />
-							</include>
-							<include content="L_ListClocks" condition="!Skin.HasSetting(lumen_lite)">
-								<param name="of" value="1456" />
-							</include>
-							<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
-								<param name="of" value="1456" />
-								<param name="left" value="456" />
-								<param name="top" value="236" />
-								<param name="w" value="880" />
-								<param name="h" value="72" />
-								<param name="at" value="Position" />
-								<param name="by" value="0,72" />
-								<param name="first" value="false" />
-								<param name="texture" value="lumen/list_pill.png" />
-								<param name="colour" value="lumen_focus" />
-								<param name="border" value="32" />
-								<param name="shown" value="Control.HasFocus(1456) + Integer.IsGreater(Container(1456).NumAllItems,0)" />
-							</include>
-							<control type="list" id="1456">
-								<left>456</left>
-								<top>236</top>
-								<width>880</width>
-								<height>S_by72n792</height>
-								<orientation>vertical</orientation>
-								<onup>9004</onup>
-								<onleft>1440</onleft>
-								<onback>1440</onback>
-								<ondown>noop</ondown>
-								<onright condition="!String.IsEmpty(Container(1456).ListItem.Property(jump))">SetFocus(19$INFO[Container(1456).ListItem.Property(jump)])</onright>
-								<onright condition="!!String.IsEmpty(Container(1456).ListItem.Property(jump))">noop</onright>
-								<pagecontrol>1466</pagecontrol>
-								<include content="L_RowClick">
+							<include condition="!Skin.HasSetting(lumen_lite)">L_WallsBack</include>
+							<control type="group">
+								<include content="L_TitlesArrive" condition="!Skin.HasSetting(lumen_lite)">
 									<param name="id" value="1456" />
 								</include>
-								<include content="L_Scroll">
-									<param name="time" value="200" />
+								<include content="L_ListClocks" condition="!Skin.HasSetting(lumen_lite)">
+									<param name="of" value="1456" />
 								</include>
-								<preloaditems>1</preloaditems>
-								<itemlayout width="880" height="72">
-									<control type="group">
-										<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
-										<control type="image">
-											<left>30</left>
-											<top>6</top>
-											<width>40</width>
-											<height>60</height>
-											<texture diffuse="lumen/mask_poster_small.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
-										</control>
-										<control type="image">
-											<left>30</left>
-											<top>6</top>
-											<width>40</width>
-											<height>60</height>
-											<aspectratio scalediffuse="false">scale</aspectratio>
-											<texture diffuse="lumen/mask_poster_small.png" background="true">$INFO[ListItem.Property(poster)]</texture>
-										</control>
-									</control>
-									<control type="label">
-										<left>88</left>
-										<top>0</top>
-										<width>272</width>
-										<height>72</height>
-										<font>L_Menu</font>
-										<textcolor>FFE6E6E8</textcolor>
-										<selectedcolor>FFE6E6E8</selectedcolor>
-										<aligny>center</aligny>
-										<label>$INFO[ListItem.Label]</label>
-									</control>
-									<control type="label">
-										<left>380</left>
-										<top>0</top>
-										<width>90</width>
-										<height>72</height>
-										<font>L_Meta</font>
-										<textcolor>99FFFFFF</textcolor>
-										<selectedcolor>99FFFFFF</selectedcolor>
-										<aligny>center</aligny>
-										<label>$INFO[ListItem.Property(year)]</label>
-									</control>
-									<control type="label">
-										<left>480</left>
-										<top>0</top>
-										<width>150</width>
-										<height>72</height>
-										<font>L_Meta</font>
-										<textcolor>99FFFFFF</textcolor>
-										<selectedcolor>99FFFFFF</selectedcolor>
-										<aligny>center</aligny>
-										<label>$INFO[ListItem.Property(what)]</label>
-										<visible>!ListItem.Property(lacks)</visible>
-									</control>
-									<control type="label">
-										<left>480</left>
-										<top>0</top>
-										<width>150</width>
-										<height>72</height>
-										<font>L_Meta</font>
-										<textcolor>FFF59E0B</textcolor>
-										<selectedcolor>FFF59E0B</selectedcolor>
-										<aligny>center</aligny>
-										<label>$INFO[ListItem.Property(what)]</label>
-										<visible>ListItem.Property(lacks)</visible>
-									</control>
-									<control type="label">
-										<left>640</left>
-										<top>0</top>
-										<width>160</width>
-										<height>72</height>
-										<font>L_Meta</font>
-										<textcolor>99FFFFFF</textcolor>
-										<selectedcolor>99FFFFFF</selectedcolor>
-										<align>right</align>
-										<aligny>center</aligny>
-										<label>$INFO[ListItem.Property(size)]</label>
-									</control>
-									<control type="image">
-										<left>818</left>
-										<top>21</top>
-										<width>30</width>
-										<height>30</height>
-										<texture colordiffuse="FFE6E6E8">lumen/tick.png</texture>
-										<visible>ListItem.Property(watched)</visible>
-									</control>
-								</itemlayout>
-								<focusedlayout width="880" height="72">
-									<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)">
-										<param name="left" value="0" />
-										<param name="top" value="0" />
-										<param name="w" value="880" />
-										<param name="h" value="72" />
-										<param name="texture" value="lumen/list_pill.png" />
-										<param name="colour" value="lumen_focus" />
-										<param name="border" value="32" />
-										<param name="on" value="[Control.HasFocus(1456) | [!Control.IsVisible(1456) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1456))]]" />
+								<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+									<param name="of" value="1456" />
+									<param name="left" value="456" />
+									<param name="top" value="236" />
+									<param name="w" value="880" />
+									<param name="h" value="72" />
+									<param name="at" value="Position" />
+									<param name="by" value="0,72" />
+									<param name="first" value="false" />
+									<param name="texture" value="lumen/list_pill.png" />
+									<param name="colour" value="lumen_focus" />
+									<param name="border" value="32" />
+									<param name="shown" value="Control.HasFocus(1456) + Integer.IsGreater(Container(1456).NumAllItems,0)" />
+								</include>
+								<control type="list" id="1456">
+									<left>456</left>
+									<top>236</top>
+									<width>880</width>
+									<height>S_by72n792</height>
+									<orientation>vertical</orientation>
+									<onup>9004</onup>
+									<onleft>1440</onleft>
+									<onback>1440</onback>
+									<ondown>noop</ondown>
+									<onright condition="!String.IsEmpty(Container(1456).ListItem.Property(jump))">SetFocus(19$INFO[Container(1456).ListItem.Property(jump)])</onright>
+									<onright condition="!!String.IsEmpty(Container(1456).ListItem.Property(jump))">noop</onright>
+									<pagecontrol>1466</pagecontrol>
+									<include content="L_RowClick">
+										<param name="id" value="1456" />
 									</include>
-									<control type="image">
-										<left>0</left>
-										<top>0</top>
-										<width>880</width>
-										<height>72</height>
-										<texture border="32" colordiffuse="26FFFFFF">lumen/list_pill.png</texture>
-										<visible>![Control.HasFocus(1456) | [!Control.IsVisible(1456) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1456))]]</visible>
-									</control>
-									<control type="group">
-										<include content="L_InkUnder">
-											<param name="of" value="1456" />
-										</include>
+									<include content="L_Scroll">
+										<param name="time" value="200" />
+									</include>
+									<preloaditems>1</preloaditems>
+									<itemlayout width="880" height="72">
 										<control type="group">
 											<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
 											<control type="image">
@@ -3708,100 +3626,30 @@
 											<texture colordiffuse="FFE6E6E8">lumen/tick.png</texture>
 											<visible>ListItem.Property(watched)</visible>
 										</control>
-									</control>
-									<control type="group">
-										<visible>![Control.HasFocus(1456) | [!Control.IsVisible(1456) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1456))]]</visible>
-										<control type="group">
-											<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
-											<control type="image">
-												<left>30</left>
-												<top>6</top>
-												<width>40</width>
-												<height>60</height>
-												<texture diffuse="lumen/mask_poster_small.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
-											</control>
-											<control type="image">
-												<left>30</left>
-												<top>6</top>
-												<width>40</width>
-												<height>60</height>
-												<aspectratio scalediffuse="false">scale</aspectratio>
-												<texture diffuse="lumen/mask_poster_small.png" background="true">$INFO[ListItem.Property(poster)]</texture>
-											</control>
-										</control>
-										<control type="label">
-											<left>88</left>
-											<top>0</top>
-											<width>272</width>
-											<height>72</height>
-											<font>L_Menu</font>
-											<textcolor>FFE6E6E8</textcolor>
-											<selectedcolor>FFE6E6E8</selectedcolor>
-											<aligny>center</aligny>
-											<label>$INFO[ListItem.Label]</label>
-										</control>
-										<control type="label">
-											<left>380</left>
-											<top>0</top>
-											<width>90</width>
-											<height>72</height>
-											<font>L_Meta</font>
-											<textcolor>99FFFFFF</textcolor>
-											<selectedcolor>99FFFFFF</selectedcolor>
-											<aligny>center</aligny>
-											<label>$INFO[ListItem.Property(year)]</label>
-										</control>
-										<control type="label">
-											<left>480</left>
-											<top>0</top>
-											<width>150</width>
-											<height>72</height>
-											<font>L_Meta</font>
-											<textcolor>99FFFFFF</textcolor>
-											<selectedcolor>99FFFFFF</selectedcolor>
-											<aligny>center</aligny>
-											<label>$INFO[ListItem.Property(what)]</label>
-											<visible>!ListItem.Property(lacks)</visible>
-										</control>
-										<control type="label">
-											<left>480</left>
-											<top>0</top>
-											<width>150</width>
-											<height>72</height>
-											<font>L_Meta</font>
-											<textcolor>FFF59E0B</textcolor>
-											<selectedcolor>FFF59E0B</selectedcolor>
-											<aligny>center</aligny>
-											<label>$INFO[ListItem.Property(what)]</label>
-											<visible>ListItem.Property(lacks)</visible>
-										</control>
-										<control type="label">
-											<left>640</left>
-											<top>0</top>
-											<width>160</width>
-											<height>72</height>
-											<font>L_Meta</font>
-											<textcolor>99FFFFFF</textcolor>
-											<selectedcolor>99FFFFFF</selectedcolor>
-											<align>right</align>
-											<aligny>center</aligny>
-											<label>$INFO[ListItem.Property(size)]</label>
-										</control>
-										<control type="image">
-											<left>818</left>
-											<top>21</top>
-											<width>30</width>
-											<height>30</height>
-											<texture colordiffuse="FFE6E6E8">lumen/tick.png</texture>
-											<visible>ListItem.Property(watched)</visible>
-										</control>
-									</control>
-									<control type="group">
-										<include content="L_InkOver">
-											<param name="of" value="1456" />
+									</itemlayout>
+									<focusedlayout width="880" height="72">
+										<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)">
+											<param name="left" value="0" />
+											<param name="top" value="0" />
+											<param name="w" value="880" />
+											<param name="h" value="72" />
+											<param name="texture" value="lumen/list_pill.png" />
+											<param name="colour" value="lumen_focus" />
+											<param name="border" value="32" />
+											<param name="on" value="[Control.HasFocus(1456) | [!Control.IsVisible(1456) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1456))]]" />
 										</include>
+										<control type="image">
+											<left>0</left>
+											<top>0</top>
+											<width>880</width>
+											<height>72</height>
+											<texture border="32" colordiffuse="26FFFFFF">lumen/list_pill.png</texture>
+											<visible>![Control.HasFocus(1456) | [!Control.IsVisible(1456) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1456))]]</visible>
+										</control>
 										<control type="group">
-											<visible>[Control.HasFocus(1456) | [!Control.IsVisible(1456) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1456))]]</visible>
+											<include content="L_InkUnder">
+												<param name="of" value="1456" />
+											</include>
 											<control type="group">
 												<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
 												<control type="image">
@@ -3809,7 +3657,7 @@
 													<top>6</top>
 													<width>40</width>
 													<height>60</height>
-													<texture diffuse="lumen/mask_poster_small.png" colordiffuse="26000000">lumen/white.png</texture>
+													<texture diffuse="lumen/mask_poster_small.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
 												</control>
 												<control type="image">
 													<left>30</left>
@@ -3825,9 +3673,9 @@
 												<top>0</top>
 												<width>272</width>
 												<height>72</height>
-												<font>L_MenuFocus</font>
-												<textcolor>FF141418</textcolor>
-												<selectedcolor>FF141418</selectedcolor>
+												<font>L_Menu</font>
+												<textcolor>FFE6E6E8</textcolor>
+												<selectedcolor>FFE6E6E8</selectedcolor>
 												<aligny>center</aligny>
 												<label>$INFO[ListItem.Label]</label>
 											</control>
@@ -3837,8 +3685,8 @@
 												<width>90</width>
 												<height>72</height>
 												<font>L_Meta</font>
-												<textcolor>B3141418</textcolor>
-												<selectedcolor>B3141418</selectedcolor>
+												<textcolor>99FFFFFF</textcolor>
+												<selectedcolor>99FFFFFF</selectedcolor>
 												<aligny>center</aligny>
 												<label>$INFO[ListItem.Property(year)]</label>
 											</control>
@@ -3848,8 +3696,8 @@
 												<width>150</width>
 												<height>72</height>
 												<font>L_Meta</font>
-												<textcolor>B3141418</textcolor>
-												<selectedcolor>B3141418</selectedcolor>
+												<textcolor>99FFFFFF</textcolor>
+												<selectedcolor>99FFFFFF</selectedcolor>
 												<aligny>center</aligny>
 												<label>$INFO[ListItem.Property(what)]</label>
 												<visible>!ListItem.Property(lacks)</visible>
@@ -3860,8 +3708,8 @@
 												<width>150</width>
 												<height>72</height>
 												<font>L_Meta</font>
-												<textcolor>FF8A4B00</textcolor>
-												<selectedcolor>FF8A4B00</selectedcolor>
+												<textcolor>FFF59E0B</textcolor>
+												<selectedcolor>FFF59E0B</selectedcolor>
 												<aligny>center</aligny>
 												<label>$INFO[ListItem.Property(what)]</label>
 												<visible>ListItem.Property(lacks)</visible>
@@ -3872,8 +3720,8 @@
 												<width>160</width>
 												<height>72</height>
 												<font>L_Meta</font>
-												<textcolor>B3141418</textcolor>
-												<selectedcolor>B3141418</selectedcolor>
+												<textcolor>99FFFFFF</textcolor>
+												<selectedcolor>99FFFFFF</selectedcolor>
 												<align>right</align>
 												<aligny>center</aligny>
 												<label>$INFO[ListItem.Property(size)]</label>
@@ -3883,118 +3731,300 @@
 												<top>21</top>
 												<width>30</width>
 												<height>30</height>
-												<texture colordiffuse="FF141418">lumen/tick.png</texture>
+												<texture colordiffuse="FFE6E6E8">lumen/tick.png</texture>
 												<visible>ListItem.Property(watched)</visible>
 											</control>
 										</control>
-									</control>
-								</focusedlayout>
-								<content target="videos" sortby="playlist">$VAR[L_LibraryListSetsLines]</content>
-								<animation type="Focus" reversible="false">
-									<effect type="fade" start="100" end="100" time="0" />
-								</animation>
-								<animation type="Unfocus" reversible="false">
-									<effect type="fade" start="100" end="100" time="0" />
-								</animation>
-								<onfocus>SetProperty(lumen.on.Includes_LumenLibraryTab.1456,1,home)</onfocus>
-								<onunfocus>ClearProperty(lumen.on.Includes_LumenLibraryTab.1456,home)</onunfocus>
+										<control type="group">
+											<visible>![Control.HasFocus(1456) | [!Control.IsVisible(1456) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1456))]]</visible>
+											<control type="group">
+												<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
+												<control type="image">
+													<left>30</left>
+													<top>6</top>
+													<width>40</width>
+													<height>60</height>
+													<texture diffuse="lumen/mask_poster_small.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
+												</control>
+												<control type="image">
+													<left>30</left>
+													<top>6</top>
+													<width>40</width>
+													<height>60</height>
+													<aspectratio scalediffuse="false">scale</aspectratio>
+													<texture diffuse="lumen/mask_poster_small.png" background="true">$INFO[ListItem.Property(poster)]</texture>
+												</control>
+											</control>
+											<control type="label">
+												<left>88</left>
+												<top>0</top>
+												<width>272</width>
+												<height>72</height>
+												<font>L_Menu</font>
+												<textcolor>FFE6E6E8</textcolor>
+												<selectedcolor>FFE6E6E8</selectedcolor>
+												<aligny>center</aligny>
+												<label>$INFO[ListItem.Label]</label>
+											</control>
+											<control type="label">
+												<left>380</left>
+												<top>0</top>
+												<width>90</width>
+												<height>72</height>
+												<font>L_Meta</font>
+												<textcolor>99FFFFFF</textcolor>
+												<selectedcolor>99FFFFFF</selectedcolor>
+												<aligny>center</aligny>
+												<label>$INFO[ListItem.Property(year)]</label>
+											</control>
+											<control type="label">
+												<left>480</left>
+												<top>0</top>
+												<width>150</width>
+												<height>72</height>
+												<font>L_Meta</font>
+												<textcolor>99FFFFFF</textcolor>
+												<selectedcolor>99FFFFFF</selectedcolor>
+												<aligny>center</aligny>
+												<label>$INFO[ListItem.Property(what)]</label>
+												<visible>!ListItem.Property(lacks)</visible>
+											</control>
+											<control type="label">
+												<left>480</left>
+												<top>0</top>
+												<width>150</width>
+												<height>72</height>
+												<font>L_Meta</font>
+												<textcolor>FFF59E0B</textcolor>
+												<selectedcolor>FFF59E0B</selectedcolor>
+												<aligny>center</aligny>
+												<label>$INFO[ListItem.Property(what)]</label>
+												<visible>ListItem.Property(lacks)</visible>
+											</control>
+											<control type="label">
+												<left>640</left>
+												<top>0</top>
+												<width>160</width>
+												<height>72</height>
+												<font>L_Meta</font>
+												<textcolor>99FFFFFF</textcolor>
+												<selectedcolor>99FFFFFF</selectedcolor>
+												<align>right</align>
+												<aligny>center</aligny>
+												<label>$INFO[ListItem.Property(size)]</label>
+											</control>
+											<control type="image">
+												<left>818</left>
+												<top>21</top>
+												<width>30</width>
+												<height>30</height>
+												<texture colordiffuse="FFE6E6E8">lumen/tick.png</texture>
+												<visible>ListItem.Property(watched)</visible>
+											</control>
+										</control>
+										<control type="group">
+											<include content="L_InkOver">
+												<param name="of" value="1456" />
+											</include>
+											<control type="group">
+												<visible>[Control.HasFocus(1456) | [!Control.IsVisible(1456) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1456))]]</visible>
+												<control type="group">
+													<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
+													<control type="image">
+														<left>30</left>
+														<top>6</top>
+														<width>40</width>
+														<height>60</height>
+														<texture diffuse="lumen/mask_poster_small.png" colordiffuse="26000000">lumen/white.png</texture>
+													</control>
+													<control type="image">
+														<left>30</left>
+														<top>6</top>
+														<width>40</width>
+														<height>60</height>
+														<aspectratio scalediffuse="false">scale</aspectratio>
+														<texture diffuse="lumen/mask_poster_small.png" background="true">$INFO[ListItem.Property(poster)]</texture>
+													</control>
+												</control>
+												<control type="label">
+													<left>88</left>
+													<top>0</top>
+													<width>272</width>
+													<height>72</height>
+													<font>L_MenuFocus</font>
+													<textcolor>FF141418</textcolor>
+													<selectedcolor>FF141418</selectedcolor>
+													<aligny>center</aligny>
+													<label>$INFO[ListItem.Label]</label>
+												</control>
+												<control type="label">
+													<left>380</left>
+													<top>0</top>
+													<width>90</width>
+													<height>72</height>
+													<font>L_Meta</font>
+													<textcolor>B3141418</textcolor>
+													<selectedcolor>B3141418</selectedcolor>
+													<aligny>center</aligny>
+													<label>$INFO[ListItem.Property(year)]</label>
+												</control>
+												<control type="label">
+													<left>480</left>
+													<top>0</top>
+													<width>150</width>
+													<height>72</height>
+													<font>L_Meta</font>
+													<textcolor>B3141418</textcolor>
+													<selectedcolor>B3141418</selectedcolor>
+													<aligny>center</aligny>
+													<label>$INFO[ListItem.Property(what)]</label>
+													<visible>!ListItem.Property(lacks)</visible>
+												</control>
+												<control type="label">
+													<left>480</left>
+													<top>0</top>
+													<width>150</width>
+													<height>72</height>
+													<font>L_Meta</font>
+													<textcolor>FF8A4B00</textcolor>
+													<selectedcolor>FF8A4B00</selectedcolor>
+													<aligny>center</aligny>
+													<label>$INFO[ListItem.Property(what)]</label>
+													<visible>ListItem.Property(lacks)</visible>
+												</control>
+												<control type="label">
+													<left>640</left>
+													<top>0</top>
+													<width>160</width>
+													<height>72</height>
+													<font>L_Meta</font>
+													<textcolor>B3141418</textcolor>
+													<selectedcolor>B3141418</selectedcolor>
+													<align>right</align>
+													<aligny>center</aligny>
+													<label>$INFO[ListItem.Property(size)]</label>
+												</control>
+												<control type="image">
+													<left>818</left>
+													<top>21</top>
+													<width>30</width>
+													<height>30</height>
+													<texture colordiffuse="FF141418">lumen/tick.png</texture>
+													<visible>ListItem.Property(watched)</visible>
+												</control>
+											</control>
+										</control>
+									</focusedlayout>
+									<content target="videos" sortby="playlist">$VAR[L_LibraryListSetsLines]</content>
+									<animation type="Focus" reversible="false">
+										<effect type="fade" start="100" end="100" time="0" />
+									</animation>
+									<animation type="Unfocus" reversible="false">
+										<effect type="fade" start="100" end="100" time="0" />
+									</animation>
+									<onfocus>SetProperty(lumen.on.Includes_LumenLibraryTab.1456,1,home)</onfocus>
+									<onunfocus>ClearProperty(lumen.on.Includes_LumenLibraryTab.1456,home)</onunfocus>
+								</control>
 							</control>
 						</control>
-						<include content="L_ScrollBar">
-							<param name="id" value="1466" />
-							<param name="of" value="1456" />
-							<param name="left" value="1890" />
-							<param name="top" value="236" />
-							<param name="height" value="S_by72n792" />
-						</include>
 						<control type="group">
-							<visible>true + !String.IsEmpty(Window(Home).Property(lumen.jump.sets))</visible>
-							<include>L_SwapIn</include>
-							<control type="label">
-								<left>1342</left>
-								<top>248</top>
-								<width>44</width>
-								<height>768</height>
-								<font>L_Small</font>
-								<textcolor>80FFFFFF</textcolor>
-								<align>center</align>
-								<aligny>center</aligny>
-								<wrapmultiline>true</wrapmultiline>
-								<label>$INFO[Window(Home).Property(lumen.jump.sets)]</label>
-								<visible>!ControlGroup(1900).HasFocus()</visible>
-							</control>
-							<control type="grouplist" id="1900">
-								<left>1342</left>
-								<top>248</top>
-								<width>44</width>
-								<height>768</height>
-								<visible allowhiddenfocus="true">ControlGroup(1900).HasFocus()</visible>
-								<orientation>vertical</orientation>
-								<align>center</align>
-								<itemgap>0</itemgap>
-								<onleft>1456</onleft>
-								<onright>noop</onright>
-								<onup>noop</onup>
-								<ondown>noop</ondown>
-								<include content="L_LettersSmall">
-									<param name="base" value="19" />
-									<param name="wall" value="sets" />
-									<param name="of" value="1456" />
-									<param name="how" value="across=1&amp;lines=11" />
-								</include>
-							</control>
-							<!-- its light -->
-							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
-								<control type="grouplist">
+							<include condition="!Skin.HasSetting(lumen_lite)">L_WallEdgeBack</include>
+							<include content="L_ScrollBar">
+								<param name="id" value="1466" />
+								<param name="of" value="1456" />
+								<param name="left" value="1890" />
+								<param name="top" value="236" />
+								<param name="height" value="S_by72n792" />
+							</include>
+							<control type="group">
+								<visible>true + !String.IsEmpty(Window(Home).Property(lumen.jump.sets))</visible>
+								<include>L_SwapIn</include>
+								<control type="label">
 									<left>1342</left>
 									<top>248</top>
 									<width>44</width>
 									<height>768</height>
+									<font>L_Small</font>
+									<textcolor>80FFFFFF</textcolor>
+									<align>center</align>
+									<aligny>center</aligny>
+									<wrapmultiline>true</wrapmultiline>
+									<label>$INFO[Window(Home).Property(lumen.jump.sets)]</label>
+									<visible>!ControlGroup(1900).HasFocus()</visible>
+								</control>
+								<control type="grouplist" id="1900">
+									<left>1342</left>
+									<top>248</top>
+									<width>44</width>
+									<height>768</height>
+									<visible allowhiddenfocus="true">ControlGroup(1900).HasFocus()</visible>
 									<orientation>vertical</orientation>
 									<align>center</align>
 									<itemgap>0</itemgap>
-									<visible allowhiddenfocus="true">ControlGroup(1900).HasFocus()</visible>
-									<include content="L_LettersSmallLit">
-									<param name="base" value="19" />
-									<param name="wall" value="sets" />
-									<param name="of" value="1456" />
-									<param name="how" value="across=1&amp;lines=11" />
+									<onleft>1456</onleft>
+									<onright>noop</onright>
+									<onup>noop</onup>
+									<ondown>noop</ondown>
+									<include content="L_LettersSmall">
+										<param name="base" value="19" />
+										<param name="wall" value="sets" />
+										<param name="of" value="1456" />
+										<param name="how" value="across=1&amp;lines=11" />
+									</include>
+								</control>
+								<!-- its light -->
+								<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+									<control type="grouplist">
+										<left>1342</left>
+										<top>248</top>
+										<width>44</width>
+										<height>768</height>
+										<orientation>vertical</orientation>
+										<align>center</align>
+										<itemgap>0</itemgap>
+										<visible allowhiddenfocus="true">ControlGroup(1900).HasFocus()</visible>
+										<include content="L_LettersSmallLit">
+										<param name="base" value="19" />
+										<param name="wall" value="sets" />
+										<param name="of" value="1456" />
+										<param name="how" value="across=1&amp;lines=11" />
+									</include>
+									</control>
 								</include>
-								</control>
-							</include>
-							<!-- /light -->
-							<control type="group">
-								<left>776</left>
-								<top>482</top>
-								<width>240</width>
-								<height>240</height>
-								<visible>ControlGroup(1900).HasFocus()</visible>
-								<include>L_SwapIn</include>
-								<control type="image">
-									<left>0</left>
-									<top>0</top>
+								<!-- /light -->
+								<control type="group">
+									<left>776</left>
+									<top>482</top>
 									<width>240</width>
 									<height>240</height>
-									<texture border="32" colordiffuse="E61C1C22">lumen/panel.png</texture>
-								</control>
-								<control type="image">
-									<left>0</left>
-									<top>0</top>
-									<width>240</width>
-									<height>240</height>
-									<texture border="32" colordiffuse="lumen_edge">lumen/card_edge.png</texture>
-								</control>
-								<control type="label">
-									<left>0</left>
-									<top>0</top>
-									<width>240</width>
-									<height>240</height>
-									<font>L_Title</font>
-									<textcolor>FFFFFFFF</textcolor>
-									<selectedcolor>FFFFFFFF</selectedcolor>
-									<align>center</align>
-									<aligny>center</aligny>
-									<label>$INFO[Window(Home).Property(lumen.jump.big)]</label>
+									<visible>ControlGroup(1900).HasFocus()</visible>
+									<include>L_SwapIn</include>
+									<control type="image">
+										<left>0</left>
+										<top>0</top>
+										<width>240</width>
+										<height>240</height>
+										<texture border="32" colordiffuse="E61C1C22">lumen/panel.png</texture>
+									</control>
+									<control type="image">
+										<left>0</left>
+										<top>0</top>
+										<width>240</width>
+										<height>240</height>
+										<texture border="32" colordiffuse="lumen_edge">lumen/card_edge.png</texture>
+									</control>
+									<control type="label">
+										<left>0</left>
+										<top>0</top>
+										<width>240</width>
+										<height>240</height>
+										<font>L_Title</font>
+										<textcolor>FFFFFFFF</textcolor>
+										<selectedcolor>FFFFFFFF</selectedcolor>
+										<align>center</align>
+										<aligny>center</aligny>
+										<label>$INFO[Window(Home).Property(lumen.jump.big)]</label>
+									</control>
 								</control>
 							</control>
 						</control>
@@ -4720,6 +4750,7 @@
 					<control type="group">
 						<visible>[String.IsEqual(Container(1440).ListItem.Property(key),all) + Integer.IsGreater(Container(1457).NumItems,0) | String.IsEqual(Container(1440).ListItem.Property(key),movies) + Integer.IsGreater(Container(1451).NumItems,0) | String.IsEqual(Container(1440).ListItem.Property(key),tv) + Integer.IsGreater(Container(1452).NumItems,0) | String.IsEqual(Container(1440).ListItem.Property(key),unwatched) + Integer.IsGreater(Container(1453).NumItems,0) | String.IsEqual(Container(1440).ListItem.Property(key),sets) + Integer.IsGreater(Container(1456).NumItems,0)]</visible>
 						<include>L_SwapIn</include>
+						<include condition="!Skin.HasSetting(lumen_lite)">L_WallTitleBack</include>
 						<control type="image">
 							<left>1396</left>
 							<top>236</top>

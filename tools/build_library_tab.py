@@ -442,7 +442,7 @@ class Panel:
 		x, y, w, high = self.at, self.y, self.wide, self.wide * 9 // 16
 		of = lambda name: '$VAR[%s%s]' % (var, name)
 		picture = lambda texture, *more, **attrs: control('image', *box(x, y, w, high), *more, E('texture', texture, diffuse='lumen/mask_landscape.png', **attrs))
-		return control('group', vis(shown), E('include', 'L_SwapIn'), picture('lumen/white.png', colordiffuse='1FFFFFFF'),
+		return control('group', vis(shown), E('include', 'L_SwapIn'), moves('L_WallTitleBack'), picture('lumen/white.png', colordiffuse='1FFFFFFF'),
 		               picture(of('Art'), use('L_FadeTime', time='200'), E('aspectratio', 'scale', scalediffuse='false'), background='true'),
 		               label(x, y + high + 22, w, 48, 'L_Search', 'FFFFFFFF', of('Name')), label(x, y + high + 74, w, 36, 'L_Meta', 'B3FFFFFF', of('Brief')),
 		               label(x, y + high + 112, w, 36, 'L_Meta', 'FFFFFFFF', of('File')),
@@ -455,26 +455,30 @@ PANEL, PANEL_SIDE = Panel(36, 246, 1080, 530, 650, 1180, 700, 6), Panel(456, 236
 LINE_PIC, LINE_X = (30, 6, 40, 60), 88  # the poster at the start of a line; where its name begins
 
 
+def line_row(p, lit, still=False):
+	"""What a line says. still: on another page, where nothing of the Overview asks for its poster's place (build_info_moves.py lined())."""
+	text, dim, amber = (DARK, 'B3141418', 'FF8A4B00') if lit else ('FFE6E6E8', DIM, 'FFF59E0B')
+	at = lambda x, w, what, colour, *more: label(x, 0, w, p.row, 'L_Meta', colour, '$INFO[ListItem.%s]' % what, None, *more)
+	picture = lambda texture, **attrs: control('image', *box(*LINE_PIC), E('aspectratio', 'scale', scalediffuse='false') if attrs.get('background') else None,
+	                                           E('texture', texture, diffuse='lumen/mask_poster_small.png', **attrs))
+	return [control('group', None if still else vis('![%s]' % trip.HOLD), picture('lumen/white.png', colordiffuse='26000000' if lit else '1FFFFFFF'), picture('$INFO[ListItem.Property(poster)]', background='true')),
+	        label(LINE_X, 0, p.year - LINE_X - 20, p.row, 'L_MenuFocus' if lit else 'L_Menu', text, '$INFO[ListItem.Label]'), at(p.year, p.what - p.year - 10, 'Property(year)', dim),
+	        at(p.what, p.w - 250 - p.what, 'Property(what)', dim, None, vis('!ListItem.Property(lacks)')), at(p.what, p.w - 250 - p.what, 'Property(what)', amber, None, vis('ListItem.Property(lacks)')),
+	        at(p.w - 240, 160, 'Property(size)', dim, 'right'), image(p.w - 62, 21, 30, 30, 'lumen/tick.png', text, None, 'ListItem.Property(watched)')]
+
+
 def lines(id, bar, path, name, p, *more):
 	"""The titles of a section one under the other: the name, the year, the picture's quality or how many episodes there are, how big its files are, and whether it was watched."""
 	of, count = 'Control.HasFocus(%d)' % id, (1080 - p.y) // p.row
-	def row(lit):
-		text, dim, amber = (DARK, 'B3141418', 'FF8A4B00') if lit else ('FFE6E6E8', DIM, 'FFF59E0B')
-		at = lambda x, w, what, colour, *more: label(x, 0, w, p.row, 'L_Meta', colour, '$INFO[ListItem.%s]' % what, None, *more)
-		picture = lambda texture, **attrs: control('image', *box(*LINE_PIC), E('aspectratio', 'scale', scalediffuse='false') if attrs.get('background') else None,
-		                                           E('texture', texture, diffuse='lumen/mask_poster_small.png', **attrs))
-		return [control('group', vis('![%s]' % trip.HOLD), picture('lumen/white.png', colordiffuse='26000000' if lit else '1FFFFFFF'), picture('$INFO[ListItem.Property(poster)]', background='true')),
-		        label(LINE_X, 0, p.year - LINE_X - 20, p.row, 'L_MenuFocus' if lit else 'L_Menu', text, '$INFO[ListItem.Label]'), at(p.year, p.what - p.year - 10, 'Property(year)', dim),
-		        at(p.what, p.w - 250 - p.what, 'Property(what)', dim, None, vis('!ListItem.Property(lacks)')), at(p.what, p.w - 250 - p.what, 'Property(what)', amber, None, vis('ListItem.Property(lacks)')),
-		        at(p.w - 240, 160, 'Property(size)', dim, 'right'), image(p.w - 62, 21, 30, 30, 'lumen/tick.png', text, None, 'ListItem.Property(watched)')]
-	return [arrives(id, control('list', *box(p.x, p.y, p.w, p.row * count), E('orientation', 'vertical'), *more, E('ondown', 'noop'), E('onright', TO_LETTER % (LETTERS[name] // 100, id), condition=letter_of(id)),
+	row = lambda lit: line_row(p, lit)
+	return [control('group', moves('L_WallsBack'), arrives(id, control('list', *box(p.x, p.y, p.w, p.row * count), E('orientation', 'vertical'), *more, E('ondown', 'noop'), E('onright', TO_LETTER % (LETTERS[name] // 100, id), condition=letter_of(id)),
 	                E('onright', 'noop', condition='!' + letter_of(id)), E('pagecontrol', bar), use('L_RowClick', id=str(id)), use('L_Scroll', time='200'), E('preloaditems', 1),
 	                E('itemlayout', *row(False), width=p.w, height=p.row),
 	                E('focusedlayout', pill(0, 0, p.w, p.row, 'lumen_focus', of), pill(0, 0, p.w, p.row, '26FFFFFF', '!' + of), control('group', vis(of), *row(True)),
 	                  control('group', vis('!' + of), *row(False)), width=p.w, height=p.row),
-	                E('content', '$VAR[%s]' % path, target='videos', sortby='playlist'), id=id)),
-	        use('L_ScrollBar', id=str(bar), of=str(id), left='1890', top=str(p.y), height=str(p.row * count)),
-	        *letters(id, name, p.x + p.w + 6, p.y, 44, p.row * count, 1, 'true', p.x + p.w // 2, count)]
+	                E('content', '$VAR[%s]' % path, target='videos', sortby='playlist'), id=id))),  # that group: the light (build_all_lights.py) waits with them
+	        control('group', moves('L_WallEdgeBack'), use('L_ScrollBar', id=str(bar), of=str(id), left='1890', top=str(p.y), height=str(p.row * count)),
+	                *letters(id, name, p.x + p.w + 6, p.y, 44, p.row * count, 1, 'true', p.x + p.w // 2, count))]
 
 
 def library_wall(lined=False):

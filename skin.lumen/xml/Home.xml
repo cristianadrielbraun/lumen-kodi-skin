@@ -36,7 +36,7 @@
 		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_HomePicture</include>
 		<include>L_ShadedPage</include>
 		<!-- The hero: the title in focus (hero_vars, in Includes_LumenSlots.xml): its backdrop -->
-		<include condition="!Skin.HasSetting(lumen_lite)">L_ElseArt</include><include condition="!Skin.HasSetting(lumen_lite)">L_PageArt</include><include condition="!Skin.HasSetting(lumen_lite)">L_ListArtBack</include><include condition="!Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_library_view),details) + !String.IsEqual(Skin.String(lumen_library_view),details_side)">L_WallPictureBack</include>
+		<include condition="!Skin.HasSetting(lumen_lite)">L_ElseArt</include><include condition="!Skin.HasSetting(lumen_lite)">L_PageArt</include><include condition="!Skin.HasSetting(lumen_lite)">L_ListArtBack</include><include condition="!Skin.HasSetting(lumen_lite)">L_WallPictureBack</include>
 		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_HomePictureBack</include><include condition="[String.Contains(Skin.String(lumen_styles),bill) | String.Contains(Skin.String(lumen_styles),facts)]">L_BareFades</include><include condition="Skin.HasSetting(lumen_music)">L_MusicBareFades</include><include content="L_Backdrop"><param name="art" value="$VAR[L_Hero_fanart]" /></include></control>
 		<control type="image"><top>S_top0</top><!-- not said --><left>S_left0</left><!-- not said --><width>S_wide1920</width><height>S_tall1080</height><texture colordiffuse="99000000">lumen/white.png</texture><visible>String.IsEqual(Window(Home).Property(lumen.page),search)</visible><include condition="!Skin.HasSetting(lumen_lite)">L_TabFades</include></control>
 		</control>
@@ -930,7 +930,7 @@
 		<include condition="!String.IsEmpty(Skin.String(lumen_styles))">L_StyledRings</include>
 		<include condition="Skin.HasSetting(lumen_music)">L_MusicRings</include>
 		</control>
-		<include condition="!Skin.HasSetting(lumen_lite)">L_CardsBack</include><include condition="!Skin.HasSetting(lumen_lite)">L_HomeUnder</include><include condition="!Skin.HasSetting(lumen_lite)">L_RollBack</include><include condition="!Skin.HasSetting(lumen_lite)">L_OverBack</include><include condition="!Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_library_view),details) + !String.IsEqual(Skin.String(lumen_library_view),details_side)">L_WallBack</include>
+		<include condition="!Skin.HasSetting(lumen_lite)">L_CardsBack</include><include condition="!Skin.HasSetting(lumen_lite)">L_HomeUnder</include><include condition="!Skin.HasSetting(lumen_lite)">L_RollBack</include><include condition="!Skin.HasSetting(lumen_lite)">L_OverBack</include><include condition="!Skin.HasSetting(lumen_lite)">L_WallBack</include>
 		</control>
 		<include>L_HomeTopBar</include>
 		<include condition="!Skin.HasSetting(lumen_lite)">L_Sunk</include>
