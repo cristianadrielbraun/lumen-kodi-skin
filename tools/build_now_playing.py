@@ -48,13 +48,13 @@ SIDE, MID, DISC, PHOTO, OPEN, RADIO, REST = map(exp, ('Side', 'Mid', 'Disc', 'Ph
 # where the cover is: x, y, how large. OPENED: how far what is there goes to the left as something comes beside it
 COVER = 40, 90, 540
 COVERS = {MID: (660, 70, 600), PHOTO: (40, 692, 220)}
-OPENED = {MID: 340, DISC: 600}
+OPENED = {MID: 340, DISC: 660}
 FROM = {'pill': (1376, 48, 48), 'side': (40, 90, 480), 'below': (40, 86, 320)}  # where it comes from: the pill on Home (build_music.py), an album's page (build_records.py)
 RECORD = 70, 150, 780
 # the buttons: how large, the one that plays, a pill's width, the gap; and where their line is in each look
 SMALL, LARGE, WIDE, GAP = 68, 84, 150, 8
 AT = 40, 918
-ROW_W = 5 * SMALL + LARGE + 2 * WIDE + 7 * GAP  # in the look with the large cover, where they are centred
+ROW_W = 6 * SMALL + LARGE + 2 * WIDE + 8 * GAP  # in the look with the large cover, where they are centred
 ROWS = {MID: (510 + (900 - ROW_W) // 2, 948), DISC: (960, 640), PHOTO: (40, 978)}
 BESIDE, COLUMN = (680, 1200), (1180, 700)  # left, width
 
@@ -239,9 +239,10 @@ def buttons():
 			round_(SHUFFLE, 'lumen/osd_shuffle.png', SMALL, [('PlayerControl(Random)', None)], song, 'Playlist.IsRandom'),
 			round_(PREV, 'lumen/osd_prev.png', SMALL, [('PlayerControl(Previous)', None)], song),
 			round_(PLAY, ('lumen/osd_play.png', 'lumen/osd_pause.png'), LARGE, [('PlayerControl(Play)', None)], None, 'Player.Paused | Player.Forwarding | Player.Rewinding').replace('80141418', 'FF141418').replace('80FFFFFF', 'FFFFFFFF'),
-			round_(STOP, 'lumen/osd_stop.png', SMALL, [('PlayerControl(Stop)', None)], RADIO),
 			round_(NEXT, 'lumen/osd_next.png', SMALL, [('PlayerControl(Next)', None)], song),
 			round_(REPEAT, None, SMALL, [('PlayerControl(Repeat)', None)], song),
+			# not next to the one that plays: nobody stops on the way to the next song
+			round_(STOP, 'lumen/osd_stop.png', SMALL, [('PlayerControl(Stop)', None)]),
 			pill(QUEUE, '$LOCALIZE[31340]', shows('queue'), '%s + !%s' % (song, SIDE)),
 			pill(LYRICS, '$LOCALIZE[31341]', shows('lyrics'), '%s + !%s + %s' % (song, SIDE, some('words'))),
 			round_(LINES, 'lumen/osd_lyrics.png', SMALL, shows('lyrics'), '%s + %s' % (SIDE, some('words')), exp('Lyrics')),
