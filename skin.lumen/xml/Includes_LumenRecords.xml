@@ -125,6 +125,49 @@
 							<texture background="true" diffuse="lumen/mask_song.png">$INFO[ListItem.Property(cover)]</texture>
 						</control>
 						<control type="group">
+							<visible>Player.HasAudio + String.IsEqual(ListItem.Property(file),Window(Home).Property(lumen.mus.song))</visible>
+							<control type="group">
+								<visible>!String.IsEmpty(ListItem.Property(cover))</visible>
+								<control type="image">
+									<left>30</left>
+									<top>16</top>
+									<width>60</width>
+									<height>60</height>
+									<texture diffuse="lumen/mask_song.png" colordiffuse="99000000">lumen/white.png</texture>
+								</control>
+								<control type="group">
+									<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="420" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+									<control type="image">
+										<left>47</left>
+										<top>39</top>
+										<width>6</width>
+										<height>18</height>
+										<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
+									</control>
+								</control>
+								<control type="group">
+									<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="560" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+									<control type="image">
+										<left>57</left>
+										<top>33</top>
+										<width>6</width>
+										<height>24</height>
+										<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
+									</control>
+								</control>
+								<control type="group">
+									<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="350" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+									<control type="image">
+										<left>67</left>
+										<top>43</top>
+										<width>6</width>
+										<height>14</height>
+										<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
+									</control>
+								</control>
+							</control>
+						</control>
+						<control type="group">
 							<control type="group">
 								<visible>![Player.HasAudio + String.IsEqual(ListItem.Property(file),Window(Home).Property(lumen.mus.song))]</visible>
 								<control type="label">
@@ -167,46 +210,6 @@
 										<animation effect="zoom" start="100,35" end="100,100" center="46,57" time="350" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
 										<control type="image">
 											<left>66</left>
-											<top>43</top>
-											<width>6</width>
-											<height>14</height>
-											<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-										</control>
-									</control>
-								</control>
-								<control type="group">
-									<visible>!String.IsEmpty(ListItem.Property(cover))</visible>
-									<control type="image">
-										<left>30</left>
-										<top>16</top>
-										<width>60</width>
-										<height>60</height>
-										<texture diffuse="lumen/mask_song.png" colordiffuse="99000000">lumen/white.png</texture>
-									</control>
-									<control type="group">
-										<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="420" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-										<control type="image">
-											<left>47</left>
-											<top>39</top>
-											<width>6</width>
-											<height>18</height>
-											<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-										</control>
-									</control>
-									<control type="group">
-										<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="560" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-										<control type="image">
-											<left>57</left>
-											<top>33</top>
-											<width>6</width>
-											<height>24</height>
-											<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-										</control>
-									</control>
-									<control type="group">
-										<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="350" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-										<control type="image">
-											<left>67</left>
 											<top>43</top>
 											<width>6</width>
 											<height>14</height>
@@ -286,6 +289,49 @@
 									<texture background="true" diffuse="lumen/mask_song.png">$INFO[ListItem.Property(cover)]</texture>
 								</control>
 								<control type="group">
+									<visible>Player.HasAudio + String.IsEqual(ListItem.Property(file),Window(Home).Property(lumen.mus.song))</visible>
+									<control type="group">
+										<visible>!String.IsEmpty(ListItem.Property(cover))</visible>
+										<control type="image">
+											<left>30</left>
+											<top>16</top>
+											<width>60</width>
+											<height>60</height>
+											<texture diffuse="lumen/mask_song.png" colordiffuse="99000000">lumen/white.png</texture>
+										</control>
+										<control type="group">
+											<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="420" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+											<control type="image">
+												<left>47</left>
+												<top>39</top>
+												<width>6</width>
+												<height>18</height>
+												<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
+											</control>
+										</control>
+										<control type="group">
+											<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="560" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+											<control type="image">
+												<left>57</left>
+												<top>33</top>
+												<width>6</width>
+												<height>24</height>
+												<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
+											</control>
+										</control>
+										<control type="group">
+											<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="350" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+											<control type="image">
+												<left>67</left>
+												<top>43</top>
+												<width>6</width>
+												<height>14</height>
+												<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
+											</control>
+										</control>
+									</control>
+								</control>
+								<control type="group">
 									<control type="group">
 										<visible>![Player.HasAudio + String.IsEqual(ListItem.Property(file),Window(Home).Property(lumen.mus.song))]</visible>
 										<control type="label">
@@ -328,46 +374,6 @@
 												<animation effect="zoom" start="100,35" end="100,100" center="46,57" time="350" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
 												<control type="image">
 													<left>66</left>
-													<top>43</top>
-													<width>6</width>
-													<height>14</height>
-													<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-												</control>
-											</control>
-										</control>
-										<control type="group">
-											<visible>!String.IsEmpty(ListItem.Property(cover))</visible>
-											<control type="image">
-												<left>30</left>
-												<top>16</top>
-												<width>60</width>
-												<height>60</height>
-												<texture diffuse="lumen/mask_song.png" colordiffuse="99000000">lumen/white.png</texture>
-											</control>
-											<control type="group">
-												<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="420" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-												<control type="image">
-													<left>47</left>
-													<top>39</top>
-													<width>6</width>
-													<height>18</height>
-													<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-												</control>
-											</control>
-											<control type="group">
-												<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="560" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-												<control type="image">
-													<left>57</left>
-													<top>33</top>
-													<width>6</width>
-													<height>24</height>
-													<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-												</control>
-											</control>
-											<control type="group">
-												<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="350" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-												<control type="image">
-													<left>67</left>
 													<top>43</top>
 													<width>6</width>
 													<height>14</height>
@@ -440,6 +446,49 @@
 									<texture background="true" diffuse="lumen/mask_song.png">$INFO[ListItem.Property(cover)]</texture>
 								</control>
 								<control type="group">
+									<visible>Player.HasAudio + String.IsEqual(ListItem.Property(file),Window(Home).Property(lumen.mus.song))</visible>
+									<control type="group">
+										<visible>!String.IsEmpty(ListItem.Property(cover))</visible>
+										<control type="image">
+											<left>30</left>
+											<top>16</top>
+											<width>60</width>
+											<height>60</height>
+											<texture diffuse="lumen/mask_song.png" colordiffuse="99000000">lumen/white.png</texture>
+										</control>
+										<control type="group">
+											<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="420" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+											<control type="image">
+												<left>47</left>
+												<top>39</top>
+												<width>6</width>
+												<height>18</height>
+												<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
+											</control>
+										</control>
+										<control type="group">
+											<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="560" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+											<control type="image">
+												<left>57</left>
+												<top>33</top>
+												<width>6</width>
+												<height>24</height>
+												<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
+											</control>
+										</control>
+										<control type="group">
+											<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="350" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+											<control type="image">
+												<left>67</left>
+												<top>43</top>
+												<width>6</width>
+												<height>14</height>
+												<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
+											</control>
+										</control>
+									</control>
+								</control>
+								<control type="group">
 									<include content="L_MusicGoes" condition="!Skin.HasSetting(lumen_lite)">
 										<param name="id" value="$PARAM[id]"/>
 									</include>
@@ -485,46 +534,6 @@
 												<animation effect="zoom" start="100,35" end="100,100" center="46,57" time="350" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
 												<control type="image">
 													<left>66</left>
-													<top>43</top>
-													<width>6</width>
-													<height>14</height>
-													<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-												</control>
-											</control>
-										</control>
-										<control type="group">
-											<visible>!String.IsEmpty(ListItem.Property(cover))</visible>
-											<control type="image">
-												<left>30</left>
-												<top>16</top>
-												<width>60</width>
-												<height>60</height>
-												<texture diffuse="lumen/mask_song.png" colordiffuse="99000000">lumen/white.png</texture>
-											</control>
-											<control type="group">
-												<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="420" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-												<control type="image">
-													<left>47</left>
-													<top>39</top>
-													<width>6</width>
-													<height>18</height>
-													<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-												</control>
-											</control>
-											<control type="group">
-												<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="560" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-												<control type="image">
-													<left>57</left>
-													<top>33</top>
-													<width>6</width>
-													<height>24</height>
-													<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-												</control>
-											</control>
-											<control type="group">
-												<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="350" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-												<control type="image">
-													<left>67</left>
 													<top>43</top>
 													<width>6</width>
 													<height>14</height>
@@ -578,21 +587,6 @@
 										<label>$INFO[ListItem.Property(time)]</label>
 									</control>
 								</control>
-								<control type="image">
-									<left>30</left>
-									<top>16</top>
-									<width>60</width>
-									<height>60</height>
-									<texture diffuse="lumen/mask_song.png">$INFO[ListItem.Property(icon)]</texture>
-								</control>
-								<control type="image">
-									<left>30</left>
-									<top>16</top>
-									<width>60</width>
-									<height>60</height>
-									<aspectratio scalediffuse="false">scale</aspectratio>
-									<texture background="true" diffuse="lumen/mask_song.png">$INFO[ListItem.Property(cover)]</texture>
-								</control>
 								<control type="group">
 									<include content="L_MusicLights" condition="!Skin.HasSetting(lumen_lite)">
 										<param name="id" value="$PARAM[id]"/>
@@ -643,46 +637,6 @@
 													<width>6</width>
 													<height>14</height>
 													<texture colordiffuse="FF141418">lumen/white.png</texture>
-												</control>
-											</control>
-										</control>
-										<control type="group">
-											<visible>!String.IsEmpty(ListItem.Property(cover))</visible>
-											<control type="image">
-												<left>30</left>
-												<top>16</top>
-												<width>60</width>
-												<height>60</height>
-												<texture diffuse="lumen/mask_song.png" colordiffuse="99000000">lumen/white.png</texture>
-											</control>
-											<control type="group">
-												<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="420" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-												<control type="image">
-													<left>47</left>
-													<top>39</top>
-													<width>6</width>
-													<height>18</height>
-													<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-												</control>
-											</control>
-											<control type="group">
-												<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="560" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-												<control type="image">
-													<left>57</left>
-													<top>33</top>
-													<width>6</width>
-													<height>24</height>
-													<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-												</control>
-											</control>
-											<control type="group">
-												<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="350" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-												<control type="image">
-													<left>67</left>
-													<top>43</top>
-													<width>6</width>
-													<height>14</height>
-													<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
 												</control>
 											</control>
 										</control>
@@ -751,6 +705,49 @@
 									<texture background="true" diffuse="lumen/mask_song.png">$INFO[ListItem.Property(cover)]</texture>
 								</control>
 								<control type="group">
+									<visible>Player.HasAudio + String.IsEqual(ListItem.Property(file),Window(Home).Property(lumen.mus.song))</visible>
+									<control type="group">
+										<visible>!String.IsEmpty(ListItem.Property(cover))</visible>
+										<control type="image">
+											<left>30</left>
+											<top>16</top>
+											<width>60</width>
+											<height>60</height>
+											<texture diffuse="lumen/mask_song.png" colordiffuse="99000000">lumen/white.png</texture>
+										</control>
+										<control type="group">
+											<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="420" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+											<control type="image">
+												<left>47</left>
+												<top>39</top>
+												<width>6</width>
+												<height>18</height>
+												<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
+											</control>
+										</control>
+										<control type="group">
+											<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="560" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+											<control type="image">
+												<left>57</left>
+												<top>33</top>
+												<width>6</width>
+												<height>24</height>
+												<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
+											</control>
+										</control>
+										<control type="group">
+											<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="350" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+											<control type="image">
+												<left>67</left>
+												<top>43</top>
+												<width>6</width>
+												<height>14</height>
+												<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
+											</control>
+										</control>
+									</control>
+								</control>
+								<control type="group">
 									<control type="group">
 										<visible>![Player.HasAudio + String.IsEqual(ListItem.Property(file),Window(Home).Property(lumen.mus.song))]</visible>
 										<control type="label">
@@ -797,46 +794,6 @@
 													<width>6</width>
 													<height>14</height>
 													<texture colordiffuse="FF141418">lumen/white.png</texture>
-												</control>
-											</control>
-										</control>
-										<control type="group">
-											<visible>!String.IsEmpty(ListItem.Property(cover))</visible>
-											<control type="image">
-												<left>30</left>
-												<top>16</top>
-												<width>60</width>
-												<height>60</height>
-												<texture diffuse="lumen/mask_song.png" colordiffuse="99000000">lumen/white.png</texture>
-											</control>
-											<control type="group">
-												<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="420" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-												<control type="image">
-													<left>47</left>
-													<top>39</top>
-													<width>6</width>
-													<height>18</height>
-													<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-												</control>
-											</control>
-											<control type="group">
-												<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="560" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-												<control type="image">
-													<left>57</left>
-													<top>33</top>
-													<width>6</width>
-													<height>24</height>
-													<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-												</control>
-											</control>
-											<control type="group">
-												<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="350" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-												<control type="image">
-													<left>67</left>
-													<top>43</top>
-													<width>6</width>
-													<height>14</height>
-													<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
 												</control>
 											</control>
 										</control>
@@ -1004,6 +961,49 @@
 								<texture background="true" diffuse="lumen/mask_song.png">$INFO[ListItem.Property(cover)]</texture>
 							</control>
 							<control type="group">
+								<visible>Player.HasAudio + String.IsEqual(ListItem.Property(file),Window(Home).Property(lumen.mus.song))</visible>
+								<control type="group">
+									<visible>!String.IsEmpty(ListItem.Property(cover))</visible>
+									<control type="image">
+										<left>30</left>
+										<top>16</top>
+										<width>60</width>
+										<height>60</height>
+										<texture diffuse="lumen/mask_song.png" colordiffuse="99000000">lumen/white.png</texture>
+									</control>
+									<control type="group">
+										<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="420" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+										<control type="image">
+											<left>47</left>
+											<top>39</top>
+											<width>6</width>
+											<height>18</height>
+											<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
+										</control>
+									</control>
+									<control type="group">
+										<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="560" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+										<control type="image">
+											<left>57</left>
+											<top>33</top>
+											<width>6</width>
+											<height>24</height>
+											<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
+										</control>
+									</control>
+									<control type="group">
+										<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="350" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+										<control type="image">
+											<left>67</left>
+											<top>43</top>
+											<width>6</width>
+											<height>14</height>
+											<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
+										</control>
+									</control>
+								</control>
+							</control>
+							<control type="group">
 								<control type="group">
 									<visible>![Player.HasAudio + String.IsEqual(ListItem.Property(file),Window(Home).Property(lumen.mus.song))]</visible>
 									<control type="label">
@@ -1046,46 +1046,6 @@
 											<animation effect="zoom" start="100,35" end="100,100" center="46,57" time="350" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
 											<control type="image">
 												<left>66</left>
-												<top>43</top>
-												<width>6</width>
-												<height>14</height>
-												<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-											</control>
-										</control>
-									</control>
-									<control type="group">
-										<visible>!String.IsEmpty(ListItem.Property(cover))</visible>
-										<control type="image">
-											<left>30</left>
-											<top>16</top>
-											<width>60</width>
-											<height>60</height>
-											<texture diffuse="lumen/mask_song.png" colordiffuse="99000000">lumen/white.png</texture>
-										</control>
-										<control type="group">
-											<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="420" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-											<control type="image">
-												<left>47</left>
-												<top>39</top>
-												<width>6</width>
-												<height>18</height>
-												<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-											</control>
-										</control>
-										<control type="group">
-											<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="560" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-											<control type="image">
-												<left>57</left>
-												<top>33</top>
-												<width>6</width>
-												<height>24</height>
-												<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-											</control>
-										</control>
-										<control type="group">
-											<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="350" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-											<control type="image">
-												<left>67</left>
 												<top>43</top>
 												<width>6</width>
 												<height>14</height>
@@ -1159,6 +1119,49 @@
 								<texture background="true" diffuse="lumen/mask_song.png">$INFO[ListItem.Property(cover)]</texture>
 							</control>
 							<control type="group">
+								<visible>Player.HasAudio + String.IsEqual(ListItem.Property(file),Window(Home).Property(lumen.mus.song))</visible>
+								<control type="group">
+									<visible>!String.IsEmpty(ListItem.Property(cover))</visible>
+									<control type="image">
+										<left>30</left>
+										<top>16</top>
+										<width>60</width>
+										<height>60</height>
+										<texture diffuse="lumen/mask_song.png" colordiffuse="99000000">lumen/white.png</texture>
+									</control>
+									<control type="group">
+										<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="420" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+										<control type="image">
+											<left>47</left>
+											<top>39</top>
+											<width>6</width>
+											<height>18</height>
+											<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
+										</control>
+									</control>
+									<control type="group">
+										<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="560" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+										<control type="image">
+											<left>57</left>
+											<top>33</top>
+											<width>6</width>
+											<height>24</height>
+											<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
+										</control>
+									</control>
+									<control type="group">
+										<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="350" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+										<control type="image">
+											<left>67</left>
+											<top>43</top>
+											<width>6</width>
+											<height>14</height>
+											<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
+										</control>
+									</control>
+								</control>
+							</control>
+							<control type="group">
 								<control type="group">
 									<visible>![Player.HasAudio + String.IsEqual(ListItem.Property(file),Window(Home).Property(lumen.mus.song))]</visible>
 									<control type="label">
@@ -1205,46 +1208,6 @@
 												<width>6</width>
 												<height>14</height>
 												<texture colordiffuse="FF141418">lumen/white.png</texture>
-											</control>
-										</control>
-									</control>
-									<control type="group">
-										<visible>!String.IsEmpty(ListItem.Property(cover))</visible>
-										<control type="image">
-											<left>30</left>
-											<top>16</top>
-											<width>60</width>
-											<height>60</height>
-											<texture diffuse="lumen/mask_song.png" colordiffuse="99000000">lumen/white.png</texture>
-										</control>
-										<control type="group">
-											<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="420" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-											<control type="image">
-												<left>47</left>
-												<top>39</top>
-												<width>6</width>
-												<height>18</height>
-												<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-											</control>
-										</control>
-										<control type="group">
-											<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="560" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-											<control type="image">
-												<left>57</left>
-												<top>33</top>
-												<width>6</width>
-												<height>24</height>
-												<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-											</control>
-										</control>
-										<control type="group">
-											<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="350" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-											<control type="image">
-												<left>67</left>
-												<top>43</top>
-												<width>6</width>
-												<height>14</height>
-												<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
 											</control>
 										</control>
 									</control>
@@ -1321,6 +1284,49 @@
 									<texture background="true" diffuse="lumen/mask_song.png">$INFO[ListItem.Property(cover)]</texture>
 								</control>
 								<control type="group">
+									<visible>Player.HasAudio + String.IsEqual(ListItem.Property(file),Window(Home).Property(lumen.mus.song))</visible>
+									<control type="group">
+										<visible>!String.IsEmpty(ListItem.Property(cover))</visible>
+										<control type="image">
+											<left>30</left>
+											<top>16</top>
+											<width>60</width>
+											<height>60</height>
+											<texture diffuse="lumen/mask_song.png" colordiffuse="99000000">lumen/white.png</texture>
+										</control>
+										<control type="group">
+											<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="420" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+											<control type="image">
+												<left>47</left>
+												<top>39</top>
+												<width>6</width>
+												<height>18</height>
+												<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
+											</control>
+										</control>
+										<control type="group">
+											<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="560" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+											<control type="image">
+												<left>57</left>
+												<top>33</top>
+												<width>6</width>
+												<height>24</height>
+												<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
+											</control>
+										</control>
+										<control type="group">
+											<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="350" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+											<control type="image">
+												<left>67</left>
+												<top>43</top>
+												<width>6</width>
+												<height>14</height>
+												<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
+											</control>
+										</control>
+									</control>
+								</control>
+								<control type="group">
 									<control type="group">
 										<visible>![Player.HasAudio + String.IsEqual(ListItem.Property(file),Window(Home).Property(lumen.mus.song))]</visible>
 										<control type="label">
@@ -1363,46 +1369,6 @@
 												<animation effect="zoom" start="100,35" end="100,100" center="46,57" time="350" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
 												<control type="image">
 													<left>66</left>
-													<top>43</top>
-													<width>6</width>
-													<height>14</height>
-													<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-												</control>
-											</control>
-										</control>
-										<control type="group">
-											<visible>!String.IsEmpty(ListItem.Property(cover))</visible>
-											<control type="image">
-												<left>30</left>
-												<top>16</top>
-												<width>60</width>
-												<height>60</height>
-												<texture diffuse="lumen/mask_song.png" colordiffuse="99000000">lumen/white.png</texture>
-											</control>
-											<control type="group">
-												<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="420" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-												<control type="image">
-													<left>47</left>
-													<top>39</top>
-													<width>6</width>
-													<height>18</height>
-													<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-												</control>
-											</control>
-											<control type="group">
-												<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="560" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-												<control type="image">
-													<left>57</left>
-													<top>33</top>
-													<width>6</width>
-													<height>24</height>
-													<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-												</control>
-											</control>
-											<control type="group">
-												<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="350" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-												<control type="image">
-													<left>67</left>
 													<top>43</top>
 													<width>6</width>
 													<height>14</height>
@@ -1475,6 +1441,49 @@
 									<texture background="true" diffuse="lumen/mask_song.png">$INFO[ListItem.Property(cover)]</texture>
 								</control>
 								<control type="group">
+									<visible>Player.HasAudio + String.IsEqual(ListItem.Property(file),Window(Home).Property(lumen.mus.song))</visible>
+									<control type="group">
+										<visible>!String.IsEmpty(ListItem.Property(cover))</visible>
+										<control type="image">
+											<left>30</left>
+											<top>16</top>
+											<width>60</width>
+											<height>60</height>
+											<texture diffuse="lumen/mask_song.png" colordiffuse="99000000">lumen/white.png</texture>
+										</control>
+										<control type="group">
+											<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="420" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+											<control type="image">
+												<left>47</left>
+												<top>39</top>
+												<width>6</width>
+												<height>18</height>
+												<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
+											</control>
+										</control>
+										<control type="group">
+											<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="560" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+											<control type="image">
+												<left>57</left>
+												<top>33</top>
+												<width>6</width>
+												<height>24</height>
+												<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
+											</control>
+										</control>
+										<control type="group">
+											<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="350" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+											<control type="image">
+												<left>67</left>
+												<top>43</top>
+												<width>6</width>
+												<height>14</height>
+												<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
+											</control>
+										</control>
+									</control>
+								</control>
+								<control type="group">
 									<include content="L_MusicGoes" condition="!Skin.HasSetting(lumen_lite)">
 										<param name="id" value="$PARAM[id]"/>
 									</include>
@@ -1520,46 +1529,6 @@
 												<animation effect="zoom" start="100,35" end="100,100" center="46,57" time="350" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
 												<control type="image">
 													<left>66</left>
-													<top>43</top>
-													<width>6</width>
-													<height>14</height>
-													<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-												</control>
-											</control>
-										</control>
-										<control type="group">
-											<visible>!String.IsEmpty(ListItem.Property(cover))</visible>
-											<control type="image">
-												<left>30</left>
-												<top>16</top>
-												<width>60</width>
-												<height>60</height>
-												<texture diffuse="lumen/mask_song.png" colordiffuse="99000000">lumen/white.png</texture>
-											</control>
-											<control type="group">
-												<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="420" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-												<control type="image">
-													<left>47</left>
-													<top>39</top>
-													<width>6</width>
-													<height>18</height>
-													<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-												</control>
-											</control>
-											<control type="group">
-												<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="560" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-												<control type="image">
-													<left>57</left>
-													<top>33</top>
-													<width>6</width>
-													<height>24</height>
-													<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-												</control>
-											</control>
-											<control type="group">
-												<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="350" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-												<control type="image">
-													<left>67</left>
 													<top>43</top>
 													<width>6</width>
 													<height>14</height>
@@ -1613,21 +1582,6 @@
 										<label>$INFO[ListItem.Property(time)]</label>
 									</control>
 								</control>
-								<control type="image">
-									<left>30</left>
-									<top>16</top>
-									<width>60</width>
-									<height>60</height>
-									<texture diffuse="lumen/mask_song.png">$INFO[ListItem.Property(icon)]</texture>
-								</control>
-								<control type="image">
-									<left>30</left>
-									<top>16</top>
-									<width>60</width>
-									<height>60</height>
-									<aspectratio scalediffuse="false">scale</aspectratio>
-									<texture background="true" diffuse="lumen/mask_song.png">$INFO[ListItem.Property(cover)]</texture>
-								</control>
 								<control type="group">
 									<include content="L_MusicLights" condition="!Skin.HasSetting(lumen_lite)">
 										<param name="id" value="$PARAM[id]"/>
@@ -1678,46 +1632,6 @@
 													<width>6</width>
 													<height>14</height>
 													<texture colordiffuse="FF141418">lumen/white.png</texture>
-												</control>
-											</control>
-										</control>
-										<control type="group">
-											<visible>!String.IsEmpty(ListItem.Property(cover))</visible>
-											<control type="image">
-												<left>30</left>
-												<top>16</top>
-												<width>60</width>
-												<height>60</height>
-												<texture diffuse="lumen/mask_song.png" colordiffuse="99000000">lumen/white.png</texture>
-											</control>
-											<control type="group">
-												<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="420" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-												<control type="image">
-													<left>47</left>
-													<top>39</top>
-													<width>6</width>
-													<height>18</height>
-													<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-												</control>
-											</control>
-											<control type="group">
-												<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="560" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-												<control type="image">
-													<left>57</left>
-													<top>33</top>
-													<width>6</width>
-													<height>24</height>
-													<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-												</control>
-											</control>
-											<control type="group">
-												<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="350" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-												<control type="image">
-													<left>67</left>
-													<top>43</top>
-													<width>6</width>
-													<height>14</height>
-													<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
 												</control>
 											</control>
 										</control>
@@ -1786,6 +1700,49 @@
 									<texture background="true" diffuse="lumen/mask_song.png">$INFO[ListItem.Property(cover)]</texture>
 								</control>
 								<control type="group">
+									<visible>Player.HasAudio + String.IsEqual(ListItem.Property(file),Window(Home).Property(lumen.mus.song))</visible>
+									<control type="group">
+										<visible>!String.IsEmpty(ListItem.Property(cover))</visible>
+										<control type="image">
+											<left>30</left>
+											<top>16</top>
+											<width>60</width>
+											<height>60</height>
+											<texture diffuse="lumen/mask_song.png" colordiffuse="99000000">lumen/white.png</texture>
+										</control>
+										<control type="group">
+											<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="420" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+											<control type="image">
+												<left>47</left>
+												<top>39</top>
+												<width>6</width>
+												<height>18</height>
+												<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
+											</control>
+										</control>
+										<control type="group">
+											<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="560" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+											<control type="image">
+												<left>57</left>
+												<top>33</top>
+												<width>6</width>
+												<height>24</height>
+												<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
+											</control>
+										</control>
+										<control type="group">
+											<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="350" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+											<control type="image">
+												<left>67</left>
+												<top>43</top>
+												<width>6</width>
+												<height>14</height>
+												<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
+											</control>
+										</control>
+									</control>
+								</control>
+								<control type="group">
 									<control type="group">
 										<visible>![Player.HasAudio + String.IsEqual(ListItem.Property(file),Window(Home).Property(lumen.mus.song))]</visible>
 										<control type="label">
@@ -1832,46 +1789,6 @@
 													<width>6</width>
 													<height>14</height>
 													<texture colordiffuse="FF141418">lumen/white.png</texture>
-												</control>
-											</control>
-										</control>
-										<control type="group">
-											<visible>!String.IsEmpty(ListItem.Property(cover))</visible>
-											<control type="image">
-												<left>30</left>
-												<top>16</top>
-												<width>60</width>
-												<height>60</height>
-												<texture diffuse="lumen/mask_song.png" colordiffuse="99000000">lumen/white.png</texture>
-											</control>
-											<control type="group">
-												<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="420" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-												<control type="image">
-													<left>47</left>
-													<top>39</top>
-													<width>6</width>
-													<height>18</height>
-													<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-												</control>
-											</control>
-											<control type="group">
-												<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="560" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-												<control type="image">
-													<left>57</left>
-													<top>33</top>
-													<width>6</width>
-													<height>24</height>
-													<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-												</control>
-											</control>
-											<control type="group">
-												<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="350" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-												<control type="image">
-													<left>67</left>
-													<top>43</top>
-													<width>6</width>
-													<height>14</height>
-													<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
 												</control>
 											</control>
 										</control>
@@ -2071,6 +1988,9 @@
 							<textcolor>FFFFFFFF</textcolor>
 							<label>$INFO[ListItem.Label]</label>
 							<scroll>true</scroll>
+							<include content="L_MusicInk" condition="!Skin.HasSetting(lumen_lite)">
+								<param name="least" value="80"/>
+							</include>
 						</control>
 						<control type="label">
 							<left>20</left>
@@ -2082,6 +2002,9 @@
 							<font>L_Small</font>
 							<textcolor>B3FFFFFF</textcolor>
 							<label>$INFO[ListItem.Property(whose)]</label>
+							<include content="L_MusicInk" condition="!Skin.HasSetting(lumen_lite)">
+								<param name="least" value="71"/>
+							</include>
 						</control>
 					</control>
 				</focusedlayout>
@@ -2495,6 +2418,9 @@
 							<textcolor>FFFFFFFF</textcolor>
 							<label>$INFO[ListItem.Label]</label>
 							<scroll>true</scroll>
+							<include content="L_MusicInk" condition="!Skin.HasSetting(lumen_lite)">
+								<param name="least" value="80"/>
+							</include>
 						</control>
 						<control type="label">
 							<left>20</left>
@@ -2506,6 +2432,9 @@
 							<font>L_Small</font>
 							<textcolor>B3FFFFFF</textcolor>
 							<label>$INFO[ListItem.Property(whose)]</label>
+							<include content="L_MusicInk" condition="!Skin.HasSetting(lumen_lite)">
+								<param name="least" value="71"/>
+							</include>
 						</control>
 					</control>
 				</focusedlayout>

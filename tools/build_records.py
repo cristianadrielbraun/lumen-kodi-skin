@@ -136,13 +136,14 @@ def bars(x, y, colour):
 	return ''.join(bar(k, tall, time) for k, (tall, time) in enumerate(((18, 420), (24, 560), (14, 350))))
 
 
-def song(w, h, ink, soft, playing, more=''):
-	"""A song's line: its number, its name (over whose it is, when that isn't the album's artist), how long it takes."""
+def song(w, h, ink, soft, playing, more='', art=True):
+	"""A song's line: its number, its name (over whose it is, when that isn't the album's artist), how long it takes. art: with its cover too, and what lies on it while it
+	plays. Those are drawn once where one line fades into another: the cover of the upper one would hide what lies on the other's."""
 	name = lambda y, tall, of, font, colour: words(108, y, w - 230, tall, font, '$INFO[%s]' % (P % of), colour)
 	mid = 8 + h // 2
 	covered, mask = '!String.IsEmpty(%s)' % (P % 'cover'), 'mask_song.png'  # of a playlist. An album's songs have neither cover nor icon, so nothing is drawn
-	art = image(30, mid - 30, 60, 60, '$INFO[%s]' % (P % 'icon'), mask=mask) + '<control type="image">%s<aspectratio scalediffuse="false">scale</aspectratio><texture background="true" diffuse="lumen/%s">$INFO[%s]</texture></control>' % (box(30, mid - 30, 60, 60), mask, P % 'cover')
-	return art + group(more, group(words(30, mid - 20, 60, 40, 'L_Meta', '$INFO[%s]' % (P % 'number'), soft, 'center'), when='![%s]' % PLAYS), group(vis(PLAYS), group(bars(46, mid - 13, playing), when='!' + covered), group(image(30, mid - 30, 60, 60, 'lumen/white.png', '99000000', mask=mask), bars(47, mid - 13, WARM), when=covered)),
+	face = image(30, mid - 30, 60, 60, '$INFO[%s]' % (P % 'icon'), mask=mask) + '<control type="image">%s<aspectratio scalediffuse="false">scale</aspectratio><texture background="true" diffuse="lumen/%s">$INFO[%s]</texture></control>' % (box(30, mid - 30, 60, 60), mask, P % 'cover') + group(vis(PLAYS), group(image(30, mid - 30, 60, 60, 'lumen/white.png', '99000000', mask=mask), bars(47, mid - 13, WARM), when=covered))
+	return (face if art else '') + group(more, group(words(30, mid - 20, 60, 40, 'L_Meta', '$INFO[%s]' % (P % 'number'), soft, 'center'), when='![%s]' % PLAYS), group(vis(PLAYS), group(bars(46, mid - 13, playing), when='!' + covered)),
 		name(mid - 20, 40, 'one', 'L_SrcL1', ink), name(mid - 32, 36, 'two', 'L_SrcL1', ink), name(mid + 1, 30, 'under', 'L_Small', soft), words(w - 110, mid - 20, 104, 40, 'L_Meta', '$INFO[%s]' % (P % 'time'), soft, 'right'))
 
 
@@ -158,7 +159,7 @@ def songs_row(w, h):
 	shown = lambda fade: use(fade, '!' + LITE, id='$PARAM[id]')
 	on = '[Control.HasFocus($PARAM[id]) | %s]' % HELD
 	line = lambda more='': song(w, h, 'E6FFFFFF', '80FFFFFF', WARM, more)
-	return line(), group(held_aside(), use('L_CardPressed', '!' + LITE, mid='%d,%d' % (20 + w // 2, 8 + h // 2), id='$PARAM[id]'), group(line(), when='!' + on), group(line(shown('L_MusicGoes')), song(w, h, music.DARK, 'B3141418', music.DARK, shown('L_MusicLights')), when='%s + !%s' % (on, HELD)),
+	return line(), group(held_aside(), use('L_CardPressed', '!' + LITE, mid='%d,%d' % (20 + w // 2, 8 + h // 2), id='$PARAM[id]'), group(line(), when='!' + on), group(line(shown('L_MusicGoes')), song(w, h, music.DARK, 'B3141418', music.DARK, shown('L_MusicLights'), art=False), when='%s + !%s' % (on, HELD)),
 		group(song(w, h, music.DARK, 'B3141418', music.DARK), when=HELD))  # the others go by who has the focus: that is a button now
 
 

@@ -56,10 +56,16 @@ def cover(x, y, side, mask):
 		picture(x, y, side, side, 'cover', mask))
 
 
+def dims(least):
+	"""A text of the selected card goes back to how bright the others' are as the focus leaves, not once the card has settled."""
+	return use('L_MusicInk', '!' + LITE, least=least)
+
+
 def named(x, y, w, focused, align='left', by=8):
 	"""A card's name and whose it is, under its picture, which grows down to them."""
 	moves = not_lite('L_MusicNames') if focused and by else ''
-	return group(moves, words(x, y, w, 34, 'L_SrcL2', NAME, INK if focused else 'CCFFFFFF', align, more='<scroll>true</scroll>' if focused else ''), words(x, y + 30, w, 30, 'L_Small', WHO, 'B3FFFFFF' if focused else '80FFFFFF', align))
+	ink = lambda least: dims(least) if focused else ''
+	return group(moves, words(x, y, w, 34, 'L_SrcL2', NAME, INK if focused else 'CCFFFFFF', align, more='<scroll>true</scroll>' + ink(80) if focused else ''), words(x, y + 30, w, 30, 'L_Small', WHO, 'B3FFFFFF' if focused else '80FFFFFF', align, more=ink(71)))
 
 
 def covers():
@@ -121,11 +127,11 @@ def stage():
 
 def tracks():
 	mask = 'mask_tracks.png'
-	def card(ink, lit=''):
+	def card(ink, lit='', more=''):
 		return (image(350, 20, 410, 330, 'lumen/card_right.png', 'FF1C1C21', border=24) + lit + cover(20, 20, 330, 'mask_cover_left.png') + words(374, 32, 364, 40, 'L_Header', NAME) +
-			words(374, 72, 364, 30, 'L_Small', WHO + '$INFO[%s,  •  ,]' % (P % 'year'), 'B3FFFFFF') + words(374, 114, 300, 224, 'L_Small', '$INFO[%s]' % (P % 'songs'), ink, aligny='top') +
+			words(374, 72, 364, 30, 'L_Small', WHO + '$INFO[%s,  •  ,]' % (P % 'year'), 'B3FFFFFF') + words(374, 114, 300, 224, 'L_Small', '$INFO[%s]' % (P % 'songs'), ink, aligny='top', more=more) +
 			words(668, 114, 70, 224, 'L_Small', '$INFO[%s]' % (P % 'times'), '80FFFFFF', 'right', aligny='top'))
-	return card('A6FFFFFF') + dim(740, 330, mask), card('E6FFFFFF', image(350, 20, 410, 330, 'lumen/card_right.png', 'FF33333A', ON, 24)) + settle(740, 330, mask), 768, 768
+	return card('A6FFFFFF') + dim(740, 330, mask), card('E6FFFFFF', image(350, 20, 410, 330, 'lumen/card_right.png', 'FF33333A', ON, 24, more=not_lite('L_MusicLights')), dims(72)) + settle(740, 330, mask), 768, 768
 
 
 def twin():
@@ -332,8 +338,10 @@ def fades():
 	step = lambda name, by, effect='slide', rest='0,0': '<include name="%s"><include condition="!%s">%sSlow</include><include condition="%s">%sNow</include></include><include name="%sSlow">%s</include><include name="%sNow">%s</include>' % (
 		name, LITE, name, LITE, name, name, there_and_back(bare, by, 250, effect, rest), name, there_and_back(bare, by, 1, effect, rest))
 	return ('<include name="L_MusicNames">%s%s</include>' % (anim('Focus', 'slide', '0,0', '0,14', 180, '!Skin.HasSetting(lumen_no_zoom)', OUTWARD), anim('Unfocus', 'slide', '0,14', '0,0', 180, '!Skin.HasSetting(lumen_no_zoom)', OUTWARD)) +
-		'<include name="L_MusicLights">%s%s</include>' % (anim('Focus', 'fade', 0, 100, 160), anim('Unfocus', 'fade', 100, 0, 160)) +
-		'<include name="L_MusicGoes">%s%s</include>' % (anim('Focus', 'fade', 100, 0, 160), anim('Unfocus', 'fade', 0, 100, 160)) +
+		'<include name="L_MusicLights">%s%s</include>' % (anim('Focus', 'fade', 0, 100, 180, None, OUTWARD), anim('Unfocus', 'fade', 100, 0, 180, None, OUTWARD)) +
+		# under the dark words, in the pace of the light (OUTWARD): whole until they cover them, and at once as the focus leaves. Were they to fade, the row left would be dark with no light behind it
+		'<include name="L_MusicGoes">%s%s</include>' % (anim('Focus', 'fade', 100, 0, 1, None, ' delay="180"'), anim('Unfocus', 'fade', 100, 100, 0)) +
+		'<include name="L_MusicInk"><definition>%s%s</definition></include>' % tuple(anim(kind, 'fade', 0, 0, 180, None, OUTWARD).replace('start="0" end="0"', way) for kind, way in (('Focus', 'start="$PARAM[least]" end="100"'), ('Unfocus', 'start="100" end="$PARAM[least]"'))) +
 		'<include name="L_MusicWords"><definition>%s</definition></include>' % anim('Focus', 'fade', 0, 100, 220, styles.STEPPED, ' delay="160"') +
 		'<include name="L_MusicSteps"><definition>%s</definition></include>' % places('($PARAM[id])', 3, 4, 614, PANELS['songs'], 0).replace('time="0"', 'time="$PARAM[time]"') +
 		step('L_MusicLift', '0,-%d' % LIFT) + step('L_MusicFades', '0', 'fade', '100') + '<include name="L_MusicBareFades"><include condition="%s">L_MusicFades</include></include>' % IS_TALL)
