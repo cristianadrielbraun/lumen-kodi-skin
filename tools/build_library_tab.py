@@ -131,16 +131,33 @@ def comes(layer, *controls):
 	return control('group', vis(PAGE), use_if('!' + LITE, 'L_Tab_library', delay=TAB_IN + TAB_LAG * layer), *controls)
 
 
+GOES_FIRST = 130  # ms before a section begins to come: the one before has gone. All and Movies often start with the same titles: with both there at once, those only seemed to flicker where they are
+
+
 def side_by_side(n, chosen, *controls):
-	"""What one of the tabs within the page shows, the n-th of these that say which is chosen: they come and go as the page's tabs do."""
+	"""What one of the tabs within the page shows, the n-th of these that say which is chosen: they come and go as the page's tabs do, but one after the other."""
 	some = lambda which: ' | '.join(which) or 'false'
-	return control('group', vis(chosen[n]), use_if('!' + LITE, 'L_TabPasses', here=chosen[n], before=some(chosen[:n]), since=some(chosen[n + 1:])), *controls)
+	return control('group', vis(chosen[n]), use_if('!' + LITE, 'L_TabPasses', delay=GOES_FIRST, here=chosen[n], before=some(chosen[:n]), since=some(chosen[n + 1:])), *controls)
+
+
+SECTION_LATE = dict(wait=100, late=80, rests=400)  # as GOES_FIRST: what goes is gone after 110 ms
 
 
 def one_below_other(n, sections, *controls, **more):
 	"""The same for a list of sections: they move up and down, as the list's light does."""
 	some = lambda which: ' | '.join(which) or 'false'
-	return control('group', vis(sections[n]), use_if('!' + LITE, 'L_TabDrifts', here=sections[n], above=some(sections[:n]), below=some(sections[n + 1:]), **more), *controls)
+	return control('group', vis(sections[n]), use_if('!' + LITE, 'L_TabDrifts', **{**SECTION_LATE, **more}, here=sections[n], above=some(sections[:n]), below=some(sections[n + 1:])), *controls)
+
+
+def arrives(id, titles):
+	"""A list of titles comes in once it has them: the first time that is after its section has come. Not on the way from the Overview, where its titles fly."""
+	return control('group', use_if('!' + LITE, 'L_TitlesArrive', id=id), titles)
+
+
+def arriving():
+	empty = 'Integer.IsEqual(Container($PARAM[id]).NumItems,0) + ![%s]' % trip.HOLD
+	return include('L_TitlesArrive', anim('Conditional', effect('fade', '100', '0', '0'), condition=empty, reversible='false'),
+	               anim('Conditional', effect('fade', '0', '100', '226'), effect('slide', '0,36', '0,0', '340', tween='cubic', easing='out'), condition='![%s]' % empty, reversible='false'))
 
 
 def poster():
@@ -160,13 +177,13 @@ def wall(id, bar, path, x, y, across, pitch, name, *more):
 	letters of a wall that has them between both. name: the wall's (lumen/browse.py)."""
 	height, base = 1080 - y, LETTERS[name]
 	on_it = '[Control.HasFocus(%d) | ControlGroup(%d).HasFocus()]' % (id, base)
-	return [control('panel', *box(x, y, pitch * across + 4, height), moves('L_WallsBack'), E('orientation', 'vertical'), *more, E('ondown', 'noop'),
+	return [arrives(id, control('panel', *box(x, y, pitch * across + 4, height), moves('L_WallsBack'), E('orientation', 'vertical'), *more, E('ondown', 'noop'),
 	                E('onright', TO_LETTER % (base // 100, id), condition=letter_of(id)), E('onright', 'noop', condition='!' + letter_of(id)),
 	                E('pagecontrol', bar), use('L_RowClick', id=str(id), place='Column'), use('L_Scroll', time='240'), E('preloaditems', 1),
 	                E('itemlayout', E('include', 'L_WallPoster'), width=pitch, height=372),
 	                E('focusedlayout', control('group', use('L_CardGlide', zoom='105', center='130,100', mid='130,185', id=str(id)),
 	                                           use('L_CardShadow', id=str(id), w='300', h='410', texture='shadow_poster.png'), E('include', 'L_WallPoster')), width=pitch, height=372),
-	                E('content', '$VAR[%s]' % path, target='videos', sortby='playlist'), id=id),
+	                E('content', '$VAR[%s]' % path, target='videos', sortby='playlist'), id=id)),
 	        control('group', moves('L_RingBack'), moves('L_OverRingHeld'), use('L_GlideRing', wall='true', of=str(id), left=str(x), top=str(y), pitch=str(pitch), drop='372', w='240', h='350', texture='ring_poster.png', zoom='105',
 	            center='130,100', mid='130,185', shown='%s + Integer.IsGreater(Container(%d).NumAllItems,0)' % (on_it, id))),
 	        held('L_OverHeldSoft', control('group', moves('L_WallEdgeBack'), use('L_ScrollBar', id=str(bar), of=str(id), left='1890', top=str(y + 20), height=str(height - 50)),
@@ -434,12 +451,12 @@ def lines(id, bar, path, name, p, *more):
 		        label(LINE_X, 0, p.year - LINE_X - 20, p.row, 'L_MenuFocus' if lit else 'L_Menu', text, '$INFO[ListItem.Label]'), at(p.year, p.what - p.year - 10, 'Property(year)', dim),
 		        at(p.what, p.w - 250 - p.what, 'Property(what)', dim, None, vis('!ListItem.Property(lacks)')), at(p.what, p.w - 250 - p.what, 'Property(what)', amber, None, vis('ListItem.Property(lacks)')),
 		        at(p.w - 240, 160, 'Property(size)', dim, 'right'), image(p.w - 62, 21, 30, 30, 'lumen/tick.png', text, None, 'ListItem.Property(watched)')]
-	return [control('list', *box(p.x, p.y, p.w, p.row * count), E('orientation', 'vertical'), *more, E('ondown', 'noop'), E('onright', TO_LETTER % (LETTERS[name] // 100, id), condition=letter_of(id)),
+	return [arrives(id, control('list', *box(p.x, p.y, p.w, p.row * count), E('orientation', 'vertical'), *more, E('ondown', 'noop'), E('onright', TO_LETTER % (LETTERS[name] // 100, id), condition=letter_of(id)),
 	                E('onright', 'noop', condition='!' + letter_of(id)), E('pagecontrol', bar), use('L_RowClick', id=str(id)), use('L_Scroll', time='200'), E('preloaditems', 1),
 	                E('itemlayout', *row(False), width=p.w, height=p.row),
 	                E('focusedlayout', pill(0, 0, p.w, p.row, 'lumen_focus', of), pill(0, 0, p.w, p.row, '26FFFFFF', '!' + of), control('group', vis(of), *row(True)),
 	                  control('group', vis('!' + of), *row(False)), width=p.w, height=p.row),
-	                E('content', '$VAR[%s]' % path, target='videos', sortby='playlist'), id=id),
+	                E('content', '$VAR[%s]' % path, target='videos', sortby='playlist'), id=id)),
 	        use('L_ScrollBar', id=str(bar), of=str(id), left='1890', top=str(p.y), height=str(p.row * count)),
 	        *letters(id, name, p.x + p.w + 6, p.y, 44, p.row * count, 1, 'true', p.x + p.w // 2, count)]
 
@@ -858,7 +875,7 @@ def overview():
 			seen.setdefault((k, place), []).append(n)
 	for (k, (x, y, w, h)), some in seen.items():
 		drawn.append(control('group', *box(x, y, w, h), vis(any_(some)), *opens_out(k + 1, (x, y, w, h), some), use('L_OverTile', n=k + 1, id=SLOT + k, w=w, h=h, rw=w + 20, rh=h + 20, bw=w - 56, py=(h - 150) // 2, big=h // 2 - 42, **{'o%d' % (n_ + 1): by for n_, by in enumerate(opened(w))}), titled(k + 1, SLOT + k, w, h) if k < len(TITLED) else None))  # those come first
-	body = control('group', vis(OVER), use_if('!' + LITE, 'L_OverKeeps'), control('group', new, *[slot(k) for k in range(SLOTS_)]), go, go_ring, recent(964, 916, GO), recent(40, 1840, '!' + GO), *drawn, use_if('!' + LITE, 'L_OverRing'))
+	body = control('group', vis(OVER), use_if('!' + LITE, 'L_OverKeeps'), control('group', new, *[slot(k) for k in range(SLOTS_)]), go, go_ring, recent(964, 916, GO), recent(40, 1840, '!' + GO), *drawn, use_if('!' + LITE, 'L_OverRing'), use_if('!' + LITE, 'L_OverReady'))
 	go.children[4:4] = [c for c in opens_out(None, (40, FIRST_Y, CONTINUE_W, FIRST_H)) if c]
 	body.attrs['id'] = 1500
 	body.children.append(E('defaultcontrol', TOP_ONE))
@@ -906,7 +923,7 @@ def trips():
 
 
 def main():
-	both = [Comment('The full-list page'), *list_tools(), Comment('The Overview'), *over_vars(), *ring_vars(), *trip.expressions(sys.modules[__name__]), *trip.shared(), *tile(), tiles_ring(), overview(), Comment('The sections as tabs'), poster(), *wall_vars()]
+	both = [Comment('The full-list page'), *list_tools(), Comment('The Overview'), *over_vars(), *ring_vars(), *trip.expressions(sys.modules[__name__]), *trip.shared(), *tile(), tiles_ring(), overview(), Comment('The sections as tabs'), poster(), arriving(), *wall_vars()]
 	views = [library_wall(), library_wall(True)]
 	both += [Comment('The sections in a menu'), *column_vars()]
 	views += [library_columns(), library_columns(True)]

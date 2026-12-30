@@ -713,6 +713,9 @@
 							<control type="group">
 								<visible>String.IsEqual(Container(1440).ListItem.Property(key),all)</visible>
 								<include content="L_TabDrifts" condition="!Skin.HasSetting(lumen_lite)">
+									<param name="wait" value="100" />
+									<param name="late" value="80" />
+									<param name="rests" value="400" />
 									<param name="here" value="String.IsEqual(Container(1440).ListItem.Property(key),all)" />
 									<param name="above" value="false" />
 									<param name="below" value="String.IsEqual(Container(1440).ListItem.Property(key),movies) | String.IsEqual(Container(1440).ListItem.Property(key),tv) | String.IsEqual(Container(1440).ListItem.Property(key),unwatched) | String.IsEqual(Container(1440).ListItem.Property(key),sets) | String.IsEqual(Container(1440).ListItem.Property(key),downloading) | String.IsEqual(Container(1440).ListItem.Property(key),downloaded) | String.IsEqual(Container(1440).ListItem.Property(key),manage)" />
@@ -732,6 +735,9 @@
 							<control type="group">
 								<visible>String.IsEqual(Container(1440).ListItem.Property(key),movies)</visible>
 								<include content="L_TabDrifts" condition="!Skin.HasSetting(lumen_lite)">
+									<param name="wait" value="100" />
+									<param name="late" value="80" />
+									<param name="rests" value="400" />
 									<param name="here" value="String.IsEqual(Container(1440).ListItem.Property(key),movies)" />
 									<param name="above" value="String.IsEqual(Container(1440).ListItem.Property(key),all)" />
 									<param name="below" value="String.IsEqual(Container(1440).ListItem.Property(key),tv) | String.IsEqual(Container(1440).ListItem.Property(key),unwatched) | String.IsEqual(Container(1440).ListItem.Property(key),sets) | String.IsEqual(Container(1440).ListItem.Property(key),downloading) | String.IsEqual(Container(1440).ListItem.Property(key),downloaded) | String.IsEqual(Container(1440).ListItem.Property(key),manage)" />
@@ -751,6 +757,9 @@
 							<control type="group">
 								<visible>String.IsEqual(Container(1440).ListItem.Property(key),tv)</visible>
 								<include content="L_TabDrifts" condition="!Skin.HasSetting(lumen_lite)">
+									<param name="wait" value="100" />
+									<param name="late" value="80" />
+									<param name="rests" value="400" />
 									<param name="here" value="String.IsEqual(Container(1440).ListItem.Property(key),tv)" />
 									<param name="above" value="String.IsEqual(Container(1440).ListItem.Property(key),all) | String.IsEqual(Container(1440).ListItem.Property(key),movies)" />
 									<param name="below" value="String.IsEqual(Container(1440).ListItem.Property(key),unwatched) | String.IsEqual(Container(1440).ListItem.Property(key),sets) | String.IsEqual(Container(1440).ListItem.Property(key),downloading) | String.IsEqual(Container(1440).ListItem.Property(key),downloaded) | String.IsEqual(Container(1440).ListItem.Property(key),manage)" />
@@ -770,6 +779,9 @@
 							<control type="group">
 								<visible>String.IsEqual(Container(1440).ListItem.Property(key),unwatched)</visible>
 								<include content="L_TabDrifts" condition="!Skin.HasSetting(lumen_lite)">
+									<param name="wait" value="100" />
+									<param name="late" value="80" />
+									<param name="rests" value="400" />
 									<param name="here" value="String.IsEqual(Container(1440).ListItem.Property(key),unwatched)" />
 									<param name="above" value="String.IsEqual(Container(1440).ListItem.Property(key),all) | String.IsEqual(Container(1440).ListItem.Property(key),movies) | String.IsEqual(Container(1440).ListItem.Property(key),tv)" />
 									<param name="below" value="String.IsEqual(Container(1440).ListItem.Property(key),sets) | String.IsEqual(Container(1440).ListItem.Property(key),downloading) | String.IsEqual(Container(1440).ListItem.Property(key),downloaded) | String.IsEqual(Container(1440).ListItem.Property(key),manage)" />
@@ -789,6 +801,9 @@
 							<control type="group">
 								<visible>String.IsEqual(Container(1440).ListItem.Property(key),sets)</visible>
 								<include content="L_TabDrifts" condition="!Skin.HasSetting(lumen_lite)">
+									<param name="wait" value="100" />
+									<param name="late" value="80" />
+									<param name="rests" value="400" />
 									<param name="here" value="String.IsEqual(Container(1440).ListItem.Property(key),sets)" />
 									<param name="above" value="String.IsEqual(Container(1440).ListItem.Property(key),all) | String.IsEqual(Container(1440).ListItem.Property(key),movies) | String.IsEqual(Container(1440).ListItem.Property(key),tv) | String.IsEqual(Container(1440).ListItem.Property(key),unwatched)" />
 									<param name="below" value="String.IsEqual(Container(1440).ListItem.Property(key),downloading) | String.IsEqual(Container(1440).ListItem.Property(key),downloaded) | String.IsEqual(Container(1440).ListItem.Property(key),manage)" />
@@ -808,6 +823,9 @@
 							<control type="group">
 								<visible>String.IsEqual(Container(1440).ListItem.Property(key),downloading)</visible>
 								<include content="L_TabDrifts" condition="!Skin.HasSetting(lumen_lite)">
+									<param name="wait" value="100" />
+									<param name="late" value="80" />
+									<param name="rests" value="400" />
 									<param name="here" value="String.IsEqual(Container(1440).ListItem.Property(key),downloading)" />
 									<param name="above" value="String.IsEqual(Container(1440).ListItem.Property(key),all) | String.IsEqual(Container(1440).ListItem.Property(key),movies) | String.IsEqual(Container(1440).ListItem.Property(key),tv) | String.IsEqual(Container(1440).ListItem.Property(key),unwatched) | String.IsEqual(Container(1440).ListItem.Property(key),sets)" />
 									<param name="below" value="String.IsEqual(Container(1440).ListItem.Property(key),downloaded) | String.IsEqual(Container(1440).ListItem.Property(key),manage)" />
@@ -827,6 +845,9 @@
 							<control type="group">
 								<visible>String.IsEqual(Container(1440).ListItem.Property(key),downloaded)</visible>
 								<include content="L_TabDrifts" condition="!Skin.HasSetting(lumen_lite)">
+									<param name="wait" value="100" />
+									<param name="late" value="80" />
+									<param name="rests" value="400" />
 									<param name="here" value="String.IsEqual(Container(1440).ListItem.Property(key),downloaded)" />
 									<param name="above" value="String.IsEqual(Container(1440).ListItem.Property(key),all) | String.IsEqual(Container(1440).ListItem.Property(key),movies) | String.IsEqual(Container(1440).ListItem.Property(key),tv) | String.IsEqual(Container(1440).ListItem.Property(key),unwatched) | String.IsEqual(Container(1440).ListItem.Property(key),sets) | String.IsEqual(Container(1440).ListItem.Property(key),downloading)" />
 									<param name="below" value="String.IsEqual(Container(1440).ListItem.Property(key),manage)" />
@@ -846,6 +867,9 @@
 							<control type="group">
 								<visible>String.IsEqual(Container(1440).ListItem.Property(key),manage)</visible>
 								<include content="L_TabDrifts" condition="!Skin.HasSetting(lumen_lite)">
+									<param name="wait" value="100" />
+									<param name="late" value="80" />
+									<param name="rests" value="400" />
 									<param name="here" value="String.IsEqual(Container(1440).ListItem.Property(key),manage)" />
 									<param name="above" value="String.IsEqual(Container(1440).ListItem.Property(key),all) | String.IsEqual(Container(1440).ListItem.Property(key),movies) | String.IsEqual(Container(1440).ListItem.Property(key),tv) | String.IsEqual(Container(1440).ListItem.Property(key),unwatched) | String.IsEqual(Container(1440).ListItem.Property(key),sets) | String.IsEqual(Container(1440).ListItem.Property(key),downloading) | String.IsEqual(Container(1440).ListItem.Property(key),downloaded)" />
 									<param name="below" value="false" />
@@ -1241,53 +1265,61 @@
 					<control type="group">
 						<visible>String.IsEqual(Container(1440).ListItem.Property(key),all)</visible>
 						<include content="L_TabDrifts" condition="!Skin.HasSetting(lumen_lite)">
+							<param name="wait" value="100" />
+							<param name="late" value="80" />
+							<param name="rests" value="400" />
 							<param name="here" value="String.IsEqual(Container(1440).ListItem.Property(key),all)" />
 							<param name="above" value="false" />
 							<param name="below" value="String.IsEqual(Container(1440).ListItem.Property(key),movies) | String.IsEqual(Container(1440).ListItem.Property(key),tv) | String.IsEqual(Container(1440).ListItem.Property(key),unwatched) | String.IsEqual(Container(1440).ListItem.Property(key),sets) | String.IsEqual(Container(1440).ListItem.Property(key),downloading) | String.IsEqual(Container(1440).ListItem.Property(key),downloaded) | String.IsEqual(Container(1440).ListItem.Property(key),manage)" />
 						</include>
-						<control type="panel" id="1457">
-							<left>452</left>
-							<top>216</top>
-							<width>1394</width>
-							<height>S_high864</height>
-							<include condition="!Skin.HasSetting(lumen_lite)">L_WallsBack</include>
-							<orientation>vertical</orientation>
-							<onup>1405</onup>
-							<onleft>1440</onleft>
-							<onback>1440</onback>
-							<ondown>noop</ondown>
-							<onright condition="!String.IsEmpty(Container(1457).ListItem.Property(jump))">SetFocus(22$INFO[Container(1457).ListItem.Property(jump)])</onright>
-							<onright condition="!!String.IsEmpty(Container(1457).ListItem.Property(jump))">noop</onright>
-							<pagecontrol>1467</pagecontrol>
-							<include content="L_RowClick">
+						<control type="group">
+							<include content="L_TitlesArrive" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1457" />
-								<param name="place" value="Column" />
 							</include>
-							<include content="L_Scroll">
-								<param name="time" value="240" />
-							</include>
-							<preloaditems>1</preloaditems>
-							<itemlayout width="278" height="372">
-								<include>L_WallPoster</include>
-							</itemlayout>
-							<focusedlayout width="278" height="372">
-								<control type="group">
-									<include content="L_CardGlide">
-										<param name="zoom" value="105" />
-										<param name="center" value="130,100" />
-										<param name="mid" value="130,185" />
-										<param name="id" value="1457" />
-									</include>
-									<include content="L_CardShadow">
-										<param name="id" value="1457" />
-										<param name="w" value="300" />
-										<param name="h" value="410" />
-										<param name="texture" value="shadow_poster.png" />
-									</include>
+							<control type="panel" id="1457">
+								<left>452</left>
+								<top>216</top>
+								<width>1394</width>
+								<height>S_high864</height>
+								<include condition="!Skin.HasSetting(lumen_lite)">L_WallsBack</include>
+								<orientation>vertical</orientation>
+								<onup>1405</onup>
+								<onleft>1440</onleft>
+								<onback>1440</onback>
+								<ondown>noop</ondown>
+								<onright condition="!String.IsEmpty(Container(1457).ListItem.Property(jump))">SetFocus(22$INFO[Container(1457).ListItem.Property(jump)])</onright>
+								<onright condition="!!String.IsEmpty(Container(1457).ListItem.Property(jump))">noop</onright>
+								<pagecontrol>1467</pagecontrol>
+								<include content="L_RowClick">
+									<param name="id" value="1457" />
+									<param name="place" value="Column" />
+								</include>
+								<include content="L_Scroll">
+									<param name="time" value="240" />
+								</include>
+								<preloaditems>1</preloaditems>
+								<itemlayout width="278" height="372">
 									<include>L_WallPoster</include>
-								</control>
-							</focusedlayout>
-							<content target="videos" sortby="playlist">$VAR[L_LibraryListAll]</content>
+								</itemlayout>
+								<focusedlayout width="278" height="372">
+									<control type="group">
+										<include content="L_CardGlide">
+											<param name="zoom" value="105" />
+											<param name="center" value="130,100" />
+											<param name="mid" value="130,185" />
+											<param name="id" value="1457" />
+										</include>
+										<include content="L_CardShadow">
+											<param name="id" value="1457" />
+											<param name="w" value="300" />
+											<param name="h" value="410" />
+											<param name="texture" value="shadow_poster.png" />
+										</include>
+										<include>L_WallPoster</include>
+									</control>
+								</focusedlayout>
+								<content target="videos" sortby="playlist">$VAR[L_LibraryListAll]</content>
+							</control>
 						</control>
 						<control type="group">
 							<include condition="!Skin.HasSetting(lumen_lite)">L_RingBack</include>
@@ -1444,53 +1476,61 @@
 					<control type="group">
 						<visible>String.IsEqual(Container(1440).ListItem.Property(key),movies)</visible>
 						<include content="L_TabDrifts" condition="!Skin.HasSetting(lumen_lite)">
+							<param name="wait" value="100" />
+							<param name="late" value="80" />
+							<param name="rests" value="400" />
 							<param name="here" value="String.IsEqual(Container(1440).ListItem.Property(key),movies)" />
 							<param name="above" value="String.IsEqual(Container(1440).ListItem.Property(key),all)" />
 							<param name="below" value="String.IsEqual(Container(1440).ListItem.Property(key),tv) | String.IsEqual(Container(1440).ListItem.Property(key),unwatched) | String.IsEqual(Container(1440).ListItem.Property(key),sets) | String.IsEqual(Container(1440).ListItem.Property(key),downloading) | String.IsEqual(Container(1440).ListItem.Property(key),downloaded) | String.IsEqual(Container(1440).ListItem.Property(key),manage)" />
 						</include>
-						<control type="panel" id="1451">
-							<left>452</left>
-							<top>216</top>
-							<width>1394</width>
-							<height>S_high864</height>
-							<include condition="!Skin.HasSetting(lumen_lite)">L_WallsBack</include>
-							<orientation>vertical</orientation>
-							<onup>1405</onup>
-							<onleft>1440</onleft>
-							<onback>1440</onback>
-							<ondown>noop</ondown>
-							<onright condition="!String.IsEmpty(Container(1451).ListItem.Property(jump))">SetFocus(16$INFO[Container(1451).ListItem.Property(jump)])</onright>
-							<onright condition="!!String.IsEmpty(Container(1451).ListItem.Property(jump))">noop</onright>
-							<pagecontrol>1461</pagecontrol>
-							<include content="L_RowClick">
+						<control type="group">
+							<include content="L_TitlesArrive" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1451" />
-								<param name="place" value="Column" />
 							</include>
-							<include content="L_Scroll">
-								<param name="time" value="240" />
-							</include>
-							<preloaditems>1</preloaditems>
-							<itemlayout width="278" height="372">
-								<include>L_WallPoster</include>
-							</itemlayout>
-							<focusedlayout width="278" height="372">
-								<control type="group">
-									<include content="L_CardGlide">
-										<param name="zoom" value="105" />
-										<param name="center" value="130,100" />
-										<param name="mid" value="130,185" />
-										<param name="id" value="1451" />
-									</include>
-									<include content="L_CardShadow">
-										<param name="id" value="1451" />
-										<param name="w" value="300" />
-										<param name="h" value="410" />
-										<param name="texture" value="shadow_poster.png" />
-									</include>
+							<control type="panel" id="1451">
+								<left>452</left>
+								<top>216</top>
+								<width>1394</width>
+								<height>S_high864</height>
+								<include condition="!Skin.HasSetting(lumen_lite)">L_WallsBack</include>
+								<orientation>vertical</orientation>
+								<onup>1405</onup>
+								<onleft>1440</onleft>
+								<onback>1440</onback>
+								<ondown>noop</ondown>
+								<onright condition="!String.IsEmpty(Container(1451).ListItem.Property(jump))">SetFocus(16$INFO[Container(1451).ListItem.Property(jump)])</onright>
+								<onright condition="!!String.IsEmpty(Container(1451).ListItem.Property(jump))">noop</onright>
+								<pagecontrol>1461</pagecontrol>
+								<include content="L_RowClick">
+									<param name="id" value="1451" />
+									<param name="place" value="Column" />
+								</include>
+								<include content="L_Scroll">
+									<param name="time" value="240" />
+								</include>
+								<preloaditems>1</preloaditems>
+								<itemlayout width="278" height="372">
 									<include>L_WallPoster</include>
-								</control>
-							</focusedlayout>
-							<content target="videos" sortby="playlist">$VAR[L_LibraryListMovies]</content>
+								</itemlayout>
+								<focusedlayout width="278" height="372">
+									<control type="group">
+										<include content="L_CardGlide">
+											<param name="zoom" value="105" />
+											<param name="center" value="130,100" />
+											<param name="mid" value="130,185" />
+											<param name="id" value="1451" />
+										</include>
+										<include content="L_CardShadow">
+											<param name="id" value="1451" />
+											<param name="w" value="300" />
+											<param name="h" value="410" />
+											<param name="texture" value="shadow_poster.png" />
+										</include>
+										<include>L_WallPoster</include>
+									</control>
+								</focusedlayout>
+								<content target="videos" sortby="playlist">$VAR[L_LibraryListMovies]</content>
+							</control>
 						</control>
 						<control type="group">
 							<include condition="!Skin.HasSetting(lumen_lite)">L_RingBack</include>
@@ -1647,53 +1687,61 @@
 					<control type="group">
 						<visible>String.IsEqual(Container(1440).ListItem.Property(key),tv)</visible>
 						<include content="L_TabDrifts" condition="!Skin.HasSetting(lumen_lite)">
+							<param name="wait" value="100" />
+							<param name="late" value="80" />
+							<param name="rests" value="400" />
 							<param name="here" value="String.IsEqual(Container(1440).ListItem.Property(key),tv)" />
 							<param name="above" value="String.IsEqual(Container(1440).ListItem.Property(key),all) | String.IsEqual(Container(1440).ListItem.Property(key),movies)" />
 							<param name="below" value="String.IsEqual(Container(1440).ListItem.Property(key),unwatched) | String.IsEqual(Container(1440).ListItem.Property(key),sets) | String.IsEqual(Container(1440).ListItem.Property(key),downloading) | String.IsEqual(Container(1440).ListItem.Property(key),downloaded) | String.IsEqual(Container(1440).ListItem.Property(key),manage)" />
 						</include>
-						<control type="panel" id="1452">
-							<left>452</left>
-							<top>216</top>
-							<width>1394</width>
-							<height>S_high864</height>
-							<include condition="!Skin.HasSetting(lumen_lite)">L_WallsBack</include>
-							<orientation>vertical</orientation>
-							<onup>1405</onup>
-							<onleft>1440</onleft>
-							<onback>1440</onback>
-							<ondown>noop</ondown>
-							<onright condition="!String.IsEmpty(Container(1452).ListItem.Property(jump))">SetFocus(18$INFO[Container(1452).ListItem.Property(jump)])</onright>
-							<onright condition="!!String.IsEmpty(Container(1452).ListItem.Property(jump))">noop</onright>
-							<pagecontrol>1462</pagecontrol>
-							<include content="L_RowClick">
+						<control type="group">
+							<include content="L_TitlesArrive" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1452" />
-								<param name="place" value="Column" />
 							</include>
-							<include content="L_Scroll">
-								<param name="time" value="240" />
-							</include>
-							<preloaditems>1</preloaditems>
-							<itemlayout width="278" height="372">
-								<include>L_WallPoster</include>
-							</itemlayout>
-							<focusedlayout width="278" height="372">
-								<control type="group">
-									<include content="L_CardGlide">
-										<param name="zoom" value="105" />
-										<param name="center" value="130,100" />
-										<param name="mid" value="130,185" />
-										<param name="id" value="1452" />
-									</include>
-									<include content="L_CardShadow">
-										<param name="id" value="1452" />
-										<param name="w" value="300" />
-										<param name="h" value="410" />
-										<param name="texture" value="shadow_poster.png" />
-									</include>
+							<control type="panel" id="1452">
+								<left>452</left>
+								<top>216</top>
+								<width>1394</width>
+								<height>S_high864</height>
+								<include condition="!Skin.HasSetting(lumen_lite)">L_WallsBack</include>
+								<orientation>vertical</orientation>
+								<onup>1405</onup>
+								<onleft>1440</onleft>
+								<onback>1440</onback>
+								<ondown>noop</ondown>
+								<onright condition="!String.IsEmpty(Container(1452).ListItem.Property(jump))">SetFocus(18$INFO[Container(1452).ListItem.Property(jump)])</onright>
+								<onright condition="!!String.IsEmpty(Container(1452).ListItem.Property(jump))">noop</onright>
+								<pagecontrol>1462</pagecontrol>
+								<include content="L_RowClick">
+									<param name="id" value="1452" />
+									<param name="place" value="Column" />
+								</include>
+								<include content="L_Scroll">
+									<param name="time" value="240" />
+								</include>
+								<preloaditems>1</preloaditems>
+								<itemlayout width="278" height="372">
 									<include>L_WallPoster</include>
-								</control>
-							</focusedlayout>
-							<content target="videos" sortby="playlist">$VAR[L_LibraryListShows]</content>
+								</itemlayout>
+								<focusedlayout width="278" height="372">
+									<control type="group">
+										<include content="L_CardGlide">
+											<param name="zoom" value="105" />
+											<param name="center" value="130,100" />
+											<param name="mid" value="130,185" />
+											<param name="id" value="1452" />
+										</include>
+										<include content="L_CardShadow">
+											<param name="id" value="1452" />
+											<param name="w" value="300" />
+											<param name="h" value="410" />
+											<param name="texture" value="shadow_poster.png" />
+										</include>
+										<include>L_WallPoster</include>
+									</control>
+								</focusedlayout>
+								<content target="videos" sortby="playlist">$VAR[L_LibraryListShows]</content>
+							</control>
 						</control>
 						<control type="group">
 							<include condition="!Skin.HasSetting(lumen_lite)">L_RingBack</include>
@@ -1850,53 +1898,61 @@
 					<control type="group">
 						<visible>String.IsEqual(Container(1440).ListItem.Property(key),unwatched)</visible>
 						<include content="L_TabDrifts" condition="!Skin.HasSetting(lumen_lite)">
+							<param name="wait" value="100" />
+							<param name="late" value="80" />
+							<param name="rests" value="400" />
 							<param name="here" value="String.IsEqual(Container(1440).ListItem.Property(key),unwatched)" />
 							<param name="above" value="String.IsEqual(Container(1440).ListItem.Property(key),all) | String.IsEqual(Container(1440).ListItem.Property(key),movies) | String.IsEqual(Container(1440).ListItem.Property(key),tv)" />
 							<param name="below" value="String.IsEqual(Container(1440).ListItem.Property(key),sets) | String.IsEqual(Container(1440).ListItem.Property(key),downloading) | String.IsEqual(Container(1440).ListItem.Property(key),downloaded) | String.IsEqual(Container(1440).ListItem.Property(key),manage)" />
 						</include>
-						<control type="panel" id="1453">
-							<left>452</left>
-							<top>216</top>
-							<width>1394</width>
-							<height>S_high864</height>
-							<include condition="!Skin.HasSetting(lumen_lite)">L_WallsBack</include>
-							<orientation>vertical</orientation>
-							<onup>1405</onup>
-							<onleft>1440</onleft>
-							<onback>1440</onback>
-							<ondown>noop</ondown>
-							<onright condition="!String.IsEmpty(Container(1453).ListItem.Property(jump))">SetFocus(21$INFO[Container(1453).ListItem.Property(jump)])</onright>
-							<onright condition="!!String.IsEmpty(Container(1453).ListItem.Property(jump))">noop</onright>
-							<pagecontrol>1463</pagecontrol>
-							<include content="L_RowClick">
+						<control type="group">
+							<include content="L_TitlesArrive" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1453" />
-								<param name="place" value="Column" />
 							</include>
-							<include content="L_Scroll">
-								<param name="time" value="240" />
-							</include>
-							<preloaditems>1</preloaditems>
-							<itemlayout width="278" height="372">
-								<include>L_WallPoster</include>
-							</itemlayout>
-							<focusedlayout width="278" height="372">
-								<control type="group">
-									<include content="L_CardGlide">
-										<param name="zoom" value="105" />
-										<param name="center" value="130,100" />
-										<param name="mid" value="130,185" />
-										<param name="id" value="1453" />
-									</include>
-									<include content="L_CardShadow">
-										<param name="id" value="1453" />
-										<param name="w" value="300" />
-										<param name="h" value="410" />
-										<param name="texture" value="shadow_poster.png" />
-									</include>
+							<control type="panel" id="1453">
+								<left>452</left>
+								<top>216</top>
+								<width>1394</width>
+								<height>S_high864</height>
+								<include condition="!Skin.HasSetting(lumen_lite)">L_WallsBack</include>
+								<orientation>vertical</orientation>
+								<onup>1405</onup>
+								<onleft>1440</onleft>
+								<onback>1440</onback>
+								<ondown>noop</ondown>
+								<onright condition="!String.IsEmpty(Container(1453).ListItem.Property(jump))">SetFocus(21$INFO[Container(1453).ListItem.Property(jump)])</onright>
+								<onright condition="!!String.IsEmpty(Container(1453).ListItem.Property(jump))">noop</onright>
+								<pagecontrol>1463</pagecontrol>
+								<include content="L_RowClick">
+									<param name="id" value="1453" />
+									<param name="place" value="Column" />
+								</include>
+								<include content="L_Scroll">
+									<param name="time" value="240" />
+								</include>
+								<preloaditems>1</preloaditems>
+								<itemlayout width="278" height="372">
 									<include>L_WallPoster</include>
-								</control>
-							</focusedlayout>
-							<content target="videos" sortby="playlist">$VAR[L_LibraryListUnwatched]</content>
+								</itemlayout>
+								<focusedlayout width="278" height="372">
+									<control type="group">
+										<include content="L_CardGlide">
+											<param name="zoom" value="105" />
+											<param name="center" value="130,100" />
+											<param name="mid" value="130,185" />
+											<param name="id" value="1453" />
+										</include>
+										<include content="L_CardShadow">
+											<param name="id" value="1453" />
+											<param name="w" value="300" />
+											<param name="h" value="410" />
+											<param name="texture" value="shadow_poster.png" />
+										</include>
+										<include>L_WallPoster</include>
+									</control>
+								</focusedlayout>
+								<content target="videos" sortby="playlist">$VAR[L_LibraryListUnwatched]</content>
+							</control>
 						</control>
 						<control type="group">
 							<include condition="!Skin.HasSetting(lumen_lite)">L_RingBack</include>
@@ -2053,53 +2109,61 @@
 					<control type="group">
 						<visible>String.IsEqual(Container(1440).ListItem.Property(key),sets)</visible>
 						<include content="L_TabDrifts" condition="!Skin.HasSetting(lumen_lite)">
+							<param name="wait" value="100" />
+							<param name="late" value="80" />
+							<param name="rests" value="400" />
 							<param name="here" value="String.IsEqual(Container(1440).ListItem.Property(key),sets)" />
 							<param name="above" value="String.IsEqual(Container(1440).ListItem.Property(key),all) | String.IsEqual(Container(1440).ListItem.Property(key),movies) | String.IsEqual(Container(1440).ListItem.Property(key),tv) | String.IsEqual(Container(1440).ListItem.Property(key),unwatched)" />
 							<param name="below" value="String.IsEqual(Container(1440).ListItem.Property(key),downloading) | String.IsEqual(Container(1440).ListItem.Property(key),downloaded) | String.IsEqual(Container(1440).ListItem.Property(key),manage)" />
 						</include>
-						<control type="panel" id="1456">
-							<left>452</left>
-							<top>216</top>
-							<width>1394</width>
-							<height>S_high864</height>
-							<include condition="!Skin.HasSetting(lumen_lite)">L_WallsBack</include>
-							<orientation>vertical</orientation>
-							<onup>9004</onup>
-							<onleft>1440</onleft>
-							<onback>1440</onback>
-							<ondown>noop</ondown>
-							<onright condition="!String.IsEmpty(Container(1456).ListItem.Property(jump))">SetFocus(19$INFO[Container(1456).ListItem.Property(jump)])</onright>
-							<onright condition="!!String.IsEmpty(Container(1456).ListItem.Property(jump))">noop</onright>
-							<pagecontrol>1466</pagecontrol>
-							<include content="L_RowClick">
+						<control type="group">
+							<include content="L_TitlesArrive" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1456" />
-								<param name="place" value="Column" />
 							</include>
-							<include content="L_Scroll">
-								<param name="time" value="240" />
-							</include>
-							<preloaditems>1</preloaditems>
-							<itemlayout width="278" height="372">
-								<include>L_WallPoster</include>
-							</itemlayout>
-							<focusedlayout width="278" height="372">
-								<control type="group">
-									<include content="L_CardGlide">
-										<param name="zoom" value="105" />
-										<param name="center" value="130,100" />
-										<param name="mid" value="130,185" />
-										<param name="id" value="1456" />
-									</include>
-									<include content="L_CardShadow">
-										<param name="id" value="1456" />
-										<param name="w" value="300" />
-										<param name="h" value="410" />
-										<param name="texture" value="shadow_poster.png" />
-									</include>
+							<control type="panel" id="1456">
+								<left>452</left>
+								<top>216</top>
+								<width>1394</width>
+								<height>S_high864</height>
+								<include condition="!Skin.HasSetting(lumen_lite)">L_WallsBack</include>
+								<orientation>vertical</orientation>
+								<onup>9004</onup>
+								<onleft>1440</onleft>
+								<onback>1440</onback>
+								<ondown>noop</ondown>
+								<onright condition="!String.IsEmpty(Container(1456).ListItem.Property(jump))">SetFocus(19$INFO[Container(1456).ListItem.Property(jump)])</onright>
+								<onright condition="!!String.IsEmpty(Container(1456).ListItem.Property(jump))">noop</onright>
+								<pagecontrol>1466</pagecontrol>
+								<include content="L_RowClick">
+									<param name="id" value="1456" />
+									<param name="place" value="Column" />
+								</include>
+								<include content="L_Scroll">
+									<param name="time" value="240" />
+								</include>
+								<preloaditems>1</preloaditems>
+								<itemlayout width="278" height="372">
 									<include>L_WallPoster</include>
-								</control>
-							</focusedlayout>
-							<content target="videos" sortby="playlist">$VAR[L_LibraryListSets]</content>
+								</itemlayout>
+								<focusedlayout width="278" height="372">
+									<control type="group">
+										<include content="L_CardGlide">
+											<param name="zoom" value="105" />
+											<param name="center" value="130,100" />
+											<param name="mid" value="130,185" />
+											<param name="id" value="1456" />
+										</include>
+										<include content="L_CardShadow">
+											<param name="id" value="1456" />
+											<param name="w" value="300" />
+											<param name="h" value="410" />
+											<param name="texture" value="shadow_poster.png" />
+										</include>
+										<include>L_WallPoster</include>
+									</control>
+								</focusedlayout>
+								<content target="videos" sortby="playlist">$VAR[L_LibraryListSets]</content>
+							</control>
 						</control>
 						<control type="group">
 							<include condition="!Skin.HasSetting(lumen_lite)">L_RingBack</include>
@@ -2228,6 +2292,9 @@
 					<control type="group">
 						<visible>String.IsEqual(Container(1440).ListItem.Property(key),downloading)</visible>
 						<include content="L_TabDrifts" condition="!Skin.HasSetting(lumen_lite)">
+							<param name="wait" value="100" />
+							<param name="late" value="80" />
+							<param name="rests" value="400" />
 							<param name="here" value="String.IsEqual(Container(1440).ListItem.Property(key),downloading)" />
 							<param name="above" value="String.IsEqual(Container(1440).ListItem.Property(key),all) | String.IsEqual(Container(1440).ListItem.Property(key),movies) | String.IsEqual(Container(1440).ListItem.Property(key),tv) | String.IsEqual(Container(1440).ListItem.Property(key),unwatched) | String.IsEqual(Container(1440).ListItem.Property(key),sets)" />
 							<param name="below" value="String.IsEqual(Container(1440).ListItem.Property(key),downloaded) | String.IsEqual(Container(1440).ListItem.Property(key),manage)" />
@@ -2306,6 +2373,9 @@
 					<control type="group">
 						<visible>String.IsEqual(Container(1440).ListItem.Property(key),downloaded)</visible>
 						<include content="L_TabDrifts" condition="!Skin.HasSetting(lumen_lite)">
+							<param name="wait" value="100" />
+							<param name="late" value="80" />
+							<param name="rests" value="400" />
 							<param name="here" value="String.IsEqual(Container(1440).ListItem.Property(key),downloaded)" />
 							<param name="above" value="String.IsEqual(Container(1440).ListItem.Property(key),all) | String.IsEqual(Container(1440).ListItem.Property(key),movies) | String.IsEqual(Container(1440).ListItem.Property(key),tv) | String.IsEqual(Container(1440).ListItem.Property(key),unwatched) | String.IsEqual(Container(1440).ListItem.Property(key),sets) | String.IsEqual(Container(1440).ListItem.Property(key),downloading)" />
 							<param name="below" value="String.IsEqual(Container(1440).ListItem.Property(key),manage)" />
@@ -2398,6 +2468,9 @@
 					<control type="group">
 						<visible>String.IsEqual(Container(1440).ListItem.Property(key),manage)</visible>
 						<include content="L_TabDrifts" condition="!Skin.HasSetting(lumen_lite)">
+							<param name="wait" value="100" />
+							<param name="late" value="80" />
+							<param name="rests" value="400" />
 							<param name="here" value="String.IsEqual(Container(1440).ListItem.Property(key),manage)" />
 							<param name="above" value="String.IsEqual(Container(1440).ListItem.Property(key),all) | String.IsEqual(Container(1440).ListItem.Property(key),movies) | String.IsEqual(Container(1440).ListItem.Property(key),tv) | String.IsEqual(Container(1440).ListItem.Property(key),unwatched) | String.IsEqual(Container(1440).ListItem.Property(key),sets) | String.IsEqual(Container(1440).ListItem.Property(key),downloading) | String.IsEqual(Container(1440).ListItem.Property(key),downloaded)" />
 							<param name="below" value="false" />

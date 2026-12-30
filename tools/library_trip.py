@@ -327,12 +327,28 @@ def resets(drawn):
 	return drawn
 
 
+READY = 200  # ms on a tile before its section's first posters are loaded: its own have come to rest by then, and it isn't only passed
+
+
+def ready(trip):
+	"""The posters that a tile doesn't show but its section begins with, beside the screen: Kodi loads what is drawn, and keeps it for two seconds more. Without them what flies the first time
+	are empty cards, and all the posters are there at once at the end."""
+	some = {}
+	for (n, place), (_, who) in zip(titled(trip.lib), [(p, w) for p, w in places(trip.lib).items() if any(tile == 'new' or tile <= len(trip.lib.TITLED) for tile, _ in w)]):
+		for tile, _ in who:
+			if tile == 'new' or tile <= len(trip.lib.TITLED):
+				some[tile] = min(some.get(tile, TITLES), slots(trip.lib, place)[1])
+	last = sum(cell[1] < 1080 for cell, _, _ in trip.cells)
+	return include('L_OverReady', *[control('group', *box(1960, 0, 220, 330), vis('%s + Control.HasFocus(%d)' % (trip.lib.PAGE, 1502 if tile == 'new' else 1510 + tile)), anim('Visible', fade(0, 100, 1, READY)),
+	                                        *[control('image', *box(0, 0, 220, 330), E('texture', '$INFO[%s]' % (PROP % ('%s.p%d' % (tile, k + 1))), background='true')) for k in range(seen, last)]) for tile, seen in some.items() if seen < last])
+
+
 def flying(trip):
 	"""[what the view's file has]."""
 	says, texts = names(trip)
 	pics, posters_ = loaded(trip)
 	is_dl = '[%s]' % ' | '.join('[%s + [%s | %s]]' % (is_('left', n), is_('%d.kind' % n, 'downloads'), is_('%d.kind' % n, 'downloading')) for n in range(1, trip.lib.SLOTS_ + 1))
-	return [*pictures(trip), *says, *pics, E('expression', is_dl, name='L_OverToJobs'),
+	return [*pictures(trip), *says, *pics, ready(trip), E('expression', is_dl, name='L_OverToJobs'),
 	        include('L_OverTrip', control('group', *box(0, 0, 1920, 1080), vis('%s + %s' % (trip.lib.PAGE, FLIES)), E('animation', 'Hidden', effect='fade', start='100', end='100', time='60'),
 	                                      anim('Conditional', fade(100, 0, 90, 50), condition='![%s] + ![%s]' % (HOLD, BACK), reversible='false'),
 			                              anim('Conditional', fade(100, 0, 0, 34), condition='![%s] + %s' % (HOLD, BACK), reversible='false'),  # at once: cards that lie over each other, twice and half there, are darker than once

@@ -271,10 +271,10 @@ PICKS_HERO = {'movie': 'surprise', 'tv': 'surprisetv'}
 HERO_AT = {**{page: PAGE % page for page in ORDER if page in HERO_IDS}, **{name: '%s + %s' % (PAGE % 'surprise', ON_PICKS[media]) for media, name in PICKS_HERO.items()}}  # when each is on the screen
 
 
-def tab_step(at, by, time, effect='slide', more='', at_rest='0,0'):
+def tab_step(at, by, time, effect='slide', more='', at_rest='0,0', back=''):
 	"""Two animations: there as the condition begins to hold, back as it ends. One that Kodi plays backwards would begin the way back slowly."""
 	anim = '<animation effect="%s" start="%s" end="%s" time="%s" tween="cubic" easing="out" reversible="false"%s condition="%s">Conditional</animation>'
-	return anim % (effect, at_rest, by, time, more, escape(at)) + anim % (effect, by, at_rest, time, more, escape('![%s]' % at))
+	return anim % (effect, at_rest, by, time, more, escape(at)) + anim % (effect, by, at_rest, time, more + back, escape('![%s]' % at))
 
 
 def tab_moves():
@@ -295,9 +295,9 @@ def tab_moves():
 		out.append('\t<include name="L_Tab_%s"><definition><include content="L_TabPasses">%s</include></definition></include>' % (page, ''.join(
 			param(k, v) for k, v in (('here', PAGE % page), ('before', some(ORDER[:n])), ('since', some(ORDER[n + 1:])), ('delay', '$PARAM[delay]')))))
 	# a section beside a list: up from below as the list's light goes down, or down from above
-	out.append('\t<include name="L_TabDrifts"><param name="wait">40</param><param name="fade">200</param><param name="tween">linear</param><definition>%s%s%s%s%s</definition></include>' % (
-		tab_step('$PARAM[above]', '0,60', '300'), tab_step('$PARAM[below]', '0,-60', '300'), '<animation effect="fade" start="0" end="100" time="$PARAM[fade]" delay="$PARAM[wait]" tween="$PARAM[tween]" easing="in" reversible="false">Visible</animation>',
-		'<animation effect="fade" start="100" end="0" time="110">Hidden</animation>', settles % 320))
+	out.append('\t<include name="L_TabDrifts"><param name="wait">40</param><param name="fade">200</param><param name="tween">linear</param><param name="late">0</param><param name="rests">320</param><definition>%s%s%s%s%s</definition></include>' % (
+		tab_step('$PARAM[above]', '0,60', '300', back=' delay="$PARAM[late]"'), tab_step('$PARAM[below]', '0,-60', '300', back=' delay="$PARAM[late]"'), '<animation effect="fade" start="0" end="100" time="$PARAM[fade]" delay="$PARAM[wait]" tween="$PARAM[tween]" easing="in" reversible="false">Visible</animation>',
+		'<animation effect="fade" start="100" end="0" time="110">Hidden</animation>', settles % '$PARAM[rests]'))
 	out.append('\t<include name="L_TabFades"><animation effect="fade" start="0" end="100" time="250">Visible</animation><animation effect="fade" start="100" end="0" time="250">Hidden</animation></include>')
 	# From Movies to TV Shows on Surprise: as from page to page. What only shows with its tab has L_TabPicks_..., its row L_TabTurns_...: a hidden group's list
 	# would neither load nor have its cards built before it is needed, so that one goes on being there, faded out (L_TabLasts in Includes_Lumen.xml; in Lite, which doesn't read this file, L_TabGone)

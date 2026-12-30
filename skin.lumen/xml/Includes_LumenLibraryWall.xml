@@ -1046,53 +1046,59 @@
 					<control type="group">
 						<visible>String.IsEqual(Window(Home).Property(lumen.lib.at),all)</visible>
 						<include content="L_TabPasses" condition="!Skin.HasSetting(lumen_lite)">
+							<param name="delay" value="130" />
 							<param name="here" value="String.IsEqual(Window(Home).Property(lumen.lib.at),all)" />
 							<param name="before" value="false" />
 							<param name="since" value="String.IsEqual(Window(Home).Property(lumen.lib.at),movies) | String.IsEqual(Window(Home).Property(lumen.lib.at),tv) | String.IsEqual(Window(Home).Property(lumen.lib.at),sets) | String.IsEqual(Window(Home).Property(lumen.lib.at),downloads)" />
 						</include>
-						<control type="panel" id="1414">
-							<left>20</left>
-							<top>282</top>
-							<width>1838</width>
-							<height>S_high798</height>
-							<include condition="!Skin.HasSetting(lumen_lite)">L_WallsBack</include>
-							<orientation>vertical</orientation>
-							<onup>1409</onup>
-							<onleft>noop</onleft>
-							<onback>SetFocus(1409)</onback>
-							<ondown>noop</ondown>
-							<onright condition="!String.IsEmpty(Container(1414).ListItem.Property(jump))">SetFocus(22$INFO[Container(1414).ListItem.Property(jump)])</onright>
-							<onright condition="!!String.IsEmpty(Container(1414).ListItem.Property(jump))">noop</onright>
-							<pagecontrol>1416</pagecontrol>
-							<include content="L_RowClick">
+						<control type="group">
+							<include content="L_TitlesArrive" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1414" />
-								<param name="place" value="Column" />
 							</include>
-							<include content="L_Scroll">
-								<param name="time" value="240" />
-							</include>
-							<preloaditems>1</preloaditems>
-							<itemlayout width="262" height="372">
-								<include>L_WallPoster</include>
-							</itemlayout>
-							<focusedlayout width="262" height="372">
-								<control type="group">
-									<include content="L_CardGlide">
-										<param name="zoom" value="105" />
-										<param name="center" value="130,100" />
-										<param name="mid" value="130,185" />
-										<param name="id" value="1414" />
-									</include>
-									<include content="L_CardShadow">
-										<param name="id" value="1414" />
-										<param name="w" value="300" />
-										<param name="h" value="410" />
-										<param name="texture" value="shadow_poster.png" />
-									</include>
+							<control type="panel" id="1414">
+								<left>20</left>
+								<top>282</top>
+								<width>1838</width>
+								<height>S_high798</height>
+								<include condition="!Skin.HasSetting(lumen_lite)">L_WallsBack</include>
+								<orientation>vertical</orientation>
+								<onup>1409</onup>
+								<onleft>noop</onleft>
+								<onback>SetFocus(1409)</onback>
+								<ondown>noop</ondown>
+								<onright condition="!String.IsEmpty(Container(1414).ListItem.Property(jump))">SetFocus(22$INFO[Container(1414).ListItem.Property(jump)])</onright>
+								<onright condition="!!String.IsEmpty(Container(1414).ListItem.Property(jump))">noop</onright>
+								<pagecontrol>1416</pagecontrol>
+								<include content="L_RowClick">
+									<param name="id" value="1414" />
+									<param name="place" value="Column" />
+								</include>
+								<include content="L_Scroll">
+									<param name="time" value="240" />
+								</include>
+								<preloaditems>1</preloaditems>
+								<itemlayout width="262" height="372">
 									<include>L_WallPoster</include>
-								</control>
-							</focusedlayout>
-							<content target="videos" sortby="playlist">$VAR[L_LibraryAll]</content>
+								</itemlayout>
+								<focusedlayout width="262" height="372">
+									<control type="group">
+										<include content="L_CardGlide">
+											<param name="zoom" value="105" />
+											<param name="center" value="130,100" />
+											<param name="mid" value="130,185" />
+											<param name="id" value="1414" />
+										</include>
+										<include content="L_CardShadow">
+											<param name="id" value="1414" />
+											<param name="w" value="300" />
+											<param name="h" value="410" />
+											<param name="texture" value="shadow_poster.png" />
+										</include>
+										<include>L_WallPoster</include>
+									</control>
+								</focusedlayout>
+								<content target="videos" sortby="playlist">$VAR[L_LibraryAll]</content>
+							</control>
 						</control>
 						<control type="group">
 							<include condition="!Skin.HasSetting(lumen_lite)">L_RingBack</include>
@@ -1249,6 +1255,7 @@
 					<control type="group">
 						<visible>String.IsEqual(Window(Home).Property(lumen.lib.at),movies)</visible>
 						<include content="L_TabPasses" condition="!Skin.HasSetting(lumen_lite)">
+							<param name="delay" value="130" />
 							<param name="here" value="String.IsEqual(Window(Home).Property(lumen.lib.at),movies)" />
 							<param name="before" value="String.IsEqual(Window(Home).Property(lumen.lib.at),all)" />
 							<param name="since" value="String.IsEqual(Window(Home).Property(lumen.lib.at),tv) | String.IsEqual(Window(Home).Property(lumen.lib.at),sets) | String.IsEqual(Window(Home).Property(lumen.lib.at),downloads)" />
@@ -1794,49 +1801,54 @@
 								<onunfocus>ClearProperty(lumen.on.Includes_LumenLibraryTab.1490,home)</onunfocus>
 							</control>
 						</control>
-						<control type="panel" id="1411">
-							<left>20</left>
-							<top>282</top>
-							<width>1838</width>
-							<height>S_high798</height>
-							<include condition="!Skin.HasSetting(lumen_lite)">L_WallsBack</include>
-							<orientation>vertical</orientation>
-							<onup>1401</onup>
-							<onleft>noop</onleft>
-							<onback>SetFocus(1401)</onback>
-							<ondown>noop</ondown>
-							<onright condition="!String.IsEmpty(Container(1411).ListItem.Property(jump))">SetFocus(16$INFO[Container(1411).ListItem.Property(jump)])</onright>
-							<onright condition="!!String.IsEmpty(Container(1411).ListItem.Property(jump))">noop</onright>
-							<pagecontrol>1418</pagecontrol>
-							<include content="L_RowClick">
+						<control type="group">
+							<include content="L_TitlesArrive" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1411" />
-								<param name="place" value="Column" />
 							</include>
-							<include content="L_Scroll">
-								<param name="time" value="240" />
-							</include>
-							<preloaditems>1</preloaditems>
-							<itemlayout width="262" height="372">
-								<include>L_WallPoster</include>
-							</itemlayout>
-							<focusedlayout width="262" height="372">
-								<control type="group">
-									<include content="L_CardGlide">
-										<param name="zoom" value="105" />
-										<param name="center" value="130,100" />
-										<param name="mid" value="130,185" />
-										<param name="id" value="1411" />
-									</include>
-									<include content="L_CardShadow">
-										<param name="id" value="1411" />
-										<param name="w" value="300" />
-										<param name="h" value="410" />
-										<param name="texture" value="shadow_poster.png" />
-									</include>
+							<control type="panel" id="1411">
+								<left>20</left>
+								<top>282</top>
+								<width>1838</width>
+								<height>S_high798</height>
+								<include condition="!Skin.HasSetting(lumen_lite)">L_WallsBack</include>
+								<orientation>vertical</orientation>
+								<onup>1401</onup>
+								<onleft>noop</onleft>
+								<onback>SetFocus(1401)</onback>
+								<ondown>noop</ondown>
+								<onright condition="!String.IsEmpty(Container(1411).ListItem.Property(jump))">SetFocus(16$INFO[Container(1411).ListItem.Property(jump)])</onright>
+								<onright condition="!!String.IsEmpty(Container(1411).ListItem.Property(jump))">noop</onright>
+								<pagecontrol>1418</pagecontrol>
+								<include content="L_RowClick">
+									<param name="id" value="1411" />
+									<param name="place" value="Column" />
+								</include>
+								<include content="L_Scroll">
+									<param name="time" value="240" />
+								</include>
+								<preloaditems>1</preloaditems>
+								<itemlayout width="262" height="372">
 									<include>L_WallPoster</include>
-								</control>
-							</focusedlayout>
-							<content target="videos" sortby="playlist">$VAR[L_LibraryMovies]</content>
+								</itemlayout>
+								<focusedlayout width="262" height="372">
+									<control type="group">
+										<include content="L_CardGlide">
+											<param name="zoom" value="105" />
+											<param name="center" value="130,100" />
+											<param name="mid" value="130,185" />
+											<param name="id" value="1411" />
+										</include>
+										<include content="L_CardShadow">
+											<param name="id" value="1411" />
+											<param name="w" value="300" />
+											<param name="h" value="410" />
+											<param name="texture" value="shadow_poster.png" />
+										</include>
+										<include>L_WallPoster</include>
+									</control>
+								</focusedlayout>
+								<content target="videos" sortby="playlist">$VAR[L_LibraryMovies]</content>
+							</control>
 						</control>
 						<control type="group">
 							<include condition="!Skin.HasSetting(lumen_lite)">L_RingBack</include>
@@ -1993,53 +2005,59 @@
 					<control type="group">
 						<visible>String.IsEqual(Window(Home).Property(lumen.lib.at),tv)</visible>
 						<include content="L_TabPasses" condition="!Skin.HasSetting(lumen_lite)">
+							<param name="delay" value="130" />
 							<param name="here" value="String.IsEqual(Window(Home).Property(lumen.lib.at),tv)" />
 							<param name="before" value="String.IsEqual(Window(Home).Property(lumen.lib.at),all) | String.IsEqual(Window(Home).Property(lumen.lib.at),movies)" />
 							<param name="since" value="String.IsEqual(Window(Home).Property(lumen.lib.at),sets) | String.IsEqual(Window(Home).Property(lumen.lib.at),downloads)" />
 						</include>
-						<control type="panel" id="1412">
-							<left>20</left>
-							<top>282</top>
-							<width>1838</width>
-							<height>S_high798</height>
-							<include condition="!Skin.HasSetting(lumen_lite)">L_WallsBack</include>
-							<orientation>vertical</orientation>
-							<onup>1402</onup>
-							<onleft>noop</onleft>
-							<onback>SetFocus(1402)</onback>
-							<ondown>noop</ondown>
-							<onright condition="!String.IsEmpty(Container(1412).ListItem.Property(jump))">SetFocus(18$INFO[Container(1412).ListItem.Property(jump)])</onright>
-							<onright condition="!!String.IsEmpty(Container(1412).ListItem.Property(jump))">noop</onright>
-							<pagecontrol>1419</pagecontrol>
-							<include content="L_RowClick">
+						<control type="group">
+							<include content="L_TitlesArrive" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1412" />
-								<param name="place" value="Column" />
 							</include>
-							<include content="L_Scroll">
-								<param name="time" value="240" />
-							</include>
-							<preloaditems>1</preloaditems>
-							<itemlayout width="262" height="372">
-								<include>L_WallPoster</include>
-							</itemlayout>
-							<focusedlayout width="262" height="372">
-								<control type="group">
-									<include content="L_CardGlide">
-										<param name="zoom" value="105" />
-										<param name="center" value="130,100" />
-										<param name="mid" value="130,185" />
-										<param name="id" value="1412" />
-									</include>
-									<include content="L_CardShadow">
-										<param name="id" value="1412" />
-										<param name="w" value="300" />
-										<param name="h" value="410" />
-										<param name="texture" value="shadow_poster.png" />
-									</include>
+							<control type="panel" id="1412">
+								<left>20</left>
+								<top>282</top>
+								<width>1838</width>
+								<height>S_high798</height>
+								<include condition="!Skin.HasSetting(lumen_lite)">L_WallsBack</include>
+								<orientation>vertical</orientation>
+								<onup>1402</onup>
+								<onleft>noop</onleft>
+								<onback>SetFocus(1402)</onback>
+								<ondown>noop</ondown>
+								<onright condition="!String.IsEmpty(Container(1412).ListItem.Property(jump))">SetFocus(18$INFO[Container(1412).ListItem.Property(jump)])</onright>
+								<onright condition="!!String.IsEmpty(Container(1412).ListItem.Property(jump))">noop</onright>
+								<pagecontrol>1419</pagecontrol>
+								<include content="L_RowClick">
+									<param name="id" value="1412" />
+									<param name="place" value="Column" />
+								</include>
+								<include content="L_Scroll">
+									<param name="time" value="240" />
+								</include>
+								<preloaditems>1</preloaditems>
+								<itemlayout width="262" height="372">
 									<include>L_WallPoster</include>
-								</control>
-							</focusedlayout>
-							<content target="videos" sortby="playlist">$VAR[L_LibraryShows]</content>
+								</itemlayout>
+								<focusedlayout width="262" height="372">
+									<control type="group">
+										<include content="L_CardGlide">
+											<param name="zoom" value="105" />
+											<param name="center" value="130,100" />
+											<param name="mid" value="130,185" />
+											<param name="id" value="1412" />
+										</include>
+										<include content="L_CardShadow">
+											<param name="id" value="1412" />
+											<param name="w" value="300" />
+											<param name="h" value="410" />
+											<param name="texture" value="shadow_poster.png" />
+										</include>
+										<include>L_WallPoster</include>
+									</control>
+								</focusedlayout>
+								<content target="videos" sortby="playlist">$VAR[L_LibraryShows]</content>
+							</control>
 						</control>
 						<control type="group">
 							<include condition="!Skin.HasSetting(lumen_lite)">L_RingBack</include>
@@ -2196,53 +2214,59 @@
 					<control type="group">
 						<visible>String.IsEqual(Window(Home).Property(lumen.lib.at),sets)</visible>
 						<include content="L_TabPasses" condition="!Skin.HasSetting(lumen_lite)">
+							<param name="delay" value="130" />
 							<param name="here" value="String.IsEqual(Window(Home).Property(lumen.lib.at),sets)" />
 							<param name="before" value="String.IsEqual(Window(Home).Property(lumen.lib.at),all) | String.IsEqual(Window(Home).Property(lumen.lib.at),movies) | String.IsEqual(Window(Home).Property(lumen.lib.at),tv)" />
 							<param name="since" value="String.IsEqual(Window(Home).Property(lumen.lib.at),downloads)" />
 						</include>
-						<control type="panel" id="1413">
-							<left>20</left>
-							<top>282</top>
-							<width>1838</width>
-							<height>S_high798</height>
-							<include condition="!Skin.HasSetting(lumen_lite)">L_WallsBack</include>
-							<orientation>vertical</orientation>
-							<onup>1408</onup>
-							<onleft>noop</onleft>
-							<onback>SetFocus(1408)</onback>
-							<ondown>noop</ondown>
-							<onright condition="!String.IsEmpty(Container(1413).ListItem.Property(jump))">SetFocus(19$INFO[Container(1413).ListItem.Property(jump)])</onright>
-							<onright condition="!!String.IsEmpty(Container(1413).ListItem.Property(jump))">noop</onright>
-							<pagecontrol>1417</pagecontrol>
-							<include content="L_RowClick">
+						<control type="group">
+							<include content="L_TitlesArrive" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1413" />
-								<param name="place" value="Column" />
 							</include>
-							<include content="L_Scroll">
-								<param name="time" value="240" />
-							</include>
-							<preloaditems>1</preloaditems>
-							<itemlayout width="262" height="372">
-								<include>L_WallPoster</include>
-							</itemlayout>
-							<focusedlayout width="262" height="372">
-								<control type="group">
-									<include content="L_CardGlide">
-										<param name="zoom" value="105" />
-										<param name="center" value="130,100" />
-										<param name="mid" value="130,185" />
-										<param name="id" value="1413" />
-									</include>
-									<include content="L_CardShadow">
-										<param name="id" value="1413" />
-										<param name="w" value="300" />
-										<param name="h" value="410" />
-										<param name="texture" value="shadow_poster.png" />
-									</include>
+							<control type="panel" id="1413">
+								<left>20</left>
+								<top>282</top>
+								<width>1838</width>
+								<height>S_high798</height>
+								<include condition="!Skin.HasSetting(lumen_lite)">L_WallsBack</include>
+								<orientation>vertical</orientation>
+								<onup>1408</onup>
+								<onleft>noop</onleft>
+								<onback>SetFocus(1408)</onback>
+								<ondown>noop</ondown>
+								<onright condition="!String.IsEmpty(Container(1413).ListItem.Property(jump))">SetFocus(19$INFO[Container(1413).ListItem.Property(jump)])</onright>
+								<onright condition="!!String.IsEmpty(Container(1413).ListItem.Property(jump))">noop</onright>
+								<pagecontrol>1417</pagecontrol>
+								<include content="L_RowClick">
+									<param name="id" value="1413" />
+									<param name="place" value="Column" />
+								</include>
+								<include content="L_Scroll">
+									<param name="time" value="240" />
+								</include>
+								<preloaditems>1</preloaditems>
+								<itemlayout width="262" height="372">
 									<include>L_WallPoster</include>
-								</control>
-							</focusedlayout>
-							<content target="videos" sortby="playlist">$VAR[L_LibrarySets]</content>
+								</itemlayout>
+								<focusedlayout width="262" height="372">
+									<control type="group">
+										<include content="L_CardGlide">
+											<param name="zoom" value="105" />
+											<param name="center" value="130,100" />
+											<param name="mid" value="130,185" />
+											<param name="id" value="1413" />
+										</include>
+										<include content="L_CardShadow">
+											<param name="id" value="1413" />
+											<param name="w" value="300" />
+											<param name="h" value="410" />
+											<param name="texture" value="shadow_poster.png" />
+										</include>
+										<include>L_WallPoster</include>
+									</control>
+								</focusedlayout>
+								<content target="videos" sortby="playlist">$VAR[L_LibrarySets]</content>
+							</control>
 						</control>
 						<control type="group">
 							<include condition="!Skin.HasSetting(lumen_lite)">L_RingBack</include>
@@ -2371,6 +2395,7 @@
 					<control type="group">
 						<visible>String.IsEqual(Window(Home).Property(lumen.lib.at),downloads)</visible>
 						<include content="L_TabPasses" condition="!Skin.HasSetting(lumen_lite)">
+							<param name="delay" value="130" />
 							<param name="here" value="String.IsEqual(Window(Home).Property(lumen.lib.at),downloads)" />
 							<param name="before" value="String.IsEqual(Window(Home).Property(lumen.lib.at),all) | String.IsEqual(Window(Home).Property(lumen.lib.at),movies) | String.IsEqual(Window(Home).Property(lumen.lib.at),tv) | String.IsEqual(Window(Home).Property(lumen.lib.at),sets)" />
 							<param name="since" value="false" />

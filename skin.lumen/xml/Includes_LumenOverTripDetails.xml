@@ -291,6 +291,331 @@
 		<value condition="String.IsEqual(Window(Home).Property(lumen.over.left),7)">$INFO[Window(Home).Property(lumen.over.7.p3)]</value>
 		<value condition="String.IsEqual(Window(Home).Property(lumen.over.left),8)">$INFO[Window(Home).Property(lumen.over.8.p3)]</value>
 	</variable>
+	<include name="L_OverReady">
+		<control type="group">
+			<left>1960</left>
+			<top>0</top>
+			<width>220</width>
+			<height>330</height>
+			<visible>String.IsEqual(Window(Home).Property(lumen.page),library) + Control.HasFocus(1502)</visible>
+			<animation type="Visible">
+				<effect type="fade" start="0" end="100" time="1" delay="200" />
+			</animation>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>220</width>
+				<height>330</height>
+				<texture background="true">$INFO[Window(Home).Property(lumen.over.new.p6)]</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>220</width>
+				<height>330</height>
+				<texture background="true">$INFO[Window(Home).Property(lumen.over.new.p7)]</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>220</width>
+				<height>330</height>
+				<texture background="true">$INFO[Window(Home).Property(lumen.over.new.p8)]</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>220</width>
+				<height>330</height>
+				<texture background="true">$INFO[Window(Home).Property(lumen.over.new.p9)]</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>220</width>
+				<height>330</height>
+				<texture background="true">$INFO[Window(Home).Property(lumen.over.new.p10)]</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>220</width>
+				<height>330</height>
+				<texture background="true">$INFO[Window(Home).Property(lumen.over.new.p11)]</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>220</width>
+				<height>330</height>
+				<texture background="true">$INFO[Window(Home).Property(lumen.over.new.p12)]</texture>
+			</control>
+		</control>
+		<control type="group">
+			<left>1960</left>
+			<top>0</top>
+			<width>220</width>
+			<height>330</height>
+			<visible>String.IsEqual(Window(Home).Property(lumen.page),library) + Control.HasFocus(1511)</visible>
+			<animation type="Visible">
+				<effect type="fade" start="0" end="100" time="1" delay="200" />
+			</animation>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>220</width>
+				<height>330</height>
+				<texture background="true">$INFO[Window(Home).Property(lumen.over.1.p5)]</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>220</width>
+				<height>330</height>
+				<texture background="true">$INFO[Window(Home).Property(lumen.over.1.p6)]</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>220</width>
+				<height>330</height>
+				<texture background="true">$INFO[Window(Home).Property(lumen.over.1.p7)]</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>220</width>
+				<height>330</height>
+				<texture background="true">$INFO[Window(Home).Property(lumen.over.1.p8)]</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>220</width>
+				<height>330</height>
+				<texture background="true">$INFO[Window(Home).Property(lumen.over.1.p9)]</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>220</width>
+				<height>330</height>
+				<texture background="true">$INFO[Window(Home).Property(lumen.over.1.p10)]</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>220</width>
+				<height>330</height>
+				<texture background="true">$INFO[Window(Home).Property(lumen.over.1.p11)]</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>220</width>
+				<height>330</height>
+				<texture background="true">$INFO[Window(Home).Property(lumen.over.1.p12)]</texture>
+			</control>
+		</control>
+		<control type="group">
+			<left>1960</left>
+			<top>0</top>
+			<width>220</width>
+			<height>330</height>
+			<visible>String.IsEqual(Window(Home).Property(lumen.page),library) + Control.HasFocus(1512)</visible>
+			<animation type="Visible">
+				<effect type="fade" start="0" end="100" time="1" delay="200" />
+			</animation>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>220</width>
+				<height>330</height>
+				<texture background="true">$INFO[Window(Home).Property(lumen.over.2.p5)]</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>220</width>
+				<height>330</height>
+				<texture background="true">$INFO[Window(Home).Property(lumen.over.2.p6)]</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>220</width>
+				<height>330</height>
+				<texture background="true">$INFO[Window(Home).Property(lumen.over.2.p7)]</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>220</width>
+				<height>330</height>
+				<texture background="true">$INFO[Window(Home).Property(lumen.over.2.p8)]</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>220</width>
+				<height>330</height>
+				<texture background="true">$INFO[Window(Home).Property(lumen.over.2.p9)]</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>220</width>
+				<height>330</height>
+				<texture background="true">$INFO[Window(Home).Property(lumen.over.2.p10)]</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>220</width>
+				<height>330</height>
+				<texture background="true">$INFO[Window(Home).Property(lumen.over.2.p11)]</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>220</width>
+				<height>330</height>
+				<texture background="true">$INFO[Window(Home).Property(lumen.over.2.p12)]</texture>
+			</control>
+		</control>
+		<control type="group">
+			<left>1960</left>
+			<top>0</top>
+			<width>220</width>
+			<height>330</height>
+			<visible>String.IsEqual(Window(Home).Property(lumen.page),library) + Control.HasFocus(1513)</visible>
+			<animation type="Visible">
+				<effect type="fade" start="0" end="100" time="1" delay="200" />
+			</animation>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>220</width>
+				<height>330</height>
+				<texture background="true">$INFO[Window(Home).Property(lumen.over.3.p5)]</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>220</width>
+				<height>330</height>
+				<texture background="true">$INFO[Window(Home).Property(lumen.over.3.p6)]</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>220</width>
+				<height>330</height>
+				<texture background="true">$INFO[Window(Home).Property(lumen.over.3.p7)]</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>220</width>
+				<height>330</height>
+				<texture background="true">$INFO[Window(Home).Property(lumen.over.3.p8)]</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>220</width>
+				<height>330</height>
+				<texture background="true">$INFO[Window(Home).Property(lumen.over.3.p9)]</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>220</width>
+				<height>330</height>
+				<texture background="true">$INFO[Window(Home).Property(lumen.over.3.p10)]</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>220</width>
+				<height>330</height>
+				<texture background="true">$INFO[Window(Home).Property(lumen.over.3.p11)]</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>220</width>
+				<height>330</height>
+				<texture background="true">$INFO[Window(Home).Property(lumen.over.3.p12)]</texture>
+			</control>
+		</control>
+		<control type="group">
+			<left>1960</left>
+			<top>0</top>
+			<width>220</width>
+			<height>330</height>
+			<visible>String.IsEqual(Window(Home).Property(lumen.page),library) + Control.HasFocus(1514)</visible>
+			<animation type="Visible">
+				<effect type="fade" start="0" end="100" time="1" delay="200" />
+			</animation>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>220</width>
+				<height>330</height>
+				<texture background="true">$INFO[Window(Home).Property(lumen.over.4.p5)]</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>220</width>
+				<height>330</height>
+				<texture background="true">$INFO[Window(Home).Property(lumen.over.4.p6)]</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>220</width>
+				<height>330</height>
+				<texture background="true">$INFO[Window(Home).Property(lumen.over.4.p7)]</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>220</width>
+				<height>330</height>
+				<texture background="true">$INFO[Window(Home).Property(lumen.over.4.p8)]</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>220</width>
+				<height>330</height>
+				<texture background="true">$INFO[Window(Home).Property(lumen.over.4.p9)]</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>220</width>
+				<height>330</height>
+				<texture background="true">$INFO[Window(Home).Property(lumen.over.4.p10)]</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>220</width>
+				<height>330</height>
+				<texture background="true">$INFO[Window(Home).Property(lumen.over.4.p11)]</texture>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<top>0</top>
+				<width>220</width>
+				<height>330</height>
+				<texture background="true">$INFO[Window(Home).Property(lumen.over.4.p12)]</texture>
+			</control>
+		</control>
+	</include>
 	<expression name="L_OverToJobs">[[String.IsEqual(Window(Home).Property(lumen.over.left),1) + [String.IsEqual(Window(Home).Property(lumen.over.1.kind),downloads) | String.IsEqual(Window(Home).Property(lumen.over.1.kind),downloading)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),2) + [String.IsEqual(Window(Home).Property(lumen.over.2.kind),downloads) | String.IsEqual(Window(Home).Property(lumen.over.2.kind),downloading)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),3) + [String.IsEqual(Window(Home).Property(lumen.over.3.kind),downloads) | String.IsEqual(Window(Home).Property(lumen.over.3.kind),downloading)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),4) + [String.IsEqual(Window(Home).Property(lumen.over.4.kind),downloads) | String.IsEqual(Window(Home).Property(lumen.over.4.kind),downloading)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),5) + [String.IsEqual(Window(Home).Property(lumen.over.5.kind),downloads) | String.IsEqual(Window(Home).Property(lumen.over.5.kind),downloading)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),6) + [String.IsEqual(Window(Home).Property(lumen.over.6.kind),downloads) | String.IsEqual(Window(Home).Property(lumen.over.6.kind),downloading)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),7) + [String.IsEqual(Window(Home).Property(lumen.over.7.kind),downloads) | String.IsEqual(Window(Home).Property(lumen.over.7.kind),downloading)]] | [String.IsEqual(Window(Home).Property(lumen.over.left),8) + [String.IsEqual(Window(Home).Property(lumen.over.8.kind),downloads) | String.IsEqual(Window(Home).Property(lumen.over.8.kind),downloading)]]]</expression>
 	<include name="L_OverTrip">
 		<control type="group">

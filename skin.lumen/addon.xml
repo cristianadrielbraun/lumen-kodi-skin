@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.75.1" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.75.2" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 		<import addon="plugin.video.lumen" version="0.57.1"/>
@@ -32,7 +32,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.75.1: In lists of songs, the row you leave turns light again as soon as the selection moves on. Its text used to stay dark for a moment. The names under covers dim right away too, and on the song that plays, the small bars over its cover no longer go out for a moment as you pass.</news>
+		<news>0.75.2: In the Library tab, going between All and Movies now moves like every other change of tab. When both began with the same films, the posters only seemed to flicker. And the first time you open a tile of the Overview, its posters fan out as they do later, instead of all appearing at once at the end. A tab you open for the first time brings its titles in with the same kind of movement.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>

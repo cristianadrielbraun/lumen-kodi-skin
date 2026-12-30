@@ -16243,6 +16243,7 @@
 					</include>
 				</control>
 				<include content="L_OverRing" condition="!Skin.HasSetting(lumen_lite)" />
+				<include content="L_OverReady" condition="!Skin.HasSetting(lumen_lite)" />
 				<defaultcontrol>1501</defaultcontrol>
 			</control>
 		</control>
@@ -16304,6 +16305,15 @@
 				<visible>ListItem.Property(badge)</visible>
 			</control>
 		</control>
+	</include>
+	<include name="L_TitlesArrive">
+		<animation type="Conditional" condition="Integer.IsEqual(Container($PARAM[id]).NumItems,0) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]" reversible="false">
+			<effect type="fade" start="100" end="0" time="0" />
+		</animation>
+		<animation type="Conditional" condition="![Integer.IsEqual(Container($PARAM[id]).NumItems,0) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]]" reversible="false">
+			<effect type="fade" start="0" end="100" time="226" />
+			<effect type="slide" start="0,36" end="0,0" time="340" tween="cubic" easing="out" />
+		</animation>
 	</include>
 	<variable name="L_LibraryManage">
 		<value condition="!String.IsEmpty(Window(Home).Property(lumen.lib.unknown))">$INFO[Window(Home).Property(lumen.lib.unknown)] $LOCALIZE[31228]</value>
