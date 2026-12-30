@@ -743,7 +743,7 @@ ICON_FILES = {
 	**{'lib_%s.png' % k: (k, 64, 60) for k in ('tv', 'arrow_down', 'download', 'folder')},
 	# the player's buttons (62)
 	**{'osd_%s.png' % k: (k, 128, 64) for k in ('play', 'pause', 'stop', 'prev', 'next', 'back10', 'fwd10', 'record', 'subs',
-	                                        'subsdl', 'audio', 'info', 'shuffle', 'repeat', 'repeat1', 'lock', 'lyrics', 'layout')},
+	                                        'subsdl', 'audio', 'info', 'shuffle', 'repeat', 'repeat1', 'lock', 'lyrics', 'layout', 'queue')},
 	'osd_settings.png': ('gear', 128, 64), 'osd_skip.png': ('skip', 128, 80),
 	# the volume bar (36), the keyboard's keys (48), spin arrows (40), ticks (40)
 	'vol_0.png': ('vol0', 72, 62), 'vol_1.png': ('vol1', 72, 62), 'vol_2.png': ('vol2', 72, 62),

@@ -32,7 +32,7 @@ from build_row_styles import LITE, P, anim, box, group, image, use, vis, words  
 
 XML = os.path.join(home.ROOT, 'skin.lumen', 'xml')
 LOOKS = {'side': 31332, 'mid': 31333, 'disc': 31334, 'photo': 31335}  # keep in sync with build_settings.py PLAYERS
-ALL, ROW, SHUFFLE, PREV, PLAY, NEXT, REPEAT, QUEUE, LYRICS, LINES, LOOK, STOP = 3100, 3110, 3111, 3112, 3113, 3114, 3115, 3116, 3117, 3118, 3119, 3120
+ALL, ROW, SHUFFLE, PREV, PLAY, NEXT, REPEAT, QUEUE, LINES, LOOK, STOP = 3100, 3110, 3111, 3112, 3113, 3114, 3115, 3116, 3118, 3119, 3120
 LINE, HOLDS, SLEEPS, BACK, PANEL = 3130, 3150, 3151, 3152, 3160
 LISTS = {'queue': (3140, 3141), 'timed': (3142, 3143), 'plain': (3144, 3145)}  # beside the cover, and in the narrower column
 TIME, SMOOTH = 320, ' tween="cubic" easing="out"'
@@ -53,9 +53,9 @@ OPENED = {MID: 340, DISC: 660}
 FROM = {'pill': (1376, 48, 48), 'side': (40, 90, 480), 'below': (40, 86, 320)}  # where it comes from: the pill on Home (build_music.py), an album's page (build_records.py)
 RECORD = 70, 150, 780
 # the buttons: how large, the one that plays, a pill's width, the gap; and where their line is in each look
-SMALL, LARGE, WIDE, GAP = 68, 84, 150, 8
+SMALL, LARGE, GAP = 68, 84, 8
 AT = 40, 918
-ROW_W = 6 * SMALL + LARGE + 2 * WIDE + 8 * GAP  # in the look with the large cover, where they are centred
+ROW_W = 8 * SMALL + LARGE + 8 * GAP  # in the look with the large cover, where they are centred
 ROWS = {MID: (510 + (900 - ROW_W) // 2, 948), DISC: (960, 640), PHOTO: (40, 978)}
 BESIDE, COLUMN = (680, 1200), (1180, 700)  # left, width
 
@@ -211,12 +211,6 @@ def round_(id, icon, size, does, when=None, on=None, *more):
 	return made if icon else re.sub(r'<radio.*</radioheight>', '', made).replace('radiobutton', 'button')
 
 
-def pill(id, text, does, when):
-	return ('<control type="button" id="%d"><top>%d</top><width>%d</width><height>%d</height>%s<font>L_MenuFocus</font><textcolor>FFFFFFFF</textcolor><focusedcolor>FF141418</focusedcolor><align>center</align><aligny>center</aligny>'
-		'<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus><texturenofocus border="32" colordiffuse="1FFFFFFF">lumen/pill.png</texturenofocus><label>%s</label>%s%s</control>') % (
-		id, (LARGE - 64) // 2, WIDE, 64, vis(when), text, ''.join('<onclick condition="%s">%s</onclick>' % (c, d) for d, c in does), leaves())
-
-
 def shows(what):
 	"""What a button for the queue or the lyrics does: it opens it, or closes it."""
 	return [('SetProperty(lumen.np.beside,%s,home)' % what, '!' + is_('beside', what)), ('ClearProperty(lumen.np.beside,home)', is_('beside', what))]
@@ -245,14 +239,13 @@ def buttons():
 			round_(REPEAT, None, SMALL, [('PlayerControl(Repeat)', None)], song),
 			# not next to the one that plays: nobody stops on the way to the next song
 			round_(STOP, 'lumen/osd_stop.png', SMALL, [('PlayerControl(Stop)', None)]),
-			pill(QUEUE, '$LOCALIZE[31340]', shows('queue'), '%s + !%s' % (song, SIDE)),
-			pill(LYRICS, '$LOCALIZE[31341]', shows('lyrics'), '%s + !%s + %s' % (song, SIDE, some('words'))),
-			round_(LINES, 'lumen/osd_lyrics.png', SMALL, shows('lyrics'), '%s + %s' % (SIDE, some('words')), exp('Lyrics')),
+			round_(QUEUE, 'lumen/osd_queue.png', SMALL, shows('queue'), '%s + !%s' % (song, SIDE), exp('Queue')),
+			round_(LINES, 'lumen/osd_lyrics.png', SMALL, shows('lyrics'), '%s + %s' % (song, some('words')), exp('Lyrics')),
 			round_(LOOK, 'lumen/osd_layout.png', SMALL, [('SetProperty(lumen.np.panel,1,home)', None), *(('SetFocus(%d)' % (PANEL + n), exp(name)) for n, name in enumerate(('Side', 'Mid', 'Disc', 'Photo'), 1))])))))
 	x, y = AT
 	fewer = lambda less: '%d,0' % (less // 2)
 	moves = [goes(REST, 'fade', '100', '0', time=600), *(goes(when, 'slide', '0,0', '%d,%d' % (rx - x, ry - y)) for when, (rx, ry) in ROWS.items()), *(goes('%s + %s' % (look, OPEN), 'slide', '0,0', '-%d,0' % by) for look, by in OPENED.items()),
-		goes('%s + !%s + %s' % (MID, RADIO, none('words')), 'slide', '0,0', fewer(WIDE + GAP)), goes('%s + %s' % (MID, RADIO), 'slide', '0,0', fewer(ROW_W - LARGE - 2 * SMALL - 2 * GAP))]
+		goes('%s + !%s + %s' % (MID, RADIO, none('words')), 'slide', '0,0', fewer(SMALL + GAP)), goes('%s + %s' % (MID, RADIO), 'slide', '0,0', fewer(ROW_W - LARGE - 2 * SMALL - 2 * GAP))]
 	seek = ('<control type="button" id="%d">%s%s<label /><texturefocus /><texturenofocus /><onleft>Seek(-10)</onleft><onright>Seek(10)</onright><onclick>PlayerControl(Play)</onclick><ondown>%d</ondown>%s%s</control>' % (
 		LINE, box(0, 0, 1, 1), vis(song), ROW, ways('onup'), leaves()))
 	# it has three states, a button two: its picture lies over it
