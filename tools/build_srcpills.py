@@ -16,6 +16,7 @@ a wide one before it.
 Row (or focused row) properties, set by sourcelist.py lane(), s for the subtitles, a for the audio:
   p<lane>            the lane's picture, '' = no lane
   <lane>_busy        the file is being read
+  <lane>v<n>         which pill is the wide one, 0 none: the places there are
   <lane><place>y/n   the code in that place, on a solid pill or in an outline
 Window(Home).Property(lumen.src.aclass) = s<subtitle pills>: where the rows' audio pills start, after the widest lane of
 that many.
@@ -68,6 +69,10 @@ for _i in range(1, LOOK_MAX + 1):
 	PLACES['%dw' % _i] = (lefts(_i, _i)[-1], WIDE)
 
 
+def place(i, wide):
+	return '%d%s' % (i, 'w' if i == wide else 'm' if 0 < wide < i else '')
+
+
 def audio_left(subs):
 	"""A row's audio lane: after the subtitle lane of that many pills, as wide as it can be (one wide pill)."""
 	return ROW_LEFT + (ICON + ICON_GAP + lane(subs, 1) + LANE_GAP if subs else 0)
@@ -82,10 +87,10 @@ def row_lane(kind, left, more='', top=ROW_TOP, of='ListItem.Property(%s)', there
 				{PULSE % (there % (of % (kind + '_busy')))}
 				<control type="image"><width>{ICON + ICON_GAP + lane(LOOK_MAX, 1)}</width><height>{H}</height><aspectratio align="left">keep</aspectratio><texture colordiffuse="$PARAM[lane]">$INFO[{of % ('p' + kind)},lumen/pills/,.png]</texture></control>
 '''
-	for name, (x, w) in PLACES.items():
-		solid, outlined = (of % (kind + name + state) for state in 'yn')
-		xml += (f'				<control type="label"><left>{ICON + ICON_GAP + x}</left><width>{w}</width><height>{H}</height><align>center</align><aligny>center</aligny>'
-		        f'<font>L_SrcChip</font><textcolor>$PARAM[chiptext]</textcolor><label>$INFO[{solid}]$INFO[{outlined},[COLOR $PARAM[ring]],[/COLOR]]</label></control>\n')
+	code = lambda name: (f'				<control type="label"><left>{ICON + ICON_GAP + PLACES[name][0]}</left><width>{PLACES[name][1]}</width><height>{H}</height><align>center</align><aligny>center</aligny>'
+		f'<font>L_SrcChip</font><textcolor>$PARAM[chiptext]</textcolor><label>$INFO[{of % (kind + name + "y")}]$INFO[{of % (kind + name + "n")},[COLOR $PARAM[ring]],[/COLOR]]</label></control>\n')
+	for wide in range(LOOK_MAX + 1):  # only the places of the lane's kind are there: Kodi goes through each text of each card for every picture, empty ones too
+		xml += f'				<control type="group"><visible>{there % (of % (kind + "v%d" % wide))}</visible>\n' + ''.join(code(place(i, wide)) for i in range(1, LOOK_MAX + 1)) + '				</control>\n'
 	return xml + '			</control>\n'
 
 

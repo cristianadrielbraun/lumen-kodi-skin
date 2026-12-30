@@ -41,6 +41,2074 @@
 		<control type="group">
 			<include condition="!Skin.HasSetting(lumen_lite)">L_SrcGoes</include>
 			<control type="group">
+				<visible>!String.IsEqual(Window.Property(src.stage),picks)</visible>
+				<animation effect="fade" start="0" end="100" time="240" condition="!Skin.HasSetting(lumen_lite)">Visible</animation>
+				<animation effect="slide" start="0,16" end="0,0" time="240" condition="!Skin.HasSetting(lumen_lite)">Visible</animation>
+				<animation effect="fade" start="100" end="0" time="90" condition="!Skin.HasSetting(lumen_lite)">Hidden</animation>
+				<control type="group" id="7731100">
+					<visible>!String.IsEmpty(Window(Home).Property(lumen.src.sh1.q))</visible>
+					<animation effect="fade" start="100" end="100" delay="600" time="1" reversible="false">WindowOpen</animation>
+					<animation effect="fade" start="100" end="100" delay="600" time="1" reversible="false">Visible</animation>
+				</control>
+				<control type="group" id="7731101">
+					<visible>Control.HasFocus(3110)</visible>
+					<animation effect="fade" start="100" end="100" delay="300" time="1" reversible="false">WindowOpen</animation>
+					<animation effect="fade" start="100" end="100" delay="300" time="1" reversible="false">Visible</animation>
+				</control>
+				<control type="group" id="7731102">
+					<visible>!Control.HasFocus(3110)</visible>
+					<animation effect="fade" start="100" end="100" delay="300" time="1" reversible="false">WindowOpen</animation>
+					<animation effect="fade" start="100" end="100" delay="300" time="1" reversible="false">Visible</animation>
+				</control>
+				<control type="group" id="7731201">
+					<visible>Control.HasFocus(3120)</visible>
+					<animation effect="fade" start="100" end="100" delay="300" time="1" reversible="false">WindowOpen</animation>
+					<animation effect="fade" start="100" end="100" delay="300" time="1" reversible="false">Visible</animation>
+				</control>
+				<control type="group" id="7731202">
+					<visible>!Control.HasFocus(3120)</visible>
+					<animation effect="fade" start="100" end="100" delay="300" time="1" reversible="false">WindowOpen</animation>
+					<animation effect="fade" start="100" end="100" delay="300" time="1" reversible="false">Visible</animation>
+				</control>
+				<control type="group" id="7731301">
+					<visible>Control.HasFocus(3130)</visible>
+					<animation effect="fade" start="100" end="100" delay="300" time="1" reversible="false">WindowOpen</animation>
+					<animation effect="fade" start="100" end="100" delay="300" time="1" reversible="false">Visible</animation>
+				</control>
+				<control type="group" id="7731302">
+					<visible>!Control.HasFocus(3130)</visible>
+					<animation effect="fade" start="100" end="100" delay="300" time="1" reversible="false">WindowOpen</animation>
+					<animation effect="fade" start="100" end="100" delay="300" time="1" reversible="false">Visible</animation>
+				</control>
+				<control type="group" id="7731401">
+					<visible>Control.HasFocus(3140)</visible>
+					<animation effect="fade" start="100" end="100" delay="300" time="1" reversible="false">WindowOpen</animation>
+					<animation effect="fade" start="100" end="100" delay="300" time="1" reversible="false">Visible</animation>
+				</control>
+				<control type="group" id="7731402">
+					<visible>!Control.HasFocus(3140)</visible>
+					<animation effect="fade" start="100" end="100" delay="300" time="1" reversible="false">WindowOpen</animation>
+					<animation effect="fade" start="100" end="100" delay="300" time="1" reversible="false">Visible</animation>
+				</control>
+				<control type="group">
+					<include content="L_SrcComes" condition="!Skin.HasSetting(lumen_lite)">
+						<param name="late" value="80" />
+						<param name="whole" value="420" />
+					</include>
+					<control type="group">
+						<left>0</left>
+						<top>200</top>
+						<animation type="Conditional" reversible="false" condition="!Skin.HasSetting(lumen_lite) + [Control.HasFocus(3120) | Control.HasFocus(3130) | Control.HasFocus(3140)]">
+							<effect type="slide" start="0,0" end="0,-9" time="1" delay="0" />
+							<effect type="slide" start="0,0" end="0,-8" time="1" delay="4" />
+							<effect type="slide" start="0,0" end="0,-9" time="1" delay="8" />
+							<effect type="slide" start="0,0" end="0,-8" time="1" delay="12" />
+							<effect type="slide" start="0,0" end="0,-8" time="1" delay="16" />
+							<effect type="slide" start="0,0" end="0,-7" time="1" delay="20" />
+							<effect type="slide" start="0,0" end="0,-7" time="1" delay="24" />
+							<effect type="slide" start="0,0" end="0,-8" time="1" delay="28" />
+							<effect type="slide" start="0,0" end="0,-6" time="1" delay="32" />
+							<effect type="slide" start="0,0" end="0,-7" time="1" delay="36" />
+							<effect type="slide" start="0,0" end="0,-6" time="1" delay="40" />
+							<effect type="slide" start="0,0" end="0,-6" time="1" delay="44" />
+							<effect type="slide" start="0,0" end="0,-6" time="1" delay="48" />
+							<effect type="slide" start="0,0" end="0,-6" time="1" delay="52" />
+							<effect type="slide" start="0,0" end="0,-5" time="1" delay="56" />
+							<effect type="slide" start="0,0" end="0,-5" time="1" delay="60" />
+							<effect type="slide" start="0,0" end="0,-5" time="1" delay="64" />
+							<effect type="slide" start="0,0" end="0,-5" time="1" delay="68" />
+							<effect type="slide" start="0,0" end="0,-5" time="1" delay="72" />
+							<effect type="slide" start="0,0" end="0,-4" time="1" delay="76" />
+							<effect type="slide" start="0,0" end="0,-5" time="1" delay="80" />
+							<effect type="slide" start="0,0" end="0,-4" time="1" delay="84" />
+							<effect type="slide" start="0,0" end="0,-3" time="1" delay="88" />
+							<effect type="slide" start="0,0" end="0,-4" time="1" delay="92" />
+							<effect type="slide" start="0,0" end="0,-4" time="1" delay="96" />
+							<effect type="slide" start="0,0" end="0,-3" time="1" delay="100" />
+							<effect type="slide" start="0,0" end="0,-3" time="1" delay="104" />
+							<effect type="slide" start="0,0" end="0,-3" time="1" delay="108" />
+							<effect type="slide" start="0,0" end="0,-3" time="1" delay="112" />
+							<effect type="slide" start="0,0" end="0,-3" time="1" delay="116" />
+							<effect type="slide" start="0,0" end="0,-2" time="1" delay="120" />
+							<effect type="slide" start="0,0" end="0,-2" time="1" delay="124" />
+							<effect type="slide" start="0,0" end="0,-3" time="1" delay="128" />
+							<effect type="slide" start="0,0" end="0,-2" time="1" delay="132" />
+							<effect type="slide" start="0,0" end="0,-2" time="1" delay="136" />
+							<effect type="slide" start="0,0" end="0,-2" time="1" delay="140" />
+							<effect type="slide" start="0,0" end="0,-1" time="1" delay="144" />
+							<effect type="slide" start="0,0" end="0,-2" time="1" delay="148" />
+							<effect type="slide" start="0,0" end="0,-2" time="1" delay="152" />
+							<effect type="slide" start="0,0" end="0,-1" time="1" delay="156" />
+							<effect type="slide" start="0,0" end="0,-1" time="1" delay="160" />
+							<effect type="slide" start="0,0" end="0,-1" time="1" delay="164" />
+							<effect type="slide" start="0,0" end="0,-1" time="1" delay="168" />
+							<effect type="slide" start="0,0" end="0,-1" time="1" delay="172" />
+							<effect type="slide" start="0,0" end="0,-1" time="1" delay="176" />
+							<effect type="slide" start="0,0" end="0,-1" time="1" delay="180" />
+							<effect type="slide" start="0,0" end="0,-1" time="1" delay="184" />
+							<effect type="slide" start="0,0" end="0,-1" time="1" delay="188" />
+							<effect type="slide" start="0,0" end="0,-1" time="1" delay="196" />
+							<effect type="slide" start="0,0" end="0,-1" time="1" delay="208" />
+							<effect type="slide" start="0,0" end="0,-1" time="1" delay="224" />
+						</animation>
+						<animation type="Conditional" reversible="false" condition="!Skin.HasSetting(lumen_lite) + ![Control.HasFocus(3120) | Control.HasFocus(3130) | Control.HasFocus(3140)]">
+							<effect type="slide" start="0,-9" end="0,0" time="1" delay="0" />
+							<effect type="slide" start="0,-8" end="0,0" time="1" delay="4" />
+							<effect type="slide" start="0,-9" end="0,0" time="1" delay="8" />
+							<effect type="slide" start="0,-8" end="0,0" time="1" delay="12" />
+							<effect type="slide" start="0,-8" end="0,0" time="1" delay="16" />
+							<effect type="slide" start="0,-7" end="0,0" time="1" delay="20" />
+							<effect type="slide" start="0,-7" end="0,0" time="1" delay="24" />
+							<effect type="slide" start="0,-8" end="0,0" time="1" delay="28" />
+							<effect type="slide" start="0,-6" end="0,0" time="1" delay="32" />
+							<effect type="slide" start="0,-7" end="0,0" time="1" delay="36" />
+							<effect type="slide" start="0,-6" end="0,0" time="1" delay="40" />
+							<effect type="slide" start="0,-6" end="0,0" time="1" delay="44" />
+							<effect type="slide" start="0,-6" end="0,0" time="1" delay="48" />
+							<effect type="slide" start="0,-6" end="0,0" time="1" delay="52" />
+							<effect type="slide" start="0,-5" end="0,0" time="1" delay="56" />
+							<effect type="slide" start="0,-5" end="0,0" time="1" delay="60" />
+							<effect type="slide" start="0,-5" end="0,0" time="1" delay="64" />
+							<effect type="slide" start="0,-5" end="0,0" time="1" delay="68" />
+							<effect type="slide" start="0,-5" end="0,0" time="1" delay="72" />
+							<effect type="slide" start="0,-4" end="0,0" time="1" delay="76" />
+							<effect type="slide" start="0,-5" end="0,0" time="1" delay="80" />
+							<effect type="slide" start="0,-4" end="0,0" time="1" delay="84" />
+							<effect type="slide" start="0,-3" end="0,0" time="1" delay="88" />
+							<effect type="slide" start="0,-4" end="0,0" time="1" delay="92" />
+							<effect type="slide" start="0,-4" end="0,0" time="1" delay="96" />
+							<effect type="slide" start="0,-3" end="0,0" time="1" delay="100" />
+							<effect type="slide" start="0,-3" end="0,0" time="1" delay="104" />
+							<effect type="slide" start="0,-3" end="0,0" time="1" delay="108" />
+							<effect type="slide" start="0,-3" end="0,0" time="1" delay="112" />
+							<effect type="slide" start="0,-3" end="0,0" time="1" delay="116" />
+							<effect type="slide" start="0,-2" end="0,0" time="1" delay="120" />
+							<effect type="slide" start="0,-2" end="0,0" time="1" delay="124" />
+							<effect type="slide" start="0,-3" end="0,0" time="1" delay="128" />
+							<effect type="slide" start="0,-2" end="0,0" time="1" delay="132" />
+							<effect type="slide" start="0,-2" end="0,0" time="1" delay="136" />
+							<effect type="slide" start="0,-2" end="0,0" time="1" delay="140" />
+							<effect type="slide" start="0,-1" end="0,0" time="1" delay="144" />
+							<effect type="slide" start="0,-2" end="0,0" time="1" delay="148" />
+							<effect type="slide" start="0,-2" end="0,0" time="1" delay="152" />
+							<effect type="slide" start="0,-1" end="0,0" time="1" delay="156" />
+							<effect type="slide" start="0,-1" end="0,0" time="1" delay="160" />
+							<effect type="slide" start="0,-1" end="0,0" time="1" delay="164" />
+							<effect type="slide" start="0,-1" end="0,0" time="1" delay="168" />
+							<effect type="slide" start="0,-1" end="0,0" time="1" delay="172" />
+							<effect type="slide" start="0,-1" end="0,0" time="1" delay="176" />
+							<effect type="slide" start="0,-1" end="0,0" time="1" delay="180" />
+							<effect type="slide" start="0,-1" end="0,0" time="1" delay="184" />
+							<effect type="slide" start="0,-1" end="0,0" time="1" delay="188" />
+							<effect type="slide" start="0,-1" end="0,0" time="1" delay="196" />
+							<effect type="slide" start="0,-1" end="0,0" time="1" delay="208" />
+							<effect type="slide" start="0,-1" end="0,0" time="1" delay="224" />
+						</animation>
+						<include content="L_SnapStep" condition="Skin.HasSetting(lumen_lite)">
+							<param name="at" value="Control.HasFocus(3120) | Control.HasFocus(3130) | Control.HasFocus(3140)" />
+							<param name="by" value="0,-195" />
+						</include>
+						<animation type="Conditional" reversible="false" condition="!Skin.HasSetting(lumen_lite) + [Control.HasFocus(3130) | Control.HasFocus(3140)]">
+							<effect type="slide" start="0,0" end="0,-14" time="1" delay="0" />
+							<effect type="slide" start="0,0" end="0,-13" time="1" delay="4" />
+							<effect type="slide" start="0,0" end="0,-13" time="1" delay="8" />
+							<effect type="slide" start="0,0" end="0,-12" time="1" delay="12" />
+							<effect type="slide" start="0,0" end="0,-12" time="1" delay="16" />
+							<effect type="slide" start="0,0" end="0,-12" time="1" delay="20" />
+							<effect type="slide" start="0,0" end="0,-11" time="1" delay="24" />
+							<effect type="slide" start="0,0" end="0,-11" time="1" delay="28" />
+							<effect type="slide" start="0,0" end="0,-10" time="1" delay="32" />
+							<effect type="slide" start="0,0" end="0,-10" time="1" delay="36" />
+							<effect type="slide" start="0,0" end="0,-10" time="1" delay="40" />
+							<effect type="slide" start="0,0" end="0,-9" time="1" delay="44" />
+							<effect type="slide" start="0,0" end="0,-9" time="1" delay="48" />
+							<effect type="slide" start="0,0" end="0,-9" time="1" delay="52" />
+							<effect type="slide" start="0,0" end="0,-8" time="1" delay="56" />
+							<effect type="slide" start="0,0" end="0,-8" time="1" delay="60" />
+							<effect type="slide" start="0,0" end="0,-8" time="1" delay="64" />
+							<effect type="slide" start="0,0" end="0,-8" time="1" delay="68" />
+							<effect type="slide" start="0,0" end="0,-7" time="1" delay="72" />
+							<effect type="slide" start="0,0" end="0,-6" time="1" delay="76" />
+							<effect type="slide" start="0,0" end="0,-7" time="1" delay="80" />
+							<effect type="slide" start="0,0" end="0,-6" time="1" delay="84" />
+							<effect type="slide" start="0,0" end="0,-6" time="1" delay="88" />
+							<effect type="slide" start="0,0" end="0,-6" time="1" delay="92" />
+							<effect type="slide" start="0,0" end="0,-5" time="1" delay="96" />
+							<effect type="slide" start="0,0" end="0,-5" time="1" delay="100" />
+							<effect type="slide" start="0,0" end="0,-5" time="1" delay="104" />
+							<effect type="slide" start="0,0" end="0,-5" time="1" delay="108" />
+							<effect type="slide" start="0,0" end="0,-4" time="1" delay="112" />
+							<effect type="slide" start="0,0" end="0,-4" time="1" delay="116" />
+							<effect type="slide" start="0,0" end="0,-4" time="1" delay="120" />
+							<effect type="slide" start="0,0" end="0,-4" time="1" delay="124" />
+							<effect type="slide" start="0,0" end="0,-3" time="1" delay="128" />
+							<effect type="slide" start="0,0" end="0,-3" time="1" delay="132" />
+							<effect type="slide" start="0,0" end="0,-4" time="1" delay="136" />
+							<effect type="slide" start="0,0" end="0,-2" time="1" delay="140" />
+							<effect type="slide" start="0,0" end="0,-3" time="1" delay="144" />
+							<effect type="slide" start="0,0" end="0,-2" time="1" delay="148" />
+							<effect type="slide" start="0,0" end="0,-3" time="1" delay="152" />
+							<effect type="slide" start="0,0" end="0,-2" time="1" delay="156" />
+							<effect type="slide" start="0,0" end="0,-2" time="1" delay="160" />
+							<effect type="slide" start="0,0" end="0,-2" time="1" delay="164" />
+							<effect type="slide" start="0,0" end="0,-1" time="1" delay="168" />
+							<effect type="slide" start="0,0" end="0,-2" time="1" delay="172" />
+							<effect type="slide" start="0,0" end="0,-1" time="1" delay="176" />
+							<effect type="slide" start="0,0" end="0,-2" time="1" delay="180" />
+							<effect type="slide" start="0,0" end="0,-1" time="1" delay="184" />
+							<effect type="slide" start="0,0" end="0,-1" time="1" delay="188" />
+							<effect type="slide" start="0,0" end="0,-1" time="1" delay="192" />
+							<effect type="slide" start="0,0" end="0,-1" time="1" delay="200" />
+							<effect type="slide" start="0,0" end="0,-1" time="1" delay="204" />
+							<effect type="slide" start="0,0" end="0,-1" time="1" delay="212" />
+							<effect type="slide" start="0,0" end="0,-1" time="1" delay="228" />
+						</animation>
+						<animation type="Conditional" reversible="false" condition="!Skin.HasSetting(lumen_lite) + ![Control.HasFocus(3130) | Control.HasFocus(3140)]">
+							<effect type="slide" start="0,-14" end="0,0" time="1" delay="0" />
+							<effect type="slide" start="0,-13" end="0,0" time="1" delay="4" />
+							<effect type="slide" start="0,-13" end="0,0" time="1" delay="8" />
+							<effect type="slide" start="0,-12" end="0,0" time="1" delay="12" />
+							<effect type="slide" start="0,-12" end="0,0" time="1" delay="16" />
+							<effect type="slide" start="0,-12" end="0,0" time="1" delay="20" />
+							<effect type="slide" start="0,-11" end="0,0" time="1" delay="24" />
+							<effect type="slide" start="0,-11" end="0,0" time="1" delay="28" />
+							<effect type="slide" start="0,-10" end="0,0" time="1" delay="32" />
+							<effect type="slide" start="0,-10" end="0,0" time="1" delay="36" />
+							<effect type="slide" start="0,-10" end="0,0" time="1" delay="40" />
+							<effect type="slide" start="0,-9" end="0,0" time="1" delay="44" />
+							<effect type="slide" start="0,-9" end="0,0" time="1" delay="48" />
+							<effect type="slide" start="0,-9" end="0,0" time="1" delay="52" />
+							<effect type="slide" start="0,-8" end="0,0" time="1" delay="56" />
+							<effect type="slide" start="0,-8" end="0,0" time="1" delay="60" />
+							<effect type="slide" start="0,-8" end="0,0" time="1" delay="64" />
+							<effect type="slide" start="0,-8" end="0,0" time="1" delay="68" />
+							<effect type="slide" start="0,-7" end="0,0" time="1" delay="72" />
+							<effect type="slide" start="0,-6" end="0,0" time="1" delay="76" />
+							<effect type="slide" start="0,-7" end="0,0" time="1" delay="80" />
+							<effect type="slide" start="0,-6" end="0,0" time="1" delay="84" />
+							<effect type="slide" start="0,-6" end="0,0" time="1" delay="88" />
+							<effect type="slide" start="0,-6" end="0,0" time="1" delay="92" />
+							<effect type="slide" start="0,-5" end="0,0" time="1" delay="96" />
+							<effect type="slide" start="0,-5" end="0,0" time="1" delay="100" />
+							<effect type="slide" start="0,-5" end="0,0" time="1" delay="104" />
+							<effect type="slide" start="0,-5" end="0,0" time="1" delay="108" />
+							<effect type="slide" start="0,-4" end="0,0" time="1" delay="112" />
+							<effect type="slide" start="0,-4" end="0,0" time="1" delay="116" />
+							<effect type="slide" start="0,-4" end="0,0" time="1" delay="120" />
+							<effect type="slide" start="0,-4" end="0,0" time="1" delay="124" />
+							<effect type="slide" start="0,-3" end="0,0" time="1" delay="128" />
+							<effect type="slide" start="0,-3" end="0,0" time="1" delay="132" />
+							<effect type="slide" start="0,-4" end="0,0" time="1" delay="136" />
+							<effect type="slide" start="0,-2" end="0,0" time="1" delay="140" />
+							<effect type="slide" start="0,-3" end="0,0" time="1" delay="144" />
+							<effect type="slide" start="0,-2" end="0,0" time="1" delay="148" />
+							<effect type="slide" start="0,-3" end="0,0" time="1" delay="152" />
+							<effect type="slide" start="0,-2" end="0,0" time="1" delay="156" />
+							<effect type="slide" start="0,-2" end="0,0" time="1" delay="160" />
+							<effect type="slide" start="0,-2" end="0,0" time="1" delay="164" />
+							<effect type="slide" start="0,-1" end="0,0" time="1" delay="168" />
+							<effect type="slide" start="0,-2" end="0,0" time="1" delay="172" />
+							<effect type="slide" start="0,-1" end="0,0" time="1" delay="176" />
+							<effect type="slide" start="0,-2" end="0,0" time="1" delay="180" />
+							<effect type="slide" start="0,-1" end="0,0" time="1" delay="184" />
+							<effect type="slide" start="0,-1" end="0,0" time="1" delay="188" />
+							<effect type="slide" start="0,-1" end="0,0" time="1" delay="192" />
+							<effect type="slide" start="0,-1" end="0,0" time="1" delay="200" />
+							<effect type="slide" start="0,-1" end="0,0" time="1" delay="204" />
+							<effect type="slide" start="0,-1" end="0,0" time="1" delay="212" />
+							<effect type="slide" start="0,-1" end="0,0" time="1" delay="228" />
+						</animation>
+						<include content="L_SnapStep" condition="Skin.HasSetting(lumen_lite)">
+							<param name="at" value="Control.HasFocus(3130) | Control.HasFocus(3140)" />
+							<param name="by" value="0,-300" />
+						</include>
+						<animation type="Conditional" reversible="false" condition="!Skin.HasSetting(lumen_lite) + [Control.HasFocus(3140)]">
+							<effect type="slide" start="0,0" end="0,-14" time="1" delay="0" />
+							<effect type="slide" start="0,0" end="0,-13" time="1" delay="4" />
+							<effect type="slide" start="0,0" end="0,-13" time="1" delay="8" />
+							<effect type="slide" start="0,0" end="0,-12" time="1" delay="12" />
+							<effect type="slide" start="0,0" end="0,-12" time="1" delay="16" />
+							<effect type="slide" start="0,0" end="0,-12" time="1" delay="20" />
+							<effect type="slide" start="0,0" end="0,-11" time="1" delay="24" />
+							<effect type="slide" start="0,0" end="0,-11" time="1" delay="28" />
+							<effect type="slide" start="0,0" end="0,-10" time="1" delay="32" />
+							<effect type="slide" start="0,0" end="0,-10" time="1" delay="36" />
+							<effect type="slide" start="0,0" end="0,-10" time="1" delay="40" />
+							<effect type="slide" start="0,0" end="0,-9" time="1" delay="44" />
+							<effect type="slide" start="0,0" end="0,-9" time="1" delay="48" />
+							<effect type="slide" start="0,0" end="0,-9" time="1" delay="52" />
+							<effect type="slide" start="0,0" end="0,-8" time="1" delay="56" />
+							<effect type="slide" start="0,0" end="0,-8" time="1" delay="60" />
+							<effect type="slide" start="0,0" end="0,-8" time="1" delay="64" />
+							<effect type="slide" start="0,0" end="0,-8" time="1" delay="68" />
+							<effect type="slide" start="0,0" end="0,-7" time="1" delay="72" />
+							<effect type="slide" start="0,0" end="0,-6" time="1" delay="76" />
+							<effect type="slide" start="0,0" end="0,-7" time="1" delay="80" />
+							<effect type="slide" start="0,0" end="0,-6" time="1" delay="84" />
+							<effect type="slide" start="0,0" end="0,-6" time="1" delay="88" />
+							<effect type="slide" start="0,0" end="0,-6" time="1" delay="92" />
+							<effect type="slide" start="0,0" end="0,-5" time="1" delay="96" />
+							<effect type="slide" start="0,0" end="0,-5" time="1" delay="100" />
+							<effect type="slide" start="0,0" end="0,-5" time="1" delay="104" />
+							<effect type="slide" start="0,0" end="0,-5" time="1" delay="108" />
+							<effect type="slide" start="0,0" end="0,-4" time="1" delay="112" />
+							<effect type="slide" start="0,0" end="0,-4" time="1" delay="116" />
+							<effect type="slide" start="0,0" end="0,-4" time="1" delay="120" />
+							<effect type="slide" start="0,0" end="0,-4" time="1" delay="124" />
+							<effect type="slide" start="0,0" end="0,-3" time="1" delay="128" />
+							<effect type="slide" start="0,0" end="0,-3" time="1" delay="132" />
+							<effect type="slide" start="0,0" end="0,-4" time="1" delay="136" />
+							<effect type="slide" start="0,0" end="0,-2" time="1" delay="140" />
+							<effect type="slide" start="0,0" end="0,-3" time="1" delay="144" />
+							<effect type="slide" start="0,0" end="0,-2" time="1" delay="148" />
+							<effect type="slide" start="0,0" end="0,-3" time="1" delay="152" />
+							<effect type="slide" start="0,0" end="0,-2" time="1" delay="156" />
+							<effect type="slide" start="0,0" end="0,-2" time="1" delay="160" />
+							<effect type="slide" start="0,0" end="0,-2" time="1" delay="164" />
+							<effect type="slide" start="0,0" end="0,-1" time="1" delay="168" />
+							<effect type="slide" start="0,0" end="0,-2" time="1" delay="172" />
+							<effect type="slide" start="0,0" end="0,-1" time="1" delay="176" />
+							<effect type="slide" start="0,0" end="0,-2" time="1" delay="180" />
+							<effect type="slide" start="0,0" end="0,-1" time="1" delay="184" />
+							<effect type="slide" start="0,0" end="0,-1" time="1" delay="188" />
+							<effect type="slide" start="0,0" end="0,-1" time="1" delay="192" />
+							<effect type="slide" start="0,0" end="0,-1" time="1" delay="200" />
+							<effect type="slide" start="0,0" end="0,-1" time="1" delay="204" />
+							<effect type="slide" start="0,0" end="0,-1" time="1" delay="212" />
+							<effect type="slide" start="0,0" end="0,-1" time="1" delay="228" />
+						</animation>
+						<animation type="Conditional" reversible="false" condition="!Skin.HasSetting(lumen_lite) + ![Control.HasFocus(3140)]">
+							<effect type="slide" start="0,-14" end="0,0" time="1" delay="0" />
+							<effect type="slide" start="0,-13" end="0,0" time="1" delay="4" />
+							<effect type="slide" start="0,-13" end="0,0" time="1" delay="8" />
+							<effect type="slide" start="0,-12" end="0,0" time="1" delay="12" />
+							<effect type="slide" start="0,-12" end="0,0" time="1" delay="16" />
+							<effect type="slide" start="0,-12" end="0,0" time="1" delay="20" />
+							<effect type="slide" start="0,-11" end="0,0" time="1" delay="24" />
+							<effect type="slide" start="0,-11" end="0,0" time="1" delay="28" />
+							<effect type="slide" start="0,-10" end="0,0" time="1" delay="32" />
+							<effect type="slide" start="0,-10" end="0,0" time="1" delay="36" />
+							<effect type="slide" start="0,-10" end="0,0" time="1" delay="40" />
+							<effect type="slide" start="0,-9" end="0,0" time="1" delay="44" />
+							<effect type="slide" start="0,-9" end="0,0" time="1" delay="48" />
+							<effect type="slide" start="0,-9" end="0,0" time="1" delay="52" />
+							<effect type="slide" start="0,-8" end="0,0" time="1" delay="56" />
+							<effect type="slide" start="0,-8" end="0,0" time="1" delay="60" />
+							<effect type="slide" start="0,-8" end="0,0" time="1" delay="64" />
+							<effect type="slide" start="0,-8" end="0,0" time="1" delay="68" />
+							<effect type="slide" start="0,-7" end="0,0" time="1" delay="72" />
+							<effect type="slide" start="0,-6" end="0,0" time="1" delay="76" />
+							<effect type="slide" start="0,-7" end="0,0" time="1" delay="80" />
+							<effect type="slide" start="0,-6" end="0,0" time="1" delay="84" />
+							<effect type="slide" start="0,-6" end="0,0" time="1" delay="88" />
+							<effect type="slide" start="0,-6" end="0,0" time="1" delay="92" />
+							<effect type="slide" start="0,-5" end="0,0" time="1" delay="96" />
+							<effect type="slide" start="0,-5" end="0,0" time="1" delay="100" />
+							<effect type="slide" start="0,-5" end="0,0" time="1" delay="104" />
+							<effect type="slide" start="0,-5" end="0,0" time="1" delay="108" />
+							<effect type="slide" start="0,-4" end="0,0" time="1" delay="112" />
+							<effect type="slide" start="0,-4" end="0,0" time="1" delay="116" />
+							<effect type="slide" start="0,-4" end="0,0" time="1" delay="120" />
+							<effect type="slide" start="0,-4" end="0,0" time="1" delay="124" />
+							<effect type="slide" start="0,-3" end="0,0" time="1" delay="128" />
+							<effect type="slide" start="0,-3" end="0,0" time="1" delay="132" />
+							<effect type="slide" start="0,-4" end="0,0" time="1" delay="136" />
+							<effect type="slide" start="0,-2" end="0,0" time="1" delay="140" />
+							<effect type="slide" start="0,-3" end="0,0" time="1" delay="144" />
+							<effect type="slide" start="0,-2" end="0,0" time="1" delay="148" />
+							<effect type="slide" start="0,-3" end="0,0" time="1" delay="152" />
+							<effect type="slide" start="0,-2" end="0,0" time="1" delay="156" />
+							<effect type="slide" start="0,-2" end="0,0" time="1" delay="160" />
+							<effect type="slide" start="0,-2" end="0,0" time="1" delay="164" />
+							<effect type="slide" start="0,-1" end="0,0" time="1" delay="168" />
+							<effect type="slide" start="0,-2" end="0,0" time="1" delay="172" />
+							<effect type="slide" start="0,-1" end="0,0" time="1" delay="176" />
+							<effect type="slide" start="0,-2" end="0,0" time="1" delay="180" />
+							<effect type="slide" start="0,-1" end="0,0" time="1" delay="184" />
+							<effect type="slide" start="0,-1" end="0,0" time="1" delay="188" />
+							<effect type="slide" start="0,-1" end="0,0" time="1" delay="192" />
+							<effect type="slide" start="0,-1" end="0,0" time="1" delay="200" />
+							<effect type="slide" start="0,-1" end="0,0" time="1" delay="204" />
+							<effect type="slide" start="0,-1" end="0,0" time="1" delay="212" />
+							<effect type="slide" start="0,-1" end="0,0" time="1" delay="228" />
+						</animation>
+						<include content="L_SnapStep" condition="Skin.HasSetting(lumen_lite)">
+							<param name="at" value="Control.HasFocus(3140)" />
+							<param name="by" value="0,-300" />
+						</include>
+						<control type="group">
+							<visible allowhiddenfocus="true">!String.IsEmpty(Window(Home).Property(lumen.src.sh1.q)) + ![Control.HasFocus(3130) | Control.HasFocus(3140)]</visible>
+							<animation effect="fade" start="100" end="100" time="90" condition="!Skin.HasSetting(lumen_lite)">Hidden</animation>
+							<control type="group">
+								<left>0</left>
+								<top>15</top>
+								<animation type="Conditional" reversible="false" condition="!Skin.HasSetting(lumen_lite) + [Control.HasFocus(3120) | Control.HasFocus(3130) | Control.HasFocus(3140)]">
+									<effect type="fade" start="100" end="75.79" time="1" delay="16" />
+									<effect type="fade" start="100" end="75.79" time="1" delay="56" />
+									<effect type="fade" start="100" end="75.79" time="1" delay="96" />
+									<effect type="fade" start="100" end="75.79" time="1" delay="136" />
+									<effect type="fade" start="100" end="75.79" time="1" delay="176" />
+								</animation>
+								<animation type="Conditional" reversible="false" condition="!Skin.HasSetting(lumen_lite) + ![Control.HasFocus(3120) | Control.HasFocus(3130) | Control.HasFocus(3140)]">
+									<effect type="fade" start="75.79" end="100" time="1" delay="16" />
+									<effect type="fade" start="75.79" end="100" time="1" delay="56" />
+									<effect type="fade" start="75.79" end="100" time="1" delay="96" />
+									<effect type="fade" start="75.79" end="100" time="1" delay="136" />
+									<effect type="fade" start="75.79" end="100" time="1" delay="176" />
+								</animation>
+								<animation type="Conditional" reversible="false" condition="Skin.HasSetting(lumen_lite) + [Control.HasFocus(3120) | Control.HasFocus(3130) | Control.HasFocus(3140)]">
+									<effect type="fade" start="25" end="25" time="0" />
+								</animation>
+								<control type="label">
+									<left>110</left>
+									<top>24</top>
+									<width>210</width>
+									<height>70</height>
+									<align>left</align>
+									<aligny>center</aligny>
+									<font>L_OSDTitle</font>
+									<textcolor>FFFFFFFF</textcolor>
+									<label>$INFO[Window(Home).Property(lumen.src.sh1.q)]</label>
+									<scroll>false</scroll>
+								</control>
+								<control type="label">
+									<left>112</left>
+									<top>92</top>
+									<width>210</width>
+									<height>34</height>
+									<align>left</align>
+									<aligny>center</aligny>
+									<font>L_Card</font>
+									<textcolor>8CFFFFFF</textcolor>
+									<label>$INFO[Window(Home).Property(lumen.src.sh1.n)]</label>
+									<scroll>false</scroll>
+								</control>
+								<control type="fixedlist" id="3110">
+									<focusposition>1</focusposition>
+									<movement>1</movement>
+									<animation effect="fade" start="100" end="100" time="0" reversible="false">Focus</animation>
+									<animation effect="fade" start="100" end="100" time="0" reversible="false">Unfocus</animation>
+									<animation effect="slide" start="-322,0" end="-322,0" time="0" reversible="false" condition="Integer.IsLess(Container(3110).NumItems,3)">Conditional</animation>
+									<left>310</left>
+									<top>0</top>
+									<width>1610</width>
+									<height>290</height>
+									<orientation>horizontal</orientation>
+									<scrolltime tween="cubic" easing="out">260</scrolltime>
+									<onup condition="Control.IsVisible(3006)">3006</onup>
+									<onup>noop</onup>
+									<ondown condition="!String.IsEmpty(Window(Home).Property(lumen.src.sh2.q))">3120</ondown>
+									<ondown condition="!!String.IsEmpty(Window(Home).Property(lumen.src.sh2.q))">noop</ondown>
+									<onleft>noop</onleft>
+									<onright>noop</onright>
+									<itemlayout width="322" height="290">
+										<control type="group">
+											<include content="L_ShelfShift">
+												<param name="id" value="3110" />
+											</include>
+											<include content="L_ShelfShifts" condition="!Skin.HasSetting(lumen_lite)">
+												<param name="id" value="3110" />
+											</include>
+											<control type="image">
+												<left>20</left>
+												<top>14</top>
+												<width>300</width>
+												<height>256</height>
+												<texture border="26" colordiffuse="FF1B1E25">lumen/card26.png</texture>
+											</control>
+											<control type="group">
+												<animation effect="fade" start="50" end="50" time="0" condition="ListItem.Property(off)">Conditional</animation>
+												<control type="label">
+													<left>46</left>
+													<top>34</top>
+													<width>250</width>
+													<height>40</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_MenuFocus</font>
+													<textcolor>FFFFFFFF</textcolor>
+													<label>$INFO[ListItem.Property(main)]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>46</left>
+													<top>74</top>
+													<width>250</width>
+													<height>34</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>99FFFFFF</textcolor>
+													<label>$INFO[ListItem.Property(kind)]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>46</left>
+													<top>108</top>
+													<width>250</width>
+													<height>34</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>99FFFFFF</textcolor>
+													<label>$INFO[ListItem.Property(sound)]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>46</left>
+													<top>156</top>
+													<width>250</width>
+													<height>44</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Search</font>
+													<textcolor>FFFFFFFF</textcolor>
+													<label>$INFO[ListItem.Property(size)]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="group">
+													<left>-104</left>
+													<top>156</top>
+													<include content="L_SrcRowPills">
+														<param name="lane" value="FFFFFFFF" />
+														<param name="chiptext" value="FF141416" />
+														<param name="ring" value="47FFFFFF" />
+													</include>
+												</control>
+												<control type="label">
+													<left>46</left>
+													<top>212</top>
+													<width>420</width>
+													<height>34</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Small</font>
+													<textcolor>80FFFFFF</textcolor>
+													<label>$INFO[ListItem.Property(un)]</label>
+													<scroll>false</scroll>
+												</control>
+											</control>
+										</control>
+									</itemlayout>
+									<focusedlayout width="322" height="290">
+										<control type="group">
+											<include content="L_ShelfTurns" condition="!Skin.HasSetting(lumen_lite)">
+												<param name="id" value="3110" />
+											</include>
+											<control type="group">
+												<visible>Control.HasFocus(3110) | [!Control.HasFocus(3110) + !Control.IsVisible(7731102) + !Skin.HasSetting(lumen_lite) + Control.IsVisible(7731100)]</visible>
+												<include content="L_ShelfOpens" condition="!Skin.HasSetting(lumen_lite)">
+													<param name="id" value="3110" />
+												</include>
+												<control type="image">
+													<left>20</left>
+													<top>14</top>
+													<width>690</width>
+													<height>256</height>
+													<texture border="26" colordiffuse="FF1B1E25">lumen/card26.png</texture>
+												</control>
+											</control>
+										</control>
+										<control type="group">
+											<include content="L_ShelfRides" condition="!Skin.HasSetting(lumen_lite)">
+												<param name="id" value="3110" />
+											</include>
+											<include content="L_ShelfClosed" condition="!Skin.HasSetting(lumen_lite)">
+												<param name="id" value="3110" />
+											</include>
+											<control type="group">
+												<visible>!Control.HasFocus(3110) | [Control.HasFocus(3110) + !Control.IsVisible(7731101) + !Skin.HasSetting(lumen_lite) + Control.IsVisible(7731100)]</visible>
+												<include content="L_ShelfCloses" condition="!Skin.HasSetting(lumen_lite)">
+													<param name="id" value="3110" />
+												</include>
+												<control type="image">
+													<left>20</left>
+													<top>14</top>
+													<width>300</width>
+													<height>256</height>
+													<texture border="26" colordiffuse="FF1B1E25">lumen/card26.png</texture>
+												</control>
+											</control>
+											<control type="label">
+												<left>46</left>
+												<top>34</top>
+												<width>250</width>
+												<height>40</height>
+												<align>left</align>
+												<aligny>center</aligny>
+												<font>L_MenuFocus</font>
+												<textcolor>FFFFFFFF</textcolor>
+												<label>$INFO[ListItem.Property(main)]</label>
+												<scroll>false</scroll>
+											</control>
+											<control type="label">
+												<left>46</left>
+												<top>74</top>
+												<width>250</width>
+												<height>34</height>
+												<align>left</align>
+												<aligny>center</aligny>
+												<font>L_Card</font>
+												<textcolor>99FFFFFF</textcolor>
+												<label>$INFO[ListItem.Property(kind)]</label>
+												<scroll>false</scroll>
+											</control>
+											<control type="label">
+												<left>46</left>
+												<top>108</top>
+												<width>250</width>
+												<height>34</height>
+												<align>left</align>
+												<aligny>center</aligny>
+												<font>L_Card</font>
+												<textcolor>99FFFFFF</textcolor>
+												<label>$INFO[ListItem.Property(sound)]</label>
+												<scroll>false</scroll>
+											</control>
+											<control type="label">
+												<left>46</left>
+												<top>156</top>
+												<width>250</width>
+												<height>44</height>
+												<align>left</align>
+												<aligny>center</aligny>
+												<font>L_Search</font>
+												<textcolor>FFFFFFFF</textcolor>
+												<label>$INFO[ListItem.Property(size)]</label>
+												<scroll>false</scroll>
+											</control>
+											<control type="group">
+												<left>-104</left>
+												<top>156</top>
+												<include content="L_SrcRowPills">
+													<param name="lane" value="FFFFFFFF" />
+													<param name="chiptext" value="FF141416" />
+													<param name="ring" value="47FFFFFF" />
+												</include>
+											</control>
+											<control type="label">
+												<left>46</left>
+												<top>212</top>
+												<width>420</width>
+												<height>34</height>
+												<align>left</align>
+												<aligny>center</aligny>
+												<font>L_Small</font>
+												<textcolor>80FFFFFF</textcolor>
+												<label>$INFO[ListItem.Property(un)]</label>
+												<scroll>false</scroll>
+											</control>
+											<control type="group">
+												<visible>Control.HasFocus(3110) | [!Control.HasFocus(3110) + !Control.IsVisible(7731102) + !Skin.HasSetting(lumen_lite) + Control.IsVisible(7731100)]</visible>
+												<include content="L_ShelfFacts" condition="!Skin.HasSetting(lumen_lite)">
+													<param name="id" value="3110" />
+												</include>
+												<control type="label">
+													<left>338</left>
+													<top>34</top>
+													<width>142</width>
+													<height>36</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>80FFFFFF</textcolor>
+													<label>$LOCALIZE[31353]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>482</left>
+													<top>34</top>
+													<width>212</width>
+													<height>36</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>F2FFFFFF</textcolor>
+													<label>$INFO[ListItem.Property(group)]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>338</left>
+													<top>76</top>
+													<width>142</width>
+													<height>36</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>80FFFFFF</textcolor>
+													<label>$LOCALIZE[31354]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>482</left>
+													<top>76</top>
+													<width>212</width>
+													<height>36</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>F2FFFFFF</textcolor>
+													<label>$INFO[ListItem.Property(codec)]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>338</left>
+													<top>118</top>
+													<width>142</width>
+													<height>36</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>80FFFFFF</textcolor>
+													<label>$LOCALIZE[31352]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>482</left>
+													<top>118</top>
+													<width>212</width>
+													<height>36</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>F2FFFFFF</textcolor>
+													<label>$INFO[ListItem.Property(need)]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>338</left>
+													<top>160</top>
+													<width>142</width>
+													<height>36</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>80FFFFFF</textcolor>
+													<label>$LOCALIZE[31845]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>482</left>
+													<top>160</top>
+													<width>212</width>
+													<height>36</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>F2FFFFFF</textcolor>
+													<label>$INFO[ListItem.Property(found)]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>338</left>
+													<top>202</top>
+													<width>142</width>
+													<height>36</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>80FFFFFF</textcolor>
+													<label>$INFO[ListItem.Property(on)]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>482</left>
+													<top>202</top>
+													<width>212</width>
+													<height>36</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>F2FFFFFF</textcolor>
+													<label>$INFO[ListItem.Property(status)]</label>
+													<scroll>false</scroll>
+												</control>
+											</control>
+										</control>
+									</focusedlayout>
+								</control>
+							</control>
+						</control>
+						<control type="group">
+							<visible allowhiddenfocus="true">!String.IsEmpty(Window(Home).Property(lumen.src.sh2.q)) + ![Control.HasFocus(3140)]</visible>
+							<animation effect="fade" start="100" end="100" time="90" condition="!Skin.HasSetting(lumen_lite)">Hidden</animation>
+							<control type="group">
+								<left>0</left>
+								<top>315</top>
+								<animation type="Conditional" reversible="false" condition="!Skin.HasSetting(lumen_lite) + [Control.HasFocus(3130) | Control.HasFocus(3140)]">
+									<effect type="fade" start="100" end="75.79" time="1" delay="16" />
+									<effect type="fade" start="100" end="75.79" time="1" delay="56" />
+									<effect type="fade" start="100" end="75.79" time="1" delay="96" />
+									<effect type="fade" start="100" end="75.79" time="1" delay="136" />
+									<effect type="fade" start="100" end="75.79" time="1" delay="176" />
+								</animation>
+								<animation type="Conditional" reversible="false" condition="!Skin.HasSetting(lumen_lite) + ![Control.HasFocus(3130) | Control.HasFocus(3140)]">
+									<effect type="fade" start="75.79" end="100" time="1" delay="16" />
+									<effect type="fade" start="75.79" end="100" time="1" delay="56" />
+									<effect type="fade" start="75.79" end="100" time="1" delay="96" />
+									<effect type="fade" start="75.79" end="100" time="1" delay="136" />
+									<effect type="fade" start="75.79" end="100" time="1" delay="176" />
+								</animation>
+								<animation type="Conditional" reversible="false" condition="Skin.HasSetting(lumen_lite) + [Control.HasFocus(3130) | Control.HasFocus(3140)]">
+									<effect type="fade" start="25" end="25" time="0" />
+								</animation>
+								<animation type="Conditional" reversible="false" condition="!Skin.HasSetting(lumen_lite) + [Control.HasFocus(3110)]">
+									<effect type="fade" start="100" end="88.73" time="1" delay="16" />
+									<effect type="fade" start="100" end="88.73" time="1" delay="56" />
+									<effect type="fade" start="100" end="88.73" time="1" delay="96" />
+									<effect type="fade" start="100" end="88.73" time="1" delay="136" />
+									<effect type="fade" start="100" end="88.73" time="1" delay="176" />
+								</animation>
+								<animation type="Conditional" reversible="false" condition="!Skin.HasSetting(lumen_lite) + ![Control.HasFocus(3110)]">
+									<effect type="fade" start="88.73" end="100" time="1" delay="16" />
+									<effect type="fade" start="88.73" end="100" time="1" delay="56" />
+									<effect type="fade" start="88.73" end="100" time="1" delay="96" />
+									<effect type="fade" start="88.73" end="100" time="1" delay="136" />
+									<effect type="fade" start="88.73" end="100" time="1" delay="176" />
+								</animation>
+								<animation type="Conditional" reversible="false" condition="Skin.HasSetting(lumen_lite) + [Control.HasFocus(3110)]">
+									<effect type="fade" start="55" end="55" time="0" />
+								</animation>
+								<control type="label">
+									<left>110</left>
+									<top>24</top>
+									<width>210</width>
+									<height>70</height>
+									<align>left</align>
+									<aligny>center</aligny>
+									<font>L_OSDTitle</font>
+									<textcolor>FFFFFFFF</textcolor>
+									<label>$INFO[Window(Home).Property(lumen.src.sh2.q)]</label>
+									<scroll>false</scroll>
+								</control>
+								<control type="label">
+									<left>112</left>
+									<top>92</top>
+									<width>210</width>
+									<height>34</height>
+									<align>left</align>
+									<aligny>center</aligny>
+									<font>L_Card</font>
+									<textcolor>8CFFFFFF</textcolor>
+									<label>$INFO[Window(Home).Property(lumen.src.sh2.n)]</label>
+									<scroll>false</scroll>
+								</control>
+								<control type="fixedlist" id="3120">
+									<focusposition>1</focusposition>
+									<movement>1</movement>
+									<animation effect="fade" start="100" end="100" time="0" reversible="false">Focus</animation>
+									<animation effect="fade" start="100" end="100" time="0" reversible="false">Unfocus</animation>
+									<animation effect="slide" start="-322,0" end="-322,0" time="0" reversible="false" condition="Integer.IsLess(Container(3120).NumItems,3)">Conditional</animation>
+									<left>310</left>
+									<top>0</top>
+									<width>1610</width>
+									<height>290</height>
+									<orientation>horizontal</orientation>
+									<scrolltime tween="cubic" easing="out">260</scrolltime>
+									<onup>3110</onup>
+									<ondown condition="!String.IsEmpty(Window(Home).Property(lumen.src.sh3.q))">3130</ondown>
+									<ondown condition="!!String.IsEmpty(Window(Home).Property(lumen.src.sh3.q))">noop</ondown>
+									<onleft>noop</onleft>
+									<onright>noop</onright>
+									<itemlayout width="322" height="290">
+										<control type="group">
+											<include content="L_ShelfShift">
+												<param name="id" value="3120" />
+											</include>
+											<include content="L_ShelfShifts" condition="!Skin.HasSetting(lumen_lite)">
+												<param name="id" value="3120" />
+											</include>
+											<control type="image">
+												<left>20</left>
+												<top>14</top>
+												<width>300</width>
+												<height>256</height>
+												<texture border="26" colordiffuse="FF1B1E25">lumen/card26.png</texture>
+											</control>
+											<control type="group">
+												<animation effect="fade" start="50" end="50" time="0" condition="ListItem.Property(off)">Conditional</animation>
+												<control type="label">
+													<left>46</left>
+													<top>34</top>
+													<width>250</width>
+													<height>40</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_MenuFocus</font>
+													<textcolor>FFFFFFFF</textcolor>
+													<label>$INFO[ListItem.Property(main)]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>46</left>
+													<top>74</top>
+													<width>250</width>
+													<height>34</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>99FFFFFF</textcolor>
+													<label>$INFO[ListItem.Property(kind)]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>46</left>
+													<top>108</top>
+													<width>250</width>
+													<height>34</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>99FFFFFF</textcolor>
+													<label>$INFO[ListItem.Property(sound)]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>46</left>
+													<top>156</top>
+													<width>250</width>
+													<height>44</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Search</font>
+													<textcolor>FFFFFFFF</textcolor>
+													<label>$INFO[ListItem.Property(size)]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="group">
+													<left>-104</left>
+													<top>156</top>
+													<include content="L_SrcRowPills">
+														<param name="lane" value="FFFFFFFF" />
+														<param name="chiptext" value="FF141416" />
+														<param name="ring" value="47FFFFFF" />
+													</include>
+												</control>
+												<control type="label">
+													<left>46</left>
+													<top>212</top>
+													<width>420</width>
+													<height>34</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Small</font>
+													<textcolor>80FFFFFF</textcolor>
+													<label>$INFO[ListItem.Property(un)]</label>
+													<scroll>false</scroll>
+												</control>
+											</control>
+										</control>
+									</itemlayout>
+									<focusedlayout width="322" height="290">
+										<control type="group">
+											<include content="L_ShelfTurns" condition="!Skin.HasSetting(lumen_lite)">
+												<param name="id" value="3120" />
+											</include>
+											<control type="group">
+												<visible>Control.HasFocus(3120) | [!Control.HasFocus(3120) + !Control.IsVisible(7731202) + !Skin.HasSetting(lumen_lite) + Control.IsVisible(7731100)]</visible>
+												<include content="L_ShelfOpens" condition="!Skin.HasSetting(lumen_lite)">
+													<param name="id" value="3120" />
+												</include>
+												<control type="image">
+													<left>20</left>
+													<top>14</top>
+													<width>690</width>
+													<height>256</height>
+													<texture border="26" colordiffuse="FF1B1E25">lumen/card26.png</texture>
+												</control>
+											</control>
+										</control>
+										<control type="group">
+											<include content="L_ShelfRides" condition="!Skin.HasSetting(lumen_lite)">
+												<param name="id" value="3120" />
+											</include>
+											<include content="L_ShelfClosed" condition="!Skin.HasSetting(lumen_lite)">
+												<param name="id" value="3120" />
+											</include>
+											<control type="group">
+												<visible>!Control.HasFocus(3120) | [Control.HasFocus(3120) + !Control.IsVisible(7731201) + !Skin.HasSetting(lumen_lite) + Control.IsVisible(7731100)]</visible>
+												<include content="L_ShelfCloses" condition="!Skin.HasSetting(lumen_lite)">
+													<param name="id" value="3120" />
+												</include>
+												<control type="image">
+													<left>20</left>
+													<top>14</top>
+													<width>300</width>
+													<height>256</height>
+													<texture border="26" colordiffuse="FF1B1E25">lumen/card26.png</texture>
+												</control>
+											</control>
+											<control type="label">
+												<left>46</left>
+												<top>34</top>
+												<width>250</width>
+												<height>40</height>
+												<align>left</align>
+												<aligny>center</aligny>
+												<font>L_MenuFocus</font>
+												<textcolor>FFFFFFFF</textcolor>
+												<label>$INFO[ListItem.Property(main)]</label>
+												<scroll>false</scroll>
+											</control>
+											<control type="label">
+												<left>46</left>
+												<top>74</top>
+												<width>250</width>
+												<height>34</height>
+												<align>left</align>
+												<aligny>center</aligny>
+												<font>L_Card</font>
+												<textcolor>99FFFFFF</textcolor>
+												<label>$INFO[ListItem.Property(kind)]</label>
+												<scroll>false</scroll>
+											</control>
+											<control type="label">
+												<left>46</left>
+												<top>108</top>
+												<width>250</width>
+												<height>34</height>
+												<align>left</align>
+												<aligny>center</aligny>
+												<font>L_Card</font>
+												<textcolor>99FFFFFF</textcolor>
+												<label>$INFO[ListItem.Property(sound)]</label>
+												<scroll>false</scroll>
+											</control>
+											<control type="label">
+												<left>46</left>
+												<top>156</top>
+												<width>250</width>
+												<height>44</height>
+												<align>left</align>
+												<aligny>center</aligny>
+												<font>L_Search</font>
+												<textcolor>FFFFFFFF</textcolor>
+												<label>$INFO[ListItem.Property(size)]</label>
+												<scroll>false</scroll>
+											</control>
+											<control type="group">
+												<left>-104</left>
+												<top>156</top>
+												<include content="L_SrcRowPills">
+													<param name="lane" value="FFFFFFFF" />
+													<param name="chiptext" value="FF141416" />
+													<param name="ring" value="47FFFFFF" />
+												</include>
+											</control>
+											<control type="label">
+												<left>46</left>
+												<top>212</top>
+												<width>420</width>
+												<height>34</height>
+												<align>left</align>
+												<aligny>center</aligny>
+												<font>L_Small</font>
+												<textcolor>80FFFFFF</textcolor>
+												<label>$INFO[ListItem.Property(un)]</label>
+												<scroll>false</scroll>
+											</control>
+											<control type="group">
+												<visible>Control.HasFocus(3120) | [!Control.HasFocus(3120) + !Control.IsVisible(7731202) + !Skin.HasSetting(lumen_lite) + Control.IsVisible(7731100)]</visible>
+												<include content="L_ShelfFacts" condition="!Skin.HasSetting(lumen_lite)">
+													<param name="id" value="3120" />
+												</include>
+												<control type="label">
+													<left>338</left>
+													<top>34</top>
+													<width>142</width>
+													<height>36</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>80FFFFFF</textcolor>
+													<label>$LOCALIZE[31353]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>482</left>
+													<top>34</top>
+													<width>212</width>
+													<height>36</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>F2FFFFFF</textcolor>
+													<label>$INFO[ListItem.Property(group)]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>338</left>
+													<top>76</top>
+													<width>142</width>
+													<height>36</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>80FFFFFF</textcolor>
+													<label>$LOCALIZE[31354]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>482</left>
+													<top>76</top>
+													<width>212</width>
+													<height>36</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>F2FFFFFF</textcolor>
+													<label>$INFO[ListItem.Property(codec)]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>338</left>
+													<top>118</top>
+													<width>142</width>
+													<height>36</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>80FFFFFF</textcolor>
+													<label>$LOCALIZE[31352]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>482</left>
+													<top>118</top>
+													<width>212</width>
+													<height>36</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>F2FFFFFF</textcolor>
+													<label>$INFO[ListItem.Property(need)]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>338</left>
+													<top>160</top>
+													<width>142</width>
+													<height>36</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>80FFFFFF</textcolor>
+													<label>$LOCALIZE[31845]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>482</left>
+													<top>160</top>
+													<width>212</width>
+													<height>36</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>F2FFFFFF</textcolor>
+													<label>$INFO[ListItem.Property(found)]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>338</left>
+													<top>202</top>
+													<width>142</width>
+													<height>36</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>80FFFFFF</textcolor>
+													<label>$INFO[ListItem.Property(on)]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>482</left>
+													<top>202</top>
+													<width>212</width>
+													<height>36</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>F2FFFFFF</textcolor>
+													<label>$INFO[ListItem.Property(status)]</label>
+													<scroll>false</scroll>
+												</control>
+											</control>
+										</control>
+									</focusedlayout>
+								</control>
+							</control>
+						</control>
+						<control type="group">
+							<visible>!String.IsEmpty(Window(Home).Property(lumen.src.sh3.q))</visible>
+							<control type="group">
+								<left>0</left>
+								<top>615</top>
+								<animation type="Conditional" reversible="false" condition="!Skin.HasSetting(lumen_lite) + [Control.HasFocus(3140)]">
+									<effect type="fade" start="100" end="75.79" time="1" delay="16" />
+									<effect type="fade" start="100" end="75.79" time="1" delay="56" />
+									<effect type="fade" start="100" end="75.79" time="1" delay="96" />
+									<effect type="fade" start="100" end="75.79" time="1" delay="136" />
+									<effect type="fade" start="100" end="75.79" time="1" delay="176" />
+								</animation>
+								<animation type="Conditional" reversible="false" condition="!Skin.HasSetting(lumen_lite) + ![Control.HasFocus(3140)]">
+									<effect type="fade" start="75.79" end="100" time="1" delay="16" />
+									<effect type="fade" start="75.79" end="100" time="1" delay="56" />
+									<effect type="fade" start="75.79" end="100" time="1" delay="96" />
+									<effect type="fade" start="75.79" end="100" time="1" delay="136" />
+									<effect type="fade" start="75.79" end="100" time="1" delay="176" />
+								</animation>
+								<animation type="Conditional" reversible="false" condition="Skin.HasSetting(lumen_lite) + [Control.HasFocus(3140)]">
+									<effect type="fade" start="25" end="25" time="0" />
+								</animation>
+								<animation type="Conditional" reversible="false" condition="!Skin.HasSetting(lumen_lite) + [Control.HasFocus(3110) | Control.HasFocus(3120)]">
+									<effect type="fade" start="100" end="88.73" time="1" delay="16" />
+									<effect type="fade" start="100" end="88.73" time="1" delay="56" />
+									<effect type="fade" start="100" end="88.73" time="1" delay="96" />
+									<effect type="fade" start="100" end="88.73" time="1" delay="136" />
+									<effect type="fade" start="100" end="88.73" time="1" delay="176" />
+								</animation>
+								<animation type="Conditional" reversible="false" condition="!Skin.HasSetting(lumen_lite) + ![Control.HasFocus(3110) | Control.HasFocus(3120)]">
+									<effect type="fade" start="88.73" end="100" time="1" delay="16" />
+									<effect type="fade" start="88.73" end="100" time="1" delay="56" />
+									<effect type="fade" start="88.73" end="100" time="1" delay="96" />
+									<effect type="fade" start="88.73" end="100" time="1" delay="136" />
+									<effect type="fade" start="88.73" end="100" time="1" delay="176" />
+								</animation>
+								<animation type="Conditional" reversible="false" condition="Skin.HasSetting(lumen_lite) + [Control.HasFocus(3110) | Control.HasFocus(3120)]">
+									<effect type="fade" start="55" end="55" time="0" />
+								</animation>
+								<control type="label">
+									<left>110</left>
+									<top>24</top>
+									<width>210</width>
+									<height>70</height>
+									<align>left</align>
+									<aligny>center</aligny>
+									<font>L_OSDTitle</font>
+									<textcolor>FFFFFFFF</textcolor>
+									<label>$INFO[Window(Home).Property(lumen.src.sh3.q)]</label>
+									<scroll>false</scroll>
+								</control>
+								<control type="label">
+									<left>112</left>
+									<top>92</top>
+									<width>210</width>
+									<height>34</height>
+									<align>left</align>
+									<aligny>center</aligny>
+									<font>L_Card</font>
+									<textcolor>8CFFFFFF</textcolor>
+									<label>$INFO[Window(Home).Property(lumen.src.sh3.n)]</label>
+									<scroll>false</scroll>
+								</control>
+								<control type="fixedlist" id="3130">
+									<focusposition>1</focusposition>
+									<movement>1</movement>
+									<animation effect="fade" start="100" end="100" time="0" reversible="false">Focus</animation>
+									<animation effect="fade" start="100" end="100" time="0" reversible="false">Unfocus</animation>
+									<animation effect="slide" start="-322,0" end="-322,0" time="0" reversible="false" condition="Integer.IsLess(Container(3130).NumItems,3)">Conditional</animation>
+									<left>310</left>
+									<top>0</top>
+									<width>1610</width>
+									<height>290</height>
+									<orientation>horizontal</orientation>
+									<scrolltime tween="cubic" easing="out">260</scrolltime>
+									<onup>3120</onup>
+									<ondown condition="!String.IsEmpty(Window(Home).Property(lumen.src.sh4.q))">3140</ondown>
+									<ondown condition="!!String.IsEmpty(Window(Home).Property(lumen.src.sh4.q))">noop</ondown>
+									<onleft>noop</onleft>
+									<onright>noop</onright>
+									<itemlayout width="322" height="290">
+										<control type="group">
+											<include content="L_ShelfShift">
+												<param name="id" value="3130" />
+											</include>
+											<include content="L_ShelfShifts" condition="!Skin.HasSetting(lumen_lite)">
+												<param name="id" value="3130" />
+											</include>
+											<control type="image">
+												<left>20</left>
+												<top>14</top>
+												<width>300</width>
+												<height>256</height>
+												<texture border="26" colordiffuse="FF1B1E25">lumen/card26.png</texture>
+											</control>
+											<control type="group">
+												<animation effect="fade" start="50" end="50" time="0" condition="ListItem.Property(off)">Conditional</animation>
+												<control type="label">
+													<left>46</left>
+													<top>34</top>
+													<width>250</width>
+													<height>40</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_MenuFocus</font>
+													<textcolor>FFFFFFFF</textcolor>
+													<label>$INFO[ListItem.Property(main)]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>46</left>
+													<top>74</top>
+													<width>250</width>
+													<height>34</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>99FFFFFF</textcolor>
+													<label>$INFO[ListItem.Property(kind)]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>46</left>
+													<top>108</top>
+													<width>250</width>
+													<height>34</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>99FFFFFF</textcolor>
+													<label>$INFO[ListItem.Property(sound)]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>46</left>
+													<top>156</top>
+													<width>250</width>
+													<height>44</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Search</font>
+													<textcolor>FFFFFFFF</textcolor>
+													<label>$INFO[ListItem.Property(size)]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="group">
+													<left>-104</left>
+													<top>156</top>
+													<include content="L_SrcRowPills">
+														<param name="lane" value="FFFFFFFF" />
+														<param name="chiptext" value="FF141416" />
+														<param name="ring" value="47FFFFFF" />
+													</include>
+												</control>
+												<control type="label">
+													<left>46</left>
+													<top>212</top>
+													<width>420</width>
+													<height>34</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Small</font>
+													<textcolor>80FFFFFF</textcolor>
+													<label>$INFO[ListItem.Property(un)]</label>
+													<scroll>false</scroll>
+												</control>
+											</control>
+										</control>
+									</itemlayout>
+									<focusedlayout width="322" height="290">
+										<control type="group">
+											<include content="L_ShelfTurns" condition="!Skin.HasSetting(lumen_lite)">
+												<param name="id" value="3130" />
+											</include>
+											<control type="group">
+												<visible>Control.HasFocus(3130) | [!Control.HasFocus(3130) + !Control.IsVisible(7731302) + !Skin.HasSetting(lumen_lite) + Control.IsVisible(7731100)]</visible>
+												<include content="L_ShelfOpens" condition="!Skin.HasSetting(lumen_lite)">
+													<param name="id" value="3130" />
+												</include>
+												<control type="image">
+													<left>20</left>
+													<top>14</top>
+													<width>690</width>
+													<height>256</height>
+													<texture border="26" colordiffuse="FF1B1E25">lumen/card26.png</texture>
+												</control>
+											</control>
+										</control>
+										<control type="group">
+											<include content="L_ShelfRides" condition="!Skin.HasSetting(lumen_lite)">
+												<param name="id" value="3130" />
+											</include>
+											<include content="L_ShelfClosed" condition="!Skin.HasSetting(lumen_lite)">
+												<param name="id" value="3130" />
+											</include>
+											<control type="group">
+												<visible>!Control.HasFocus(3130) | [Control.HasFocus(3130) + !Control.IsVisible(7731301) + !Skin.HasSetting(lumen_lite) + Control.IsVisible(7731100)]</visible>
+												<include content="L_ShelfCloses" condition="!Skin.HasSetting(lumen_lite)">
+													<param name="id" value="3130" />
+												</include>
+												<control type="image">
+													<left>20</left>
+													<top>14</top>
+													<width>300</width>
+													<height>256</height>
+													<texture border="26" colordiffuse="FF1B1E25">lumen/card26.png</texture>
+												</control>
+											</control>
+											<control type="label">
+												<left>46</left>
+												<top>34</top>
+												<width>250</width>
+												<height>40</height>
+												<align>left</align>
+												<aligny>center</aligny>
+												<font>L_MenuFocus</font>
+												<textcolor>FFFFFFFF</textcolor>
+												<label>$INFO[ListItem.Property(main)]</label>
+												<scroll>false</scroll>
+											</control>
+											<control type="label">
+												<left>46</left>
+												<top>74</top>
+												<width>250</width>
+												<height>34</height>
+												<align>left</align>
+												<aligny>center</aligny>
+												<font>L_Card</font>
+												<textcolor>99FFFFFF</textcolor>
+												<label>$INFO[ListItem.Property(kind)]</label>
+												<scroll>false</scroll>
+											</control>
+											<control type="label">
+												<left>46</left>
+												<top>108</top>
+												<width>250</width>
+												<height>34</height>
+												<align>left</align>
+												<aligny>center</aligny>
+												<font>L_Card</font>
+												<textcolor>99FFFFFF</textcolor>
+												<label>$INFO[ListItem.Property(sound)]</label>
+												<scroll>false</scroll>
+											</control>
+											<control type="label">
+												<left>46</left>
+												<top>156</top>
+												<width>250</width>
+												<height>44</height>
+												<align>left</align>
+												<aligny>center</aligny>
+												<font>L_Search</font>
+												<textcolor>FFFFFFFF</textcolor>
+												<label>$INFO[ListItem.Property(size)]</label>
+												<scroll>false</scroll>
+											</control>
+											<control type="group">
+												<left>-104</left>
+												<top>156</top>
+												<include content="L_SrcRowPills">
+													<param name="lane" value="FFFFFFFF" />
+													<param name="chiptext" value="FF141416" />
+													<param name="ring" value="47FFFFFF" />
+												</include>
+											</control>
+											<control type="label">
+												<left>46</left>
+												<top>212</top>
+												<width>420</width>
+												<height>34</height>
+												<align>left</align>
+												<aligny>center</aligny>
+												<font>L_Small</font>
+												<textcolor>80FFFFFF</textcolor>
+												<label>$INFO[ListItem.Property(un)]</label>
+												<scroll>false</scroll>
+											</control>
+											<control type="group">
+												<visible>Control.HasFocus(3130) | [!Control.HasFocus(3130) + !Control.IsVisible(7731302) + !Skin.HasSetting(lumen_lite) + Control.IsVisible(7731100)]</visible>
+												<include content="L_ShelfFacts" condition="!Skin.HasSetting(lumen_lite)">
+													<param name="id" value="3130" />
+												</include>
+												<control type="label">
+													<left>338</left>
+													<top>34</top>
+													<width>142</width>
+													<height>36</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>80FFFFFF</textcolor>
+													<label>$LOCALIZE[31353]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>482</left>
+													<top>34</top>
+													<width>212</width>
+													<height>36</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>F2FFFFFF</textcolor>
+													<label>$INFO[ListItem.Property(group)]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>338</left>
+													<top>76</top>
+													<width>142</width>
+													<height>36</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>80FFFFFF</textcolor>
+													<label>$LOCALIZE[31354]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>482</left>
+													<top>76</top>
+													<width>212</width>
+													<height>36</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>F2FFFFFF</textcolor>
+													<label>$INFO[ListItem.Property(codec)]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>338</left>
+													<top>118</top>
+													<width>142</width>
+													<height>36</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>80FFFFFF</textcolor>
+													<label>$LOCALIZE[31352]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>482</left>
+													<top>118</top>
+													<width>212</width>
+													<height>36</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>F2FFFFFF</textcolor>
+													<label>$INFO[ListItem.Property(need)]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>338</left>
+													<top>160</top>
+													<width>142</width>
+													<height>36</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>80FFFFFF</textcolor>
+													<label>$LOCALIZE[31845]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>482</left>
+													<top>160</top>
+													<width>212</width>
+													<height>36</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>F2FFFFFF</textcolor>
+													<label>$INFO[ListItem.Property(found)]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>338</left>
+													<top>202</top>
+													<width>142</width>
+													<height>36</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>80FFFFFF</textcolor>
+													<label>$INFO[ListItem.Property(on)]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>482</left>
+													<top>202</top>
+													<width>212</width>
+													<height>36</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>F2FFFFFF</textcolor>
+													<label>$INFO[ListItem.Property(status)]</label>
+													<scroll>false</scroll>
+												</control>
+											</control>
+										</control>
+									</focusedlayout>
+								</control>
+							</control>
+						</control>
+						<control type="group">
+							<visible>!String.IsEmpty(Window(Home).Property(lumen.src.sh4.q))</visible>
+							<control type="group">
+								<left>0</left>
+								<top>915</top>
+								<animation type="Conditional" reversible="false" condition="!Skin.HasSetting(lumen_lite) + [Control.HasFocus(3110) | Control.HasFocus(3120) | Control.HasFocus(3130)]">
+									<effect type="fade" start="100" end="88.73" time="1" delay="16" />
+									<effect type="fade" start="100" end="88.73" time="1" delay="56" />
+									<effect type="fade" start="100" end="88.73" time="1" delay="96" />
+									<effect type="fade" start="100" end="88.73" time="1" delay="136" />
+									<effect type="fade" start="100" end="88.73" time="1" delay="176" />
+								</animation>
+								<animation type="Conditional" reversible="false" condition="!Skin.HasSetting(lumen_lite) + ![Control.HasFocus(3110) | Control.HasFocus(3120) | Control.HasFocus(3130)]">
+									<effect type="fade" start="88.73" end="100" time="1" delay="16" />
+									<effect type="fade" start="88.73" end="100" time="1" delay="56" />
+									<effect type="fade" start="88.73" end="100" time="1" delay="96" />
+									<effect type="fade" start="88.73" end="100" time="1" delay="136" />
+									<effect type="fade" start="88.73" end="100" time="1" delay="176" />
+								</animation>
+								<animation type="Conditional" reversible="false" condition="Skin.HasSetting(lumen_lite) + [Control.HasFocus(3110) | Control.HasFocus(3120) | Control.HasFocus(3130)]">
+									<effect type="fade" start="55" end="55" time="0" />
+								</animation>
+								<control type="label">
+									<left>110</left>
+									<top>24</top>
+									<width>210</width>
+									<height>70</height>
+									<align>left</align>
+									<aligny>center</aligny>
+									<font>L_OSDTitle</font>
+									<textcolor>FFFFFFFF</textcolor>
+									<label>$INFO[Window(Home).Property(lumen.src.sh4.q)]</label>
+									<scroll>false</scroll>
+								</control>
+								<control type="label">
+									<left>112</left>
+									<top>92</top>
+									<width>210</width>
+									<height>34</height>
+									<align>left</align>
+									<aligny>center</aligny>
+									<font>L_Card</font>
+									<textcolor>8CFFFFFF</textcolor>
+									<label>$INFO[Window(Home).Property(lumen.src.sh4.n)]</label>
+									<scroll>false</scroll>
+								</control>
+								<control type="fixedlist" id="3140">
+									<focusposition>1</focusposition>
+									<movement>1</movement>
+									<animation effect="fade" start="100" end="100" time="0" reversible="false">Focus</animation>
+									<animation effect="fade" start="100" end="100" time="0" reversible="false">Unfocus</animation>
+									<animation effect="slide" start="-322,0" end="-322,0" time="0" reversible="false" condition="Integer.IsLess(Container(3140).NumItems,3)">Conditional</animation>
+									<left>310</left>
+									<top>0</top>
+									<width>1610</width>
+									<height>290</height>
+									<orientation>horizontal</orientation>
+									<scrolltime tween="cubic" easing="out">260</scrolltime>
+									<onup>3130</onup>
+									<ondown>noop</ondown>
+									<onleft>noop</onleft>
+									<onright>noop</onright>
+									<itemlayout width="322" height="290">
+										<control type="group">
+											<include content="L_ShelfShift">
+												<param name="id" value="3140" />
+											</include>
+											<include content="L_ShelfShifts" condition="!Skin.HasSetting(lumen_lite)">
+												<param name="id" value="3140" />
+											</include>
+											<control type="image">
+												<left>20</left>
+												<top>14</top>
+												<width>300</width>
+												<height>256</height>
+												<texture border="26" colordiffuse="FF1B1E25">lumen/card26.png</texture>
+											</control>
+											<control type="group">
+												<animation effect="fade" start="50" end="50" time="0" condition="ListItem.Property(off)">Conditional</animation>
+												<control type="label">
+													<left>46</left>
+													<top>34</top>
+													<width>250</width>
+													<height>40</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_MenuFocus</font>
+													<textcolor>FFFFFFFF</textcolor>
+													<label>$INFO[ListItem.Property(main)]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>46</left>
+													<top>74</top>
+													<width>250</width>
+													<height>34</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>99FFFFFF</textcolor>
+													<label>$INFO[ListItem.Property(kind)]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>46</left>
+													<top>108</top>
+													<width>250</width>
+													<height>34</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>99FFFFFF</textcolor>
+													<label>$INFO[ListItem.Property(sound)]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>46</left>
+													<top>156</top>
+													<width>250</width>
+													<height>44</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Search</font>
+													<textcolor>FFFFFFFF</textcolor>
+													<label>$INFO[ListItem.Property(size)]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="group">
+													<left>-104</left>
+													<top>156</top>
+													<include content="L_SrcRowPills">
+														<param name="lane" value="FFFFFFFF" />
+														<param name="chiptext" value="FF141416" />
+														<param name="ring" value="47FFFFFF" />
+													</include>
+												</control>
+												<control type="label">
+													<left>46</left>
+													<top>212</top>
+													<width>420</width>
+													<height>34</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Small</font>
+													<textcolor>80FFFFFF</textcolor>
+													<label>$INFO[ListItem.Property(un)]</label>
+													<scroll>false</scroll>
+												</control>
+											</control>
+										</control>
+									</itemlayout>
+									<focusedlayout width="322" height="290">
+										<control type="group">
+											<include content="L_ShelfTurns" condition="!Skin.HasSetting(lumen_lite)">
+												<param name="id" value="3140" />
+											</include>
+											<control type="group">
+												<visible>Control.HasFocus(3140) | [!Control.HasFocus(3140) + !Control.IsVisible(7731402) + !Skin.HasSetting(lumen_lite) + Control.IsVisible(7731100)]</visible>
+												<include content="L_ShelfOpens" condition="!Skin.HasSetting(lumen_lite)">
+													<param name="id" value="3140" />
+												</include>
+												<control type="image">
+													<left>20</left>
+													<top>14</top>
+													<width>690</width>
+													<height>256</height>
+													<texture border="26" colordiffuse="FF1B1E25">lumen/card26.png</texture>
+												</control>
+											</control>
+										</control>
+										<control type="group">
+											<include content="L_ShelfRides" condition="!Skin.HasSetting(lumen_lite)">
+												<param name="id" value="3140" />
+											</include>
+											<include content="L_ShelfClosed" condition="!Skin.HasSetting(lumen_lite)">
+												<param name="id" value="3140" />
+											</include>
+											<control type="group">
+												<visible>!Control.HasFocus(3140) | [Control.HasFocus(3140) + !Control.IsVisible(7731401) + !Skin.HasSetting(lumen_lite) + Control.IsVisible(7731100)]</visible>
+												<include content="L_ShelfCloses" condition="!Skin.HasSetting(lumen_lite)">
+													<param name="id" value="3140" />
+												</include>
+												<control type="image">
+													<left>20</left>
+													<top>14</top>
+													<width>300</width>
+													<height>256</height>
+													<texture border="26" colordiffuse="FF1B1E25">lumen/card26.png</texture>
+												</control>
+											</control>
+											<control type="label">
+												<left>46</left>
+												<top>34</top>
+												<width>250</width>
+												<height>40</height>
+												<align>left</align>
+												<aligny>center</aligny>
+												<font>L_MenuFocus</font>
+												<textcolor>FFFFFFFF</textcolor>
+												<label>$INFO[ListItem.Property(main)]</label>
+												<scroll>false</scroll>
+											</control>
+											<control type="label">
+												<left>46</left>
+												<top>74</top>
+												<width>250</width>
+												<height>34</height>
+												<align>left</align>
+												<aligny>center</aligny>
+												<font>L_Card</font>
+												<textcolor>99FFFFFF</textcolor>
+												<label>$INFO[ListItem.Property(kind)]</label>
+												<scroll>false</scroll>
+											</control>
+											<control type="label">
+												<left>46</left>
+												<top>108</top>
+												<width>250</width>
+												<height>34</height>
+												<align>left</align>
+												<aligny>center</aligny>
+												<font>L_Card</font>
+												<textcolor>99FFFFFF</textcolor>
+												<label>$INFO[ListItem.Property(sound)]</label>
+												<scroll>false</scroll>
+											</control>
+											<control type="label">
+												<left>46</left>
+												<top>156</top>
+												<width>250</width>
+												<height>44</height>
+												<align>left</align>
+												<aligny>center</aligny>
+												<font>L_Search</font>
+												<textcolor>FFFFFFFF</textcolor>
+												<label>$INFO[ListItem.Property(size)]</label>
+												<scroll>false</scroll>
+											</control>
+											<control type="group">
+												<left>-104</left>
+												<top>156</top>
+												<include content="L_SrcRowPills">
+													<param name="lane" value="FFFFFFFF" />
+													<param name="chiptext" value="FF141416" />
+													<param name="ring" value="47FFFFFF" />
+												</include>
+											</control>
+											<control type="label">
+												<left>46</left>
+												<top>212</top>
+												<width>420</width>
+												<height>34</height>
+												<align>left</align>
+												<aligny>center</aligny>
+												<font>L_Small</font>
+												<textcolor>80FFFFFF</textcolor>
+												<label>$INFO[ListItem.Property(un)]</label>
+												<scroll>false</scroll>
+											</control>
+											<control type="group">
+												<visible>Control.HasFocus(3140) | [!Control.HasFocus(3140) + !Control.IsVisible(7731402) + !Skin.HasSetting(lumen_lite) + Control.IsVisible(7731100)]</visible>
+												<include content="L_ShelfFacts" condition="!Skin.HasSetting(lumen_lite)">
+													<param name="id" value="3140" />
+												</include>
+												<control type="label">
+													<left>338</left>
+													<top>34</top>
+													<width>142</width>
+													<height>36</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>80FFFFFF</textcolor>
+													<label>$LOCALIZE[31353]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>482</left>
+													<top>34</top>
+													<width>212</width>
+													<height>36</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>F2FFFFFF</textcolor>
+													<label>$INFO[ListItem.Property(group)]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>338</left>
+													<top>76</top>
+													<width>142</width>
+													<height>36</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>80FFFFFF</textcolor>
+													<label>$LOCALIZE[31354]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>482</left>
+													<top>76</top>
+													<width>212</width>
+													<height>36</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>F2FFFFFF</textcolor>
+													<label>$INFO[ListItem.Property(codec)]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>338</left>
+													<top>118</top>
+													<width>142</width>
+													<height>36</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>80FFFFFF</textcolor>
+													<label>$LOCALIZE[31352]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>482</left>
+													<top>118</top>
+													<width>212</width>
+													<height>36</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>F2FFFFFF</textcolor>
+													<label>$INFO[ListItem.Property(need)]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>338</left>
+													<top>160</top>
+													<width>142</width>
+													<height>36</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>80FFFFFF</textcolor>
+													<label>$LOCALIZE[31845]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>482</left>
+													<top>160</top>
+													<width>212</width>
+													<height>36</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>F2FFFFFF</textcolor>
+													<label>$INFO[ListItem.Property(found)]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>338</left>
+													<top>202</top>
+													<width>142</width>
+													<height>36</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>80FFFFFF</textcolor>
+													<label>$INFO[ListItem.Property(on)]</label>
+													<scroll>false</scroll>
+												</control>
+												<control type="label">
+													<left>482</left>
+													<top>202</top>
+													<width>212</width>
+													<height>36</height>
+													<align>left</align>
+													<aligny>center</aligny>
+													<font>L_Card</font>
+													<textcolor>F2FFFFFF</textcolor>
+													<label>$INFO[ListItem.Property(status)]</label>
+													<scroll>false</scroll>
+												</control>
+											</control>
+										</control>
+									</focusedlayout>
+								</control>
+							</control>
+						</control>
+					</control>
+					<control type="group">
+						<left>322</left>
+						<top>221</top>
+						<include content="L_GlideStep" condition="!Skin.HasSetting(lumen_lite)">
+							<param name="at" value="Control.HasFocus(3120) | Control.HasFocus(3130) | Control.HasFocus(3140)" />
+							<param name="by" value="0,105" />
+							<param name="time" value="260" />
+						</include>
+						<include content="L_SnapStep" condition="Skin.HasSetting(lumen_lite)">
+							<param name="at" value="Control.HasFocus(3120) | Control.HasFocus(3130) | Control.HasFocus(3140)" />
+							<param name="by" value="0,105" />
+							<param name="time" value="260" />
+						</include>
+						<include content="L_GlideStep" condition="!Skin.HasSetting(lumen_lite)">
+							<param name="at" value="[Control.HasFocus(3120) + Integer.IsGreater(Container(3120).Position,0)] | [Control.HasFocus(3130) + Integer.IsGreater(Container(3130).Position,0)] | [Control.HasFocus(3140) + Integer.IsGreater(Container(3140).Position,0)] | [![Control.HasFocus(3120) | Control.HasFocus(3130) | Control.HasFocus(3140)] + Integer.IsGreater(Container(3110).Position,0)]" />
+							<param name="by" value="322,0" />
+							<param name="time" value="180" />
+						</include>
+						<include content="L_SnapStep" condition="Skin.HasSetting(lumen_lite)">
+							<param name="at" value="[Control.HasFocus(3120) + Integer.IsGreater(Container(3120).Position,0)] | [Control.HasFocus(3130) + Integer.IsGreater(Container(3130).Position,0)] | [Control.HasFocus(3140) + Integer.IsGreater(Container(3140).Position,0)] | [![Control.HasFocus(3120) | Control.HasFocus(3130) | Control.HasFocus(3140)] + Integer.IsGreater(Container(3110).Position,0)]" />
+							<param name="by" value="322,0" />
+							<param name="time" value="180" />
+						</include>
+						<include content="L_GlideStep" condition="!Skin.HasSetting(lumen_lite)">
+							<param name="at" value="[Control.HasFocus(3120) + Integer.IsGreater(Container(3120).Position,1)] | [Control.HasFocus(3130) + Integer.IsGreater(Container(3130).Position,1)] | [Control.HasFocus(3140) + Integer.IsGreater(Container(3140).Position,1)] | [![Control.HasFocus(3120) | Control.HasFocus(3130) | Control.HasFocus(3140)] + Integer.IsGreater(Container(3110).Position,1)]" />
+							<param name="by" value="322,0" />
+							<param name="time" value="180" />
+						</include>
+						<include content="L_SnapStep" condition="Skin.HasSetting(lumen_lite)">
+							<param name="at" value="[Control.HasFocus(3120) + Integer.IsGreater(Container(3120).Position,1)] | [Control.HasFocus(3130) + Integer.IsGreater(Container(3130).Position,1)] | [Control.HasFocus(3140) + Integer.IsGreater(Container(3140).Position,1)] | [![Control.HasFocus(3120) | Control.HasFocus(3130) | Control.HasFocus(3140)] + Integer.IsGreater(Container(3110).Position,1)]" />
+							<param name="by" value="322,0" />
+							<param name="time" value="180" />
+						</include>
+						<include content="L_GlideStep" condition="!Skin.HasSetting(lumen_lite)">
+							<param name="at" value="[Control.HasFocus(3120) + Integer.IsLess(Container(3120).NumItems,3)] | [Control.HasFocus(3130) + Integer.IsLess(Container(3130).NumItems,3)] | [Control.HasFocus(3140) + Integer.IsLess(Container(3140).NumItems,3)] | [![Control.HasFocus(3120) | Control.HasFocus(3130) | Control.HasFocus(3140)] + Integer.IsLess(Container(3110).NumItems,3)]" />
+							<param name="by" value="-322,0" />
+							<param name="time" value="180" />
+						</include>
+						<include content="L_SnapStep" condition="Skin.HasSetting(lumen_lite)">
+							<param name="at" value="[Control.HasFocus(3120) + Integer.IsLess(Container(3120).NumItems,3)] | [Control.HasFocus(3130) + Integer.IsLess(Container(3130).NumItems,3)] | [Control.HasFocus(3140) + Integer.IsLess(Container(3140).NumItems,3)] | [![Control.HasFocus(3120) | Control.HasFocus(3130) | Control.HasFocus(3140)] + Integer.IsLess(Container(3110).NumItems,3)]" />
+							<param name="by" value="-322,0" />
+							<param name="time" value="180" />
+						</include>
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>706</width>
+							<height>272</height>
+							<texture border="40">lumen/ring_landscape_src.png</texture>
+							<visible>Control.HasFocus(3110) | Control.HasFocus(3120) | Control.HasFocus(3130) | Control.HasFocus(3140)</visible>
+						</control>
+					</control>
+				</control>
+			</control>
+			<control type="group">
+				<visible>!String.IsEqual(Window.Property(src.stage),picks)</visible>
+				<animation effect="fade" start="100" end="0" time="1" delay="300" reversible="false" condition="![Control.HasFocus(3120) | Control.HasFocus(3130) | Control.HasFocus(3140)]">Conditional</animation>
+				<control type="grouplist">
+					<left>0</left>
+					<top>0</top>
+					<width>1920</width>
+					<height>200</height>
+					<orientation>vertical</orientation>
+					<control type="group">
+						<height>200</height>
+						<include content="L_DimBackdrop">
+							<param name="art" value="$INFO[Window.Property(src.fanart)]" />
+						</include>
+					</control>
+				</control>
+			</control>
+			<control type="group">
 				<include content="L_SrcComes" condition="!Skin.HasSetting(lumen_lite)">
 					<param name="late" value="0" />
 					<param name="whole" value="340" />
@@ -303,1935 +2371,18 @@
 					</include>
 					<!-- /light -->
 				</control>
-				<control type="group">
-					<include content="L_SrcComes" condition="!Skin.HasSetting(lumen_lite)">
-						<param name="late" value="80" />
-						<param name="whole" value="420" />
-					</include>
-					<control type="grouplist">
-						<left>0</left>
-						<top>200</top>
-						<width>S_right1920</width>
-						<height>S_high880</height>
-						<orientation>vertical</orientation>
-						<itemgap>S_top-580</itemgap>
-						<include content="L_Scroll">
-							<param name="time" value="220" />
-						</include>
-						<control type="group">
-							<height>S_high775</height>
-							<visible>!String.IsEmpty(Window(Home).Property(lumen.src.sh1.q))</visible>
-							<control type="group">
-								<left>0</left>
-								<top>15</top>
-								<include content="L_SrcMove" condition="!Skin.HasSetting(lumen_lite)">
-									<param name="on" value="Control.HasFocus(3120) | Control.HasFocus(3130) | Control.HasFocus(3140)" />
-									<param name="effect" value="fade" />
-									<param name="start" value="100" />
-									<param name="end" value="25" />
-									<param name="time" value="220" />
-									<param name="back" value="220" />
-									<param name="delay" value="0" />
-									<param name="center" value="auto" />
-								</include>
-								<include content="L_SrcMove" condition="Skin.HasSetting(lumen_lite)">
-									<param name="on" value="Control.HasFocus(3120) | Control.HasFocus(3130) | Control.HasFocus(3140)" />
-									<param name="effect" value="fade" />
-									<param name="start" value="100" />
-									<param name="end" value="25" />
-									<param name="time" value="0" />
-									<param name="back" value="0" />
-									<param name="delay" value="0" />
-									<param name="center" value="auto" />
-								</include>
-								<control type="label">
-									<left>110</left>
-									<top>24</top>
-									<width>210</width>
-									<height>70</height>
-									<align>left</align>
-									<aligny>center</aligny>
-									<font>L_OSDTitle</font>
-									<textcolor>FFFFFFFF</textcolor>
-									<label>$INFO[Window(Home).Property(lumen.src.sh1.q)]</label>
-									<scroll>false</scroll>
-								</control>
-								<control type="label">
-									<left>112</left>
-									<top>92</top>
-									<width>210</width>
-									<height>34</height>
-									<align>left</align>
-									<aligny>center</aligny>
-									<font>L_Card</font>
-									<textcolor>8CFFFFFF</textcolor>
-									<label>$INFO[Window(Home).Property(lumen.src.sh1.n)]</label>
-									<scroll>false</scroll>
-								</control>
-								<control type="list" id="3110">
-									<animation effect="fade" start="100" end="100" time="0" reversible="false">Focus</animation>
-									<animation effect="fade" start="100" end="100" time="0" reversible="false">Unfocus</animation>
-									<left>310</left>
-									<top>0</top>
-									<width>S_right1610</width>
-									<height>290</height>
-									<orientation>horizontal</orientation>
-									<scrolltime tween="cubic" easing="out">260</scrolltime>
-									<onup condition="Control.IsVisible(3006)">3006</onup>
-									<onup>noop</onup>
-									<ondown condition="!String.IsEmpty(Window(Home).Property(lumen.src.sh2.q))">3120</ondown>
-									<ondown condition="!!String.IsEmpty(Window(Home).Property(lumen.src.sh2.q))">noop</ondown>
-									<onleft>noop</onleft>
-									<onright>noop</onright>
-									<itemlayout width="322" height="290">
-										<control type="image">
-											<left>20</left>
-											<top>14</top>
-											<width>300</width>
-											<height>256</height>
-											<texture border="26" colordiffuse="FF1B1E25">lumen/card26.png</texture>
-										</control>
-										<control type="group">
-											<animation effect="fade" start="50" end="50" time="0" condition="ListItem.Property(off)">Conditional</animation>
-											<control type="label">
-												<left>46</left>
-												<top>34</top>
-												<width>250</width>
-												<height>40</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_MenuFocus</font>
-												<textcolor>FFFFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(main)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>74</top>
-												<width>250</width>
-												<height>34</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Card</font>
-												<textcolor>99FFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(kind)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>108</top>
-												<width>250</width>
-												<height>34</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Card</font>
-												<textcolor>99FFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(sound)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>156</top>
-												<width>250</width>
-												<height>44</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Search</font>
-												<textcolor>FFFFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(size)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="group">
-												<left>-104</left>
-												<top>156</top>
-												<include content="L_SrcRowPills">
-													<param name="lane" value="FFFFFFFF" />
-													<param name="chiptext" value="FF141416" />
-													<param name="ring" value="47FFFFFF" />
-												</include>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>212</top>
-												<width>420</width>
-												<height>34</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Small</font>
-												<textcolor>80FFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(un)]</label>
-												<scroll>false</scroll>
-											</control>
-										</control>
-									</itemlayout>
-									<focusedlayout width="712" height="290" condition="Control.HasFocus(3110)">
-										<control type="group">
-											<include content="L_Turns300" condition="!Skin.HasSetting(lumen_lite)">
-												<param name="id" value="3110" />
-											</include>
-											<control type="image">
-												<left>20</left>
-												<top>14</top>
-												<width>690</width>
-												<height>256</height>
-												<texture border="26" colordiffuse="FF1B1E25">lumen/card26.png</texture>
-											</control>
-										</control>
-										<include content="L_Shuts300" condition="!Skin.HasSetting(lumen_lite)">
-											<param name="id" value="3110" />
-										</include>
-										<control type="group">
-											<include content="L_Rides300" condition="!Skin.HasSetting(lumen_lite)">
-												<param name="id" value="3110" />
-											</include>
-											<include content="L_Closed300" condition="!Skin.HasSetting(lumen_lite)">
-												<param name="id" value="3110" />
-											</include>
-											<control type="label">
-												<left>46</left>
-												<top>34</top>
-												<width>250</width>
-												<height>40</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_MenuFocus</font>
-												<textcolor>FFFFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(main)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>74</top>
-												<width>250</width>
-												<height>34</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Card</font>
-												<textcolor>99FFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(kind)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>108</top>
-												<width>250</width>
-												<height>34</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Card</font>
-												<textcolor>99FFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(sound)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>156</top>
-												<width>250</width>
-												<height>44</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Search</font>
-												<textcolor>FFFFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(size)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="group">
-												<left>-104</left>
-												<top>156</top>
-												<include content="L_SrcRowPills">
-													<param name="lane" value="FFFFFFFF" />
-													<param name="chiptext" value="FF141416" />
-													<param name="ring" value="47FFFFFF" />
-												</include>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>212</top>
-												<width>420</width>
-												<height>34</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Small</font>
-												<textcolor>80FFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(un)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="group">
-												<include content="L_SrcCardFacts" condition="!Skin.HasSetting(lumen_lite)">
-													<param name="id" value="3110" />
-												</include>
-												<control type="label">
-													<left>338</left>
-													<top>34</top>
-													<width>142</width>
-													<height>36</height>
-													<align>left</align>
-													<aligny>center</aligny>
-													<font>L_Card</font>
-													<textcolor>80FFFFFF</textcolor>
-													<label>$LOCALIZE[31353]</label>
-													<scroll>false</scroll>
-												</control>
-												<control type="label">
-													<left>482</left>
-													<top>34</top>
-													<width>212</width>
-													<height>36</height>
-													<align>left</align>
-													<aligny>center</aligny>
-													<font>L_Card</font>
-													<textcolor>F2FFFFFF</textcolor>
-													<label>$INFO[ListItem.Property(group)]</label>
-													<scroll>false</scroll>
-												</control>
-												<control type="label">
-													<left>338</left>
-													<top>76</top>
-													<width>142</width>
-													<height>36</height>
-													<align>left</align>
-													<aligny>center</aligny>
-													<font>L_Card</font>
-													<textcolor>80FFFFFF</textcolor>
-													<label>$LOCALIZE[31354]</label>
-													<scroll>false</scroll>
-												</control>
-												<control type="label">
-													<left>482</left>
-													<top>76</top>
-													<width>212</width>
-													<height>36</height>
-													<align>left</align>
-													<aligny>center</aligny>
-													<font>L_Card</font>
-													<textcolor>F2FFFFFF</textcolor>
-													<label>$INFO[ListItem.Property(codec)]</label>
-													<scroll>false</scroll>
-												</control>
-												<control type="label">
-													<left>338</left>
-													<top>118</top>
-													<width>142</width>
-													<height>36</height>
-													<align>left</align>
-													<aligny>center</aligny>
-													<font>L_Card</font>
-													<textcolor>80FFFFFF</textcolor>
-													<label>$LOCALIZE[31352]</label>
-													<scroll>false</scroll>
-												</control>
-												<control type="label">
-													<left>482</left>
-													<top>118</top>
-													<width>212</width>
-													<height>36</height>
-													<align>left</align>
-													<aligny>center</aligny>
-													<font>L_Card</font>
-													<textcolor>F2FFFFFF</textcolor>
-													<label>$INFO[ListItem.Property(need)]</label>
-													<scroll>false</scroll>
-												</control>
-												<control type="label">
-													<left>338</left>
-													<top>160</top>
-													<width>142</width>
-													<height>36</height>
-													<align>left</align>
-													<aligny>center</aligny>
-													<font>L_Card</font>
-													<textcolor>80FFFFFF</textcolor>
-													<label>$LOCALIZE[31845]</label>
-													<scroll>false</scroll>
-												</control>
-												<control type="label">
-													<left>482</left>
-													<top>160</top>
-													<width>212</width>
-													<height>36</height>
-													<align>left</align>
-													<aligny>center</aligny>
-													<font>L_Card</font>
-													<textcolor>F2FFFFFF</textcolor>
-													<label>$INFO[ListItem.Property(found)]</label>
-													<scroll>false</scroll>
-												</control>
-												<control type="label">
-													<left>338</left>
-													<top>202</top>
-													<width>142</width>
-													<height>36</height>
-													<align>left</align>
-													<aligny>center</aligny>
-													<font>L_Card</font>
-													<textcolor>80FFFFFF</textcolor>
-													<label>$INFO[ListItem.Property(on)]</label>
-													<scroll>false</scroll>
-												</control>
-												<control type="label">
-													<left>482</left>
-													<top>202</top>
-													<width>212</width>
-													<height>36</height>
-													<align>left</align>
-													<aligny>center</aligny>
-													<font>L_Card</font>
-													<textcolor>F2FFFFFF</textcolor>
-													<label>$INFO[ListItem.Property(status)]</label>
-													<scroll>false</scroll>
-												</control>
-											</control>
-										</control>
-									</focusedlayout>
-									<focusedlayout width="322" height="290" condition="!Control.HasFocus(3110)">
-										<control type="image">
-											<left>20</left>
-											<top>14</top>
-											<width>300</width>
-											<height>256</height>
-											<texture border="26" colordiffuse="FF1B1E25">lumen/card26.png</texture>
-										</control>
-										<control type="group">
-											<animation effect="fade" start="50" end="50" time="0" condition="ListItem.Property(off)">Conditional</animation>
-											<control type="label">
-												<left>46</left>
-												<top>34</top>
-												<width>250</width>
-												<height>40</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_MenuFocus</font>
-												<textcolor>FFFFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(main)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>74</top>
-												<width>250</width>
-												<height>34</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Card</font>
-												<textcolor>99FFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(kind)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>108</top>
-												<width>250</width>
-												<height>34</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Card</font>
-												<textcolor>99FFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(sound)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>156</top>
-												<width>250</width>
-												<height>44</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Search</font>
-												<textcolor>FFFFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(size)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="group">
-												<left>-104</left>
-												<top>156</top>
-												<include content="L_SrcRowPills">
-													<param name="lane" value="FFFFFFFF" />
-													<param name="chiptext" value="FF141416" />
-													<param name="ring" value="47FFFFFF" />
-												</include>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>212</top>
-												<width>420</width>
-												<height>34</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Small</font>
-												<textcolor>80FFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(un)]</label>
-												<scroll>false</scroll>
-											</control>
-										</control>
-									</focusedlayout>
-								</control>
-								<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
-									<param name="of" value="3110" />
-									<param name="left" value="322" />
-									<param name="top" value="6" />
-									<param name="w" value="706" />
-									<param name="h" value="272" />
-									<param name="at" value="Position" />
-									<param name="by" value="322,0" />
-									<param name="first" value="false" />
-									<param name="texture" value="lumen/ring_landscape_src.png" />
-									<param name="colour" value="FFFFFFFF" />
-									<param name="border" value="40" />
-									<param name="shown" value="Control.HasFocus(3110)" />
-								</include>
-								<include content="L_SrcShelfRing" condition="Skin.HasSetting(lumen_lite)">
-									<param name="id" value="3110" />
-								</include>
-							</control>
-						</control>
-						<control type="group">
-							<height>S_high880</height>
-							<visible>!String.IsEmpty(Window(Home).Property(lumen.src.sh2.q))</visible>
-							<control type="group">
-								<left>0</left>
-								<top>120</top>
-								<include content="L_SrcMove" condition="!Skin.HasSetting(lumen_lite)">
-									<param name="on" value="Control.HasFocus(3130) | Control.HasFocus(3140)" />
-									<param name="effect" value="fade" />
-									<param name="start" value="100" />
-									<param name="end" value="25" />
-									<param name="time" value="220" />
-									<param name="back" value="220" />
-									<param name="delay" value="0" />
-									<param name="center" value="auto" />
-								</include>
-								<include content="L_SrcMove" condition="Skin.HasSetting(lumen_lite)">
-									<param name="on" value="Control.HasFocus(3130) | Control.HasFocus(3140)" />
-									<param name="effect" value="fade" />
-									<param name="start" value="100" />
-									<param name="end" value="25" />
-									<param name="time" value="0" />
-									<param name="back" value="0" />
-									<param name="delay" value="0" />
-									<param name="center" value="auto" />
-								</include>
-								<include content="L_SrcMove" condition="!Skin.HasSetting(lumen_lite)">
-									<param name="on" value="Control.HasFocus(3110)" />
-									<param name="effect" value="fade" />
-									<param name="start" value="100" />
-									<param name="end" value="55" />
-									<param name="time" value="220" />
-									<param name="back" value="220" />
-									<param name="delay" value="0" />
-									<param name="center" value="auto" />
-								</include>
-								<include content="L_SrcMove" condition="Skin.HasSetting(lumen_lite)">
-									<param name="on" value="Control.HasFocus(3110)" />
-									<param name="effect" value="fade" />
-									<param name="start" value="100" />
-									<param name="end" value="55" />
-									<param name="time" value="0" />
-									<param name="back" value="0" />
-									<param name="delay" value="0" />
-									<param name="center" value="auto" />
-								</include>
-								<control type="label">
-									<left>110</left>
-									<top>24</top>
-									<width>210</width>
-									<height>70</height>
-									<align>left</align>
-									<aligny>center</aligny>
-									<font>L_OSDTitle</font>
-									<textcolor>FFFFFFFF</textcolor>
-									<label>$INFO[Window(Home).Property(lumen.src.sh2.q)]</label>
-									<scroll>false</scroll>
-								</control>
-								<control type="label">
-									<left>112</left>
-									<top>92</top>
-									<width>210</width>
-									<height>34</height>
-									<align>left</align>
-									<aligny>center</aligny>
-									<font>L_Card</font>
-									<textcolor>8CFFFFFF</textcolor>
-									<label>$INFO[Window(Home).Property(lumen.src.sh2.n)]</label>
-									<scroll>false</scroll>
-								</control>
-								<control type="list" id="3120">
-									<animation effect="fade" start="100" end="100" time="0" reversible="false">Focus</animation>
-									<animation effect="fade" start="100" end="100" time="0" reversible="false">Unfocus</animation>
-									<left>310</left>
-									<top>0</top>
-									<width>S_right1610</width>
-									<height>290</height>
-									<orientation>horizontal</orientation>
-									<scrolltime tween="cubic" easing="out">260</scrolltime>
-									<onup>3110</onup>
-									<ondown condition="!String.IsEmpty(Window(Home).Property(lumen.src.sh3.q))">3130</ondown>
-									<ondown condition="!!String.IsEmpty(Window(Home).Property(lumen.src.sh3.q))">noop</ondown>
-									<onleft>noop</onleft>
-									<onright>noop</onright>
-									<itemlayout width="322" height="290">
-										<control type="image">
-											<left>20</left>
-											<top>14</top>
-											<width>300</width>
-											<height>256</height>
-											<texture border="26" colordiffuse="FF1B1E25">lumen/card26.png</texture>
-										</control>
-										<control type="group">
-											<animation effect="fade" start="50" end="50" time="0" condition="ListItem.Property(off)">Conditional</animation>
-											<control type="label">
-												<left>46</left>
-												<top>34</top>
-												<width>250</width>
-												<height>40</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_MenuFocus</font>
-												<textcolor>FFFFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(main)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>74</top>
-												<width>250</width>
-												<height>34</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Card</font>
-												<textcolor>99FFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(kind)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>108</top>
-												<width>250</width>
-												<height>34</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Card</font>
-												<textcolor>99FFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(sound)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>156</top>
-												<width>250</width>
-												<height>44</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Search</font>
-												<textcolor>FFFFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(size)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="group">
-												<left>-104</left>
-												<top>156</top>
-												<include content="L_SrcRowPills">
-													<param name="lane" value="FFFFFFFF" />
-													<param name="chiptext" value="FF141416" />
-													<param name="ring" value="47FFFFFF" />
-												</include>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>212</top>
-												<width>420</width>
-												<height>34</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Small</font>
-												<textcolor>80FFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(un)]</label>
-												<scroll>false</scroll>
-											</control>
-										</control>
-									</itemlayout>
-									<focusedlayout width="712" height="290" condition="Control.HasFocus(3120)">
-										<control type="group">
-											<include content="L_Turns300" condition="!Skin.HasSetting(lumen_lite)">
-												<param name="id" value="3120" />
-											</include>
-											<control type="image">
-												<left>20</left>
-												<top>14</top>
-												<width>690</width>
-												<height>256</height>
-												<texture border="26" colordiffuse="FF1B1E25">lumen/card26.png</texture>
-											</control>
-										</control>
-										<include content="L_Shuts300" condition="!Skin.HasSetting(lumen_lite)">
-											<param name="id" value="3120" />
-										</include>
-										<control type="group">
-											<include content="L_Rides300" condition="!Skin.HasSetting(lumen_lite)">
-												<param name="id" value="3120" />
-											</include>
-											<include content="L_Closed300" condition="!Skin.HasSetting(lumen_lite)">
-												<param name="id" value="3120" />
-											</include>
-											<control type="label">
-												<left>46</left>
-												<top>34</top>
-												<width>250</width>
-												<height>40</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_MenuFocus</font>
-												<textcolor>FFFFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(main)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>74</top>
-												<width>250</width>
-												<height>34</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Card</font>
-												<textcolor>99FFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(kind)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>108</top>
-												<width>250</width>
-												<height>34</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Card</font>
-												<textcolor>99FFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(sound)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>156</top>
-												<width>250</width>
-												<height>44</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Search</font>
-												<textcolor>FFFFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(size)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="group">
-												<left>-104</left>
-												<top>156</top>
-												<include content="L_SrcRowPills">
-													<param name="lane" value="FFFFFFFF" />
-													<param name="chiptext" value="FF141416" />
-													<param name="ring" value="47FFFFFF" />
-												</include>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>212</top>
-												<width>420</width>
-												<height>34</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Small</font>
-												<textcolor>80FFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(un)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="group">
-												<include content="L_SrcCardFacts" condition="!Skin.HasSetting(lumen_lite)">
-													<param name="id" value="3120" />
-												</include>
-												<control type="label">
-													<left>338</left>
-													<top>34</top>
-													<width>142</width>
-													<height>36</height>
-													<align>left</align>
-													<aligny>center</aligny>
-													<font>L_Card</font>
-													<textcolor>80FFFFFF</textcolor>
-													<label>$LOCALIZE[31353]</label>
-													<scroll>false</scroll>
-												</control>
-												<control type="label">
-													<left>482</left>
-													<top>34</top>
-													<width>212</width>
-													<height>36</height>
-													<align>left</align>
-													<aligny>center</aligny>
-													<font>L_Card</font>
-													<textcolor>F2FFFFFF</textcolor>
-													<label>$INFO[ListItem.Property(group)]</label>
-													<scroll>false</scroll>
-												</control>
-												<control type="label">
-													<left>338</left>
-													<top>76</top>
-													<width>142</width>
-													<height>36</height>
-													<align>left</align>
-													<aligny>center</aligny>
-													<font>L_Card</font>
-													<textcolor>80FFFFFF</textcolor>
-													<label>$LOCALIZE[31354]</label>
-													<scroll>false</scroll>
-												</control>
-												<control type="label">
-													<left>482</left>
-													<top>76</top>
-													<width>212</width>
-													<height>36</height>
-													<align>left</align>
-													<aligny>center</aligny>
-													<font>L_Card</font>
-													<textcolor>F2FFFFFF</textcolor>
-													<label>$INFO[ListItem.Property(codec)]</label>
-													<scroll>false</scroll>
-												</control>
-												<control type="label">
-													<left>338</left>
-													<top>118</top>
-													<width>142</width>
-													<height>36</height>
-													<align>left</align>
-													<aligny>center</aligny>
-													<font>L_Card</font>
-													<textcolor>80FFFFFF</textcolor>
-													<label>$LOCALIZE[31352]</label>
-													<scroll>false</scroll>
-												</control>
-												<control type="label">
-													<left>482</left>
-													<top>118</top>
-													<width>212</width>
-													<height>36</height>
-													<align>left</align>
-													<aligny>center</aligny>
-													<font>L_Card</font>
-													<textcolor>F2FFFFFF</textcolor>
-													<label>$INFO[ListItem.Property(need)]</label>
-													<scroll>false</scroll>
-												</control>
-												<control type="label">
-													<left>338</left>
-													<top>160</top>
-													<width>142</width>
-													<height>36</height>
-													<align>left</align>
-													<aligny>center</aligny>
-													<font>L_Card</font>
-													<textcolor>80FFFFFF</textcolor>
-													<label>$LOCALIZE[31845]</label>
-													<scroll>false</scroll>
-												</control>
-												<control type="label">
-													<left>482</left>
-													<top>160</top>
-													<width>212</width>
-													<height>36</height>
-													<align>left</align>
-													<aligny>center</aligny>
-													<font>L_Card</font>
-													<textcolor>F2FFFFFF</textcolor>
-													<label>$INFO[ListItem.Property(found)]</label>
-													<scroll>false</scroll>
-												</control>
-												<control type="label">
-													<left>338</left>
-													<top>202</top>
-													<width>142</width>
-													<height>36</height>
-													<align>left</align>
-													<aligny>center</aligny>
-													<font>L_Card</font>
-													<textcolor>80FFFFFF</textcolor>
-													<label>$INFO[ListItem.Property(on)]</label>
-													<scroll>false</scroll>
-												</control>
-												<control type="label">
-													<left>482</left>
-													<top>202</top>
-													<width>212</width>
-													<height>36</height>
-													<align>left</align>
-													<aligny>center</aligny>
-													<font>L_Card</font>
-													<textcolor>F2FFFFFF</textcolor>
-													<label>$INFO[ListItem.Property(status)]</label>
-													<scroll>false</scroll>
-												</control>
-											</control>
-										</control>
-									</focusedlayout>
-									<focusedlayout width="322" height="290" condition="!Control.HasFocus(3120)">
-										<control type="image">
-											<left>20</left>
-											<top>14</top>
-											<width>300</width>
-											<height>256</height>
-											<texture border="26" colordiffuse="FF1B1E25">lumen/card26.png</texture>
-										</control>
-										<control type="group">
-											<animation effect="fade" start="50" end="50" time="0" condition="ListItem.Property(off)">Conditional</animation>
-											<control type="label">
-												<left>46</left>
-												<top>34</top>
-												<width>250</width>
-												<height>40</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_MenuFocus</font>
-												<textcolor>FFFFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(main)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>74</top>
-												<width>250</width>
-												<height>34</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Card</font>
-												<textcolor>99FFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(kind)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>108</top>
-												<width>250</width>
-												<height>34</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Card</font>
-												<textcolor>99FFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(sound)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>156</top>
-												<width>250</width>
-												<height>44</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Search</font>
-												<textcolor>FFFFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(size)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="group">
-												<left>-104</left>
-												<top>156</top>
-												<include content="L_SrcRowPills">
-													<param name="lane" value="FFFFFFFF" />
-													<param name="chiptext" value="FF141416" />
-													<param name="ring" value="47FFFFFF" />
-												</include>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>212</top>
-												<width>420</width>
-												<height>34</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Small</font>
-												<textcolor>80FFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(un)]</label>
-												<scroll>false</scroll>
-											</control>
-										</control>
-									</focusedlayout>
-								</control>
-								<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
-									<param name="of" value="3120" />
-									<param name="left" value="322" />
-									<param name="top" value="6" />
-									<param name="w" value="706" />
-									<param name="h" value="272" />
-									<param name="at" value="Position" />
-									<param name="by" value="322,0" />
-									<param name="first" value="false" />
-									<param name="texture" value="lumen/ring_landscape_src.png" />
-									<param name="colour" value="FFFFFFFF" />
-									<param name="border" value="40" />
-									<param name="shown" value="Control.HasFocus(3120)" />
-								</include>
-								<include content="L_SrcShelfRing" condition="Skin.HasSetting(lumen_lite)">
-									<param name="id" value="3120" />
-								</include>
-							</control>
-						</control>
-						<control type="group">
-							<height>S_high880</height>
-							<visible>!String.IsEmpty(Window(Home).Property(lumen.src.sh3.q))</visible>
-							<control type="group">
-								<left>0</left>
-								<top>120</top>
-								<include content="L_SrcMove" condition="!Skin.HasSetting(lumen_lite)">
-									<param name="on" value="Control.HasFocus(3140)" />
-									<param name="effect" value="fade" />
-									<param name="start" value="100" />
-									<param name="end" value="25" />
-									<param name="time" value="220" />
-									<param name="back" value="220" />
-									<param name="delay" value="0" />
-									<param name="center" value="auto" />
-								</include>
-								<include content="L_SrcMove" condition="Skin.HasSetting(lumen_lite)">
-									<param name="on" value="Control.HasFocus(3140)" />
-									<param name="effect" value="fade" />
-									<param name="start" value="100" />
-									<param name="end" value="25" />
-									<param name="time" value="0" />
-									<param name="back" value="0" />
-									<param name="delay" value="0" />
-									<param name="center" value="auto" />
-								</include>
-								<include content="L_SrcMove" condition="!Skin.HasSetting(lumen_lite)">
-									<param name="on" value="Control.HasFocus(3110) | Control.HasFocus(3120)" />
-									<param name="effect" value="fade" />
-									<param name="start" value="100" />
-									<param name="end" value="55" />
-									<param name="time" value="220" />
-									<param name="back" value="220" />
-									<param name="delay" value="0" />
-									<param name="center" value="auto" />
-								</include>
-								<include content="L_SrcMove" condition="Skin.HasSetting(lumen_lite)">
-									<param name="on" value="Control.HasFocus(3110) | Control.HasFocus(3120)" />
-									<param name="effect" value="fade" />
-									<param name="start" value="100" />
-									<param name="end" value="55" />
-									<param name="time" value="0" />
-									<param name="back" value="0" />
-									<param name="delay" value="0" />
-									<param name="center" value="auto" />
-								</include>
-								<control type="label">
-									<left>110</left>
-									<top>24</top>
-									<width>210</width>
-									<height>70</height>
-									<align>left</align>
-									<aligny>center</aligny>
-									<font>L_OSDTitle</font>
-									<textcolor>FFFFFFFF</textcolor>
-									<label>$INFO[Window(Home).Property(lumen.src.sh3.q)]</label>
-									<scroll>false</scroll>
-								</control>
-								<control type="label">
-									<left>112</left>
-									<top>92</top>
-									<width>210</width>
-									<height>34</height>
-									<align>left</align>
-									<aligny>center</aligny>
-									<font>L_Card</font>
-									<textcolor>8CFFFFFF</textcolor>
-									<label>$INFO[Window(Home).Property(lumen.src.sh3.n)]</label>
-									<scroll>false</scroll>
-								</control>
-								<control type="list" id="3130">
-									<animation effect="fade" start="100" end="100" time="0" reversible="false">Focus</animation>
-									<animation effect="fade" start="100" end="100" time="0" reversible="false">Unfocus</animation>
-									<left>310</left>
-									<top>0</top>
-									<width>S_right1610</width>
-									<height>290</height>
-									<orientation>horizontal</orientation>
-									<scrolltime tween="cubic" easing="out">260</scrolltime>
-									<onup>3120</onup>
-									<ondown condition="!String.IsEmpty(Window(Home).Property(lumen.src.sh4.q))">3140</ondown>
-									<ondown condition="!!String.IsEmpty(Window(Home).Property(lumen.src.sh4.q))">noop</ondown>
-									<onleft>noop</onleft>
-									<onright>noop</onright>
-									<itemlayout width="322" height="290">
-										<control type="image">
-											<left>20</left>
-											<top>14</top>
-											<width>300</width>
-											<height>256</height>
-											<texture border="26" colordiffuse="FF1B1E25">lumen/card26.png</texture>
-										</control>
-										<control type="group">
-											<animation effect="fade" start="50" end="50" time="0" condition="ListItem.Property(off)">Conditional</animation>
-											<control type="label">
-												<left>46</left>
-												<top>34</top>
-												<width>250</width>
-												<height>40</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_MenuFocus</font>
-												<textcolor>FFFFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(main)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>74</top>
-												<width>250</width>
-												<height>34</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Card</font>
-												<textcolor>99FFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(kind)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>108</top>
-												<width>250</width>
-												<height>34</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Card</font>
-												<textcolor>99FFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(sound)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>156</top>
-												<width>250</width>
-												<height>44</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Search</font>
-												<textcolor>FFFFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(size)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="group">
-												<left>-104</left>
-												<top>156</top>
-												<include content="L_SrcRowPills">
-													<param name="lane" value="FFFFFFFF" />
-													<param name="chiptext" value="FF141416" />
-													<param name="ring" value="47FFFFFF" />
-												</include>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>212</top>
-												<width>420</width>
-												<height>34</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Small</font>
-												<textcolor>80FFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(un)]</label>
-												<scroll>false</scroll>
-											</control>
-										</control>
-									</itemlayout>
-									<focusedlayout width="712" height="290" condition="Control.HasFocus(3130)">
-										<control type="group">
-											<include content="L_Turns300" condition="!Skin.HasSetting(lumen_lite)">
-												<param name="id" value="3130" />
-											</include>
-											<control type="image">
-												<left>20</left>
-												<top>14</top>
-												<width>690</width>
-												<height>256</height>
-												<texture border="26" colordiffuse="FF1B1E25">lumen/card26.png</texture>
-											</control>
-										</control>
-										<include content="L_Shuts300" condition="!Skin.HasSetting(lumen_lite)">
-											<param name="id" value="3130" />
-										</include>
-										<control type="group">
-											<include content="L_Rides300" condition="!Skin.HasSetting(lumen_lite)">
-												<param name="id" value="3130" />
-											</include>
-											<include content="L_Closed300" condition="!Skin.HasSetting(lumen_lite)">
-												<param name="id" value="3130" />
-											</include>
-											<control type="label">
-												<left>46</left>
-												<top>34</top>
-												<width>250</width>
-												<height>40</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_MenuFocus</font>
-												<textcolor>FFFFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(main)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>74</top>
-												<width>250</width>
-												<height>34</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Card</font>
-												<textcolor>99FFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(kind)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>108</top>
-												<width>250</width>
-												<height>34</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Card</font>
-												<textcolor>99FFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(sound)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>156</top>
-												<width>250</width>
-												<height>44</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Search</font>
-												<textcolor>FFFFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(size)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="group">
-												<left>-104</left>
-												<top>156</top>
-												<include content="L_SrcRowPills">
-													<param name="lane" value="FFFFFFFF" />
-													<param name="chiptext" value="FF141416" />
-													<param name="ring" value="47FFFFFF" />
-												</include>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>212</top>
-												<width>420</width>
-												<height>34</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Small</font>
-												<textcolor>80FFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(un)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="group">
-												<include content="L_SrcCardFacts" condition="!Skin.HasSetting(lumen_lite)">
-													<param name="id" value="3130" />
-												</include>
-												<control type="label">
-													<left>338</left>
-													<top>34</top>
-													<width>142</width>
-													<height>36</height>
-													<align>left</align>
-													<aligny>center</aligny>
-													<font>L_Card</font>
-													<textcolor>80FFFFFF</textcolor>
-													<label>$LOCALIZE[31353]</label>
-													<scroll>false</scroll>
-												</control>
-												<control type="label">
-													<left>482</left>
-													<top>34</top>
-													<width>212</width>
-													<height>36</height>
-													<align>left</align>
-													<aligny>center</aligny>
-													<font>L_Card</font>
-													<textcolor>F2FFFFFF</textcolor>
-													<label>$INFO[ListItem.Property(group)]</label>
-													<scroll>false</scroll>
-												</control>
-												<control type="label">
-													<left>338</left>
-													<top>76</top>
-													<width>142</width>
-													<height>36</height>
-													<align>left</align>
-													<aligny>center</aligny>
-													<font>L_Card</font>
-													<textcolor>80FFFFFF</textcolor>
-													<label>$LOCALIZE[31354]</label>
-													<scroll>false</scroll>
-												</control>
-												<control type="label">
-													<left>482</left>
-													<top>76</top>
-													<width>212</width>
-													<height>36</height>
-													<align>left</align>
-													<aligny>center</aligny>
-													<font>L_Card</font>
-													<textcolor>F2FFFFFF</textcolor>
-													<label>$INFO[ListItem.Property(codec)]</label>
-													<scroll>false</scroll>
-												</control>
-												<control type="label">
-													<left>338</left>
-													<top>118</top>
-													<width>142</width>
-													<height>36</height>
-													<align>left</align>
-													<aligny>center</aligny>
-													<font>L_Card</font>
-													<textcolor>80FFFFFF</textcolor>
-													<label>$LOCALIZE[31352]</label>
-													<scroll>false</scroll>
-												</control>
-												<control type="label">
-													<left>482</left>
-													<top>118</top>
-													<width>212</width>
-													<height>36</height>
-													<align>left</align>
-													<aligny>center</aligny>
-													<font>L_Card</font>
-													<textcolor>F2FFFFFF</textcolor>
-													<label>$INFO[ListItem.Property(need)]</label>
-													<scroll>false</scroll>
-												</control>
-												<control type="label">
-													<left>338</left>
-													<top>160</top>
-													<width>142</width>
-													<height>36</height>
-													<align>left</align>
-													<aligny>center</aligny>
-													<font>L_Card</font>
-													<textcolor>80FFFFFF</textcolor>
-													<label>$LOCALIZE[31845]</label>
-													<scroll>false</scroll>
-												</control>
-												<control type="label">
-													<left>482</left>
-													<top>160</top>
-													<width>212</width>
-													<height>36</height>
-													<align>left</align>
-													<aligny>center</aligny>
-													<font>L_Card</font>
-													<textcolor>F2FFFFFF</textcolor>
-													<label>$INFO[ListItem.Property(found)]</label>
-													<scroll>false</scroll>
-												</control>
-												<control type="label">
-													<left>338</left>
-													<top>202</top>
-													<width>142</width>
-													<height>36</height>
-													<align>left</align>
-													<aligny>center</aligny>
-													<font>L_Card</font>
-													<textcolor>80FFFFFF</textcolor>
-													<label>$INFO[ListItem.Property(on)]</label>
-													<scroll>false</scroll>
-												</control>
-												<control type="label">
-													<left>482</left>
-													<top>202</top>
-													<width>212</width>
-													<height>36</height>
-													<align>left</align>
-													<aligny>center</aligny>
-													<font>L_Card</font>
-													<textcolor>F2FFFFFF</textcolor>
-													<label>$INFO[ListItem.Property(status)]</label>
-													<scroll>false</scroll>
-												</control>
-											</control>
-										</control>
-									</focusedlayout>
-									<focusedlayout width="322" height="290" condition="!Control.HasFocus(3130)">
-										<control type="image">
-											<left>20</left>
-											<top>14</top>
-											<width>300</width>
-											<height>256</height>
-											<texture border="26" colordiffuse="FF1B1E25">lumen/card26.png</texture>
-										</control>
-										<control type="group">
-											<animation effect="fade" start="50" end="50" time="0" condition="ListItem.Property(off)">Conditional</animation>
-											<control type="label">
-												<left>46</left>
-												<top>34</top>
-												<width>250</width>
-												<height>40</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_MenuFocus</font>
-												<textcolor>FFFFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(main)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>74</top>
-												<width>250</width>
-												<height>34</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Card</font>
-												<textcolor>99FFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(kind)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>108</top>
-												<width>250</width>
-												<height>34</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Card</font>
-												<textcolor>99FFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(sound)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>156</top>
-												<width>250</width>
-												<height>44</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Search</font>
-												<textcolor>FFFFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(size)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="group">
-												<left>-104</left>
-												<top>156</top>
-												<include content="L_SrcRowPills">
-													<param name="lane" value="FFFFFFFF" />
-													<param name="chiptext" value="FF141416" />
-													<param name="ring" value="47FFFFFF" />
-												</include>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>212</top>
-												<width>420</width>
-												<height>34</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Small</font>
-												<textcolor>80FFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(un)]</label>
-												<scroll>false</scroll>
-											</control>
-										</control>
-									</focusedlayout>
-								</control>
-								<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
-									<param name="of" value="3130" />
-									<param name="left" value="322" />
-									<param name="top" value="6" />
-									<param name="w" value="706" />
-									<param name="h" value="272" />
-									<param name="at" value="Position" />
-									<param name="by" value="322,0" />
-									<param name="first" value="false" />
-									<param name="texture" value="lumen/ring_landscape_src.png" />
-									<param name="colour" value="FFFFFFFF" />
-									<param name="border" value="40" />
-									<param name="shown" value="Control.HasFocus(3130)" />
-								</include>
-								<include content="L_SrcShelfRing" condition="Skin.HasSetting(lumen_lite)">
-									<param name="id" value="3130" />
-								</include>
-							</control>
-						</control>
-						<control type="group">
-							<height>S_high880</height>
-							<visible>!String.IsEmpty(Window(Home).Property(lumen.src.sh4.q))</visible>
-							<control type="group">
-								<left>0</left>
-								<top>120</top>
-								<include content="L_SrcMove" condition="!Skin.HasSetting(lumen_lite)">
-									<param name="on" value="Control.HasFocus(3110) | Control.HasFocus(3120) | Control.HasFocus(3130)" />
-									<param name="effect" value="fade" />
-									<param name="start" value="100" />
-									<param name="end" value="55" />
-									<param name="time" value="220" />
-									<param name="back" value="220" />
-									<param name="delay" value="0" />
-									<param name="center" value="auto" />
-								</include>
-								<include content="L_SrcMove" condition="Skin.HasSetting(lumen_lite)">
-									<param name="on" value="Control.HasFocus(3110) | Control.HasFocus(3120) | Control.HasFocus(3130)" />
-									<param name="effect" value="fade" />
-									<param name="start" value="100" />
-									<param name="end" value="55" />
-									<param name="time" value="0" />
-									<param name="back" value="0" />
-									<param name="delay" value="0" />
-									<param name="center" value="auto" />
-								</include>
-								<control type="label">
-									<left>110</left>
-									<top>24</top>
-									<width>210</width>
-									<height>70</height>
-									<align>left</align>
-									<aligny>center</aligny>
-									<font>L_OSDTitle</font>
-									<textcolor>FFFFFFFF</textcolor>
-									<label>$INFO[Window(Home).Property(lumen.src.sh4.q)]</label>
-									<scroll>false</scroll>
-								</control>
-								<control type="label">
-									<left>112</left>
-									<top>92</top>
-									<width>210</width>
-									<height>34</height>
-									<align>left</align>
-									<aligny>center</aligny>
-									<font>L_Card</font>
-									<textcolor>8CFFFFFF</textcolor>
-									<label>$INFO[Window(Home).Property(lumen.src.sh4.n)]</label>
-									<scroll>false</scroll>
-								</control>
-								<control type="list" id="3140">
-									<animation effect="fade" start="100" end="100" time="0" reversible="false">Focus</animation>
-									<animation effect="fade" start="100" end="100" time="0" reversible="false">Unfocus</animation>
-									<left>310</left>
-									<top>0</top>
-									<width>S_right1610</width>
-									<height>290</height>
-									<orientation>horizontal</orientation>
-									<scrolltime tween="cubic" easing="out">260</scrolltime>
-									<onup>3130</onup>
-									<ondown>noop</ondown>
-									<onleft>noop</onleft>
-									<onright>noop</onright>
-									<itemlayout width="322" height="290">
-										<control type="image">
-											<left>20</left>
-											<top>14</top>
-											<width>300</width>
-											<height>256</height>
-											<texture border="26" colordiffuse="FF1B1E25">lumen/card26.png</texture>
-										</control>
-										<control type="group">
-											<animation effect="fade" start="50" end="50" time="0" condition="ListItem.Property(off)">Conditional</animation>
-											<control type="label">
-												<left>46</left>
-												<top>34</top>
-												<width>250</width>
-												<height>40</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_MenuFocus</font>
-												<textcolor>FFFFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(main)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>74</top>
-												<width>250</width>
-												<height>34</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Card</font>
-												<textcolor>99FFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(kind)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>108</top>
-												<width>250</width>
-												<height>34</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Card</font>
-												<textcolor>99FFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(sound)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>156</top>
-												<width>250</width>
-												<height>44</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Search</font>
-												<textcolor>FFFFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(size)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="group">
-												<left>-104</left>
-												<top>156</top>
-												<include content="L_SrcRowPills">
-													<param name="lane" value="FFFFFFFF" />
-													<param name="chiptext" value="FF141416" />
-													<param name="ring" value="47FFFFFF" />
-												</include>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>212</top>
-												<width>420</width>
-												<height>34</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Small</font>
-												<textcolor>80FFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(un)]</label>
-												<scroll>false</scroll>
-											</control>
-										</control>
-									</itemlayout>
-									<focusedlayout width="712" height="290" condition="Control.HasFocus(3140)">
-										<control type="group">
-											<include content="L_Turns300" condition="!Skin.HasSetting(lumen_lite)">
-												<param name="id" value="3140" />
-											</include>
-											<control type="image">
-												<left>20</left>
-												<top>14</top>
-												<width>690</width>
-												<height>256</height>
-												<texture border="26" colordiffuse="FF1B1E25">lumen/card26.png</texture>
-											</control>
-										</control>
-										<include content="L_Shuts300" condition="!Skin.HasSetting(lumen_lite)">
-											<param name="id" value="3140" />
-										</include>
-										<control type="group">
-											<include content="L_Rides300" condition="!Skin.HasSetting(lumen_lite)">
-												<param name="id" value="3140" />
-											</include>
-											<include content="L_Closed300" condition="!Skin.HasSetting(lumen_lite)">
-												<param name="id" value="3140" />
-											</include>
-											<control type="label">
-												<left>46</left>
-												<top>34</top>
-												<width>250</width>
-												<height>40</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_MenuFocus</font>
-												<textcolor>FFFFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(main)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>74</top>
-												<width>250</width>
-												<height>34</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Card</font>
-												<textcolor>99FFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(kind)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>108</top>
-												<width>250</width>
-												<height>34</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Card</font>
-												<textcolor>99FFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(sound)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>156</top>
-												<width>250</width>
-												<height>44</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Search</font>
-												<textcolor>FFFFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(size)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="group">
-												<left>-104</left>
-												<top>156</top>
-												<include content="L_SrcRowPills">
-													<param name="lane" value="FFFFFFFF" />
-													<param name="chiptext" value="FF141416" />
-													<param name="ring" value="47FFFFFF" />
-												</include>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>212</top>
-												<width>420</width>
-												<height>34</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Small</font>
-												<textcolor>80FFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(un)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="group">
-												<include content="L_SrcCardFacts" condition="!Skin.HasSetting(lumen_lite)">
-													<param name="id" value="3140" />
-												</include>
-												<control type="label">
-													<left>338</left>
-													<top>34</top>
-													<width>142</width>
-													<height>36</height>
-													<align>left</align>
-													<aligny>center</aligny>
-													<font>L_Card</font>
-													<textcolor>80FFFFFF</textcolor>
-													<label>$LOCALIZE[31353]</label>
-													<scroll>false</scroll>
-												</control>
-												<control type="label">
-													<left>482</left>
-													<top>34</top>
-													<width>212</width>
-													<height>36</height>
-													<align>left</align>
-													<aligny>center</aligny>
-													<font>L_Card</font>
-													<textcolor>F2FFFFFF</textcolor>
-													<label>$INFO[ListItem.Property(group)]</label>
-													<scroll>false</scroll>
-												</control>
-												<control type="label">
-													<left>338</left>
-													<top>76</top>
-													<width>142</width>
-													<height>36</height>
-													<align>left</align>
-													<aligny>center</aligny>
-													<font>L_Card</font>
-													<textcolor>80FFFFFF</textcolor>
-													<label>$LOCALIZE[31354]</label>
-													<scroll>false</scroll>
-												</control>
-												<control type="label">
-													<left>482</left>
-													<top>76</top>
-													<width>212</width>
-													<height>36</height>
-													<align>left</align>
-													<aligny>center</aligny>
-													<font>L_Card</font>
-													<textcolor>F2FFFFFF</textcolor>
-													<label>$INFO[ListItem.Property(codec)]</label>
-													<scroll>false</scroll>
-												</control>
-												<control type="label">
-													<left>338</left>
-													<top>118</top>
-													<width>142</width>
-													<height>36</height>
-													<align>left</align>
-													<aligny>center</aligny>
-													<font>L_Card</font>
-													<textcolor>80FFFFFF</textcolor>
-													<label>$LOCALIZE[31352]</label>
-													<scroll>false</scroll>
-												</control>
-												<control type="label">
-													<left>482</left>
-													<top>118</top>
-													<width>212</width>
-													<height>36</height>
-													<align>left</align>
-													<aligny>center</aligny>
-													<font>L_Card</font>
-													<textcolor>F2FFFFFF</textcolor>
-													<label>$INFO[ListItem.Property(need)]</label>
-													<scroll>false</scroll>
-												</control>
-												<control type="label">
-													<left>338</left>
-													<top>160</top>
-													<width>142</width>
-													<height>36</height>
-													<align>left</align>
-													<aligny>center</aligny>
-													<font>L_Card</font>
-													<textcolor>80FFFFFF</textcolor>
-													<label>$LOCALIZE[31845]</label>
-													<scroll>false</scroll>
-												</control>
-												<control type="label">
-													<left>482</left>
-													<top>160</top>
-													<width>212</width>
-													<height>36</height>
-													<align>left</align>
-													<aligny>center</aligny>
-													<font>L_Card</font>
-													<textcolor>F2FFFFFF</textcolor>
-													<label>$INFO[ListItem.Property(found)]</label>
-													<scroll>false</scroll>
-												</control>
-												<control type="label">
-													<left>338</left>
-													<top>202</top>
-													<width>142</width>
-													<height>36</height>
-													<align>left</align>
-													<aligny>center</aligny>
-													<font>L_Card</font>
-													<textcolor>80FFFFFF</textcolor>
-													<label>$INFO[ListItem.Property(on)]</label>
-													<scroll>false</scroll>
-												</control>
-												<control type="label">
-													<left>482</left>
-													<top>202</top>
-													<width>212</width>
-													<height>36</height>
-													<align>left</align>
-													<aligny>center</aligny>
-													<font>L_Card</font>
-													<textcolor>F2FFFFFF</textcolor>
-													<label>$INFO[ListItem.Property(status)]</label>
-													<scroll>false</scroll>
-												</control>
-											</control>
-										</control>
-									</focusedlayout>
-									<focusedlayout width="322" height="290" condition="!Control.HasFocus(3140)">
-										<control type="image">
-											<left>20</left>
-											<top>14</top>
-											<width>300</width>
-											<height>256</height>
-											<texture border="26" colordiffuse="FF1B1E25">lumen/card26.png</texture>
-										</control>
-										<control type="group">
-											<animation effect="fade" start="50" end="50" time="0" condition="ListItem.Property(off)">Conditional</animation>
-											<control type="label">
-												<left>46</left>
-												<top>34</top>
-												<width>250</width>
-												<height>40</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_MenuFocus</font>
-												<textcolor>FFFFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(main)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>74</top>
-												<width>250</width>
-												<height>34</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Card</font>
-												<textcolor>99FFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(kind)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>108</top>
-												<width>250</width>
-												<height>34</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Card</font>
-												<textcolor>99FFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(sound)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>156</top>
-												<width>250</width>
-												<height>44</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Search</font>
-												<textcolor>FFFFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(size)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="group">
-												<left>-104</left>
-												<top>156</top>
-												<include content="L_SrcRowPills">
-													<param name="lane" value="FFFFFFFF" />
-													<param name="chiptext" value="FF141416" />
-													<param name="ring" value="47FFFFFF" />
-												</include>
-											</control>
-											<control type="label">
-												<left>46</left>
-												<top>212</top>
-												<width>420</width>
-												<height>34</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Small</font>
-												<textcolor>80FFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(un)]</label>
-												<scroll>false</scroll>
-											</control>
-										</control>
-									</focusedlayout>
-								</control>
-								<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
-									<param name="of" value="3140" />
-									<param name="left" value="322" />
-									<param name="top" value="6" />
-									<param name="w" value="706" />
-									<param name="h" value="272" />
-									<param name="at" value="Position" />
-									<param name="by" value="322,0" />
-									<param name="first" value="false" />
-									<param name="texture" value="lumen/ring_landscape_src.png" />
-									<param name="colour" value="FFFFFFFF" />
-									<param name="border" value="40" />
-									<param name="shown" value="Control.HasFocus(3140)" />
-								</include>
-								<include content="L_SrcShelfRing" condition="Skin.HasSetting(lumen_lite)">
-									<param name="id" value="3140" />
-								</include>
-							</control>
-						</control>
-					</control>
-					<control type="label">
-						<left>110</left>
-						<top>294</top>
-						<width>1070</width>
-						<height>100</height>
-						<align>left</align>
-						<aligny>top</aligny>
-						<font>L_Plot</font>
-						<textcolor>99FFFFFF</textcolor>
-						<label>$LOCALIZE[31838]</label>
-						<visible>String.IsEqual(Window.Property(src.empty),1)</visible>
-						<scroll>false</scroll>
-					</control>
+				<control type="label">
+					<left>110</left>
+					<top>294</top>
+					<width>1070</width>
+					<height>100</height>
+					<align>left</align>
+					<aligny>top</aligny>
+					<font>L_Plot</font>
+					<textcolor>99FFFFFF</textcolor>
+					<label>$LOCALIZE[31838]</label>
+					<visible>String.IsEqual(Window.Property(src.empty),1)</visible>
+					<scroll>false</scroll>
 				</control>
 			</control>
 			<control type="group">

@@ -295,7 +295,7 @@ def lane(kind, states, codes, own, wide):
 		return {}
 	wide = wide if wide <= len(states) else 0
 	letters = ''.join({'yes': 'y', 'checking': 'c'}.get(state, 'n') for state in states)
-	props = {'p' + kind: '%s_n%dw%d_%s' % (kind, len(states), wide, letters), kind + '_busy': '1' if 'c' in letters else ''}
+	props = {'p' + kind: '%s_n%dw%d_%s' % (kind, len(states), wide, letters), '%sv%d' % (kind, wide): '1', kind + '_busy': '1' if 'c' in letters else ''}
 	for i, letter in enumerate(letters, 1):
 		place = '%d%s' % (i, 'w' if i == wide else 'm' if 0 < wide < i else '')
 		props['%s%s%s' % (kind, place, 'y' if letter == 'y' else 'n')] = codes[i - 1] if letter == 'y' else own[i - 1]
@@ -372,7 +372,7 @@ def look():
 
 
 def _lane_names(kind):
-	return ['p' + kind, kind + '_busy', *('%s%d%s%s' % (kind, n, place, state) for n in (1, 2, 3) for place in ('', 'w', 'm') for state in 'yn')]
+	return ['p' + kind, kind + '_busy', *('%sv%d' % (kind, n) for n in range(4)), *('%s%d%s%s' % (kind, n, place, state) for n in (1, 2, 3) for place in ('', 'w', 'm') for state in 'yn')]
 
 
 PICK_PILLS = tuple(_lane_names('s'))  # lane()'s properties: the subtitles'

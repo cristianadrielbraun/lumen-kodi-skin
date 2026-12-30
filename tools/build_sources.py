@@ -296,11 +296,98 @@ def unfold_look():
 
 
 CARD, WIDE, TALL, GAP = 300, 690, 256, 22
-PITCH, SEEN, PEEK = 300, 880, 105  # from shelf to shelf, how much of them is seen, and how much of the last one over the one with the focus
+PITCH, PEEK, HEAD_TALL = 300, 105, 200  # from shelf to shelf, how much of the last one is seen over the one with the focus, and the page's head over them
+
+
+OPENS = WIDE - CARD  # how much wider the card with the focus is, and so how far those after it move
+ROWED = 260  # ms from shelf to shelf: the scroll, the ring, the card that opens and the one that closes
+SHELF_CLOCK = 7731100  # a hidden group that says when the shelves have been there for a while
+AFTER = 'Integer.IsGreater(ListItem.CurrentItem,Container($PARAM[id]).CurrentItem)'
+
+
+def shelf_turns(id):
+	"""(on, gained, lost): shelf id has the focus; it got it, or lost it, less than ROWED ms ago. The clocks (shelf_clocks) are groups that count as there only after a delay."""
+	on = 'Control.HasFocus(%s)' % id
+	since = '%s + Control.IsVisible(%d)' % (NOT_LITE, SHELF_CLOCK)
+	return on, '%s + !Control.IsVisible(77%s1) + %s' % (on, id, since), '!%s + !Control.IsVisible(77%s2) + %s' % (on, id, since)
+
+
+def shelf_clocks():
+	clock = lambda id, when, late: '<control type="group" id="%s">%s%s</control>' % (id, vis(when), ''.join(
+		'<animation effect="fade" start="100" end="100" delay="%d" time="1" reversible="false">%s</animation>' % (late, kind) for kind in ('WindowOpen', 'Visible')))
+	return (clock(SHELF_CLOCK, '!String.IsEmpty(%s)' % (WIN % 'sh1.q'), 600) +
+		''.join(clock('77%d1' % id, 'Control.HasFocus(%d)' % id, ROWED + 40) + clock('77%d2' % id, '!Control.HasFocus(%d)' % id, ROWED + 40) for id in SHELVES))
+
+
+def once(when, *effects):
+	"""Runs while `when` holds, and leaves nothing behind: it ends where things are without it."""
+	return '<animation type="Conditional" reversible="false" condition="%s">%s</animation>' % (escape(when), ''.join(
+		'<effect type="%s" start="%s" end="%s" time="%d"%s%s />' % (effect, start, end, time, OUT if effect != 'fade' else '', more) for effect, start, end, time, more in effects))
+
+
+def parts(whole, time, every):
+	"""[(ms, how much)]: `whole` in whole numbers, eased out. Kodi keeps a text ready to draw for as long as it moves by whole pixels and keeps its colour and strength; anything
+	between has it laid out and sent to the graphics chip again, for every picture: as the shelves went by, that was each text of each card."""
+	out, done = [], 0
+	for at in range(0, time, every):
+		to = round(whole * (1 - (1 - min(1, (at + every) / time)) ** 3))
+		if to != done:
+			out.append((at, to - done))
+			done = to
+	return out
+
+
+def slides_in(x, y, time=ROWED, every=8):
+	"""The effects of a slide from x,y to where things are; one of the two is 0."""
+	return ''.join('<effect type="slide" start="%s" end="0,0" time="1" delay="%d" />' % ('%d,0' % n if x else '0,%d' % n, at) for at, n in parts(x or y, time, every))
+
+
+def slides_to(y, time=ROWED, every=4):
+	return ''.join('<effect type="slide" start="0,0" end="0,%d" time="1" delay="%d" />' % (n, at) for at, n in parts(y, time, every))
+
+
+def shelf_goes(when, y):
+	"""Down or up by y while `when` holds, and back."""
+	conditional = '<animation type="Conditional" reversible="false" condition="%s">%s</animation>'
+	return conditional % (escape('%s + [%s]' % (NOT_LITE, when)), slides_to(y)) + conditional % (escape('%s + ![%s]' % (NOT_LITE, when)), slides_in(0, y, every=4)) + use('L_SnapStep', LITE, at=when, by='0,%d' % y)
+
+
+def shelf_dims(when, end):
+	"""As strong as `end` % while `when` holds, in a few steps (parts)."""
+	n = 5
+	step = 100 * (end / 100) ** (1 / n)
+	fades = lambda *ends: ''.join('<effect type="fade" start="%.4g" end="%.4g" time="1" delay="%d" />' % (*ends, 16 + k * 40) for k in range(n))
+	conditional = '<animation type="Conditional" reversible="false" condition="%s">%s</animation>'
+	return (conditional % (escape('%s + [%s]' % (NOT_LITE, when)), fades(100, step)) + conditional % (escape('%s + ![%s]' % (NOT_LITE, when)), fades(step, 100)) +
+		conditional % (escape('%s + [%s]' % (LITE, when)), '<effect type="fade" start="%d" end="%d" time="0" />' % (end, end)))
+
+
+def shelf_includes():
+	"""How a shelf's cards open and close. A card has one layout with the focus and one without, whichever shelf the focus is on: a list whose layouts have conditions makes
+	all of its cards anew as they change, which was most of what a step from shelf to shelf took, and new cards don't move. So all of them are as wide as a closed one, the
+	open one lies over what is after it, and that is moved out of its way.
+	Along a shelf Kodi says it with Focus and Unfocus; from shelf to shelf it is the clocks (shelf_turns)."""
+	on, gained, lost = shelf_turns('$PARAM[id]')
+	thin = '%.3f,100' % (100 * CARD / WIDE)
+	left, right = (' center="%d,0"' % x for x in (20, 20 + WIDE))
+	gone = 'fade', 100, 0, 40, ' delay="%d"' % (ROWED - 40)  # by then it lies under the closed one, whose corners are rounder
+	turn, of = styles.turn, lambda name, *what: '<include name="L_Shelf%s"><definition>%s</definition></include>' % (name, ''.join(what))
+	shuts, grows = lambda center: ('zoom', '100,100', thin, ROWED, center), lambda center: ('zoom', thin, '100,100', ROWED, center)
+	_, _, plate = shelf_card()
+	stepped = '%s + [Container($PARAM[id]).OnNext | Container($PARAM[id]).OnPrevious]' % on
+	return (of('Shift', once('%s + %s' % (on, AFTER), ('slide', '%d,0' % OPENS, '%d,0' % OPENS, 0, ''))) +
+		of('Shifts', *('<animation type="Conditional" reversible="false" condition="%s">%s</animation>' % (escape('%s + %s' % (when, AFTER)), slides_in(x, 0)) for when, x in ((gained, -OPENS), (lost, OPENS)))) +
+		of('Turns', KEEPS_ON, turn('Unfocus', 'OnNext', shuts(left), gone), turn('Unfocus', 'OnPrevious', shuts(right), gone), turn('Focus', 'OnNext', grows(right)), turn('Focus', 'OnPrevious', grows(left))) +
+		of('Opens', once(gained, grows(left)), once(lost, shuts(left), gone)) +
+		of('Rides', KEEPS_ON, turn('Unfocus', 'OnPrevious', ('slide', '0,0', '%d,0' % OPENS, ROWED, '')), turn('Focus', 'OnNext', ('slide', '%d,0' % OPENS, '0,0', ROWED, ''))) +
+		of('Closed', group('<animation effect="fade" start="100" end="0" delay="40" time="180" condition="%s">Focus</animation>' % stepped, anim('Unfocus', 'fade', 0, 100, 160, stepped, ' delay="60"'),
+			group(anim('Focus', 'fade', 0, 0, 1, '![%s]' % stepped), plate(CARD)), when=on)) +
+		of('Closes', once(gained, ('fade', 100, 0, 180, ' delay="40"')), once(lost, ('fade', 0, 100, 160, ' delay="60"'))) +
+		of('Facts', anim('Focus', 'fade', 0, 100, 160, None, ' delay="130"'), anim('Unfocus', 'fade', 100, 0, 70)))
 
 
 def shelf_card():
-	"""(a card, the selected one). It opens as the cards of Home's Unfold do (build_row_styles.py turn_includes)."""
+	"""(a card, the selected one, its plate)."""
 	c, p = C, lambda what: '$INFO[ListItem.Property(%s)]' % what
 	plate = lambda w: image(20, 14, w, TALL, 'lumen/card26.png', 'FF1B1E25', border=26)
 	texts = (label(46, 34, 250, 40, 'L_MenuFocus', p('main')) + label(46, 74, 250, 34, 'L_Card', p('kind'), '99FFFFFF') + label(46, 108, 250, 34, 'L_Card', p('sound'), '99FFFFFF') +
@@ -309,9 +396,26 @@ def shelf_card():
 	facts = fact(0, loc('Release'), 'group') + fact(1, loc('Codec'), 'codec') + fact(2, loc('Needs'), 'need') + fact(3, loc('Found by'), 'found') + fact(4, p('on'), 'status')
 	dim = '<animation effect="fade" start="50" end="50" time="0" condition="ListItem.Property(off)">Conditional</animation>'
 	nl = lambda name: use(name, NOT_LITE, id='$PARAM[id]')
-	closed = plate(CARD) + group(dim, texts)
-	opened = group(nl('L_Turns300'), plate(WIDE)) + nl('L_Shuts300') + group(nl('L_Rides300'), nl('L_Closed300'), texts, group(nl('L_SrcCardFacts'), facts))
+	on, gained, lost = shelf_turns('$PARAM[id]')
+	open_, shut = '%s | [%s]' % (on, lost), '!%s | [%s]' % (on, gained)
+	closed = group(use('L_ShelfShift', id='$PARAM[id]'), nl('L_ShelfShifts'), plate(CARD), group(dim, texts))
+	opened = (group(nl('L_ShelfTurns'), group(nl('L_ShelfOpens'), plate(WIDE), when=open_)) +
+		group(nl('L_ShelfRides'), nl('L_ShelfClosed'), group(nl('L_ShelfCloses'), plate(CARD), when=shut), texts, group(nl('L_ShelfFacts'), facts, when=open_)))
 	return closed, opened, plate
+
+
+def shelf_ring():
+	"""One for all shelves: it goes along a shelf, and to the place on the next one. The first shelf stands higher than the others do once the page has scrolled to them."""
+	has = lambda id: 'Control.HasFocus(%d)' % id
+	others = ' | '.join(has(id) for id in SHELVES[1:])
+	at = lambda what: ' | '.join('[%s + %s]' % (has(id), what % id) for id in SHELVES[1:]) + ' | [![%s] + %s]' % (others, what % SHELVES[0])  # stays on the first one as the focus goes up from it
+	steps = ((others, '0,%d' % PEEK, ROWED), (at('Integer.IsGreater(Container(%d).Position,0)'), '%d,0' % (CARD + GAP), 180), (at('Integer.IsGreater(Container(%d).Position,1)'), '%d,0' % (CARD + GAP), 180),
+		(at(FEW), '-%d,0' % (CARD + GAP), 180))
+	return group(*(use(step, when, at=on, by=by, time=time) for on, by, time in steps for step, when in (('L_GlideStep', NOT_LITE), ('L_SnapStep', LITE))),
+		image(0, 0, 706, 272, 'lumen/ring_landscape_src.png', border=40, when=' | '.join(has(id) for id in SHELVES)), x=322, y=HEAD_TALL + 15 + 6)
+
+
+FEW = 'Integer.IsLess(Container(%d).NumItems,3)'  # Kodi begins such a list at its second place
 
 
 def shelves_look():
@@ -320,22 +424,28 @@ def shelves_look():
 	out = []
 	for n, id in enumerate(SHELVES):
 		there = lambda k: '!String.IsEmpty(%s)' % (WIN % ('sh%d.q' % (k + 1)))
-		on = 'Control.HasFocus(%d)' % id
 		down = E('ondown', SHELVES[n + 1], condition=there(n + 1)) + E('ondown', 'noop', condition='!' + there(n + 1)) if n < 3 else E('ondown', 'noop')
 		up = E('onup', SHELVES[n - 1]) if n else E('onup', 3006, condition='Control.IsVisible(3006)') + E('onup', 'noop')
 		cards = lambda inside: inside.replace('$PARAM[id]', str(id))
-		# as tall as the line of shelves, the last one's lower part at its top: so Kodi goes there with the shelf that gets the focus, on the way down and up
-		out.append('<control type="group"><height>%d</height>%s' % (SEEN if n else SEEN - PEEK, vis(there(n))) + group((moves(at(*SHELVES[n + 1:]), 'fade', 100, 25) if n < 3 else '') + (moves(at(*SHELVES[:n]), 'fade', 100, 55) if n else ''),
+		# the selected card is the second from the left, but for the first and the last ones: so a neighbour shows at both sides
+		# one that has gone past the top, after some 30 ms, isn't drawn; it is there again before the focus can come back to it
+		past = ('<visible allowhiddenfocus="true">%s + ![%s]</visible>' % (escape(there(n)), at(*SHELVES[n + 2:])) + '<animation effect="fade" start="100" end="100" time="%d" condition="%s">Hidden</animation>' % (90, NOT_LITE)) if n < 2 else vis(there(n))
+		out.append('<control type="group">%s' % past + group((shelf_dims(at(*SHELVES[n + 1:]), 25) if n < 3 else '') + (shelf_dims(at(*SHELVES[:n]), 55) if n else ''),
 			label(110, 24, 210, 70, 'L_OSDTitle', said('sh%d.q' % (n + 1))), label(112, 92, 210, 34, 'L_Card', said('sh%d.n' % (n + 1)), '8CFFFFFF'),
-			'<control type="list" id="%d">%s%s<orientation>horizontal</orientation><scrolltime tween="cubic" easing="out">260</scrolltime>%s%s<onleft>noop</onleft><onright>noop</onright>' % (
-				id, ''.join('<animation effect="fade" start="100" end="100" time="0" reversible="false">%s</animation>' % k for k in ('Focus', 'Unfocus')), box(310, 0, 1610, 290), up, down) +
-			'<itemlayout width="%d" height="290">%s</itemlayout><focusedlayout width="%d" height="290" condition="%s">%s</focusedlayout><focusedlayout width="%d" height="290" condition="!%s">%s</focusedlayout></control>' % (
-				CARD + GAP, closed, WIDE + GAP, on, cards(opened), CARD + GAP, on, closed),
-			use('L_RowLight', NOT_LITE, of=id, left=322, top=6, w=706, h=272, at='Position', by='%d,0' % (CARD + GAP), first='false', texture='lumen/ring_landscape_src.png', colour=WHITE, border=40, shown=on),
-			*([use('L_SrcShelfRing', LITE, id=id)]), y=15 if n == 0 else PEEK + 15) + '</control>')
-	return (chips(1210, 122, 600, E('ondown', SHELVES[0]), only_cached=True, align='right') +
-		group(comes(80), '<control type="grouplist">%s<orientation>vertical</orientation><itemgap>%d</itemgap>%s%s</control>' % (
-			box(0, 200, 1920, SEEN), PITCH - SEEN, use('L_Scroll', time=220), ''.join(out)), NOTHING))
+			'<control type="fixedlist" id="%d"><focusposition>1</focusposition><movement>1</movement>%s%s%s<orientation>horizontal</orientation><scrolltime tween="cubic" easing="out">%d</scrolltime>%s%s<onleft>noop</onleft><onright>noop</onright>' % (
+				id, ''.join('<animation effect="fade" start="100" end="100" time="0" reversible="false">%s</animation>' % k for k in ('Focus', 'Unfocus')),
+				'<animation effect="slide" start="-%d,0" end="-%d,0" time="0" reversible="false" condition="%s">Conditional</animation>' % (CARD + GAP, CARD + GAP, FEW % id), box(310, 0, 1610, 290), ROWED, up, down) +
+			'<itemlayout width="%d" height="290">%s</itemlayout><focusedlayout width="%d" height="290">%s</focusedlayout></control>' % (CARD + GAP, cards(closed), CARD + GAP, cards(opened)),
+			y=15 + n * PITCH) + '</control>')
+	others = at(*SHELVES[1:])
+	# the shelf before the one with the focus is seen up to the page's head: over the rest of it lies the page's own picture. A list's edges would do, but only if the list itself
+	# scrolls, and that goes by parts of a pixel (parts); what moves in it takes them along. The grouplist here cuts the picture off, and stands still
+	# always there, so that its picture is loaded with the page, but seen only when a shelf may be under it
+	head = group('<animation effect="fade" start="100" end="0" time="1" delay="%d" reversible="false" condition="![%s]">Conditional</animation>' % (ROWED + 40, others),
+		'<control type="grouplist">%s<orientation>vertical</orientation><control type="group"><height>%d</height>%s</control></control>' % (box(0, 0, 1920, HEAD_TALL), HEAD_TALL, use('L_DimBackdrop', art=said('fanart'))),
+		when='!' + PICKS)
+	return (shelf_clocks() + group(comes(80), group(*(shelf_goes(at(*SHELVES[n:]), PEEK - PITCH if n == 1 else -PITCH) for n in (1, 2, 3)), *out, y=HEAD_TALL), shelf_ring()), head,
+		chips(1210, 122, 600, E('ondown', SHELVES[0]), only_cached=True, align='right') + NOTHING)
 
 
 # --- One at a time ---------------------------------------------------------------------------------------------------------
@@ -451,20 +561,14 @@ ABOUT = {'list': 'the source list', 'unfold': 'the source list, Unfold', 'shelve
 def window(look):
 	body = {'list': list_look, 'unfold': unfold_look, 'shelves': shelves_look, 'one': one_look}[look]()
 	turns = lambda *effects: ''.join('<animation effect="%s" start="%s" end="%s" time="%d" condition="%s">%s</animation>' % (*e[:4], NOT_LITE, e[4]) for e in effects)
+	page = lambda inside: group(turns(('fade', 0, 100, 240, 'Visible'), ('slide', '0,16', '0,0', 240, 'Visible'), ('fade', 100, 0, 90, 'Hidden')), inside, when='!' + PICKS)
+	under, over = (page(body[0]) + body[1], body[2]) if look == 'shelves' else ('', body)  # the shelves go under the page's head
 	return ('<window><defaultcontrol always="true">%d</defaultcontrol>' % (SHELVES[0] if look == 'shelves' else 3100) + use('L_WinFade', open=220, close=100) + '<controls>' + backdrop(look) +
-		group('<include condition="%s">L_SrcGoes</include>' % NOT_LITE, header(1070 if look != 'unfold' else 1400),
-			group(turns(('fade', 0, 100, 240, 'Visible'), ('slide', '0,16', '0,0', 240, 'Visible'), ('fade', 100, 0, 90, 'Hidden')), body, when='!' + PICKS),
+		group('<include condition="%s">L_SrcGoes</include>' % NOT_LITE, under, header(1070 if look != 'unfold' else 1400), page(over),
 			group(turns(('fade', 0, 100, 240, 'Visible'), ('slide', '0,-16', '0,0', 240, 'Visible'), ('fade', 100, 0, 90, 'Hidden')), group(comes(40), '<include condition="!String.IsEmpty(%s)">L_SrcPicks</include>' % LOADED), when=PICKS)) + opening() + '</controls></window>')
 
 
 def includes():
-	on = 'Control.HasFocus($PARAM[id])'
-	step = '%s + [Container($PARAM[id]).OnNext | Container($PARAM[id]).OnPrevious]' % on
-	_, _, plate = shelf_card()
-	# the second plate, for the card that closes, only on that one: the list changes its layouts as it gets the focus, and in a new layout Kodi doesn't do what a Focus animation says
-	turned = styles.turn_includes(CARD, WIDE, group(plate(WIDE), when='!Integer.IsEqual(ListItem.CurrentItem,Container($PARAM[id]).CurrentItem)'))
-	closed = '<include name="L_Closed300"><definition>%s</definition></include>' % group('<animation effect="fade" start="100" end="0" delay="40" time="180" condition="%s">Focus</animation>' % step,
-		anim('Unfocus', 'fade', 0, 100, 160, step, ' delay="60"'), group(anim('Focus', 'fade', 0, 0, 1, '![%s]' % step), plate(CARD)), when=on)
 	row = 'Control.HasFocus(3100)'
 	turns = row + ' + [Container(3100).OnNext | Container(3100).OnPrevious]'  # not as the focus goes to the row's own buttons
 	move = lambda start, end, time, when, delay='': '<animation effect="$PARAM[effect]" start="$PARAM[%s]" end="$PARAM[%s]" time="$PARAM[%s]"%s center="$PARAM[center]"%s reversible="false" condition="%s">Conditional</animation>' % (start, end, time, delay, OUT, when)
@@ -474,9 +578,7 @@ def includes():
 		# Unfold: the texts of a row come from where the row was: 192 lower on the way down, and the row that closes on the way up from as much higher
 		'<include name="L_SrcUnfolds">%s%s%s</include>' % (KEEPS_ON, anim('Focus', 'slide', '0,%d' % (OPEN - ROW), '0,0', 180, row + ' + Container(3100).OnNext', OUT), anim('Unfocus', 'slide', '0,-%d' % (OPEN - ROW), '0,0', 180, row + ' + Container(3100).OnPrevious', OUT)) +
 		'<include name="L_SrcUnfoldText">%s%s</include>' % (anim('Focus', 'fade', 0, 100, 200, turns, ' delay="70"'), anim('Unfocus', 'fade', 100, 0, 100, turns)) +
-		'<include name="L_SrcCardFacts"><definition>%s%s</definition></include>' % (anim('Focus', 'fade', 0, 100, 160, None, ' delay="130"'), anim('Unfocus', 'fade', 100, 0, 70)) +
-		'<include name="L_SrcShelfRing"><definition>%s</definition></include>' % group(use('L_RowSteps', of='$PARAM[id]', at='Position', by='%d,0' % (CARD + GAP), first='false', step='L_SnapStep'),
-			image(0, 0, 706, 272, 'lumen/ring_landscape_src.png', border=40), x=322, y=6, when=on) + closed + turned +
+		shelf_includes() +
 		''.join('<include name="L_SrcPicks%d">%s</include>' % (n, picks_of(*one)) for n, one in PICK_SETS.items()) + '<include name="L_SrcPicks">%s</include></includes>' % picks())
 
 

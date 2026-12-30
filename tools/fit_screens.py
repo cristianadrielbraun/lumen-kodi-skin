@@ -180,10 +180,10 @@ def edges(k, kind, X, Y, w, h, text, at):
 
 
 def rows(text):
-	"""The rows of a page of rows: they grow with it (edges). 775 and 880: the source list's shelves (build_sources.py)."""
+	"""The rows of a page of rows: they grow with it (edges)."""
 	text = re.sub(r'(<include name="L_(?:TallRow|TallPage|MusicTall|MusicTallPage)"><height>)(\d+)(</height>(?:<itemgap>)?)(-\d+)?', lambda m: m[1] + 'S_high' + m[2] + m[3] + ('S_top' + m[4] if m[4] else ''), text)
 	text = re.sub(r'(<include content="L_(?:Music)?Gap"[^>]*>(?:\s*<param [^>]*/>)*?\s*<param name="height" value=")(\d)', r'\1S_high\2', text)  # room between two of them, a row as well
-	return re.sub(r'(<control type="group">(?:\s*<include condition="[^"]*">\w+</include>)?\s*<height>)((?:5[56]0|775|880)</height>)', r'\1S_high\2', text)
+	return re.sub(r'(<control type="group">(?:\s*<include condition="[^"]*">\w+</include>)?\s*<height>)(5[56]0</height>)', r'\1S_high\2', text)
 
 
 def from_the_left(node, text, x, edits):
