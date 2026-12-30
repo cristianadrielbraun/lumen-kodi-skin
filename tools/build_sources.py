@@ -142,6 +142,16 @@ def buttons(x, y, w, *ways):
 		button(3201, said('primary'), True) + button(3202, loc('Download'), when=HAS_DOWNLOAD) + button(3203, loc('More')) + '</control>')
 
 
+def buttons_and_more(x, y, w, left, *ways):
+	"""List's: Play and Download, which scroll in their own room if they are too long for it, and at the right, always in the same place, three dots for the rest."""
+	size, gap = 64, 14
+	return ('<control type="grouplist" id="3200">%s<orientation>horizontal</orientation><itemgap>%d</itemgap>%s' % (box(x, y, w - size - gap, size), gap, use('L_Scroll', time=200)) + E('onleft', left) + E('onright', 3203) + ''.join(ways) +
+		button(3201, said('primary'), True) + button(3202, loc('Download'), when=HAS_DOWNLOAD) + '</control>' +
+		'<control type="button" id="3203">%s<font>L_MenuFocus</font><textcolor>%s</textcolor><focusedcolor>FF141416</focusedcolor><align>center</align><aligny>center</aligny><textoffsetx>0</textoffsetx>' % (box(x + w - size, y, size, size), WHITE) +
+		E('texturefocus', 'lumen/disc.png', colordiffuse=LIT) + E('texturenofocus', 'lumen/disc.png', colordiffuse='1FFFFFFF') + E('label', '•••') +
+		E('onleft', 3202, condition='Control.IsVisible(3202)') + E('onleft', 3201) + E('onright', 'noop') + E('ondown', 'noop') + ''.join(ways) + '</control>')
+
+
 def opening():
 	"""Play trying sources (sourcelist.start, lumen/fallback.py), without the curtain: what is being tried, and why the last one failed."""
 	return group('<animation effect="fade" time="200" condition="%s">VisibleChange</animation>' % NOT_LITE, image(0, 0, 1920, 1080, 'lumen/white.png', 'C80A0A0C'),
@@ -245,7 +255,7 @@ def panel():
 		# nothing to look inside (not cached, checks off, unreadable): one block
 		label(40, 542, 560, 36, 'L_SrcHead', p('in_head'), 'E6FFFFFF', has('in_one')) + scrolled(588, 103, 96, 'in_text', 'L_SrcTextScrolled', 'in_one') +
 		inside('s', loc('Subtitles'), 542) + scrolled(636, 53, 48, 's_text', 'L_SrcSubsScrolled', 's_done') + inside('a', loc('Audio'), 692) + '<include>L_SrcCardPills</include>' +
-		buttons(40, 812, 570, E('onleft', 3100), UP))
+		buttons_and_more(40, 812, 560, 3100, UP))
 
 
 # --- Unfold ----------------------------------------------------------------------------------------------------------------
