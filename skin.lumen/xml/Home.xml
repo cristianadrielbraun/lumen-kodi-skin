@@ -19,6 +19,10 @@
 	<onload condition="!String.IsEmpty(Window(Home).Property(lumen.nav))">ClearProperty(lumen.nav,home)</onload>
 	<onload condition="!String.IsEmpty(Window(Home).Property(lumen.nav.focus)) + !String.IsEqual(Window(Home).Property(lumen.nav.focus),1192)">ClearProperty(lumen.nav.focus,home)</onload>
 	<onload condition="!String.IsEmpty(Window(Home).Property(lumen.mus.veil))">AlarmClock(lumen_veil,ClearProperty(lumen.mus.veil,home),00:04,silent)</onload>
+	<onload condition="!String.IsEmpty(Window(Home).Property(lumen.unlit))">SetProperty(lumen.lit,$INFO[System.CurrentControlID],home)</onload>
+	<onload condition="!String.IsEmpty(Window(Home).Property(lumen.unlit))">SetFocus(9016)</onload>
+	<onload condition="!String.IsEmpty(Window(Home).Property(lumen.unlit))">SetFocus($INFO[Window(Home).Property(lumen.lit)])</onload>
+	<onload condition="!String.IsEmpty(Window(Home).Property(lumen.unlit))">ClearProperty(lumen.unlit,home)</onload>
 	<onload condition="!String.IsEmpty(Window(Home).Property(lumen.mus.again))">$VAR[L_Run]action=music&amp;do=page_again)</onload>
 	<onunload condition="!String.IsEmpty(Window(Home).Property(lumen.splash))">ClearProperty(lumen.splash,home)</onunload>
 	<onunload condition="Player.HasMedia">Skin.TimerStart(lumen_to_video)</onunload>
@@ -44,6 +48,7 @@
 		<!-- which file each row shows, and the rows' titles (lumen/rowfiles.py); off the screen -->
 		<control type="list" id="9900"><left>-20</left><top>-20</top><width>10</width><height>10</height><orientation>horizontal</orientation><itemlayout width="10" height="10" /><focusedlayout width="10" height="10" /><content sortby="playlist">$VAR[L_Rows_index]</content></control>
 		<include condition="Skin.HasSetting(lumen_music)">L_MusicIndex</include>
+		<control type="button" id="9016"><left>-20</left><top>-20</top><width>10</width><height>10</height><label /><texturefocus /><texturenofocus /></control>  <!-- build_pages.py lights_again() -->
 		<!-- the cursor lost its control: to the tab of this page (LOST, tools/build_home.py) -->
 		<control type="button" id="9006"><left>-20</left><top>-20</top><width>10</width><height>10</height><label /><texturefocus /><texturenofocus /><animation effect="fade" start="100" end="100" time="0">Focus</animation>
 			<onfocus condition="String.IsEqual(Window(Home).Property(lumen.page),search)">SetFocus(9001)</onfocus>

@@ -504,6 +504,8 @@ def build():
 	# nor does a card there wait for its row any more; but the episode page's cast may, when that page opened over Home
 	w('\t<onload condition="%s + !String.IsEqual(Window(Home).Property(lumen.nav.focus),1192)">ClearProperty(lumen.nav.focus,home)</onload>' % has('lumen.nav.focus'))
 	w('\t<onload condition="%s">AlarmClock(lumen_veil,ClearProperty(lumen.mus.veil,home),00:04,silent)</onload>' % has('lumen.mus.veil'))  # should that page not come
+	for action in ('SetProperty(lumen.lit,$INFO[System.CurrentControlID],home)', 'SetFocus(9016)', 'SetFocus($INFO[Window(Home).Property(lumen.lit)])', 'ClearProperty(lumen.unlit,home)'):  # Kodi's library changed meanwhile: build_pages.py lights_again()
+		w('\t<onload condition="%s">%s</onload>' % (has('lumen.unlit'), action))
 	w('\t<onload condition="%s">$VAR[L_Run]action=music&amp;do=page_again)</onload>' % has('lumen.mus.again'))  # from the player, opened on an album's page
 	w('\t<onunload condition="!String.IsEmpty(Window(Home).Property(lumen.splash))">ClearProperty(lumen.splash,home)</onunload>')
 	w('\t<onunload condition="Player.HasMedia">Skin.TimerStart(lumen_to_video)</onunload>')  # Back returns to the video: held on, it must not stop it (Custom_1163)
@@ -540,6 +542,7 @@ def build():
 	  '<content sortby="playlist">$VAR[L_Rows_index]</content></control>' % INDEX)
 	w('\t\t' + with_music('L_MusicIndex'))
 
+	w('\t\t<control type="button" id="9016"><left>-20</left><top>-20</top><width>10</width><height>10</height><label /><texturefocus /><texturenofocus /></control>  <!-- build_pages.py lights_again() -->')
 	w('\t\t<!-- the cursor lost its control: to the tab of this page (LOST, tools/build_home.py) -->')
 	w('\t\t<control type="button" id="%d"><left>-20</left><top>-20</top><width>10</width><height>10</height><label /><texturefocus /><texturenofocus />'
 	  '<animation effect="fade" start="100" end="100" time="0">Focus</animation>' % LOST)

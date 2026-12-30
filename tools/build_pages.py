@@ -2612,6 +2612,20 @@ def home_back():
 	                  E('onload', 'Action(Back)', condition='%s + ![%s]' % (once, music)))
 
 
+HOME_ROWS = [*range(1101, 1125), *range(1201, 1225), *range(2601, 2625), 2681, 2682, *range(1405, 1408), *range(1411, 1420), 1421, 1440, 1449, *range(1451, 1458), *range(1461, 1468), 1490, 1491, 1501, 1502, *range(1511, 1519)]
+NOWHERE = 9016  # a button of Home's off the screen, which does nothing (tools/build_home.py)
+
+
+def lights_again():
+	"""Custom_1187: the card in focus on Home gets its Focus animations again. When Kodi's library changes, as with every song that ends, its Home makes
+	all rows' cards anew (GUIWindowHome.cpp, GUI_MSG_REFRESH_THUMBS), but the row still takes the one in focus for the card it lit before: it stays small and dark. The focus goes
+	from the row and back in one frame, so nothing else is seen of it. From the service (lumen/relight.py); Home does it itself as it opens."""
+	return key_window(1187, *(E('onload', 'SetProperty(lumen.lit,%d,home)' % id, condition='Control.HasFocus(%d)' % id) for id in HOME_ROWS),
+	                  E('onload', 'ClearProperty(lumen.unlit,home)'),
+	                  *(E('onload', action, condition='[%s]' % ' | '.join('Control.HasFocus(%d)' % id for id in HOME_ROWS)) for action in
+	                    ('SetFocus(%d)' % NOWHERE, 'SetFocus($INFO[Window(Home).Property(lumen.lit)])')))
+
+
 def card_menu_vars():
 	card = lambda media: 'String.IsEqual(Window(Home).Property(lumen.card.media),%s)' % media
 	show = '$INFO[Window(Home).Property(lumen.show.title)]'
@@ -2664,6 +2678,7 @@ if __name__ == '__main__':
 			('Custom_1160_LumenHeldOK.xml', lambda: card_key(1160, '1', 'ContextMenu', held_before()), 'a long OK press on a card'),
 			('Custom_1161_LumenBack.xml', lambda: once_key(1161, 'back', 'Back'), "Back, on the box: once, however long it is held"),
 			('Custom_1184_LumenHomeBack.xml', home_back, 'Back on Home, which music that plays has no part in'),
+			('Custom_1187_LumenLitAgain.xml', lights_again, "the card in focus is lit again after Kodi's library changed"),
 			('Custom_1173_LumenOKCard.xml', card_down, 'OK goes down on a card, on the box'),
 			('Custom_1176_LumenOKAsked.xml', card_asked, 'the card is up again: what was the press'),
 			('Custom_1177_LumenOKWaits.xml', card_waits, 'until OK is let go or long'),

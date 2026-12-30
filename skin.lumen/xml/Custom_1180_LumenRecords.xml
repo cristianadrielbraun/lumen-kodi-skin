@@ -797,7 +797,7 @@
 											<textoffsetx>36</textoffsetx>
 											<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 											<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
-											<label>$LOCALIZE[208]</label>
+											<label>$VAR[L_RecPlay_a]</label>
 											<visible>String.IsEqual(Window(Home).Property(lumen.mus.at),a) + [String.IsEqual(Window(Home).Property(lumen.mus.a.kind),album) | String.IsEqual(Window(Home).Property(lumen.mus.a.kind),playlist)]</visible>
 											<onclick>$VAR[L_Run]action=music&amp;do=page_play)</onclick>
 											<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
@@ -1436,7 +1436,7 @@
 											<textoffsetx>36</textoffsetx>
 											<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 											<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
-											<label>$LOCALIZE[208]</label>
+											<label>$VAR[L_RecPlay_a]</label>
 											<visible>String.IsEqual(Window(Home).Property(lumen.mus.at),a) + [String.IsEqual(Window(Home).Property(lumen.mus.a.kind),album) | String.IsEqual(Window(Home).Property(lumen.mus.a.kind),playlist)]</visible>
 											<onclick>$VAR[L_Run]action=music&amp;do=page_play)</onclick>
 											<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
@@ -2131,7 +2131,7 @@
 										<textoffsetx>36</textoffsetx>
 										<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 										<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
-										<label>$LOCALIZE[208]</label>
+										<label>$VAR[L_RecPlay_a]</label>
 										<visible>String.IsEqual(Window(Home).Property(lumen.mus.at),a) + String.IsEqual(Window(Home).Property(lumen.mus.a.kind),artist)</visible>
 										<onclick>$VAR[L_Run]action=music&amp;do=page_play)</onclick>
 										<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
@@ -2712,7 +2712,7 @@
 										<textoffsetx>36</textoffsetx>
 										<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 										<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
-										<label>$LOCALIZE[208]</label>
+										<label>$VAR[L_RecPlay_a]</label>
 										<visible>String.IsEqual(Window(Home).Property(lumen.mus.at),a) + String.IsEqual(Window(Home).Property(lumen.mus.a.kind),genre)</visible>
 										<onclick>$VAR[L_Run]action=music&amp;do=page_play)</onclick>
 										<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
@@ -3207,7 +3207,7 @@
 											<textoffsetx>36</textoffsetx>
 											<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 											<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
-											<label>$LOCALIZE[208]</label>
+											<label>$VAR[L_RecPlay_b]</label>
 											<visible>String.IsEqual(Window(Home).Property(lumen.mus.at),b) + [String.IsEqual(Window(Home).Property(lumen.mus.b.kind),album) | String.IsEqual(Window(Home).Property(lumen.mus.b.kind),playlist)]</visible>
 											<onclick>$VAR[L_Run]action=music&amp;do=page_play)</onclick>
 											<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
@@ -3846,7 +3846,7 @@
 											<textoffsetx>36</textoffsetx>
 											<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 											<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
-											<label>$LOCALIZE[208]</label>
+											<label>$VAR[L_RecPlay_b]</label>
 											<visible>String.IsEqual(Window(Home).Property(lumen.mus.at),b) + [String.IsEqual(Window(Home).Property(lumen.mus.b.kind),album) | String.IsEqual(Window(Home).Property(lumen.mus.b.kind),playlist)]</visible>
 											<onclick>$VAR[L_Run]action=music&amp;do=page_play)</onclick>
 											<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
@@ -4541,7 +4541,7 @@
 										<textoffsetx>36</textoffsetx>
 										<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 										<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
-										<label>$LOCALIZE[208]</label>
+										<label>$VAR[L_RecPlay_b]</label>
 										<visible>String.IsEqual(Window(Home).Property(lumen.mus.at),b) + String.IsEqual(Window(Home).Property(lumen.mus.b.kind),artist)</visible>
 										<onclick>$VAR[L_Run]action=music&amp;do=page_play)</onclick>
 										<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
@@ -5122,7 +5122,7 @@
 										<textoffsetx>36</textoffsetx>
 										<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 										<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
-										<label>$LOCALIZE[208]</label>
+										<label>$VAR[L_RecPlay_b]</label>
 										<visible>String.IsEqual(Window(Home).Property(lumen.mus.at),b) + String.IsEqual(Window(Home).Property(lumen.mus.b.kind),genre)</visible>
 										<onclick>$VAR[L_Run]action=music&amp;do=page_play)</onclick>
 										<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">

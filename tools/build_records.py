@@ -218,6 +218,12 @@ def rolls_at_once(side):
 	return '<include content="L_NotLite" condition="%s">%s</include>' % (LITE, roll(side).replace('time="260"', 'time="1"'))
 
 
+def play_or_pause(side):
+	"""The word on Play while the page's own songs are the queue (plugin.video.lumen music.py FROM): the button pauses them, and goes on with them (records.py press())."""
+	return '<variable name="L_RecPlay_%s"><value condition="Player.HasAudio + MusicPlayer.PlaylistPlaying + !Player.Paused + !String.IsEmpty(%s) + String.IsEqual(%s,%s)">$LOCALIZE[31369]</value><value>$LOCALIZE[208]</value></variable>' % (
+		side, prop('from'), prop('from'), prop('%s.key' % side))
+
+
 def button(id, text, does, when, *more):
 	"""does: what the add-on is asked for, or other actions."""
 	from xml.sax.saxutils import escape
@@ -244,7 +250,7 @@ def page(side):
 	# a list that is hidden isn't filled: until its cards are this page's it is there, and nothing of it is seen
 	filled = lambda id, *parts, y=None: group('<animation effect="fade" start="100" end="0" time="0" condition="!%s">Conditional</animation>' % mine(id), *parts, y=y)
 	shows = lambda kind, name: '%s + %s' % (kind, has(name))
-	buttons = lambda first, when: [button(first, '$LOCALIZE[208]', ('page_play',), when), button(first + 1, '$LOCALIZE[31314]', ('page_shuffle',), when),
+	buttons = lambda first, when: [button(first, '$VAR[L_RecPlay_%s]' % side, ('page_play',), when), button(first + 1, '$LOCALIZE[31314]', ('page_shuffle',), when),
 		button(first + 2, '$LOCALIZE[31315]', ('page_artist',), when + ' + ' + has('artist')), button(first + 3, '$LOCALIZE[31316]', reads('title', 'about'), when + ' + ' + has('about'))]
 	text = lambda *a, when=None: words(*a, when=when)
 	title = lambda x, y, w: text(x, y, w, 100, 'L_Title', '$INFO[%s]' % own('head')) + words(x, y, 1100, 108, 'L_PageTitle', '$INFO[%s]' % own('heads'), lines=True)
@@ -279,7 +285,7 @@ def page(side):
 		ring(albums, ALBUMS_TOP - 20),
 		words(40, ALBUMS_TOP + 384, 1200, 40, 'L_Header', '$INFO[%s]' % own('played_title'), 'E6FFFFFF', when=mine(played)),
 		filled(played, use('L_RecPlayed', id=played, cards=shows(artist, 'played'), path='$INFO[%s]' % own('played'), focus=low, up=albums, down='noop', back=BACK), y=ALBUMS_TOP + 384))
-	theirs = [button(n + 21, '$LOCALIZE[208]', ('page_play',), artist), button(n + 22, '$LOCALIZE[31314]', ('page_shuffle',), artist), button(n + 23, '$LOCALIZE[31889]', reads('title', 'about'), artist + ' + ' + has('about'))]
+	theirs = [button(n + 21, '$VAR[L_RecPlay_%s]' % side, ('page_play',), artist), button(n + 22, '$LOCALIZE[31314]', ('page_shuffle',), artist), button(n + 23, '$LOCALIZE[31889]', reads('title', 'about'), artist + ' + ' + has('about'))]
 	person = group(
 		group(title(TEXT, 78, 1480), words(TEXT, 192, 1480, 36, 'L_Meta', '$INFO[%s]' % own('facts'), SOFT), plot(TEXT, 246, 1100, 146, 'plot'), when='![%s]' % both),
 		only(WIDE, group(title(40, 206, 1100), words(40, 318, 1100, 36, 'L_Meta', '$INFO[%s]' % own('facts'), SOFT), plot(40, 364, 900, 112, 'plot3'), when=wide)),
@@ -287,7 +293,7 @@ def page(side):
 		rows)
 	genre = '%s + %s' % (at, is_(side + '.kind', 'genre'))
 	lists, whos, plays, alone = n + 70, n + 75, n + 80, n + 85
-	lines = line(n + 5, TEXT, 414 - GENRE_UP, 1480, 'noop', either('ondown', has('people'), alone, lists), 'noop', high, button(n + 25, '$LOCALIZE[31314]', ('page_shuffle',), genre), button(n + 26, '$LOCALIZE[208]', ('page_play',), genre))
+	lines = line(n + 5, TEXT, 414 - GENRE_UP, 1480, 'noop', either('ondown', has('people'), alone, lists), 'noop', high, button(n + 25, '$LOCALIZE[31314]', ('page_shuffle',), genre), button(n + 26, '$VAR[L_RecPlay_%s]' % side, ('page_play',), genre))
 	covers = lambda name, id, of, y, **more: filled(id, use(name, id=id, cards=shows(genre, of), path='$INFO[%s]' % own(of), back=BACK, **more), y=y - 60)
 	head = lambda y, text, id: words(40, y, 1200, 40, 'L_Header', text, 'E6FFFFFF', when=mine(id))
 	many = group(
@@ -369,6 +375,6 @@ def write(name, about, text):
 
 
 if __name__ == '__main__':
-	write('Includes_LumenRecords.xml', 'what the pages of an album, an artist, a playlist and a genre are made of', '<includes>%s%s%s%s</includes>' % (''.join(map(expressions, SIDES)), lists(), flights(), veil()))
+	write('Includes_LumenRecords.xml', 'what the pages of an album, an artist, a playlist and a genre are made of', '<includes>%s%s%s%s%s</includes>' % (''.join(map(play_or_pause, SIDES)), ''.join(map(expressions, SIDES)), lists(), flights(), veil()))
 	write('Custom_%d_LumenRecords.xml' % WINDOW, 'the pages of an album, an artist, a playlist and a genre', window())
 	print('ok')

@@ -29,7 +29,8 @@ from lumen.lang import t
 from lumen.store import save
 
 WINDOW = 1180
-SINCE, MANY = (0, 66), (0, 69)  # the skin's version that has the window, and playlists and genres in it
+SINCE, MANY, PAUSES = (0, 66), (0, 69), (0, 84)  # the skin's version that has the window, playlists and genres in it, and Play that turns to Pause
+QUEUED = 'Player.HasAudio + MusicPlayer.PlaylistPlaying'  # as in tools/build_records.py
 FOLDER = 'special://profile/addon_data/plugin.video.lumen/page_music/'
 LISTS = {'a': 2700, 'b': 2800}
 HOLDER = 2693  # has the focus while a song is moved
@@ -611,6 +612,12 @@ def cards(row):
 	return music._read(music.base('page_music', os.path.basename(row) + '.json'), []) if row.startswith('page.') else []
 
 
+def whole(row):
+	"""The page that is seen, if this is the list of all its songs: pressing one plays the page from there."""
+	at = _get('at')
+	return _get(at + '.key') if at in LISTS and _get(at + '.kind') in ('album', 'playlist') and row and row == os.path.basename(_get(at + '.songs'))[:-5] else ''
+
+
 def _all_songs(page, mixed):
 	"""mixed: any of them, as many as can be played at once."""
 	if page['kind'] in ('album', 'playlist'):
@@ -636,8 +643,11 @@ def press(do):
 		return None
 	if do == 'page_artist':
 		return show('artist.%s' % _get(at + '.artist'))
-	page = make(_get(at + '.key'))
+	key = _get(at + '.key')
+	if do == 'page_play' and not config.skin_before(*PAUSES) and _get('from') == key and xbmc.getCondVisibility(QUEUED):  # the button says Pause, or Play while it is paused
+		return xbmc.executebuiltin('PlayerControl(Play)')
+	page = make(key)
 	songs = page and _all_songs(page, do == 'page_shuffle')
 	if songs:
-		music.foreground(lambda: music.play_all(songs, do == 'page_shuffle'))
+		music.foreground(lambda: music.play_all(songs, do == 'page_shuffle', key))
 	return None

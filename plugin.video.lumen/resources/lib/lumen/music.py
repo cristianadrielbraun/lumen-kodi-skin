@@ -37,6 +37,7 @@ FIRST = 2601  # the first row's list (tools/build_music.py)
 PROPERTY = 'lumen.rows.music'  # Home property: its index
 PLAYING = 'lumen.mus.song'  # Home property: the path of the song that plays, as a card has it. In a card Kodi takes Player.FilenameAndPath for the card's own
 AWAITED = 'lumen.mus.awaited'  # Home property: who waits to show the player, until a song has begun (foreground())
+FROM, FROM_AT = 'lumen.mus.from', 'lumen.mus.from.at'  # the page that the queue is of (records.py), and when that was said
 FOLDER = 'special://profile/addon_data/plugin.video.lumen/rows_music/'
 VERSION = 5  # bump when what a card holds changes
 MOST = 40  # cards in a row
@@ -776,6 +777,10 @@ def _publish():
 		save(os.path.join(folder, 'index.m3u8'), text)
 		state['index'] = FOLDER + name
 		home.setProperty(PROPERTY, state['index'])
+		if home.getProperty(PROPERTY + '.full') not in ('', str(full)):  # a row came or went: those below it move
+			from lumen import relight
+			relight.rows(full, max(2, len(some)))
+		home.setProperty(PROPERTY + '.full', str(full))
 	state['rows'] = made
 	save(os.path.join(folder, 'state.json'), state)
 	keep = {m['row'] + '.m3u8' for some_ in (made, before) for m in some_.values()} | {os.path.basename(state.get('index') or ''), 'index.m3u8', 'state.json'}
@@ -958,7 +963,8 @@ def press(params):
 	if n >= len(items):
 		return None
 	spot = records.spot_of(row, params)
-	return menu(items, n, spot) if do == 'menu' else act(items, n, spot)
+	of = records.whole(params.get('row') or '')
+	return menu(items, n, spot, of) if do == 'menu' else act(items, n, spot, of)
 
 
 def _where(it):
@@ -974,14 +980,14 @@ def _plays(it):
 	return bool(it.get('path')) and xbmc.getCondVisibility('Player.HasAudio') and xbmcgui.Window(10000).getProperty(PLAYING) == it['path']
 
 
-def act(items, n, spot=''):
+def act(items, n, spot='', of=''):
 	from lumen import records
 	it = items[n]
 	if it['what'] in ('song', 'radio'):
 		if records.on() and _plays(it):
 			records.to_player()
 		else:
-			foreground(lambda: queue(items, n))
+			foreground(lambda: queue(items, n, of))
 	else:
 		page(it, spot)
 
@@ -1060,8 +1066,30 @@ def _listitem(it):
 	return out
 
 
-def queue(items, n):
-	"""Play a song, and after it the rest of its row; a station by itself."""
+def _from(key):
+	"""What is played now comes from this page of Lumen's, or from none ('')."""
+	home = xbmcgui.Window(10000)
+	home.setProperty(FROM_AT, '%d' % time.time())
+	home.setProperty(FROM, key)
+
+
+def emptied():
+	"""The queue was cleared: by something else than Lumen, when it didn't say so just before. What plays then isn't of a page."""
+	home = xbmcgui.Window(10000)
+	if home.getProperty(FROM) and time.time() - int(home.getProperty(FROM_AT) or 0) > 5:
+		home.clearProperty(FROM)
+
+
+def page_key(it):
+	from lumen import records
+	if it['what'] in ('album', 'artist', 'genre') and it.get('id'):
+		return '%s.%d' % (it['what'], it['id'])
+	return records.folder_key(it, 'list') if it['what'] == 'playlist' else ''
+
+
+def queue(items, n, of=''):
+	"""Play a song, and after it the rest of its row; a station by itself. of: the page it is the queue of."""
+	_from(of)
 	it = items[n]
 	some = [i for i in items if i['what'] == 'song'] if it['what'] == 'song' else [it]
 	first = some.index(it)
@@ -1080,11 +1108,11 @@ def queue(items, n):
 	xbmc.Player().play(playlist, startpos=first)
 
 
-def play_all(songs, mixed=False):
+def play_all(songs, mixed=False, of=''):
 	songs = list(songs)
 	if mixed:
 		random.shuffle(songs)
-	queue(songs, 0)
+	queue(songs, 0, of)
 
 
 def play_next(it):
@@ -1116,9 +1144,11 @@ def songs_of(it):
 def play(it, shuffled=False):
 	if it['what'] == 'playlist':
 		some = songs_of(it)
-		return play_all(some, shuffled) if some else rpc('Player.Open', item=_item(it), options={'shuffled': shuffled})
+		if some:
+			return play_all(some, shuffled, page_key(it))
 	if it['what'] in ('song', 'radio') and not it.get('id'):
 		return queue([it], 0)
+	_from(page_key(it))
 	rpc('Player.Open', item=_item(it), options={'shuffled': shuffled})
 
 
@@ -1166,14 +1196,14 @@ def lists_changed():
 	wake('list')
 
 
-def menu(items, n, spot=''):
+def menu(items, n, spot='', of=''):
 	from lumen import records
 	it, what = items[n], items[n]['what']
 	if what == 'all':
 		return page(it)
 	some = []
 	if what in ('song', 'radio'):
-		some.append((t('Play'), lambda: foreground(lambda: queue(items, n))))
+		some.append((t('Play'), lambda: foreground(lambda: queue(items, n, of))))
 	else:
 		some += [(t('Open'), lambda: page(it, spot)), (t('Play'), lambda: foreground(lambda: play(it))), (t('Shuffle'), lambda: foreground(lambda: play(it, True)))]
 	if what == 'song' and len(items) > 1:

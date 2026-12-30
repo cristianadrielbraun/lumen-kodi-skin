@@ -11,7 +11,7 @@ import time
 import xbmc
 import xbmcgui
 
-from lumen import account, config, curtain, folders, history, lane, lang, library, mine, music, net, nowplaying, paths, refresh, sources
+from lumen import account, config, curtain, folders, history, lane, lang, library, mine, music, net, nowplaying, paths, refresh, relight, sources
 
 ADDON_XML = os.path.normpath(os.path.join(os.path.dirname(__file__), '..', '..', '..', 'addon.xml'))
 # Read by the box watchdog (tools/box/lumen-watchdog.py), on a CoreELEC box where it was installed.
@@ -690,12 +690,16 @@ class Service(xbmc.Monitor):
 			refresh.log('downloader stopped')
 
 	def onNotification(self, sender, method, data):
+		if method.startswith(('VideoLibrary.', 'AudioLibrary.')):
+			relight.told(method, data)
 		if method.startswith('VideoLibrary.'):
 			self.library.told(method, data)
 			self.folders.told(method)
 		elif method.startswith('AudioLibrary.'):
 			self.music.told(method)
 		elif method.startswith('Playlist.') or method == 'Player.OnPropertyChanged':
+			if method == 'Playlist.OnClear' and '"playlistid":0' in data.replace(' ', ''):
+				music.emptied()
 			self.screen.told(method, data)
 		elif sender == 'plugin.video.lumen' and method.partition('.')[2].startswith('np.'):
 			self.screen.tell(method.partition('.np.')[2])
