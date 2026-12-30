@@ -1033,28 +1033,40 @@
 							<scroll>false</scroll>
 						</control>
 					</control>
-					<include content="L_ListClocks" condition="!Skin.HasSetting(lumen_lite)">
-						<param name="of" value="3100" />
-					</include>
 					<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
 						<param name="of" value="3100" />
-						<param name="left" value="110" />
-						<param name="top" value="290" />
-						<param name="w" value="1700" />
-						<param name="h" value="264" />
+						<param name="left" value="108" />
+						<param name="top" value="288" />
+						<param name="w" value="1704" />
+						<param name="h" value="268" />
 						<param name="at" value="Position" />
 						<param name="by" value="0,80" />
 						<param name="first" value="false" />
-						<param name="texture" value="lumen/card26.png" />
-						<param name="colour" value="lumen_focus" />
-						<param name="border" value="26" />
+						<param name="texture" value="lumen/ring_landscape_line.png" />
+						<param name="colour" value="FFFFFFFF" />
+						<param name="border" value="32" />
 						<param name="shown" value="[Control.HasFocus(3100) | Control.HasFocus(3202) | Control.HasFocus(3203)] + Integer.IsGreater(Container(3100).NumAllItems,0)" />
 					</include>
+					<control type="group">
+						<left>108</left>
+						<top>288</top>
+						<visible>Skin.HasSetting(lumen_lite) + [Control.HasFocus(3100) | Control.HasFocus(3202) | Control.HasFocus(3203)] + Integer.IsGreater(Container(3100).NumAllItems,0)</visible>
+						<include content="L_RowSteps">
+							<param name="of" value="3100" />
+							<param name="at" value="Position" />
+							<param name="by" value="0,80" />
+							<param name="first" value="false" />
+							<param name="step" value="L_SnapStep" />
+						</include>
+						<control type="image">
+							<left>0</left>
+							<top>0</top>
+							<width>1704</width>
+							<height>268</height>
+							<texture border="32">lumen/ring_landscape_line.png</texture>
+						</control>
+					</control>
 					<control type="list" id="3100">
-						<animation effect="fade" start="100" end="100" time="0" reversible="false">Focus</animation>
-						<animation effect="fade" start="100" end="100" time="0" reversible="false">Unfocus</animation>
-						<onfocus>SetProperty(lumen.on.script-lumen-sources-unfold.3100,1,home)</onfocus>
-						<onunfocus>ClearProperty(lumen.on.script-lumen-sources-unfold.3100,home)</onunfocus>
 						<left>110</left>
 						<top>290</top>
 						<width>1700</width>
@@ -1183,390 +1195,124 @@
 						<focusedlayout height="272" width="1700" condition="[Control.HasFocus(3100) | Control.HasFocus(3202) | Control.HasFocus(3203)]">
 							<control type="group">
 								<include condition="!Skin.HasSetting(lumen_lite)">L_SrcUnfolds</include>
+								<control type="label">
+									<left>28</left>
+									<top>20</top>
+									<width>140</width>
+									<height>40</height>
+									<align>left</align>
+									<aligny>center</aligny>
+									<font>L_Header</font>
+									<textcolor>FFFFFFFF</textcolor>
+									<label>$INFO[ListItem.Property(tile_q)]</label>
+									<scroll>false</scroll>
+								</control>
+								<control type="label">
+									<left>170</left>
+									<top>20</top>
+									<width>290</width>
+									<height>40</height>
+									<align>left</align>
+									<aligny>center</aligny>
+									<font>L_SrcL1</font>
+									<textcolor>FFFFFFFF</textcolor>
+									<label>$INFO[ListItem.Property(hdr)]</label>
+									<scroll>false</scroll>
+								</control>
+								<control type="label">
+									<left>170</left>
+									<top>20</top>
+									<width>290</width>
+									<height>40</height>
+									<align>left</align>
+									<aligny>center</aligny>
+									<font>L_Card</font>
+									<textcolor>80FFFFFF</textcolor>
+									<label>$INFO[ListItem.Property(plain)]</label>
+									<scroll>false</scroll>
+								</control>
+								<control type="label">
+									<left>470</left>
+									<top>20</top>
+									<width>300</width>
+									<height>40</height>
+									<align>left</align>
+									<aligny>center</aligny>
+									<font>L_Card</font>
+									<textcolor>B3FFFFFF</textcolor>
+									<label>$INFO[ListItem.Property(kind)]</label>
+									<scroll>false</scroll>
+								</control>
+								<control type="label">
+									<left>780</left>
+									<top>20</top>
+									<width>320</width>
+									<height>40</height>
+									<align>left</align>
+									<aligny>center</aligny>
+									<font>L_Card</font>
+									<textcolor>B3FFFFFF</textcolor>
+									<label>$INFO[ListItem.Property(sound)]</label>
+									<scroll>false</scroll>
+								</control>
+								<control type="label">
+									<left>1510</left>
+									<top>20</top>
+									<width>162</width>
+									<height>40</height>
+									<align>right</align>
+									<aligny>center</aligny>
+									<font>L_SrcL1</font>
+									<textcolor>FFFFFFFF</textcolor>
+									<label>$INFO[ListItem.Property(size)]</label>
+									<scroll>false</scroll>
+								</control>
 								<control type="group">
-									<include content="L_InkUnder">
-										<param name="of" value="3100" />
+									<left>960</left>
+									<top>-33</top>
+									<include content="L_SrcRowPills">
+										<param name="lane" value="FFFFFFFF" />
+										<param name="chiptext" value="FF141416" />
+										<param name="ring" value="47FFFFFF" />
 									</include>
-									<control type="label">
-										<left>28</left>
-										<top>20</top>
-										<width>140</width>
-										<height>40</height>
-										<align>left</align>
-										<aligny>center</aligny>
-										<font>L_Header</font>
-										<textcolor>FFFFFFFF</textcolor>
-										<label>$INFO[ListItem.Property(tile_q)]</label>
-										<scroll>false</scroll>
-									</control>
-									<control type="label">
-										<left>170</left>
-										<top>20</top>
-										<width>290</width>
-										<height>40</height>
-										<align>left</align>
-										<aligny>center</aligny>
-										<font>L_SrcL1</font>
-										<textcolor>FFFFFFFF</textcolor>
-										<label>$INFO[ListItem.Property(hdr)]</label>
-										<scroll>false</scroll>
-									</control>
+								</control>
+								<control type="label">
+									<left>1110</left>
+									<top>23</top>
+									<width>420</width>
+									<height>34</height>
+									<align>left</align>
+									<aligny>center</aligny>
+									<font>L_Small</font>
+									<textcolor>80FFFFFF</textcolor>
+									<label>$INFO[ListItem.Property(un)]</label>
+									<scroll>false</scroll>
+								</control>
+								<control type="group">
+									<include condition="!Skin.HasSetting(lumen_lite)">L_SrcUnfoldText</include>
 									<control type="label">
 										<left>170</left>
-										<top>20</top>
-										<width>290</width>
-										<height>40</height>
-										<align>left</align>
-										<aligny>center</aligny>
-										<font>L_Card</font>
-										<textcolor>80FFFFFF</textcolor>
-										<label>$INFO[ListItem.Property(plain)]</label>
-										<scroll>false</scroll>
-									</control>
-									<control type="label">
-										<left>470</left>
-										<top>20</top>
-										<width>300</width>
-										<height>40</height>
-										<align>left</align>
-										<aligny>center</aligny>
-										<font>L_Card</font>
-										<textcolor>B3FFFFFF</textcolor>
-										<label>$INFO[ListItem.Property(kind)]</label>
-										<scroll>false</scroll>
-									</control>
-									<control type="label">
-										<left>780</left>
-										<top>20</top>
-										<width>320</width>
-										<height>40</height>
-										<align>left</align>
-										<aligny>center</aligny>
-										<font>L_Card</font>
-										<textcolor>B3FFFFFF</textcolor>
-										<label>$INFO[ListItem.Property(sound)]</label>
-										<scroll>false</scroll>
-									</control>
-									<control type="label">
-										<left>1510</left>
-										<top>20</top>
-										<width>162</width>
-										<height>40</height>
-										<align>right</align>
-										<aligny>center</aligny>
-										<font>L_SrcL1</font>
-										<textcolor>FFFFFFFF</textcolor>
-										<label>$INFO[ListItem.Property(size)]</label>
-										<scroll>false</scroll>
-									</control>
-									<control type="group">
-										<left>960</left>
-										<top>-33</top>
-										<include content="L_SrcRowPills">
-											<param name="lane" value="FFFFFFFF" />
-											<param name="chiptext" value="FF141416" />
-											<param name="ring" value="47FFFFFF" />
-										</include>
-									</control>
-									<control type="label">
-										<left>1110</left>
-										<top>23</top>
-										<width>420</width>
-										<height>34</height>
+										<top>80</top>
+										<width>1474</width>
+										<height>28</height>
 										<align>left</align>
 										<aligny>center</aligny>
 										<font>L_Small</font>
 										<textcolor>80FFFFFF</textcolor>
-										<label>$INFO[ListItem.Property(un)]</label>
+										<label>$INFO[ListItem.Property(fname)]</label>
 										<scroll>false</scroll>
 									</control>
-									<control type="group">
-										<include condition="!Skin.HasSetting(lumen_lite)">L_SrcUnfoldText</include>
-										<control type="label">
-											<left>170</left>
-											<top>80</top>
-											<width>1474</width>
-											<height>28</height>
-											<align>left</align>
-											<aligny>center</aligny>
-											<font>L_Small</font>
-											<textcolor>80FFFFFF</textcolor>
-											<label>$INFO[ListItem.Property(fname)]</label>
-											<scroll>false</scroll>
-										</control>
-										<control type="label">
-											<left>170</left>
-											<top>110</top>
-											<width>1474</width>
-											<height>36</height>
-											<align>left</align>
-											<aligny>center</aligny>
-											<font>L_Meta</font>
-											<textcolor>FFFFFFFF</textcolor>
-											<label>$INFO[ListItem.Property(line)]</label>
-											<scroll>false</scroll>
-										</control>
-									</control>
-								</control>
-								<control type="group">
-									<include content="L_InkOver">
-										<param name="of" value="3100" />
-									</include>
-									<control type="group">
-										<visible>[Control.HasFocus(3100) | Control.HasFocus(3202) | Control.HasFocus(3203) | [!Control.IsVisible(3100) + !String.IsEmpty(Window(Home).Property(lumen.on.script-lumen-sources-unfold.3100))]]</visible>
-										<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)">
-											<param name="left" value="0" />
-											<param name="top" value="0" />
-											<param name="w" value="1700" />
-											<param name="h" value="264" />
-											<param name="texture" value="lumen/card26.png" />
-											<param name="colour" value="lumen_focus" />
-											<param name="border" value="26" />
-											<param name="on" value="[Control.HasFocus(3100) | Control.HasFocus(3202) | Control.HasFocus(3203) | [!Control.IsVisible(3100) + !String.IsEmpty(Window(Home).Property(lumen.on.script-lumen-sources-unfold.3100))]]" />
-										</include>
-										<control type="label">
-											<left>28</left>
-											<top>20</top>
-											<width>140</width>
-											<height>40</height>
-											<align>left</align>
-											<aligny>center</aligny>
-											<font>L_Header</font>
-											<textcolor>FF141416</textcolor>
-											<label>$INFO[ListItem.Property(tile_q)]</label>
-											<scroll>false</scroll>
-										</control>
-										<control type="label">
-											<left>170</left>
-											<top>20</top>
-											<width>290</width>
-											<height>40</height>
-											<align>left</align>
-											<aligny>center</aligny>
-											<font>L_SrcL1</font>
-											<textcolor>FF141416</textcolor>
-											<label>$INFO[ListItem.Property(hdr)]</label>
-											<scroll>false</scroll>
-										</control>
-										<control type="label">
-											<left>170</left>
-											<top>20</top>
-											<width>290</width>
-											<height>40</height>
-											<align>left</align>
-											<aligny>center</aligny>
-											<font>L_Card</font>
-											<textcolor>8C141416</textcolor>
-											<label>$INFO[ListItem.Property(plain)]</label>
-											<scroll>false</scroll>
-										</control>
-										<control type="label">
-											<left>470</left>
-											<top>20</top>
-											<width>300</width>
-											<height>40</height>
-											<align>left</align>
-											<aligny>center</aligny>
-											<font>L_Card</font>
-											<textcolor>B3141416</textcolor>
-											<label>$INFO[ListItem.Property(kind)]</label>
-											<scroll>false</scroll>
-										</control>
-										<control type="label">
-											<left>780</left>
-											<top>20</top>
-											<width>320</width>
-											<height>40</height>
-											<align>left</align>
-											<aligny>center</aligny>
-											<font>L_Card</font>
-											<textcolor>B3141416</textcolor>
-											<label>$INFO[ListItem.Property(sound)]</label>
-											<scroll>false</scroll>
-										</control>
-										<control type="label">
-											<left>1510</left>
-											<top>20</top>
-											<width>162</width>
-											<height>40</height>
-											<align>right</align>
-											<aligny>center</aligny>
-											<font>L_SrcL1</font>
-											<textcolor>FF141416</textcolor>
-											<label>$INFO[ListItem.Property(size)]</label>
-											<scroll>false</scroll>
-										</control>
-										<control type="group">
-											<left>960</left>
-											<top>-33</top>
-											<include content="L_SrcRowPills">
-												<param name="lane" value="FF08080A" />
-												<param name="chiptext" value="FFFFFFFF" />
-												<param name="ring" value="59141416" />
-											</include>
-										</control>
-										<control type="label">
-											<left>1110</left>
-											<top>23</top>
-											<width>420</width>
-											<height>34</height>
-											<align>left</align>
-											<aligny>center</aligny>
-											<font>L_Small</font>
-											<textcolor>8C141416</textcolor>
-											<label>$INFO[ListItem.Property(un)]</label>
-											<scroll>false</scroll>
-										</control>
-										<control type="group">
-											<include condition="!Skin.HasSetting(lumen_lite)">L_SrcUnfoldText</include>
-											<control type="label">
-												<left>170</left>
-												<top>80</top>
-												<width>1474</width>
-												<height>28</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Small</font>
-												<textcolor>8C141416</textcolor>
-												<label>$INFO[ListItem.Property(fname)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="label">
-												<left>170</left>
-												<top>110</top>
-												<width>1474</width>
-												<height>36</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Meta</font>
-												<textcolor>FF141416</textcolor>
-												<label>$INFO[ListItem.Property(line)]</label>
-												<scroll>false</scroll>
-											</control>
-										</control>
-									</control>
-									<control type="group">
-										<visible>![Control.HasFocus(3100) | Control.HasFocus(3202) | Control.HasFocus(3203) | [!Control.IsVisible(3100) + !String.IsEmpty(Window(Home).Property(lumen.on.script-lumen-sources-unfold.3100))]]</visible>
-										<control type="label">
-											<left>28</left>
-											<top>20</top>
-											<width>140</width>
-											<height>40</height>
-											<align>left</align>
-											<aligny>center</aligny>
-											<font>L_Header</font>
-											<textcolor>FFFFFFFF</textcolor>
-											<label>$INFO[ListItem.Property(tile_q)]</label>
-											<scroll>false</scroll>
-										</control>
-										<control type="label">
-											<left>170</left>
-											<top>20</top>
-											<width>290</width>
-											<height>40</height>
-											<align>left</align>
-											<aligny>center</aligny>
-											<font>L_SrcL1</font>
-											<textcolor>FFFFFFFF</textcolor>
-											<label>$INFO[ListItem.Property(hdr)]</label>
-											<scroll>false</scroll>
-										</control>
-										<control type="label">
-											<left>170</left>
-											<top>20</top>
-											<width>290</width>
-											<height>40</height>
-											<align>left</align>
-											<aligny>center</aligny>
-											<font>L_Card</font>
-											<textcolor>80FFFFFF</textcolor>
-											<label>$INFO[ListItem.Property(plain)]</label>
-											<scroll>false</scroll>
-										</control>
-										<control type="label">
-											<left>470</left>
-											<top>20</top>
-											<width>300</width>
-											<height>40</height>
-											<align>left</align>
-											<aligny>center</aligny>
-											<font>L_Card</font>
-											<textcolor>B3FFFFFF</textcolor>
-											<label>$INFO[ListItem.Property(kind)]</label>
-											<scroll>false</scroll>
-										</control>
-										<control type="label">
-											<left>780</left>
-											<top>20</top>
-											<width>320</width>
-											<height>40</height>
-											<align>left</align>
-											<aligny>center</aligny>
-											<font>L_Card</font>
-											<textcolor>B3FFFFFF</textcolor>
-											<label>$INFO[ListItem.Property(sound)]</label>
-											<scroll>false</scroll>
-										</control>
-										<control type="label">
-											<left>1510</left>
-											<top>20</top>
-											<width>162</width>
-											<height>40</height>
-											<align>right</align>
-											<aligny>center</aligny>
-											<font>L_SrcL1</font>
-											<textcolor>FFFFFFFF</textcolor>
-											<label>$INFO[ListItem.Property(size)]</label>
-											<scroll>false</scroll>
-										</control>
-										<control type="group">
-											<left>960</left>
-											<top>-33</top>
-											<include content="L_SrcRowPills">
-												<param name="lane" value="FFFFFFFF" />
-												<param name="chiptext" value="FF141416" />
-												<param name="ring" value="47FFFFFF" />
-											</include>
-										</control>
-										<control type="label">
-											<left>1110</left>
-											<top>23</top>
-											<width>420</width>
-											<height>34</height>
-											<align>left</align>
-											<aligny>center</aligny>
-											<font>L_Small</font>
-											<textcolor>80FFFFFF</textcolor>
-											<label>$INFO[ListItem.Property(un)]</label>
-											<scroll>false</scroll>
-										</control>
-										<control type="group">
-											<include condition="!Skin.HasSetting(lumen_lite)">L_SrcUnfoldText</include>
-											<control type="label">
-												<left>170</left>
-												<top>80</top>
-												<width>1474</width>
-												<height>28</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Small</font>
-												<textcolor>80FFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(fname)]</label>
-												<scroll>false</scroll>
-											</control>
-											<control type="label">
-												<left>170</left>
-												<top>110</top>
-												<width>1474</width>
-												<height>36</height>
-												<align>left</align>
-												<aligny>center</aligny>
-												<font>L_Meta</font>
-												<textcolor>FFFFFFFF</textcolor>
-												<label>$INFO[ListItem.Property(line)]</label>
-												<scroll>false</scroll>
-											</control>
-										</control>
+									<control type="label">
+										<left>170</left>
+										<top>110</top>
+										<width>1474</width>
+										<height>36</height>
+										<align>left</align>
+										<aligny>center</aligny>
+										<font>L_Meta</font>
+										<textcolor>FFFFFFFF</textcolor>
+										<label>$INFO[ListItem.Property(line)]</label>
+										<scroll>false</scroll>
 									</control>
 								</control>
 							</control>
@@ -1726,10 +1472,10 @@
 									<font>L_MenuFocus</font>
 									<textoffsetx>32</textoffsetx>
 									<aligny>center</aligny>
-									<texturefocus border="32" colordiffuse="FF141418">lumen/list_pill.png</texturefocus>
-									<texturenofocus border="32" colordiffuse="FF141418">lumen/list_pill.png</texturenofocus>
-									<disabledcolor>FFFFFFFF</disabledcolor>
-									<textcolor>FFFFFFFF</textcolor>
+									<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+									<texturenofocus border="32" colordiffuse="E6FFFFFF">lumen/list_pill.png</texturenofocus>
+									<disabledcolor>FF141418</disabledcolor>
+									<textcolor>FF141418</textcolor>
 									<label>$INFO[Window.Property(src.primary)]</label>
 									<enable>false</enable>
 									<visible>!Control.HasFocus(3202) + !Control.HasFocus(3203)</visible>
@@ -1740,10 +1486,10 @@
 									<font>L_MenuFocus</font>
 									<textoffsetx>32</textoffsetx>
 									<aligny>center</aligny>
-									<texturefocus border="32" colordiffuse="FF141418">lumen/list_pill.png</texturefocus>
-									<texturenofocus border="32" colordiffuse="1C141418">lumen/list_pill.png</texturenofocus>
-									<disabledcolor>FF141418</disabledcolor>
-									<textcolor>FF141418</textcolor>
+									<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+									<texturenofocus border="32" colordiffuse="1FFFFFFF">lumen/list_pill.png</texturenofocus>
+									<disabledcolor>FFFFFFFF</disabledcolor>
+									<textcolor>FFFFFFFF</textcolor>
 									<label>$INFO[Window.Property(src.primary)]</label>
 									<enable>false</enable>
 									<visible>Control.HasFocus(3202) | Control.HasFocus(3203)</visible>
@@ -1754,14 +1500,10 @@
 									<font>L_MenuFocus</font>
 									<textoffsetx>32</textoffsetx>
 									<aligny>center</aligny>
-									<textcolor>FF141418</textcolor>
-									<focusedcolor>FFFFFFFF</focusedcolor>
-									<texturefocus border="32" colordiffuse="FF141418">lumen/list_pill.png</texturefocus>
-									<texturenofocus border="32" colordiffuse="1C141418">lumen/list_pill.png</texturenofocus>
-									<animation effect="fade" start="100" end="100" time="0" reversible="false">Focus</animation>
-									<animation effect="fade" start="100" end="100" time="0" reversible="false">Unfocus</animation>
-									<onfocus>SetProperty(lumen.on.script-lumen-sources-unfold.3100,1,home)</onfocus>
-									<onunfocus>ClearProperty(lumen.on.script-lumen-sources-unfold.3100,home)</onunfocus>
+									<textcolor>FFFFFFFF</textcolor>
+									<focusedcolor>FF141418</focusedcolor>
+									<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+									<texturenofocus border="32" colordiffuse="1FFFFFFF">lumen/list_pill.png</texturenofocus>
 									<label>$LOCALIZE[31826]</label>
 									<visible>!String.IsEqual(Window.Property(src.dl_mode),1) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))</visible>
 								</control>
@@ -1771,14 +1513,10 @@
 									<font>L_MenuFocus</font>
 									<textoffsetx>32</textoffsetx>
 									<aligny>center</aligny>
-									<textcolor>FF141418</textcolor>
-									<focusedcolor>FFFFFFFF</focusedcolor>
-									<texturefocus border="32" colordiffuse="FF141418">lumen/list_pill.png</texturefocus>
-									<texturenofocus border="32" colordiffuse="1C141418">lumen/list_pill.png</texturenofocus>
-									<animation effect="fade" start="100" end="100" time="0" reversible="false">Focus</animation>
-									<animation effect="fade" start="100" end="100" time="0" reversible="false">Unfocus</animation>
-									<onfocus>SetProperty(lumen.on.script-lumen-sources-unfold.3100,1,home)</onfocus>
-									<onunfocus>ClearProperty(lumen.on.script-lumen-sources-unfold.3100,home)</onunfocus>
+									<textcolor>FFFFFFFF</textcolor>
+									<focusedcolor>FF141418</focusedcolor>
+									<texturefocus border="32" colordiffuse="lumen_focus">lumen/list_pill.png</texturefocus>
+									<texturenofocus border="32" colordiffuse="1FFFFFFF">lumen/list_pill.png</texturenofocus>
 									<label>$LOCALIZE[31847]</label>
 								</control>
 							</control>

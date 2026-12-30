@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.72.0" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.72.1" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 		<import addon="plugin.video.lumen" version="0.55.0"/>
@@ -32,7 +32,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.72.0: The source list has four looks to choose from in Lumen settings &gt; Playback &gt; Source list: List, with the title's picture beside it; Unfold, where the line you are on opens; Shelves, a row of cards for each quality; and One at a time, written large. Before the list, Lumen now suggests up to four sources and says why, such as the best picture or the same release as your last episode. A button under them opens the whole list, and Show picks first turns them off. Also, the All and Cached only buttons no longer shrink once they are off.</news>
+		<news>0.72.1: In the source list, the source you are on is marked by the ring, as everywhere else in Lumen, with only a little light behind it. It used to turn all white. This goes for every look and for the suggestions before the list. The small audio labels also no longer jump for a moment when you reach a source for the first time.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>

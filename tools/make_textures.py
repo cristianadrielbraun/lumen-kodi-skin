@@ -1115,8 +1115,15 @@ def generate(shape):
 	save(rounded(80, 80, 30), 'card30.png')  # source panel, border="30"; its two ends: a pick's card (build_sources.py)
 	save(rounded(80, 80, 30).crop((0, 0, 40, 80)), 'card30_l.png')
 	save(rounded(80, 80, 30).crop((40, 0, 80, 80)), 'card30_r.png')
-	save(rounded(64, 64, 26), 'card26.png')  # Unfold's light and a shelf's cards, border="26"
+	save(rounded(64, 64, 26), 'card26.png')  # a shelf's cards, border="26"
 	card_ring('ring_landscape_src.png', 96, 96, around(26, 8), 5)  # and the ring around those, border="40"
+	card_ring('ring_landscape_pick.png', 96, 96, around(30, 8), 5)  # around a pick, border="44"
+	# around the rows of List and One at a time, and Unfold's open one, which is lighter too, border="32"
+	card_ring('ring_landscape_row.png', 80, 80, around(22, 7), 4)
+	card_ring('ring_landscape_slim.png', 80, 80, around(22, 2), 4)
+	line = rounded(80, 80, around(26, 2), (255, 255, 255, 24), exact=True)
+	line.alpha_composite(ring(80, 80, around(26, 2), 4, exact=True))
+	save(line, 'ring_landscape_line.png')
 	save(mask_still(), 'mask_still.png')
 	for look in ('one', 'picks'):
 		save(src_backdrop(look), 'bd_%s.png' % look)

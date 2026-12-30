@@ -90,8 +90,8 @@ def row_lane(kind, left, more='', top=ROW_TOP, of='ListItem.Property(%s)', there
 
 
 def after(base):
-	"""The audio lane's place, after the subtitles'."""
-	return ''.join('\n				<animation effect="slide" end="%d,0" time="1" condition="String.IsEqual(%s,s%d)">Conditional</animation>' % (
+	"""The audio lane's place, after the subtitles'. 0 ms: with 1 a row that gets its focused layout shows it over the subtitles for a frame."""
+	return ''.join('\n				<animation effect="slide" end="%d,0" time="0" condition="String.IsEqual(%s,s%d)">Conditional</animation>' % (
 		audio_left(subs) - base, ACLASS, subs) for subs in range(1, LOOK_MAX + 1))
 
 

@@ -153,39 +153,33 @@ def opening():
 # --- A list's rows ---------------------------------------------------------------------------------------------------------
 
 
-COLOURS = {'white': dict(text=WHITE, dim='80FFFFFF', soft='99FFFFFF', lane=WHITE, chiptext='FF141416', ring='47FFFFFF'),
-	'ink': dict(text='FF141416', dim='8C141416', soft='99141416', lane='FF08080A', chiptext=WHITE, ring='59141416')}
+C = dict(text=WHITE, dim='80FFFFFF', soft='99FFFFFF', lane=WHITE, chiptext='FF141416', ring='47FFFFFF')  # the selected row's too: it has the ring, and is a little lighter
+
+# the ring around a row: {its picture: x, y, w, h around the first one, and from one row to the next}. The one of Unfold also has what makes the open row lighter
+RINGS = {'row': (103, 283, 1084, 114, 110), 'line': (108, 288, 1704, 268, 80), 'slim': (1248, 254, 564, 96, 96)}
 
 
 class Rows:
-	"""The rows of list 3100 of a look, whose light glides under them (L_RowLight). also: other controls that belong to the row with the light: it stays while they have the focus."""
+	"""The rows of list 3100 of a look, and the ring that glides from one to the next. also: other controls that belong to the row with the ring: it stays while they have the focus."""
 
-	def __init__(self, look, also=()):
-		self.key = 'lumen.on.script-lumen-sources%s.3100' % LOOKS[look]
-		here = ' | '.join('Control.HasFocus(%d)' % id for id in (3100, *also))
-		self.has = '[%s]' % here
-		# asked in the window on top: with a menu open over the list it isn't there, and what it wrote as the focus came to it counts (build_dialogs.py had_focus)
-		self.on = '[%s | [!Control.IsVisible(3100) + !String.IsEmpty(Window(Home).Property(%s))]]' % (here, self.key)
+	def __init__(self, also=()):
+		self.has = '[%s]' % ' | '.join('Control.HasFocus(%d)' % id for id in (3100, *also))
 
-	def remembers(self):
-		"""Kodi does these only at the end of an animation of theirs."""
-		still = '<animation effect="fade" start="100" end="100" time="0" reversible="false">%s</animation>'
-		return still % 'Focus' + still % 'Unfocus' + '<onfocus>SetProperty(%s,1,home)</onfocus><onunfocus>ClearProperty(%s,home)</onunfocus>' % (self.key, self.key)
-
-	def light(self, x, y, w, h, by, border, texture):
-		return (use('L_ListClocks', NOT_LITE, of=3100) + use('L_RowLight', NOT_LITE, of=3100, left=x, top=y, w=w, h=h, at='Position', by='0,%d' % by, first='false', texture=texture, colour=LIT, border=border,
-			shown=self.has + ' + Integer.IsGreater(Container(3100).NumAllItems,0)'))
-
-	def selected(self, cells, plate, unlit, lit='', w=0, h=0, border=22):
-		"""The selected row over the light. As it is without the focus: its plate only comes back as the light leaves, its texts are under the dark ones while those fade in
-		(build_dialogs.py: blend)."""
-		return (group(use('L_InkUnder', of=3100), plate, cells('white')) +
-			group(use('L_InkOver', of=3100),
-				group(use('L_RowLit', LITE, left=0, top=0, w=w, h=h, texture='lumen/card%d.png' % border, colour=LIT, border=border, on=self.on), lit, cells('ink'), when=self.on),
-				group(unlit, cells('white'), when='!' + self.on)))
+	def ring(self, name):
+		"""In Lite it is at the next row at once."""
+		(x, y, w, h, by), picture = RINGS[name], 'lumen/ring_landscape_%s.png' % name
+		shown = self.has + ' + Integer.IsGreater(Container(3100).NumAllItems,0)'
+		return (use('L_RowLight', NOT_LITE, of=3100, left=x, top=y, w=w, h=h, at='Position', by='0,%d' % by, first='false', texture=picture, colour=WHITE, border=32, shown=shown) +
+			group(use('L_RowSteps', of=3100, at='Position', by='0,%d' % by, first='false', step='L_SnapStep'), image(0, 0, w, h, picture, border=32), x=x, y=y, when='%s + %s' % (LITE, shown)))
 
 	def list(self, x, y, w, h, *body):
-		return '<control type="list" id="3100">%s%s<orientation>vertical</orientation><pagecontrol>60</pagecontrol><scrolltime tween="cubic" easing="out">220</scrolltime>%s</control>' % (self.remembers(), box(x, y, w, h), ''.join(body))
+		return '<control type="list" id="3100">%s<orientation>vertical</orientation><pagecontrol>60</pagecontrol><scrolltime tween="cubic" easing="out">220</scrolltime>%s</control>' % (box(x, y, w, h), ''.join(body))
+
+
+def lighter(w, h):
+	"""What makes the selected row a little lighter, with the focus on it or not."""
+	turns = NOT_LITE + ' + Control.HasFocus(3100) + [Container(3100).OnNext | Container(3100).OnPrevious]'  # not as the list loses the focus: which row the buttons are for is still seen
+	return group(anim('Focus', 'fade', 0, 100, 140, turns) + anim('Unfocus', 'fade', 100, 0, 140, turns), image(0, 0, w, h, 'lumen/card22.png', '1FFFFFFF', border=22))
 
 
 def pills(x, y, c, extra=''):
@@ -200,11 +194,11 @@ UP = E('onup', 3000)
 # --- List ------------------------------------------------------------------------------------------------------------------
 
 
-def list_cells(name):
+def list_cells():
 	"""A source's texts and marks, over its card with the quality tile (lumen/card_src.png). First line: the picture's format, then what else it is, and its size; second: the release
 	name, or, once the file is read (or being read), the pills of the languages looked for inside; under the size, the release group. Kodi draws every row on every frame: each
 	picture and text here counts some eight times, and a condition should be a yes or no (a property alone), not a comparison."""
-	c = COLOURS[name]
+	c = C
 	p = lambda what: '$INFO[ListItem.Property(%s)]' % what
 	return (words(14, 18, 112, 36, 'L_SrcQ', p('tile_q'), c['text'], 'center', when=P % 'tile_sub') + words(14, 14, 112, 72, 'L_SrcQ', p('tile_q'), c['text'], 'center', when='!' + P % 'tile_sub') +
 		words(16, 54, 108, 22, 'L_SrcTag', p('tile_sub'), c['dim'], 'center') +
@@ -217,17 +211,13 @@ def list_cells(name):
 
 
 def list_look():
-	rows = Rows('list')
+	rows = Rows()
 	card = image(0, 0, 1070, 100, 'lumen/card_src.png', border='128,0,22,0')
-	tile = lambda colour: image(14, 14, 112, 72, 'lumen/card14.png', colour, border=14)
-	selected = '<control type="group"><animation effect="zoom" start="100" end="101.5" center="535,50" time="140" tween="cubic" easing="out" reversible="false" condition="%s">Focus</animation>%s</control>' % (NOT_LITE, rows.selected(
-		list_cells, card, image(0, 0, 1070, 100, 'lumen/card22.png', '2EFFFFFF', border=22) + tile('14FFFFFF'), tile('17000000'), 1070, 100))
 	listed = group(comes(40),
 		label(116, 252, 1060, 32, 'L_Small', '$INFO[%s]' % of(3100, 'section'), '73FFFFFF'),  # the section of the focused row
 		use('L_ScrollBar', id=60, of=3100, left=1191, top=294, height=760),  # more sources than fit: a bar between the list and the panel
-		rows.light(102, 289, 1086, 102, 110, 22, 'lumen/card22.png'),  # as large as the row is once it has grown
 		rows.list(110, 290, 1070, 790, UP, E('ondown', 'noop'), E('onright', 3201), E('onleft', 'noop'),
-			'<itemlayout height="110" width="1070">%s%s</itemlayout><focusedlayout height="110" width="1070">%s</focusedlayout>' % (card, list_cells('white'), selected)), NOTHING)
+			'<itemlayout height="110" width="1070">%s%s</itemlayout><focusedlayout height="110" width="1070">%s</focusedlayout>' % (card, list_cells(), card + lighter(1070, 100) + list_cells())), rows.ring('row'), NOTHING)
 	return chips(110, 182, 1070, E('ondown', 3100), 3201) + listed + group(comes(80), group(panel(), x=1210, y=128, when='!' + EMPTY))
 
 
@@ -261,36 +251,31 @@ ROW, OPEN = 80, 272  # a line, and the open one
 
 
 def unfold_cells(open=False):
-	p = lambda what: '$INFO[ListItem.Property(%s)]' % what
-
-	def cells(name):
-		c = COLOURS[name]
-		soft = {'white': 'B3FFFFFF', 'ink': 'B3141416'}[name]
-		return (label(28, 20, 140, 40, 'L_Header', p('tile_q'), c['text']) + label(170, 20, 290, 40, 'L_SrcL1', p('hdr'), c['text']) + label(170, 20, 290, 40, 'L_Card', p('plain'), c['dim']) +
-			label(470, 20, 300, 40, 'L_Card', p('kind'), soft) + label(780, 20, 320, 40, 'L_Card', p('sound'), soft) + label(1510, 20, 162, 40, 'L_SrcL1', p('size'), c['text'], align='right') +
-			pills(1110, 23, c) + (group(detail(c), label(170, 80, 1474, 28, 'L_Small', p('fname'), c['dim']), label(170, 110, 1474, 36, 'L_Meta', p('line'), c['text'])) if open else ''))
-	detail = lambda c: '<include condition="%s">L_SrcUnfoldText</include>' % NOT_LITE
-	return cells
+	c, soft, p = C, 'B3FFFFFF', lambda what: '$INFO[ListItem.Property(%s)]' % what
+	detail = '<include condition="%s">L_SrcUnfoldText</include>' % NOT_LITE
+	return (label(28, 20, 140, 40, 'L_Header', p('tile_q'), c['text']) + label(170, 20, 290, 40, 'L_SrcL1', p('hdr'), c['text']) + label(170, 20, 290, 40, 'L_Card', p('plain'), c['dim']) +
+		label(470, 20, 300, 40, 'L_Card', p('kind'), soft) + label(780, 20, 320, 40, 'L_Card', p('sound'), soft) + label(1510, 20, 162, 40, 'L_SrcL1', p('size'), c['text'], align='right') +
+		pills(1110, 23, c) + (group(detail, label(170, 80, 1474, 28, 'L_Small', p('fname'), c['dim']), label(170, 110, 1474, 36, 'L_Meta', p('line'), c['text'])) if open else ''))
 
 
 def unfold_look():
-	"""The selected row opens in its place: those under it make room at once, and its texts go from where they were to where they are (L_SrcUnfolds), as the light goes there. The
+	"""The selected row opens in its place: those under it make room at once, and its texts go from where they were to where they are (L_SrcUnfolds), as the ring goes there. The
 	buttons are real ones over the list, in the open row's place; Play is lit while the list itself has the focus, as OK plays."""
-	rows = Rows('unfold', (3202, 3203))
+	rows = Rows((3202, 3203))
 	dim = '<animation effect="fade" start="50" end="50" time="0" condition="ListItem.Property(off)">Conditional</animation>'
 	line = image(28, 79, 1644, 1, 'lumen/white.png', '17FFFFFF')
 	first = image(28, -1, 1644, 1, 'lumen/white.png', '40FFFFFF', P % 'starts')  # of its quality, or of those that aren't cached
-	closed = group(dim, unfold_cells()('white')) + line + first
-	opened = '<control type="group"><include condition="%s">L_SrcUnfolds</include>%s</control>' % (NOT_LITE, rows.selected(unfold_cells(True), '', '', '', 1700, 264, 26))
+	closed = group(dim, unfold_cells()) + line + first
+	opened = '<control type="group"><include condition="%s">L_SrcUnfolds</include>%s</control>' % (NOT_LITE, unfold_cells(True))
 	marks = lambda *names: ''.join(E('onup' if up else 'ondown', what) for up in (True, False) for what in ('SetFocus(3100)', 'Action(%s)' % ('Up' if up else 'Down')))
-	look = lambda colour: ''.join(E(tag, 'lumen/list_pill.png', border=32, colordiffuse=c) for tag, c in (('texturefocus', INK), ('texturenofocus', colour)))
+	look = lambda colour: ''.join(E(tag, 'lumen/list_pill.png', border=32, colordiffuse=c) for tag, c in (('texturefocus', LIT), ('texturenofocus', colour)))
 	place = '<width>auto</width><height>64</height><font>L_MenuFocus</font><textoffsetx>32</textoffsetx><aligny>center</aligny>'
-	inside = lambda id, text, *more: ('<control type="button" id="%d">%s<textcolor>%s</textcolor><focusedcolor>FFFFFFFF</focusedcolor>%s%s%s%s</control>' % (
-		id, place, INK, look('1C141418'), rows.remembers(), E('label', text), ''.join(more)))
+	inside = lambda id, text, *more: ('<control type="button" id="%d">%s<textcolor>FFFFFFFF</textcolor><focusedcolor>%s</focusedcolor>%s%s%s</control>' % (
+		id, place, INK, look('1FFFFFFF'), E('label', text), ''.join(more)))
 	# Play is no button to go to: OK on the row does it. Two, for its two looks. They have ids: Kodi looks for the next button to the left by going through them all
 	buttons_on = 'Control.HasFocus(3202) | Control.HasFocus(3203)'
 	play = ''.join('<control type="button" id="%d">%s%s<disabledcolor>%s</disabledcolor>%s%s<enable>false</enable>%s</control>' % (
-		id, place, look(back), ink, E('textcolor', ink), E('label', said('primary')), vis(when)) for id, back, ink, when in ((3201, INK, WHITE, '!%s + !%s' % tuple(buttons_on.split(' | '))), (3204, '1C141418', INK, buttons_on)))
+		id, place, look(back), ink, E('textcolor', ink), E('label', said('primary')), vis(when)) for id, back, ink, when in ((3201, 'E6FFFFFF', INK, '!%s + !%s' % tuple(buttons_on.split(' | '))), (3204, '1FFFFFFF', WHITE, buttons_on)))
 	line_of = ('<control type="grouplist" id="3200">%s<orientation>horizontal</orientation><itemgap>14</itemgap><usecontrolcoords>true</usecontrolcoords>' % box(170, 170, 1400, 64) + marks() + E('onleft', 3100) + E('onright', 'noop') + play +
 		inside(3202, loc('Download'), vis(HAS_DOWNLOAD)) +
 		inside(3203, loc('More')) + '</control>')
@@ -298,7 +283,7 @@ def unfold_look():
 	heads = ''.join(label(110 + x, 250, w, 32, 'L_Small', text, '73FFFFFF') for x, w, text in (
 		(28, 140, loc('Quality')), (170, 290, loc('Picture')), (470, 300, loc('Source')), (780, 320, loc('Sound')), (1110, 380, said('inside')))) + label(1610, 250, 172, 32, 'L_Small', loc('Size'), '73FFFFFF', align='right')
 	return (chips(110, 176, 1300, E('ondown', 3100), font='L_Card') + group(comes(80), label(1410, 186, 400, 32, 'L_Small', '$INFO[%s]' % of(3100, 'section'), '99FFFFFF', align='right'), group(heads, when='!' + EMPTY),
-		rows.light(110, 290, 1700, 264, ROW, 26, 'lumen/card26.png'),
+		rows.ring('line'),
 		rows.list(110, 290, 1700, 790, UP, E('ondown', 'noop'), E('onleft', 'noop'), E('onright', 3202, condition='Control.IsVisible(3202)'), E('onright', 3203),
 			'<itemlayout height="%d" width="1700">%s</itemlayout><focusedlayout height="%d" width="1700" condition="%s">%s</focusedlayout><focusedlayout height="%d" width="1700" condition="!%s">%s</focusedlayout>' % (
 				ROW, closed, OPEN, escape(rows.has), opened, ROW, escape(rows.has), closed)),
@@ -316,7 +301,7 @@ PITCH, SEEN, PEEK = 300, 880, 105  # from shelf to shelf, how much of them is se
 
 def shelf_card():
 	"""(a card, the selected one). It opens as the cards of Home's Unfold do (build_row_styles.py turn_includes)."""
-	c, p = COLOURS['white'], lambda what: '$INFO[ListItem.Property(%s)]' % what
+	c, p = C, lambda what: '$INFO[ListItem.Property(%s)]' % what
 	plate = lambda w: image(20, 14, w, TALL, 'lumen/card26.png', 'FF1B1E25', border=26)
 	texts = (label(46, 34, 250, 40, 'L_MenuFocus', p('main')) + label(46, 74, 250, 34, 'L_Card', p('kind'), '99FFFFFF') + label(46, 108, 250, 34, 'L_Card', p('sound'), '99FFFFFF') +
 		label(46, 156, 250, 44, 'L_Search', p('size')) + pills(46, 212, c))
@@ -356,8 +341,8 @@ def shelves_look():
 # --- One at a time ---------------------------------------------------------------------------------------------------------
 
 
-def one_cells(name):
-	c = COLOURS[name]
+def one_cells():
+	c = C
 	p = lambda what: '$INFO[ListItem.Property(%s)]' % what
 	busy = '<animation effect="fade" start="100" end="25" time="600" pulse="true" condition="ListItem.Property(marks_busy)">Conditional</animation>'
 	return (label(24, 14, 100, 36, 'L_SrcQ', p('tile_q'), c['text']) + label(126, 14, 300, 36, 'L_SrcL1', p('main'), c['text']) + label(126, 48, 330, 30, 'L_SrcL2', p('kind'), c['soft']) +
@@ -366,7 +351,7 @@ def one_cells(name):
 
 
 def one_look():
-	rows = Rows('one')
+	rows = Rows()
 	p = lambda name: '$INFO[%s]' % of(3100, name)
 	dim = '<animation effect="fade" start="50" end="50" time="0" condition="ListItem.Property(off)">Conditional</animation>'
 	turn = ''.join('<animation type="Conditional" reversible="false" condition="%s + Integer.Is%s(Container(3100).CurrentItem)"><effect type="fade" start="0" end="100" time="220"%s /><effect type="slide" start="0,10" end="0,0" time="220"%s /></animation>' % (NOT_LITE, way, OUT, OUT) for way in ('Odd', 'Even'))
@@ -375,10 +360,9 @@ def one_look():
 		group(fact(0, 170, loc('Size'), 'size'), fact(190, 320, loc('Sound'), 'sound'), fact(530, 250, loc('Needs'), 'need'), fact(800, 280, p('on'), 'status'), when='!' + of(3100, 'full')),
 		'<include>L_SrcBigPills</include>', label(0, 536, 1000, 34, 'L_Meta', p('un'), '99FFFFFF'), label(0, 588, 1080, 32, 'L_Small', p('fname'), '80FFFFFF'), x=110, y=210, when='!' + EMPTY)
 	pane = group(chips(1250, 176, 570, E('ondown', 3100), inset=14, gap=8, font='L_Small', cached='Cached'),
-		group(comes(80), rows.light(1250, 256, 560, 92, 96, 22, 'lumen/card22.png'),
-			rows.list(1250, 256, 560, 824, UP, E('ondown', 'noop'), E('onleft', 3201), E('onright', 'noop'),
-				'<itemlayout height="96" width="560">%s</itemlayout><focusedlayout height="96" width="560">%s</focusedlayout>' % (group(dim, one_cells('white')),
-					rows.selected(one_cells, '', image(0, 0, 560, 92, 'lumen/card22.png', '24FFFFFF', border=22), '', 560, 92))),
+		group(comes(80), rows.list(1250, 256, 560, 824, UP, E('ondown', 'noop'), E('onleft', 3201), E('onright', 'noop'),
+				'<itemlayout height="96" width="560">%s</itemlayout><focusedlayout height="96" width="560">%s</focusedlayout>' % (group(dim, one_cells()), lighter(560, 92) + one_cells())),
+			rows.ring('slim'),
 			use('L_ScrollBar', id=60, of=3100, left=1826, top=260, height=790), group(label(0, 0, 560, 60, 'L_Meta', '$LOCALIZE[31838]', '99FFFFFF', EMPTY), x=1250, y=262)))
 	return group(comes(40), big, group(buttons(110, 914, 1080, UP, E('onright', 3100), E('onleft', 'noop'), E('ondown', 'noop')), when='!' + EMPTY)) + pane
 
@@ -414,8 +398,8 @@ def picks_of(base, most, w):
 			image(0, 0, end, PICK_TALL, 'lumen/card30_l.png', colour, border='30,30,0,30') +
 			group(moves(is_open(n), 'slide', '0,0', '%d,0' % by), image(w - end, 0, end, PICK_TALL, 'lumen/card30_r.png', colour, border='0,30,30,30')))
 
-		def texts(name):
-			c = COLOURS[name]
+		def texts():
+			c = C
 			fact = lambda name_, what, when_=None: group(label(0, 0, 112, 34, 'L_Card', name_, c['dim']), label(112, 0, 238, 34, 'L_Card', said(q + what), c['text']), when=when_).replace('<control type="group">', '<control type="group"><height>36</height>', 1)
 			why = ''.join('<control type="label"><width>350</width><height>%d</height><font>L_Meta</font><textcolor>%s</textcolor><aligny>top</aligny><label>%s</label>%s</control>' % (
 				k * 34 + 14, c['text'], said(q + 'why%d' % k), vis('!String.IsEmpty(%s)' % (WIN % (q + 'why%d' % k)))) for k in (1, 2, 3))
@@ -433,9 +417,14 @@ def picks_of(base, most, w):
 		still = ''.join('<animation effect="fade" start="100" end="100" time="0" reversible="false">%s</animation>' % k for k in ('Focus', 'Unfocus'))
 		out.append('<control type="group">%s%s%s%s</control>' % (box(110 + (n - 1) * (w + PICK_GAP), 566, PICK, PICK_TALL), use('L_Tapped', id=id),
 			moves(' | '.join(is_open(k) for k in range(1, n)), 'slide', '0,0', '%d,0' % by) if n > 1 else '', ''.join((
-				vis('!String.IsEmpty(%s)' % (WIN % (q + 'title'))), plate('FF16191F'), group(moves(focus, 'fade', 100, 0), texts('white')), group(moves(focus, 'fade', 0, 100), plate(LIT), texts('ink')), badge,
+				vis('!String.IsEmpty(%s)' % (WIN % (q + 'title'))), plate('FF16191F'), group(moves(focus, 'fade', 0, 100), plate('FF282B33')), texts(), badge,
 				'<control type="button" id="%d">%s%s<texturefocus /><texturenofocus /><label />%s%s%s<onup>noop</onup><ondown>3390</ondown><onfocus>SetProperty(src.pick,%d)</onfocus></control>' % (
 					id, still, box(0, 0, w, PICK_TALL), use('L_Tap', id=id), left, right, n)))))
+	# the open card is always as wide, and the nth one's left side is always in the same place, so one ring goes from one to the next
+	ids = range(base, base + most)
+	past = ''.join(moves(' | '.join(is_open(k) for k in range(n, most + 1)), 'slide', '0,0', '%d,0' % (w + PICK_GAP)) for n in range(2, most + 1))
+	out.append(group(moves(' | '.join('Control.HasFocus(%d)' % id for id in ids), 'fade', 0, 100, 120), past,
+		'<control type="group">%s%s%s</control>' % (box(0, 0, PICK + 16, PICK_TALL + 16), ''.join(use('L_Tapped', id=id) for id in ids), image(0, 0, PICK + 16, PICK_TALL + 16, 'lumen/ring_landscape_pick.png', border=44)), x=102, y=558))
 	return group(*out)
 
 
@@ -477,13 +466,14 @@ def includes():
 	closed = '<include name="L_Closed300"><definition>%s</definition></include>' % group('<animation effect="fade" start="100" end="0" delay="40" time="180" condition="%s">Focus</animation>' % step,
 		anim('Unfocus', 'fade', 0, 100, 160, step, ' delay="60"'), group(anim('Focus', 'fade', 0, 0, 1, '![%s]' % step), plate(CARD)), when=on)
 	row = 'Control.HasFocus(3100)'
+	turns = row + ' + [Container(3100).OnNext | Container(3100).OnPrevious]'  # not as the focus goes to the row's own buttons
 	move = lambda start, end, time, when, delay='': '<animation effect="$PARAM[effect]" start="$PARAM[%s]" end="$PARAM[%s]" time="$PARAM[%s]"%s center="$PARAM[center]"%s reversible="false" condition="%s">Conditional</animation>' % (start, end, time, delay, OUT, when)
 	return ('<includes><include name="L_SrcMove"><definition>%s%s</definition></include>' % (move('start', 'end', 'time', '$PARAM[on]', ' delay="$PARAM[delay]"'), move('end', 'start', 'back', '![$PARAM[on]]')) +
 		'<include name="L_SrcBackdropMoves"><animation type="Conditional" condition="!String.IsEmpty(%s)"><effect type="fade" start="100" end="0" time="340" /></animation>' % (WIN % 'wait') +
 		'<animation effect="fade" start="100" end="0" time="220" condition="%s">Conditional</animation></include>' % LEAVES +
 		# Unfold: the texts of a row come from where the row was: 192 lower on the way down, and the row that closes on the way up from as much higher
 		'<include name="L_SrcUnfolds">%s%s%s</include>' % (KEEPS_ON, anim('Focus', 'slide', '0,%d' % (OPEN - ROW), '0,0', 180, row + ' + Container(3100).OnNext', OUT), anim('Unfocus', 'slide', '0,-%d' % (OPEN - ROW), '0,0', 180, row + ' + Container(3100).OnPrevious', OUT)) +
-		'<include name="L_SrcUnfoldText">%s%s</include>' % (anim('Focus', 'fade', 0, 100, 200, None, ' delay="70"'), anim('Unfocus', 'fade', 100, 0, 100)) +
+		'<include name="L_SrcUnfoldText">%s%s</include>' % (anim('Focus', 'fade', 0, 100, 200, turns, ' delay="70"'), anim('Unfocus', 'fade', 100, 0, 100, turns)) +
 		'<include name="L_SrcCardFacts"><definition>%s%s</definition></include>' % (anim('Focus', 'fade', 0, 100, 160, None, ' delay="130"'), anim('Unfocus', 'fade', 100, 0, 70)) +
 		'<include name="L_SrcShelfRing"><definition>%s</definition></include>' % group(use('L_RowSteps', of='$PARAM[id]', at='Position', by='%d,0' % (CARD + GAP), first='false', step='L_SnapStep'),
 			image(0, 0, 706, 272, 'lumen/ring_landscape_src.png', border=40), x=322, y=6, when=on) + closed + turned +

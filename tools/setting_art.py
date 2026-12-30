@@ -400,18 +400,20 @@ def source_looks(corner, w, h):
 	head = bar(110, 60, 560, 44, '#E8E8EA') + bar(110, 134, 380)
 	chip = lambda x, y, w_, on=False: r(x, y, w_, 52, corner(26), L if on else G2) + bar(x + 34, y + 17, w_ - 68, f=BG if on else '#8A8A92')
 	chips = lambda x, y: chip(x, y, 130, True) + ''.join(chip(x + 144 + k * 144, y, 130) for k in range(3))
+	# the selected one: a little lighter, with the ring `gap` around it, as thick as a shelf's
+	LIFT, round_ = '#33333A', lambda x, y, w_, h_, rad, gap: r(x - gap, y - gap, w_ + 2 * gap, h_ + 2 * gap, corner(rad + gap), 'none', 'stroke="%s" stroke-width="7"' % L)
 	digits = lambda x, y, size, f='#E8E8EA': '<g transform="translate(%s %s) scale(%s)" fill="none" stroke="%s" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><path d="M52 92V10L8 66H70"/><path d="M96 10V92M150 10L98 58M116 42L152 92"/></g>' % (x, y, size / 100, f)  # 4K
 
 	def row(k, lit):
-		y, ink, soft = 290 + k * 110, BG if lit else '#D0D0D4', '#55555C' if lit else '#8A8A92'
-		return (r(102, y - 4, 1086, 108, corner(24), L) if lit else r(110, y, 1070, 100, corner(22), G4)) + r(124, y + 14, 112, 72, corner(14), '#D6D6DA' if lit else G2) + bar(148, y + 38, 64, 24, ink) + bar(262, y + 24, 300 + k * 67 % 160, 24, ink) + bar(262, y + 64, 220 + k * 41 % 120, 16, soft) + bar(980, y + 24, 110, 24, ink) + bar(1010, y + 64, 80, 16, soft)
+		y, ink, soft = 290 + k * 110, '#E8E8EA' if lit else '#D0D0D4', '#8A8A92'
+		return r(110, y, 1070, 100, corner(22), LIFT if lit else G4) + (round_(110, y, 1070, 100, 22, 6) if lit else '') + r(124, y + 14, 112, 72, corner(14), G1 if lit else G2) + bar(148, y + 38, 64, 24, ink) + bar(262, y + 24, 300 + k * 67 % 160, 24, ink) + bar(262, y + 64, 220 + k * 41 % 120, 16, soft) + bar(980, y + 24, 110, 24, ink) + bar(1010, y + 64, 80, 16, soft)
 	panel = (r(1210, 128, 640, 912, corner(30), G4) + '<clipPath id="pic">%s</clipPath><g clip-path="url(#pic)">%s%s</g>' % (r(1210, 128, 640, 400, corner(30), '#fff'), scene(1210, 128, 640, 340), r(1210, 128, 640, 342, 0, 'url(#foot)'))
 		+ digits(1250, 316, 84) + bar(1250, 440, 400, 28, '#D0D0D4') + ''.join(bar(1250, 506 + k * 42, 90, 16, '#5E5E66') + bar(1400, 506 + k * 42, 200 + k * 53 % 120, 16) for k in range(4)) + bar(1250, 690, 220, 26, '#D0D0D4') + pills(1250, 736, 3) + bar(1250, 836, 150, 26, '#D0D0D4') + pills(1250, 882, 2) + r(1250, 944, 200, 64, corner(32), L) + r(1464, 944, 170, 64, corner(32), G2))
 
 	def line(y, k, lit=False):
-		ink, soft = (BG, '#55555C') if lit else ('#D0D0D4', '#8A8A92')
-		return ((r(110, y, 1700, 264, corner(26), L) if lit else '') + bar(138, y + 28, 80, 26, ink) + bar(280, y + 28, 150 + k * 57 % 90, 24, ink) + bar(580, y + 30, 170 + k * 31 % 80, f=soft) + bar(890, y + 30, 200 + k * 43 % 70, f=soft) + pills(1220, y + 23, 1 + k % 3, BG if lit else L)
-			+ bar(1690, y + 28, 90, 24, ink) + ((bar(280, y + 88, 820, 18, soft) + bar(280, y + 122, 640, 20, ink) + r(280, y + 170, 190, 64, corner(32), BG) + r(484, y + 170, 220, 64, corner(32), '#CFCFD4') + r(718, y + 170, 150, 64, corner(32), '#CFCFD4')) if lit else r(138, y + 79, 1644, 2, 0, G2)))
+		ink, soft = '#E8E8EA' if lit else '#D0D0D4', '#8A8A92'
+		return ((r(110, y, 1700, 264, corner(26), LIFT) + round_(110, y, 1700, 264, 26, 2) if lit else '') + bar(138, y + 28, 80, 26, ink) + bar(280, y + 28, 150 + k * 57 % 90, 24, ink) + bar(580, y + 30, 170 + k * 31 % 80, f=soft) + bar(890, y + 30, 200 + k * 43 % 70, f=soft) + pills(1220, y + 23, 1 + k % 3)
+			+ bar(1690, y + 28, 90, 24, ink) + ((bar(280, y + 88, 820, 18, soft) + bar(280, y + 122, 640, 20, ink) + r(280, y + 170, 190, 64, corner(32), L) + r(484, y + 170, 220, 64, corner(32), G1) + r(718, y + 170, 150, 64, corner(32), G1)) if lit else r(138, y + 79, 1644, 2, 0, G2)))
 	unfold = ''.join(line(290 + k * 80 + (192 if k > 1 else 0), k, k == 1) for k in range(8))
 
 	def shelf(y, open_, part):
@@ -426,8 +428,8 @@ def source_looks(corner, w, h):
 	shelves = shelf(215, 1, 1) + shelf(515, None, .55) + shelf(815, None, .55)
 
 	def slim(k, lit):
-		y, ink, soft = 256 + k * 96, BG if lit else '#D0D0D4', '#55555C' if lit else '#8A8A92'
-		return (r(1250, y, 560, 92, corner(22), L) if lit else '') + bar(1276, y + 24, 60, 24, ink) + bar(1376, y + 24, 150 + k * 47 % 90, 24, ink) + bar(1376, y + 58, 120 + k * 31 % 80, 16, soft) + bar(1700, y + 24, 86, 24, ink) + r(1716, y + 56, 30, 24, 6, soft) + r(1756, y + 56, 30, 24, 6, soft)
+		y, ink, soft = 256 + k * 96, '#E8E8EA' if lit else '#D0D0D4', '#8A8A92'
+		return (r(1250, y, 560, 92, corner(22), LIFT) + round_(1250, y, 560, 92, 22, 2) if lit else '') + bar(1276, y + 24, 60, 24, ink) + bar(1376, y + 24, 150 + k * 47 % 90, 24, ink) + bar(1376, y + 58, 120 + k * 31 % 80, 16, soft) + bar(1700, y + 24, 86, 24, ink) + r(1716, y + 56, 30, 24, 6, soft) + r(1756, y + 56, 30, 24, 6, soft)
 	one = (scene(0, 0, 1920, 1080, .47) + r(0, 0, 1920, 1080, 0, 'url(#side)') + head + digits(110, 230, 210) + bar(110, 488, 620, 48, '#E8E8EA') + bar(110, 566, 420, 24, '#D0D0D4') + ''.join(bar(110 + k * 240, 632, 90, 14) + bar(110 + k * 240, 664, 150, 24, '#D0D0D4') for k in range(4))
 		+ pills(110, 746, 4) + r(110, 914, 210, 64, corner(32), L) + r(334, 914, 220, 64, corner(32), G2) + chips(1250, 176) + ''.join(slim(k, k == 1) for k in range(9)))
 	drawn = {'list': head + chips(110, 182) + ''.join(row(k, k == 1) for k in range(8)) + panel, 'unfold': head + chips(110, 176) + unfold, 'shelves': head + shelves, 'one': one}
