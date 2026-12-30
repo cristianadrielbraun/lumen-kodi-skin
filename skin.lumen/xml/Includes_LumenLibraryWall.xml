@@ -63,43 +63,47 @@
 							<width>216</width>
 							<height>64</height>
 							<visible>!Skin.HasSetting(lumen_no_library)</visible>
+							<animation effect="fade" start="100" end="0" time="180" tween="cubic" easing="out" reversible="false" condition="[String.IsEqual(Window(Home).Property(lumen.lib.at),manage)] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="[![String.IsEqual(Window(Home).Property(lumen.lib.at),manage)]] + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+							<animation effect="fade" start="100" end="0" time="1" tween="cubic" easing="out" reversible="false" condition="[String.IsEqual(Window(Home).Property(lumen.lib.at),manage)] + Skin.HasSetting(lumen_lite)">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="1" tween="cubic" easing="out" reversible="false" condition="[![String.IsEqual(Window(Home).Property(lumen.lib.at),manage)]] + Skin.HasSetting(lumen_lite)">Conditional</animation>
 							<include content="L_GlideStep" condition="!Skin.HasSetting(lumen_lite)">
-								<param name="at" value="[String.IsEqual(Window(Home).Property(lumen.lib.at),movies) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all))]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),tv) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),sets) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]] | [!String.IsEmpty(Window(Home).Property(lumen.lib.shows))]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),downloads) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]] | [!String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.sets))]]]" />
+								<param name="at" value="[String.IsEqual(Window(Home).Property(lumen.lib.at),movies) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all))]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),tv) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),sets) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]] | [!String.IsEmpty(Window(Home).Property(lumen.lib.shows))]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),downloads) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]] | [!String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.sets))]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]]]" />
 								<param name="by" value="216,0" />
 								<param name="time" value="180" />
 							</include>
 							<include content="L_GlideStep" condition="!Skin.HasSetting(lumen_lite)">
-								<param name="at" value="[String.IsEqual(Window(Home).Property(lumen.lib.at),tv) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),sets) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),downloads) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))]]]" />
+								<param name="at" value="[String.IsEqual(Window(Home).Property(lumen.lib.at),tv) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),sets) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),downloads) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]]]" />
 								<param name="by" value="216,0" />
 								<param name="time" value="180" />
 							</include>
 							<include content="L_GlideStep" condition="!Skin.HasSetting(lumen_lite)">
-								<param name="at" value="[String.IsEqual(Window(Home).Property(lumen.lib.at),sets) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),downloads) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))]]]" />
+								<param name="at" value="[String.IsEqual(Window(Home).Property(lumen.lib.at),sets) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),downloads) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]]]" />
 								<param name="by" value="216,0" />
 								<param name="time" value="180" />
 							</include>
 							<include content="L_GlideStep" condition="!Skin.HasSetting(lumen_lite)">
-								<param name="at" value="[String.IsEqual(Window(Home).Property(lumen.lib.at),downloads) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))]]]" />
+								<param name="at" value="[String.IsEqual(Window(Home).Property(lumen.lib.at),downloads) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]]]" />
 								<param name="by" value="216,0" />
 								<param name="time" value="180" />
 							</include>
 							<include content="L_GlideStep" condition="Skin.HasSetting(lumen_lite)">
-								<param name="at" value="[String.IsEqual(Window(Home).Property(lumen.lib.at),movies) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all))]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),tv) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),sets) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]] | [!String.IsEmpty(Window(Home).Property(lumen.lib.shows))]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),downloads) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]] | [!String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.sets))]]]" />
+								<param name="at" value="[String.IsEqual(Window(Home).Property(lumen.lib.at),movies) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all))]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),tv) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),sets) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]] | [!String.IsEmpty(Window(Home).Property(lumen.lib.shows))]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),downloads) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]] | [!String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.sets))]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]]]" />
 								<param name="by" value="216,0" />
 								<param name="time" value="1" />
 							</include>
 							<include content="L_GlideStep" condition="Skin.HasSetting(lumen_lite)">
-								<param name="at" value="[String.IsEqual(Window(Home).Property(lumen.lib.at),tv) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),sets) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),downloads) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))]]]" />
+								<param name="at" value="[String.IsEqual(Window(Home).Property(lumen.lib.at),tv) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),sets) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),downloads) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]]]" />
 								<param name="by" value="216,0" />
 								<param name="time" value="1" />
 							</include>
 							<include content="L_GlideStep" condition="Skin.HasSetting(lumen_lite)">
-								<param name="at" value="[String.IsEqual(Window(Home).Property(lumen.lib.at),sets) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),downloads) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))]]]" />
+								<param name="at" value="[String.IsEqual(Window(Home).Property(lumen.lib.at),sets) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),downloads) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))] | [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]]]" />
 								<param name="by" value="216,0" />
 								<param name="time" value="1" />
 							</include>
 							<include content="L_GlideStep" condition="Skin.HasSetting(lumen_lite)">
-								<param name="at" value="[String.IsEqual(Window(Home).Property(lumen.lib.at),downloads) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))]]]" />
+								<param name="at" value="[String.IsEqual(Window(Home).Property(lumen.lib.at),downloads) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets))]]] | [String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.all)) + [!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))] + !String.IsEmpty(Window(Home).Property(lumen.lib.shows)) + !String.IsEmpty(Window(Home).Property(lumen.lib.sets)) + !String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]]]" />
 								<param name="by" value="216,0" />
 								<param name="time" value="1" />
 							</include>
@@ -574,11 +578,17 @@
 								<visible>!String.IsEqual(Window(Home).Property(lumen.lib.at),downloads)</visible>
 								<include condition="!Skin.HasSetting(lumen_lite)">L_TabFades</include>
 								<onup>9004</onup>
+								<ondown condition="String.IsEqual(Window(Home).Property(lumen.lib.at),manage)">1491</ondown>
 								<ondown condition="String.IsEqual(Window(Home).Property(lumen.lib.at),all)">1414</ondown>
 								<ondown condition="String.IsEqual(Window(Home).Property(lumen.lib.at),tv)">1412</ondown>
 								<ondown condition="String.IsEqual(Window(Home).Property(lumen.lib.at),sets)">1413</ondown>
 								<ondown condition="!String.IsEmpty(Window(Home).Property(lumen.lib.movies))">1411</ondown>
 								<ondown>1490</ondown>
+								<onleft condition="String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + [!String.IsEmpty(Window(Home).Property(lumen.dl.enabled))]">1403</onleft>
+								<onleft condition="String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + [!String.IsEmpty(Window(Home).Property(lumen.lib.sets))]">1408</onleft>
+								<onleft condition="String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + [!String.IsEmpty(Window(Home).Property(lumen.lib.shows))]">1402</onleft>
+								<onleft condition="String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + [[!String.IsEmpty(Window(Home).Property(lumen.lib.movies)) | String.IsEmpty(Window(Home).Property(lumen.lib.shows))]]">1401</onleft>
+								<onleft condition="String.IsEqual(Window(Home).Property(lumen.lib.at),manage) + [!String.IsEmpty(Window(Home).Property(lumen.lib.all))]">1409</onleft>
 								<onleft condition="String.IsEqual(Window(Home).Property(lumen.lib.at),all)">1409</onleft>
 								<onleft condition="String.IsEqual(Window(Home).Property(lumen.lib.at),tv)">1402</onleft>
 								<onleft condition="String.IsEqual(Window(Home).Property(lumen.lib.at),sets)">1408</onleft>
@@ -652,7 +662,7 @@
 									<include content="L_Tapped"><param name="id" value="1407" /><param name="held" value="true" /></include>
 									<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 										<focusedcolor>lumen_text</focusedcolor>
-										<texturefocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturefocus>
+										<texturefocus border="32" colordiffuse="$VAR[L_LibraryManageLit]">lumen/pill.png</texturefocus>
 									</include>
 									<!-- /light -->
 									<width min="140" max="300">auto</width>
@@ -665,13 +675,16 @@
 									<aligny>center</aligny>
 									<textoffsetx>21</textoffsetx>
 									<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
-									<texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>
+									<texturenofocus border="32" colordiffuse="$VAR[L_LibraryManageLit]">lumen/pill.png</texturenofocus>
 									<label>$VAR[L_LibraryManage]</label>
-									<onclick>$VAR[L_Run]action=mine_manage)</onclick>
+									<onclick>SetProperty(lumen.lib.at,manage,home)</onclick>
+									<onclick>$VAR[L_Run]action=mine_go&amp;to=manage)</onclick>
 									<onback condition="String.IsEqual(Window(Home).Property(lumen.lib.at),all)">SetFocus(1409)</onback>
 									<onback condition="String.IsEqual(Window(Home).Property(lumen.lib.at),movies)">SetFocus(1401)</onback>
 									<onback condition="String.IsEqual(Window(Home).Property(lumen.lib.at),tv)">SetFocus(1402)</onback>
 									<onback condition="String.IsEqual(Window(Home).Property(lumen.lib.at),sets)">SetFocus(1408)</onback>
+									<onback condition="$EXP[L_LibraryHasOver] + String.IsEqual(Window(Home).Property(lumen.lib.at),manage)">$VAR[L_Run]action=mine_go&amp;to=over)</onback>
+									<onback condition="!$EXP[L_LibraryHasOver] + String.IsEqual(Window(Home).Property(lumen.lib.at),manage)">SetFocus(9004)</onback>
 								</control>
 							</control>
 							<!-- its light -->
@@ -1049,7 +1062,7 @@
 							<param name="delay" value="130" />
 							<param name="here" value="String.IsEqual(Window(Home).Property(lumen.lib.at),all)" />
 							<param name="before" value="false" />
-							<param name="since" value="String.IsEqual(Window(Home).Property(lumen.lib.at),movies) | String.IsEqual(Window(Home).Property(lumen.lib.at),tv) | String.IsEqual(Window(Home).Property(lumen.lib.at),sets) | String.IsEqual(Window(Home).Property(lumen.lib.at),downloads)" />
+							<param name="since" value="String.IsEqual(Window(Home).Property(lumen.lib.at),movies) | String.IsEqual(Window(Home).Property(lumen.lib.at),tv) | String.IsEqual(Window(Home).Property(lumen.lib.at),sets) | String.IsEqual(Window(Home).Property(lumen.lib.at),downloads) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage)" />
 						</include>
 						<control type="group">
 							<include content="L_TitlesArrive" condition="!Skin.HasSetting(lumen_lite)">
@@ -1258,7 +1271,7 @@
 							<param name="delay" value="130" />
 							<param name="here" value="String.IsEqual(Window(Home).Property(lumen.lib.at),movies)" />
 							<param name="before" value="String.IsEqual(Window(Home).Property(lumen.lib.at),all)" />
-							<param name="since" value="String.IsEqual(Window(Home).Property(lumen.lib.at),tv) | String.IsEqual(Window(Home).Property(lumen.lib.at),sets) | String.IsEqual(Window(Home).Property(lumen.lib.at),downloads)" />
+							<param name="since" value="String.IsEqual(Window(Home).Property(lumen.lib.at),tv) | String.IsEqual(Window(Home).Property(lumen.lib.at),sets) | String.IsEqual(Window(Home).Property(lumen.lib.at),downloads) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage)" />
 						</include>
 						<control type="group">
 							<include condition="!Skin.HasSetting(lumen_lite)">L_WallsBack</include>
@@ -1378,7 +1391,7 @@
 										<width>72</width>
 										<height>72</height>
 										<texture>$INFO[ListItem.Icon]</texture>
-										<visible>!String.IsEmpty(ListItem.Icon)</visible>
+										<visible>!String.IsEmpty(ListItem.Icon) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
 										<aspectratio>keep</aspectratio>
 									</control>
 									<control type="label">
@@ -1492,7 +1505,7 @@
 										<width>72</width>
 										<height>72</height>
 										<texture>$INFO[ListItem.Icon]</texture>
-										<visible>!String.IsEmpty(ListItem.Icon)</visible>
+										<visible>!String.IsEmpty(ListItem.Icon) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
 										<aspectratio>keep</aspectratio>
 									</control>
 									<control type="group">
@@ -2008,7 +2021,7 @@
 							<param name="delay" value="130" />
 							<param name="here" value="String.IsEqual(Window(Home).Property(lumen.lib.at),tv)" />
 							<param name="before" value="String.IsEqual(Window(Home).Property(lumen.lib.at),all) | String.IsEqual(Window(Home).Property(lumen.lib.at),movies)" />
-							<param name="since" value="String.IsEqual(Window(Home).Property(lumen.lib.at),sets) | String.IsEqual(Window(Home).Property(lumen.lib.at),downloads)" />
+							<param name="since" value="String.IsEqual(Window(Home).Property(lumen.lib.at),sets) | String.IsEqual(Window(Home).Property(lumen.lib.at),downloads) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage)" />
 						</include>
 						<control type="group">
 							<include content="L_TitlesArrive" condition="!Skin.HasSetting(lumen_lite)">
@@ -2217,7 +2230,7 @@
 							<param name="delay" value="130" />
 							<param name="here" value="String.IsEqual(Window(Home).Property(lumen.lib.at),sets)" />
 							<param name="before" value="String.IsEqual(Window(Home).Property(lumen.lib.at),all) | String.IsEqual(Window(Home).Property(lumen.lib.at),movies) | String.IsEqual(Window(Home).Property(lumen.lib.at),tv)" />
-							<param name="since" value="String.IsEqual(Window(Home).Property(lumen.lib.at),downloads)" />
+							<param name="since" value="String.IsEqual(Window(Home).Property(lumen.lib.at),downloads) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage)" />
 						</include>
 						<control type="group">
 							<include content="L_TitlesArrive" condition="!Skin.HasSetting(lumen_lite)">
@@ -2398,11 +2411,539 @@
 							<param name="delay" value="130" />
 							<param name="here" value="String.IsEqual(Window(Home).Property(lumen.lib.at),downloads)" />
 							<param name="before" value="String.IsEqual(Window(Home).Property(lumen.lib.at),all) | String.IsEqual(Window(Home).Property(lumen.lib.at),movies) | String.IsEqual(Window(Home).Property(lumen.lib.at),tv) | String.IsEqual(Window(Home).Property(lumen.lib.at),sets)" />
-							<param name="since" value="false" />
+							<param name="since" value="String.IsEqual(Window(Home).Property(lumen.lib.at),manage)" />
 						</include>
 						<control type="group">
 							<include condition="!Skin.HasSetting(lumen_lite)">L_WallsBack</include>
 							<include>L_DownloadsBody</include>
+						</control>
+					</control>
+					<control type="group">
+						<visible>String.IsEqual(Window(Home).Property(lumen.lib.at),manage)</visible>
+						<include content="L_TabPasses" condition="!Skin.HasSetting(lumen_lite)">
+							<param name="delay" value="130" />
+							<param name="here" value="String.IsEqual(Window(Home).Property(lumen.lib.at),manage)" />
+							<param name="before" value="String.IsEqual(Window(Home).Property(lumen.lib.at),all) | String.IsEqual(Window(Home).Property(lumen.lib.at),movies) | String.IsEqual(Window(Home).Property(lumen.lib.at),tv) | String.IsEqual(Window(Home).Property(lumen.lib.at),sets) | String.IsEqual(Window(Home).Property(lumen.lib.at),downloads)" />
+							<param name="since" value="false" />
+						</include>
+						<control type="group">
+							<include condition="!Skin.HasSetting(lumen_lite)">L_WallsBack</include>
+							<include content="L_ListClocks" condition="!Skin.HasSetting(lumen_lite)">
+								<param name="of" value="1491" />
+							</include>
+							<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+								<param name="of" value="1491" />
+								<param name="left" value="28" />
+								<param name="top" value="244" />
+								<param name="w" value="1000" />
+								<param name="h" value="96" />
+								<param name="at" value="Position" />
+								<param name="by" value="0,104" />
+								<param name="first" value="false" />
+								<param name="texture" value="lumen/list_pill.png" />
+								<param name="colour" value="lumen_focus" />
+								<param name="border" value="32" />
+								<param name="shown" value="Control.HasFocus(1491) + Integer.IsGreater(Container(1491).NumAllItems,0)" />
+							</include>
+							<control type="list" id="1491">
+								<left>28</left>
+								<top>240</top>
+								<width>1000</width>
+								<height>S_by104n832</height>
+								<orientation>vertical</orientation>
+								<scrolltime tween="cubic" easing="out">200</scrolltime>
+								<onup>1407</onup>
+								<ondown>noop</ondown>
+								<onleft>noop</onleft>
+								<onright>noop</onright>
+								<onback>SetFocus(1407)</onback>
+								<content>
+									<item id="1">
+										<label>$INFO[Window(Home).Property(lumen.manage.1.name)]</label>
+										<label2>$INFO[Window(Home).Property(lumen.manage.1.line)]</label2>
+										<icon>$INFO[Window(Home).Property(lumen.manage.1.icon)]</icon>
+										<onclick>$VAR[L_Run]action=mine_manage&amp;do=$INFO[Window(Home).Property(lumen.manage.1.do)])</onclick>
+										<visible>!String.IsEmpty(Window(Home).Property(lumen.manage.1.do))</visible>
+									</item>
+									<item id="2">
+										<label>$INFO[Window(Home).Property(lumen.manage.2.name)]</label>
+										<label2>$INFO[Window(Home).Property(lumen.manage.2.line)]</label2>
+										<icon>$INFO[Window(Home).Property(lumen.manage.2.icon)]</icon>
+										<onclick>$VAR[L_Run]action=mine_manage&amp;do=$INFO[Window(Home).Property(lumen.manage.2.do)])</onclick>
+										<visible>!String.IsEmpty(Window(Home).Property(lumen.manage.2.do))</visible>
+									</item>
+									<item id="3">
+										<label>$INFO[Window(Home).Property(lumen.manage.3.name)]</label>
+										<label2>$INFO[Window(Home).Property(lumen.manage.3.line)]</label2>
+										<icon>$INFO[Window(Home).Property(lumen.manage.3.icon)]</icon>
+										<onclick>$VAR[L_Run]action=mine_manage&amp;do=$INFO[Window(Home).Property(lumen.manage.3.do)])</onclick>
+										<visible>!String.IsEmpty(Window(Home).Property(lumen.manage.3.do))</visible>
+									</item>
+									<item id="4">
+										<label>$INFO[Window(Home).Property(lumen.manage.4.name)]</label>
+										<label2>$INFO[Window(Home).Property(lumen.manage.4.line)]</label2>
+										<icon>$INFO[Window(Home).Property(lumen.manage.4.icon)]</icon>
+										<onclick>$VAR[L_Run]action=mine_manage&amp;do=$INFO[Window(Home).Property(lumen.manage.4.do)])</onclick>
+										<visible>!String.IsEmpty(Window(Home).Property(lumen.manage.4.do))</visible>
+									</item>
+									<item id="5">
+										<label>$INFO[Window(Home).Property(lumen.manage.5.name)]</label>
+										<label2>$INFO[Window(Home).Property(lumen.manage.5.line)]</label2>
+										<icon>$INFO[Window(Home).Property(lumen.manage.5.icon)]</icon>
+										<onclick>$VAR[L_Run]action=mine_manage&amp;do=$INFO[Window(Home).Property(lumen.manage.5.do)])</onclick>
+										<visible>!String.IsEmpty(Window(Home).Property(lumen.manage.5.do))</visible>
+									</item>
+									<item id="6">
+										<label>$INFO[Window(Home).Property(lumen.manage.6.name)]</label>
+										<label2>$INFO[Window(Home).Property(lumen.manage.6.line)]</label2>
+										<icon>$INFO[Window(Home).Property(lumen.manage.6.icon)]</icon>
+										<onclick>$VAR[L_Run]action=mine_manage&amp;do=$INFO[Window(Home).Property(lumen.manage.6.do)])</onclick>
+										<visible>!String.IsEmpty(Window(Home).Property(lumen.manage.6.do))</visible>
+									</item>
+									<item id="7">
+										<label>$INFO[Window(Home).Property(lumen.manage.7.name)]</label>
+										<label2>$INFO[Window(Home).Property(lumen.manage.7.line)]</label2>
+										<icon>$INFO[Window(Home).Property(lumen.manage.7.icon)]</icon>
+										<onclick>$VAR[L_Run]action=mine_manage&amp;do=$INFO[Window(Home).Property(lumen.manage.7.do)])</onclick>
+										<visible>!String.IsEmpty(Window(Home).Property(lumen.manage.7.do))</visible>
+									</item>
+									<item id="8">
+										<label>$INFO[Window(Home).Property(lumen.manage.8.name)]</label>
+										<label2>$INFO[Window(Home).Property(lumen.manage.8.line)]</label2>
+										<icon>$INFO[Window(Home).Property(lumen.manage.8.icon)]</icon>
+										<onclick>$VAR[L_Run]action=mine_manage&amp;do=$INFO[Window(Home).Property(lumen.manage.8.do)])</onclick>
+										<visible>!String.IsEmpty(Window(Home).Property(lumen.manage.8.do))</visible>
+									</item>
+								</content>
+								<itemlayout height="104" width="1000">
+									<control type="image">
+										<left>12</left>
+										<top>16</top>
+										<width>72</width>
+										<height>72</height>
+										<texture>$INFO[ListItem.Icon]</texture>
+										<visible>!String.IsEmpty(ListItem.Icon) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
+										<aspectratio>keep</aspectratio>
+									</control>
+									<control type="label">
+										<left>112</left>
+										<top>12</top>
+										<width>804</width>
+										<height>40</height>
+										<font>L_Menu</font>
+										<textcolor>lumen_text</textcolor>
+										<selectedcolor>lumen_text</selectedcolor>
+										<aligny>center</aligny>
+										<label>$INFO[ListItem.Label]</label>
+										<visible>!String.IsEmpty(ListItem.Icon) + !ListItem.Property(lumen.dim)</visible>
+									</control>
+									<control type="label">
+										<left>112</left>
+										<top>12</top>
+										<width>804</width>
+										<height>40</height>
+										<font>L_Menu</font>
+										<textcolor>lumen_disabled</textcolor>
+										<selectedcolor>lumen_disabled</selectedcolor>
+										<aligny>center</aligny>
+										<label>$INFO[ListItem.Label]</label>
+										<visible>!String.IsEmpty(ListItem.Icon) + ListItem.Property(lumen.dim)</visible>
+									</control>
+									<control type="label">
+										<left>112</left>
+										<top>52</top>
+										<width>804</width>
+										<height>34</height>
+										<font>L_Meta</font>
+										<textcolor>lumen_text_dim</textcolor>
+										<selectedcolor>lumen_text_dim</selectedcolor>
+										<aligny>center</aligny>
+										<label>$INFO[ListItem.Label2]</label>
+										<visible>!String.IsEmpty(ListItem.Icon)</visible>
+									</control>
+									<control type="label">
+										<left>28</left>
+										<top>12</top>
+										<width>888</width>
+										<height>40</height>
+										<font>L_Menu</font>
+										<textcolor>lumen_text</textcolor>
+										<selectedcolor>lumen_text</selectedcolor>
+										<aligny>center</aligny>
+										<label>$INFO[ListItem.Label]</label>
+										<visible>!!String.IsEmpty(ListItem.Icon) + !ListItem.Property(lumen.dim)</visible>
+									</control>
+									<control type="label">
+										<left>28</left>
+										<top>12</top>
+										<width>888</width>
+										<height>40</height>
+										<font>L_Menu</font>
+										<textcolor>lumen_disabled</textcolor>
+										<selectedcolor>lumen_disabled</selectedcolor>
+										<aligny>center</aligny>
+										<label>$INFO[ListItem.Label]</label>
+										<visible>!!String.IsEmpty(ListItem.Icon) + ListItem.Property(lumen.dim)</visible>
+									</control>
+									<control type="label">
+										<left>28</left>
+										<top>52</top>
+										<width>888</width>
+										<height>34</height>
+										<font>L_Meta</font>
+										<textcolor>lumen_text_dim</textcolor>
+										<selectedcolor>lumen_text_dim</selectedcolor>
+										<aligny>center</aligny>
+										<label>$INFO[ListItem.Label2]</label>
+										<visible>!!String.IsEmpty(ListItem.Icon)</visible>
+									</control>
+									<control type="group">
+										<left>932</left>
+										<top>32</top>
+										<width>40</width>
+										<height>40</height>
+										<visible>ListItem.IsSelected + !ListItem.Property(lumen.menu)</visible>
+										<control type="image">
+											<left>0</left>
+											<top>0</top>
+											<width>40</width>
+											<height>40</height>
+											<texture colordiffuse="lumen_text">lumen/disc.png</texture>
+										</control>
+										<control type="image">
+											<left>0</left>
+											<top>0</top>
+											<width>40</width>
+											<height>40</height>
+											<texture colordiffuse="lumen_focus_text">lumen/tick.png</texture>
+										</control>
+									</control>
+								</itemlayout>
+								<focusedlayout height="104" width="1000">
+									<include content="L_RowLit" condition="Skin.HasSetting(lumen_lite)">
+										<param name="left" value="0" />
+										<param name="top" value="4" />
+										<param name="w" value="1000" />
+										<param name="h" value="96" />
+										<param name="texture" value="lumen/list_pill.png" />
+										<param name="colour" value="lumen_focus" />
+										<param name="border" value="32" />
+										<param name="on" value="[Control.HasFocus(1491) | [!Control.IsVisible(1491) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1491))]]" />
+									</include>
+									<control type="image">
+										<left>12</left>
+										<top>16</top>
+										<width>72</width>
+										<height>72</height>
+										<texture>$INFO[ListItem.Icon]</texture>
+										<visible>!String.IsEmpty(ListItem.Icon) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
+										<aspectratio>keep</aspectratio>
+									</control>
+									<control type="group">
+										<include content="L_InkUnder">
+											<param name="of" value="1491" />
+										</include>
+										<control type="label">
+											<left>112</left>
+											<top>12</top>
+											<width>804</width>
+											<height>40</height>
+											<font>L_Menu</font>
+											<textcolor>lumen_text</textcolor>
+											<selectedcolor>lumen_text</selectedcolor>
+											<aligny>center</aligny>
+											<label>$INFO[ListItem.Label]</label>
+											<visible>!String.IsEmpty(ListItem.Icon) + !ListItem.Property(lumen.dim)</visible>
+										</control>
+										<control type="label">
+											<left>112</left>
+											<top>12</top>
+											<width>804</width>
+											<height>40</height>
+											<font>L_Menu</font>
+											<textcolor>lumen_disabled</textcolor>
+											<selectedcolor>lumen_disabled</selectedcolor>
+											<aligny>center</aligny>
+											<label>$INFO[ListItem.Label]</label>
+											<visible>!String.IsEmpty(ListItem.Icon) + ListItem.Property(lumen.dim)</visible>
+										</control>
+										<control type="label">
+											<left>112</left>
+											<top>52</top>
+											<width>804</width>
+											<height>34</height>
+											<font>L_Meta</font>
+											<textcolor>lumen_text_dim</textcolor>
+											<selectedcolor>lumen_text_dim</selectedcolor>
+											<aligny>center</aligny>
+											<label>$INFO[ListItem.Label2]</label>
+											<visible>!String.IsEmpty(ListItem.Icon)</visible>
+										</control>
+										<control type="label">
+											<left>28</left>
+											<top>12</top>
+											<width>888</width>
+											<height>40</height>
+											<font>L_Menu</font>
+											<textcolor>lumen_text</textcolor>
+											<selectedcolor>lumen_text</selectedcolor>
+											<aligny>center</aligny>
+											<label>$INFO[ListItem.Label]</label>
+											<visible>!!String.IsEmpty(ListItem.Icon) + !ListItem.Property(lumen.dim)</visible>
+										</control>
+										<control type="label">
+											<left>28</left>
+											<top>12</top>
+											<width>888</width>
+											<height>40</height>
+											<font>L_Menu</font>
+											<textcolor>lumen_disabled</textcolor>
+											<selectedcolor>lumen_disabled</selectedcolor>
+											<aligny>center</aligny>
+											<label>$INFO[ListItem.Label]</label>
+											<visible>!!String.IsEmpty(ListItem.Icon) + ListItem.Property(lumen.dim)</visible>
+										</control>
+										<control type="label">
+											<left>28</left>
+											<top>52</top>
+											<width>888</width>
+											<height>34</height>
+											<font>L_Meta</font>
+											<textcolor>lumen_text_dim</textcolor>
+											<selectedcolor>lumen_text_dim</selectedcolor>
+											<aligny>center</aligny>
+											<label>$INFO[ListItem.Label2]</label>
+											<visible>!!String.IsEmpty(ListItem.Icon)</visible>
+										</control>
+										<control type="group">
+											<left>932</left>
+											<top>32</top>
+											<width>40</width>
+											<height>40</height>
+											<visible>ListItem.IsSelected + !ListItem.Property(lumen.menu)</visible>
+											<control type="image">
+												<left>0</left>
+												<top>0</top>
+												<width>40</width>
+												<height>40</height>
+												<texture colordiffuse="lumen_text">lumen/disc.png</texture>
+											</control>
+											<control type="image">
+												<left>0</left>
+												<top>0</top>
+												<width>40</width>
+												<height>40</height>
+												<texture colordiffuse="lumen_focus_text">lumen/tick.png</texture>
+											</control>
+										</control>
+									</control>
+									<control type="group">
+										<visible>![Control.HasFocus(1491) | [!Control.IsVisible(1491) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1491))]]</visible>
+										<control type="label">
+											<left>112</left>
+											<top>12</top>
+											<width>804</width>
+											<height>40</height>
+											<font>L_Menu</font>
+											<textcolor>lumen_text</textcolor>
+											<selectedcolor>lumen_text</selectedcolor>
+											<aligny>center</aligny>
+											<label>$INFO[ListItem.Label]</label>
+											<visible>!String.IsEmpty(ListItem.Icon) + !ListItem.Property(lumen.dim)</visible>
+										</control>
+										<control type="label">
+											<left>112</left>
+											<top>12</top>
+											<width>804</width>
+											<height>40</height>
+											<font>L_Menu</font>
+											<textcolor>lumen_disabled</textcolor>
+											<selectedcolor>lumen_disabled</selectedcolor>
+											<aligny>center</aligny>
+											<label>$INFO[ListItem.Label]</label>
+											<visible>!String.IsEmpty(ListItem.Icon) + ListItem.Property(lumen.dim)</visible>
+										</control>
+										<control type="label">
+											<left>112</left>
+											<top>52</top>
+											<width>804</width>
+											<height>34</height>
+											<font>L_Meta</font>
+											<textcolor>lumen_text_dim</textcolor>
+											<selectedcolor>lumen_text_dim</selectedcolor>
+											<aligny>center</aligny>
+											<label>$INFO[ListItem.Label2]</label>
+											<visible>!String.IsEmpty(ListItem.Icon)</visible>
+										</control>
+										<control type="label">
+											<left>28</left>
+											<top>12</top>
+											<width>888</width>
+											<height>40</height>
+											<font>L_Menu</font>
+											<textcolor>lumen_text</textcolor>
+											<selectedcolor>lumen_text</selectedcolor>
+											<aligny>center</aligny>
+											<label>$INFO[ListItem.Label]</label>
+											<visible>!!String.IsEmpty(ListItem.Icon) + !ListItem.Property(lumen.dim)</visible>
+										</control>
+										<control type="label">
+											<left>28</left>
+											<top>12</top>
+											<width>888</width>
+											<height>40</height>
+											<font>L_Menu</font>
+											<textcolor>lumen_disabled</textcolor>
+											<selectedcolor>lumen_disabled</selectedcolor>
+											<aligny>center</aligny>
+											<label>$INFO[ListItem.Label]</label>
+											<visible>!!String.IsEmpty(ListItem.Icon) + ListItem.Property(lumen.dim)</visible>
+										</control>
+										<control type="label">
+											<left>28</left>
+											<top>52</top>
+											<width>888</width>
+											<height>34</height>
+											<font>L_Meta</font>
+											<textcolor>lumen_text_dim</textcolor>
+											<selectedcolor>lumen_text_dim</selectedcolor>
+											<aligny>center</aligny>
+											<label>$INFO[ListItem.Label2]</label>
+											<visible>!!String.IsEmpty(ListItem.Icon)</visible>
+										</control>
+										<control type="group">
+											<left>932</left>
+											<top>32</top>
+											<width>40</width>
+											<height>40</height>
+											<visible>ListItem.IsSelected + !ListItem.Property(lumen.menu)</visible>
+											<control type="image">
+												<left>0</left>
+												<top>0</top>
+												<width>40</width>
+												<height>40</height>
+												<texture colordiffuse="lumen_text">lumen/disc.png</texture>
+											</control>
+											<control type="image">
+												<left>0</left>
+												<top>0</top>
+												<width>40</width>
+												<height>40</height>
+												<texture colordiffuse="lumen_focus_text">lumen/tick.png</texture>
+											</control>
+										</control>
+									</control>
+									<control type="group">
+										<include content="L_InkOver">
+											<param name="of" value="1491" />
+										</include>
+										<control type="group">
+											<visible>[Control.HasFocus(1491) | [!Control.IsVisible(1491) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1491))]]</visible>
+											<control type="label">
+												<left>112</left>
+												<top>12</top>
+												<width>804</width>
+												<height>40</height>
+												<font>L_MenuFocus</font>
+												<textcolor>lumen_focus_text</textcolor>
+												<selectedcolor>lumen_focus_text</selectedcolor>
+												<aligny>center</aligny>
+												<label>$INFO[ListItem.Label]</label>
+												<visible>!String.IsEmpty(ListItem.Icon) + !ListItem.Property(lumen.dim)</visible>
+											</control>
+											<control type="label">
+												<left>112</left>
+												<top>12</top>
+												<width>804</width>
+												<height>40</height>
+												<font>L_MenuFocus</font>
+												<textcolor>lumen_disabled</textcolor>
+												<selectedcolor>lumen_disabled</selectedcolor>
+												<aligny>center</aligny>
+												<label>$INFO[ListItem.Label]</label>
+												<visible>!String.IsEmpty(ListItem.Icon) + ListItem.Property(lumen.dim)</visible>
+											</control>
+											<control type="label">
+												<left>112</left>
+												<top>52</top>
+												<width>804</width>
+												<height>34</height>
+												<font>L_Meta</font>
+												<textcolor>lumen_focus_text</textcolor>
+												<selectedcolor>lumen_focus_text</selectedcolor>
+												<aligny>center</aligny>
+												<label>$INFO[ListItem.Label2]</label>
+												<visible>!String.IsEmpty(ListItem.Icon)</visible>
+											</control>
+											<control type="label">
+												<left>28</left>
+												<top>12</top>
+												<width>888</width>
+												<height>40</height>
+												<font>L_MenuFocus</font>
+												<textcolor>lumen_focus_text</textcolor>
+												<selectedcolor>lumen_focus_text</selectedcolor>
+												<aligny>center</aligny>
+												<label>$INFO[ListItem.Label]</label>
+												<visible>!!String.IsEmpty(ListItem.Icon) + !ListItem.Property(lumen.dim)</visible>
+											</control>
+											<control type="label">
+												<left>28</left>
+												<top>12</top>
+												<width>888</width>
+												<height>40</height>
+												<font>L_MenuFocus</font>
+												<textcolor>lumen_disabled</textcolor>
+												<selectedcolor>lumen_disabled</selectedcolor>
+												<aligny>center</aligny>
+												<label>$INFO[ListItem.Label]</label>
+												<visible>!!String.IsEmpty(ListItem.Icon) + ListItem.Property(lumen.dim)</visible>
+											</control>
+											<control type="label">
+												<left>28</left>
+												<top>52</top>
+												<width>888</width>
+												<height>34</height>
+												<font>L_Meta</font>
+												<textcolor>lumen_focus_text</textcolor>
+												<selectedcolor>lumen_focus_text</selectedcolor>
+												<aligny>center</aligny>
+												<label>$INFO[ListItem.Label2]</label>
+												<visible>!!String.IsEmpty(ListItem.Icon)</visible>
+											</control>
+											<control type="group">
+												<left>932</left>
+												<top>32</top>
+												<width>40</width>
+												<height>40</height>
+												<visible>ListItem.IsSelected + !ListItem.Property(lumen.menu)</visible>
+												<control type="image">
+													<left>0</left>
+													<top>0</top>
+													<width>40</width>
+													<height>40</height>
+													<texture colordiffuse="lumen_focus_text">lumen/disc.png</texture>
+												</control>
+												<control type="image">
+													<left>0</left>
+													<top>0</top>
+													<width>40</width>
+													<height>40</height>
+													<texture colordiffuse="lumen_text">lumen/tick.png</texture>
+												</control>
+											</control>
+										</control>
+									</control>
+								</focusedlayout>
+								<animation type="Focus" reversible="false">
+									<effect type="fade" start="100" end="100" time="0" />
+								</animation>
+								<animation type="Unfocus" reversible="false">
+									<effect type="fade" start="100" end="100" time="0" />
+								</animation>
+								<onfocus>SetProperty(lumen.on.Includes_LumenLibraryTab.1491,1,home)</onfocus>
+								<onunfocus>ClearProperty(lumen.on.Includes_LumenLibraryTab.1491,home)</onunfocus>
+							</control>
 						</control>
 					</control>
 				</control>

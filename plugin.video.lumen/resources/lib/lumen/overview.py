@@ -43,7 +43,7 @@ WAIT = 2.5  # seconds for a section to have its titles
 _said = {'sig': None}
 
 # where each section is: under the tabs (the tab, its list), and in the side menu (its list). tools/build_library_tab.py
-TABS = {'all': (1409, 1414), 'movies': (1401, 1411), 'tv': (1402, 1412), 'sets': (1408, 1413), 'downloads': (1403, 1160)}
+TABS = {'all': (1409, 1414), 'movies': (1401, 1411), 'tv': (1402, 1412), 'sets': (1408, 1413), 'downloads': (1403, 1160), 'manage': (1407, 1491)}  # Manage has a button in place of a tab
 SIDE = {'all': 1457, 'movies': 1451, 'tv': 1452, 'unwatched': 1453, 'sets': 1456, 'downloading': 1454, 'downloaded': 1455, 'manage': 1490}
 MENU = 1440  # that menu
 # its lines from the top, and what each needs to be there
@@ -252,9 +252,10 @@ class Trip:
 		kind = home.getProperty('lumen.over.%s.kind' % tile)
 		titled = tile == 'new' or kind in ('movies', 'tv', 'unwatched', 'sets')
 		self.cards = titled or kind == 'missing'
+		managed = kind == 'manage'  # no posters, but all that it has flies
 		some = _sections(home, side)
 		was = home.getProperty('lumen.over.left')
-		said = {'was': was if way == 'back' and was != tile else '', 'left': tile, 'section': section, 'cards': '1' if self.cards else '', 'grows': '' if titled or not self.cards else '1', 'plain': '' if titled else '1',
+		said = {'was': was if way == 'back' and was != tile else '', 'left': tile, 'section': section, 'cards': '1' if self.cards else '', 'grows': '' if titled or not self.cards else '1', 'plain': '' if titled or managed else '1',
 		        'many': home.getProperty('lumen.over.%s.many' % tile),
 		        'to': to or str(some.index(section) if section in some else 0), 'list': ''}
 		for name, value in {**said, 'hold': way, 'trip': way}.items():  # trip last: everything starts then
@@ -322,16 +323,21 @@ def _go(to, home):
 	if to == 'over':
 		_back(home)
 		return
+	side = _side()
+	if to == 'manage' and not side and (home.getProperty(HERE) or config.skin_bool(OFF) or not home.getProperty('lumen.over.n')):  # not from a tile: its button beside the tabs, which has opened it
+		tab, target = TABS[to]
+		if _until('Control.IsVisible(%d)' % target) and _is('Control.HasFocus(%d)' % tab):
+			_focus(target, 0, 'absolute')
+		return
 	if home.getProperty(HERE):
 		return  # OK twice
-	side = _side()
 	there = lambda name: all(home.getProperty(needs) for needs in dict(LINES)[name])
 	everything = next((name for name in ('all', 'movies', 'tv') if there(name)), 'movies')
 	section, by = {'recent': (everything, {}), 'missing': ('tv', {'gaps': '1'}), 'unwatched': ('unwatched', {}) if side else (everything, {'only': 'unwatched'}),
 	               'downloading': ('downloading' if side else 'downloads', {}),
 	               'downloads': (('downloading' if there('downloading') else 'downloaded') if side else 'downloads', {})}.get(to, (to, {}))
 	tile = 'new' if to == 'recent' else next((str(n) for n in range(1, SLOTS + 1) if home.getProperty('lumen.over.%d.kind' % n) == to), 'new')
-	with Trip(home, 'in', tile, section, side, 'filter' if by and not side else None) as trip:
+	with Trip(home, 'in', tile, section, side, 'filter' if by and not side else 'manage' if section == 'manage' and not side else None) as trip:
 		_open(to, home, trip, section, by, side, there)
 
 

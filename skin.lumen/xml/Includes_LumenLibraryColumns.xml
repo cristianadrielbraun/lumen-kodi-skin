@@ -2583,7 +2583,7 @@
 										<width>72</width>
 										<height>72</height>
 										<texture>$INFO[ListItem.Icon]</texture>
-										<visible>!String.IsEmpty(ListItem.Icon)</visible>
+										<visible>!String.IsEmpty(ListItem.Icon) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
 										<aspectratio>keep</aspectratio>
 									</control>
 									<control type="label">
@@ -2697,7 +2697,7 @@
 										<width>72</width>
 										<height>72</height>
 										<texture>$INFO[ListItem.Icon]</texture>
-										<visible>!String.IsEmpty(ListItem.Icon)</visible>
+										<visible>!String.IsEmpty(ListItem.Icon) + ![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
 										<aspectratio>keep</aspectratio>
 									</control>
 									<control type="group">

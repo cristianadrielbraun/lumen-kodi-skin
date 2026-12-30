@@ -62,11 +62,11 @@ def between(rect, start, end, delay=0, *more):
 
 class Trip:
 	"""lib: build_library_tab. name: of the view. cells: (rect of the n-th title's picture, column, row); first: that of the first one while it has the focus;
-	page: what the tile's surface opens out to; ring: where the ring ends, and whether it fades there into a light; to(n): where the n-th tab's, or line's, name is."""
+	manage: (x, y, width) of what Manage has; sign: where the drawing of the menu's first line is, None without a menu; page: what the tile's surface opens out to; ring: where the ring ends, and whether it fades there into a light; to(n): where the n-th tab's, or line's, name is."""
 
-	def __init__(self, lib, name, lists, cells, first, page, ring, fades, to, filter_, thumbs, light):
+	def __init__(self, lib, name, lists, cells, first, page, ring, fades, to, filter_, thumbs, light, manage, sign):
 		self.lib, self.name, self.lists, self.cells, self.first, self.page, self.ring, self.fades = lib, name, lists, cells, first, page, ring, fades
-		self.to, self.filter, self.thumbs, self.light = to, filter_, thumbs, light
+		self.to, self.filter, self.thumbs, self.light, self.manage, self.sign = to, filter_, thumbs, light, manage, sign
 
 
 def places(lib):
@@ -270,6 +270,9 @@ def names(trip):
 			far = (trip.filter[0] - end[0], trip.filter[1] - end[1])
 			for way, ends in ((IN, ((0, 0), far)), (BACK, (far, (0, 0)))):
 				stopped.append(plays(slide(*ends), condition='%s + %s' % (way, is_('to', 'filter'))))
+			far = (1710 - end[0], trip.filter[1] - end[1])  # Manage's button, which is at the right end
+			for way, ends in ((IN, ((0, 0), far)), (BACK, (far, (0, 0)))):
+				stopped.append(plays(slide(*ends), condition='%s + %s' % (way, is_('to', 'manage'))))
 		seen = '%s + %s' % (shown, when) if when else shown
 		if trip.filter and what == 'Big':  # a pill says no number: it stays where it is, and goes
 			stays = [plays(slide((from_(*place)[0] - end[0], from_(*place)[1] - end[1]), (from_(*place)[0] - end[0], from_(*place)[1] - end[1]), 0), condition='%s + $EXP[L_OverFrom%d]' % (FLIES, n)) for n, place in enumerate(every)]
@@ -312,6 +315,45 @@ def loaded(trip):
 	return pics, out
 
 
+def managed(trip):
+	"""What Manage's tile has: its sign goes to the line of the menu, or fades where there is none; the drawings of what is in Manage come out of it, one after the other, as posters do out of the others; its line of text fades."""
+	lib, whole = trip.lib, lambda: box(0, 0, 1920, 1080)
+	some = [(n, place) for n, (place, who) in enumerate(places(lib).items()) if any(tile != 'new' for tile, _ in who)]
+	shown = '%s + $EXP[L_OverToManage]' % FLIES
+	x, y, w = trip.manage
+	sign = lambda place: (place[0] + place[2] - 28 - 64, place[1] + 28, 64, 60)
+	out, high = [], lib.CHOICE_H
+	for k in range(lib.CHOICES):
+		cell, moves = (x + 12, y + k * high + 16, 72, 72), []
+		for n, place in some:
+			start = sign(place)
+			start = start[0], start[1] - 2, 64, 64
+			lag, back = k * 1.6 * LAG, k * .6 * LAG
+			moves += [plays(*between(cell, start, cell, lag, fade(0, 100, .3 * T, lag)), condition='%s + $EXP[L_OverFrom%d]' % (IN, n)),
+			          plays(*between(cell, cell, start, back, fade(100, 0, .3 * T, .55 * T + back)), condition='%s + $EXP[L_OverFrom%d]' % (BACK, n))]
+		out.append(control('group', *whole(), vis('%s + !String.IsEmpty(Window(Home).Property(lumen.manage.%d.do))' % (shown, k + 1)), *moves, image(*cell, '$INFO[Window(Home).Property(lumen.manage.%d.icon)]' % (k + 1))))
+	end = trip.sign or sign(some[0][1])  # it is gone before it would cross the name, which goes to its right
+	moves, stopped = [], []
+	for n, place in some:
+		start = sign(place)
+		to = trip.sign or start
+		moves += [plays(*between(end, start, to, 0, fade(100, 0, .3 * T, .1 * T if trip.sign else 0)), condition='%s + $EXP[L_OverFrom%d]' % (IN, n)),
+		          plays(*between(end, to, start, 0, fade(0, 100, .4 * T, (.15 if trip.sign else .5) * T)), condition='%s + $EXP[L_OverFrom%d]' % (BACK, n))]
+	if trip.sign:
+		_, _, step, stops = trip.to
+		for n in range(1, stops):
+			far = step[0] * n, step[1] * n
+			stopped += [plays(slide(*ends), condition='%s + %s' % (way, is_('to', n))) for way, ends in ((IN, ((0, 0), far)), (BACK, (far, (0, 0))))]
+	out.append(control('group', *whole(), vis(shown), *stopped, control('group', *whole(), vis(shown), *moves, image(*end, 'lumen/lib_folder.png', '59FFFFFF'))))
+	for n, (tx, ty, tw, th) in some:
+		here = '%s + $EXP[L_OverFrom%d]' % (shown, n)
+		tiles = sorted({tile for tile, _ in places(lib)[(tx, ty, tw, th)] if tile != 'new'})
+		out.append(control('group', *whole(), vis(here), plays(fade(100, 0, .25 * T), condition=IN), plays(fade(0, 100, .35 * T, .65 * T), condition=BACK),
+		                   *[label(tx + 28, ty + th - 56, tw - 56, 36, 'L_Meta', colour, '$INFO[%s]' % (PROP % ('%d.line' % tile)), None, None, vis('%s + %sString.IsEmpty(%s)' % (is_('left', tile), no, PROP % ('%d.warn' % tile))))
+		                     for tile in tiles for colour, no in (('B3FFFFFF', ''), ('FFF59E0B', '!'))]))
+	return out
+
+
 def resets(drawn):
 	"""What is in a group that isn't seen isn't told that its conditions no longer hold, and an animation that has played stays as it ended: the next time it would begin there.
 	So each group with some further in stays, dark, until the trip is over. After a way in that isn't followed by a way back, as Home was left or its Library button pressed."""
@@ -348,11 +390,14 @@ def flying(trip):
 	says, texts = names(trip)
 	pics, posters_ = loaded(trip)
 	is_dl = '[%s]' % ' | '.join('[%s + [%s | %s]]' % (is_('left', n), is_('%d.kind' % n, 'downloads'), is_('%d.kind' % n, 'downloading')) for n in range(1, trip.lib.SLOTS_ + 1))
-	return [*pictures(trip), *says, *pics, ready(trip), E('expression', is_dl, name='L_OverToJobs'),
+	is_manage = '[%s]' % ' | '.join('[%s + %s]' % (is_('left', n), is_('%d.kind' % n, 'manage')) for n in range(1, trip.lib.SLOTS_ + 1))
+	mx, my, mw = trip.manage
+	light = mx - 12, my - 8, mw + 24, trip.lib.CHOICE_H + 16  # around the first of its rows, whose light is there then
+	return [*pictures(trip), *says, *pics, ready(trip), E('expression', is_dl, name='L_OverToJobs'), E('expression', is_manage, name='L_OverToManage'),
 	        include('L_OverTrip', control('group', *box(0, 0, 1920, 1080), vis('%s + %s' % (trip.lib.PAGE, FLIES)), E('animation', 'Hidden', effect='fade', start='100', end='100', time='60'),
 	                                      anim('Conditional', fade(100, 0, 90, 50), condition='![%s] + ![%s]' % (HOLD, BACK), reversible='false'),
 			                              anim('Conditional', fade(100, 0, 0, 34), condition='![%s] + %s' % (HOLD, BACK), reversible='false'),  # at once: cards that lie over each other, twice and half there, are darker than once
-	                                      *resets([*surfaces(trip), *texts, *posters_, *stay(trip), *cards(trip), *more(trip), ring(trip, trip.ring, '!$EXP[L_OverToJobs]', trip.fades), ring(trip, trip.light, '$EXP[L_OverToJobs]', True)])))]
+	                                      *resets([*surfaces(trip), *texts, *posters_, *managed(trip), *stay(trip), *cards(trip), *more(trip), ring(trip, trip.ring, '!$EXP[L_OverToJobs] + !$EXP[L_OverToManage]', trip.fades), ring(trip, trip.light, '$EXP[L_OverToJobs]', True), ring(trip, light, '$EXP[L_OverToManage]', True)])))]
 
 
 # --- What the pages' own things do meanwhile ----------------------------------------------------------------------------

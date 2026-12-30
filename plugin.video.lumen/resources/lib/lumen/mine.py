@@ -14,7 +14,7 @@ and the rest from Home properties, publish():
   lumen.lib.all            how many movies and shows, when there are both
   lumen.lib.movies, .shows, .unwatched, .running, .done, .sets, .gaps    how many there are, as it is written; empty for none
   lumen.lib.unknown        how many files Kodi couldn't identify, for the Manage button (identify.py, whose action is mine_manage)
-  lumen.lib.at             the wall that is open under the tabs: all, movies, tv, sets or downloads
+  lumen.lib.at             the wall that is open under the tabs: all, movies, tv, sets, downloads or manage
   lumen.lib.rev            changes when the lists have to load again (v in their addresses, and each card's rev: a wall that has these stays)
   lumen.lib.only.<wall>    as mine_order's only; a wall's order is a skin setting, lumen_library_sort_<wall>
   lumen.lib.o.<wall>       another one for now, as it goes in its address: what the Overview's Recently added leads to
@@ -299,5 +299,5 @@ def publish(force=False):
 		from lumen import overview
 		overview.publish(sig, movies, shows, force)
 		home = xbmcgui.Window(10000)
-		if not home.getProperty(dict(WHERE).get(home.getProperty('lumen.lib.at'), 'lumen.lib.none')):  # that wall isn't there (any more): the first that is
+		if home.getProperty('lumen.lib.at') != 'manage' and not home.getProperty(dict(WHERE).get(home.getProperty('lumen.lib.at'), 'lumen.lib.none')):  # that wall isn't there (any more): the first that is
 			_set('lumen.lib.at', next((at for at, needs in WHERE if home.getProperty(needs)), 'movies'))  # none: it says how to add a folder
