@@ -121,6 +121,7 @@ STRINGS = {
     'Show clock': 31918,
     'The time in the top bar, next to the settings gear.': 31919,
     'Player': 31331, 'Cover and queue': 31332, 'Large cover': 31333, 'Record': 31334, "Artist's picture": 31335, 'Look up lyrics': 31342, "Look for the lyrics of a song on lrclib.net when it has none of its own. That site is told the song's name, artist, album and length. Off: only lyrics in the song's file, or in an .lrc file beside it.": 31343, 'What the screen of the music that plays looks like. OK shows a picture of each to choose from. The last button on that screen changes it too, right as you look at it.': 31344,  # build_now_playing.py
+    'Heart in the mini player': 31385, 'The controls that open with a long press on what plays, in the top bar, begin with a heart: OK likes the song, and OK again takes it back. The player has the heart either way.': 31386,
     'See all': 31375, 'What the page of all albums, artists or playlists looks like. The last card of a row opens it. OK shows a picture of each to choose from.': 31376, 'Wall': 31377, 'One row': 31378,
     'Album page': 31319, 'What the page of an album looks like. OK shows a picture of each to choose from. It goes for all albums.': 31320, 'Artist page': 31321, 'What the page of an artist looks like. OK shows a picture of each to choose from. It goes for all artists.': 31322, 'Songs beside the cover': 31323, 'Songs below': 31324, 'Portrait': 31325, 'Large picture': 31326,
     'Music': 31311, 'Show the Music tab': 31312, "The page of the top bar with your music: Kodi's music library, and rows from music and radio add-ons. It comes by itself once Kodi has music. While something plays, it says so beside the tabs. Kodi reloads the skin to change it.": 31313,
@@ -422,6 +423,8 @@ TABS = [
   (896, 'action', 'Player', 'What the screen of the music that plays looks like. OK shows a picture of each to choose from. The last button on that screen changes it too, right as you look at it.',
      dict(onclick='ActivateWindow(%d)' % PLAYERS_WINDOW, visible='Skin.HasSetting(lumen_music)', label2=label2('lumen_np', list(PLAYERS), 'side', lambda v: loc(PLAYERS[v][0])))),
   (897, 'toggle', 'Look up lyrics', "Look for the lyrics of a song on lrclib.net when it has none of its own. That site is told the song's name, artist, album and length. Off: only lyrics in the song's file, or in an .lrc file beside it.", dict(name='lumen_lyrics_net', visible='Skin.HasSetting(lumen_music)')),
+  (903, 'toggle', 'Heart in the mini player', 'The controls that open with a long press on what plays, in the top bar, begin with a heart: OK likes the song, and OK again takes it back. The player has the heart either way.',
+     dict(name='lumen_no_mini_heart', invert=True, visible='Skin.HasSetting(lumen_music)')),
   (815, 'cycle', 'Titles per row', 'How many titles a row shows before its "See all" card. Automatic: 40. Lite mode shows 20 at most.',
      dict(name='lumen_row_size', values=['0', '20', '40'], default='0', fmt=lambda v: {'0': loc('Automatic'), '20': '20', '40': '40'}[v],
           also=PLUGIN % 'publish', lite=('20', 'Limited to 20 in Lite mode'))),

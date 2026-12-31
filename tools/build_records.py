@@ -148,12 +148,12 @@ def bars(x, y, colour):
 def song(w, h, ink, soft, playing, more='', art=True):
 	"""A song's line: its number, its name (over whose it is, when that isn't the album's artist), how long it takes. art: with its cover too, and what lies on it while it
 	plays. Those are drawn once where one line fades into another: the cover of the upper one would hide what lies on the other's."""
-	name = lambda y, tall, of, font, colour: words(108, y, w - 230, tall, font, '$INFO[%s]' % (P % of), colour)
+	name = lambda y, tall, of, font, colour: words(108, y, w - 262, tall, font, '$INFO[%s]' % (P % of), colour)
 	mid = 8 + h // 2
 	covered, mask = '!String.IsEmpty(%s)' % (P % 'cover'), 'mask_song.png'  # of a playlist. An album's songs have neither cover nor icon, so nothing is drawn
 	face = image(30, mid - 30, 60, 60, '$INFO[%s]' % (P % 'icon'), mask=mask) + '<control type="image">%s<aspectratio scalediffuse="false">scale</aspectratio><texture background="true" diffuse="lumen/%s">$INFO[%s]</texture></control>' % (box(30, mid - 30, 60, 60), mask, P % 'cover') + group(vis(PLAYS), group(image(30, mid - 30, 60, 60, 'lumen/white.png', '99000000', mask=mask), bars(47, mid - 13, WARM), when=covered))
 	return (face if art else '') + group(more, group(words(30, mid - 20, 60, 40, 'L_Meta', '$INFO[%s]' % (P % 'number'), soft, 'center'), when='![%s]' % PLAYS), group(vis(PLAYS), group(bars(46, mid - 13, playing), when='!' + covered)),
-		name(mid - 20, 40, 'one', 'L_SrcL1', ink), name(mid - 32, 36, 'two', 'L_SrcL1', ink), name(mid + 1, 30, 'under', 'L_Small', soft), words(w - 110, mid - 20, 104, 40, 'L_Meta', '$INFO[%s]' % (P % 'time'), soft, 'right'))
+		name(mid - 20, 40, 'one', 'L_SrcL1', ink), name(mid - 32, 36, 'two', 'L_SrcL1', ink), name(mid + 1, 30, 'under', 'L_Small', soft), words(w - 110, mid - 20, 104, 40, 'L_Meta', '$INFO[%s]' % (P % 'time'), soft, 'right'), music.liked(w - 140, mid - 14, ink))
 
 
 HELD = some('held')  # a song of a playlist is being moved

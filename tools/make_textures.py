@@ -782,7 +782,8 @@ ICON_FILES = {
 	**{'lib_%s.png' % k: (k, 64, 60) for k in ('tv', 'arrow_down', 'download', 'folder')},
 	# the player's buttons (62)
 	**{'osd_%s.png' % k: (k, 128, 64) for k in ('play', 'pause', 'stop', 'prev', 'next', 'back10', 'fwd10', 'record', 'subs',
-	                                        'subsdl', 'audio', 'info', 'shuffle', 'repeat', 'repeat1', 'lock', 'lyrics', 'layout', 'queue')},
+	                                        'subsdl', 'audio', 'info', 'shuffle', 'repeat', 'repeat1', 'lock', 'lyrics', 'layout', 'queue', 'list_add', 'heart')},
+	'osd_heart_on.png': ('heart_fill', 128, 64),
 	'osd_settings.png': ('gear', 128, 64), 'osd_skip.png': ('skip', 128, 80),
 	# the volume bar (36), the keyboard's keys (48), spin arrows (40), ticks (40)
 	'vol_0.png': ('vol0', 72, 62), 'vol_1.png': ('vol1', 72, 62), 'vol_2.png': ('vol2', 72, 62),
@@ -864,7 +865,7 @@ DEFAULT_ICONS = {
 CIRCLES = ('play restart info tv episodes list_add list_in auto collection watched download stop sources subs_get trash similar pencil unwatch '  # a card's menu
            'settings refresh upload gauge '  # the gear menu
            'drive film clock downloading folder '  # the Library tab's sections
-           'shuffle next move list_off note disc playlist person').split()  # the menu of a card or a song of music (build_card_menu.py)
+           'shuffle next move list_off note disc playlist person like unlike').split()  # the menu of a card or a song of music (build_card_menu.py)
 TILES = ('identify gone scan add rows missing again space '  # Manage (lumen/identify.py: choices())
          'filter_off watched star length episodes season download drive search search_off refresh poster backdrop logo').split()  # the lists it opens
 
@@ -1030,7 +1031,7 @@ def music_styles():
 	save(rounded(60, 60, 8), 'mask_song.png')
 	# over the page while a card's menu is open (build_card_menu.py): all but the card, as large as the ring round it. White, for the colour of the dark
 	for name, w, h, r in (('cover', 290, 290, around(16, 10)), ('face', 280, 280, face_r(260) + 10 if face_r(260) else 0), ('sleeve', 350, 350, around(10, 10)), ('tracks', 760, 350, around(16, 10)),
-		('small', 195, 195, around(12, 10)), ('bill', 96, 96, around(22, 10)), ('song', 40, 40, corner(14))):
+		('small', 195, 195, around(12, 10)), ('bill', 96, 96, around(22, 10)), ('song', 40, 40, corner(14)), ('pill', 72, 64, corner(32))):
 		hole = Image.new('RGBA', (w, h), (255, 255, 255, 0))
 		hole.putalpha(ImageChops.invert(rounded(w, h, r, exact=True).getchannel('A')))
 		save(hole, 'over_hole_%s.png' % name)

@@ -34,6 +34,7 @@ XML = os.path.join(home.ROOT, 'skin.lumen', 'xml')
 LOOKS = {'side': 31332, 'mid': 31333, 'disc': 31334, 'photo': 31335}  # keep in sync with build_settings.py PLAYERS
 ALL, ROW, SHUFFLE, PREV, PLAY, NEXT, REPEAT, QUEUE, LINES, LOOK, STOP = 3100, 3110, 3111, 3112, 3113, 3114, 3115, 3116, 3118, 3119, 3120
 LINE, HOLDS, SLEEPS, BACK, PANEL = 3130, 3150, 3151, 3152, 3160
+LIKE, KEEP, BOTH, SAVE = 3121, 3122, 3123, (3146, 3147)  # beside the artist: the heart, and to a playlist; at the queue's head
 LISTS = {'queue': (3140, 3141), 'timed': (3142, 3143), 'plain': (3144, 3145)}  # beside the cover, and in the narrower column
 TIME, SMOOTH = 320, ' tween="cubic" easing="out"'
 WARM, DARK, SOFT, DIM = 'FFF0B9A0', 'FF141418', 'CCFFFFFF', '99FFFFFF'
@@ -58,6 +59,9 @@ AT = 40, 918
 ROW_W = 8 * SMALL + LARGE + 8 * GAP  # in the look with the large cover, where they are centred
 ROWS = {MID: (510 + (900 - ROW_W) // 2, 948), DISC: (960, 640), PHOTO: (40, 978)}
 BESIDE, COLUMN = (680, 1200), (1180, 700)  # left, width
+ACTS = {SIDE: (436, 713), MID: (1266, 773), DISC: (1596, 395), PHOTO: (1736, 801)}  # the two beside the artist, at the right end of the texts: keep in sync with lumen/nowplaying.py ACTS, ASIDE, SAVES
+ACTS_W, ACTS_BY = 2 * SMALL + GAP, {**OPENED, PHOTO: 740}
+LIKED, LIKED_LIT = 'FFFF8F7D', 'FFD2422D'  # a heart, and on the light
 
 
 def not_lite(*parts):
@@ -166,10 +170,11 @@ def record():
 # --- the texts and the line -----------------------------------------------------------------------------------------------
 
 
-def texts(x, y, w, font, size, align='left'):
-	down = round(size * 1.18)
-	return (words(x, y, w, round(size * 1.3), font, '$VAR[L_NpTitle]', align=align) + words(x, y + down + 4, w, 40, 'L_Header', '$VAR[L_NpArtist]', 'E6FFFFFF', align) +
-		words(x, y + down + 46, w, 36, 'L_Meta', '$INFO[MusicPlayer.Album]$INFO[MusicPlayer.Year,  •  ]', DIM, align))
+def texts(x, y, w, font, size, align='left', acts_in=0):
+	down, less = round(size * 1.18), ACTS_W + 24
+	# beside the two buttons; a station has none of them
+	under = lambda x, w: words(x, y + down + 4, w, 40, 'L_Header', '$VAR[L_NpArtist]', 'E6FFFFFF', align) + words(x, y + down + 46, w, 36, 'L_Meta', '$INFO[MusicPlayer.Album]$INFO[MusicPlayer.Year,  •  ]', DIM, align)
+	return (words(x, y, w, round(size * 1.3), font, '$VAR[L_NpTitle]', align=align) + group(vis('!' + RADIO), under(x + (less if align == 'center' else 0), w - less * (2 if align == 'center' else 1) - (acts_in or 0))) + group(vis(RADIO), under(x, w)))
 
 
 def line(x, y, w, beside=False):
@@ -187,7 +192,7 @@ def said():
 	"""The texts and the line of each look."""
 	left = lambda look, *parts: group(goes(OPEN, 'slide', '0,0', '-%d,0' % OPENED[look]), *parts)
 	photo = lambda w, lw, when: group(vis(when), texts(300, 716, w, 'L_SrcTitle', 64), group(goes(REST, 'fade', '100', '0', time=600), line(40, 930, lw, True)))
-	return (fades(SIDE, texts(40, 652, 600, 'L_PageTitle', 44), line(40, 822, 540)) + fades(MID, left(MID, texts(510, 698, 900, 'L_OSDTitle', 56, 'center'), line(510, 864, 900))) +
+	return (fades(SIDE, texts(40, 652, 600, 'L_PageTitle', 44, acts_in=60), line(40, 822, 540)) + fades(MID, left(MID, texts(510, 698, 900, 'L_OSDTitle', 56, 'center'), line(510, 864, 900))) +
 		fades(DISC, left(DISC, texts(960, 310, 780, 'L_SrcTitle', 64), line(960, 530, 780))) + fades(PHOTO, photo(1580, 1840, '!' + OPEN), photo(840, 1100, OPEN)))
 
 
@@ -221,6 +226,30 @@ def repeats(x, y):
 	icon = lambda name, ink, when: image(rx + 1, y + (LARGE - SMALL) // 2 + 1, SMALL - 2, SMALL - 2, 'lumen/osd_%s.png' % name, ink, when)
 	return group(vis('!' + RADIO), icon('repeat1', DARK, '%s + Playlist.IsRepeatOne' % on), icon('repeat1', 'FFFFFFFF', '!%s + Playlist.IsRepeatOne' % on), icon('repeat', DARK, '%s + Playlist.IsRepeat' % on), icon('repeat', 'FFFFFFFF', '!%s + Playlist.IsRepeat' % on),
 		icon('repeat', '80141418', '%s + !Playlist.IsRepeat + !Playlist.IsRepeatOne' % on), icon('repeat', '80FFFFFF', '!%s + !Playlist.IsRepeat + !Playlist.IsRepeatOne' % on))
+
+
+def hearts(x, y, id, size=SMALL):
+	"""The heart's picture, over its button: it is full while the song is one of the liked, and beats once as it was pressed (lumen.np.pop), not as the next song comes."""
+	on = 'Control.HasFocus(%d)' % id
+	icon = lambda name, ink, when: image(x + 1, y + 1, size - 2, size - 2, 'lumen/osd_%s.png' % name, ink, when)
+	beats = '<animation effect="zoom" start="138" end="100" center="%d,%d" time="260" tween="back" easing="out" reversible="false" condition="%s">Visible</animation>' % (x + size // 2, y + size // 2, some('pop'))
+	return group(vis('!' + RADIO), group(vis(none('liked')), icon('heart', DARK, on), icon('heart', 'FFFFFFFF', '!' + on)), group(vis(some('liked')), not_lite(beats), icon('heart_on', LIKED_LIT, on), icon('heart_on', LIKED, '!' + on)))
+
+
+def heart(id):
+	return round_(id, None, SMALL, [('SetProperty(lumen.np.pop,1,home)', None), (tells('like'), None)], '!' + RADIO, None, '<onunfocus>ClearProperty(lumen.np.pop,home)</onunfocus>')
+
+
+def acts():
+	"""The two beside the artist: Up from the line, which is over the buttons."""
+	x, y = ACTS[SIDE]
+	ways = lambda tag: ''.join('<%s condition="%s">%s</%s>' % (tag, when, does, tag) for when, does in into())
+	# up to the queue's head: past a long queue's songs it is a long way there
+	up = ''.join('<onup condition="%s + %s">%d</onup>' % (exp('Queue'), look, id) for look, id in zip((SIDE, '!' + SIDE), SAVE)) + ''.join('<onup condition="%s">%s</onup>' % (when, does) for when, does in into() if exp('Queue') not in when)
+	pair = '<control type="grouplist" id="%d">%s%s<orientation>horizontal</orientation><itemgap>%d</itemgap><usecontrolcoords>true</usecontrolcoords>%s<ondown>%d</ondown><onleft>noop</onleft>%s%s</control>' % (
+		BOTH, box(x, y - (LARGE - SMALL) // 2, ACTS_W, LARGE), vis('!' + RADIO), GAP, up, LINE, ways('onright'), heart(LIKE) + round_(KEEP, 'lumen/osd_list_add.png', SMALL, [(tells('add'), None)]))
+	moves = [goes(REST, 'fade', '100', '0', time=600), *(goes(when, 'slide', '0,0', '%d,%d' % (ax - x, ay - y)) for when, (ax, ay) in ACTS.items() if when != SIDE), *(goes('%s + %s' % (look, OPEN), 'slide', '0,0', '-%d,0' % by) for look, by in ACTS_BY.items())]
+	return nested(moves, pair, hearts(x, y, LIKE))
 
 
 def shows(what):
@@ -258,8 +287,8 @@ def buttons():
 	fewer = lambda less: '%d,0' % (less // 2)
 	moves = [goes(REST, 'fade', '100', '0', time=600), *(goes(when, 'slide', '0,0', '%d,%d' % (rx - x, ry - y)) for when, (rx, ry) in ROWS.items()), *(goes('%s + %s' % (look, OPEN), 'slide', '0,0', '-%d,0' % by) for look, by in OPENED.items()),
 		goes('%s + !%s + %s' % (MID, RADIO, none('words')), 'slide', '0,0', fewer(SMALL + GAP)), goes('%s + %s' % (MID, RADIO), 'slide', '0,0', fewer(ROW_W - LARGE - 2 * SMALL - 2 * GAP))]
-	seek = ('<control type="button" id="%d">%s%s<label /><texturefocus /><texturenofocus /><onleft>Seek(-10)</onleft><onright>Seek(10)</onright><onclick>PlayerControl(Play)</onclick><ondown>%d</ondown>%s%s</control>' % (
-		LINE, box(0, 0, 1, 1), vis(song), ROW, ways('onup'), leaves()))
+	seek = ('<control type="button" id="%d">%s%s<label /><texturefocus /><texturenofocus /><onleft>Seek(-10)</onleft><onright>Seek(10)</onright><onclick>PlayerControl(Play)</onclick><ondown>%d</ondown><onup>%d</onup>%s</control>' % (
+		LINE, box(0, 0, 1, 1), vis(song), ROW, BOTH, leaves()))
 	return nested(moves, row, repeats(x, y)) + seek
 
 
@@ -278,7 +307,7 @@ def queue_list(id, x, w, shown):
 		image(27 + 11 * k, 60 - high, 7, high, 'lumen/white.png', WARM))
 	picture = (image(12, 12, 60, 60, 'lumen/white.png', 'FF26262B', mask='mask_song.png') + image(12, 12, 60, 60, 'lumen/cover_none.png', mask='mask_song.png', when='String.IsEmpty(%s)' % (P % 'cover')) + '<control type="image">%s<aspectratio scalediffuse="false">scale</aspectratio><texture background="true" diffuse="lumen/mask_song.png">$INFO[%s]</texture></control>' % (box(12, 12, 60, 60), P % 'cover') +
 		group(vis(now), image(12, 12, 60, 60, 'lumen/white.png', '99000000', mask='mask_song.png'), *(bar(k, high, time) for k, (high, time) in enumerate(((24, 420), (32, 560), (18, 350))))))
-	text = lambda ink, soft, more='': group(more, words(92, 9, w - 220, 38, 'L_SrcL1', '$INFO[ListItem.Label]', ink), words(92, 45, w - 220, 30, 'L_Small', '$INFO[%s]' % (P % 'sub'), soft), words(w - 124, 22, 100, 40, 'L_Meta', '$INFO[%s]' % (P % 'time'), soft, 'right'))
+	text = lambda ink, soft, more='': group(more, words(92, 9, w - 262, 38, 'L_SrcL1', '$INFO[ListItem.Label]', ink), words(92, 45, w - 262, 30, 'L_Small', '$INFO[%s]' % (P % 'sub'), soft), words(w - 124, 22, 100, 40, 'L_Meta', '$INFO[%s]' % (P % 'time'), soft, 'right'), image(w - 160, 28, 28, 28, 'lumen/icon_heart_on.png', LIKED_LIT if ink == DARK else LIKED, '!String.IsEmpty(%s)' % (P % 'liked')))
 	plain = (group(vis('![%s] + ![%s]' % (now, was)), text('F2FFFFFF', '80FFFFFF')) + group(vis(now), text(WARM, '99F0B9A0')) + group(vis(was), text('80FFFFFF', '4DFFFFFF')))
 	held = goes(some('held'), 'slide', '0,0', '26,0')
 	# the words get dark as the light comes to them; not as the rows are made anew with the next song, when nothing moves. The light words under them go once they are covered,
@@ -288,7 +317,8 @@ def queue_list(id, x, w, shown):
 	# at once, and nothing for the way back: its rows are made anew with each step it is carried, and as another becomes the selected one
 	selected = group('<animation effect="slide" start="0,0" end="26,0" time="0" condition="%s">Conditional</animation>' % some('held'), picture,
 		group(vis('![%s] | !%s + %s' % (lit, LITE, none('held'))), stays('![%s]' % moved, 0), group(stays(moved, 1, ' delay="180"'), plain)),
-		group(vis(lit), not_lite(anim('Focus', 'fade', 0, 100, 180, moved, OUTWARD), anim('Unfocus', 'fade', 100, 0, 180, None, OUTWARD)), text(DARK, 'B3141418')))
+		group(vis('%s + %s' % (lit, none('held'))), not_lite(anim('Focus', 'fade', 0, 100, 180, moved, OUTWARD), anim('Unfocus', 'fade', 100, 0, 180, None, OUTWARD)), text(DARK, 'B3141418')),
+		group(vis(some('held')), text(DARK, 'B3141418')))  # the focus is on a button then
 	steps = ''.join(goes(' | '.join('Container(%d).Position(%d)' % (id, k) for k in range(n_, many)), 'slide', '0,0', '0,%d' % pitch, time=180) for n_ in range(1, many))
 	light = group(vis(has), not_lite('<animation effect="fade" start="0" end="100" time="120" reversible="false">Visible</animation>'), group(held, group(steps, '<control type="image">%s<texture border="14">lumen/card14.png</texture></control>' % box(0, 0, w, tall))), x=x, y=top)
 	# Kodi puts the rows of a list that has fewer than its cursor can go through around where that is at rest, the fourth: up to the top
@@ -297,10 +327,13 @@ def queue_list(id, x, w, shown):
 	keeps = ''.join(anim(kind, 'fade', 100, 100, 0) for kind in ('Focus', 'Unfocus')) + '<onfocus>SetProperty(lumen.on.np,1,home)</onfocus><onunfocus>ClearProperty(lumen.on.np,home)</onunfocus>'
 	click = ''.join('<onclick condition="%s">%s</onclick>' % (when, tells('%s.$INFO[Container(%d).ListItem.Property(n)]' % (what, id))) for what, when in (('play', '!!String.IsEmpty(%s)' % pressed), ('menu', '!String.IsEmpty(%s)' % pressed)))
 	hides = ''.join(kind('<animation effect="fade" start="100" end="0" time="%d" condition="%s">Conditional</animation>' % (time, none('placed'))) for kind, time in ((not_lite, 200), (lite, 0))) if id == LISTS['queue'][0] else ''
-	return fades(shown, words(x + 24, 66, w - 48, 48, 'L_PageTitle', '$LOCALIZE[31340]'), words(x + 24, 116, w - 48, 36, 'L_Meta', '$INFO[%s]' % prop('left'), DIM), group(hides, up, light,
-		'<control type="fixedlist" id="%d">%s%s<orientation>vertical</orientation><focusposition>3</focusposition><movement>6</movement>%s<onup>noop</onup><ondown>noop</ondown><onright>noop</onright><onleft>%d</onleft>%s%s<onclick>ClearProperty(lumen.longpress,home)</onclick>%s'
+	save = ('<control type="button" id="%d">%s<label>$LOCALIZE[31384]</label><font>L_MenuFocus</font><align>center</align><aligny>center</aligny><textcolor>lumen_text</textcolor><focusedcolor>lumen_focus_text</focusedcolor><textoffsetx>12</textoffsetx>'
+		'<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus><texturenofocus border="32" colordiffuse="lumen_button">lumen/pill.png</texturenofocus>%s<onclick>%s</onclick><onup>noop</onup><ondown>%d</ondown><onright>noop</onright><onleft>%d</onleft>%s</control>') % (
+		SAVE[LISTS['queue'].index(id)], box(x + w - 330, 44, 330, 64), vis(some('queue')), tells('save'), id, BOTH, leaves())
+	return fades(shown, save, words(x + 24, 66, w - 48 - 346, 48, 'L_PageTitle', '$LOCALIZE[31340]'), words(x + 24, 116, w - 48, 36, 'L_Meta', '$INFO[%s]' % prop('left'), DIM), group(hides, up, light,
+		'<control type="fixedlist" id="%d">%s%s<orientation>vertical</orientation><focusposition>3</focusposition><movement>6</movement>%s<onup>%d</onup><ondown>noop</ondown><onright>noop</onright><onleft>%d</onleft>%s%s<onclick>ClearProperty(lumen.longpress,home)</onclick>%s'
 		'<preloaditems>2</preloaditems><itemlayout width="%d" height="%d">%s</itemlayout><focusedlayout width="%d" height="%d">%s</focusedlayout><content target="music" sortby="playlist">$INFO[%s]</content></control>' % (
-			id, box(x, top, w, pitch * many), vis(shown), use('L_Scroll', time='260'), ROW, leaves(), click, keeps, w, pitch, picture + plain, w, pitch, selected, prop('queue'))), by='80,0')
+			id, box(x, top, w, pitch * many), vis(shown), use('L_Scroll', time='260'), SAVE[LISTS['queue'].index(id)], ROW, leaves(), click, keeps, w, pitch, picture + plain, w, pitch, selected, prop('queue'))), by='80,0')
 
 
 def lyrics_list(id, kind, x, w, shown):
@@ -364,7 +397,7 @@ def hidden():
 
 
 def window():
-	clears = ''.join('<onunload condition="%s">ClearProperty(lumen.np.%s,home)</onunload>' % (some(name), name) for name in ('look', 'beside', 'panel', 'rest', 'held', 'from', 'placed', 'queue'))
+	clears = ''.join('<onunload condition="%s">ClearProperty(lumen.np.%s,home)</onunload>' % (some(name), name) for name in ('look', 'beside', 'panel', 'rest', 'held', 'from', 'placed', 'queue', 'pop'))
 	alone = lambda *parts: group(vis('!Window.IsActive(musicosd)'), *parts)
 	comes = not_lite(anim('WindowOpen', 'fade', 0, 100, 260), anim('WindowClose', 'fade', 100, 0, 200))
 	# nothing fades Kodi's visualisation: as the page closes, black comes over it, which is beside the screen until then
@@ -375,51 +408,55 @@ def window():
 	under = not_lite(group(aside, '<animation type="WindowOpen"><effect type="slide" start="5000,0" end="5000,0" time="280" /><effect type="slide" start="0,0" end="-5000,0" delay="280" time="0" /></animation>',
 		'<animation effect="slide" start="5000,0" end="5000,0" time="220">WindowClose</animation>', '<include>L_RecordsVeil</include>'))
 	return ('<window><defaultcontrol always="true">%d</defaultcontrol><onload>%s</onload>%s<controls>' % (PLAY, tells('open'), clears) +
-		under + group(comes, behind()) + black + alone(group(comes, record()), cover(), group(comes, said(), '<control type="group" id="%d">%s</control>' % (ALL, buttons() + beside()), panel())) + ''.join(hidden()) + '</controls></window>')
+		under + group(comes, behind()) + black + alone(group(comes, record()), cover(), group(comes, said(), '<control type="group" id="%d">%s</control>' % (ALL, buttons() + acts() + beside()), panel())) + ''.join(hidden()) + '</controls></window>')
 
 
 # --- on Home ----------------------------------------------------------------------------------------------------------------
 
-MINI, MINI_IDS, MINI_LINE, MINI_LOST = 1186, dict(zip((SHUFFLE, PREV, PLAY, NEXT, REPEAT, STOP), range(1861, 1867))), 1868, 1869
+MINI, MINI_IDS, MINI_LINE, MINI_LOST = 1186, dict(zip((SHUFFLE, PREV, PLAY, NEXT, REPEAT, STOP, LIKE), range(1861, 1868))), 1868, 1869
 
 
 def mini():
 	"""Custom_1186: the controls of the music, under what plays in Home's top bar, on a long press of that (build_pages.py card_key(), card_does()): they come down out of it. The
 	light goes with the focus: over the white pill, which keeps Home's, one lies as it is without. Up from the line, or Back, and they are gone. Stop closes it first: Home gets the
-	focus back on something that is about to go, so it is put on the tab of its page then, as it is when the music ends by itself."""
+	focus back on something that is about to go, so it is put on the tab of its page then, as it is when the music ends by itself.
+	The heart is there unless the settings say no: Kodi asks for that as the window opens."""
 	import build_music
 	import build_records as records
-	row_w, edge = 5 * SMALL + LARGE + 5 * GAP, 28
-	w, h = row_w + 2 * edge, 206
-	x, y = home.PLAYING_X + home.PLAYING_W // 2 - w // 2, 116
 	# on the pages of the music, where what plays is at the top right: the pill's copy goes there, and what is under it as far as the edge lets it
 	paged = 'Window.IsActive(%d)' % records.WINDOW
 	there = lambda by: '<animation effect="slide" start="0,0" end="%d,0" time="0" condition="%s">Conditional</animation>' % (by, paged)
-	rx, ry = x + edge, y + 98
 	song, closes = '!' + RADIO, 'Dialog.Close(%d)' % MINI
 	ours = lambda text: re.sub(r'<onback condition=.*?</onback>', '', re.sub(r'\b(%s)\b' % '|'.join(map(str, (*MINI_IDS, LINE))), lambda m: str({**MINI_IDS, LINE: MINI_LINE}[int(m[0])]), text))
-	made = ours(''.join((
-		round_(SHUFFLE, 'lumen/osd_shuffle.png', SMALL, [('PlayerControl(Random)', None)], song, 'Playlist.IsRandom'),
-		round_(PREV, 'lumen/osd_prev.png', SMALL, [('PlayerControl(Previous)', None)], song),
-		play(),
-		round_(NEXT, 'lumen/osd_next.png', SMALL, [('PlayerControl(Next)', None)], song),
-		round_(REPEAT, None, SMALL, [('PlayerControl(Repeat)', None)], song),
-		round_(STOP, 'lumen/osd_stop.png', SMALL, [('SetProperty(lumen.mini.stop,1,home)', None), (closes, None)]))))
-	row = '<control type="grouplist" id="1860">%s<orientation>horizontal</orientation><align>center</align><itemgap>%d</itemgap><usecontrolcoords>true</usecontrolcoords><onup condition="%s">%d</onup><onup condition="%s">%s</onup><ondown>noop</ondown><onleft>noop</onleft><onright>noop</onright>%s</control>' % (
-		box(rx, ry, row_w, LARGE), GAP, song, MINI_LINE, RADIO, closes, made)
-	seek = '<control type="button" id="%d">%s%s<label /><texturefocus /><texturenofocus /><onleft>Seek(-10)</onleft><onright>Seek(10)</onright><onclick>PlayerControl(Play)</onclick><ondown>1860</ondown><onup>%s</onup></control>' % (MINI_LINE, box(0, 0, 1, 1), vis(song), closes)
 	quick = '<animation effect="fade" start="100" end="100" time="0">Focus</animation>'
 	lost = invisible(MINI_LOST, quick, '<onfocus condition="%s">SetFocus(%d)</onfocus><onfocus condition="!%s">%s</onfocus>' % (home.PLAYS, MINI_IDS[PLAY], home.PLAYS, closes))
 	ends, tabs = '[!String.IsEmpty(Window(Home).Property(lumen.mini.stop)) | !%s] + !%s' % (home.PLAYS, paged), {'search': 9001, 'tv': 9003, 'library': 9004, 'surprise': 9005, 'music': 9007}
 	gone = lambda do, when: '<onunload condition="%s">%s</onunload>' % (when, do)
 	leaves_ = ''.join(gone('SetFocus(%d)' % tab, '%s + %s' % (ends, home.PAGE % page)) for page, tab in tabs.items()) + ''.join(gone('SetFocus(%d)' % id, '%s + %s' % (ends.replace('!' + paged, paged), when)) for side in records.SIDES for when, id in records.ways_in(side)) + gone('SetFocus(9002)', ' + '.join([ends] + ['!' + home.PAGE % page for page in tabs])) + gone(
-		'PlayerControl(Stop)', '!String.IsEmpty(Window(Home).Property(lumen.mini.stop))') + '<onunload>ClearProperty(lumen.mini.stop,home)</onunload>'
+		'PlayerControl(Stop)', '!String.IsEmpty(Window(Home).Property(lumen.mini.stop))') + '<onunload>ClearProperty(lumen.mini.stop,home)</onunload><onunload>ClearProperty(lumen.np.pop,home)</onunload>'
 	falls = not_lite('<animation type="WindowOpen"><effect type="fade" start="0" end="100" time="180" /><effect type="slide" start="0,-20" end="0,0" time="220"%s /></animation>' % SMOOTH,
 		'<animation type="WindowClose"><effect type="fade" start="100" end="0" time="140" /><effect type="slide" start="0,0" end="0,-12" time="140" /></animation>')
 	over = not_lite(anim('WindowOpen', 'fade', 0, 100, 180), anim('WindowClose', 'fade', 100, 0, 140))
-	said_ = words(rx, y + 30, row_w, 40, 'L_Header', '$VAR[L_NpTitle]', align='center', when=RADIO)
-	return '<window type="dialog" id="%d"><defaultcontrol always="true">%d</defaultcontrol>%s<controls>' % (MINI, MINI_LOST, leaves_) + group(over, there(records.PILL_X - home.PLAYING_X), build_music.pill(True)) + group(there(1880 - x - w),
-		falls, image(x, y, w, h, 'lumen/panel.png', 'lumen_panel', border=32), said_, ours(line(rx, y + 26, row_w)), group(vis(home.PLAYS), row, seek, ours(repeats(rx, ry)))) + lost + '</controls></window>'
+	def panel_(with_heart):
+		row_w, edge = (5 + with_heart) * SMALL + LARGE + (5 + with_heart) * GAP, 28
+		w, h = row_w + 2 * edge, 206
+		x, y = home.PLAYING_X + home.PLAYING_W // 2 - w // 2, 116
+		rx, ry = x + edge, y + 98
+		made = ours(''.join((
+			heart(LIKE) if with_heart else '',
+			round_(SHUFFLE, 'lumen/osd_shuffle.png', SMALL, [('PlayerControl(Random)', None)], song, 'Playlist.IsRandom'),
+			round_(PREV, 'lumen/osd_prev.png', SMALL, [('PlayerControl(Previous)', None)], song),
+			play(),
+			round_(NEXT, 'lumen/osd_next.png', SMALL, [('PlayerControl(Next)', None)], song),
+			round_(REPEAT, None, SMALL, [('PlayerControl(Repeat)', None)], song),
+			round_(STOP, 'lumen/osd_stop.png', SMALL, [('SetProperty(lumen.mini.stop,1,home)', None), (closes, None)]))))
+		row = '<control type="grouplist" id="1860">%s<orientation>horizontal</orientation><align>center</align><itemgap>%d</itemgap><usecontrolcoords>true</usecontrolcoords><onup condition="%s">%d</onup><onup condition="%s">%s</onup><ondown>noop</ondown><onleft>noop</onleft><onright>noop</onright>%s</control>' % (
+			box(rx, ry, row_w, LARGE), GAP, song, MINI_LINE, RADIO, closes, made)
+		seek = '<control type="button" id="%d">%s%s<label /><texturefocus /><texturenofocus /><onleft>Seek(-10)</onleft><onright>Seek(10)</onright><onclick>PlayerControl(Play)</onclick><ondown>1860</ondown><onup>%s</onup></control>' % (MINI_LINE, box(0, 0, 1, 1), vis(song), closes)
+		said_ = words(rx, y + 30, row_w, 40, 'L_Header', '$VAR[L_NpTitle]', align='center', when=RADIO)
+		return group(there(1880 - x - w), falls, image(x, y, w, h, 'lumen/panel.png', 'lumen_panel', border=32), said_, ours(line(rx, y + 26, row_w)), group(vis(home.PLAYS), row, seek,
+			ours(repeats(rx + with_heart * (SMALL + GAP), ry) + (hearts(rx, ry + (LARGE - SMALL) // 2, LIKE) if with_heart else ''))))
+	return '<window type="dialog" id="%d"><defaultcontrol always="true">%d</defaultcontrol>%s<controls>' % (MINI, MINI_LOST, leaves_) + group(over, there(records.PILL_X - home.PLAYING_X), build_music.pill(True)) + ''.join('<include content="L_NotLite" condition="%s">%s</include>' % (when, panel_(heart_)) for heart_, when in ((True, '!Skin.HasSetting(lumen_no_mini_heart)'), (False, 'Skin.HasSetting(lumen_no_mini_heart)'))) + lost + '</controls></window>'
 
 
 def write(name, about, text):

@@ -140,10 +140,15 @@ def twin():
 	return one() + dim(side, side, mask), group(grows(106, 107, 100, MIDDLE['twin']), one(), settle(side, side, mask)), 195, 195
 
 
+def liked(x, y, ink):
+	"""A small heart: the song is one of the liked (plugin.video.lumen lumen/liked.py)."""
+	return image(x, y, 28, 28, 'lumen/icon_heart_on.png', 'FFD2422D' if ink == DARK else 'FFFF8F7D', '!String.IsEmpty(%s)' % (P % 'liked'))
+
+
 def songs():
 	"""A line: its cover, its name over whose it is, how long it takes. The light is not in it but goes from one to the next (light())."""
 	def line(ink, soft, more=''):
-		return group(more, words(108, 12, 390, 36, 'L_SrcL1', NAME, ink), words(108, 44, 390, 30, 'L_Small', WHO, soft), words(500, 8, 86, 76, 'L_Small', '$INFO[%s]' % (P % 'time'), soft, 'right'))
+		return group(more, words(108, 12, 366, 36, 'L_SrcL1', NAME, ink), words(108, 44, 366, 30, 'L_Small', WHO, soft), liked(482, 32, ink), words(500, 8, 86, 76, 'L_Small', '$INFO[%s]' % (P % 'time'), soft, 'right'))
 	art = lambda: cover(30, 16, 60, 'mask_song.png')
 	shown = lambda fade: not_lite(fade)
 	return (art() + line('E6FFFFFF', '80FFFFFF'),

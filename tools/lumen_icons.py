@@ -383,6 +383,22 @@ def move(d): d.add(arrow(68, 160, 62, 30, 17), NEAR).add(arrow(132, 64, 162, 30,
 @icon
 def list_off(d): lines(d).badge(cross(136, 148, 12, 11))
 
+def heart(x, y, k):
+	"""A heart, as line_icons.py's: with bends, or cut straight for Square; Soft is between."""
+	if K == 'round':  # icons/heart.svg: two circles, and a curve down to the point
+		p = (0, .9), (0, .9), (-.956, .367), (-.956, -.322)
+		half = [tuple((1-t)**3*a + 3*t*(1-t)**2*b + 3*t*t*(1-t)*c + t**3*d for a, b, c, d in zip(*p)) for t in (n/32 for n in range(33))]
+		low = Polygon(half + [(0, -.6)] + [(-a, b) for a, b in half[:0:-1]])
+		g = unary_union([low] + [Point(m * .4333, -.309).buffer(.5222, quad_segs=48) for m in (-1, 1)])
+	else:
+		half = [(0, .92), (-.99, -.07), (-.99, -.55), (-.65, -.87), (-.32, -.87), (0, -.55)]
+		g = Polygon(half + [(-a, b) for a, b in half[-2:0:-1]])
+	return fil(affinity.translate(affinity.scale(g, k, k, origin=(0, 0)), x, y), by(8, 12, 1), by(4, 10, 1))
+@icon
+def like(d): d.add(heart(100, 112, 70), L)
+@icon
+def unlike(d): d.add(heart(100, 112, 70), NEAR).badge(cross(136, 148, 12, 11))
+
 ROOM = 74  # how far from the middle a drawing may reach in the round tile, whose radius is 100
 def into_circle(d):
 	"""The drawing as large as the round tile has room for, around the tile's middle. Compact ones don't grow to the edge: they would look larger than the others."""

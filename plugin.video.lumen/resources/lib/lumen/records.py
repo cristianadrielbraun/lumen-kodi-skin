@@ -24,7 +24,7 @@ import zlib
 import xbmc
 import xbmcgui
 
-from lumen import allmusic, config, music, playlists, rowfiles, wrap
+from lumen import allmusic, config, liked as hearts, music, playlists, rowfiles, wrap
 from lumen.lang import t
 from lumen.store import save
 
@@ -37,6 +37,7 @@ HOLDER = 2693  # has the focus while a song is moved
 PILL = 2694  # what plays, at the top right
 ALL_LISTS = 'wall', 'rounds', 'line', 'faces'  # the last four: a wall of covers or of round pictures, one row of them
 SONGS, COLUMNS, ALBUMS, PLAYED, MORE, OF_GENRE, ARTISTS, GENRE_PLAYED, PEOPLE, *ALL = EVERY = 30, 35, 40, 50, 60, 70, 75, 80, 85, 90, 91, 92, 93  # the lists' numbers on a side
+SUNG = 'songs', 'played'  # those that are songs
 TOP = 12  # songs of an artist
 MOST = 200  # songs of an album or a folder
 ROW = 30  # albums and artists of a genre
@@ -169,7 +170,7 @@ def _playlist(key):
 	count, length = music.list_facts(got)
 	name = t('Smart playlist') if got['smart'] else t('Playlist')
 	if got['kind'] == 'songs':
-		return _songs(key, card['title'], music._dots(name, count, length), got['items'])
+		return _songs(key, card['title'], music._dots(name, count, length), got['items'], hearts.COVER if hearts.is_it(card['path']) else '')
 	years = got['kind'] == 'albums' and _years(it.get('year') for it in got['items'])
 	return _many(key, card['title'], music._dots(name, count, years), {'albums' if got['kind'] == 'albums' else 'people': got['items']})
 
@@ -250,6 +251,7 @@ def _lines(name, items, owner, row, art):
 			else:  # of a playlist
 				props.update({'cover': it['cover']} if it.get('cover') else {'icon': 'lumen/cover_none.png'})
 				at = props['mark'] = it['mark']
+			props['liked'] = '1' if hearts.has(it.get('path')) else ''
 		props.update(owner=owner, row=row, file=it.get('path') or '')
 		yield rowfiles.entry(it['title'], '/%s,%s,%s' % (owner, name, at), {k: v for k, v in props.items() if v})
 
@@ -272,7 +274,7 @@ def _write(page, art):
 	for name, items in page['lists'].items():
 		if not items:
 			continue
-		sign = '%08x' % zlib.crc32(json.dumps([items, music.VERSION, config.gui_font(), list(art.of(items[0], False)), sum('back' in art.of(it, False) for it in items) if name in ALL_LISTS else 0], default=str).encode())
+		sign = '%08x' % zlib.crc32(json.dumps([items, music.VERSION, config.gui_font(), list(art.of(items[0], False)), sum('back' in art.of(it, False) for it in items) if name in ALL_LISTS else 0, [n for n, it in enumerate(items) if hearts.has(it.get('path'))] if name in SUNG else 0], default=str).encode())
 		row = 'page.%s.%s.%s' % (page['key'].replace('.', '_'), name, sign)
 		path = os.path.join(folder, row)
 		if not os.path.exists(path + '.m3u8'):
@@ -553,7 +555,7 @@ def own_menu(it, n):
 	path = _own() if it['what'] == 'song' else ''
 	if not path:
 		return []
-	some = [(t('Remove from the playlist'), 'list_off', 3, lambda: _remove(path, n, it['path']))]
+	some = [(t('Remove from the playlist'), 'list_off', 3, lambda: _remove(path, n, it['path']))] if not hearts.is_it(path) else []
 	if len(cards(os.path.basename(_get(_get('at') + '.songs'))[:-5])) > 1:
 		some.insert(0, (t('Move'), 'move', 3, lambda: xbmc.executebuiltin('NotifyAll(plugin.video.lumen,np.pick.%d)' % n)))
 	return some
@@ -591,14 +593,27 @@ def _remove(path, n, file):
 	music.lists_changed()
 
 
-def changed(path):
-	"""A playlist got more songs: its page has them, also one that is gone back to."""
-	key = 'list.%s' % playlists.key(path)
+def changed(path, file=''):
+	"""A playlist isn't as it was: its page is made anew, also the one that is gone back to from the player. file: a song that is one of the liked now, or no longer
+	(liked.py): so is each page that has it."""
+	key, at = 'list.%s' % playlists.key(path), _get('at') if open_() else _get('again')
 	for side in LISTS:
-		if _get(side + '.key') == key and side != _get('at'):
-			_set(side + '.key', '')
-	if seen() == key:
-		_anew()
+		if not (_get(side + '.key') == key or file and any(it.get('path') == file for name in SUNG for it in cards(os.path.basename(_get('%s.%s' % (side, name)))[:-5]))):
+			continue
+		if side != at:
+			_set(side + '.key', '')  # it is made as it is gone back to
+			continue
+		page, art = make(_get(side + '.key')), music.Artwork()
+		if page:
+			low = _get(side + '.low')
+			art.whole(page, True)  # before it is seen: the picture is there, and would change twice
+			_fill(side, page, art)
+			_set(side + '.low', low)
+			_sharpen(side, page, art)
+		elif open_():  # its last song is gone
+			back()
+		else:
+			_set('again', '')
 
 
 def carry(what, more, others):

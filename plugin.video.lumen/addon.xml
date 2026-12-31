@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.lumen" name="Lumen Companion" version="0.68.0" provider-name="Cristián Braun">
+<addon id="plugin.video.lumen" name="Lumen Companion" version="0.69.0" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1" />
 		<import addon="plugin.video.pov" />
@@ -20,7 +20,7 @@
 		<description lang="es_MX">El complemento del skin Lumen. Crea las filas del inicio con tus listas de MDBList y TMDb en segundo plano, para que aparezcan al instante; muestra las fuentes de POV en la lista de Lumen, pasa a la siguiente fuente parecida cuando una falla, y agrega Siguiente episodio, Saltar intro y los menús de pistas del reproductor. La reproducción es de POV. Subtítulos en tu idioma, del archivo o en línea (OpenSubtitles, SubDL, Subsource), con el español separado en latinoamericano y de España. Mientras Lumen está instalado cambia algunas partes del código de POV (su lista de fuentes y las descargas); desinstalar o reinstalar POV las deshace.</description>
 		<platform>all</platform>
 		<license>MIT</license>
-		<news>0.68.0: The pages of all albums, artists and playlists and the menu beside a cover, for version 0.88.0 of the Lumen skin. Albums, artists and playlists can be played next, too, not only songs.</news>
+		<news>0.69.0: Liked songs, a button that adds the song that plays to a playlist, and one that saves the queue, for version 0.90.0 of the Lumen skin. The rows of the Music tab are up to date again.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>

@@ -22,7 +22,7 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
-from lumen import config, music, rowfiles, wrap
+from lumen import config, liked, music, rowfiles, wrap
 from lumen.lang import t
 from lumen.store import save
 
@@ -31,6 +31,9 @@ WINDOW = 12006  # Kodi's WINDOW_VISUALISATION
 FOLDER = 'special://profile/addon_data/plugin.video.lumen/playing/'
 LISTS = {'queue': (3140, 3141), 'timed': (3142, 3143), 'plain': (3144, 3145)}  # as build_now_playing.py has them: in the first look, in the others
 QUEUE_AT = {3140: (680, 1200), 3141: (1180, 700)}  # left, width: build_now_playing.py BESIDE, COLUMN
+ACTS = {'side': (512, 713), 'mid': (1342, 773), 'disc': (1672, 395), 'photo': (1812, 801)}  # the button that adds the song to a playlist, in each look, and how far to the left
+ASIDE = {'mid': 340, 'disc': 660, 'photo': 740}  # it goes when something comes beside it: build_now_playing.py ACTS, OPENED
+SAVES = 1550, 44, 330, 64  # the button at the queue's head
 HOLDER = 3150  # has the focus while a song is moved
 BEFORE, AFTER, ROOM = 40, 260, 12  # songs shown of a long queue; so few left, and it is made anew
 WIDTHS = {'timed': ((1152, 'L_PageTitle'), (652, 'L_Search')), 'plain': ((1152, 'L_Search'), (652, 'L_Search'))}  # a line of the lyrics: build_now_playing.py lyrics_list()
@@ -117,14 +120,23 @@ class Queue:
 		got = music.rpc('Playlist.GetItems', playlistid=0, properties=ITEM, limits={'start': self.first, 'end': self.at + AFTER})
 		self.items, self.total, seen = [], (got.get('limits') or {}).get('total') or 0, {}
 		for it in got.get('items') or []:
-			path = it.get('file') or ''
-			known = music.queued(path) or self.heard.get(path) or {}
-			cover = music._pictures(it)[0] or self.cover_of(it.get('albumid') or 0)
+			one = self.song(it)
+			path = one['path']
 			seen[path] = seen.get(path, 0) + 1
-			self.items.append({'title': it.get('title') or known.get('title') or it.get('label') or os.path.basename(path), 'sub': it.get('displayartist') or music._said(it.get('artist')) or known.get('sub') or '',
-				'seconds': it.get('duration') or known.get('seconds') or 0, 'cover': cover or known.get('cover') or '', 'id': it.get('id'), 'album': it.get('albumid') or 0, 'path': path,
-				'key': '%08x.%d' % (zlib.crc32(path.encode()), seen[path])})  # the same song twice is two
+			self.items.append(dict(one, key='%08x.%d' % (zlib.crc32(path.encode()), seen[path])))  # the same song twice is two
 		self.show()
+
+	def song(self, it):
+		"""A song of Kodi's playlist, as Lumen's cards are."""
+		path = it.get('file') or ''
+		known = music.queued(path) or self.heard.get(path) or {}
+		return {'what': 'song', 'title': it.get('title') or known.get('title') or it.get('label') or os.path.basename(path), 'sub': it.get('displayartist') or music._said(it.get('artist')) or known.get('sub') or '',
+			'seconds': it.get('duration') or known.get('seconds') or 0, 'cover': music._pictures(it)[0] or self.cover_of(it.get('albumid') or 0) or known.get('cover') or '', 'id': it['id'] if (it.get('id') or 0) > 0 else None, 'album': it.get('albumid') or 0,
+			'album_name': it.get('album') or known.get('album_name') or '', 'path': path}
+
+	def all(self):
+		"""Every song in it, not only those that are shown."""
+		return [one for one in (self.song(it) for it in music.rpc('Playlist.GetItems', playlistid=0, properties=ITEM).get('items') or []) if one['path']]
 
 	def cover_of(self, album):
 		"""Kodi leaves the covers out when the queue has songs of the library and others."""
@@ -138,7 +150,7 @@ class Queue:
 	def show(self):
 		"""The rows say only what they are of: what depends on the song that plays the skin asks itself, or the whole list would be read again with each song."""
 		self.path = _write('queue', [rowfiles.entry(it['title'], '/np,%s' % it['key'], {k: v for k, v in {
-			'dbtype': 'music', 'n': str(self.first + n), 'sub': it['sub'], 'time': music.clock(it['seconds']), 'cover': it['cover']}.items() if v}) for n, it in enumerate(self.items)]) if self.items else ''
+			'dbtype': 'music', 'n': str(self.first + n), 'sub': it['sub'], 'time': music.clock(it['seconds']), 'cover': it['cover'], 'liked': '1' if liked.has(it['path']) else ''}.items() if v}) for n, it in enumerate(self.items)]) if self.items else ''
 		self.tell()
 		_set(queue=self.path)
 
@@ -319,6 +331,7 @@ class Screen:
 		self.pause, self.player = pause, player
 		self.todo, self.lock, self.thread = queue.Queue(), threading.Lock(), None
 		self.queue, self.lyrics, self.song, self.window = Queue(), Lyrics(), None, None
+		self.card = None  # the song that plays, as one of music.py's; None: a station does
 		self.fresh, self.went = False, 0  # the queue was read for the window that opened; when its list was sent to a song
 
 	def tell(self, what):
@@ -389,6 +402,16 @@ class Screen:
 				self.player.pause()
 		elif what == 'menu':
 			threading.Thread(target=self.menu, args=(int(more),), name='lumen-queue-menu', daemon=True).start()
+		elif what == 'like':
+			if self.card:
+				liked.toggle(self.card)
+		elif what == 'marks':  # a song is one of the liked now, or no longer
+			if self.card:
+				liked.tell(self.card['path'])
+			if _open() and self.queue.held is None:
+				self.queue.read()
+		elif what in ('add', 'save'):
+			threading.Thread(target=self.add if what == 'add' else self.save, name='lumen-to-playlist', daemon=True).start()
 		elif what == 'hold':
 			self.queue.hold(int(more))
 			xbmc.executebuiltin('SetFocus(%d)' % HOLDER)
@@ -440,6 +463,8 @@ class Screen:
 		length = it.get('duration') or music.rpc('Player.GetProperties', playerid=0, properties=['totaltime']).get('totaltime') or 0
 		length = length if isinstance(length, int) else length['hours'] * 3600 + length['minutes'] * 60 + length['seconds']
 		self.song = it.get('file')
+		self.card = dict(self.queue.song(it), seconds=length, **({'path': known['path'], 'wide': known.get('wide') or ''} if known else {})) if length and self.song else None
+		liked.tell(self.card['path'] if self.card else '')
 		cover, wide = music._pictures(it)
 		card = {'cover': cover or known.get('cover') or '', 'wide': wide or known.get('wide') or ''}
 		_set(radio='' if length else '1', station='' if length else known.get('title') or it.get('label') or '', wide=card['wide'])
@@ -538,11 +563,31 @@ class Screen:
 		up = sum(int(many or 0) <= n for n in (2, 4, 6))  # a short one is moved up
 		return x, 170 + 88 * (int(place) - up), w, 84, 'song'
 
+	def _acts(self):
+		"""Where the button is that adds the song that plays."""
+		look, what = _get('look') or xbmc.getInfoLabel('Skin.String(lumen_np)'), _get('beside')
+		look = look if look in ACTS else 'side'
+		x, y = ACTS[look]
+		return x - (ASIDE.get(look, 0) if what == 'queue' or what == 'lyrics' and _get('words') else 0), y, 68, 68, 'face'
+
+	def add(self):
+		if self.card:
+			from lumen import musicmenu
+			title, rows = music.add_to(self.card)
+			musicmenu.show(rows, self._acts(), title)
+
+	def save(self):
+		"""The whole queue, to a playlist."""
+		from lumen import musicmenu
+		title, rows = music.add_to({'what': 'queue', 'title': '%s %s' % (t('Queue'), time.strftime('%Y-%m-%d')), 'songs': self.queue.all})
+		musicmenu.show(rows, SAVES + ('pill',), title, first=0)  # a quick OK doesn't fill a playlist that is there
+
 	def menu(self, n):
 		q = self.queue
 		row = n - q.first
 		if not 0 <= row < len(q.items):
 			return
+		from lumen import musicmenu
 		it, at, some = q.items[row], q.position(), []
 		if n > at:
 			some.append((t('Move'), 'move', 0, lambda: self.tell('hold.%d' % n)))
@@ -552,14 +597,16 @@ class Screen:
 			some.append((t('Play next'), 'next', 0, lambda: music.play_next({'what': 'song', 'id': it['id'], 'title': it['title'], 'sub': it['sub'], 'seconds': it['seconds'], 'cover': it['cover'], 'path': it['path']})))
 		if n != at:
 			some.append((t('Remove'), 'list_off', 0, lambda: self.tell('remove.%d' % n)))
+		if it['path'] and it['seconds']:
+			some.append(music.like_row(it, 1))
+			some.append((t('Add to a playlist'), 'playlist', 1, musicmenu.More(lambda: music.add_to(it))))
 		if it['album'] > 0:
-			some.append((t('Open the album'), 'disc', 1, lambda: music.page({'what': 'album', 'id': it['album']})))
+			some.append((t('Open the album'), 'disc', 2, lambda: music.page({'what': 'album', 'id': it['album']})))
 		who = music.rpc('AudioLibrary.GetSongDetails', songid=it['id'], properties=['artistid']).get('songdetails', {}).get('artistid') if (it['id'] or 0) > 0 else None
 		if who:
-			some.append((t('Go to the artist'), 'person', 1, lambda: music.page({'what': 'artist', 'id': who[0]})))
+			some.append((t('Go to the artist'), 'person', 2, lambda: music.page({'what': 'artist', 'id': who[0]})))
 		if q.total > at + 1:
-			some.append((t('Clear what comes next'), 'trash', 2, lambda: self.tell('clear')))
+			some.append((t('Clear what comes next'), 'trash', 3, lambda: self.tell('clear')))
 		if not some:
 			return
-		from lumen import musicmenu
 		musicmenu.show(some, self._lies())

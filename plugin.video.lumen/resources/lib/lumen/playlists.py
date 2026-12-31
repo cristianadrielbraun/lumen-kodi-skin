@@ -233,9 +233,28 @@ def _keep(songs):
 		save(_kept(), json.dumps(dict(list(known.items())[-2000:]), ensure_ascii=False))
 
 
-def add(path, songs):
+def add(path, songs, first=False):
+	"""At its end, or before all others."""
 	_keep(songs)
-	_changed(path, lambda there: there.extend(_lines(songs)))
+
+	def how(there):
+		there[len(there) if not first else 0:0] = _lines(songs)
+	_changed(path, how)
+
+
+def files(path):
+	"""Of all its songs."""
+	return frozenset(file for file, _, _ in _entries(path, _bytes(path)))
+
+
+def take(path, file):
+	"""A song out of it, wherever it is."""
+	data = _bytes(path)
+	gone = {n for n, (one, _, _) in enumerate(_entries(path, data)) if one == file}
+
+	def how(there):
+		there[:] = [lines for n, lines in enumerate(there) if n not in gone]
+	_changed(path, how)
 
 
 def create(title, songs):

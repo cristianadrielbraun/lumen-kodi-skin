@@ -276,7 +276,7 @@
 							<control type="label">
 								<left>108</left>
 								<top>26</top>
-								<width>950</width>
+								<width>918</width>
 								<height>40</height>
 								<align>left</align>
 								<aligny>center</aligny>
@@ -287,7 +287,7 @@
 							<control type="label">
 								<left>108</left>
 								<top>14</top>
-								<width>950</width>
+								<width>918</width>
 								<height>36</height>
 								<align>left</align>
 								<aligny>center</aligny>
@@ -298,7 +298,7 @@
 							<control type="label">
 								<left>108</left>
 								<top>47</top>
-								<width>950</width>
+								<width>918</width>
 								<height>30</height>
 								<align>left</align>
 								<aligny>center</aligny>
@@ -316,6 +316,14 @@
 								<font>L_Meta</font>
 								<textcolor>80FFFFFF</textcolor>
 								<label>$INFO[ListItem.Property(time)]</label>
+							</control>
+							<control type="image">
+								<left>1040</left>
+								<top>32</top>
+								<width>28</width>
+								<height>28</height>
+								<texture colordiffuse="FFFF8F7D">lumen/icon_heart_on.png</texture>
+								<visible>!String.IsEmpty(ListItem.Property(liked))</visible>
 							</control>
 						</control>
 					</itemlayout>
@@ -440,7 +448,7 @@
 									<control type="label">
 										<left>108</left>
 										<top>26</top>
-										<width>950</width>
+										<width>918</width>
 										<height>40</height>
 										<align>left</align>
 										<aligny>center</aligny>
@@ -451,7 +459,7 @@
 									<control type="label">
 										<left>108</left>
 										<top>14</top>
-										<width>950</width>
+										<width>918</width>
 										<height>36</height>
 										<align>left</align>
 										<aligny>center</aligny>
@@ -462,7 +470,7 @@
 									<control type="label">
 										<left>108</left>
 										<top>47</top>
-										<width>950</width>
+										<width>918</width>
 										<height>30</height>
 										<align>left</align>
 										<aligny>center</aligny>
@@ -480,6 +488,14 @@
 										<font>L_Meta</font>
 										<textcolor>80FFFFFF</textcolor>
 										<label>$INFO[ListItem.Property(time)]</label>
+									</control>
+									<control type="image">
+										<left>1040</left>
+										<top>32</top>
+										<width>28</width>
+										<height>28</height>
+										<texture colordiffuse="FFFF8F7D">lumen/icon_heart_on.png</texture>
+										<visible>!String.IsEmpty(ListItem.Property(liked))</visible>
 									</control>
 								</control>
 							</control>
@@ -600,7 +616,7 @@
 									<control type="label">
 										<left>108</left>
 										<top>26</top>
-										<width>950</width>
+										<width>918</width>
 										<height>40</height>
 										<align>left</align>
 										<aligny>center</aligny>
@@ -611,7 +627,7 @@
 									<control type="label">
 										<left>108</left>
 										<top>14</top>
-										<width>950</width>
+										<width>918</width>
 										<height>36</height>
 										<align>left</align>
 										<aligny>center</aligny>
@@ -622,7 +638,7 @@
 									<control type="label">
 										<left>108</left>
 										<top>47</top>
-										<width>950</width>
+										<width>918</width>
 										<height>30</height>
 										<align>left</align>
 										<aligny>center</aligny>
@@ -640,6 +656,14 @@
 										<font>L_Meta</font>
 										<textcolor>80FFFFFF</textcolor>
 										<label>$INFO[ListItem.Property(time)]</label>
+									</control>
+									<control type="image">
+										<left>1040</left>
+										<top>32</top>
+										<width>28</width>
+										<height>28</height>
+										<texture colordiffuse="FFFF8F7D">lumen/icon_heart_on.png</texture>
+										<visible>!String.IsEmpty(ListItem.Property(liked))</visible>
 									</control>
 								</control>
 								<control type="group">
@@ -699,7 +723,7 @@
 									<control type="label">
 										<left>108</left>
 										<top>26</top>
-										<width>950</width>
+										<width>918</width>
 										<height>40</height>
 										<align>left</align>
 										<aligny>center</aligny>
@@ -710,7 +734,7 @@
 									<control type="label">
 										<left>108</left>
 										<top>14</top>
-										<width>950</width>
+										<width>918</width>
 										<height>36</height>
 										<align>left</align>
 										<aligny>center</aligny>
@@ -721,7 +745,7 @@
 									<control type="label">
 										<left>108</left>
 										<top>47</top>
-										<width>950</width>
+										<width>918</width>
 										<height>30</height>
 										<align>left</align>
 										<aligny>center</aligny>
@@ -739,6 +763,14 @@
 										<font>L_Meta</font>
 										<textcolor>B3141418</textcolor>
 										<label>$INFO[ListItem.Property(time)]</label>
+									</control>
+									<control type="image">
+										<left>1040</left>
+										<top>32</top>
+										<width>28</width>
+										<height>28</height>
+										<texture colordiffuse="FFD2422D">lumen/icon_heart_on.png</texture>
+										<visible>!String.IsEmpty(ListItem.Property(liked))</visible>
 									</control>
 								</control>
 							</control>
@@ -856,7 +888,7 @@
 									<control type="label">
 										<left>108</left>
 										<top>26</top>
-										<width>950</width>
+										<width>918</width>
 										<height>40</height>
 										<align>left</align>
 										<aligny>center</aligny>
@@ -867,7 +899,7 @@
 									<control type="label">
 										<left>108</left>
 										<top>14</top>
-										<width>950</width>
+										<width>918</width>
 										<height>36</height>
 										<align>left</align>
 										<aligny>center</aligny>
@@ -878,7 +910,7 @@
 									<control type="label">
 										<left>108</left>
 										<top>47</top>
-										<width>950</width>
+										<width>918</width>
 										<height>30</height>
 										<align>left</align>
 										<aligny>center</aligny>
@@ -896,6 +928,14 @@
 										<font>L_Meta</font>
 										<textcolor>B3141418</textcolor>
 										<label>$INFO[ListItem.Property(time)]</label>
+									</control>
+									<control type="image">
+										<left>1040</left>
+										<top>32</top>
+										<width>28</width>
+										<height>28</height>
+										<texture colordiffuse="FFD2422D">lumen/icon_heart_on.png</texture>
+										<visible>!String.IsEmpty(ListItem.Property(liked))</visible>
 									</control>
 								</control>
 							</control>
@@ -1112,7 +1152,7 @@
 								<control type="label">
 									<left>108</left>
 									<top>26</top>
-									<width>360</width>
+									<width>328</width>
 									<height>40</height>
 									<align>left</align>
 									<aligny>center</aligny>
@@ -1123,7 +1163,7 @@
 								<control type="label">
 									<left>108</left>
 									<top>14</top>
-									<width>360</width>
+									<width>328</width>
 									<height>36</height>
 									<align>left</align>
 									<aligny>center</aligny>
@@ -1134,7 +1174,7 @@
 								<control type="label">
 									<left>108</left>
 									<top>47</top>
-									<width>360</width>
+									<width>328</width>
 									<height>30</height>
 									<align>left</align>
 									<aligny>center</aligny>
@@ -1152,6 +1192,14 @@
 									<font>L_Meta</font>
 									<textcolor>80FFFFFF</textcolor>
 									<label>$INFO[ListItem.Property(time)]</label>
+								</control>
+								<control type="image">
+									<left>450</left>
+									<top>32</top>
+									<width>28</width>
+									<height>28</height>
+									<texture colordiffuse="FFFF8F7D">lumen/icon_heart_on.png</texture>
+									<visible>!String.IsEmpty(ListItem.Property(liked))</visible>
 								</control>
 							</control>
 						</control>
@@ -1270,7 +1318,7 @@
 								<control type="label">
 									<left>108</left>
 									<top>26</top>
-									<width>360</width>
+									<width>328</width>
 									<height>40</height>
 									<align>left</align>
 									<aligny>center</aligny>
@@ -1281,7 +1329,7 @@
 								<control type="label">
 									<left>108</left>
 									<top>14</top>
-									<width>360</width>
+									<width>328</width>
 									<height>36</height>
 									<align>left</align>
 									<aligny>center</aligny>
@@ -1292,7 +1340,7 @@
 								<control type="label">
 									<left>108</left>
 									<top>47</top>
-									<width>360</width>
+									<width>328</width>
 									<height>30</height>
 									<align>left</align>
 									<aligny>center</aligny>
@@ -1310,6 +1358,14 @@
 									<font>L_Meta</font>
 									<textcolor>B3141418</textcolor>
 									<label>$INFO[ListItem.Property(time)]</label>
+								</control>
+								<control type="image">
+									<left>450</left>
+									<top>32</top>
+									<width>28</width>
+									<height>28</height>
+									<texture colordiffuse="FFD2422D">lumen/icon_heart_on.png</texture>
+									<visible>!String.IsEmpty(ListItem.Property(liked))</visible>
 								</control>
 							</control>
 						</control>
@@ -1435,7 +1491,7 @@
 									<control type="label">
 										<left>108</left>
 										<top>26</top>
-										<width>360</width>
+										<width>328</width>
 										<height>40</height>
 										<align>left</align>
 										<aligny>center</aligny>
@@ -1446,7 +1502,7 @@
 									<control type="label">
 										<left>108</left>
 										<top>14</top>
-										<width>360</width>
+										<width>328</width>
 										<height>36</height>
 										<align>left</align>
 										<aligny>center</aligny>
@@ -1457,7 +1513,7 @@
 									<control type="label">
 										<left>108</left>
 										<top>47</top>
-										<width>360</width>
+										<width>328</width>
 										<height>30</height>
 										<align>left</align>
 										<aligny>center</aligny>
@@ -1475,6 +1531,14 @@
 										<font>L_Meta</font>
 										<textcolor>80FFFFFF</textcolor>
 										<label>$INFO[ListItem.Property(time)]</label>
+									</control>
+									<control type="image">
+										<left>450</left>
+										<top>32</top>
+										<width>28</width>
+										<height>28</height>
+										<texture colordiffuse="FFFF8F7D">lumen/icon_heart_on.png</texture>
+										<visible>!String.IsEmpty(ListItem.Property(liked))</visible>
 									</control>
 								</control>
 							</control>
@@ -1595,7 +1659,7 @@
 									<control type="label">
 										<left>108</left>
 										<top>26</top>
-										<width>360</width>
+										<width>328</width>
 										<height>40</height>
 										<align>left</align>
 										<aligny>center</aligny>
@@ -1606,7 +1670,7 @@
 									<control type="label">
 										<left>108</left>
 										<top>14</top>
-										<width>360</width>
+										<width>328</width>
 										<height>36</height>
 										<align>left</align>
 										<aligny>center</aligny>
@@ -1617,7 +1681,7 @@
 									<control type="label">
 										<left>108</left>
 										<top>47</top>
-										<width>360</width>
+										<width>328</width>
 										<height>30</height>
 										<align>left</align>
 										<aligny>center</aligny>
@@ -1635,6 +1699,14 @@
 										<font>L_Meta</font>
 										<textcolor>80FFFFFF</textcolor>
 										<label>$INFO[ListItem.Property(time)]</label>
+									</control>
+									<control type="image">
+										<left>450</left>
+										<top>32</top>
+										<width>28</width>
+										<height>28</height>
+										<texture colordiffuse="FFFF8F7D">lumen/icon_heart_on.png</texture>
+										<visible>!String.IsEmpty(ListItem.Property(liked))</visible>
 									</control>
 								</control>
 								<control type="group">
@@ -1694,7 +1766,7 @@
 									<control type="label">
 										<left>108</left>
 										<top>26</top>
-										<width>360</width>
+										<width>328</width>
 										<height>40</height>
 										<align>left</align>
 										<aligny>center</aligny>
@@ -1705,7 +1777,7 @@
 									<control type="label">
 										<left>108</left>
 										<top>14</top>
-										<width>360</width>
+										<width>328</width>
 										<height>36</height>
 										<align>left</align>
 										<aligny>center</aligny>
@@ -1716,7 +1788,7 @@
 									<control type="label">
 										<left>108</left>
 										<top>47</top>
-										<width>360</width>
+										<width>328</width>
 										<height>30</height>
 										<align>left</align>
 										<aligny>center</aligny>
@@ -1734,6 +1806,14 @@
 										<font>L_Meta</font>
 										<textcolor>B3141418</textcolor>
 										<label>$INFO[ListItem.Property(time)]</label>
+									</control>
+									<control type="image">
+										<left>450</left>
+										<top>32</top>
+										<width>28</width>
+										<height>28</height>
+										<texture colordiffuse="FFD2422D">lumen/icon_heart_on.png</texture>
+										<visible>!String.IsEmpty(ListItem.Property(liked))</visible>
 									</control>
 								</control>
 							</control>
@@ -1851,7 +1931,7 @@
 									<control type="label">
 										<left>108</left>
 										<top>26</top>
-										<width>360</width>
+										<width>328</width>
 										<height>40</height>
 										<align>left</align>
 										<aligny>center</aligny>
@@ -1862,7 +1942,7 @@
 									<control type="label">
 										<left>108</left>
 										<top>14</top>
-										<width>360</width>
+										<width>328</width>
 										<height>36</height>
 										<align>left</align>
 										<aligny>center</aligny>
@@ -1873,7 +1953,7 @@
 									<control type="label">
 										<left>108</left>
 										<top>47</top>
-										<width>360</width>
+										<width>328</width>
 										<height>30</height>
 										<align>left</align>
 										<aligny>center</aligny>
@@ -1891,6 +1971,14 @@
 										<font>L_Meta</font>
 										<textcolor>B3141418</textcolor>
 										<label>$INFO[ListItem.Property(time)]</label>
+									</control>
+									<control type="image">
+										<left>450</left>
+										<top>32</top>
+										<width>28</width>
+										<height>28</height>
+										<texture colordiffuse="FFD2422D">lumen/icon_heart_on.png</texture>
+										<visible>!String.IsEmpty(ListItem.Property(liked))</visible>
 									</control>
 								</control>
 							</control>
@@ -2474,7 +2562,7 @@
 						<control type="label">
 							<left>108</left>
 							<top>12</top>
-							<width>390</width>
+							<width>366</width>
 							<height>36</height>
 							<align>left</align>
 							<aligny>center</aligny>
@@ -2485,13 +2573,21 @@
 						<control type="label">
 							<left>108</left>
 							<top>44</top>
-							<width>390</width>
+							<width>366</width>
 							<height>30</height>
 							<align>left</align>
 							<aligny>center</aligny>
 							<font>L_Small</font>
 							<textcolor>80FFFFFF</textcolor>
 							<label>$INFO[ListItem.Property(whose)]</label>
+						</control>
+						<control type="image">
+							<left>482</left>
+							<top>32</top>
+							<width>28</width>
+							<height>28</height>
+							<texture colordiffuse="FFFF8F7D">lumen/icon_heart_on.png</texture>
+							<visible>!String.IsEmpty(ListItem.Property(liked))</visible>
 						</control>
 						<control type="label">
 							<left>500</left>
@@ -2540,7 +2636,7 @@
 								<control type="label">
 									<left>108</left>
 									<top>12</top>
-									<width>390</width>
+									<width>366</width>
 									<height>36</height>
 									<align>left</align>
 									<aligny>center</aligny>
@@ -2551,13 +2647,21 @@
 								<control type="label">
 									<left>108</left>
 									<top>44</top>
-									<width>390</width>
+									<width>366</width>
 									<height>30</height>
 									<align>left</align>
 									<aligny>center</aligny>
 									<font>L_Small</font>
 									<textcolor>80FFFFFF</textcolor>
 									<label>$INFO[ListItem.Property(whose)]</label>
+								</control>
+								<control type="image">
+									<left>482</left>
+									<top>32</top>
+									<width>28</width>
+									<height>28</height>
+									<texture colordiffuse="FFFF8F7D">lumen/icon_heart_on.png</texture>
+									<visible>!String.IsEmpty(ListItem.Property(liked))</visible>
 								</control>
 								<control type="label">
 									<left>500</left>
@@ -2581,7 +2685,7 @@
 								<control type="label">
 									<left>108</left>
 									<top>12</top>
-									<width>390</width>
+									<width>366</width>
 									<height>36</height>
 									<align>left</align>
 									<aligny>center</aligny>
@@ -2592,13 +2696,21 @@
 								<control type="label">
 									<left>108</left>
 									<top>44</top>
-									<width>390</width>
+									<width>366</width>
 									<height>30</height>
 									<align>left</align>
 									<aligny>center</aligny>
 									<font>L_Small</font>
 									<textcolor>80FFFFFF</textcolor>
 									<label>$INFO[ListItem.Property(whose)]</label>
+								</control>
+								<control type="image">
+									<left>482</left>
+									<top>32</top>
+									<width>28</width>
+									<height>28</height>
+									<texture colordiffuse="FFFF8F7D">lumen/icon_heart_on.png</texture>
+									<visible>!String.IsEmpty(ListItem.Property(liked))</visible>
 								</control>
 								<control type="label">
 									<left>500</left>
@@ -2619,7 +2731,7 @@
 								<control type="label">
 									<left>108</left>
 									<top>12</top>
-									<width>390</width>
+									<width>366</width>
 									<height>36</height>
 									<align>left</align>
 									<aligny>center</aligny>
@@ -2630,13 +2742,21 @@
 								<control type="label">
 									<left>108</left>
 									<top>44</top>
-									<width>390</width>
+									<width>366</width>
 									<height>30</height>
 									<align>left</align>
 									<aligny>center</aligny>
 									<font>L_Small</font>
 									<textcolor>B3141418</textcolor>
 									<label>$INFO[ListItem.Property(whose)]</label>
+								</control>
+								<control type="image">
+									<left>482</left>
+									<top>32</top>
+									<width>28</width>
+									<height>28</height>
+									<texture colordiffuse="FFD2422D">lumen/icon_heart_on.png</texture>
+									<visible>!String.IsEmpty(ListItem.Property(liked))</visible>
 								</control>
 								<control type="label">
 									<left>500</left>

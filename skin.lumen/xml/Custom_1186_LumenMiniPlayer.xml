@@ -21,6 +21,7 @@
 	<onunload condition="[!String.IsEmpty(Window(Home).Property(lumen.mini.stop)) | !Player.HasAudio] + !Window.IsActive(1180) + !String.IsEqual(Window(Home).Property(lumen.page),search) + !String.IsEqual(Window(Home).Property(lumen.page),tv) + !String.IsEqual(Window(Home).Property(lumen.page),library) + !String.IsEqual(Window(Home).Property(lumen.page),surprise) + !String.IsEqual(Window(Home).Property(lumen.page),music)">SetFocus(9002)</onunload>
 	<onunload condition="!String.IsEmpty(Window(Home).Property(lumen.mini.stop))">PlayerControl(Stop)</onunload>
 	<onunload>ClearProperty(lumen.mini.stop,home)</onunload>
+	<onunload>ClearProperty(lumen.np.pop,home)</onunload>
 	<controls>
 		<control type="group">
 			<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
@@ -136,683 +137,1465 @@
 				</control>
 			</control>
 		</control>
-		<control type="group">
-			<animation effect="slide" start="0,0" end="114,0" time="0" condition="Window.IsActive(1180)">Conditional</animation>
-			<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
-				<animation type="WindowOpen">
-					<effect type="fade" start="0" end="100" time="180"/>
-					<effect type="slide" start="0,-20" end="0,0" time="220" tween="cubic" easing="out"/>
-				</animation>
-				<animation type="WindowClose">
-					<effect type="fade" start="100" end="0" time="140"/>
-					<effect type="slide" start="0,0" end="0,-12" time="140"/>
-				</animation>
-			</include>
-			<control type="image">
-				<left>1246</left>
-				<top>116</top>
-				<width>520</width>
-				<height>206</height>
-				<texture border="32" colordiffuse="lumen_panel">lumen/panel.png</texture>
-			</control>
-			<control type="label">
-				<left>1274</left>
-				<top>146</top>
-				<width>464</width>
-				<height>40</height>
-				<align>center</align>
-				<aligny>center</aligny>
-				<font>L_Header</font>
-				<textcolor>FFFFFFFF</textcolor>
-				<label>$VAR[L_NpTitle]</label>
-				<visible>$EXP[L_NpRadio]</visible>
-			</control>
+		<include content="L_NotLite" condition="!Skin.HasSetting(lumen_no_mini_heart)">
 			<control type="group">
-				<visible>!$EXP[L_NpRadio]</visible>
-				<control type="progress">
-					<left>1274</left>
-					<top>152</top>
-					<width>464</width>
-					<height>8</height>
-					<info>Player.Progress</info>
-					<texturebg border="4" colordiffuse="33FFFFFF">lumen/osd_track.png</texturebg>
-					<midtexture border="4" colordiffuse="FFECEBEE">lumen/osd_track.png</midtexture>
-				</control>
-				<control type="group">
-					<visible>Control.HasFocus(1868)</visible>
-					<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
-						<animation effect="fade" start="0" end="100" time="140" reversible="false">Visible</animation>
-						<animation effect="fade" start="100" end="0" time="120" reversible="false">Hidden</animation>
-					</include>
-					<control type="slider">
-						<left>1274</left>
-						<top>136</top>
-						<width>464</width>
-						<height>40</height>
-						<texturesliderbar colordiffuse="00FFFFFF">lumen/osd_nib_big.png</texturesliderbar>
-						<textureslidernib>lumen/osd_nib_big.png</textureslidernib>
-						<textureslidernibfocus>lumen/osd_nib_big.png</textureslidernibfocus>
-						<info>Player.Seekbar</info>
-						<action>seek</action>
-					</control>
-				</control>
-				<control type="label">
-					<left>1274</left>
-					<top>170</top>
-					<width>120</width>
-					<height>34</height>
-					<align>left</align>
-					<aligny>center</aligny>
-					<font>L_SrcL2</font>
-					<textcolor>99FFFFFF</textcolor>
-					<label>$INFO[Player.Time]</label>
-				</control>
-				<control type="label">
-					<left>1618</left>
-					<top>170</top>
-					<width>120</width>
-					<height>34</height>
-					<align>right</align>
-					<aligny>center</aligny>
-					<font>L_SrcL2</font>
-					<textcolor>99FFFFFF</textcolor>
-					<label>$INFO[Player.Duration]</label>
-				</control>
-			</control>
-			<control type="group">
-				<visible>Player.HasAudio</visible>
-				<control type="grouplist" id="1860">
-					<left>1274</left>
-					<top>214</top>
-					<width>464</width>
-					<height>84</height>
-					<orientation>horizontal</orientation>
-					<align>center</align>
-					<itemgap>8</itemgap>
-					<usecontrolcoords>true</usecontrolcoords>
-					<onup condition="!$EXP[L_NpRadio]">1868</onup>
-					<onup condition="$EXP[L_NpRadio]">Dialog.Close(1186)</onup>
-					<ondown>noop</ondown>
-					<onleft>noop</onleft>
-					<onright>noop</onright>
-					<control type="radiobutton" id="1861">
-						<!-- its light -->
-						<include content="L_Tap"><param name="id" value="1861" /></include>
-						<include content="L_Tapped"><param name="id" value="1861" /></include>
-						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
-							<focusedcolor>FFFFFFFF</focusedcolor>
-							<texturefocus colordiffuse="1FFFFFFF">lumen/disc.png</texturefocus>
-							<textureradioonfocus colordiffuse="FFFFFFFF">lumen/osd_shuffle.png</textureradioonfocus>
-							<textureradioofffocus colordiffuse="80FFFFFF">lumen/osd_shuffle.png</textureradioofffocus>
-						</include>
-						<!-- /light -->
-						<top>8</top>
-						<width>68</width>
-						<height>68</height>
-						<visible>!$EXP[L_NpRadio]</visible>
-						<label/>
-						<font/>
-						<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
-						<texturenofocus colordiffuse="1FFFFFFF">lumen/disc.png</texturenofocus>
-						<textureradioonfocus colordiffuse="FF141418">lumen/osd_shuffle.png</textureradioonfocus>
-						<textureradioofffocus colordiffuse="80141418">lumen/osd_shuffle.png</textureradioofffocus>
-						<textureradioonnofocus colordiffuse="FFFFFFFF">lumen/osd_shuffle.png</textureradioonnofocus>
-						<textureradiooffnofocus colordiffuse="80FFFFFF">lumen/osd_shuffle.png</textureradiooffnofocus>
-						<radioposx>1</radioposx>
-						<radioposy>1</radioposy>
-						<radiowidth>66</radiowidth>
-						<radioheight>66</radioheight>
-						<selected>Playlist.IsRandom</selected>
-						<onclick>PlayerControl(Random)</onclick>
-					</control>
-					<control type="radiobutton" id="1862">
-						<!-- its light -->
-						<include content="L_Tap"><param name="id" value="1862" /></include>
-						<include content="L_Tapped"><param name="id" value="1862" /></include>
-						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
-							<focusedcolor>FFFFFFFF</focusedcolor>
-							<texturefocus colordiffuse="1FFFFFFF">lumen/disc.png</texturefocus>
-							<textureradioonfocus colordiffuse="FFFFFFFF">lumen/osd_prev.png</textureradioonfocus>
-							<textureradioofffocus colordiffuse="FFFFFFFF">lumen/osd_prev.png</textureradioofffocus>
-						</include>
-						<!-- /light -->
-						<top>8</top>
-						<width>68</width>
-						<height>68</height>
-						<visible>!$EXP[L_NpRadio]</visible>
-						<label/>
-						<font/>
-						<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
-						<texturenofocus colordiffuse="1FFFFFFF">lumen/disc.png</texturenofocus>
-						<textureradioonfocus colordiffuse="FF141418">lumen/osd_prev.png</textureradioonfocus>
-						<textureradioofffocus colordiffuse="FF141418">lumen/osd_prev.png</textureradioofffocus>
-						<textureradioonnofocus colordiffuse="FFFFFFFF">lumen/osd_prev.png</textureradioonnofocus>
-						<textureradiooffnofocus colordiffuse="FFFFFFFF">lumen/osd_prev.png</textureradiooffnofocus>
-						<radioposx>1</radioposx>
-						<radioposy>1</radioposy>
-						<radiowidth>66</radiowidth>
-						<radioheight>66</radioheight>
-						<onclick>PlayerControl(Previous)</onclick>
-					</control>
-					<control type="radiobutton" id="1863">
-						<!-- its light -->
-						<include content="L_Tap"><param name="id" value="1863" /></include>
-						<include content="L_Tapped"><param name="id" value="1863" /></include>
-						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
-							<focusedcolor>FFFFFFFF</focusedcolor>
-							<texturefocus colordiffuse="40FFFFFF">lumen/disc.png</texturefocus>
-							<textureradioonfocus colordiffuse="FFFFFFFF">lumen/osd_play.png</textureradioonfocus>
-							<textureradioofffocus colordiffuse="FFFFFFFF">lumen/osd_pause.png</textureradioofffocus>
-						</include>
-						<!-- /light -->
-						<top>0</top>
-						<width>84</width>
-						<height>84</height>
-						<label/>
-						<font/>
-						<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
-						<texturenofocus colordiffuse="40FFFFFF">lumen/disc.png</texturenofocus>
-						<textureradioonfocus colordiffuse="FF141418">lumen/osd_play.png</textureradioonfocus>
-						<textureradioofffocus colordiffuse="FF141418">lumen/osd_pause.png</textureradioofffocus>
-						<textureradioonnofocus colordiffuse="FFFFFFFF">lumen/osd_play.png</textureradioonnofocus>
-						<textureradiooffnofocus colordiffuse="FFFFFFFF">lumen/osd_pause.png</textureradiooffnofocus>
-						<radioposx>1</radioposx>
-						<radioposy>1</radioposy>
-						<radiowidth>82</radiowidth>
-						<radioheight>82</radioheight>
-						<selected>Player.Paused | Player.Forwarding | Player.Rewinding</selected>
-						<onclick>PlayerControl(Play)</onclick>
-					</control>
-					<control type="radiobutton" id="1864">
-						<!-- its light -->
-						<include content="L_Tap"><param name="id" value="1864" /></include>
-						<include content="L_Tapped"><param name="id" value="1864" /></include>
-						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
-							<focusedcolor>FFFFFFFF</focusedcolor>
-							<texturefocus colordiffuse="1FFFFFFF">lumen/disc.png</texturefocus>
-							<textureradioonfocus colordiffuse="FFFFFFFF">lumen/osd_next.png</textureradioonfocus>
-							<textureradioofffocus colordiffuse="FFFFFFFF">lumen/osd_next.png</textureradioofffocus>
-						</include>
-						<!-- /light -->
-						<top>8</top>
-						<width>68</width>
-						<height>68</height>
-						<visible>!$EXP[L_NpRadio]</visible>
-						<label/>
-						<font/>
-						<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
-						<texturenofocus colordiffuse="1FFFFFFF">lumen/disc.png</texturenofocus>
-						<textureradioonfocus colordiffuse="FF141418">lumen/osd_next.png</textureradioonfocus>
-						<textureradioofffocus colordiffuse="FF141418">lumen/osd_next.png</textureradioofffocus>
-						<textureradioonnofocus colordiffuse="FFFFFFFF">lumen/osd_next.png</textureradioonnofocus>
-						<textureradiooffnofocus colordiffuse="FFFFFFFF">lumen/osd_next.png</textureradiooffnofocus>
-						<radioposx>1</radioposx>
-						<radioposy>1</radioposy>
-						<radiowidth>66</radiowidth>
-						<radioheight>66</radioheight>
-						<onclick>PlayerControl(Next)</onclick>
-					</control>
-					<control type="button" id="1865">
-						<!-- its light -->
-						<include content="L_Tap"><param name="id" value="1865" /></include>
-						<include content="L_Tapped"><param name="id" value="1865" /></include>
-						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
-							<focusedcolor>FFFFFFFF</focusedcolor>
-							<texturefocus colordiffuse="1FFFFFFF">lumen/disc.png</texturefocus>
-						</include>
-						<!-- /light -->
-						<top>8</top>
-						<width>68</width>
-						<height>68</height>
-						<visible>!$EXP[L_NpRadio]</visible>
-						<label/>
-						<font/>
-						<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
-						<texturenofocus colordiffuse="1FFFFFFF">lumen/disc.png</texturenofocus>
-						<onclick>PlayerControl(Repeat)</onclick>
-					</control>
-					<control type="radiobutton" id="1866">
-						<!-- its light -->
-						<include content="L_Tap"><param name="id" value="1866" /></include>
-						<include content="L_Tapped"><param name="id" value="1866" /></include>
-						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
-							<focusedcolor>FFFFFFFF</focusedcolor>
-							<texturefocus colordiffuse="1FFFFFFF">lumen/disc.png</texturefocus>
-							<textureradioonfocus colordiffuse="FFFFFFFF">lumen/osd_stop.png</textureradioonfocus>
-							<textureradioofffocus colordiffuse="FFFFFFFF">lumen/osd_stop.png</textureradioofffocus>
-						</include>
-						<!-- /light -->
-						<top>8</top>
-						<width>68</width>
-						<height>68</height>
-						<label/>
-						<font/>
-						<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
-						<texturenofocus colordiffuse="1FFFFFFF">lumen/disc.png</texturenofocus>
-						<textureradioonfocus colordiffuse="FF141418">lumen/osd_stop.png</textureradioonfocus>
-						<textureradioofffocus colordiffuse="FF141418">lumen/osd_stop.png</textureradioofffocus>
-						<textureradioonnofocus colordiffuse="FFFFFFFF">lumen/osd_stop.png</textureradioonnofocus>
-						<textureradiooffnofocus colordiffuse="FFFFFFFF">lumen/osd_stop.png</textureradiooffnofocus>
-						<radioposx>1</radioposx>
-						<radioposy>1</radioposy>
-						<radiowidth>66</radiowidth>
-						<radioheight>66</radioheight>
-						<onclick>SetProperty(lumen.mini.stop,1,home)</onclick>
-						<onclick>Dialog.Close(1186)</onclick>
-					</control>
-				</control>
-				<!-- its light -->
+				<animation effect="slide" start="0,0" end="76,0" time="0" condition="Window.IsActive(1180)">Conditional</animation>
 				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
-					<control type="grouplist">
-						<left>1274</left>
-						<top>214</top>
-						<width>464</width>
-						<height>84</height>
-						<orientation>horizontal</orientation>
-						<align>center</align>
-						<itemgap>8</itemgap>
-						<usecontrolcoords>true</usecontrolcoords>
-						<control type="radiobutton">
-							<include content="L_Tapped"><param name="id" value="1861" /></include>
-							<enable>false</enable>
-							<top>8</top>
-							<width>68</width>
-							<height>68</height>
-							<font />
-							<radioposx>1</radioposx>
-							<radioposy>1</radioposy>
-							<radiowidth>66</radiowidth>
-							<radioheight>66</radioheight>
-							<selected>Playlist.IsRandom</selected>
-							<label />
-							<textcolor>00FFFFFF</textcolor>
-							<focusedcolor>00FFFFFF</focusedcolor>
-							<disabledcolor>00FFFFFF</disabledcolor>
-							<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
-							<texturenofocus colordiffuse="lumen_focus">lumen/disc.png</texturenofocus>
-							<textureradioonfocus />
-							<textureradioonnofocus />
-							<textureradioondisabled />
-							<textureradioofffocus />
-							<textureradiooffnofocus />
-							<textureradiooffdisabled />
-							<visible>Control.IsVisible(1861)</visible>
-							<animation effect="fade" start="100" end="0" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1861)">Conditional</animation>
-							<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1861)]">Conditional</animation>
-							<animation effect="zoom" start="100" end="70" center="auto" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1861)">Conditional</animation>
-							<animation effect="zoom" start="70" end="100" center="auto" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1861)]">Conditional</animation>
-						</control>
-						<control type="radiobutton">
-							<include content="L_Tapped"><param name="id" value="1862" /></include>
-							<enable>false</enable>
-							<top>8</top>
-							<width>68</width>
-							<height>68</height>
-							<font />
-							<radioposx>1</radioposx>
-							<radioposy>1</radioposy>
-							<radiowidth>66</radiowidth>
-							<radioheight>66</radioheight>
-							<label />
-							<textcolor>00FFFFFF</textcolor>
-							<focusedcolor>00FFFFFF</focusedcolor>
-							<disabledcolor>00FFFFFF</disabledcolor>
-							<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
-							<texturenofocus colordiffuse="lumen_focus">lumen/disc.png</texturenofocus>
-							<textureradioonfocus />
-							<textureradioonnofocus />
-							<textureradioondisabled />
-							<textureradioofffocus />
-							<textureradiooffnofocus />
-							<textureradiooffdisabled />
-							<visible>Control.IsVisible(1862)</visible>
-							<animation effect="fade" start="100" end="0" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1862)">Conditional</animation>
-							<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1862)]">Conditional</animation>
-							<animation effect="zoom" start="100" end="70" center="auto" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1862)">Conditional</animation>
-							<animation effect="zoom" start="70" end="100" center="auto" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1862)]">Conditional</animation>
-						</control>
-						<control type="radiobutton">
-							<include content="L_Tapped"><param name="id" value="1863" /></include>
-							<enable>false</enable>
-							<top>0</top>
-							<width>84</width>
-							<height>84</height>
-							<font />
-							<radioposx>1</radioposx>
-							<radioposy>1</radioposy>
-							<radiowidth>82</radiowidth>
-							<radioheight>82</radioheight>
-							<selected>Player.Paused | Player.Forwarding | Player.Rewinding</selected>
-							<label />
-							<textcolor>00FFFFFF</textcolor>
-							<focusedcolor>00FFFFFF</focusedcolor>
-							<disabledcolor>00FFFFFF</disabledcolor>
-							<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
-							<texturenofocus colordiffuse="lumen_focus">lumen/disc.png</texturenofocus>
-							<textureradioonfocus />
-							<textureradioonnofocus />
-							<textureradioondisabled />
-							<textureradioofffocus />
-							<textureradiooffnofocus />
-							<textureradiooffdisabled />
-							<visible>Control.IsVisible(1863)</visible>
-							<animation effect="fade" start="100" end="0" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1863)">Conditional</animation>
-							<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1863)]">Conditional</animation>
-							<animation effect="zoom" start="100" end="70" center="auto" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1863)">Conditional</animation>
-							<animation effect="zoom" start="70" end="100" center="auto" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1863)]">Conditional</animation>
-						</control>
-						<control type="radiobutton">
-							<include content="L_Tapped"><param name="id" value="1864" /></include>
-							<enable>false</enable>
-							<top>8</top>
-							<width>68</width>
-							<height>68</height>
-							<font />
-							<radioposx>1</radioposx>
-							<radioposy>1</radioposy>
-							<radiowidth>66</radiowidth>
-							<radioheight>66</radioheight>
-							<label />
-							<textcolor>00FFFFFF</textcolor>
-							<focusedcolor>00FFFFFF</focusedcolor>
-							<disabledcolor>00FFFFFF</disabledcolor>
-							<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
-							<texturenofocus colordiffuse="lumen_focus">lumen/disc.png</texturenofocus>
-							<textureradioonfocus />
-							<textureradioonnofocus />
-							<textureradioondisabled />
-							<textureradioofffocus />
-							<textureradiooffnofocus />
-							<textureradiooffdisabled />
-							<visible>Control.IsVisible(1864)</visible>
-							<animation effect="fade" start="100" end="0" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1864)">Conditional</animation>
-							<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1864)]">Conditional</animation>
-							<animation effect="zoom" start="100" end="70" center="auto" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1864)">Conditional</animation>
-							<animation effect="zoom" start="70" end="100" center="auto" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1864)]">Conditional</animation>
-						</control>
-						<control type="button">
-							<include content="L_Tapped"><param name="id" value="1865" /></include>
-							<enable>false</enable>
-							<top>8</top>
-							<width>68</width>
-							<height>68</height>
-							<font />
-							<label>$INFO[Control.GetLabel(1865)]</label>
-							<textcolor>00FFFFFF</textcolor>
-							<focusedcolor>00FFFFFF</focusedcolor>
-							<disabledcolor>00FFFFFF</disabledcolor>
-							<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
-							<texturenofocus colordiffuse="lumen_focus">lumen/disc.png</texturenofocus>
-							<visible>Control.IsVisible(1865)</visible>
-							<animation effect="fade" start="100" end="0" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1865)">Conditional</animation>
-							<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1865)]">Conditional</animation>
-							<animation effect="zoom" start="100" end="70" center="auto" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1865)">Conditional</animation>
-							<animation effect="zoom" start="70" end="100" center="auto" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1865)]">Conditional</animation>
-						</control>
-						<control type="radiobutton">
-							<include content="L_Tapped"><param name="id" value="1866" /></include>
-							<enable>false</enable>
-							<top>8</top>
-							<width>68</width>
-							<height>68</height>
-							<font />
-							<radioposx>1</radioposx>
-							<radioposy>1</radioposy>
-							<radiowidth>66</radiowidth>
-							<radioheight>66</radioheight>
-							<label />
-							<textcolor>00FFFFFF</textcolor>
-							<focusedcolor>00FFFFFF</focusedcolor>
-							<disabledcolor>00FFFFFF</disabledcolor>
-							<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
-							<texturenofocus colordiffuse="lumen_focus">lumen/disc.png</texturenofocus>
-							<textureradioonfocus />
-							<textureradioonnofocus />
-							<textureradioondisabled />
-							<textureradioofffocus />
-							<textureradiooffnofocus />
-							<textureradiooffdisabled />
-							<visible>Control.IsVisible(1866)</visible>
-							<animation effect="fade" start="100" end="0" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1866)">Conditional</animation>
-							<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1866)]">Conditional</animation>
-							<animation effect="zoom" start="100" end="70" center="auto" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1866)">Conditional</animation>
-							<animation effect="zoom" start="70" end="100" center="auto" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1866)]">Conditional</animation>
-						</control>
-					</control>
-					<control type="grouplist">
-						<left>1274</left>
-						<top>214</top>
-						<width>464</width>
-						<height>84</height>
-						<orientation>horizontal</orientation>
-						<align>center</align>
-						<itemgap>8</itemgap>
-						<usecontrolcoords>true</usecontrolcoords>
-						<control type="radiobutton">
-							<include content="L_Tapped"><param name="id" value="1861" /></include>
-							<enable>false</enable>
-							<top>8</top>
-							<width>68</width>
-							<height>68</height>
-							<font />
-							<radioposx>1</radioposx>
-							<radioposy>1</radioposy>
-							<radiowidth>66</radiowidth>
-							<radioheight>66</radioheight>
-							<selected>Playlist.IsRandom</selected>
-							<label />
-							<textcolor>lumen_focus_text</textcolor>
-							<focusedcolor>lumen_focus_text</focusedcolor>
-							<disabledcolor>lumen_focus_text</disabledcolor>
-							<texturefocus />
-							<texturenofocus />
-							<textureradioonfocus colordiffuse="FF141418">lumen/osd_shuffle.png</textureradioonfocus>
-							<textureradioonnofocus colordiffuse="FF141418">lumen/osd_shuffle.png</textureradioonnofocus>
-							<textureradioondisabled colordiffuse="FF141418">lumen/osd_shuffle.png</textureradioondisabled>
-							<textureradioofffocus colordiffuse="80141418">lumen/osd_shuffle.png</textureradioofffocus>
-							<textureradiooffnofocus colordiffuse="80141418">lumen/osd_shuffle.png</textureradiooffnofocus>
-							<textureradiooffdisabled colordiffuse="80141418">lumen/osd_shuffle.png</textureradiooffdisabled>
-							<visible>Control.IsVisible(1861)</visible>
-							<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1861)">Conditional</animation>
-							<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1861)]">Conditional</animation>
-						</control>
-						<control type="radiobutton">
-							<include content="L_Tapped"><param name="id" value="1862" /></include>
-							<enable>false</enable>
-							<top>8</top>
-							<width>68</width>
-							<height>68</height>
-							<font />
-							<radioposx>1</radioposx>
-							<radioposy>1</radioposy>
-							<radiowidth>66</radiowidth>
-							<radioheight>66</radioheight>
-							<label />
-							<textcolor>lumen_focus_text</textcolor>
-							<focusedcolor>lumen_focus_text</focusedcolor>
-							<disabledcolor>lumen_focus_text</disabledcolor>
-							<texturefocus />
-							<texturenofocus />
-							<textureradioonfocus colordiffuse="FF141418">lumen/osd_prev.png</textureradioonfocus>
-							<textureradioonnofocus colordiffuse="FF141418">lumen/osd_prev.png</textureradioonnofocus>
-							<textureradioondisabled colordiffuse="FF141418">lumen/osd_prev.png</textureradioondisabled>
-							<textureradioofffocus colordiffuse="FF141418">lumen/osd_prev.png</textureradioofffocus>
-							<textureradiooffnofocus colordiffuse="FF141418">lumen/osd_prev.png</textureradiooffnofocus>
-							<textureradiooffdisabled colordiffuse="FF141418">lumen/osd_prev.png</textureradiooffdisabled>
-							<visible>Control.IsVisible(1862)</visible>
-							<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1862)">Conditional</animation>
-							<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1862)]">Conditional</animation>
-						</control>
-						<control type="radiobutton">
-							<include content="L_Tapped"><param name="id" value="1863" /></include>
-							<enable>false</enable>
-							<top>0</top>
-							<width>84</width>
-							<height>84</height>
-							<font />
-							<radioposx>1</radioposx>
-							<radioposy>1</radioposy>
-							<radiowidth>82</radiowidth>
-							<radioheight>82</radioheight>
-							<selected>Player.Paused | Player.Forwarding | Player.Rewinding</selected>
-							<label />
-							<textcolor>lumen_focus_text</textcolor>
-							<focusedcolor>lumen_focus_text</focusedcolor>
-							<disabledcolor>lumen_focus_text</disabledcolor>
-							<texturefocus />
-							<texturenofocus />
-							<textureradioonfocus colordiffuse="FF141418">lumen/osd_play.png</textureradioonfocus>
-							<textureradioonnofocus colordiffuse="FF141418">lumen/osd_play.png</textureradioonnofocus>
-							<textureradioondisabled colordiffuse="FF141418">lumen/osd_play.png</textureradioondisabled>
-							<textureradioofffocus colordiffuse="FF141418">lumen/osd_pause.png</textureradioofffocus>
-							<textureradiooffnofocus colordiffuse="FF141418">lumen/osd_pause.png</textureradiooffnofocus>
-							<textureradiooffdisabled colordiffuse="FF141418">lumen/osd_pause.png</textureradiooffdisabled>
-							<visible>Control.IsVisible(1863)</visible>
-							<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1863)">Conditional</animation>
-							<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1863)]">Conditional</animation>
-						</control>
-						<control type="radiobutton">
-							<include content="L_Tapped"><param name="id" value="1864" /></include>
-							<enable>false</enable>
-							<top>8</top>
-							<width>68</width>
-							<height>68</height>
-							<font />
-							<radioposx>1</radioposx>
-							<radioposy>1</radioposy>
-							<radiowidth>66</radiowidth>
-							<radioheight>66</radioheight>
-							<label />
-							<textcolor>lumen_focus_text</textcolor>
-							<focusedcolor>lumen_focus_text</focusedcolor>
-							<disabledcolor>lumen_focus_text</disabledcolor>
-							<texturefocus />
-							<texturenofocus />
-							<textureradioonfocus colordiffuse="FF141418">lumen/osd_next.png</textureradioonfocus>
-							<textureradioonnofocus colordiffuse="FF141418">lumen/osd_next.png</textureradioonnofocus>
-							<textureradioondisabled colordiffuse="FF141418">lumen/osd_next.png</textureradioondisabled>
-							<textureradioofffocus colordiffuse="FF141418">lumen/osd_next.png</textureradioofffocus>
-							<textureradiooffnofocus colordiffuse="FF141418">lumen/osd_next.png</textureradiooffnofocus>
-							<textureradiooffdisabled colordiffuse="FF141418">lumen/osd_next.png</textureradiooffdisabled>
-							<visible>Control.IsVisible(1864)</visible>
-							<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1864)">Conditional</animation>
-							<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1864)]">Conditional</animation>
-						</control>
-						<control type="button">
-							<include content="L_Tapped"><param name="id" value="1865" /></include>
-							<enable>false</enable>
-							<top>8</top>
-							<width>68</width>
-							<height>68</height>
-							<font />
-							<label>$INFO[Control.GetLabel(1865)]</label>
-							<textcolor>lumen_focus_text</textcolor>
-							<focusedcolor>lumen_focus_text</focusedcolor>
-							<disabledcolor>lumen_focus_text</disabledcolor>
-							<texturefocus />
-							<texturenofocus />
-							<visible>Control.IsVisible(1865)</visible>
-							<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1865)">Conditional</animation>
-							<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1865)]">Conditional</animation>
-						</control>
-						<control type="radiobutton">
-							<include content="L_Tapped"><param name="id" value="1866" /></include>
-							<enable>false</enable>
-							<top>8</top>
-							<width>68</width>
-							<height>68</height>
-							<font />
-							<radioposx>1</radioposx>
-							<radioposy>1</radioposy>
-							<radiowidth>66</radiowidth>
-							<radioheight>66</radioheight>
-							<label />
-							<textcolor>lumen_focus_text</textcolor>
-							<focusedcolor>lumen_focus_text</focusedcolor>
-							<disabledcolor>lumen_focus_text</disabledcolor>
-							<texturefocus />
-							<texturenofocus />
-							<textureradioonfocus colordiffuse="FF141418">lumen/osd_stop.png</textureradioonfocus>
-							<textureradioonnofocus colordiffuse="FF141418">lumen/osd_stop.png</textureradioonnofocus>
-							<textureradioondisabled colordiffuse="FF141418">lumen/osd_stop.png</textureradioondisabled>
-							<textureradioofffocus colordiffuse="FF141418">lumen/osd_stop.png</textureradioofffocus>
-							<textureradiooffnofocus colordiffuse="FF141418">lumen/osd_stop.png</textureradiooffnofocus>
-							<textureradiooffdisabled colordiffuse="FF141418">lumen/osd_stop.png</textureradiooffdisabled>
-							<visible>Control.IsVisible(1866)</visible>
-							<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1866)">Conditional</animation>
-							<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1866)]">Conditional</animation>
-						</control>
-					</control>
+					<animation type="WindowOpen">
+						<effect type="fade" start="0" end="100" time="180"/>
+						<effect type="slide" start="0,-20" end="0,0" time="220" tween="cubic" easing="out"/>
+					</animation>
+					<animation type="WindowClose">
+						<effect type="fade" start="100" end="0" time="140"/>
+						<effect type="slide" start="0,0" end="0,-12" time="140"/>
+					</animation>
 				</include>
-				<!-- /light -->
-				<control type="button" id="1868">
-					<left>0</left>
-					<top>0</top>
-					<width>1</width>
-					<height>1</height>
-					<visible>!$EXP[L_NpRadio]</visible>
-					<label/>
-					<texturefocus/>
-					<texturenofocus/>
-					<onleft>Seek(-10)</onleft>
-					<onright>Seek(10)</onright>
-					<onclick>PlayerControl(Play)</onclick>
-					<ondown>1860</ondown>
-					<onup>Dialog.Close(1186)</onup>
+				<control type="image">
+					<left>1208</left>
+					<top>116</top>
+					<width>596</width>
+					<height>206</height>
+					<texture border="32" colordiffuse="lumen_panel">lumen/panel.png</texture>
+				</control>
+				<control type="label">
+					<left>1236</left>
+					<top>146</top>
+					<width>540</width>
+					<height>40</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>L_Header</font>
+					<textcolor>FFFFFFFF</textcolor>
+					<label>$VAR[L_NpTitle]</label>
+					<visible>$EXP[L_NpRadio]</visible>
 				</control>
 				<control type="group">
 					<visible>!$EXP[L_NpRadio]</visible>
-					<control type="image">
-						<left>1595</left>
-						<top>223</top>
-						<width>66</width>
-						<height>66</height>
-						<texture colordiffuse="FF141418">lumen/osd_repeat1.png</texture>
-						<visible>Control.HasFocus(1865) + Playlist.IsRepeatOne</visible>
+					<control type="progress">
+						<left>1236</left>
+						<top>152</top>
+						<width>540</width>
+						<height>8</height>
+						<info>Player.Progress</info>
+						<texturebg border="4" colordiffuse="33FFFFFF">lumen/osd_track.png</texturebg>
+						<midtexture border="4" colordiffuse="FFECEBEE">lumen/osd_track.png</midtexture>
 					</control>
-					<control type="image">
-						<left>1595</left>
-						<top>223</top>
-						<width>66</width>
-						<height>66</height>
-						<texture colordiffuse="FFFFFFFF">lumen/osd_repeat1.png</texture>
-						<visible>!Control.HasFocus(1865) + Playlist.IsRepeatOne</visible>
+					<control type="group">
+						<visible>Control.HasFocus(1868)</visible>
+						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+							<animation effect="fade" start="0" end="100" time="140" reversible="false">Visible</animation>
+							<animation effect="fade" start="100" end="0" time="120" reversible="false">Hidden</animation>
+						</include>
+						<control type="slider">
+							<left>1236</left>
+							<top>136</top>
+							<width>540</width>
+							<height>40</height>
+							<texturesliderbar colordiffuse="00FFFFFF">lumen/osd_nib_big.png</texturesliderbar>
+							<textureslidernib>lumen/osd_nib_big.png</textureslidernib>
+							<textureslidernibfocus>lumen/osd_nib_big.png</textureslidernibfocus>
+							<info>Player.Seekbar</info>
+							<action>seek</action>
+						</control>
 					</control>
-					<control type="image">
-						<left>1595</left>
-						<top>223</top>
-						<width>66</width>
-						<height>66</height>
-						<texture colordiffuse="FF141418">lumen/osd_repeat.png</texture>
-						<visible>Control.HasFocus(1865) + Playlist.IsRepeat</visible>
+					<control type="label">
+						<left>1236</left>
+						<top>170</top>
+						<width>120</width>
+						<height>34</height>
+						<align>left</align>
+						<aligny>center</aligny>
+						<font>L_SrcL2</font>
+						<textcolor>99FFFFFF</textcolor>
+						<label>$INFO[Player.Time]</label>
 					</control>
-					<control type="image">
-						<left>1595</left>
-						<top>223</top>
-						<width>66</width>
-						<height>66</height>
-						<texture colordiffuse="FFFFFFFF">lumen/osd_repeat.png</texture>
-						<visible>!Control.HasFocus(1865) + Playlist.IsRepeat</visible>
+					<control type="label">
+						<left>1656</left>
+						<top>170</top>
+						<width>120</width>
+						<height>34</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>L_SrcL2</font>
+						<textcolor>99FFFFFF</textcolor>
+						<label>$INFO[Player.Duration]</label>
 					</control>
-					<control type="image">
-						<left>1595</left>
-						<top>223</top>
-						<width>66</width>
-						<height>66</height>
-						<texture colordiffuse="80141418">lumen/osd_repeat.png</texture>
-						<visible>Control.HasFocus(1865) + !Playlist.IsRepeat + !Playlist.IsRepeatOne</visible>
+				</control>
+				<control type="group">
+					<visible>Player.HasAudio</visible>
+					<control type="grouplist" id="1860">
+						<left>1236</left>
+						<top>214</top>
+						<width>540</width>
+						<height>84</height>
+						<orientation>horizontal</orientation>
+						<align>center</align>
+						<itemgap>8</itemgap>
+						<usecontrolcoords>true</usecontrolcoords>
+						<onup condition="!$EXP[L_NpRadio]">1868</onup>
+						<onup condition="$EXP[L_NpRadio]">Dialog.Close(1186)</onup>
+						<ondown>noop</ondown>
+						<onleft>noop</onleft>
+						<onright>noop</onright>
+						<control type="button" id="1867">
+							<!-- its light -->
+							<include content="L_Tap"><param name="id" value="1867" /></include>
+							<include content="L_Tapped"><param name="id" value="1867" /></include>
+							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+								<focusedcolor>FFFFFFFF</focusedcolor>
+								<texturefocus colordiffuse="1FFFFFFF">lumen/disc.png</texturefocus>
+							</include>
+							<!-- /light -->
+							<top>8</top>
+							<width>68</width>
+							<height>68</height>
+							<visible>!$EXP[L_NpRadio]</visible>
+							<label/>
+							<font/>
+							<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
+							<texturenofocus colordiffuse="1FFFFFFF">lumen/disc.png</texturenofocus>
+							<onclick>SetProperty(lumen.np.pop,1,home)</onclick>
+							<onclick>NotifyAll(plugin.video.lumen,np.like)</onclick>
+							<onunfocus>ClearProperty(lumen.np.pop,home)</onunfocus>
+						</control>
+						<control type="radiobutton" id="1861">
+							<!-- its light -->
+							<include content="L_Tap"><param name="id" value="1861" /></include>
+							<include content="L_Tapped"><param name="id" value="1861" /></include>
+							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+								<focusedcolor>FFFFFFFF</focusedcolor>
+								<texturefocus colordiffuse="1FFFFFFF">lumen/disc.png</texturefocus>
+								<textureradioonfocus colordiffuse="FFFFFFFF">lumen/osd_shuffle.png</textureradioonfocus>
+								<textureradioofffocus colordiffuse="80FFFFFF">lumen/osd_shuffle.png</textureradioofffocus>
+							</include>
+							<!-- /light -->
+							<top>8</top>
+							<width>68</width>
+							<height>68</height>
+							<visible>!$EXP[L_NpRadio]</visible>
+							<label/>
+							<font/>
+							<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
+							<texturenofocus colordiffuse="1FFFFFFF">lumen/disc.png</texturenofocus>
+							<textureradioonfocus colordiffuse="FF141418">lumen/osd_shuffle.png</textureradioonfocus>
+							<textureradioofffocus colordiffuse="80141418">lumen/osd_shuffle.png</textureradioofffocus>
+							<textureradioonnofocus colordiffuse="FFFFFFFF">lumen/osd_shuffle.png</textureradioonnofocus>
+							<textureradiooffnofocus colordiffuse="80FFFFFF">lumen/osd_shuffle.png</textureradiooffnofocus>
+							<radioposx>1</radioposx>
+							<radioposy>1</radioposy>
+							<radiowidth>66</radiowidth>
+							<radioheight>66</radioheight>
+							<selected>Playlist.IsRandom</selected>
+							<onclick>PlayerControl(Random)</onclick>
+						</control>
+						<control type="radiobutton" id="1862">
+							<!-- its light -->
+							<include content="L_Tap"><param name="id" value="1862" /></include>
+							<include content="L_Tapped"><param name="id" value="1862" /></include>
+							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+								<focusedcolor>FFFFFFFF</focusedcolor>
+								<texturefocus colordiffuse="1FFFFFFF">lumen/disc.png</texturefocus>
+								<textureradioonfocus colordiffuse="FFFFFFFF">lumen/osd_prev.png</textureradioonfocus>
+								<textureradioofffocus colordiffuse="FFFFFFFF">lumen/osd_prev.png</textureradioofffocus>
+							</include>
+							<!-- /light -->
+							<top>8</top>
+							<width>68</width>
+							<height>68</height>
+							<visible>!$EXP[L_NpRadio]</visible>
+							<label/>
+							<font/>
+							<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
+							<texturenofocus colordiffuse="1FFFFFFF">lumen/disc.png</texturenofocus>
+							<textureradioonfocus colordiffuse="FF141418">lumen/osd_prev.png</textureradioonfocus>
+							<textureradioofffocus colordiffuse="FF141418">lumen/osd_prev.png</textureradioofffocus>
+							<textureradioonnofocus colordiffuse="FFFFFFFF">lumen/osd_prev.png</textureradioonnofocus>
+							<textureradiooffnofocus colordiffuse="FFFFFFFF">lumen/osd_prev.png</textureradiooffnofocus>
+							<radioposx>1</radioposx>
+							<radioposy>1</radioposy>
+							<radiowidth>66</radiowidth>
+							<radioheight>66</radioheight>
+							<onclick>PlayerControl(Previous)</onclick>
+						</control>
+						<control type="radiobutton" id="1863">
+							<!-- its light -->
+							<include content="L_Tap"><param name="id" value="1863" /></include>
+							<include content="L_Tapped"><param name="id" value="1863" /></include>
+							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+								<focusedcolor>FFFFFFFF</focusedcolor>
+								<texturefocus colordiffuse="40FFFFFF">lumen/disc.png</texturefocus>
+								<textureradioonfocus colordiffuse="FFFFFFFF">lumen/osd_play.png</textureradioonfocus>
+								<textureradioofffocus colordiffuse="FFFFFFFF">lumen/osd_pause.png</textureradioofffocus>
+							</include>
+							<!-- /light -->
+							<top>0</top>
+							<width>84</width>
+							<height>84</height>
+							<label/>
+							<font/>
+							<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
+							<texturenofocus colordiffuse="40FFFFFF">lumen/disc.png</texturenofocus>
+							<textureradioonfocus colordiffuse="FF141418">lumen/osd_play.png</textureradioonfocus>
+							<textureradioofffocus colordiffuse="FF141418">lumen/osd_pause.png</textureradioofffocus>
+							<textureradioonnofocus colordiffuse="FFFFFFFF">lumen/osd_play.png</textureradioonnofocus>
+							<textureradiooffnofocus colordiffuse="FFFFFFFF">lumen/osd_pause.png</textureradiooffnofocus>
+							<radioposx>1</radioposx>
+							<radioposy>1</radioposy>
+							<radiowidth>82</radiowidth>
+							<radioheight>82</radioheight>
+							<selected>Player.Paused | Player.Forwarding | Player.Rewinding</selected>
+							<onclick>PlayerControl(Play)</onclick>
+						</control>
+						<control type="radiobutton" id="1864">
+							<!-- its light -->
+							<include content="L_Tap"><param name="id" value="1864" /></include>
+							<include content="L_Tapped"><param name="id" value="1864" /></include>
+							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+								<focusedcolor>FFFFFFFF</focusedcolor>
+								<texturefocus colordiffuse="1FFFFFFF">lumen/disc.png</texturefocus>
+								<textureradioonfocus colordiffuse="FFFFFFFF">lumen/osd_next.png</textureradioonfocus>
+								<textureradioofffocus colordiffuse="FFFFFFFF">lumen/osd_next.png</textureradioofffocus>
+							</include>
+							<!-- /light -->
+							<top>8</top>
+							<width>68</width>
+							<height>68</height>
+							<visible>!$EXP[L_NpRadio]</visible>
+							<label/>
+							<font/>
+							<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
+							<texturenofocus colordiffuse="1FFFFFFF">lumen/disc.png</texturenofocus>
+							<textureradioonfocus colordiffuse="FF141418">lumen/osd_next.png</textureradioonfocus>
+							<textureradioofffocus colordiffuse="FF141418">lumen/osd_next.png</textureradioofffocus>
+							<textureradioonnofocus colordiffuse="FFFFFFFF">lumen/osd_next.png</textureradioonnofocus>
+							<textureradiooffnofocus colordiffuse="FFFFFFFF">lumen/osd_next.png</textureradiooffnofocus>
+							<radioposx>1</radioposx>
+							<radioposy>1</radioposy>
+							<radiowidth>66</radiowidth>
+							<radioheight>66</radioheight>
+							<onclick>PlayerControl(Next)</onclick>
+						</control>
+						<control type="button" id="1865">
+							<!-- its light -->
+							<include content="L_Tap"><param name="id" value="1865" /></include>
+							<include content="L_Tapped"><param name="id" value="1865" /></include>
+							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+								<focusedcolor>FFFFFFFF</focusedcolor>
+								<texturefocus colordiffuse="1FFFFFFF">lumen/disc.png</texturefocus>
+							</include>
+							<!-- /light -->
+							<top>8</top>
+							<width>68</width>
+							<height>68</height>
+							<visible>!$EXP[L_NpRadio]</visible>
+							<label/>
+							<font/>
+							<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
+							<texturenofocus colordiffuse="1FFFFFFF">lumen/disc.png</texturenofocus>
+							<onclick>PlayerControl(Repeat)</onclick>
+						</control>
+						<control type="radiobutton" id="1866">
+							<!-- its light -->
+							<include content="L_Tap"><param name="id" value="1866" /></include>
+							<include content="L_Tapped"><param name="id" value="1866" /></include>
+							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+								<focusedcolor>FFFFFFFF</focusedcolor>
+								<texturefocus colordiffuse="1FFFFFFF">lumen/disc.png</texturefocus>
+								<textureradioonfocus colordiffuse="FFFFFFFF">lumen/osd_stop.png</textureradioonfocus>
+								<textureradioofffocus colordiffuse="FFFFFFFF">lumen/osd_stop.png</textureradioofffocus>
+							</include>
+							<!-- /light -->
+							<top>8</top>
+							<width>68</width>
+							<height>68</height>
+							<label/>
+							<font/>
+							<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
+							<texturenofocus colordiffuse="1FFFFFFF">lumen/disc.png</texturenofocus>
+							<textureradioonfocus colordiffuse="FF141418">lumen/osd_stop.png</textureradioonfocus>
+							<textureradioofffocus colordiffuse="FF141418">lumen/osd_stop.png</textureradioofffocus>
+							<textureradioonnofocus colordiffuse="FFFFFFFF">lumen/osd_stop.png</textureradioonnofocus>
+							<textureradiooffnofocus colordiffuse="FFFFFFFF">lumen/osd_stop.png</textureradiooffnofocus>
+							<radioposx>1</radioposx>
+							<radioposy>1</radioposy>
+							<radiowidth>66</radiowidth>
+							<radioheight>66</radioheight>
+							<onclick>SetProperty(lumen.mini.stop,1,home)</onclick>
+							<onclick>Dialog.Close(1186)</onclick>
+						</control>
 					</control>
-					<control type="image">
-						<left>1595</left>
-						<top>223</top>
-						<width>66</width>
-						<height>66</height>
-						<texture colordiffuse="80FFFFFF">lumen/osd_repeat.png</texture>
-						<visible>!Control.HasFocus(1865) + !Playlist.IsRepeat + !Playlist.IsRepeatOne</visible>
+					<!-- its light -->
+					<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+						<control type="grouplist">
+							<left>1236</left>
+							<top>214</top>
+							<width>540</width>
+							<height>84</height>
+							<orientation>horizontal</orientation>
+							<align>center</align>
+							<itemgap>8</itemgap>
+							<usecontrolcoords>true</usecontrolcoords>
+							<control type="button">
+								<include content="L_Tapped"><param name="id" value="1867" /></include>
+								<enable>false</enable>
+								<top>8</top>
+								<width>68</width>
+								<height>68</height>
+								<font />
+								<label>$INFO[Control.GetLabel(1867)]</label>
+								<textcolor>00FFFFFF</textcolor>
+								<focusedcolor>00FFFFFF</focusedcolor>
+								<disabledcolor>00FFFFFF</disabledcolor>
+								<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
+								<texturenofocus colordiffuse="lumen_focus">lumen/disc.png</texturenofocus>
+								<visible>Control.IsVisible(1867)</visible>
+								<animation effect="fade" start="100" end="0" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1867)">Conditional</animation>
+								<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1867)]">Conditional</animation>
+								<animation effect="zoom" start="100" end="70" center="auto" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1867)">Conditional</animation>
+								<animation effect="zoom" start="70" end="100" center="auto" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1867)]">Conditional</animation>
+							</control>
+							<control type="radiobutton">
+								<include content="L_Tapped"><param name="id" value="1861" /></include>
+								<enable>false</enable>
+								<top>8</top>
+								<width>68</width>
+								<height>68</height>
+								<font />
+								<radioposx>1</radioposx>
+								<radioposy>1</radioposy>
+								<radiowidth>66</radiowidth>
+								<radioheight>66</radioheight>
+								<selected>Playlist.IsRandom</selected>
+								<label />
+								<textcolor>00FFFFFF</textcolor>
+								<focusedcolor>00FFFFFF</focusedcolor>
+								<disabledcolor>00FFFFFF</disabledcolor>
+								<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
+								<texturenofocus colordiffuse="lumen_focus">lumen/disc.png</texturenofocus>
+								<textureradioonfocus />
+								<textureradioonnofocus />
+								<textureradioondisabled />
+								<textureradioofffocus />
+								<textureradiooffnofocus />
+								<textureradiooffdisabled />
+								<visible>Control.IsVisible(1861)</visible>
+								<animation effect="fade" start="100" end="0" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1861)">Conditional</animation>
+								<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1861)]">Conditional</animation>
+								<animation effect="zoom" start="100" end="70" center="auto" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1861)">Conditional</animation>
+								<animation effect="zoom" start="70" end="100" center="auto" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1861)]">Conditional</animation>
+							</control>
+							<control type="radiobutton">
+								<include content="L_Tapped"><param name="id" value="1862" /></include>
+								<enable>false</enable>
+								<top>8</top>
+								<width>68</width>
+								<height>68</height>
+								<font />
+								<radioposx>1</radioposx>
+								<radioposy>1</radioposy>
+								<radiowidth>66</radiowidth>
+								<radioheight>66</radioheight>
+								<label />
+								<textcolor>00FFFFFF</textcolor>
+								<focusedcolor>00FFFFFF</focusedcolor>
+								<disabledcolor>00FFFFFF</disabledcolor>
+								<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
+								<texturenofocus colordiffuse="lumen_focus">lumen/disc.png</texturenofocus>
+								<textureradioonfocus />
+								<textureradioonnofocus />
+								<textureradioondisabled />
+								<textureradioofffocus />
+								<textureradiooffnofocus />
+								<textureradiooffdisabled />
+								<visible>Control.IsVisible(1862)</visible>
+								<animation effect="fade" start="100" end="0" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1862)">Conditional</animation>
+								<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1862)]">Conditional</animation>
+								<animation effect="zoom" start="100" end="70" center="auto" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1862)">Conditional</animation>
+								<animation effect="zoom" start="70" end="100" center="auto" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1862)]">Conditional</animation>
+							</control>
+							<control type="radiobutton">
+								<include content="L_Tapped"><param name="id" value="1863" /></include>
+								<enable>false</enable>
+								<top>0</top>
+								<width>84</width>
+								<height>84</height>
+								<font />
+								<radioposx>1</radioposx>
+								<radioposy>1</radioposy>
+								<radiowidth>82</radiowidth>
+								<radioheight>82</radioheight>
+								<selected>Player.Paused | Player.Forwarding | Player.Rewinding</selected>
+								<label />
+								<textcolor>00FFFFFF</textcolor>
+								<focusedcolor>00FFFFFF</focusedcolor>
+								<disabledcolor>00FFFFFF</disabledcolor>
+								<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
+								<texturenofocus colordiffuse="lumen_focus">lumen/disc.png</texturenofocus>
+								<textureradioonfocus />
+								<textureradioonnofocus />
+								<textureradioondisabled />
+								<textureradioofffocus />
+								<textureradiooffnofocus />
+								<textureradiooffdisabled />
+								<visible>Control.IsVisible(1863)</visible>
+								<animation effect="fade" start="100" end="0" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1863)">Conditional</animation>
+								<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1863)]">Conditional</animation>
+								<animation effect="zoom" start="100" end="70" center="auto" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1863)">Conditional</animation>
+								<animation effect="zoom" start="70" end="100" center="auto" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1863)]">Conditional</animation>
+							</control>
+							<control type="radiobutton">
+								<include content="L_Tapped"><param name="id" value="1864" /></include>
+								<enable>false</enable>
+								<top>8</top>
+								<width>68</width>
+								<height>68</height>
+								<font />
+								<radioposx>1</radioposx>
+								<radioposy>1</radioposy>
+								<radiowidth>66</radiowidth>
+								<radioheight>66</radioheight>
+								<label />
+								<textcolor>00FFFFFF</textcolor>
+								<focusedcolor>00FFFFFF</focusedcolor>
+								<disabledcolor>00FFFFFF</disabledcolor>
+								<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
+								<texturenofocus colordiffuse="lumen_focus">lumen/disc.png</texturenofocus>
+								<textureradioonfocus />
+								<textureradioonnofocus />
+								<textureradioondisabled />
+								<textureradioofffocus />
+								<textureradiooffnofocus />
+								<textureradiooffdisabled />
+								<visible>Control.IsVisible(1864)</visible>
+								<animation effect="fade" start="100" end="0" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1864)">Conditional</animation>
+								<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1864)]">Conditional</animation>
+								<animation effect="zoom" start="100" end="70" center="auto" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1864)">Conditional</animation>
+								<animation effect="zoom" start="70" end="100" center="auto" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1864)]">Conditional</animation>
+							</control>
+							<control type="button">
+								<include content="L_Tapped"><param name="id" value="1865" /></include>
+								<enable>false</enable>
+								<top>8</top>
+								<width>68</width>
+								<height>68</height>
+								<font />
+								<label>$INFO[Control.GetLabel(1865)]</label>
+								<textcolor>00FFFFFF</textcolor>
+								<focusedcolor>00FFFFFF</focusedcolor>
+								<disabledcolor>00FFFFFF</disabledcolor>
+								<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
+								<texturenofocus colordiffuse="lumen_focus">lumen/disc.png</texturenofocus>
+								<visible>Control.IsVisible(1865)</visible>
+								<animation effect="fade" start="100" end="0" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1865)">Conditional</animation>
+								<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1865)]">Conditional</animation>
+								<animation effect="zoom" start="100" end="70" center="auto" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1865)">Conditional</animation>
+								<animation effect="zoom" start="70" end="100" center="auto" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1865)]">Conditional</animation>
+							</control>
+							<control type="radiobutton">
+								<include content="L_Tapped"><param name="id" value="1866" /></include>
+								<enable>false</enable>
+								<top>8</top>
+								<width>68</width>
+								<height>68</height>
+								<font />
+								<radioposx>1</radioposx>
+								<radioposy>1</radioposy>
+								<radiowidth>66</radiowidth>
+								<radioheight>66</radioheight>
+								<label />
+								<textcolor>00FFFFFF</textcolor>
+								<focusedcolor>00FFFFFF</focusedcolor>
+								<disabledcolor>00FFFFFF</disabledcolor>
+								<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
+								<texturenofocus colordiffuse="lumen_focus">lumen/disc.png</texturenofocus>
+								<textureradioonfocus />
+								<textureradioonnofocus />
+								<textureradioondisabled />
+								<textureradioofffocus />
+								<textureradiooffnofocus />
+								<textureradiooffdisabled />
+								<visible>Control.IsVisible(1866)</visible>
+								<animation effect="fade" start="100" end="0" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1866)">Conditional</animation>
+								<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1866)]">Conditional</animation>
+								<animation effect="zoom" start="100" end="70" center="auto" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1866)">Conditional</animation>
+								<animation effect="zoom" start="70" end="100" center="auto" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1866)]">Conditional</animation>
+							</control>
+						</control>
+						<control type="grouplist">
+							<left>1236</left>
+							<top>214</top>
+							<width>540</width>
+							<height>84</height>
+							<orientation>horizontal</orientation>
+							<align>center</align>
+							<itemgap>8</itemgap>
+							<usecontrolcoords>true</usecontrolcoords>
+							<control type="button">
+								<include content="L_Tapped"><param name="id" value="1867" /></include>
+								<enable>false</enable>
+								<top>8</top>
+								<width>68</width>
+								<height>68</height>
+								<font />
+								<label>$INFO[Control.GetLabel(1867)]</label>
+								<textcolor>lumen_focus_text</textcolor>
+								<focusedcolor>lumen_focus_text</focusedcolor>
+								<disabledcolor>lumen_focus_text</disabledcolor>
+								<texturefocus />
+								<texturenofocus />
+								<visible>Control.IsVisible(1867)</visible>
+								<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1867)">Conditional</animation>
+								<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1867)]">Conditional</animation>
+							</control>
+							<control type="radiobutton">
+								<include content="L_Tapped"><param name="id" value="1861" /></include>
+								<enable>false</enable>
+								<top>8</top>
+								<width>68</width>
+								<height>68</height>
+								<font />
+								<radioposx>1</radioposx>
+								<radioposy>1</radioposy>
+								<radiowidth>66</radiowidth>
+								<radioheight>66</radioheight>
+								<selected>Playlist.IsRandom</selected>
+								<label />
+								<textcolor>lumen_focus_text</textcolor>
+								<focusedcolor>lumen_focus_text</focusedcolor>
+								<disabledcolor>lumen_focus_text</disabledcolor>
+								<texturefocus />
+								<texturenofocus />
+								<textureradioonfocus colordiffuse="FF141418">lumen/osd_shuffle.png</textureradioonfocus>
+								<textureradioonnofocus colordiffuse="FF141418">lumen/osd_shuffle.png</textureradioonnofocus>
+								<textureradioondisabled colordiffuse="FF141418">lumen/osd_shuffle.png</textureradioondisabled>
+								<textureradioofffocus colordiffuse="80141418">lumen/osd_shuffle.png</textureradioofffocus>
+								<textureradiooffnofocus colordiffuse="80141418">lumen/osd_shuffle.png</textureradiooffnofocus>
+								<textureradiooffdisabled colordiffuse="80141418">lumen/osd_shuffle.png</textureradiooffdisabled>
+								<visible>Control.IsVisible(1861)</visible>
+								<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1861)">Conditional</animation>
+								<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1861)]">Conditional</animation>
+							</control>
+							<control type="radiobutton">
+								<include content="L_Tapped"><param name="id" value="1862" /></include>
+								<enable>false</enable>
+								<top>8</top>
+								<width>68</width>
+								<height>68</height>
+								<font />
+								<radioposx>1</radioposx>
+								<radioposy>1</radioposy>
+								<radiowidth>66</radiowidth>
+								<radioheight>66</radioheight>
+								<label />
+								<textcolor>lumen_focus_text</textcolor>
+								<focusedcolor>lumen_focus_text</focusedcolor>
+								<disabledcolor>lumen_focus_text</disabledcolor>
+								<texturefocus />
+								<texturenofocus />
+								<textureradioonfocus colordiffuse="FF141418">lumen/osd_prev.png</textureradioonfocus>
+								<textureradioonnofocus colordiffuse="FF141418">lumen/osd_prev.png</textureradioonnofocus>
+								<textureradioondisabled colordiffuse="FF141418">lumen/osd_prev.png</textureradioondisabled>
+								<textureradioofffocus colordiffuse="FF141418">lumen/osd_prev.png</textureradioofffocus>
+								<textureradiooffnofocus colordiffuse="FF141418">lumen/osd_prev.png</textureradiooffnofocus>
+								<textureradiooffdisabled colordiffuse="FF141418">lumen/osd_prev.png</textureradiooffdisabled>
+								<visible>Control.IsVisible(1862)</visible>
+								<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1862)">Conditional</animation>
+								<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1862)]">Conditional</animation>
+							</control>
+							<control type="radiobutton">
+								<include content="L_Tapped"><param name="id" value="1863" /></include>
+								<enable>false</enable>
+								<top>0</top>
+								<width>84</width>
+								<height>84</height>
+								<font />
+								<radioposx>1</radioposx>
+								<radioposy>1</radioposy>
+								<radiowidth>82</radiowidth>
+								<radioheight>82</radioheight>
+								<selected>Player.Paused | Player.Forwarding | Player.Rewinding</selected>
+								<label />
+								<textcolor>lumen_focus_text</textcolor>
+								<focusedcolor>lumen_focus_text</focusedcolor>
+								<disabledcolor>lumen_focus_text</disabledcolor>
+								<texturefocus />
+								<texturenofocus />
+								<textureradioonfocus colordiffuse="FF141418">lumen/osd_play.png</textureradioonfocus>
+								<textureradioonnofocus colordiffuse="FF141418">lumen/osd_play.png</textureradioonnofocus>
+								<textureradioondisabled colordiffuse="FF141418">lumen/osd_play.png</textureradioondisabled>
+								<textureradioofffocus colordiffuse="FF141418">lumen/osd_pause.png</textureradioofffocus>
+								<textureradiooffnofocus colordiffuse="FF141418">lumen/osd_pause.png</textureradiooffnofocus>
+								<textureradiooffdisabled colordiffuse="FF141418">lumen/osd_pause.png</textureradiooffdisabled>
+								<visible>Control.IsVisible(1863)</visible>
+								<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1863)">Conditional</animation>
+								<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1863)]">Conditional</animation>
+							</control>
+							<control type="radiobutton">
+								<include content="L_Tapped"><param name="id" value="1864" /></include>
+								<enable>false</enable>
+								<top>8</top>
+								<width>68</width>
+								<height>68</height>
+								<font />
+								<radioposx>1</radioposx>
+								<radioposy>1</radioposy>
+								<radiowidth>66</radiowidth>
+								<radioheight>66</radioheight>
+								<label />
+								<textcolor>lumen_focus_text</textcolor>
+								<focusedcolor>lumen_focus_text</focusedcolor>
+								<disabledcolor>lumen_focus_text</disabledcolor>
+								<texturefocus />
+								<texturenofocus />
+								<textureradioonfocus colordiffuse="FF141418">lumen/osd_next.png</textureradioonfocus>
+								<textureradioonnofocus colordiffuse="FF141418">lumen/osd_next.png</textureradioonnofocus>
+								<textureradioondisabled colordiffuse="FF141418">lumen/osd_next.png</textureradioondisabled>
+								<textureradioofffocus colordiffuse="FF141418">lumen/osd_next.png</textureradioofffocus>
+								<textureradiooffnofocus colordiffuse="FF141418">lumen/osd_next.png</textureradiooffnofocus>
+								<textureradiooffdisabled colordiffuse="FF141418">lumen/osd_next.png</textureradiooffdisabled>
+								<visible>Control.IsVisible(1864)</visible>
+								<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1864)">Conditional</animation>
+								<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1864)]">Conditional</animation>
+							</control>
+							<control type="button">
+								<include content="L_Tapped"><param name="id" value="1865" /></include>
+								<enable>false</enable>
+								<top>8</top>
+								<width>68</width>
+								<height>68</height>
+								<font />
+								<label>$INFO[Control.GetLabel(1865)]</label>
+								<textcolor>lumen_focus_text</textcolor>
+								<focusedcolor>lumen_focus_text</focusedcolor>
+								<disabledcolor>lumen_focus_text</disabledcolor>
+								<texturefocus />
+								<texturenofocus />
+								<visible>Control.IsVisible(1865)</visible>
+								<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1865)">Conditional</animation>
+								<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1865)]">Conditional</animation>
+							</control>
+							<control type="radiobutton">
+								<include content="L_Tapped"><param name="id" value="1866" /></include>
+								<enable>false</enable>
+								<top>8</top>
+								<width>68</width>
+								<height>68</height>
+								<font />
+								<radioposx>1</radioposx>
+								<radioposy>1</radioposy>
+								<radiowidth>66</radiowidth>
+								<radioheight>66</radioheight>
+								<label />
+								<textcolor>lumen_focus_text</textcolor>
+								<focusedcolor>lumen_focus_text</focusedcolor>
+								<disabledcolor>lumen_focus_text</disabledcolor>
+								<texturefocus />
+								<texturenofocus />
+								<textureradioonfocus colordiffuse="FF141418">lumen/osd_stop.png</textureradioonfocus>
+								<textureradioonnofocus colordiffuse="FF141418">lumen/osd_stop.png</textureradioonnofocus>
+								<textureradioondisabled colordiffuse="FF141418">lumen/osd_stop.png</textureradioondisabled>
+								<textureradioofffocus colordiffuse="FF141418">lumen/osd_stop.png</textureradioofffocus>
+								<textureradiooffnofocus colordiffuse="FF141418">lumen/osd_stop.png</textureradiooffnofocus>
+								<textureradiooffdisabled colordiffuse="FF141418">lumen/osd_stop.png</textureradiooffdisabled>
+								<visible>Control.IsVisible(1866)</visible>
+								<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1866)">Conditional</animation>
+								<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1866)]">Conditional</animation>
+							</control>
+						</control>
+					</include>
+					<!-- /light -->
+					<control type="button" id="1868">
+						<left>0</left>
+						<top>0</top>
+						<width>1</width>
+						<height>1</height>
+						<visible>!$EXP[L_NpRadio]</visible>
+						<label/>
+						<texturefocus/>
+						<texturenofocus/>
+						<onleft>Seek(-10)</onleft>
+						<onright>Seek(10)</onright>
+						<onclick>PlayerControl(Play)</onclick>
+						<ondown>1860</ondown>
+						<onup>Dialog.Close(1186)</onup>
+					</control>
+					<control type="group">
+						<visible>!$EXP[L_NpRadio]</visible>
+						<control type="image">
+							<left>1633</left>
+							<top>223</top>
+							<width>66</width>
+							<height>66</height>
+							<texture colordiffuse="FF141418">lumen/osd_repeat1.png</texture>
+							<visible>Control.HasFocus(1865) + Playlist.IsRepeatOne</visible>
+						</control>
+						<control type="image">
+							<left>1633</left>
+							<top>223</top>
+							<width>66</width>
+							<height>66</height>
+							<texture colordiffuse="FFFFFFFF">lumen/osd_repeat1.png</texture>
+							<visible>!Control.HasFocus(1865) + Playlist.IsRepeatOne</visible>
+						</control>
+						<control type="image">
+							<left>1633</left>
+							<top>223</top>
+							<width>66</width>
+							<height>66</height>
+							<texture colordiffuse="FF141418">lumen/osd_repeat.png</texture>
+							<visible>Control.HasFocus(1865) + Playlist.IsRepeat</visible>
+						</control>
+						<control type="image">
+							<left>1633</left>
+							<top>223</top>
+							<width>66</width>
+							<height>66</height>
+							<texture colordiffuse="FFFFFFFF">lumen/osd_repeat.png</texture>
+							<visible>!Control.HasFocus(1865) + Playlist.IsRepeat</visible>
+						</control>
+						<control type="image">
+							<left>1633</left>
+							<top>223</top>
+							<width>66</width>
+							<height>66</height>
+							<texture colordiffuse="80141418">lumen/osd_repeat.png</texture>
+							<visible>Control.HasFocus(1865) + !Playlist.IsRepeat + !Playlist.IsRepeatOne</visible>
+						</control>
+						<control type="image">
+							<left>1633</left>
+							<top>223</top>
+							<width>66</width>
+							<height>66</height>
+							<texture colordiffuse="80FFFFFF">lumen/osd_repeat.png</texture>
+							<visible>!Control.HasFocus(1865) + !Playlist.IsRepeat + !Playlist.IsRepeatOne</visible>
+						</control>
+					</control>
+					<control type="group">
+						<visible>!$EXP[L_NpRadio]</visible>
+						<control type="group">
+							<visible>String.IsEmpty(Window(Home).Property(lumen.np.liked))</visible>
+							<control type="image">
+								<left>1237</left>
+								<top>223</top>
+								<width>66</width>
+								<height>66</height>
+								<texture colordiffuse="FF141418">lumen/osd_heart.png</texture>
+								<visible>Control.HasFocus(1867)</visible>
+							</control>
+							<control type="image">
+								<left>1237</left>
+								<top>223</top>
+								<width>66</width>
+								<height>66</height>
+								<texture colordiffuse="FFFFFFFF">lumen/osd_heart.png</texture>
+								<visible>!Control.HasFocus(1867)</visible>
+							</control>
+						</control>
+						<control type="group">
+							<visible>!String.IsEmpty(Window(Home).Property(lumen.np.liked))</visible>
+							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+								<animation effect="zoom" start="138" end="100" center="1270,256" time="260" tween="back" easing="out" reversible="false" condition="!String.IsEmpty(Window(Home).Property(lumen.np.pop))">Visible</animation>
+							</include>
+							<control type="image">
+								<left>1237</left>
+								<top>223</top>
+								<width>66</width>
+								<height>66</height>
+								<texture colordiffuse="FFD2422D">lumen/osd_heart_on.png</texture>
+								<visible>Control.HasFocus(1867)</visible>
+							</control>
+							<control type="image">
+								<left>1237</left>
+								<top>223</top>
+								<width>66</width>
+								<height>66</height>
+								<texture colordiffuse="FFFF8F7D">lumen/osd_heart_on.png</texture>
+								<visible>!Control.HasFocus(1867)</visible>
+							</control>
+						</control>
 					</control>
 				</control>
 			</control>
-		</control>
+		</include>
+		<include content="L_NotLite" condition="Skin.HasSetting(lumen_no_mini_heart)">
+			<control type="group">
+				<animation effect="slide" start="0,0" end="114,0" time="0" condition="Window.IsActive(1180)">Conditional</animation>
+				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+					<animation type="WindowOpen">
+						<effect type="fade" start="0" end="100" time="180"/>
+						<effect type="slide" start="0,-20" end="0,0" time="220" tween="cubic" easing="out"/>
+					</animation>
+					<animation type="WindowClose">
+						<effect type="fade" start="100" end="0" time="140"/>
+						<effect type="slide" start="0,0" end="0,-12" time="140"/>
+					</animation>
+				</include>
+				<control type="image">
+					<left>1246</left>
+					<top>116</top>
+					<width>520</width>
+					<height>206</height>
+					<texture border="32" colordiffuse="lumen_panel">lumen/panel.png</texture>
+				</control>
+				<control type="label">
+					<left>1274</left>
+					<top>146</top>
+					<width>464</width>
+					<height>40</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>L_Header</font>
+					<textcolor>FFFFFFFF</textcolor>
+					<label>$VAR[L_NpTitle]</label>
+					<visible>$EXP[L_NpRadio]</visible>
+				</control>
+				<control type="group">
+					<visible>!$EXP[L_NpRadio]</visible>
+					<control type="progress">
+						<left>1274</left>
+						<top>152</top>
+						<width>464</width>
+						<height>8</height>
+						<info>Player.Progress</info>
+						<texturebg border="4" colordiffuse="33FFFFFF">lumen/osd_track.png</texturebg>
+						<midtexture border="4" colordiffuse="FFECEBEE">lumen/osd_track.png</midtexture>
+					</control>
+					<control type="group">
+						<visible>Control.HasFocus(1868)</visible>
+						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+							<animation effect="fade" start="0" end="100" time="140" reversible="false">Visible</animation>
+							<animation effect="fade" start="100" end="0" time="120" reversible="false">Hidden</animation>
+						</include>
+						<control type="slider">
+							<left>1274</left>
+							<top>136</top>
+							<width>464</width>
+							<height>40</height>
+							<texturesliderbar colordiffuse="00FFFFFF">lumen/osd_nib_big.png</texturesliderbar>
+							<textureslidernib>lumen/osd_nib_big.png</textureslidernib>
+							<textureslidernibfocus>lumen/osd_nib_big.png</textureslidernibfocus>
+							<info>Player.Seekbar</info>
+							<action>seek</action>
+						</control>
+					</control>
+					<control type="label">
+						<left>1274</left>
+						<top>170</top>
+						<width>120</width>
+						<height>34</height>
+						<align>left</align>
+						<aligny>center</aligny>
+						<font>L_SrcL2</font>
+						<textcolor>99FFFFFF</textcolor>
+						<label>$INFO[Player.Time]</label>
+					</control>
+					<control type="label">
+						<left>1618</left>
+						<top>170</top>
+						<width>120</width>
+						<height>34</height>
+						<align>right</align>
+						<aligny>center</aligny>
+						<font>L_SrcL2</font>
+						<textcolor>99FFFFFF</textcolor>
+						<label>$INFO[Player.Duration]</label>
+					</control>
+				</control>
+				<control type="group">
+					<visible>Player.HasAudio</visible>
+					<control type="grouplist" id="1860">
+						<left>1274</left>
+						<top>214</top>
+						<width>464</width>
+						<height>84</height>
+						<orientation>horizontal</orientation>
+						<align>center</align>
+						<itemgap>8</itemgap>
+						<usecontrolcoords>true</usecontrolcoords>
+						<onup condition="!$EXP[L_NpRadio]">1868</onup>
+						<onup condition="$EXP[L_NpRadio]">Dialog.Close(1186)</onup>
+						<ondown>noop</ondown>
+						<onleft>noop</onleft>
+						<onright>noop</onright>
+						<control type="radiobutton" id="1861">
+							<!-- its light -->
+							<include content="L_Tap"><param name="id" value="1861" /></include>
+							<include content="L_Tapped"><param name="id" value="1861" /></include>
+							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+								<focusedcolor>FFFFFFFF</focusedcolor>
+								<texturefocus colordiffuse="1FFFFFFF">lumen/disc.png</texturefocus>
+								<textureradioonfocus colordiffuse="FFFFFFFF">lumen/osd_shuffle.png</textureradioonfocus>
+								<textureradioofffocus colordiffuse="80FFFFFF">lumen/osd_shuffle.png</textureradioofffocus>
+							</include>
+							<!-- /light -->
+							<top>8</top>
+							<width>68</width>
+							<height>68</height>
+							<visible>!$EXP[L_NpRadio]</visible>
+							<label/>
+							<font/>
+							<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
+							<texturenofocus colordiffuse="1FFFFFFF">lumen/disc.png</texturenofocus>
+							<textureradioonfocus colordiffuse="FF141418">lumen/osd_shuffle.png</textureradioonfocus>
+							<textureradioofffocus colordiffuse="80141418">lumen/osd_shuffle.png</textureradioofffocus>
+							<textureradioonnofocus colordiffuse="FFFFFFFF">lumen/osd_shuffle.png</textureradioonnofocus>
+							<textureradiooffnofocus colordiffuse="80FFFFFF">lumen/osd_shuffle.png</textureradiooffnofocus>
+							<radioposx>1</radioposx>
+							<radioposy>1</radioposy>
+							<radiowidth>66</radiowidth>
+							<radioheight>66</radioheight>
+							<selected>Playlist.IsRandom</selected>
+							<onclick>PlayerControl(Random)</onclick>
+						</control>
+						<control type="radiobutton" id="1862">
+							<!-- its light -->
+							<include content="L_Tap"><param name="id" value="1862" /></include>
+							<include content="L_Tapped"><param name="id" value="1862" /></include>
+							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+								<focusedcolor>FFFFFFFF</focusedcolor>
+								<texturefocus colordiffuse="1FFFFFFF">lumen/disc.png</texturefocus>
+								<textureradioonfocus colordiffuse="FFFFFFFF">lumen/osd_prev.png</textureradioonfocus>
+								<textureradioofffocus colordiffuse="FFFFFFFF">lumen/osd_prev.png</textureradioofffocus>
+							</include>
+							<!-- /light -->
+							<top>8</top>
+							<width>68</width>
+							<height>68</height>
+							<visible>!$EXP[L_NpRadio]</visible>
+							<label/>
+							<font/>
+							<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
+							<texturenofocus colordiffuse="1FFFFFFF">lumen/disc.png</texturenofocus>
+							<textureradioonfocus colordiffuse="FF141418">lumen/osd_prev.png</textureradioonfocus>
+							<textureradioofffocus colordiffuse="FF141418">lumen/osd_prev.png</textureradioofffocus>
+							<textureradioonnofocus colordiffuse="FFFFFFFF">lumen/osd_prev.png</textureradioonnofocus>
+							<textureradiooffnofocus colordiffuse="FFFFFFFF">lumen/osd_prev.png</textureradiooffnofocus>
+							<radioposx>1</radioposx>
+							<radioposy>1</radioposy>
+							<radiowidth>66</radiowidth>
+							<radioheight>66</radioheight>
+							<onclick>PlayerControl(Previous)</onclick>
+						</control>
+						<control type="radiobutton" id="1863">
+							<!-- its light -->
+							<include content="L_Tap"><param name="id" value="1863" /></include>
+							<include content="L_Tapped"><param name="id" value="1863" /></include>
+							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+								<focusedcolor>FFFFFFFF</focusedcolor>
+								<texturefocus colordiffuse="40FFFFFF">lumen/disc.png</texturefocus>
+								<textureradioonfocus colordiffuse="FFFFFFFF">lumen/osd_play.png</textureradioonfocus>
+								<textureradioofffocus colordiffuse="FFFFFFFF">lumen/osd_pause.png</textureradioofffocus>
+							</include>
+							<!-- /light -->
+							<top>0</top>
+							<width>84</width>
+							<height>84</height>
+							<label/>
+							<font/>
+							<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
+							<texturenofocus colordiffuse="40FFFFFF">lumen/disc.png</texturenofocus>
+							<textureradioonfocus colordiffuse="FF141418">lumen/osd_play.png</textureradioonfocus>
+							<textureradioofffocus colordiffuse="FF141418">lumen/osd_pause.png</textureradioofffocus>
+							<textureradioonnofocus colordiffuse="FFFFFFFF">lumen/osd_play.png</textureradioonnofocus>
+							<textureradiooffnofocus colordiffuse="FFFFFFFF">lumen/osd_pause.png</textureradiooffnofocus>
+							<radioposx>1</radioposx>
+							<radioposy>1</radioposy>
+							<radiowidth>82</radiowidth>
+							<radioheight>82</radioheight>
+							<selected>Player.Paused | Player.Forwarding | Player.Rewinding</selected>
+							<onclick>PlayerControl(Play)</onclick>
+						</control>
+						<control type="radiobutton" id="1864">
+							<!-- its light -->
+							<include content="L_Tap"><param name="id" value="1864" /></include>
+							<include content="L_Tapped"><param name="id" value="1864" /></include>
+							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+								<focusedcolor>FFFFFFFF</focusedcolor>
+								<texturefocus colordiffuse="1FFFFFFF">lumen/disc.png</texturefocus>
+								<textureradioonfocus colordiffuse="FFFFFFFF">lumen/osd_next.png</textureradioonfocus>
+								<textureradioofffocus colordiffuse="FFFFFFFF">lumen/osd_next.png</textureradioofffocus>
+							</include>
+							<!-- /light -->
+							<top>8</top>
+							<width>68</width>
+							<height>68</height>
+							<visible>!$EXP[L_NpRadio]</visible>
+							<label/>
+							<font/>
+							<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
+							<texturenofocus colordiffuse="1FFFFFFF">lumen/disc.png</texturenofocus>
+							<textureradioonfocus colordiffuse="FF141418">lumen/osd_next.png</textureradioonfocus>
+							<textureradioofffocus colordiffuse="FF141418">lumen/osd_next.png</textureradioofffocus>
+							<textureradioonnofocus colordiffuse="FFFFFFFF">lumen/osd_next.png</textureradioonnofocus>
+							<textureradiooffnofocus colordiffuse="FFFFFFFF">lumen/osd_next.png</textureradiooffnofocus>
+							<radioposx>1</radioposx>
+							<radioposy>1</radioposy>
+							<radiowidth>66</radiowidth>
+							<radioheight>66</radioheight>
+							<onclick>PlayerControl(Next)</onclick>
+						</control>
+						<control type="button" id="1865">
+							<!-- its light -->
+							<include content="L_Tap"><param name="id" value="1865" /></include>
+							<include content="L_Tapped"><param name="id" value="1865" /></include>
+							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+								<focusedcolor>FFFFFFFF</focusedcolor>
+								<texturefocus colordiffuse="1FFFFFFF">lumen/disc.png</texturefocus>
+							</include>
+							<!-- /light -->
+							<top>8</top>
+							<width>68</width>
+							<height>68</height>
+							<visible>!$EXP[L_NpRadio]</visible>
+							<label/>
+							<font/>
+							<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
+							<texturenofocus colordiffuse="1FFFFFFF">lumen/disc.png</texturenofocus>
+							<onclick>PlayerControl(Repeat)</onclick>
+						</control>
+						<control type="radiobutton" id="1866">
+							<!-- its light -->
+							<include content="L_Tap"><param name="id" value="1866" /></include>
+							<include content="L_Tapped"><param name="id" value="1866" /></include>
+							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+								<focusedcolor>FFFFFFFF</focusedcolor>
+								<texturefocus colordiffuse="1FFFFFFF">lumen/disc.png</texturefocus>
+								<textureradioonfocus colordiffuse="FFFFFFFF">lumen/osd_stop.png</textureradioonfocus>
+								<textureradioofffocus colordiffuse="FFFFFFFF">lumen/osd_stop.png</textureradioofffocus>
+							</include>
+							<!-- /light -->
+							<top>8</top>
+							<width>68</width>
+							<height>68</height>
+							<label/>
+							<font/>
+							<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
+							<texturenofocus colordiffuse="1FFFFFFF">lumen/disc.png</texturenofocus>
+							<textureradioonfocus colordiffuse="FF141418">lumen/osd_stop.png</textureradioonfocus>
+							<textureradioofffocus colordiffuse="FF141418">lumen/osd_stop.png</textureradioofffocus>
+							<textureradioonnofocus colordiffuse="FFFFFFFF">lumen/osd_stop.png</textureradioonnofocus>
+							<textureradiooffnofocus colordiffuse="FFFFFFFF">lumen/osd_stop.png</textureradiooffnofocus>
+							<radioposx>1</radioposx>
+							<radioposy>1</radioposy>
+							<radiowidth>66</radiowidth>
+							<radioheight>66</radioheight>
+							<onclick>SetProperty(lumen.mini.stop,1,home)</onclick>
+							<onclick>Dialog.Close(1186)</onclick>
+						</control>
+					</control>
+					<!-- its light -->
+					<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+						<control type="grouplist">
+							<left>1274</left>
+							<top>214</top>
+							<width>464</width>
+							<height>84</height>
+							<orientation>horizontal</orientation>
+							<align>center</align>
+							<itemgap>8</itemgap>
+							<usecontrolcoords>true</usecontrolcoords>
+							<control type="radiobutton">
+								<include content="L_Tapped"><param name="id" value="1861" /></include>
+								<enable>false</enable>
+								<top>8</top>
+								<width>68</width>
+								<height>68</height>
+								<font />
+								<radioposx>1</radioposx>
+								<radioposy>1</radioposy>
+								<radiowidth>66</radiowidth>
+								<radioheight>66</radioheight>
+								<selected>Playlist.IsRandom</selected>
+								<label />
+								<textcolor>00FFFFFF</textcolor>
+								<focusedcolor>00FFFFFF</focusedcolor>
+								<disabledcolor>00FFFFFF</disabledcolor>
+								<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
+								<texturenofocus colordiffuse="lumen_focus">lumen/disc.png</texturenofocus>
+								<textureradioonfocus />
+								<textureradioonnofocus />
+								<textureradioondisabled />
+								<textureradioofffocus />
+								<textureradiooffnofocus />
+								<textureradiooffdisabled />
+								<visible>Control.IsVisible(1861)</visible>
+								<animation effect="fade" start="100" end="0" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1861)">Conditional</animation>
+								<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1861)]">Conditional</animation>
+								<animation effect="zoom" start="100" end="70" center="auto" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1861)">Conditional</animation>
+								<animation effect="zoom" start="70" end="100" center="auto" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1861)]">Conditional</animation>
+							</control>
+							<control type="radiobutton">
+								<include content="L_Tapped"><param name="id" value="1862" /></include>
+								<enable>false</enable>
+								<top>8</top>
+								<width>68</width>
+								<height>68</height>
+								<font />
+								<radioposx>1</radioposx>
+								<radioposy>1</radioposy>
+								<radiowidth>66</radiowidth>
+								<radioheight>66</radioheight>
+								<label />
+								<textcolor>00FFFFFF</textcolor>
+								<focusedcolor>00FFFFFF</focusedcolor>
+								<disabledcolor>00FFFFFF</disabledcolor>
+								<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
+								<texturenofocus colordiffuse="lumen_focus">lumen/disc.png</texturenofocus>
+								<textureradioonfocus />
+								<textureradioonnofocus />
+								<textureradioondisabled />
+								<textureradioofffocus />
+								<textureradiooffnofocus />
+								<textureradiooffdisabled />
+								<visible>Control.IsVisible(1862)</visible>
+								<animation effect="fade" start="100" end="0" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1862)">Conditional</animation>
+								<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1862)]">Conditional</animation>
+								<animation effect="zoom" start="100" end="70" center="auto" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1862)">Conditional</animation>
+								<animation effect="zoom" start="70" end="100" center="auto" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1862)]">Conditional</animation>
+							</control>
+							<control type="radiobutton">
+								<include content="L_Tapped"><param name="id" value="1863" /></include>
+								<enable>false</enable>
+								<top>0</top>
+								<width>84</width>
+								<height>84</height>
+								<font />
+								<radioposx>1</radioposx>
+								<radioposy>1</radioposy>
+								<radiowidth>82</radiowidth>
+								<radioheight>82</radioheight>
+								<selected>Player.Paused | Player.Forwarding | Player.Rewinding</selected>
+								<label />
+								<textcolor>00FFFFFF</textcolor>
+								<focusedcolor>00FFFFFF</focusedcolor>
+								<disabledcolor>00FFFFFF</disabledcolor>
+								<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
+								<texturenofocus colordiffuse="lumen_focus">lumen/disc.png</texturenofocus>
+								<textureradioonfocus />
+								<textureradioonnofocus />
+								<textureradioondisabled />
+								<textureradioofffocus />
+								<textureradiooffnofocus />
+								<textureradiooffdisabled />
+								<visible>Control.IsVisible(1863)</visible>
+								<animation effect="fade" start="100" end="0" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1863)">Conditional</animation>
+								<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1863)]">Conditional</animation>
+								<animation effect="zoom" start="100" end="70" center="auto" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1863)">Conditional</animation>
+								<animation effect="zoom" start="70" end="100" center="auto" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1863)]">Conditional</animation>
+							</control>
+							<control type="radiobutton">
+								<include content="L_Tapped"><param name="id" value="1864" /></include>
+								<enable>false</enable>
+								<top>8</top>
+								<width>68</width>
+								<height>68</height>
+								<font />
+								<radioposx>1</radioposx>
+								<radioposy>1</radioposy>
+								<radiowidth>66</radiowidth>
+								<radioheight>66</radioheight>
+								<label />
+								<textcolor>00FFFFFF</textcolor>
+								<focusedcolor>00FFFFFF</focusedcolor>
+								<disabledcolor>00FFFFFF</disabledcolor>
+								<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
+								<texturenofocus colordiffuse="lumen_focus">lumen/disc.png</texturenofocus>
+								<textureradioonfocus />
+								<textureradioonnofocus />
+								<textureradioondisabled />
+								<textureradioofffocus />
+								<textureradiooffnofocus />
+								<textureradiooffdisabled />
+								<visible>Control.IsVisible(1864)</visible>
+								<animation effect="fade" start="100" end="0" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1864)">Conditional</animation>
+								<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1864)]">Conditional</animation>
+								<animation effect="zoom" start="100" end="70" center="auto" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1864)">Conditional</animation>
+								<animation effect="zoom" start="70" end="100" center="auto" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1864)]">Conditional</animation>
+							</control>
+							<control type="button">
+								<include content="L_Tapped"><param name="id" value="1865" /></include>
+								<enable>false</enable>
+								<top>8</top>
+								<width>68</width>
+								<height>68</height>
+								<font />
+								<label>$INFO[Control.GetLabel(1865)]</label>
+								<textcolor>00FFFFFF</textcolor>
+								<focusedcolor>00FFFFFF</focusedcolor>
+								<disabledcolor>00FFFFFF</disabledcolor>
+								<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
+								<texturenofocus colordiffuse="lumen_focus">lumen/disc.png</texturenofocus>
+								<visible>Control.IsVisible(1865)</visible>
+								<animation effect="fade" start="100" end="0" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1865)">Conditional</animation>
+								<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1865)]">Conditional</animation>
+								<animation effect="zoom" start="100" end="70" center="auto" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1865)">Conditional</animation>
+								<animation effect="zoom" start="70" end="100" center="auto" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1865)]">Conditional</animation>
+							</control>
+							<control type="radiobutton">
+								<include content="L_Tapped"><param name="id" value="1866" /></include>
+								<enable>false</enable>
+								<top>8</top>
+								<width>68</width>
+								<height>68</height>
+								<font />
+								<radioposx>1</radioposx>
+								<radioposy>1</radioposy>
+								<radiowidth>66</radiowidth>
+								<radioheight>66</radioheight>
+								<label />
+								<textcolor>00FFFFFF</textcolor>
+								<focusedcolor>00FFFFFF</focusedcolor>
+								<disabledcolor>00FFFFFF</disabledcolor>
+								<texturefocus colordiffuse="lumen_focus">lumen/disc.png</texturefocus>
+								<texturenofocus colordiffuse="lumen_focus">lumen/disc.png</texturenofocus>
+								<textureradioonfocus />
+								<textureradioonnofocus />
+								<textureradioondisabled />
+								<textureradioofffocus />
+								<textureradiooffnofocus />
+								<textureradiooffdisabled />
+								<visible>Control.IsVisible(1866)</visible>
+								<animation effect="fade" start="100" end="0" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1866)">Conditional</animation>
+								<animation effect="fade" start="0" end="100" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1866)]">Conditional</animation>
+								<animation effect="zoom" start="100" end="70" center="auto" time="80" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1866)">Conditional</animation>
+								<animation effect="zoom" start="70" end="100" center="auto" time="180" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1866)]">Conditional</animation>
+							</control>
+						</control>
+						<control type="grouplist">
+							<left>1274</left>
+							<top>214</top>
+							<width>464</width>
+							<height>84</height>
+							<orientation>horizontal</orientation>
+							<align>center</align>
+							<itemgap>8</itemgap>
+							<usecontrolcoords>true</usecontrolcoords>
+							<control type="radiobutton">
+								<include content="L_Tapped"><param name="id" value="1861" /></include>
+								<enable>false</enable>
+								<top>8</top>
+								<width>68</width>
+								<height>68</height>
+								<font />
+								<radioposx>1</radioposx>
+								<radioposy>1</radioposy>
+								<radiowidth>66</radiowidth>
+								<radioheight>66</radioheight>
+								<selected>Playlist.IsRandom</selected>
+								<label />
+								<textcolor>lumen_focus_text</textcolor>
+								<focusedcolor>lumen_focus_text</focusedcolor>
+								<disabledcolor>lumen_focus_text</disabledcolor>
+								<texturefocus />
+								<texturenofocus />
+								<textureradioonfocus colordiffuse="FF141418">lumen/osd_shuffle.png</textureradioonfocus>
+								<textureradioonnofocus colordiffuse="FF141418">lumen/osd_shuffle.png</textureradioonnofocus>
+								<textureradioondisabled colordiffuse="FF141418">lumen/osd_shuffle.png</textureradioondisabled>
+								<textureradioofffocus colordiffuse="80141418">lumen/osd_shuffle.png</textureradioofffocus>
+								<textureradiooffnofocus colordiffuse="80141418">lumen/osd_shuffle.png</textureradiooffnofocus>
+								<textureradiooffdisabled colordiffuse="80141418">lumen/osd_shuffle.png</textureradiooffdisabled>
+								<visible>Control.IsVisible(1861)</visible>
+								<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1861)">Conditional</animation>
+								<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1861)]">Conditional</animation>
+							</control>
+							<control type="radiobutton">
+								<include content="L_Tapped"><param name="id" value="1862" /></include>
+								<enable>false</enable>
+								<top>8</top>
+								<width>68</width>
+								<height>68</height>
+								<font />
+								<radioposx>1</radioposx>
+								<radioposy>1</radioposy>
+								<radiowidth>66</radiowidth>
+								<radioheight>66</radioheight>
+								<label />
+								<textcolor>lumen_focus_text</textcolor>
+								<focusedcolor>lumen_focus_text</focusedcolor>
+								<disabledcolor>lumen_focus_text</disabledcolor>
+								<texturefocus />
+								<texturenofocus />
+								<textureradioonfocus colordiffuse="FF141418">lumen/osd_prev.png</textureradioonfocus>
+								<textureradioonnofocus colordiffuse="FF141418">lumen/osd_prev.png</textureradioonnofocus>
+								<textureradioondisabled colordiffuse="FF141418">lumen/osd_prev.png</textureradioondisabled>
+								<textureradioofffocus colordiffuse="FF141418">lumen/osd_prev.png</textureradioofffocus>
+								<textureradiooffnofocus colordiffuse="FF141418">lumen/osd_prev.png</textureradiooffnofocus>
+								<textureradiooffdisabled colordiffuse="FF141418">lumen/osd_prev.png</textureradiooffdisabled>
+								<visible>Control.IsVisible(1862)</visible>
+								<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1862)">Conditional</animation>
+								<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1862)]">Conditional</animation>
+							</control>
+							<control type="radiobutton">
+								<include content="L_Tapped"><param name="id" value="1863" /></include>
+								<enable>false</enable>
+								<top>0</top>
+								<width>84</width>
+								<height>84</height>
+								<font />
+								<radioposx>1</radioposx>
+								<radioposy>1</radioposy>
+								<radiowidth>82</radiowidth>
+								<radioheight>82</radioheight>
+								<selected>Player.Paused | Player.Forwarding | Player.Rewinding</selected>
+								<label />
+								<textcolor>lumen_focus_text</textcolor>
+								<focusedcolor>lumen_focus_text</focusedcolor>
+								<disabledcolor>lumen_focus_text</disabledcolor>
+								<texturefocus />
+								<texturenofocus />
+								<textureradioonfocus colordiffuse="FF141418">lumen/osd_play.png</textureradioonfocus>
+								<textureradioonnofocus colordiffuse="FF141418">lumen/osd_play.png</textureradioonnofocus>
+								<textureradioondisabled colordiffuse="FF141418">lumen/osd_play.png</textureradioondisabled>
+								<textureradioofffocus colordiffuse="FF141418">lumen/osd_pause.png</textureradioofffocus>
+								<textureradiooffnofocus colordiffuse="FF141418">lumen/osd_pause.png</textureradiooffnofocus>
+								<textureradiooffdisabled colordiffuse="FF141418">lumen/osd_pause.png</textureradiooffdisabled>
+								<visible>Control.IsVisible(1863)</visible>
+								<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1863)">Conditional</animation>
+								<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1863)]">Conditional</animation>
+							</control>
+							<control type="radiobutton">
+								<include content="L_Tapped"><param name="id" value="1864" /></include>
+								<enable>false</enable>
+								<top>8</top>
+								<width>68</width>
+								<height>68</height>
+								<font />
+								<radioposx>1</radioposx>
+								<radioposy>1</radioposy>
+								<radiowidth>66</radiowidth>
+								<radioheight>66</radioheight>
+								<label />
+								<textcolor>lumen_focus_text</textcolor>
+								<focusedcolor>lumen_focus_text</focusedcolor>
+								<disabledcolor>lumen_focus_text</disabledcolor>
+								<texturefocus />
+								<texturenofocus />
+								<textureradioonfocus colordiffuse="FF141418">lumen/osd_next.png</textureradioonfocus>
+								<textureradioonnofocus colordiffuse="FF141418">lumen/osd_next.png</textureradioonnofocus>
+								<textureradioondisabled colordiffuse="FF141418">lumen/osd_next.png</textureradioondisabled>
+								<textureradioofffocus colordiffuse="FF141418">lumen/osd_next.png</textureradioofffocus>
+								<textureradiooffnofocus colordiffuse="FF141418">lumen/osd_next.png</textureradiooffnofocus>
+								<textureradiooffdisabled colordiffuse="FF141418">lumen/osd_next.png</textureradiooffdisabled>
+								<visible>Control.IsVisible(1864)</visible>
+								<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1864)">Conditional</animation>
+								<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1864)]">Conditional</animation>
+							</control>
+							<control type="button">
+								<include content="L_Tapped"><param name="id" value="1865" /></include>
+								<enable>false</enable>
+								<top>8</top>
+								<width>68</width>
+								<height>68</height>
+								<font />
+								<label>$INFO[Control.GetLabel(1865)]</label>
+								<textcolor>lumen_focus_text</textcolor>
+								<focusedcolor>lumen_focus_text</focusedcolor>
+								<disabledcolor>lumen_focus_text</disabledcolor>
+								<texturefocus />
+								<texturenofocus />
+								<visible>Control.IsVisible(1865)</visible>
+								<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1865)">Conditional</animation>
+								<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1865)]">Conditional</animation>
+							</control>
+							<control type="radiobutton">
+								<include content="L_Tapped"><param name="id" value="1866" /></include>
+								<enable>false</enable>
+								<top>8</top>
+								<width>68</width>
+								<height>68</height>
+								<font />
+								<radioposx>1</radioposx>
+								<radioposy>1</radioposy>
+								<radiowidth>66</radiowidth>
+								<radioheight>66</radioheight>
+								<label />
+								<textcolor>lumen_focus_text</textcolor>
+								<focusedcolor>lumen_focus_text</focusedcolor>
+								<disabledcolor>lumen_focus_text</disabledcolor>
+								<texturefocus />
+								<texturenofocus />
+								<textureradioonfocus colordiffuse="FF141418">lumen/osd_stop.png</textureradioonfocus>
+								<textureradioonnofocus colordiffuse="FF141418">lumen/osd_stop.png</textureradioonnofocus>
+								<textureradioondisabled colordiffuse="FF141418">lumen/osd_stop.png</textureradioondisabled>
+								<textureradioofffocus colordiffuse="FF141418">lumen/osd_stop.png</textureradioofffocus>
+								<textureradiooffnofocus colordiffuse="FF141418">lumen/osd_stop.png</textureradiooffnofocus>
+								<textureradiooffdisabled colordiffuse="FF141418">lumen/osd_stop.png</textureradiooffdisabled>
+								<visible>Control.IsVisible(1866)</visible>
+								<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(1866)">Conditional</animation>
+								<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(1866)]">Conditional</animation>
+							</control>
+						</control>
+					</include>
+					<!-- /light -->
+					<control type="button" id="1868">
+						<left>0</left>
+						<top>0</top>
+						<width>1</width>
+						<height>1</height>
+						<visible>!$EXP[L_NpRadio]</visible>
+						<label/>
+						<texturefocus/>
+						<texturenofocus/>
+						<onleft>Seek(-10)</onleft>
+						<onright>Seek(10)</onright>
+						<onclick>PlayerControl(Play)</onclick>
+						<ondown>1860</ondown>
+						<onup>Dialog.Close(1186)</onup>
+					</control>
+					<control type="group">
+						<visible>!$EXP[L_NpRadio]</visible>
+						<control type="image">
+							<left>1595</left>
+							<top>223</top>
+							<width>66</width>
+							<height>66</height>
+							<texture colordiffuse="FF141418">lumen/osd_repeat1.png</texture>
+							<visible>Control.HasFocus(1865) + Playlist.IsRepeatOne</visible>
+						</control>
+						<control type="image">
+							<left>1595</left>
+							<top>223</top>
+							<width>66</width>
+							<height>66</height>
+							<texture colordiffuse="FFFFFFFF">lumen/osd_repeat1.png</texture>
+							<visible>!Control.HasFocus(1865) + Playlist.IsRepeatOne</visible>
+						</control>
+						<control type="image">
+							<left>1595</left>
+							<top>223</top>
+							<width>66</width>
+							<height>66</height>
+							<texture colordiffuse="FF141418">lumen/osd_repeat.png</texture>
+							<visible>Control.HasFocus(1865) + Playlist.IsRepeat</visible>
+						</control>
+						<control type="image">
+							<left>1595</left>
+							<top>223</top>
+							<width>66</width>
+							<height>66</height>
+							<texture colordiffuse="FFFFFFFF">lumen/osd_repeat.png</texture>
+							<visible>!Control.HasFocus(1865) + Playlist.IsRepeat</visible>
+						</control>
+						<control type="image">
+							<left>1595</left>
+							<top>223</top>
+							<width>66</width>
+							<height>66</height>
+							<texture colordiffuse="80141418">lumen/osd_repeat.png</texture>
+							<visible>Control.HasFocus(1865) + !Playlist.IsRepeat + !Playlist.IsRepeatOne</visible>
+						</control>
+						<control type="image">
+							<left>1595</left>
+							<top>223</top>
+							<width>66</width>
+							<height>66</height>
+							<texture colordiffuse="80FFFFFF">lumen/osd_repeat.png</texture>
+							<visible>!Control.HasFocus(1865) + !Playlist.IsRepeat + !Playlist.IsRepeatOne</visible>
+						</control>
+					</control>
+				</control>
+			</control>
+		</include>
 		<control type="button" id="1869">
 			<left>0</left>
 			<top>0</top>

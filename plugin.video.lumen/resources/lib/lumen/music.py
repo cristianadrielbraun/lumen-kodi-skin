@@ -385,7 +385,10 @@ def fetch(row, old):
 		return [_genre(it) for it in got if it.get('label')]
 	if kind == 'playlists':
 		from lumen import playlists
-		return [it for it in (playlist(path, name) for name, path in playlists.every()[:MOST]) if it]
+		from lumen import liked
+		some, first = playlists.every(), liked.path()
+		some.sort(key=lambda one: one[1] != first)  # that one first, the others as they are
+		return [it for it in (playlist(path, name) for name, path in some[:MOST]) if it]
 	raise ValueError('unknown row %s' % kind)
 
 
@@ -446,8 +449,10 @@ def playlist(path, name):
 		return None
 	if not got['items']:
 		return None
+	from lumen import liked
 	count, length = list_facts(got)
-	return {'what': 'playlist', 'title': name, 'sub': count, 'facts': _dots(t('Smart playlist') if got['smart'] else t('Playlist'), count, length), 'path': path, **_first(got['items'])}
+	own = {'title': t(liked.NAMES[0]) if name in liked.NAMES else name, 'cover': liked.COVER, 'wide': '', 'four': []} if liked.is_it(path) else {}
+	return {'what': 'playlist', 'title': name, 'sub': count, 'facts': _dots(t('Smart playlist') if got['smart'] else t('Playlist'), count, length), 'path': path, **_first(got['items']), **own}
 
 
 # --- pictures ---------------------------------------------------------------------------------------------------------
@@ -632,7 +637,8 @@ class Artwork:
 
 	def _make(self, url, key, name):
 		os.makedirs(self.folder, exist_ok=True)
-		data = _bytes(url)
+		from lumen import liked
+		data = _bytes(liked.GROUND if url == liked.COVER else url)
 		if not data:
 			raise ValueError('empty')
 		return self._from(_shrunk(data, SMALL if name == 'cover' else 80), key, name)
@@ -669,7 +675,7 @@ def sweep():
 			os.remove(f.path)
 	if index:
 		save(os.path.join(folder, 'index.json'), index)
-	keep = {row['key'] + '.json' for row in rows()} | {'played.json', 'known.json', 'every.json'}
+	keep = {row['key'] + '.json' for row in rows()} | {'played.json', 'known.json', 'every.json', 'liked.json'}
 	for f in os.scandir(base('music')) if os.path.isdir(base('music')) else ():
 		if f.is_file() and f.name not in keep:
 			os.remove(f.path)
@@ -699,6 +705,9 @@ def card(it, n, row, style, art):
 		props['songs'] = '[CR]'.join('%d   %s' % (k + 1, wrap.lines(title, 270, 'L_Small', 1)) for k, (title, _) in enumerate(songs[:room])) + (
 			'[CR]' + t('+ %d more') % (it['count'] - room) if it.get('count', 0) > room else '')
 		props['times'] = '[CR]'.join(clock(s) for _, s in songs[:room])
+	if it['what'] == 'song':
+		from lumen import liked
+		props['liked'] = '1' if liked.has(it.get('path')) else ''
 	return {k: str(v) for k, v in props.items() if v not in (None, '')}
 
 
@@ -724,14 +733,14 @@ def publish():
 
 
 def _publish():
-	from lumen import allmusic
+	from lumen import allmusic, liked
 	folder = base('rows_music')
 	os.makedirs(os.path.join(folder, rowfiles.NONE), exist_ok=True)
 	state, made, art = _read(os.path.join(folder, 'state.json'), {}), {}, Artwork()
 	before, some, limit = state.get('rows') or {}, rows(), min(config.row_limit() or MOST, MOST)
 	home = xbmcgui.Window(10000)
 	from lumen import lang
-	basis = [VERSION, allmusic.on(), limit, lang.signature(), list(config.gui_font()), _stamp(os.path.join(art.folder, 'index.json'))]
+	basis = [VERSION, allmusic.on(), limit, lang.signature(), list(config.gui_font()), _stamp(os.path.join(art.folder, 'index.json')), liked.mark()]
 	for row in some:
 		style, old = style_of(row), before.get(row['key'])
 		sign = json.dumps(basis + [style, _stamp(_file(row['key']))])
@@ -1156,6 +1165,8 @@ def songs_of(it):
 	"""The songs of a card that Lumen puts in the queue, or in a playlist, itself."""
 	if it['what'] == 'song':
 		return [it]
+	if it['what'] == 'queue':  # nowplaying.py
+		return it['songs']()
 	if it['what'] == 'album':
 		got = rpc('AudioLibrary.GetSongs', filter={'albumid': it['id']}, properties=SONG + ['track', 'disc']).get('songs') or []
 		return [song(s) for s in sorted(got, key=lambda s: (s.get('disc') or 0, s.get('track') or 0))]
@@ -1190,16 +1201,22 @@ def enqueue(it):
 
 
 def add_to(it):
-	"""For its menu: the playlists it can be put in, at their end, a new one first. (title, rows), as musicmenu.py has them."""
-	from lumen import playlists
-	return t('Add to a playlist'), [(t('New playlist'), 'list_add', 0, lambda: _add(it, None, None))] + [
-		(name, 'playlist', 1, lambda name=name, path=path: _add(it, name, path)) for name, path in playlists.every(change=True)]
+	"""For its menu: the playlists it can be put in, at their end, a new one first. (title, rows), as musicmenu.py has them. Not the liked songs: that is what the heart is for."""
+	from lumen import liked, playlists
+	return t('Save the queue') if it['what'] == 'queue' else t('Add to a playlist'), [(t('New playlist'), 'list_add', 0, lambda: _add(it, None, None))] + [
+		(name, 'playlist', 1, lambda name=name, path=path: _add(it, name, path)) for name, path in playlists.every(change=True) if not liked.is_it(path)]
+
+
+def like_row(it, group=1):
+	"""For the menu of a song."""
+	from lumen import liked
+	return (t('Take out of Liked songs'), 'unlike', group, lambda: liked.toggle(it)) if liked.has(it['path']) else (t('Like'), 'like', group, lambda: liked.toggle(it))
 
 
 def _add(it, name, path):
 	from lumen import playlists, records
 	dialog = xbmcgui.Dialog()
-	name = name or dialog.input(t('New playlist'), defaultt=it['title'] if it['what'] == 'album' else '').strip()
+	name = name or dialog.input(t('New playlist'), defaultt=it['title'] if it['what'] in ('album', 'queue') else '').strip()
 	if not name:
 		return
 	some = songs_of(it)
@@ -1225,7 +1242,7 @@ def lists_changed():
 
 def menu(items, n, spot='', of='', where=None):
 	"""A long press on a card or a song. where: it is on the screen (musicmenu.place())."""
-	from lumen import musicmenu, records
+	from lumen import liked, musicmenu, records
 	it, what = items[n], items[n]['what']
 	if what == 'all':
 		return page(it)
@@ -1240,6 +1257,8 @@ def menu(items, n, spot='', of='', where=None):
 		some.append((t('Play next'), 'next', 1, lambda: play_next(it)))
 	if what != 'radio':
 		some.append((t('Add to the queue'), 'list_add', 1, lambda: enqueue(it)))
+	if what == 'song' and it.get('path') and liked.on():
+		some.append(like_row(it))
 	if what == 'song' and it.get('path') or what == 'album' and it.get('id'):
 		some.append((t('Add to a playlist'), 'playlist', 1, musicmenu.More(lambda: add_to(it))))
 	here = records.seen()  # the page that is there: it isn't offered

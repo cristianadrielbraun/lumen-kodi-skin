@@ -11,10 +11,11 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-LIST, SUB, DARKS, HOLES, PANELS = 9000, 9001, 9101, {'cover': 9111, 'face': 9112, 'sleeve': 9113, 'tracks': 9114, 'small': 9115, 'bill': 9116, 'song': 9117}, (9200, 9300)  # keep in sync with lumen/musicmenu.py
+LIST, SUB, DARKS, HOLES, PANELS = 9000, 9001, 9101, {'cover': 9111, 'face': 9112, 'sleeve': 9113, 'tracks': 9114, 'small': 9115, 'bill': 9116, 'song': 9117, 'pill': 9118}, (9200, 9300)  # keep in sync with lumen/musicmenu.py
 WIDE, ROW, PAD, HEAD, MOST = 500, 72, 14, 52, 10
-BORDERS = {'bill': 40, 'song': 14}
+BORDERS = {'bill': 40, 'song': 14, 'pill': 32}
 DARK = 'A6000000'
+WAYS = ('left', '-26,0'), ('right', '26,0'), ('up', '0,-20'), ('down', '0,20')
 
 
 def window():
@@ -31,7 +32,11 @@ def window():
 		*[numbered(id, image(0, 0, 10, 10, 'lumen/over_hole_%s.png' % name, DARK, BORDERS.get(name), 'String.IsEqual(%s,%s)' % (prop('hole'), name))) for name, id in HOLES.items()])
 	# out of the card's side
 	from_there = [anim('Visible', effect('slide', by, '0,0', '220', tween='cubic', easing='out'), condition='!%s + String.IsEqual(%s,%s)' % (LITE, prop('from'), way), reversible='false')
-		for way, by in (('left', '-26,0'), ('right', '26,0'), ('up', '0,-20'), ('down', '0,20'))]
+		for way, by in WAYS]
+
+	# the second panel has no way of its own, but where it is the only one
+	from_there_alone = [anim('Visible', effect('slide', by, '0,0', '220', tween='cubic', easing='out'), condition='!%s + %s + String.IsEqual(%s,%s)' % (LITE, some('alone'), prop('from'), way), reversible='false')
+		for way, by in WAYS]
 
 	def with_marks(menu):
 		"""A line above the first row of a group, and an arrow where there is more behind a row."""
@@ -48,7 +53,7 @@ def window():
 			numbered(id + 1, image(-40, -36, w + 80, 100, 'lumen/shadow_landscape.png', 'CCFFFFFF', '56')), numbered(id + 2, image(0, 0, w, 100, 'lumen/panel.png', 'lumen_panel', '32')),
 			label(PAD + 20, PAD, WIDE - 40, HEAD, 'L_Meta', 'lumen_text_dim', '$INFO[%s]' % prop('title')) if top else None,
 			with_marks(row_list(lst, PAD, PAD + top, WIDE, ROW, MOST, 'menu', *ways, soft=False))), id=id)
-	return E('window', E('defaultcontrol', LIST, always='true'), E('controls', dark, panel(PANELS[0], LIST, 0, '%s + !%s' % (some('on'), some('sub')), *from_there), panel(PANELS[1], SUB, HEAD, '%s + %s' % (some('on'), some('sub')))), type='dialog')
+	return E('window', E('defaultcontrol', LIST, always='true'), E('controls', dark, panel(PANELS[0], LIST, 0, '%s + !%s' % (some('on'), some('sub')), *from_there), panel(PANELS[1], SUB, HEAD, '%s + %s' % (some('on'), some('sub')), *from_there_alone)), type='dialog')
 
 
 if __name__ == '__main__':

@@ -126,6 +126,15 @@ def show(query, page):
 	threading.Thread(target=_pictures, args=(found, paths), name='lumen-find', daemon=True).start()
 
 
+def again():
+	"""The same results: what is said of a song in them changed."""
+	if not any(_home().getProperty('lumen.find.' + name) for name in ROWS):
+		return
+	found = music._read(music.base('find_music', 'found.json'), None)
+	if found and found.get('songs'):
+		_tell(_write(found, music.Artwork()))
+
+
 def _pictures(found, paths):
 	"""What is behind the page is made of the covers: of those that were never on a page of music, once the rows are there. First what is seen first."""
 	art, there = music.Artwork(), lambda: any(paths.values()) and all(_home().getProperty('lumen.find.' + name) == path for name, path in paths.items())

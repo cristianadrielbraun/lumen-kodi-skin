@@ -96,6 +96,14 @@
 				<texture border="14" colordiffuse="A6000000">lumen/over_hole_song.png</texture>
 				<visible>String.IsEqual(Window(Home).Property(lumen.menu.hole),song)</visible>
 			</control>
+			<control type="image" id="9118">
+				<left>0</left>
+				<top>0</top>
+				<width>10</width>
+				<height>10</height>
+				<texture border="32" colordiffuse="A6000000">lumen/over_hole_pill.png</texture>
+				<visible>String.IsEqual(Window(Home).Property(lumen.menu.hole),pill)</visible>
+			</control>
 		</control>
 		<control type="group" id="9200">
 			<left>0</left>
@@ -458,6 +466,18 @@
 				</animation>
 				<animation type="Hidden" condition="!Skin.HasSetting(lumen_lite)">
 					<effect type="fade" start="100" end="0" time="120" />
+				</animation>
+				<animation type="Visible" condition="!Skin.HasSetting(lumen_lite) + !String.IsEmpty(Window(Home).Property(lumen.menu.alone)) + String.IsEqual(Window(Home).Property(lumen.menu.from),left)" reversible="false">
+					<effect type="slide" start="-26,0" end="0,0" time="220" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Visible" condition="!Skin.HasSetting(lumen_lite) + !String.IsEmpty(Window(Home).Property(lumen.menu.alone)) + String.IsEqual(Window(Home).Property(lumen.menu.from),right)" reversible="false">
+					<effect type="slide" start="26,0" end="0,0" time="220" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Visible" condition="!Skin.HasSetting(lumen_lite) + !String.IsEmpty(Window(Home).Property(lumen.menu.alone)) + String.IsEqual(Window(Home).Property(lumen.menu.from),up)" reversible="false">
+					<effect type="slide" start="0,-20" end="0,0" time="220" tween="cubic" easing="out" />
+				</animation>
+				<animation type="Visible" condition="!Skin.HasSetting(lumen_lite) + !String.IsEmpty(Window(Home).Property(lumen.menu.alone)) + String.IsEqual(Window(Home).Property(lumen.menu.from),down)" reversible="false">
+					<effect type="slide" start="0,20" end="0,0" time="220" tween="cubic" easing="out" />
 				</animation>
 				<control type="image" id="9301">
 					<left>-40</left>

@@ -69,7 +69,7 @@ def _made(mark, pause=None):
 		artists.append({'what': 'artist', 'id': it['artistid'], 'title': it.get('label') or it.get('artist'), 'sub': count, 'facts': music._dots(music._said(genres), count),
 			'cover': cover or next((one['cover'] for one in own if one['cover']), ''), 'wide': wide, 'added': it.get('dateadded') or ''})
 	new = {'mark': mark, 'albums': albums, 'artists': artists}
-	if not (pause and pause(0)):
+	if not (pause and pause(.01)):  # not 0: Kodi waits for ever then
 		os.makedirs(music.base('music'), exist_ok=True)
 		save(_path(), json.dumps(new, ensure_ascii=False))
 		music.log('everything: %d albums, %d artists in %.1f s' % (len(albums), len(artists), time.time() - began))

@@ -1283,6 +1283,13 @@
 					<onclick>Skin.ToggleSetting(lumen_lyrics_net)</onclick>
 					<visible>Skin.HasSetting(lumen_music)</visible>
 				</control>
+				<control type="radiobutton" id="903">
+					<label>$LOCALIZE[31385]</label>
+					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /><param name="switch" value="$VAR[L_SwitchFar]" /></include>
+					<selected>!Skin.HasSetting(lumen_no_mini_heart)</selected>
+					<onclick>Skin.ToggleSetting(lumen_no_mini_heart)</onclick>
+					<visible>Skin.HasSetting(lumen_music)</visible>
+				</control>
 				<control type="button" id="815">
 					<label>$LOCALIZE[31932]</label>
 					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
@@ -2695,6 +2702,7 @@
 		<value condition="Control.HasFocus(901)">$LOCALIZE[31376]</value>
 		<value condition="Control.HasFocus(896)">$LOCALIZE[31344]</value>
 		<value condition="Control.HasFocus(897)">$LOCALIZE[31343]</value>
+		<value condition="Control.HasFocus(903)">$LOCALIZE[31386]</value>
 		<value condition="Control.HasFocus(815)">$LOCALIZE[31933]</value>
 		<value condition="Control.HasFocus(813)">$LOCALIZE[31936]</value>
 		<value condition="Control.HasFocus(812)">$LOCALIZE[31931]</value>

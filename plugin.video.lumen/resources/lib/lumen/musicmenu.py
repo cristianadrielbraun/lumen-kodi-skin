@@ -5,6 +5,7 @@ A row of the menu is (its name, its picture, which group it is in, what it does)
 once it is chosen. With an older skin it is Kodi's menu."""
 import json
 import os
+import threading
 
 import xbmc
 import xbmcgui
@@ -15,12 +16,13 @@ from lumen.lang import t
 
 XML = 'script-lumen-cardmenu.xml'
 SINCE = 0, 88
-LIST, SUB, DARKS, HOLES, PANELS = 9000, 9001, 9101, {'cover': 9111, 'face': 9112, 'sleeve': 9113, 'tracks': 9114, 'small': 9115, 'bill': 9116, 'song': 9117}, (9200, 9300)  # keep in sync with tools/build_card_menu.py
+LIST, SUB, DARKS, HOLES, PANELS = 9000, 9001, 9101, {'cover': 9111, 'face': 9112, 'sleeve': 9113, 'tracks': 9114, 'small': 9115, 'bill': 9116, 'song': 9117, 'pill': 9118}, (9200, 9300)  # keep in sync with tools/build_card_menu.py
 WIDE, ROW, PAD, HEAD, MOST = 528, 72, 14, 52, 10  # the panel, with what is around its rows
 GAP, EDGE = 26, 24  # to the card, to the screen's edge
 FAR = 1200  # beyond the page, on a screen that is wider or taller
 BACK = xbmcgui.ACTION_NAV_BACK, xbmcgui.ACTION_PREVIOUS_MENU, xbmcgui.ACTION_CONTEXT_MENU
 ADDON = xbmcvfs.translatePath('special://home/addons/plugin.video.lumen')
+ONE = threading.Lock()  # a second OK, before the menu is there, would open one more behind it
 
 
 def _get(name):
@@ -73,7 +75,7 @@ def _beside(card, high):
 	if not card:
 		return (1920 - WIDE) // 2, (1080 - high) // 2, 'down'
 	x, y, w, h, hole = card
-	if hole == 'song' or w > 1000:  # a line: under it, at its right end, or over it; to its left where neither has room
+	if hole in ('song', 'pill') or w > 1000:  # a line: under it, at its right end, or over it; to its left where neither has room
 		right = round(min(x + w - WIDE, most_x))
 		if y + h + 12 <= most_y:
 			return right, round(y + h + 12), 'up'
@@ -92,15 +94,23 @@ def _beside(card, high):
 
 class Menu(xbmcgui.WindowXMLDialog):
 	card, rows, more, chosen, started, focused = None, (), None, None, False, 0
+	title, first = '', 0  # with a title it is only the second panel, as it opens behind a row
 
 	def onInit(self):
 		if self.started:
 			return
 		self.started = True
 		self._darken()
-		self._put(0, LIST, self.rows)
+		if self.title:
+			self.more = self.rows
+			_set('title', self.title)
+			_set('alone', '1')
+			self._put(1, SUB, self.rows)
+			_set('sub', '1')
+		else:
+			self._put(0, LIST, self.rows)
 		_set('on', '1')
-		self._focus(LIST, 0)
+		self._focus(SUB if self.title else LIST, min(self.first, len(self.rows) - 1))
 
 	def _focus(self, id, at):
 		"""What was hidden until now can have the focus with the next picture."""
@@ -128,7 +138,7 @@ class Menu(xbmcgui.WindowXMLDialog):
 		"""A panel, as high as its rows."""
 		high = min(len(rows), MOST) * ROW + 2 * PAD + (HEAD if n else 0)
 		x, y, way = _beside(self.card, high)
-		if not n:
+		if not n or self.title:
 			_set('from', way)
 		group = PANELS[n]
 		self.getControl(group).setPosition(x, y)
@@ -164,8 +174,8 @@ class Menu(xbmcgui.WindowXMLDialog):
 
 	def onAction(self, action):
 		what, sub = action.getId(), bool(_get('lumen.menu.sub'))
-		if what in BACK or what == xbmcgui.ACTION_MOVE_LEFT and sub:
-			if not sub:
+		if what in BACK or what == xbmcgui.ACTION_MOVE_LEFT and sub and not self.title:
+			if not sub or self.title:
 				return self._leave()
 			_set('sub')
 			self._focus(LIST, self.getControl(LIST).getSelectedPosition())
@@ -189,14 +199,24 @@ class More:
 
 
 def _clear():
-	for name in ('on', 'sub', 'title', 'hole', 'from'):
+	for name in ('on', 'sub', 'title', 'hole', 'from', 'alone'):
 		_set(name)
 
 
-def show(rows, card):
-	"""Open it, and do what is chosen once it is gone."""
-	if not rows:
+def show(rows, card, title='', first=1):
+	"""Open it, and do what is chosen once it is gone. title: only a panel with that over its rows, on row first."""
+	if not rows or not ONE.acquire(blocking=False):
 		return
+	try:
+		does = _ask(rows, card, title, first)
+	finally:
+		ONE.release()
+	if does:
+		does()
+
+
+def _ask(rows, card, title, first):
+	"""What was chosen."""
 	window = None
 	if not config.skin_before(*SINCE):
 		try:
@@ -207,15 +227,12 @@ def show(rows, card):
 		return _plain(rows)
 	_clear()
 	_set('hole', card[4] if card else '')
-	window.card, window.rows = card, rows
+	window.card, window.rows, window.title, window.first = card, rows, title, first if title else 0
 	try:
 		window.doModal()
 	finally:
 		_clear()
-	does = window.chosen
-	del window
-	if does:
-		does()
+	return window.chosen
 
 
 def _plain(rows):
@@ -225,5 +242,5 @@ def _plain(rows):
 			return None
 		does = rows[n][3]
 		if not isinstance(does, More):
-			return does()
+			return does
 		rows = does.asked()[1]
