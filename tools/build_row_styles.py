@@ -23,6 +23,7 @@ from xml.sax.saxutils import escape, quoteattr
 import fit_screens
 
 fit_screens.plain_pages()  # they are read, or written, with the plain numbers of 1920x1080
+from build_dialogs import had_focus  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 OUT = os.path.join(ROOT, 'skin.lumen', 'xml', 'Includes_LumenRowStyles.xml')
@@ -340,6 +341,15 @@ CARDS = {'unfold': unfold, 'spine': spine, 'bill': bill, 'logo': logos, 'facts':
 
 
 TAKEN = 'id', 'path', 'up', 'down', 'back', 'far', 'cards', 'autoscroll'
+STAYS_LIT = 'facts', 'num'  # what is lit in the card with the focus stays so under a dialog. What else asks for the focus only loads pictures (nearby())
+
+
+def remembers(key, *layouts):
+	"""(the layouts, what their list needs for it): they still know that the list has the focus with a dialog over it, a menu or the one that holds a click
+	(build_dialogs.py had_focus())."""
+	key += ID
+	told = [text.replace(ON, had_focus(ID, key)) for text in layouts]
+	return told, '' if told == list(layouts) else ''.join(anim(kind, 'fade', 100, 100, 0, None) for kind in ('Focus', 'Unfocus')) + '<onfocus>SetProperty(%s,1,home)</onfocus><onunfocus>ClearProperty(%s,home)</onunfocus>' % (key, key)
 
 
 def cards_of(style):
@@ -347,11 +357,12 @@ def cards_of(style):
 	one, selected, pitch, wide = CARDS[style]()
 	if 'L_CardGlide' not in selected:  # it doesn't grow, but dips as the others do
 		selected = group(use('L_CardPressed', '!' + LITE, mid=MIDDLE[style], id=ID), selected)
+	(one, selected), keeps = remembers('lumen.on.row.', one, selected) if style in STAYS_LIT else ((one, selected), '')
 	height = STYLES[style][1]
 	each = 226 if style == 'double' else height
 	return ('<include name="L_Cards_%s"><definition>%s<control type="%s" id="%s">%s' % (style, use('L_ReadAgain', id=ID), 'panel' if style == 'double' else 'list', ID, use('L_StyledBack', '!' + LITE, id=ID)) +
 		'<visible allowhiddenfocus="$PARAM[cards]">![$PARAM[far]] + $PARAM[cards]</visible>' + box(20, 40, 1900, height) + '<orientation>horizontal</orientation>' +
-		use('L_CurtainOff', to=ID) + '<onback condition="!$EXP[L_CurtainHolds]">$PARAM[back]</onback><onup>$PARAM[up]</onup><ondown>$PARAM[down]</ondown>' +
+		keeps + use('L_CurtainOff', to=ID) + '<onback condition="!$EXP[L_CurtainHolds]">$PARAM[back]</onback><onup>$PARAM[up]</onup><ondown>$PARAM[down]</ondown>' +
 		use('L_RowClick', id=ID, **({'place': 'Column'} if style == 'double' else {})) + use('L_Scroll', time=300) + '<autoscroll time="7000">$PARAM[autoscroll]</autoscroll>' +
 		'<preloaditems>%d</preloaditems>' % (1 if style == 'bill' else 2) +
 		'<itemlayout width="%d" height="%d">%s</itemlayout><focusedlayout width="%d" height="%d">%s</focusedlayout>' % (pitch, each, one, wide, each, selected) +

@@ -678,8 +678,7 @@ def other_sinks():
 	below = home.ROWS_TOP + home.ROW_HEIGHT
 	picture = lambda texture, colour=None, **more: control('image', *box(20, 20, *WIDE.picture), E('aspectratio', 'scale', scalediffuse='false') if more else None, E('texture', texture, diffuse='lumen/' + WIDE.mask, colordiffuse=colour, **more))
 	return [include('L_WideSinks', control('group', vis('String.IsEqual(%s,%s)' % (kept('nis'), WIDE_BELOW)),
-			*[control('group', vis('!String.IsEmpty(%s)' % kept('n%d' % c)), *box(20 + WIDE.pitch * c, below + 40), picture('lumen/white.png', '1FFFFFFF'), picture('$INFO[%s]' % kept('n%d' % c), background='true'),
-				control('group', vis('!String.IsEqual(%s,%d)' % (kept('nat'), c)), picture('lumen/white.png', '47000000'))) for c in range(WIDE.places)]),
+			*[control('group', vis('!String.IsEmpty(%s)' % kept('n%d' % c)), *box(20 + WIDE.pitch * c, below + 40), picture('lumen/white.png', '1FFFFFFF'), picture('$INFO[%s]' % kept('n%d' % c), background='true')) for c in range(WIDE.places)]),
 			*[control('group', vis('String.IsEqual(%s,%s)' % (kept('nis'), style)), *[control('group', vis('!String.IsEmpty(%s)' % kept('n%d' % c)), *box(20 + pitch * c, below + 40), *found_card(c, *place)) for c in range(POSTERS.places) if c < len(MUSIC_NAMES) or style != 'songs'])
 			  for style, (pitch, *place) in MUSIC_BELOW.items()])]
 
@@ -702,7 +701,7 @@ OUT_OF = {look: 'L_CardOut_' + look.name for look in LOOKS}
 
 def home_left():
 	"""L_HomeLeft: over the info page, what was on Home or in the list, on its way out."""
-	peek = include('L_CardBelow', poster(20, 20, 220, 330, '$INFO[%s]' % kept('$PARAM[of]' + NTH)), masked(POSTERS, 'lumen/white.png', '47000000', '!String.IsEqual(%s,%s)' % (kept('$PARAM[of]at'), NTH)), params={'c': '0', 'of': 'n'})
+	peek = include('L_CardBelow', poster(20, 20, 220, 330, '$INFO[%s]' % kept('$PARAM[of]' + NTH)), params={'c': '0', 'of': 'n'})
 	return [peek, *parts('L_PartOut', OPENED, at, flies=GOES_TO_EP), *flying(), *[card(OUT_OF[look], look, from_kept(look.name[0]), at(NTH), True, 'kept') for look in LOOKS],
 	        include('L_HomeTops', tops('$PARAM[where]'), params={'where': 'false'}), include('L_HomeSinks', sinking('$PARAM[where]'), params={'where': 'false', 'by': '0,-%d' % UP}), *other_sinks(), *bars(),
 	        include('L_HomeLeft', standing(OPENED, GOING, standing(OPENED, GONE, control('group', vis('!' + stage(WALLED)), use('L_HomeTops', where=FROM_HOME))), use('L_HomeSinks', where=FROM_HOME),
@@ -1024,8 +1023,9 @@ def show_left():
 	pill = include('L_TripSeasonPill', look('$INFO[%s]' % told('label', False), 'lumen/pill.png', '32', '$VAR[L_TripSeason%s]' % NTH, '%s + !%s' % (told('label', True), told('complete', True))),
 		look('$INFO[%s][COLOR 00FFFFFF]__[/COLOR]' % told('label', False), '$VAR[L_TripSeasonCheck%s]' % NTH, '32,0,64,0', None, '%s + %s' % (told('label', True), told('complete', True))), params={'c': '0'})
 	lit = lambda c: had('e%d' % c)
-	episode = card('L_TripEpisode', WIDE, from_kept('e'), had('e' + NTH), True, 'episode', 'String.IsEqual(%s,%s)' % (kept('episode'), NTH))
-	episodes = cards('L_TripEpisode', WIDE, top=710, shown=lambda c: '!String.IsEmpty(%s)' % kept('e%d.fanart' % c) + (' + ![%s + %s]' % (OF_EP, lit(c)) if c < WIDE.stops else ''))
+	elsewhere = '!String.StartsWith(%s,e)' % kept('from')  # the focus isn't in that row, so none of it is dimmed
+	episode = card('L_TripEpisode', WIDE, from_kept('e'), had('e' + NTH), True, 'episode', 'String.IsEqual(%s,%s) | %s' % (kept('episode'), NTH, elsewhere))
+	episodes = cards('L_TripEpisode', WIDE, top=710, shown=lambda c: '!String.IsEmpty(%s)' % kept('e%d.label' % c) + (' + ![%s + %s]' % (OF_EP, lit(c)) if c < WIDE.stops else ''))
 	on_episode = '[%s]' % ' | '.join(lit(c) for c in range(WIDE.stops))
 	left = [pill, episode, include('L_ShowGoes', standing(where, 360,
 		control('group', vis('!' + on_episode), lower_there(where, *of_show), SERIES.copy(lambda top, e: top == 372, goes(where, 130))), control('group', vis(on_episode), lower_there(where, *of_episode)),
@@ -1686,12 +1686,12 @@ class Style:
 		return self.pitch * (c // self.lines), 226 * (c % self.lines)
 
 	def standing_still(self, xml, full):
-		"""The card's markup without what moves in it. full: with its marks and what few cards have."""
+		"""The card's markup without what moves in it. full: with its marks and what few cards have, and dimmed as beside the one with the focus: only in the row that has it."""
 		def kept_ones(e):
 			for c in list(e):
 				name = c.get('content') or (c.text or '').strip() if c.tag == 'include' else ''
 				of = {q.get('name'): q.get('value') for q in c.findall('param')}
-				if name in STYLE_ANIMS or c.tag == 'visible' and c.text == 'ListItem.Property(extra)' and not full:
+				if name in STYLE_ANIMS or name == 'L_CardDim' and not full or c.tag == 'visible' and c.text == 'ListItem.Property(extra)' and not full:
 					e.remove(c)
 				elif name == 'L_CardDim':
 					e[list(e).index(c)] = ET.fromstring(styles.image(20, 20, int(of['w']), int(of['h']), 'lumen/white.png', '47000000', mask=of['mask']))
@@ -1857,8 +1857,7 @@ def styled():
 	names['Sinks'].append(control('group', vis('%s + String.IsEqual(%s,facts)' % (stage(STYLED), kept('look'))), *[lowered(look.room - home.ROW_HEIGHT, next_is(look.name)) for look in looks if look.room != home.ROW_HEIGHT],
 		heading(below - 50 + home.ROW_HEIGHT, '$INFO[%s]' % kept('third'))))
 	picture = lambda texture, colour=None, **more: control('image', *box(20, 20, *WIDE.picture), E('aspectratio', 'scale', scalediffuse='false') if more else None, E('texture', texture, diffuse='lumen/' + WIDE.mask, colordiffuse=colour, **more))
-	names['Sinks'].append(control('group', vis(next_is('wide')), *[control('group', vis('!String.IsEmpty(%s)' % kept('mw%d' % c)), *box(20 + WIDE.pitch * c, below), picture('lumen/white.png', '1FFFFFFF'), picture('$INFO[%s]' % kept('mw%d' % c), background='true'),
-		control('group', vis('!' + was_next(c)), picture('lumen/white.png', '47000000'))) for c in range(WIDE.places)]))
+	names['Sinks'].append(control('group', vis(next_is('wide')), *[control('group', vis('!String.IsEmpty(%s)' % kept('mw%d' % c)), *box(20 + WIDE.pitch * c, below), picture('lumen/white.png', '1FFFFFFF'), picture('$INFO[%s]' % kept('mw%d' % c), background='true')) for c in range(WIDE.places)]))
 	bare, open_ = ('[%s]' % ' | '.join(is_look(look) for look in looks if look.name in names_) for names_ in (styles.BARE, WIDER_THAN))
 	leaving = lambda page: standing('%s + $EXP[L_OnBare]' % page.back, 360, page.head(goes_down('%s + $EXP[L_OnBare]' % page.back)))
 	names['Under'] = [landing(COMING, from_there(UNDER, effect('fade', '0', '100', '1')), row_moves(UNDER), row_moves(UNCOVERED, True), *names['Under'])]

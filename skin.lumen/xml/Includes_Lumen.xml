@@ -977,14 +977,17 @@
 			<visible>Control.HasFocus($PARAM[id])</visible>
 		</control>
 	</include>
-	<include name="L_CardDimOn">  <!-- lumen.press: a card asks the window on top, and that is the one that holds the click (L_Press): they would turn light meanwhile -->
+	<include name="L_CardDimOn">  <!-- lumen.press: a card asks the window on top, and that is the one that holds the click (L_Press): they would turn light meanwhile.
+	     The fade says when it is NOT there: Kodi leaves out one whose condition is false from the start, and then the cards of every row were dark until the focus had been in it once. A card
+	     that is made anew begins dark for these 250 ms: not where the list is read again (L_ReadAgain) -->
 		<control type="image">
 			<left>20</left>
 			<top>20</top>
 			<width>$PARAM[w]</width>
 			<height>$PARAM[h]</height>
 			<texture diffuse="lumen/$PARAM[mask]" colordiffuse="47000000">lumen/white.png</texture>
-			<animation effect="fade" start="0" end="100" time="250" condition="Control.HasFocus($PARAM[id]) | String.IsEqual(Window(Home).Property(lumen.press),$PARAM[id])">Conditional</animation>
+			<animation effect="fade" start="100" end="0" time="250" condition="![Control.HasFocus($PARAM[id]) | String.IsEqual(Window(Home).Property(lumen.press),$PARAM[id])]">Conditional</animation>
+			<animation effect="fade" start="0" end="0" time="1" reversible="false" condition="![Control.HasFocus($PARAM[id]) | String.IsEqual(Window(Home).Property(lumen.press),$PARAM[id])] + Control.IsVisible($PARAM[id]77)">Conditional</animation>
 		</control>
 	</include>
 

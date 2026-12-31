@@ -13,7 +13,6 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import build_home as home  # noqa: E402
 import build_row_styles as styles  # noqa: E402
-from build_dialogs import had_focus  # noqa: E402
 from build_row_styles import ID, KEEPS_ON, LITE, ON, P, anim, box, chip, dim, grows, group, image, not_lite, param, picture, settle, shadow, there_and_back, turn, use, vis, words  # noqa: E402
 
 OUT = os.path.join(home.ROOT, 'skin.lumen', 'xml', 'Includes_LumenMusic.xml')
@@ -196,10 +195,7 @@ def click():
 
 
 def remembers(*layouts):
-	"""(the layouts, what their list needs for it): they still know that the list has the focus with a menu open over it (build_dialogs.py had_focus())."""
-	key = 'lumen.on.music.' + ID
-	told = [text.replace(ON, had_focus(ID, key)) for text in layouts]
-	return told, '' if told == list(layouts) else ''.join(anim(kind, 'fade', 100, 100, 0, None) for kind in ('Focus', 'Unfocus')) + '<onfocus>SetProperty(%s,1,home)</onfocus><onunfocus>ClearProperty(%s,home)</onunfocus>' % (key, key)
+	return styles.remembers('lumen.on.music.', *layouts)
 
 
 def cards_of(style):

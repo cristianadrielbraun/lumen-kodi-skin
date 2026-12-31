@@ -7490,14 +7490,6 @@
 				<aspectratio scalediffuse="false">scale</aspectratio>
 				<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.trip.$PARAM[of]$PARAM[c])]</texture>
 			</control>
-			<control type="image">
-				<left>20</left>
-				<top>20</top>
-				<width>220</width>
-				<height>330</height>
-				<texture diffuse="lumen/mask_poster.png" colordiffuse="47000000">lumen/white.png</texture>
-				<visible>!String.IsEqual(Window(Home).Property(lumen.trip.$PARAM[of]at),$PARAM[c])</visible>
-			</control>
 		</definition>
 	</include>
 	<include name="L_PartOut0">
@@ -10497,16 +10489,6 @@
 					<aspectratio scalediffuse="false">scale</aspectratio>
 					<texture diffuse="lumen/mask_landscape.png" background="true">$INFO[Window(Home).Property(lumen.trip.n0)]</texture>
 				</control>
-				<control type="group">
-					<visible>!String.IsEqual(Window(Home).Property(lumen.trip.nat),0)</visible>
-					<control type="image">
-						<left>20</left>
-						<top>20</top>
-						<width>400</width>
-						<height>225</height>
-						<texture diffuse="lumen/mask_landscape.png" colordiffuse="47000000">lumen/white.png</texture>
-					</control>
-				</control>
 			</control>
 			<control type="group">
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.n1))</visible>
@@ -10526,16 +10508,6 @@
 					<height>225</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
 					<texture diffuse="lumen/mask_landscape.png" background="true">$INFO[Window(Home).Property(lumen.trip.n1)]</texture>
-				</control>
-				<control type="group">
-					<visible>!String.IsEqual(Window(Home).Property(lumen.trip.nat),1)</visible>
-					<control type="image">
-						<left>20</left>
-						<top>20</top>
-						<width>400</width>
-						<height>225</height>
-						<texture diffuse="lumen/mask_landscape.png" colordiffuse="47000000">lumen/white.png</texture>
-					</control>
 				</control>
 			</control>
 			<control type="group">
@@ -10557,16 +10529,6 @@
 					<aspectratio scalediffuse="false">scale</aspectratio>
 					<texture diffuse="lumen/mask_landscape.png" background="true">$INFO[Window(Home).Property(lumen.trip.n2)]</texture>
 				</control>
-				<control type="group">
-					<visible>!String.IsEqual(Window(Home).Property(lumen.trip.nat),2)</visible>
-					<control type="image">
-						<left>20</left>
-						<top>20</top>
-						<width>400</width>
-						<height>225</height>
-						<texture diffuse="lumen/mask_landscape.png" colordiffuse="47000000">lumen/white.png</texture>
-					</control>
-				</control>
 			</control>
 			<control type="group">
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.n3))</visible>
@@ -10586,16 +10548,6 @@
 					<height>225</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
 					<texture diffuse="lumen/mask_landscape.png" background="true">$INFO[Window(Home).Property(lumen.trip.n3)]</texture>
-				</control>
-				<control type="group">
-					<visible>!String.IsEqual(Window(Home).Property(lumen.trip.nat),3)</visible>
-					<control type="image">
-						<left>20</left>
-						<top>20</top>
-						<width>400</width>
-						<height>225</height>
-						<texture diffuse="lumen/mask_landscape.png" colordiffuse="47000000">lumen/white.png</texture>
-					</control>
 				</control>
 			</control>
 			<control type="group">
@@ -10617,16 +10569,6 @@
 					<aspectratio scalediffuse="false">scale</aspectratio>
 					<texture diffuse="lumen/mask_landscape.png" background="true">$INFO[Window(Home).Property(lumen.trip.n4)]</texture>
 				</control>
-				<control type="group">
-					<visible>!String.IsEqual(Window(Home).Property(lumen.trip.nat),4)</visible>
-					<control type="image">
-						<left>20</left>
-						<top>20</top>
-						<width>400</width>
-						<height>225</height>
-						<texture diffuse="lumen/mask_landscape.png" colordiffuse="47000000">lumen/white.png</texture>
-					</control>
-				</control>
 			</control>
 			<control type="group">
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.n5))</visible>
@@ -10647,16 +10589,6 @@
 					<aspectratio scalediffuse="false">scale</aspectratio>
 					<texture diffuse="lumen/mask_landscape.png" background="true">$INFO[Window(Home).Property(lumen.trip.n5)]</texture>
 				</control>
-				<control type="group">
-					<visible>!String.IsEqual(Window(Home).Property(lumen.trip.nat),5)</visible>
-					<control type="image">
-						<left>20</left>
-						<top>20</top>
-						<width>400</width>
-						<height>225</height>
-						<texture diffuse="lumen/mask_landscape.png" colordiffuse="47000000">lumen/white.png</texture>
-					</control>
-				</control>
 			</control>
 			<control type="group">
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.n6))</visible>
@@ -10676,16 +10608,6 @@
 					<height>225</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
 					<texture diffuse="lumen/mask_landscape.png" background="true">$INFO[Window(Home).Property(lumen.trip.n6)]</texture>
-				</control>
-				<control type="group">
-					<visible>!String.IsEqual(Window(Home).Property(lumen.trip.nat),6)</visible>
-					<control type="image">
-						<left>20</left>
-						<top>20</top>
-						<width>400</width>
-						<height>225</height>
-						<texture diffuse="lumen/mask_landscape.png" colordiffuse="47000000">lumen/white.png</texture>
-					</control>
 				</control>
 			</control>
 		</control>
@@ -14542,7 +14464,7 @@
 					<width>400</width>
 					<height>225</height>
 					<texture diffuse="lumen/mask_landscape.png" colordiffuse="47000000">lumen/white.png</texture>
-					<visible>![String.IsEqual(Window(Home).Property(lumen.trip.episode),$PARAM[c])]</visible>
+					<visible>![String.IsEqual(Window(Home).Property(lumen.trip.episode),$PARAM[c]) | !String.StartsWith(Window(Home).Property(lumen.trip.from),e)]</visible>
 				</control>
 				<control type="group">
 					<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.e$PARAM[c].extra))</visible>
@@ -15053,7 +14975,7 @@
 						<top>710</top>
 						<width>428</width>
 						<height>310</height>
-						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.e0.fanart)) + ![$EXP[L_TripOfEp] + String.IsEqual(Window(Home).Property(lumen.trip.from),e0)]</visible>
+						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.e0.label)) + ![$EXP[L_TripOfEp] + String.IsEqual(Window(Home).Property(lumen.trip.from),e0)]</visible>
 						<include content="L_TripEpisode">
 							<param name="c" value="0" />
 							<param name="d" value="1" />
@@ -15064,7 +14986,7 @@
 						<top>710</top>
 						<width>428</width>
 						<height>310</height>
-						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.e1.fanart)) + ![$EXP[L_TripOfEp] + String.IsEqual(Window(Home).Property(lumen.trip.from),e1)]</visible>
+						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.e1.label)) + ![$EXP[L_TripOfEp] + String.IsEqual(Window(Home).Property(lumen.trip.from),e1)]</visible>
 						<include content="L_TripEpisode">
 							<param name="c" value="1" />
 							<param name="d" value="2" />
@@ -15075,7 +14997,7 @@
 						<top>710</top>
 						<width>428</width>
 						<height>310</height>
-						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.e2.fanart)) + ![$EXP[L_TripOfEp] + String.IsEqual(Window(Home).Property(lumen.trip.from),e2)]</visible>
+						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.e2.label)) + ![$EXP[L_TripOfEp] + String.IsEqual(Window(Home).Property(lumen.trip.from),e2)]</visible>
 						<include content="L_TripEpisode">
 							<param name="c" value="2" />
 							<param name="d" value="3" />
@@ -15086,7 +15008,7 @@
 						<top>710</top>
 						<width>428</width>
 						<height>310</height>
-						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.e3.fanart)) + ![$EXP[L_TripOfEp] + String.IsEqual(Window(Home).Property(lumen.trip.from),e3)]</visible>
+						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.e3.label)) + ![$EXP[L_TripOfEp] + String.IsEqual(Window(Home).Property(lumen.trip.from),e3)]</visible>
 						<include content="L_TripEpisode">
 							<param name="c" value="3" />
 							<param name="d" value="4" />
@@ -15097,7 +15019,7 @@
 						<top>710</top>
 						<width>428</width>
 						<height>310</height>
-						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.e4.fanart)) + ![$EXP[L_TripOfEp] + String.IsEqual(Window(Home).Property(lumen.trip.from),e4)]</visible>
+						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.e4.label)) + ![$EXP[L_TripOfEp] + String.IsEqual(Window(Home).Property(lumen.trip.from),e4)]</visible>
 						<include content="L_TripEpisode">
 							<param name="c" value="4" />
 							<param name="d" value="5" />
@@ -15108,7 +15030,7 @@
 						<top>710</top>
 						<width>428</width>
 						<height>310</height>
-						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.e5.fanart)) + ![$EXP[L_TripOfEp] + String.IsEqual(Window(Home).Property(lumen.trip.from),e5)]</visible>
+						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.e5.label)) + ![$EXP[L_TripOfEp] + String.IsEqual(Window(Home).Property(lumen.trip.from),e5)]</visible>
 						<include content="L_TripEpisode">
 							<param name="c" value="5" />
 							<param name="d" value="6" />
@@ -15119,7 +15041,7 @@
 						<top>710</top>
 						<width>428</width>
 						<height>310</height>
-						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.e6.fanart))</visible>
+						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.e6.label))</visible>
 						<include content="L_TripEpisode">
 							<param name="c" value="6" />
 							<param name="d" value="7" />

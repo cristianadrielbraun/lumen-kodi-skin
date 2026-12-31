@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.94.0" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.94.1" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 		<import addon="plugin.video.lumen" version="0.72.0"/>
@@ -32,7 +32,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.94.0: See all opens as one movement from every kind of row. From rows such as Spines, Unfold, the big billboard, logos, fact cards, two lines and Big numbers, the cards used to vanish at once; now the row rolls on, as it does for posters, until the card you chose is where the list begins, and Back takes you the same way to your row. Also, below a row with another style, the cards of the wrong row no longer show for a moment as you open a film.</news>
+		<news>0.94.1: In Big numbers the number stays filled when you press OK, until the page opens, and while the menu of a card is open; it went hollow for a moment. The lighter panel of Fact cards stays the same way. The cards of a row were a quarter darker until you had been in that row once, every time Kodi started: now they are bright from the start, on Home, in Music and on the pages of films and shows, and stay so as a page opens and closes. And an episode without a picture no longer vanishes at once as you leave its show.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>

@@ -863,13 +863,6 @@
 					<texture>lumen/prog/w188_$INFO[Window(Home).Property(lumen.trip.munfold$PARAM[c].percent)].png</texture>
 					<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.munfold$PARAM[c].percent))</visible>
 				</control>
-				<control type="image">
-					<left>20</left>
-					<top>20</top>
-					<width>220</width>
-					<height>330</height>
-					<texture diffuse="lumen/mask_poster.png" colordiffuse="47000000">lumen/white.png</texture>
-				</control>
 			</control>
 		</definition>
 	</include>
@@ -4616,13 +4609,6 @@
 							</control>
 						</control>
 					</control>
-				</control>
-				<control type="image">
-					<left>20</left>
-					<top>20</top>
-					<width>122</width>
-					<height>330</height>
-					<texture diffuse="lumen/mask_spine.png" colordiffuse="47000000">lumen/white.png</texture>
 				</control>
 			</control>
 		</definition>
@@ -9615,13 +9601,6 @@
 					<label>$INFO[Window(Home).Property(lumen.trip.mbill$PARAM[c].label)]</label>
 					<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.mbill$PARAM[c].more))</visible>
 				</control>
-				<control type="image">
-					<left>20</left>
-					<top>20</top>
-					<width>1560</width>
-					<height>640</height>
-					<texture diffuse="lumen/mask_bill.png" colordiffuse="47000000">lumen/white.png</texture>
-				</control>
 			</control>
 		</definition>
 	</include>
@@ -11645,13 +11624,6 @@
 					<height>8</height>
 					<texture>lumen/prog/w360_$INFO[Window(Home).Property(lumen.trip.mlogo$PARAM[c].percent)].png</texture>
 					<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.mlogo$PARAM[c].percent))</visible>
-				</control>
-				<control type="image">
-					<left>20</left>
-					<top>20</top>
-					<width>300</width>
-					<height>170</height>
-					<texture diffuse="lumen/mask_logo.png" colordiffuse="47000000">lumen/white.png</texture>
 				</control>
 			</control>
 		</definition>
@@ -15324,13 +15296,6 @@
 					<texture>lumen/prog/w360_$INFO[Window(Home).Property(lumen.trip.mfacts$PARAM[c].percent)].png</texture>
 					<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.mfacts$PARAM[c].percent))</visible>
 				</control>
-				<control type="image">
-					<left>20</left>
-					<top>20</top>
-					<width>590</width>
-					<height>330</height>
-					<texture diffuse="lumen/mask_facts.png" colordiffuse="47000000">lumen/white.png</texture>
-				</control>
 			</control>
 		</definition>
 	</include>
@@ -16810,13 +16775,6 @@
 					<height>210</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
 					<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.trip.mdouble$PARAM[c].poster)]</texture>
-				</control>
-				<control type="image">
-					<left>20</left>
-					<top>20</top>
-					<width>140</width>
-					<height>210</height>
-					<texture diffuse="lumen/mask_poster_small.png" colordiffuse="47000000">lumen/white.png</texture>
 				</control>
 			</control>
 		</definition>
@@ -21339,13 +21297,6 @@
 						<aspectratio scalediffuse="false">scale</aspectratio>
 						<texture background="true" diffuse="lumen/mask_poster.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.trip.mnum$PARAM[c].poster)]</texture>
 					</control>
-					<control type="image">
-						<left>20</left>
-						<top>20</top>
-						<width>220</width>
-						<height>330</height>
-						<texture diffuse="lumen/mask_poster.png" colordiffuse="47000000">lumen/white.png</texture>
-					</control>
 				</control>
 			</control>
 		</definition>
@@ -22580,16 +22531,6 @@
 					<aspectratio scalediffuse="false">scale</aspectratio>
 					<texture diffuse="lumen/mask_landscape.png" background="true">$INFO[Window(Home).Property(lumen.trip.mw0)]</texture>
 				</control>
-				<control type="group">
-					<visible>!String.IsEqual(Window(Home).Property(lumen.trip.nat),0)</visible>
-					<control type="image">
-						<left>20</left>
-						<top>20</top>
-						<width>400</width>
-						<height>225</height>
-						<texture diffuse="lumen/mask_landscape.png" colordiffuse="47000000">lumen/white.png</texture>
-					</control>
-				</control>
 			</control>
 			<control type="group">
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.mw1))</visible>
@@ -22609,16 +22550,6 @@
 					<height>225</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
 					<texture diffuse="lumen/mask_landscape.png" background="true">$INFO[Window(Home).Property(lumen.trip.mw1)]</texture>
-				</control>
-				<control type="group">
-					<visible>!String.IsEqual(Window(Home).Property(lumen.trip.nat),1)</visible>
-					<control type="image">
-						<left>20</left>
-						<top>20</top>
-						<width>400</width>
-						<height>225</height>
-						<texture diffuse="lumen/mask_landscape.png" colordiffuse="47000000">lumen/white.png</texture>
-					</control>
 				</control>
 			</control>
 			<control type="group">
@@ -22640,16 +22571,6 @@
 					<aspectratio scalediffuse="false">scale</aspectratio>
 					<texture diffuse="lumen/mask_landscape.png" background="true">$INFO[Window(Home).Property(lumen.trip.mw2)]</texture>
 				</control>
-				<control type="group">
-					<visible>!String.IsEqual(Window(Home).Property(lumen.trip.nat),2)</visible>
-					<control type="image">
-						<left>20</left>
-						<top>20</top>
-						<width>400</width>
-						<height>225</height>
-						<texture diffuse="lumen/mask_landscape.png" colordiffuse="47000000">lumen/white.png</texture>
-					</control>
-				</control>
 			</control>
 			<control type="group">
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.mw3))</visible>
@@ -22669,16 +22590,6 @@
 					<height>225</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
 					<texture diffuse="lumen/mask_landscape.png" background="true">$INFO[Window(Home).Property(lumen.trip.mw3)]</texture>
-				</control>
-				<control type="group">
-					<visible>!String.IsEqual(Window(Home).Property(lumen.trip.nat),3)</visible>
-					<control type="image">
-						<left>20</left>
-						<top>20</top>
-						<width>400</width>
-						<height>225</height>
-						<texture diffuse="lumen/mask_landscape.png" colordiffuse="47000000">lumen/white.png</texture>
-					</control>
 				</control>
 			</control>
 			<control type="group">
@@ -22700,16 +22611,6 @@
 					<aspectratio scalediffuse="false">scale</aspectratio>
 					<texture diffuse="lumen/mask_landscape.png" background="true">$INFO[Window(Home).Property(lumen.trip.mw4)]</texture>
 				</control>
-				<control type="group">
-					<visible>!String.IsEqual(Window(Home).Property(lumen.trip.nat),4)</visible>
-					<control type="image">
-						<left>20</left>
-						<top>20</top>
-						<width>400</width>
-						<height>225</height>
-						<texture diffuse="lumen/mask_landscape.png" colordiffuse="47000000">lumen/white.png</texture>
-					</control>
-				</control>
 			</control>
 			<control type="group">
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.mw5))</visible>
@@ -22730,16 +22631,6 @@
 					<aspectratio scalediffuse="false">scale</aspectratio>
 					<texture diffuse="lumen/mask_landscape.png" background="true">$INFO[Window(Home).Property(lumen.trip.mw5)]</texture>
 				</control>
-				<control type="group">
-					<visible>!String.IsEqual(Window(Home).Property(lumen.trip.nat),5)</visible>
-					<control type="image">
-						<left>20</left>
-						<top>20</top>
-						<width>400</width>
-						<height>225</height>
-						<texture diffuse="lumen/mask_landscape.png" colordiffuse="47000000">lumen/white.png</texture>
-					</control>
-				</control>
 			</control>
 			<control type="group">
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.mw6))</visible>
@@ -22759,16 +22650,6 @@
 					<height>225</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
 					<texture diffuse="lumen/mask_landscape.png" background="true">$INFO[Window(Home).Property(lumen.trip.mw6)]</texture>
-				</control>
-				<control type="group">
-					<visible>!String.IsEqual(Window(Home).Property(lumen.trip.nat),6)</visible>
-					<control type="image">
-						<left>20</left>
-						<top>20</top>
-						<width>400</width>
-						<height>225</height>
-						<texture diffuse="lumen/mask_landscape.png" colordiffuse="47000000">lumen/white.png</texture>
-					</control>
 				</control>
 			</control>
 		</control>
