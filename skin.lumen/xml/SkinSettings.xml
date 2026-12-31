@@ -670,6 +670,7 @@
 			<texturefocus></texturefocus>
 			<texturenofocus></texturenofocus>
 			<onfocus condition="!String.IsEmpty(Window(Home).Property(lumen.reloads))">AlarmClock(lumen_reload,SetFocus(9092),00:00,silent)</onfocus>
+			<onback>9095</onback>
 		</control>
 		<control type="button" id="9092">
 			<left>0</left>
@@ -680,6 +681,7 @@
 			<texturefocus></texturefocus>
 			<texturenofocus></texturenofocus>
 			<onfocus condition="!String.IsEmpty(Window(Home).Property(lumen.reloads))">AlarmClock(lumen_reload,SetFocus(9093),00:00,silent)</onfocus>
+			<onback>9095</onback>
 		</control>
 		<control type="button" id="9093">
 			<left>0</left>
@@ -690,6 +692,7 @@
 			<texturefocus></texturefocus>
 			<texturenofocus></texturenofocus>
 			<onfocus condition="!String.IsEmpty(Window(Home).Property(lumen.reloads))">AlarmClock(lumen_reload,SetFocus(9094),00:00,silent)</onfocus>
+			<onback>9095</onback>
 		</control>
 		<control type="button" id="9094">
 			<left>0</left>
@@ -699,9 +702,31 @@
 			<label></label>
 			<texturefocus></texturefocus>
 			<texturenofocus></texturenofocus>
-			<onfocus condition="!String.IsEmpty(Window(Home).Property(lumen.reloads))">SetFocus($INFO[Skin.String(lumen_return_row)])</onfocus>
-			<onfocus condition="!String.IsEmpty(Window(Home).Property(lumen.reloads))">ClearProperty(lumen.reloads,home)</onfocus>
-			<onfocus condition="!String.IsEmpty(Window(Home).Property(lumen.reloads))">ReloadSkin()</onfocus>
+			<onfocus condition="String.IsEqual(Window(Home).Property(lumen.reloads),wait)">SetProperty(lumen.reloads,shown,home)</onfocus>
+			<onfocus condition="String.IsEqual(Window(Home).Property(lumen.reloads),1)">SetFocus($INFO[Skin.String(lumen_return_row)])</onfocus>
+			<onfocus condition="String.IsEqual(Window(Home).Property(lumen.reloads),1)">ClearProperty(lumen.reloads,home)</onfocus>
+			<onfocus condition="String.IsEqual(Window(Home).Property(lumen.reloads),1)">ReloadSkin()</onfocus>
+			<onback>9095</onback>
+		</control>
+		<control type="button" id="9095">
+			<left>0</left>
+			<top>0</top>
+			<width>1</width>
+			<height>1</height>
+			<label></label>
+			<texturefocus></texturefocus>
+			<texturenofocus></texturenofocus>
+			<onback>9096</onback>
+		</control>
+		<control type="button" id="9096">
+			<left>0</left>
+			<top>0</top>
+			<width>1</width>
+			<height>1</height>
+			<label></label>
+			<texturefocus></texturefocus>
+			<texturenofocus></texturenofocus>
+			<onback>9095</onback>
 		</control>
 	</controls>
 </window>

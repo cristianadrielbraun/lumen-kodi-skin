@@ -11,7 +11,7 @@ show's page (the name, a text, the categories in a line, the rows under them); e
 """
 import math
 
-from build_dialogs import (BUILT, IS_BUILT, UPDATED, builds, E, write, control, child, box, include, item_icon, is_pov, POV_PICTURE, moving, tells_folder, folder_way, new_folder, AT_FIRST, ADDONS_AT, FOLDER_IN, FOLDER_BY, use, use_if, vis, label, image, beam, pill, heading, nav,
+from build_dialogs import (BUILT, RELOAD, IS_BUILT, UPDATED, builds, E, write, control, child, box, include, item_icon, is_pov, POV_PICTURE, moving, tells_folder, folder_way, new_folder, AT_FIRST, ADDONS_AT, FOLDER_IN, FOLDER_BY, use, use_if, vis, label, image, beam, pill, heading, nav,
                            button, pill_button, buttons_row, anim, effect, fitted, counts, around, rows, column,
                            column_opening, column_title, veil, veil_side, goes_first, dusk_window, height as height_of, heading_height, copies, ink_clocks, far_clocks, in_place, shade, WIDE_X, WIDE_W, LITE, SCREEN_W, SCREEN_H)
 from setting_art import DISC_BOX, LIT_AT, LIT_BOX, OFF_BOX, SHADES
@@ -2242,7 +2242,7 @@ def gear_menu():
 	Lumen's actions, with how things are on the right (lumen.refreshed: the service, lumen/refresh.py publish_refreshed). Buttons
 	in 9001: what stops or starts something. CoreELEC (it ships service.coreelec.settings) starts Kodi again when it quits, so
 	there quitting is a restart, and the device's own follow (each only where Kodi can). Each of these closes the menu at once (force)
-	before its action: ReloadSkin under an open custom dialog once crashed Kodi."""
+	before its action: ReloadSkin under an open custom dialog once crashed Kodi. That one goes by Home's loading sign (build_dialogs.py reload_sign)."""
 	box_ = 'System.HasAddon(service.coreelec.settings)'
 	close = E('onclick', 'Dialog.Close(1103,true)')
 	entries = [(5, 'settings', None, None),
@@ -2253,7 +2253,7 @@ def gear_menu():
 	items = [E('item', E('label', '$LOCALIZE[%d]' % text), E('label2', now) if now else None,
 	           E('property', 'lumen/circle/%s.png' % icon, name='lumen.icon'), *(goes_first(1103, '$VAR[L_Run]action=%s)' % then) if then else to_settings))
 	         for text, icon, then, now in entries]
-	stops = [(31693, 'reload', 'ReloadSkin()', None),
+	stops = [(31693, 'reload', RELOAD, None),
 	         (31695, 'restart_kodi', 'Quit()', box_),
 	         (31694, 'exit', 'Quit()', '!' + box_),
 	         (31696, 'restart', 'Reboot()', box_ + ' + System.CanReboot'),
@@ -2291,7 +2291,7 @@ def gear_menu():
 	             closes(fade_out, effect('slide', '0,0', '0,-16', '100', tween='sine', easing='in'), effect('zoom', '100', '97', '100', center=gear, tween='sine', easing='in')),
 	             unfolds(28, 200, list_),
 	             unfolds(46, 220, control('grouplist', *box((slot - size) // 2, below, W, size), E('orientation', 'horizontal'), E('itemgap', slot - size),
-	                     *back, *[round_button(9010 + i, icon, cond, close, E('onclick', action))
+	                     *back, *[round_button(9010 + i, icon, cond, close, *[E('onclick', a) for a in ([action] if isinstance(action, str) else action)])
 	                                          for i, (_, icon, action, cond) in enumerate(stops)], id=9001)),
 	             unfolds(62, 240, control('grouplist', *box(8, below + size + 8, W, 64), E('orientation', 'horizontal'), E('itemgap', 16),
 	                     *[control('label', E('width', slot - 16), E('height', 64), E('font', 'L_Small'), E('textcolor', 'lumen_text_dim'),

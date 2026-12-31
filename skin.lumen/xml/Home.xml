@@ -2041,5 +2041,89 @@
 		</control>
 		<include condition="Skin.HasSetting(lumen_music)">L_RecordsVeil</include>  <!-- between a page of music and the player: tools/build_records.py -->
 		<include condition="!Skin.HasSetting(lumen_lite)">L_WhoIsHere</include>  <!-- from the login: tools/build_pages.py -->
+		<control type="group">
+			<visible>!String.IsEmpty(Window(Home).Property(lumen.reloads))</visible>
+			<control type="image">
+				<left>S_left0</left>
+				<top>S_top0</top>
+				<width>S_wide1920</width>
+				<height>S_tall1080</height>
+				<texture colordiffuse="lumen_dim">lumen/white.png</texture>
+			</control>
+			<control type="image">
+				<left>848</left>
+				<top>428</top>
+				<width>224</width>
+				<height>224</height>
+				<texture>lumen/backlight.gif</texture>
+			</control>
+		</control>
+		<control type="button" id="9091">
+			<left>0</left>
+			<top>0</top>
+			<width>1</width>
+			<height>1</height>
+			<label></label>
+			<texturefocus></texturefocus>
+			<texturenofocus></texturenofocus>
+			<onfocus condition="!String.IsEmpty(Window(Home).Property(lumen.reloads))">AlarmClock(lumen_reload,SetFocus(9092),00:00,silent)</onfocus>
+			<onback>9095</onback>
+		</control>
+		<control type="button" id="9092">
+			<left>0</left>
+			<top>0</top>
+			<width>1</width>
+			<height>1</height>
+			<label></label>
+			<texturefocus></texturefocus>
+			<texturenofocus></texturenofocus>
+			<onfocus condition="!String.IsEmpty(Window(Home).Property(lumen.reloads))">AlarmClock(lumen_reload,SetFocus(9093),00:00,silent)</onfocus>
+			<onback>9095</onback>
+		</control>
+		<control type="button" id="9093">
+			<left>0</left>
+			<top>0</top>
+			<width>1</width>
+			<height>1</height>
+			<label></label>
+			<texturefocus></texturefocus>
+			<texturenofocus></texturenofocus>
+			<onfocus condition="!String.IsEmpty(Window(Home).Property(lumen.reloads))">AlarmClock(lumen_reload,SetFocus(9094),00:00,silent)</onfocus>
+			<onback>9095</onback>
+		</control>
+		<control type="button" id="9094">
+			<left>0</left>
+			<top>0</top>
+			<width>1</width>
+			<height>1</height>
+			<label></label>
+			<texturefocus></texturefocus>
+			<texturenofocus></texturenofocus>
+			<onfocus condition="String.IsEqual(Window(Home).Property(lumen.reloads),wait)">SetProperty(lumen.reloads,shown,home)</onfocus>
+			<onfocus condition="String.IsEqual(Window(Home).Property(lumen.reloads),1)">SetFocus(9010)</onfocus>
+			<onfocus condition="String.IsEqual(Window(Home).Property(lumen.reloads),1)">ClearProperty(lumen.reloads,home)</onfocus>
+			<onfocus condition="String.IsEqual(Window(Home).Property(lumen.reloads),1)">ReloadSkin()</onfocus>
+			<onback>9095</onback>
+		</control>
+		<control type="button" id="9095">
+			<left>0</left>
+			<top>0</top>
+			<width>1</width>
+			<height>1</height>
+			<label></label>
+			<texturefocus></texturefocus>
+			<texturenofocus></texturenofocus>
+			<onback>9096</onback>
+		</control>
+		<control type="button" id="9096">
+			<left>0</left>
+			<top>0</top>
+			<width>1</width>
+			<height>1</height>
+			<label></label>
+			<texturefocus></texturefocus>
+			<texturenofocus></texturenofocus>
+			<onback>9095</onback>
+		</control>
 	</controls>
 </window>

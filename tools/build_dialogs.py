@@ -704,6 +704,34 @@ def backlight(x, y, size, cond=None, *more):
 	return image(x - full // 2, y - full // 2, full, full, 'lumen/backlight.gif', None, None, cond, *more)
 
 
+# Kodi stands still while it loads the skin again, for seconds on a TV, with the last picture it drew. So that this one has the loading sign, the page shows it
+# (reload_sign) and only then goes on: the focus goes through buttons nobody sees, from one to the next by an alarm of no seconds. Kodi's alarm clock has a
+# thread of its own, which looks ten times a second and hands what is due to the loop that draws: so there is at least a picture for each, and 0.3 s in all.
+# (An <onfocus> that goes to the next by itself doesn't do: Kodi goes through all of them at once.) No key does anything meanwhile. The last one puts the
+# focus back, as Kodi gives it to the same control again afterwards. No dialog is open by then: with one Kodi can crash.
+# With "wait" in the property in place of 1, the last one only says that the sign is there ("shown"): plugin.video.lumen lumen/config.py covered() waits for
+# it, makes the change that reloads the skin, and takes the sign down. In Lumen's settings, and on Home for the gear menu.
+RELOADS, FIRST, PICTURES = 'lumen.reloads', 9091, 4
+RELOAD = ['SetProperty(%s,1,home)' % RELOADS, 'SetFocus(%d)' % FIRST]  # in the settings: after lumen_return_cat and lumen_return_row are set
+
+
+def reload_sign(back):
+	"""back: the control that has the focus again afterwards."""
+	on, own = '!String.IsEmpty(Window(Home).Property(%s))' % RELOADS, 'String.IsEqual(Window(Home).Property(%s),1)' % RELOADS
+	last = FIRST + PICTURES - 1
+	def does(id):
+		if id < last:
+			return [('AlarmClock(lumen_reload,SetFocus(%d),00:00,silent)' % (id + 1), on)]
+		if id > last:  # Back would leave the page unless it leads to another control: these two are only for that
+			return []
+		# Kodi looks at all the conditions first, so the property can change on the way
+		return [('SetProperty(%s,shown,home)' % RELOADS, 'String.IsEqual(Window(Home).Property(%s),wait)' % RELOADS),
+		        *[(what, own) for what in ('SetFocus(%s)' % back, 'ClearProperty(%s,home)' % RELOADS, 'ReloadSkin()')]]
+	return [control('group', vis(on), image(0, 0, 1920, 1080, 'lumen/white.png', 'lumen_dim'), backlight(960, 540, 160)),
+	        *[control('button', *box(0, 0, 1, 1), E('label', ''), E('texturefocus', ''), E('texturenofocus', ''), *[E('onfocus', what, condition=when) for what, when in does(id)],
+	                  E('onback', last + 2 if id == last + 1 else last + 1), id=id) for id in range(FIRST, last + 3)]]
+
+
 def beam(x, y, w, *more):
 	"""The loading line: a light that glides along a hairline, for a part of a page that fills. x: its left end, y: its middle. It is a group, so
 	that what hides it stops it: a hidden control's own endless animation keeps Kodi drawing."""

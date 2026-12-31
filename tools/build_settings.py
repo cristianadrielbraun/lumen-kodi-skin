@@ -9,8 +9,8 @@ button, 9020 on in the order of TABS: the first page opens the page on one of th
 import os
 from xml.sax.saxutils import escape
 
-from build_dialogs import E, backlight, control, box, heading, image, ink_clocks, in_place, label, row_light, switch_clocks, switch_moves, use, vis, write
-from build_dialogs import label as _label  # the rows' loops below have a label of their own
+from build_dialogs import E, RELOAD, RELOADS, control, box, heading, image, ink_clocks, in_place, label, row_light, switch_clocks, switch_moves, use, vis, write
+from build_dialogs import label as _label, reload_sign  # the rows' loops below have a label of their own
 from build_pages import BESIDE_W, builds_home, BESIDE_X, CLOCK, HUB, LUMEN_PILLS, PILLS_Y, POSTER, ROWS_H, ROWS_W, ROWS_Y, FROM_HUB, LIGHTS, art_above, arrives, help_beside, leaves, light_left, lit_page, over_rows, page_opens, page_title, tab, tab_line, turns, use_if, which_way
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'skin.lumen', 'xml')
@@ -334,23 +334,6 @@ PLAYERS, PLAYERS_WINDOW = {'side': ('Cover and queue', 31336), 'mid': ('Large co
 SOURCE_LOOKS, SOURCE_LOOKS_WINDOW = {'list': ('List', 31360), 'unfold': ('Unfold', 31361), 'shelves': ('Shelves', 31362), 'one': ('One at a time', 31363)}, 1185  # build_sources.py
 ARTISTS, ARTISTS_WINDOW = {'portrait': ('Portrait', 31329), 'wide': ('Large picture', 31330)}, 1182
 ALL, ALL_WINDOW = {'wall': ('Wall', 31379), 'row': ('One row', 31380)}, 1194  # of all albums, artists or playlists
-
-# Kodi stands still while it loads the skin again, for seconds on a TV, with the last picture it drew. So that this one has the loading sign, the page shows it
-# (reload_sign) and only then goes on: the focus goes through buttons nobody sees, from one to the next by an alarm of no seconds. Kodi's alarm clock has a
-# thread of its own, which looks ten times a second and hands what is due to the loop that draws: so there is at least a picture for each, and 0.3 s in all.
-# (An <onfocus> that goes to the next by itself doesn't do: Kodi goes through all of them at once.) No key does anything meanwhile. The last one puts the
-# focus back, as Kodi gives it to the same control again afterwards. No dialog is open by then: with one Kodi can crash.
-RELOADS, FIRST, PICTURES = 'lumen.reloads', 9091, 4
-RELOAD = ['SetProperty(%s,1,home)' % RELOADS, 'SetFocus(%d)' % FIRST]  # after lumen_return_cat and lumen_return_row are set
-
-
-def reload_sign():
-    on = '!String.IsEmpty(Window(Home).Property(%s))' % RELOADS
-    last = FIRST + PICTURES - 1
-    does = lambda id: ['AlarmClock(lumen_reload,SetFocus(%d),00:00,silent)' % (id + 1)] if id < last else ['SetFocus($INFO[Skin.String(lumen_return_row)])', 'ClearProperty(%s,home)' % RELOADS, 'ReloadSkin()']
-    return [control('group', vis(on), image(0, 0, 1920, 1080, 'lumen/white.png', 'lumen_dim'), backlight(960, 540, 160)),
-            *[control('button', *box(0, 0, 1, 1), E('label', ''), E('texturefocus', ''), E('texturenofocus', ''), *[E('onfocus', what, condition=on) for what in does(id)], id=id) for id in range(FIRST, last + 1)]]
-
 
 # The tabs: (the poster they are under, name, what it is for, rows). A poster's tabs are together, in the order of the posters
 # (build_pages.py: HUB). At most nine rows, so that no tab scrolls.
@@ -860,7 +843,7 @@ for pos, (key, name, _, items) in enumerate(TABS):
     w('\t\t\t</control>')
     part('L_LumenRows_' + key, key, mark, 3)
 w('\t\t</control>')
-put(which_way(9000)[1], use_if('!' + LITE, 'L_Wave'), *arrives(FROM_HUB, *NAMES), leaves(0), *reload_sign())
+put(which_way(9000)[1], use_if('!' + LITE, 'L_Wave'), *arrives(FROM_HUB, *NAMES), leaves(0), *reload_sign('$INFO[Skin.String(lumen_return_row)]'))
 w('\t</controls>')
 L.append('</window>')
 xml = '\n'.join(L)

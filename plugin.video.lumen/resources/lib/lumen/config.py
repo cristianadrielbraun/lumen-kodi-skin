@@ -8,6 +8,7 @@ others stay as they are in rows.json, and come back when it is switched back.
 
 The skin has SLOTS fixed row slots per page. rowfiles.py tells it which row each one shows.
 """
+import contextlib
 import json
 import os
 import re
@@ -186,6 +187,44 @@ def come_back(to):
 		import xbmc
 		xbmc.executebuiltin('Skin.SetString(lumen_return_cat,%d)' % to[0])
 		xbmc.executebuiltin('Skin.SetString(lumen_return_row,%d)' % to[1])
+
+
+@contextlib.contextmanager
+def covered():
+	"""Around a change after which Kodi loads the skin again: it stands still meanwhile, for seconds on a TV, with the last picture it drew. So the page in
+	front, Lumen settings or Home (the gear menu), shows the loading sign first (tools/build_dialogs.py reload_sign), and no key does anything. What changes
+	the page goes inside. The sign goes once the skin is there, or right away if nothing was changed after all: Kodi does what it is told here in turn, and
+	the loading is before it in the line. It gives a function to call right before that change: the focus goes back, as Kodi gives it to the same control
+	again afterwards. The function returns place(), for a second come_back()."""
+	import xbmc
+	say = xbmc.executebuiltin
+	for _ in range(40):  # the dialog of the choice, as it goes: with one Kodi can crash, and it would take the focus
+		if not xbmc.getCondVisibility('System.HasModalDialog'):
+			break
+		xbmc.sleep(50)
+	back = place()
+	focus = xbmc.getInfoLabel('System.CurrentControlId') if back or in_front(10000) else ''
+	come_back(back)
+	if not focus.isdigit() or skin_before(0, 92):  # such a skin has no sign that waits
+		yield lambda: back
+		return
+	left = [focus]
+
+	def ready():
+		if left:
+			say('SetFocus(%s)' % left.pop())
+		return back
+	try:
+		say('SetProperty(lumen.reloads,wait,home)')
+		say('SetFocus(9091)')
+		for _ in range(60):  # 0.3 s; 3 at most
+			if xbmc.getInfoLabel('Window(Home).Property(lumen.reloads)') == 'shown':
+				break
+			xbmc.sleep(50)
+		yield ready
+	finally:
+		ready()
+		say('ClearProperty(lumen.reloads,home)')
 
 
 def lite():

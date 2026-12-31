@@ -8,6 +8,7 @@ file changes, so a new one is written under the other of two names ('Custom', 'C
 
 Settings (skin strings): lumen_corners (round, soft, square; empty: round), lumen_corners_custom (bool),
 lumen_corners_<section> (empty: same as lumen_corners)."""
+import contextlib
 import json
 import os
 import struct
@@ -145,32 +146,42 @@ def _setting(name):
 	return (_rpc('Settings.GetSettingValue', setting=name) or {}).get('value')
 
 
-def _set_theme(value):
+def _set_theme(value, ready):
 	"""When the theme changes, Kodi gives the colours and font settings the theme's name too (a theme is meant to come
 	with a colour file and a font set of that name), and reloads the skin for every such setting that is changed: only
 	Arial is put back. Lumen's themes only hold textures, and with a name it doesn't find Kodi uses the skin's own
 	colours and its first font set."""
-	font, here = _setting('lookandfeel.font'), config.place()
-	config.come_back(here)  # Kodi reloads the skin: Lumen settings comes back on this row
+	font = _setting('lookandfeel.font')
+	here = ready()
+	config.come_back(here)  # Lumen settings comes back on this row
 	_rpc('Settings.SetSettingValue', setting='lookandfeel.skintheme', value=value)
 	if font in config.FONTS[1:]:
 		config.come_back(here)
 		_rpc('Settings.SetSettingValue', setting='lookandfeel.font', value=font)
 
 
-def apply(change=None):
+def apply(change=None, *keep):
 	"""Puts Kodi's theme in line with the settings (and change: wanted()): a shipped one when every section has the
-	same shape, else a Custom theme written for them. Kodi reloads the skin when the theme changes."""
+	same shape, else a Custom theme written for them. Kodi reloads the skin when the theme changes, under Lumen's loading
+	sign (config.covered). keep: what to tell Kodi, to keep the choice."""
 	shapes = wanted(change)
 	now = theme()
 	if len(set(shapes.values())) == 1:
 		target = THEME[next(iter(shapes.values()))]
 	else:
 		target = CUSTOM[1] if now == CUSTOM[0] else CUSTOM[0]
-		build(shapes, target)
-		xbmc.executebuiltin('Skin.SetString(%s,%s)' % (FILED, filed()))
-	if target != now:
-		_set_theme(target)
+	if target == now:
+		for does in keep:
+			xbmc.executebuiltin(does)
+	else:
+		# at the service's start (check) the start picture stays
+		with config.covered() if keep else contextlib.nullcontext(config.place) as ready:
+			for does in keep:
+				xbmc.executebuiltin(does)
+			if target in CUSTOM:
+				build(shapes, target)
+				xbmc.executebuiltin('Skin.SetString(%s,%s)' % (FILED, filed()))
+			_set_theme(target, ready)
 	for name in CUSTOM:  # the one Kodi no longer uses
 		path = os.path.join(_media(), name + '.xbt')
 		if name != target and os.path.exists(path):
@@ -204,15 +215,13 @@ def pick():
 	choice = xbmcgui.Dialog().select(t('Corners'), [t(NAMES[s]) for s in SHAPES], preselect=SHAPES.index(now))
 	if choice < 0 or SHAPES[choice] == now:
 		return
-	xbmc.executebuiltin('Skin.SetString(%s,%s)' % (GLOBAL, SHAPES[choice]))
-	apply({'base': SHAPES[choice]})
+	apply({'base': SHAPES[choice]}, 'Skin.SetString(%s,%s)' % (GLOBAL, SHAPES[choice]))
 
 
 def toggle_custom():
 	"""action=corners_custom: Corners for each section, on or off."""
 	on = not custom()
-	xbmc.executebuiltin(('Skin.SetBool(%s)' if on else 'Skin.Reset(%s)') % CUSTOM_ON)
-	apply({'custom': on})
+	apply({'custom': on}, ('Skin.SetBool(%s)' if on else 'Skin.Reset(%s)') % CUSTOM_ON)
 
 
 def pick_section(key):
@@ -224,5 +233,4 @@ def pick_section(key):
 	if choice < 0 or (choice == 0 and not now) or (choice and SHAPES[choice - 1] == now):
 		return
 	shape = SHAPES[choice - 1] if choice else None
-	xbmc.executebuiltin('Skin.SetString(lumen_corners_%s,%s)' % (key, shape) if shape else 'Skin.Reset(lumen_corners_%s)' % key)
-	apply({key: shape})
+	apply({key: shape}, 'Skin.SetString(lumen_corners_%s,%s)' % (key, shape) if shape else 'Skin.Reset(lumen_corners_%s)' % key)

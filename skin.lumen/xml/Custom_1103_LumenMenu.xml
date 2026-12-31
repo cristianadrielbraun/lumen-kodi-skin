@@ -426,7 +426,8 @@
 						<radiowidth>44</radiowidth>
 						<radioheight>44</radioheight>
 						<onclick>Dialog.Close(1103,true)</onclick>
-						<onclick>ReloadSkin()</onclick>
+						<onclick>SetProperty(lumen.reloads,1,home)</onclick>
+						<onclick>SetFocus(9091)</onclick>
 					</control>
 					<control type="radiobutton" id="9011">
 						<!-- its light -->

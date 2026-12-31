@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.91.2" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.92.0" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
-		<import addon="plugin.video.lumen" version="0.70.0"/>
+		<import addon="plugin.video.lumen" version="0.71.0"/>
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false">
 		<res width="1920" height="1536" aspect="1920:1536" folder="xml" />
@@ -32,7 +32,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.91.2: On the Add-ons page, the light that goes from the tabs to an add-on turns into a ring sooner: what fills it is gone as it leaves the tab, so no large white block crosses the page. On the way back it only fills in again once it has reached the tab.</news>
+		<news>0.92.0: Changing the corners, Performance or the language no longer looks as if Lumen had frozen. Kodi stands still for some seconds while it loads the skin again; now Lumen shows its loading sign first, as it already did for the backgrounds and the Library's views, and goes straight back to where you were. Reload skin in the gear menu does it too.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>

@@ -46,22 +46,20 @@ def display_mode():
 	choice = dialog.select(t('Performance'), options, preselect=1 if lite else 0, useDetails=True)
 	if choice < 0 or choice == int(lite):
 		return
-	if choice == 1:
-		xbmc.executebuiltin('Skin.SetBool(%s)' % config.LITE_SETTING)
-	else:
-		xbmc.executebuiltin('Skin.Reset(%s)' % config.LITE_SETTING)
-		xbmc.executebuiltin('ActivateWindow(busydialognocancel)')
-		try:
-			refresh.add_glass()  # rows refreshed while in lite mode have no blurred glass yet
-		except Exception as e:
-			refresh.log('add_glass failed: %s' % e, xbmc.LOGWARNING)
-		finally:
-			xbmc.executebuiltin('Dialog.Close(busydialognocancel)')
-	xbmc.sleep(200)  # let the skin setting land before the rows read it
-	refresh.publish()
-	# Lite's animations and scroll speed are read when a window loads (Includes_Animations.xml, L_Scroll): reload
-	config.come_back(config.place())
-	xbmc.executebuiltin('ReloadSkin()')
+	with config.covered() as ready:
+		if choice == 1:
+			xbmc.executebuiltin('Skin.SetBool(%s)' % config.LITE_SETTING)
+		else:
+			xbmc.executebuiltin('Skin.Reset(%s)' % config.LITE_SETTING)
+			try:
+				refresh.add_glass()  # rows refreshed while in lite mode have no blurred glass yet
+			except Exception as e:
+				refresh.log('add_glass failed: %s' % e, xbmc.LOGWARNING)
+		xbmc.sleep(200)  # let the skin setting land before the rows read it
+		refresh.publish()
+		# Lite's animations and scroll speed are read when a window loads (Includes_Animations.xml, L_Scroll): reload
+		ready()
+		xbmc.executebuiltin('ReloadSkin()')
 	xbmc.sleep(1500)
 	notify(t('Performance: %s') % (t('Lite') if choice == 1 else t('Standard')))
 
@@ -99,7 +97,9 @@ def language():
 				break
 		if not xbmc.getCondVisibility('System.HasAddon(%s)' % addon):
 			return  # declined, or the download failed (Kodi says why)
-	_rpc('Settings.SetSettingValue', setting='locale.language', value=addon)  # Kodi reloads in it
+	with config.covered() as ready:
+		ready()
+		_rpc('Settings.SetSettingValue', setting='locale.language', value=addon)  # Kodi reloads in it
 
 
 META_LANGUAGES = (('', None), ('en', 'English'), ('es-MX', 'Español (Latinoamérica)'), ('es-ES', 'Español (España)'))

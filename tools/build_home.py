@@ -13,7 +13,7 @@ from xml.sax.saxutils import escape, quoteattr
 
 import build_library_tab as library
 import build_row_styles as styles
-from build_dialogs import BUILT as BUILT_PAGES, IS_BUILT, UPDATED, around, builds
+from build_dialogs import BUILT as BUILT_PAGES, IS_BUILT, UPDATED, around, builds, reload_sign
 
 ROOT = os.path.join(os.path.dirname(__file__), '..')
 OUT = os.path.join(ROOT, 'skin.lumen', 'xml', 'Home.xml')
@@ -367,7 +367,8 @@ def start_picture():
 	        '\t\t\t<animation effect="fade" start="100" end="0" time="400" tween="sine" easing="inout">Hidden</animation>',
 	        '\t\t</control>',
 	        '\t\t<include condition="Skin.HasSetting(lumen_music)">L_RecordsVeil</include>  <!-- between a page of music and the player: tools/build_records.py -->',
-	        '\t\t<include condition="!%s">L_WhoIsHere</include>  <!-- from the login: tools/build_pages.py -->' % LITE]
+	        '\t\t<include condition="!%s">L_WhoIsHere</include>  <!-- from the login: tools/build_pages.py -->' % LITE,
+	        *[line for e in reload_sign(GEAR) for line in e.lines(2)]]  # before the gear menu loads the skin again
 
 
 def gap_condition(rows, i, left=GAP):
