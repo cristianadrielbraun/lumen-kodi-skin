@@ -11,7 +11,7 @@ import xbmc
 import xbmcgui
 import xbmcvfs
 
-from lumen import config, manager, music, refresh, rowstyles, stage
+from lumen import config, manager, music, refresh, rowstyles, stage, tmdbrows
 from lumen.lang import t
 
 XML = 'script-lumen-rows.xml'
@@ -289,7 +289,8 @@ class Builder(stage.Stage):
 		if config.local_only():
 			offers = mine
 		else:
-			offers = [(t('Choose from MDBList'), 'MDBList', 'picker'), (t('Choose from TMDb'), 'TMDb', 'tmdbpicker')] + [(t(r['title']), 'Lumen', r) for r in config.BUILTIN[self.page] if r['key'] not in have and not of_library(r)] + mine
+			window = () if config.skin_before(*tmdbrows.SINCE) else [tmdbrows.built(self.page, what) for what in tmdbrows.BUILT]  # they are in TMDb's window
+			offers = [(t('Choose from MDBList'), 'MDBList', 'picker'), (t('Choose from TMDb'), 'TMDb', 'tmdbpicker')] + [(t(r['title']), 'Lumen', r) for r in config.BUILTIN[self.page] if r['key'] not in have and not of_library(r) and r['key'] not in window] + mine
 		self.offered(offers)
 
 	def offered(self, offers):

@@ -77,58 +77,68 @@
 					<control type="group">
 						<include content="L_GlideStep" condition="!Skin.HasSetting(lumen_lite)">
 							<param name="at" value="String.Contains(Window.Property(l.at),.1.)" />
-							<param name="by" value="147,0" />
+							<param name="by" value="126,0" />
 							<param name="time" value="180" />
 						</include>
 						<include content="L_GlideStep" condition="!Skin.HasSetting(lumen_lite)">
 							<param name="at" value="String.Contains(Window.Property(l.at),.2.)" />
-							<param name="by" value="147,0" />
+							<param name="by" value="126,0" />
 							<param name="time" value="180" />
 						</include>
 						<include content="L_GlideStep" condition="!Skin.HasSetting(lumen_lite)">
 							<param name="at" value="String.Contains(Window.Property(l.at),.3.)" />
-							<param name="by" value="147,0" />
+							<param name="by" value="126,0" />
 							<param name="time" value="180" />
 						</include>
 						<include content="L_GlideStep" condition="!Skin.HasSetting(lumen_lite)">
 							<param name="at" value="String.Contains(Window.Property(l.at),.4.)" />
-							<param name="by" value="147,0" />
+							<param name="by" value="126,0" />
 							<param name="time" value="180" />
 						</include>
 						<include content="L_GlideStep" condition="!Skin.HasSetting(lumen_lite)">
 							<param name="at" value="String.Contains(Window.Property(l.at),.5.)" />
-							<param name="by" value="147,0" />
+							<param name="by" value="126,0" />
+							<param name="time" value="180" />
+						</include>
+						<include content="L_GlideStep" condition="!Skin.HasSetting(lumen_lite)">
+							<param name="at" value="String.Contains(Window.Property(l.at),.6.)" />
+							<param name="by" value="126,0" />
 							<param name="time" value="180" />
 						</include>
 						<include content="L_GlideStep" condition="Skin.HasSetting(lumen_lite)">
 							<param name="at" value="String.Contains(Window.Property(l.at),.1.)" />
-							<param name="by" value="147,0" />
+							<param name="by" value="126,0" />
 							<param name="time" value="1" />
 						</include>
 						<include content="L_GlideStep" condition="Skin.HasSetting(lumen_lite)">
 							<param name="at" value="String.Contains(Window.Property(l.at),.2.)" />
-							<param name="by" value="147,0" />
+							<param name="by" value="126,0" />
 							<param name="time" value="1" />
 						</include>
 						<include content="L_GlideStep" condition="Skin.HasSetting(lumen_lite)">
 							<param name="at" value="String.Contains(Window.Property(l.at),.3.)" />
-							<param name="by" value="147,0" />
+							<param name="by" value="126,0" />
 							<param name="time" value="1" />
 						</include>
 						<include content="L_GlideStep" condition="Skin.HasSetting(lumen_lite)">
 							<param name="at" value="String.Contains(Window.Property(l.at),.4.)" />
-							<param name="by" value="147,0" />
+							<param name="by" value="126,0" />
 							<param name="time" value="1" />
 						</include>
 						<include content="L_GlideStep" condition="Skin.HasSetting(lumen_lite)">
 							<param name="at" value="String.Contains(Window.Property(l.at),.5.)" />
-							<param name="by" value="147,0" />
+							<param name="by" value="126,0" />
+							<param name="time" value="1" />
+						</include>
+						<include content="L_GlideStep" condition="Skin.HasSetting(lumen_lite)">
+							<param name="at" value="String.Contains(Window.Property(l.at),.6.)" />
+							<param name="by" value="126,0" />
 							<param name="time" value="1" />
 						</include>
 						<control type="image">
 							<left>48</left>
 							<top>96</top>
-							<width>147</width>
+							<width>126</width>
 							<height>64</height>
 							<texture border="32" colordiffuse="lumen_soft">lumen/pill.png</texture>
 						</control>
@@ -144,7 +154,7 @@
 						<!-- /light -->
 						<left>48</left>
 						<top>96</top>
-						<width>147</width>
+						<width>126</width>
 						<height>64</height>
 						<font>L_SrcL1</font>
 						<textcolor>lumen_text</textcolor>
@@ -154,8 +164,8 @@
 						<textoffsetx>0</textoffsetx>
 						<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 						<texturenofocus></texturenofocus>
-						<label>$INFO[Window.Property(l.t.new)]</label>
-						<onleft>36</onleft>
+						<label>$INFO[Window.Property(l.t.lumen)]</label>
+						<onleft>37</onleft>
 						<onright>32</onright>
 						<onup>noop</onup>
 						<ondown condition="Integer.IsGreater(Container(50).NumItems,0)">50</ondown>
@@ -168,7 +178,7 @@
 							<top>96</top>
 							<include content="L_Tapped"><param name="id" value="31" /></include>
 							<enable>false</enable>
-							<width>147</width>
+							<width>126</width>
 							<height>64</height>
 							<font>L_SrcL1</font>
 							<align>center</align>
@@ -178,20 +188,20 @@
 							<textcolor>00FFFFFF</textcolor>
 							<focusedcolor>00FFFFFF</focusedcolor>
 							<disabledcolor>00FFFFFF</disabledcolor>
-							<texturefocus border="32,32,80,32" colordiffuse="lumen_focus">lumen/fill/l48.png</texturefocus>
-							<texturenofocus border="32,32,80,32" colordiffuse="lumen_focus">lumen/fill/l48.png</texturenofocus>
+							<texturefocus border="32,32,64,32" colordiffuse="lumen_focus">lumen/fill/l32.png</texturefocus>
+							<texturenofocus border="32,32,64,32" colordiffuse="lumen_focus">lumen/fill/l32.png</texturenofocus>
 							<visible>Control.IsVisible(31)</visible>
 							<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(31)">Conditional</animation>
 							<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(31)]">Conditional</animation>
-							<animation effect="slide" start="0,0" end="24,0" time="100" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(31)">Conditional</animation>
-							<animation effect="slide" start="24,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(31)]">Conditional</animation>
+							<animation effect="slide" start="0,0" end="16,0" time="100" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(31)">Conditional</animation>
+							<animation effect="slide" start="16,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(31)]">Conditional</animation>
 						</control>
 						<control type="button">
 							<left>48</left>
 							<top>96</top>
 							<include content="L_Tapped"><param name="id" value="31" /></include>
 							<enable>false</enable>
-							<width>147</width>
+							<width>126</width>
 							<height>64</height>
 							<font>L_SrcL1</font>
 							<align>center</align>
@@ -201,8 +211,8 @@
 							<textcolor>00FFFFFF</textcolor>
 							<focusedcolor>00FFFFFF</focusedcolor>
 							<disabledcolor>00FFFFFF</disabledcolor>
-							<texturefocus border="56,32,56,32" colordiffuse="lumen_focus">lumen/fill/m48.png</texturefocus>
-							<texturenofocus border="56,32,56,32" colordiffuse="lumen_focus">lumen/fill/m48.png</texturenofocus>
+							<texturefocus border="48,32,48,32" colordiffuse="lumen_focus">lumen/fill/m32.png</texturefocus>
+							<texturenofocus border="48,32,48,32" colordiffuse="lumen_focus">lumen/fill/m32.png</texturenofocus>
 							<visible>Control.IsVisible(31)</visible>
 							<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(31)">Conditional</animation>
 							<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(31)]">Conditional</animation>
@@ -212,7 +222,7 @@
 							<top>96</top>
 							<include content="L_Tapped"><param name="id" value="31" /></include>
 							<enable>false</enable>
-							<width>147</width>
+							<width>126</width>
 							<height>64</height>
 							<font>L_SrcL1</font>
 							<align>center</align>
@@ -222,20 +232,20 @@
 							<textcolor>00FFFFFF</textcolor>
 							<focusedcolor>00FFFFFF</focusedcolor>
 							<disabledcolor>00FFFFFF</disabledcolor>
-							<texturefocus border="80,32,32,32" colordiffuse="lumen_focus">lumen/fill/r48.png</texturefocus>
-							<texturenofocus border="80,32,32,32" colordiffuse="lumen_focus">lumen/fill/r48.png</texturenofocus>
+							<texturefocus border="64,32,32,32" colordiffuse="lumen_focus">lumen/fill/r32.png</texturefocus>
+							<texturenofocus border="64,32,32,32" colordiffuse="lumen_focus">lumen/fill/r32.png</texturenofocus>
 							<visible>Control.IsVisible(31)</visible>
 							<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(31)">Conditional</animation>
 							<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(31)]">Conditional</animation>
-							<animation effect="slide" start="0,0" end="-24,0" time="100" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(31)">Conditional</animation>
-							<animation effect="slide" start="-24,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(31)]">Conditional</animation>
+							<animation effect="slide" start="0,0" end="-16,0" time="100" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(31)">Conditional</animation>
+							<animation effect="slide" start="-16,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(31)]">Conditional</animation>
 						</control>
 						<control type="button">
 							<left>48</left>
 							<top>96</top>
 							<include content="L_Tapped"><param name="id" value="31" /></include>
 							<enable>false</enable>
-							<width>147</width>
+							<width>126</width>
 							<height>64</height>
 							<font>L_SrcL1</font>
 							<align>center</align>
@@ -262,9 +272,9 @@
 							<texturefocus />
 						</include>
 						<!-- /light -->
-						<left>195</left>
+						<left>174</left>
 						<top>96</top>
-						<width>147</width>
+						<width>126</width>
 						<height>64</height>
 						<font>L_SrcL1</font>
 						<textcolor>lumen_text</textcolor>
@@ -274,7 +284,7 @@
 						<textoffsetx>0</textoffsetx>
 						<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 						<texturenofocus></texturenofocus>
-						<label>$INFO[Window.Property(l.t.best)]</label>
+						<label>$INFO[Window.Property(l.t.new)]</label>
 						<onleft>31</onleft>
 						<onright>33</onright>
 						<onup>noop</onup>
@@ -284,11 +294,11 @@
 					<!-- its light -->
 					<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 						<control type="button">
-							<left>195</left>
+							<left>174</left>
 							<top>96</top>
 							<include content="L_Tapped"><param name="id" value="32" /></include>
 							<enable>false</enable>
-							<width>147</width>
+							<width>126</width>
 							<height>64</height>
 							<font>L_SrcL1</font>
 							<align>center</align>
@@ -298,20 +308,20 @@
 							<textcolor>00FFFFFF</textcolor>
 							<focusedcolor>00FFFFFF</focusedcolor>
 							<disabledcolor>00FFFFFF</disabledcolor>
-							<texturefocus border="32,32,80,32" colordiffuse="lumen_focus">lumen/fill/l48.png</texturefocus>
-							<texturenofocus border="32,32,80,32" colordiffuse="lumen_focus">lumen/fill/l48.png</texturenofocus>
+							<texturefocus border="32,32,64,32" colordiffuse="lumen_focus">lumen/fill/l32.png</texturefocus>
+							<texturenofocus border="32,32,64,32" colordiffuse="lumen_focus">lumen/fill/l32.png</texturenofocus>
 							<visible>Control.IsVisible(32)</visible>
 							<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(32)">Conditional</animation>
 							<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(32)]">Conditional</animation>
-							<animation effect="slide" start="0,0" end="24,0" time="100" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(32)">Conditional</animation>
-							<animation effect="slide" start="24,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(32)]">Conditional</animation>
+							<animation effect="slide" start="0,0" end="16,0" time="100" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(32)">Conditional</animation>
+							<animation effect="slide" start="16,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(32)]">Conditional</animation>
 						</control>
 						<control type="button">
-							<left>195</left>
+							<left>174</left>
 							<top>96</top>
 							<include content="L_Tapped"><param name="id" value="32" /></include>
 							<enable>false</enable>
-							<width>147</width>
+							<width>126</width>
 							<height>64</height>
 							<font>L_SrcL1</font>
 							<align>center</align>
@@ -321,18 +331,18 @@
 							<textcolor>00FFFFFF</textcolor>
 							<focusedcolor>00FFFFFF</focusedcolor>
 							<disabledcolor>00FFFFFF</disabledcolor>
-							<texturefocus border="56,32,56,32" colordiffuse="lumen_focus">lumen/fill/m48.png</texturefocus>
-							<texturenofocus border="56,32,56,32" colordiffuse="lumen_focus">lumen/fill/m48.png</texturenofocus>
+							<texturefocus border="48,32,48,32" colordiffuse="lumen_focus">lumen/fill/m32.png</texturefocus>
+							<texturenofocus border="48,32,48,32" colordiffuse="lumen_focus">lumen/fill/m32.png</texturenofocus>
 							<visible>Control.IsVisible(32)</visible>
 							<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(32)">Conditional</animation>
 							<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(32)]">Conditional</animation>
 						</control>
 						<control type="button">
-							<left>195</left>
+							<left>174</left>
 							<top>96</top>
 							<include content="L_Tapped"><param name="id" value="32" /></include>
 							<enable>false</enable>
-							<width>147</width>
+							<width>126</width>
 							<height>64</height>
 							<font>L_SrcL1</font>
 							<align>center</align>
@@ -342,20 +352,20 @@
 							<textcolor>00FFFFFF</textcolor>
 							<focusedcolor>00FFFFFF</focusedcolor>
 							<disabledcolor>00FFFFFF</disabledcolor>
-							<texturefocus border="80,32,32,32" colordiffuse="lumen_focus">lumen/fill/r48.png</texturefocus>
-							<texturenofocus border="80,32,32,32" colordiffuse="lumen_focus">lumen/fill/r48.png</texturenofocus>
+							<texturefocus border="64,32,32,32" colordiffuse="lumen_focus">lumen/fill/r32.png</texturefocus>
+							<texturenofocus border="64,32,32,32" colordiffuse="lumen_focus">lumen/fill/r32.png</texturenofocus>
 							<visible>Control.IsVisible(32)</visible>
 							<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(32)">Conditional</animation>
 							<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(32)]">Conditional</animation>
-							<animation effect="slide" start="0,0" end="-24,0" time="100" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(32)">Conditional</animation>
-							<animation effect="slide" start="-24,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(32)]">Conditional</animation>
+							<animation effect="slide" start="0,0" end="-16,0" time="100" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(32)">Conditional</animation>
+							<animation effect="slide" start="-16,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(32)]">Conditional</animation>
 						</control>
 						<control type="button">
-							<left>195</left>
+							<left>174</left>
 							<top>96</top>
 							<include content="L_Tapped"><param name="id" value="32" /></include>
 							<enable>false</enable>
-							<width>147</width>
+							<width>126</width>
 							<height>64</height>
 							<font>L_SrcL1</font>
 							<align>center</align>
@@ -382,9 +392,9 @@
 							<texturefocus />
 						</include>
 						<!-- /light -->
-						<left>342</left>
+						<left>300</left>
 						<top>96</top>
-						<width>147</width>
+						<width>126</width>
 						<height>64</height>
 						<font>L_SrcL1</font>
 						<textcolor>lumen_text</textcolor>
@@ -394,7 +404,7 @@
 						<textoffsetx>0</textoffsetx>
 						<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 						<texturenofocus></texturenofocus>
-						<label>$INFO[Window.Property(l.t.services)]</label>
+						<label>$INFO[Window.Property(l.t.best)]</label>
 						<onleft>32</onleft>
 						<onright>34</onright>
 						<onup>noop</onup>
@@ -404,11 +414,11 @@
 					<!-- its light -->
 					<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 						<control type="button">
-							<left>342</left>
+							<left>300</left>
 							<top>96</top>
 							<include content="L_Tapped"><param name="id" value="33" /></include>
 							<enable>false</enable>
-							<width>147</width>
+							<width>126</width>
 							<height>64</height>
 							<font>L_SrcL1</font>
 							<align>center</align>
@@ -418,20 +428,20 @@
 							<textcolor>00FFFFFF</textcolor>
 							<focusedcolor>00FFFFFF</focusedcolor>
 							<disabledcolor>00FFFFFF</disabledcolor>
-							<texturefocus border="32,32,80,32" colordiffuse="lumen_focus">lumen/fill/l48.png</texturefocus>
-							<texturenofocus border="32,32,80,32" colordiffuse="lumen_focus">lumen/fill/l48.png</texturenofocus>
+							<texturefocus border="32,32,64,32" colordiffuse="lumen_focus">lumen/fill/l32.png</texturefocus>
+							<texturenofocus border="32,32,64,32" colordiffuse="lumen_focus">lumen/fill/l32.png</texturenofocus>
 							<visible>Control.IsVisible(33)</visible>
 							<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(33)">Conditional</animation>
 							<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(33)]">Conditional</animation>
-							<animation effect="slide" start="0,0" end="24,0" time="100" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(33)">Conditional</animation>
-							<animation effect="slide" start="24,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(33)]">Conditional</animation>
+							<animation effect="slide" start="0,0" end="16,0" time="100" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(33)">Conditional</animation>
+							<animation effect="slide" start="16,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(33)]">Conditional</animation>
 						</control>
 						<control type="button">
-							<left>342</left>
+							<left>300</left>
 							<top>96</top>
 							<include content="L_Tapped"><param name="id" value="33" /></include>
 							<enable>false</enable>
-							<width>147</width>
+							<width>126</width>
 							<height>64</height>
 							<font>L_SrcL1</font>
 							<align>center</align>
@@ -441,18 +451,18 @@
 							<textcolor>00FFFFFF</textcolor>
 							<focusedcolor>00FFFFFF</focusedcolor>
 							<disabledcolor>00FFFFFF</disabledcolor>
-							<texturefocus border="56,32,56,32" colordiffuse="lumen_focus">lumen/fill/m48.png</texturefocus>
-							<texturenofocus border="56,32,56,32" colordiffuse="lumen_focus">lumen/fill/m48.png</texturenofocus>
+							<texturefocus border="48,32,48,32" colordiffuse="lumen_focus">lumen/fill/m32.png</texturefocus>
+							<texturenofocus border="48,32,48,32" colordiffuse="lumen_focus">lumen/fill/m32.png</texturenofocus>
 							<visible>Control.IsVisible(33)</visible>
 							<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(33)">Conditional</animation>
 							<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(33)]">Conditional</animation>
 						</control>
 						<control type="button">
-							<left>342</left>
+							<left>300</left>
 							<top>96</top>
 							<include content="L_Tapped"><param name="id" value="33" /></include>
 							<enable>false</enable>
-							<width>147</width>
+							<width>126</width>
 							<height>64</height>
 							<font>L_SrcL1</font>
 							<align>center</align>
@@ -462,20 +472,20 @@
 							<textcolor>00FFFFFF</textcolor>
 							<focusedcolor>00FFFFFF</focusedcolor>
 							<disabledcolor>00FFFFFF</disabledcolor>
-							<texturefocus border="80,32,32,32" colordiffuse="lumen_focus">lumen/fill/r48.png</texturefocus>
-							<texturenofocus border="80,32,32,32" colordiffuse="lumen_focus">lumen/fill/r48.png</texturenofocus>
+							<texturefocus border="64,32,32,32" colordiffuse="lumen_focus">lumen/fill/r32.png</texturefocus>
+							<texturenofocus border="64,32,32,32" colordiffuse="lumen_focus">lumen/fill/r32.png</texturenofocus>
 							<visible>Control.IsVisible(33)</visible>
 							<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(33)">Conditional</animation>
 							<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(33)]">Conditional</animation>
-							<animation effect="slide" start="0,0" end="-24,0" time="100" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(33)">Conditional</animation>
-							<animation effect="slide" start="-24,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(33)]">Conditional</animation>
+							<animation effect="slide" start="0,0" end="-16,0" time="100" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(33)">Conditional</animation>
+							<animation effect="slide" start="-16,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(33)]">Conditional</animation>
 						</control>
 						<control type="button">
-							<left>342</left>
+							<left>300</left>
 							<top>96</top>
 							<include content="L_Tapped"><param name="id" value="33" /></include>
 							<enable>false</enable>
-							<width>147</width>
+							<width>126</width>
 							<height>64</height>
 							<font>L_SrcL1</font>
 							<align>center</align>
@@ -502,9 +512,9 @@
 							<texturefocus />
 						</include>
 						<!-- /light -->
-						<left>489</left>
+						<left>426</left>
 						<top>96</top>
-						<width>147</width>
+						<width>126</width>
 						<height>64</height>
 						<font>L_SrcL1</font>
 						<textcolor>lumen_text</textcolor>
@@ -514,7 +524,7 @@
 						<textoffsetx>0</textoffsetx>
 						<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 						<texturenofocus></texturenofocus>
-						<label>$INFO[Window.Property(l.t.topics)]</label>
+						<label>$INFO[Window.Property(l.t.services)]</label>
 						<onleft>33</onleft>
 						<onright>35</onright>
 						<onup>noop</onup>
@@ -524,11 +534,11 @@
 					<!-- its light -->
 					<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 						<control type="button">
-							<left>489</left>
+							<left>426</left>
 							<top>96</top>
 							<include content="L_Tapped"><param name="id" value="34" /></include>
 							<enable>false</enable>
-							<width>147</width>
+							<width>126</width>
 							<height>64</height>
 							<font>L_SrcL1</font>
 							<align>center</align>
@@ -538,20 +548,20 @@
 							<textcolor>00FFFFFF</textcolor>
 							<focusedcolor>00FFFFFF</focusedcolor>
 							<disabledcolor>00FFFFFF</disabledcolor>
-							<texturefocus border="32,32,80,32" colordiffuse="lumen_focus">lumen/fill/l48.png</texturefocus>
-							<texturenofocus border="32,32,80,32" colordiffuse="lumen_focus">lumen/fill/l48.png</texturenofocus>
+							<texturefocus border="32,32,64,32" colordiffuse="lumen_focus">lumen/fill/l32.png</texturefocus>
+							<texturenofocus border="32,32,64,32" colordiffuse="lumen_focus">lumen/fill/l32.png</texturenofocus>
 							<visible>Control.IsVisible(34)</visible>
 							<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(34)">Conditional</animation>
 							<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(34)]">Conditional</animation>
-							<animation effect="slide" start="0,0" end="24,0" time="100" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(34)">Conditional</animation>
-							<animation effect="slide" start="24,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(34)]">Conditional</animation>
+							<animation effect="slide" start="0,0" end="16,0" time="100" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(34)">Conditional</animation>
+							<animation effect="slide" start="16,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(34)]">Conditional</animation>
 						</control>
 						<control type="button">
-							<left>489</left>
+							<left>426</left>
 							<top>96</top>
 							<include content="L_Tapped"><param name="id" value="34" /></include>
 							<enable>false</enable>
-							<width>147</width>
+							<width>126</width>
 							<height>64</height>
 							<font>L_SrcL1</font>
 							<align>center</align>
@@ -561,18 +571,18 @@
 							<textcolor>00FFFFFF</textcolor>
 							<focusedcolor>00FFFFFF</focusedcolor>
 							<disabledcolor>00FFFFFF</disabledcolor>
-							<texturefocus border="56,32,56,32" colordiffuse="lumen_focus">lumen/fill/m48.png</texturefocus>
-							<texturenofocus border="56,32,56,32" colordiffuse="lumen_focus">lumen/fill/m48.png</texturenofocus>
+							<texturefocus border="48,32,48,32" colordiffuse="lumen_focus">lumen/fill/m32.png</texturefocus>
+							<texturenofocus border="48,32,48,32" colordiffuse="lumen_focus">lumen/fill/m32.png</texturenofocus>
 							<visible>Control.IsVisible(34)</visible>
 							<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(34)">Conditional</animation>
 							<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(34)]">Conditional</animation>
 						</control>
 						<control type="button">
-							<left>489</left>
+							<left>426</left>
 							<top>96</top>
 							<include content="L_Tapped"><param name="id" value="34" /></include>
 							<enable>false</enable>
-							<width>147</width>
+							<width>126</width>
 							<height>64</height>
 							<font>L_SrcL1</font>
 							<align>center</align>
@@ -582,20 +592,20 @@
 							<textcolor>00FFFFFF</textcolor>
 							<focusedcolor>00FFFFFF</focusedcolor>
 							<disabledcolor>00FFFFFF</disabledcolor>
-							<texturefocus border="80,32,32,32" colordiffuse="lumen_focus">lumen/fill/r48.png</texturefocus>
-							<texturenofocus border="80,32,32,32" colordiffuse="lumen_focus">lumen/fill/r48.png</texturenofocus>
+							<texturefocus border="64,32,32,32" colordiffuse="lumen_focus">lumen/fill/r32.png</texturefocus>
+							<texturenofocus border="64,32,32,32" colordiffuse="lumen_focus">lumen/fill/r32.png</texturenofocus>
 							<visible>Control.IsVisible(34)</visible>
 							<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(34)">Conditional</animation>
 							<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(34)]">Conditional</animation>
-							<animation effect="slide" start="0,0" end="-24,0" time="100" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(34)">Conditional</animation>
-							<animation effect="slide" start="-24,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(34)]">Conditional</animation>
+							<animation effect="slide" start="0,0" end="-16,0" time="100" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(34)">Conditional</animation>
+							<animation effect="slide" start="-16,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(34)]">Conditional</animation>
 						</control>
 						<control type="button">
-							<left>489</left>
+							<left>426</left>
 							<top>96</top>
 							<include content="L_Tapped"><param name="id" value="34" /></include>
 							<enable>false</enable>
-							<width>147</width>
+							<width>126</width>
 							<height>64</height>
 							<font>L_SrcL1</font>
 							<align>center</align>
@@ -622,9 +632,9 @@
 							<texturefocus />
 						</include>
 						<!-- /light -->
-						<left>636</left>
+						<left>552</left>
 						<top>96</top>
-						<width>147</width>
+						<width>126</width>
 						<height>64</height>
 						<font>L_SrcL1</font>
 						<textcolor>lumen_text</textcolor>
@@ -634,7 +644,7 @@
 						<textoffsetx>0</textoffsetx>
 						<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 						<texturenofocus></texturenofocus>
-						<label>$INFO[Window.Property(l.t.studios)]</label>
+						<label>$INFO[Window.Property(l.t.topics)]</label>
 						<onleft>34</onleft>
 						<onright>36</onright>
 						<onup>noop</onup>
@@ -644,11 +654,11 @@
 					<!-- its light -->
 					<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 						<control type="button">
-							<left>636</left>
+							<left>552</left>
 							<top>96</top>
 							<include content="L_Tapped"><param name="id" value="35" /></include>
 							<enable>false</enable>
-							<width>147</width>
+							<width>126</width>
 							<height>64</height>
 							<font>L_SrcL1</font>
 							<align>center</align>
@@ -658,20 +668,20 @@
 							<textcolor>00FFFFFF</textcolor>
 							<focusedcolor>00FFFFFF</focusedcolor>
 							<disabledcolor>00FFFFFF</disabledcolor>
-							<texturefocus border="32,32,80,32" colordiffuse="lumen_focus">lumen/fill/l48.png</texturefocus>
-							<texturenofocus border="32,32,80,32" colordiffuse="lumen_focus">lumen/fill/l48.png</texturenofocus>
+							<texturefocus border="32,32,64,32" colordiffuse="lumen_focus">lumen/fill/l32.png</texturefocus>
+							<texturenofocus border="32,32,64,32" colordiffuse="lumen_focus">lumen/fill/l32.png</texturenofocus>
 							<visible>Control.IsVisible(35)</visible>
 							<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(35)">Conditional</animation>
 							<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(35)]">Conditional</animation>
-							<animation effect="slide" start="0,0" end="24,0" time="100" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(35)">Conditional</animation>
-							<animation effect="slide" start="24,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(35)]">Conditional</animation>
+							<animation effect="slide" start="0,0" end="16,0" time="100" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(35)">Conditional</animation>
+							<animation effect="slide" start="16,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(35)]">Conditional</animation>
 						</control>
 						<control type="button">
-							<left>636</left>
+							<left>552</left>
 							<top>96</top>
 							<include content="L_Tapped"><param name="id" value="35" /></include>
 							<enable>false</enable>
-							<width>147</width>
+							<width>126</width>
 							<height>64</height>
 							<font>L_SrcL1</font>
 							<align>center</align>
@@ -681,18 +691,18 @@
 							<textcolor>00FFFFFF</textcolor>
 							<focusedcolor>00FFFFFF</focusedcolor>
 							<disabledcolor>00FFFFFF</disabledcolor>
-							<texturefocus border="56,32,56,32" colordiffuse="lumen_focus">lumen/fill/m48.png</texturefocus>
-							<texturenofocus border="56,32,56,32" colordiffuse="lumen_focus">lumen/fill/m48.png</texturenofocus>
+							<texturefocus border="48,32,48,32" colordiffuse="lumen_focus">lumen/fill/m32.png</texturefocus>
+							<texturenofocus border="48,32,48,32" colordiffuse="lumen_focus">lumen/fill/m32.png</texturenofocus>
 							<visible>Control.IsVisible(35)</visible>
 							<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(35)">Conditional</animation>
 							<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(35)]">Conditional</animation>
 						</control>
 						<control type="button">
-							<left>636</left>
+							<left>552</left>
 							<top>96</top>
 							<include content="L_Tapped"><param name="id" value="35" /></include>
 							<enable>false</enable>
-							<width>147</width>
+							<width>126</width>
 							<height>64</height>
 							<font>L_SrcL1</font>
 							<align>center</align>
@@ -702,20 +712,20 @@
 							<textcolor>00FFFFFF</textcolor>
 							<focusedcolor>00FFFFFF</focusedcolor>
 							<disabledcolor>00FFFFFF</disabledcolor>
-							<texturefocus border="80,32,32,32" colordiffuse="lumen_focus">lumen/fill/r48.png</texturefocus>
-							<texturenofocus border="80,32,32,32" colordiffuse="lumen_focus">lumen/fill/r48.png</texturenofocus>
+							<texturefocus border="64,32,32,32" colordiffuse="lumen_focus">lumen/fill/r32.png</texturefocus>
+							<texturenofocus border="64,32,32,32" colordiffuse="lumen_focus">lumen/fill/r32.png</texturenofocus>
 							<visible>Control.IsVisible(35)</visible>
 							<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(35)">Conditional</animation>
 							<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(35)]">Conditional</animation>
-							<animation effect="slide" start="0,0" end="-24,0" time="100" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(35)">Conditional</animation>
-							<animation effect="slide" start="-24,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(35)]">Conditional</animation>
+							<animation effect="slide" start="0,0" end="-16,0" time="100" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(35)">Conditional</animation>
+							<animation effect="slide" start="-16,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(35)]">Conditional</animation>
 						</control>
 						<control type="button">
-							<left>636</left>
+							<left>552</left>
 							<top>96</top>
 							<include content="L_Tapped"><param name="id" value="35" /></include>
 							<enable>false</enable>
-							<width>147</width>
+							<width>126</width>
 							<height>64</height>
 							<font>L_SrcL1</font>
 							<align>center</align>
@@ -742,9 +752,9 @@
 							<texturefocus />
 						</include>
 						<!-- /light -->
-						<left>783</left>
+						<left>678</left>
 						<top>96</top>
-						<width>147</width>
+						<width>126</width>
 						<height>64</height>
 						<font>L_SrcL1</font>
 						<textcolor>lumen_text</textcolor>
@@ -754,9 +764,9 @@
 						<textoffsetx>0</textoffsetx>
 						<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
 						<texturenofocus></texturenofocus>
-						<label>$INFO[Window.Property(l.t.genres)]</label>
+						<label>$INFO[Window.Property(l.t.studios)]</label>
 						<onleft>35</onleft>
-						<onright>31</onright>
+						<onright>37</onright>
 						<onup>noop</onup>
 						<ondown condition="Integer.IsGreater(Container(50).NumItems,0)">50</ondown>
 						<ondown>noop</ondown>
@@ -764,11 +774,11 @@
 					<!-- its light -->
 					<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 						<control type="button">
-							<left>783</left>
+							<left>678</left>
 							<top>96</top>
 							<include content="L_Tapped"><param name="id" value="36" /></include>
 							<enable>false</enable>
-							<width>147</width>
+							<width>126</width>
 							<height>64</height>
 							<font>L_SrcL1</font>
 							<align>center</align>
@@ -778,20 +788,20 @@
 							<textcolor>00FFFFFF</textcolor>
 							<focusedcolor>00FFFFFF</focusedcolor>
 							<disabledcolor>00FFFFFF</disabledcolor>
-							<texturefocus border="32,32,80,32" colordiffuse="lumen_focus">lumen/fill/l48.png</texturefocus>
-							<texturenofocus border="32,32,80,32" colordiffuse="lumen_focus">lumen/fill/l48.png</texturenofocus>
+							<texturefocus border="32,32,64,32" colordiffuse="lumen_focus">lumen/fill/l32.png</texturefocus>
+							<texturenofocus border="32,32,64,32" colordiffuse="lumen_focus">lumen/fill/l32.png</texturenofocus>
 							<visible>Control.IsVisible(36)</visible>
 							<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(36)">Conditional</animation>
 							<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(36)]">Conditional</animation>
-							<animation effect="slide" start="0,0" end="24,0" time="100" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(36)">Conditional</animation>
-							<animation effect="slide" start="24,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(36)]">Conditional</animation>
+							<animation effect="slide" start="0,0" end="16,0" time="100" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(36)">Conditional</animation>
+							<animation effect="slide" start="16,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(36)]">Conditional</animation>
 						</control>
 						<control type="button">
-							<left>783</left>
+							<left>678</left>
 							<top>96</top>
 							<include content="L_Tapped"><param name="id" value="36" /></include>
 							<enable>false</enable>
-							<width>147</width>
+							<width>126</width>
 							<height>64</height>
 							<font>L_SrcL1</font>
 							<align>center</align>
@@ -801,18 +811,18 @@
 							<textcolor>00FFFFFF</textcolor>
 							<focusedcolor>00FFFFFF</focusedcolor>
 							<disabledcolor>00FFFFFF</disabledcolor>
-							<texturefocus border="56,32,56,32" colordiffuse="lumen_focus">lumen/fill/m48.png</texturefocus>
-							<texturenofocus border="56,32,56,32" colordiffuse="lumen_focus">lumen/fill/m48.png</texturenofocus>
+							<texturefocus border="48,32,48,32" colordiffuse="lumen_focus">lumen/fill/m32.png</texturefocus>
+							<texturenofocus border="48,32,48,32" colordiffuse="lumen_focus">lumen/fill/m32.png</texturenofocus>
 							<visible>Control.IsVisible(36)</visible>
 							<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(36)">Conditional</animation>
 							<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(36)]">Conditional</animation>
 						</control>
 						<control type="button">
-							<left>783</left>
+							<left>678</left>
 							<top>96</top>
 							<include content="L_Tapped"><param name="id" value="36" /></include>
 							<enable>false</enable>
-							<width>147</width>
+							<width>126</width>
 							<height>64</height>
 							<font>L_SrcL1</font>
 							<align>center</align>
@@ -822,20 +832,20 @@
 							<textcolor>00FFFFFF</textcolor>
 							<focusedcolor>00FFFFFF</focusedcolor>
 							<disabledcolor>00FFFFFF</disabledcolor>
-							<texturefocus border="80,32,32,32" colordiffuse="lumen_focus">lumen/fill/r48.png</texturefocus>
-							<texturenofocus border="80,32,32,32" colordiffuse="lumen_focus">lumen/fill/r48.png</texturenofocus>
+							<texturefocus border="64,32,32,32" colordiffuse="lumen_focus">lumen/fill/r32.png</texturefocus>
+							<texturenofocus border="64,32,32,32" colordiffuse="lumen_focus">lumen/fill/r32.png</texturenofocus>
 							<visible>Control.IsVisible(36)</visible>
 							<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(36)">Conditional</animation>
 							<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(36)]">Conditional</animation>
-							<animation effect="slide" start="0,0" end="-24,0" time="100" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(36)">Conditional</animation>
-							<animation effect="slide" start="-24,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(36)]">Conditional</animation>
+							<animation effect="slide" start="0,0" end="-16,0" time="100" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(36)">Conditional</animation>
+							<animation effect="slide" start="-16,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(36)]">Conditional</animation>
 						</control>
 						<control type="button">
-							<left>783</left>
+							<left>678</left>
 							<top>96</top>
 							<include content="L_Tapped"><param name="id" value="36" /></include>
 							<enable>false</enable>
-							<width>147</width>
+							<width>126</width>
 							<height>64</height>
 							<font>L_SrcL1</font>
 							<align>center</align>
@@ -850,6 +860,126 @@
 							<visible>Control.IsVisible(36)</visible>
 							<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(36)">Conditional</animation>
 							<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(36)]">Conditional</animation>
+						</control>
+					</include>
+					<!-- /light -->
+					<control type="button" id="37">
+						<!-- its light -->
+						<include content="L_Tap"><param name="id" value="37" /></include>
+						<include content="L_Tapped"><param name="id" value="37" /></include>
+						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+							<focusedcolor>lumen_text</focusedcolor>
+							<texturefocus />
+						</include>
+						<!-- /light -->
+						<left>804</left>
+						<top>96</top>
+						<width>126</width>
+						<height>64</height>
+						<font>L_SrcL1</font>
+						<textcolor>lumen_text</textcolor>
+						<focusedcolor>lumen_focus_text</focusedcolor>
+						<align>center</align>
+						<aligny>center</aligny>
+						<textoffsetx>0</textoffsetx>
+						<texturefocus border="32" colordiffuse="lumen_focus">lumen/pill.png</texturefocus>
+						<texturenofocus></texturenofocus>
+						<label>$INFO[Window.Property(l.t.genres)]</label>
+						<onleft>36</onleft>
+						<onright>31</onright>
+						<onup>noop</onup>
+						<ondown condition="Integer.IsGreater(Container(50).NumItems,0)">50</ondown>
+						<ondown>noop</ondown>
+					</control>
+					<!-- its light -->
+					<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+						<control type="button">
+							<left>804</left>
+							<top>96</top>
+							<include content="L_Tapped"><param name="id" value="37" /></include>
+							<enable>false</enable>
+							<width>126</width>
+							<height>64</height>
+							<font>L_SrcL1</font>
+							<align>center</align>
+							<aligny>center</aligny>
+							<textoffsetx>0</textoffsetx>
+							<label>$INFO[Control.GetLabel(37)]</label>
+							<textcolor>00FFFFFF</textcolor>
+							<focusedcolor>00FFFFFF</focusedcolor>
+							<disabledcolor>00FFFFFF</disabledcolor>
+							<texturefocus border="32,32,64,32" colordiffuse="lumen_focus">lumen/fill/l32.png</texturefocus>
+							<texturenofocus border="32,32,64,32" colordiffuse="lumen_focus">lumen/fill/l32.png</texturenofocus>
+							<visible>Control.IsVisible(37)</visible>
+							<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(37)">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(37)]">Conditional</animation>
+							<animation effect="slide" start="0,0" end="16,0" time="100" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(37)">Conditional</animation>
+							<animation effect="slide" start="16,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(37)]">Conditional</animation>
+						</control>
+						<control type="button">
+							<left>804</left>
+							<top>96</top>
+							<include content="L_Tapped"><param name="id" value="37" /></include>
+							<enable>false</enable>
+							<width>126</width>
+							<height>64</height>
+							<font>L_SrcL1</font>
+							<align>center</align>
+							<aligny>center</aligny>
+							<textoffsetx>0</textoffsetx>
+							<label>$INFO[Control.GetLabel(37)]</label>
+							<textcolor>00FFFFFF</textcolor>
+							<focusedcolor>00FFFFFF</focusedcolor>
+							<disabledcolor>00FFFFFF</disabledcolor>
+							<texturefocus border="48,32,48,32" colordiffuse="lumen_focus">lumen/fill/m32.png</texturefocus>
+							<texturenofocus border="48,32,48,32" colordiffuse="lumen_focus">lumen/fill/m32.png</texturenofocus>
+							<visible>Control.IsVisible(37)</visible>
+							<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(37)">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(37)]">Conditional</animation>
+						</control>
+						<control type="button">
+							<left>804</left>
+							<top>96</top>
+							<include content="L_Tapped"><param name="id" value="37" /></include>
+							<enable>false</enable>
+							<width>126</width>
+							<height>64</height>
+							<font>L_SrcL1</font>
+							<align>center</align>
+							<aligny>center</aligny>
+							<textoffsetx>0</textoffsetx>
+							<label>$INFO[Control.GetLabel(37)]</label>
+							<textcolor>00FFFFFF</textcolor>
+							<focusedcolor>00FFFFFF</focusedcolor>
+							<disabledcolor>00FFFFFF</disabledcolor>
+							<texturefocus border="64,32,32,32" colordiffuse="lumen_focus">lumen/fill/r32.png</texturefocus>
+							<texturenofocus border="64,32,32,32" colordiffuse="lumen_focus">lumen/fill/r32.png</texturenofocus>
+							<visible>Control.IsVisible(37)</visible>
+							<animation effect="fade" start="100" end="0" time="90" delay="50" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(37)">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="50" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(37)]">Conditional</animation>
+							<animation effect="slide" start="0,0" end="-16,0" time="100" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(37)">Conditional</animation>
+							<animation effect="slide" start="-16,0" end="0,0" time="220" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(37)]">Conditional</animation>
+						</control>
+						<control type="button">
+							<left>804</left>
+							<top>96</top>
+							<include content="L_Tapped"><param name="id" value="37" /></include>
+							<enable>false</enable>
+							<width>126</width>
+							<height>64</height>
+							<font>L_SrcL1</font>
+							<align>center</align>
+							<aligny>center</aligny>
+							<textoffsetx>0</textoffsetx>
+							<label>$INFO[Control.GetLabel(37)]</label>
+							<textcolor>lumen_focus_text</textcolor>
+							<focusedcolor>lumen_focus_text</focusedcolor>
+							<disabledcolor>lumen_focus_text</disabledcolor>
+							<texturefocus />
+							<texturenofocus />
+							<visible>Control.IsVisible(37)</visible>
+							<animation effect="fade" start="100" end="0" time="120" tween="cubic" easing="out" reversible="false" condition="!Control.HasFocus(37)">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="150" tween="cubic" easing="out" reversible="false" condition="![!Control.HasFocus(37)]">Conditional</animation>
 						</control>
 					</include>
 					<!-- /light -->
@@ -916,12 +1046,13 @@
 								<height>778</height>
 								<orientation>vertical</orientation>
 								<scrolltime tween="cubic" easing="out">200</scrolltime>
-								<onup condition="String.IsEqual(Window.Property(l.tab),new) + !!String.IsEmpty(Window.Property(l.person))">31</onup>
-								<onup condition="String.IsEqual(Window.Property(l.tab),best) + !!String.IsEmpty(Window.Property(l.person))">32</onup>
-								<onup condition="String.IsEqual(Window.Property(l.tab),services) + !!String.IsEmpty(Window.Property(l.person))">33</onup>
-								<onup condition="String.IsEqual(Window.Property(l.tab),topics) + !!String.IsEmpty(Window.Property(l.person))">34</onup>
-								<onup condition="String.IsEqual(Window.Property(l.tab),studios) + !!String.IsEmpty(Window.Property(l.person))">35</onup>
-								<onup condition="String.IsEqual(Window.Property(l.tab),genres) + !!String.IsEmpty(Window.Property(l.person))">36</onup>
+								<onup condition="String.IsEqual(Window.Property(l.tab),lumen) + !!String.IsEmpty(Window.Property(l.person))">31</onup>
+								<onup condition="String.IsEqual(Window.Property(l.tab),new) + !!String.IsEmpty(Window.Property(l.person))">32</onup>
+								<onup condition="String.IsEqual(Window.Property(l.tab),best) + !!String.IsEmpty(Window.Property(l.person))">33</onup>
+								<onup condition="String.IsEqual(Window.Property(l.tab),services) + !!String.IsEmpty(Window.Property(l.person))">34</onup>
+								<onup condition="String.IsEqual(Window.Property(l.tab),topics) + !!String.IsEmpty(Window.Property(l.person))">35</onup>
+								<onup condition="String.IsEqual(Window.Property(l.tab),studios) + !!String.IsEmpty(Window.Property(l.person))">36</onup>
+								<onup condition="String.IsEqual(Window.Property(l.tab),genres) + !!String.IsEmpty(Window.Property(l.person))">37</onup>
 								<ondown>noop</ondown>
 								<onleft>noop</onleft>
 								<onright condition="!String.IsEmpty(Window.Property(l.has))">41</onright>
@@ -1066,7 +1197,7 @@
 									<control type="label">
 										<left>16</left>
 										<top>196</top>
-										<width>250</width>
+										<width>396</width>
 										<height>28</height>
 										<font>L_Small</font>
 										<textcolor>99FFFFFF</textcolor>
@@ -1074,21 +1205,6 @@
 										<aligny>center</aligny>
 										<label>$INFO[ListItem.Label2]</label>
 										<scroll>false</scroll>
-									</control>
-									<control type="group">
-										<control type="label">
-											<left>262</left>
-											<top>196</top>
-											<width>150</width>
-											<height>28</height>
-											<font>L_Small</font>
-											<textcolor>99FFFFFF</textcolor>
-											<selectedcolor>99FFFFFF</selectedcolor>
-											<align>right</align>
-											<aligny>center</aligny>
-											<label>$INFO[ListItem.Property(updated)]</label>
-											<scroll>false</scroll>
-										</control>
 									</control>
 								</itemlayout>
 								<focusedlayout width="456" height="248">
@@ -1231,7 +1347,7 @@
 									<control type="label">
 										<left>16</left>
 										<top>196</top>
-										<width>250</width>
+										<width>396</width>
 										<height>28</height>
 										<font>L_Small</font>
 										<textcolor>lumen_text_dim</textcolor>
@@ -1239,21 +1355,6 @@
 										<aligny>center</aligny>
 										<label>$INFO[ListItem.Label2]</label>
 										<scroll>false</scroll>
-									</control>
-									<control type="group">
-										<control type="label">
-											<left>262</left>
-											<top>196</top>
-											<width>150</width>
-											<height>28</height>
-											<font>L_Small</font>
-											<textcolor>lumen_text_dim</textcolor>
-											<selectedcolor>lumen_text_dim</selectedcolor>
-											<align>right</align>
-											<aligny>center</aligny>
-											<label>$INFO[ListItem.Property(updated)]</label>
-											<scroll>false</scroll>
-										</control>
 									</control>
 								</focusedlayout>
 							</control>

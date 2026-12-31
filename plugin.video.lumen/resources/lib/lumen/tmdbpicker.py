@@ -1,12 +1,14 @@
 """Choosing rows made of TMDb's filters for a page of Home (Manage rows > Add a row): the window script-lumen-tmdb.xml (tools/build_list_picker.py), which is that of
 MDBList's lists (picker.py) with other tabs. tmdbrows.py says what the rows are and asks TMDb. All of them are known from the start; only their titles take time."""
+import contextlib
+
 import xbmc
 
 from lumen import config, manager, net, picker, refresh, tmdbrows
 from lumen.lang import t
 
 XML = 'script-lumen-tmdb.xml'
-WORDS = {'t.new': 'New', 't.best': 'Best', 't.services': 'Services', 't.topics': 'Topics', 't.studios': 'Studios', 't.genres': 'Genres',
+WORDS = {'t.lumen': 'Lumen', 't.new': 'New', 't.best': 'Best', 't.services': 'Services', 't.topics': 'Topics', 't.studios': 'Studios', 't.genres': 'Genres',
          'movies': 'titles', 'updated': 'updated', 'kind': 'order', 'first': 'First titles'}
 
 
@@ -47,6 +49,9 @@ class TmdbPicker(picker.Picker):
 		self.say('count', t('%d rows') % len(self.view.lists))
 
 	def rows_of(self, l):
+		own = tmdbrows.built(self.page, l['id'])
+		if own:
+			return [r for r in self.home.list if r['key'] == own]
 		return [r for r in self.home.list if r['source'] == 'tmdb' and r['what'] == l['id']]
 
 	def order(self, l):
@@ -55,25 +60,38 @@ class TmdbPicker(picker.Picker):
 		return tmdbrows.OWN.get(l['id']) or tmdbrows.ORDERS['rated' if self.names[self.tab] == 'best' else 'popular']
 
 	def about(self, l):
-		hours = tmdbrows.every()
+		hours, mine = tmdbrows.every(), l['id'] in tmdbrows.MINE
 		return (('name', l['name']), ('by', t('%s, from TMDb') % l['by']), ('text', l['text']), ('n', self.amount(l)), ('what', t(self.order(l))),
-		        ('when', t('Every hour') if hours == 1 else t('Every %d hours') % hours), ('canmore', '1' if l['ordered'] else ''),
+		        ('when', t('As you watch') if mine else t('Every hour') if hours == 1 else t('Every %d hours') % hours), ('canmore', '1' if l['ordered'] else ''),
 		        ('more', t('Order: %s') % t(self.order(l))))
 
 	@staticmethod
 	def amount(l):
-		"""How many titles the row would have."""
+		"""How many titles the row would have; of Lumen's own it isn't known before they are there."""
+		if l['n'] is None and l['id'] in tmdbrows.BUILT:
+			return ''
 		most = config.row_limit() or picker.sources.LIST_LIMIT
 		return str(most if l['n'] is None else min(most, l['n']))
 
+	def titles(self, l, pictures=True):
+		super().titles(l, pictures)
+		if pictures and self.known.get(l['id']) == [] and l['id'] in tmdbrows.MINE:
+			self.say('empty', t('Nothing yet: it follows what you watch'))
+
 	# what takes time
 	def ask_titles(self, l, _=None):
-		sort, found = l['sort'], None
+		sort, found, why = l['sort'], None, t('Could not reach TMDb')
 		try:
 			with self.meta_lock:
 				if self.fetcher is None:
 					self.fetcher = refresh.fetcher()
-			found, every = tmdbrows.first_titles(self.fetcher, self.page, l['id'], sort)
+			if l['id'] in tmdbrows.BUILT:
+				with self.meta_lock if l['id'] in tmdbrows.MINE else contextlib.nullcontext():  # what you watched is read once, and kept
+					found, every = tmdbrows.preview(self.fetcher, self.page, l['id'])
+			else:
+				found, every = tmdbrows.first_titles(self.fetcher, self.page, l['id'], sort)
+		except (picker.sources.RateLimited, picker.sources.NoAccount) as e:  # what you watched is at MDBList
+			why = str(e)
 		except Exception as e:
 			refresh.log('titles of TMDb row %s: %s' % (l['id'], e), xbmc.LOGWARNING)
 		with self.lock:
@@ -89,7 +107,7 @@ class TmdbPicker(picker.Picker):
 					self.say('n', self.amount(l))
 					if found is None:
 						self.say('dloading', '')
-						self.say('empty', t('Could not reach TMDb'))
+						self.say('empty', why)
 
 	def day(self):
 		"""Posters for the cards on the screen, and for the row under them, of which a part shows."""
@@ -107,6 +125,9 @@ class TmdbPicker(picker.Picker):
 
 	# what the user does
 	def row(self, l):
+		own = tmdbrows.built(self.page, l['id'])
+		if own:
+			return config.builtin_row(self.page, own)
 		return tmdbrows.spec(self.page, l['id'], l['sort'], l['title'])
 
 	def more(self, l):
@@ -128,5 +149,8 @@ def run(home):
 	"""Over Manage rows (home, builder.Builder). Returns the threads that aren't done."""
 	if not refresh.tokens()[1]:
 		manager.notify(t('Could not reach TMDb'))
+		return ()
+	if config.skin_before(*tmdbrows.SINCE):  # the add-on is updated before the skin
+		manager.notify(t('Update the Lumen skin first'))
 		return ()
 	return picker.open_over(home, TmdbPicker, XML)

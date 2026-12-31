@@ -24,7 +24,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 WAIT, FIRST_TAB, FIELD, GRID, FOUND, ADD, MORE, LIKE, ACTIONS = 9, 31, 40, 50, 51, 41, 42, 43, 9000  # keep in sync with lumen/picker.py
 TABS = 'official', 'popular', 'curated', 'search', 'mine', 'liked'
-OF_TMDB = 'new', 'best', 'services', 'topics', 'studios', 'genres'  # keep in sync with lumen/tmdbrows.py
+OF_TMDB = 'lumen', 'new', 'best', 'services', 'topics', 'studios', 'genres'  # keep in sync with lumen/tmdbrows.py
 W, H, PAD = 1760, 960, 48
 LEFT_W = 884
 CARD_W, CARD_H, ACROSS, DOWN = 428, 232, 456, 248  # a list's card, and from one to the next
@@ -90,9 +90,9 @@ def window(tmdb=False):
 			image(0, 0, 36, 36, 'lumen/disc.png', 'lumen_text'), image(2, 2, 32, 32, 'lumen/tick.png', 'lumen_focus_text'))
 		return [image(0, 0, CARD_W, CARD_H, 'lumen/card22.png', '1FFFFFFF' if on else '0DFFFFFF', '22'), image(14, 14, 4 * POSTER_STEP + POSTER_W, POSTER_H, 'lumen/mask_poster_small.png', '0DFFFFFF', '12', 'String.IsEmpty(%s)' % item('p1')),
 			*posters, check, label(16, 164, CARD_W - 32, 32, 'L_SrcL1', ink, '$INFO[ListItem.Label]'),
-			label(16, 196, 250, 28, 'L_Small', dim, '$INFO[ListItem.Label2]', None, None, E('scroll', 'false')),
+			*([label(16, 196, CARD_W - 32, 28, 'L_Small', dim, '$INFO[ListItem.Label2]', None, None, E('scroll', 'false'))] if tmdb else [label(16, 196, 250, 28, 'L_Small', dim, '$INFO[ListItem.Label2]', None, None, E('scroll', 'false')),
 			# in a group of its own: Kodi makes room between the labels of one
-			control('group', label(CARD_W - 166, 196, 150, 28, 'L_Small', dim, '$INFO[%s]' % item('updated'), None, 'right', E('scroll', 'false')))]
+			control('group', label(CARD_W - 166, 196, 150, 28, 'L_Small', dim, '$INFO[%s]' % item('updated'), None, 'right', E('scroll', 'false')))])]
 
 	def grid(id, y, rows, up, when):
 		"""rows: as many as are whole on the screen; a part of the next one shows under them when there is room. The ring goes from one place to the next, the lists pass under it."""

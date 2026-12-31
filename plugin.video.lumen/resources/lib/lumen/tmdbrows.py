@@ -1,20 +1,34 @@
 """Rows made of TMDb's filters, ready to add (tmdbpicker.py): what there is, and what TMDb is asked for each. A row keeps only its name here (what) and its
 order (sort); dates, the country and the numbers of the services in it are worked out each time it is fetched. No window here."""
+import itertools
 import re
 import time
 
 from lumen import config
 
-TABS = 'new', 'best', 'services', 'topics', 'studios', 'genres'
+TABS = 'lumen', 'new', 'best', 'services', 'topics', 'studios', 'genres'
 ORDERS = {'popular': 'Most popular', 'rated': 'Best rated', 'newest': 'Newest'}
 ORDERED = 'services', 'topics', 'studios', 'genres'  # the tabs whose rows have an order to choose
-OWN = {'trending_day': 'As TMDb has it', 'trending_week': 'As TMDb has it'}  # what the others are ordered by, when it isn't the tab's
+OWN = {**dict.fromkeys(('trending_day', 'trending_week', 'top10', 'because_1', 'because_2'), 'As TMDb has it'), **dict.fromkeys(('classics', 'world', 'short_series'), 'Best rated'),
+       'genres': 'By name', 'saga': 'Last watched first', 'new': 'Newest', 'soon_own': 'Soonest first'}  # what the others are ordered by, when it isn't the tab's
+SINCE = 0, 98  # the skin whose window has the tab lumen
 COUNTRY, COUNTRY_NAME = 'lumen_country', 'lumen_country_name'  # skin strings; empty: Kodi's region
 LEAST = 10  # titles: a country TMDb knows fewer release dates of is taken for the United States
 
 # what: (name, a line under it, about it)
 WORDS = {
 	'movie': {
+		'lumen': (('top10', 'Top 10 Movies Today', 'By Lumen', 'The ten films people look at most on TMDb today, with their numbers. It has styles of its own in Manage rows.'),
+		          ('one_night', 'One-night thrillers', 'By Lumen', 'Well rated thrillers under 100 minutes: started and solved in one evening.'),
+		          ('feel_good', 'Feel-good films', 'By Lumen', 'Well rated comedies and family films. Nobody goes to war, and nothing jumps out of the dark.'),
+		          ('mind_benders', 'Mind-benders', 'By Lumen', 'Time loops, parallel worlds and endings that change everything before them.'),
+		          ('classics', 'Modern classics', 'By Lumen', 'Films from 1990 to 2010 that many people saw and still rate highly.'),
+		          ('world', 'World cinema', 'By Lumen', 'The highest rated films in ten languages that are not English, one of each in turn.'),
+		          ('short', 'Under 100 Minutes', 'By Lumen', 'Popular films that leave you time to sleep.'),
+		          ('genres', 'Browse by Genre', 'By Lumen', 'A card for each genre, which opens its films.'),
+		          ('because_1', 'Because you watched...', 'From the last film you watched', 'What TMDb recommends after the last film you watched. The row has the name of that film.'),
+		          ('because_2', 'Because you watched...', 'From the one before it', 'The same, after the film you watched before that one.'),
+		          ('saga', 'Continue the Saga', 'From what you watch', 'The next film of the sagas you have begun.')),
 		'new': (('trending_day', 'Trending today', 'Updates every day', 'What people are looking at on TMDb today, all over the world.'),
 		        ('trending_week', 'Trending this week', 'Updates every day', 'The same over a week, so it changes less from one day to the next.'),
 		        ('cinemas', 'In cinemas', 'New releases', 'Films that are in cinemas now.'),
@@ -44,6 +58,15 @@ WORDS = {
 		           ('g99', 'Documentary', 'Genre', 'Documentaries.'), ('g10751', 'Family', 'Genre', 'Films for everybody at home.')),
 	},
 	'tv': {
+		'lumen': (('top10', 'Top 10 Shows Today', 'By Lumen', 'The ten shows people look at most on TMDb today, with their numbers. It has styles of its own in Manage rows.'),
+		          ('short_series', 'Short series', 'By Lumen', 'Highly rated stories that are told in one season, and are over.'),
+		          ('mind_benders', 'Mind-benders', 'By Lumen', 'Time loops, parallel worlds and endings that change everything before them.'),
+		          ('classics', 'Modern classics', 'By Lumen', 'Shows that began from 1990 to 2010, that many people saw and still rate highly.'),
+		          ('genres', 'Browse by Genre', 'By Lumen', 'A card for each genre, which opens its shows.'),
+		          ('new', 'New Episodes', 'From what you watch', 'Your shows with an episode in the last three weeks.'),
+		          ('soon_own', 'Coming Soon', 'From what you watch', 'Your shows whose next episode has a date.'),
+		          ('because_1', 'Because you watched...', 'From the last show you watched', 'What TMDb recommends after the last show you watched. The row has the name of that show.'),
+		          ('because_2', 'Because you watched...', 'From the one before it', 'The same, after the show you watched before that one.')),
 		'new': (('trending_day', 'Trending today', 'Updates every day', 'What people are looking at on TMDb today, all over the world.'),
 		        ('trending_week', 'Trending this week', 'Updates every day', 'The same over a week, so it changes less from one day to the next.'),
 		        ('week', 'On this week', 'New episodes', 'Shows with a new episode in the next seven days.'),
@@ -73,8 +96,15 @@ WORDS = {
 		           ('g99', 'Documentary', 'Genre', 'Documentary series.'), ('g9648', 'Mystery', 'Genre', 'Mysteries.'), ('g10764', 'Reality', 'Genre', 'Reality shows.')),
 	},
 }
+# of the tab lumen, those that are rows of Lumen's own (config.BUILTIN), with their key there after the page's; and which follow what you watch
+BUILT = {'top10': 'top10', 'short': 'short', 'genres': 'genres', 'because_1': 'because_1', 'because_2': 'because_2', 'saga': 'saga', 'new': 'new', 'soon_own': 'soon'}
+MINE = 'because_1', 'because_2', 'saga', 'new', 'soon_own'
 BRANDS = {'netflix_own': 'Netflix', 'apple_own': 'Apple TV'}  # in the line about them
 TOPICS = {'true_story': 9672, 'heist': 10051, 'time_travel': 4379, 'space': 9882, 'whodunit': 12570, 'survival': 10349, 'coming_of_age': 10683, 'christmas': 207317}
+# time travel, time loop, time paradox, parallel world and universe, multiverse, alternate dimension and timeline, altered reality, plot twist, twist and surprise ending, mind-bending,
+# unreliable narrator
+BENDS = '4379|10854|208757|33465|243230|336874|9820|186760|374099|275311|326438|335567|362567|174089'
+LANGUAGES = 'fr', 'ja', 'ko', 'it', 'es', 'de', 'zh', 'hi', 'sv', 'pt'  # world cinema
 STUDIOS = {'a24': 41077, 'pixar': 3, 'ghibli': 10342, 'marvel': 420, 'blumhouse': 3172, 'working_title': 10163}
 NETWORKS = {'hbo': 49, 'bbc': 4, 'amc': 174, 'fx': 88, 'netflix_own': 213, 'apple_own': 2552}
 # what: (name, how TMDb writes it, its number there where TMDb can't be asked). The numbers aren't the same in every country, and change as services are renamed.
@@ -101,6 +131,11 @@ def rows(page, tab):
 def spec(page, what, sort, title):
 	"""The row, as Manage rows keeps it."""
 	return {'key': '%s_tmdb_%s' % (page, what), 'source': 'tmdb', 'what': what, 'sort': sort, 'media': page, 'title': title}
+
+
+def built(page, what):
+	"""The key of a row that is Lumen's own, or None."""
+	return '%s_%s' % (page, BUILT[what]) if what in BUILT else None
 
 
 def country():
@@ -162,6 +197,18 @@ def query(f, media, what, sort, where):
 		ask.update(best, **{first + '.gte': '%d-01-01' % year, first + '.lte': '%d-12-31' % (year + 9), 'vote_count.gte': 300 if movie else 100})
 	elif what == 'best_spanish':
 		ask.update(best, **{'with_original_language': 'es', 'vote_count.gte': 200 if movie else 50})
+	elif what == 'one_night':
+		ask.update({'with_genres': 53, 'without_genres': '27,16', 'with_runtime.gte': 60, 'with_runtime.lte': 100, 'vote_average.gte': 6.5, 'vote_count.gte': 500})
+	elif what == 'feel_good':
+		ask.update({'with_genres': '35|10751', 'without_genres': '27,53,80,10752', 'vote_average.gte': 7, 'vote_count.gte': 1000})
+	elif what == 'mind_benders':
+		ask.update({'with_keywords': BENDS, 'without_genres': '10751,16', 'vote_average.gte': 7, 'vote_count.gte': 1000 if movie else 200})
+	elif what == 'classics':
+		ask.update(best, **{first + '.gte': '1990-01-01', first + '.lte': '2010-12-31', 'vote_count.gte': 5000 if movie else 1000})
+	elif what == 'short_series':
+		ask.update(best, **{'with_type': 2, 'with_status': 3, 'vote_count.gte': 200})
+	elif what.startswith('world_'):
+		ask.update(best, **{'with_original_language': what[6:], 'vote_count.gte': 300})
 	elif what == 'gems':
 		ask.update(best, **{'vote_average.gte': 7.5, 'vote_count.gte': 80, 'vote_count.lte': 400})
 	else:
@@ -186,6 +233,11 @@ def query(f, media, what, sort, where):
 
 def titles(f, media, what, sort, pages=1):
 	"""(TMDb's short records of the titles, how many there are in all)."""
+	if what == 'world':
+		some = [titles(f, media, 'world_' + language, sort)[0] for language in LANGUAGES]
+		every = [r for turn in itertools.zip_longest(*some) for r in turn if r]
+		return every, len(every)
+
 	def ask(where):
 		path, params = query(f, media, what, sort, where)
 		found, every = [], 0
@@ -229,6 +281,37 @@ def first_titles(f, media, what, sort):
 		return [[{'title': m['title'], 'poster': m['poster'], 'fanart': m['fanart']} for m in some][:5], every]
 	where = '_' + country()[0] if by_country(what) else ''
 	return show.cached(refresh.PROFILE, lang.key('tmdbfirst_%s_%s_%s%s' % (media, what, sort, where), titled=True), 6 * 3600, fetch)
+
+
+def preview(f, media, what):
+	"""first_titles() of a row that is Lumen's own: as it is on Home already, or made for this."""
+	from lumen import refresh, show, sources
+	key = built(media, what)
+	kept = refresh.store().read_widget(key) or {}
+	if kept.get('items') and key in refresh.widgets():
+		return [_first(i) for i in kept['items'][:5]], len(kept['items'])
+
+	def fetch():
+		if what == 'genres':  # all of them are a question each
+			names = sources.GENRES[media]
+			some = [_genre(f, media, *genre) for genre in names[:5]]
+			return [some, len(names)]
+		items = refresh.build(f, config.builtin_row(media, key))
+		return [[_first(i) for i in items[:5]], len(items)]
+	from lumen import lang
+	return show.cached(refresh.PROFILE, lang.key('tmdbfirst_%s' % key, titled=True), 600 if what in MINE else 6 * 3600, fetch)
+
+
+def _first(item):
+	art = item.get('art') or {}
+	return {'title': item['label'], 'poster': item.get('poster') or art.get('poster') or '', 'fanart': item.get('fanart') or art.get('fanart') or ''}
+
+
+def _genre(f, media, number, name):
+	from lumen import lang, sources
+	found = f.tmdb('/discover/' + ('movie' if media == 'movie' else 'tv'), language='en-US', sort_by='popularity.desc', with_genres=number, **{'vote_count.gte': 300 if media == 'movie' else 100})
+	m = next((m for m in (sources._meta(media, r) for r in found.get('results') or []) if m['poster']), {})
+	return {'title': lang.genre(number, name), 'poster': m.get('poster', ''), 'fanart': m.get('fanart', '')}
 
 
 def keys_by_country():

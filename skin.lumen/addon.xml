@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.97.1" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.98.0" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
-		<import addon="plugin.video.lumen" version="0.75.1"/>
+		<import addon="plugin.video.lumen" version="0.76.0"/>
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false">
 		<res width="1920" height="1536" aspect="1920:1536" folder="xml" />
@@ -32,7 +32,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.97.1: Two small flaws of the Music tab are gone. In Lite, half of a title no longer shows behind the tall rows, Tracks and Stage. And after the first song you ever play, when the row Recently played appears on Home, Back from the album's page finds the selected card in its place, no longer an empty ring for a moment.</news>
+		<news>0.98.0: Lumen's own rows are in the window that opens with Manage rows, Add a row, Choose from TMDb, in a tab of their own, the first one: the Top 10, Under 100 Minutes, Browse by Genre, Because you watched, and the others that follow what you watch, now with their first titles before you add them. With new ones chosen by Lumen: One-night thrillers, Feel-good films, Mind-benders, Modern classics, World cinema, and for shows Short series. The list under Add a row is shorter: MDBList, TMDb, My List and your own library.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>
