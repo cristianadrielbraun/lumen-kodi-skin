@@ -310,7 +310,7 @@ def hero():
 	return ('<include name="L_MusicHero"><control type="group"><include condition="%s">L_MusicFades</include>' % IS_TALL + '<include content="L_MusicHeroText" condition="!%s" />' % LITE +
 		'<control type="group">%s%s</control></control></include>' % (home.layer('music', 0), use('L_MusicCrisp', page='music')) +
 		'<include name="L_MusicHeroText"><definition><control type="group">%s<include content="L_HeroText">%s</include></control></definition></include>' % (home.layer('music', 0), ''.join(
-			[home.param(n, '$VAR[L_Hero_music_%s]' % n) for n in ('logo', 'name', 'translated', 'meta', 'plot', 'scrolled')] + [home.param('rest', '$EXP[L_HomeRest]'), home.param('home', 'false'), home.param('ids', str(text))])) +
+			[home.param(n, '$VAR[L_Hero_music_%s]' % n) for n in ('logo', 'name', 'translated', 'meta', 'plot', 'scrolled')] + [home.param('rest', '$EXP[L_Rest]'), home.param('home', 'false'), home.param('ids', str(text))])) +
 		'<include name="L_MusicCrisp"><definition><control type="image">%s<include content="L_FadeTime">%s</include><aspectratio scalediffuse="false">scale</aspectratio><texture background="true" diffuse="lumen/mask_cover.png">$VAR[L_Hero_$PARAM[page]_crisp]</texture></control></definition></include>' % (box(1490, 150, 340, 340), home.param('time', '300')))
 
 

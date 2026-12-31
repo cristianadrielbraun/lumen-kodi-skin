@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.95.0" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.95.1" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
-		<import addon="plugin.video.lumen" version="0.73.0"/>
+		<import addon="plugin.video.lumen" version="0.73.1"/>
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false">
 		<res width="1920" height="1536" aspect="1920:1536" folder="xml" />
@@ -32,7 +32,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.95.0: Top 10 rows have styles of their own. In Manage rows a Top 10 now offers the four that suit ten titles, Posters, Wide, Unfold and Billboard, and under them how its numbers look: No numbers, On the picture, Beside (what was Big numbers), Corner or Side strip. Any style goes with any numbers, and each Top 10 has its own. The setting that hid the numbers of all of them is gone; what you had stays as it was. A Top 10 in a style that is no longer offered for it, such as Two lines or Fact cards, shows posters.</news>
+		<news>0.95.1: The Top 10 on Home no longer moves through its titles by itself while you are in the top bar. It is now a row like any other: the page's background shows the first row with titles, wherever the Top 10 is, and stays still until you move.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>

@@ -451,7 +451,7 @@ STANDS = {'unfold': lambda: open_card() + marks(), 'spine': lambda: open_card() 
 # --- The rows ---------------------------------------------------------------------------------------------------------
 
 
-TAKEN = 'id', 'path', 'up', 'down', 'back', 'far', 'cards', 'autoscroll'
+TAKEN = 'id', 'path', 'up', 'down', 'back', 'far', 'cards'
 STAYS_LIT = 'facts', 'unfold', 'bill', *TOP10  # what is lit in the card with the focus stays so under a dialog. What else asks for the focus only loads pictures (nearby())
 
 
@@ -474,7 +474,7 @@ def cards_of(style):
 	return ('<include name="L_Cards_%s"><definition>%s<control type="%s" id="%s">%s' % (style, use('L_ReadAgain', id=ID), 'panel' if style == 'double' else 'list', ID, use('L_StyledBack', '!' + LITE, id=ID)) +
 		'<visible allowhiddenfocus="$PARAM[cards]">![$PARAM[far]] + $PARAM[cards]</visible>' + box(20, 40, 1900, height) + '<orientation>horizontal</orientation>' +
 		keeps + use('L_CurtainOff', to=ID) + '<onback condition="!$EXP[L_CurtainHolds]">$PARAM[back]</onback><onup>$PARAM[up]</onup><ondown>$PARAM[down]</ondown>' +
-		use('L_RowClick', id=ID, **({'place': 'Column'} if style == 'double' else {})) + use('L_Scroll', time=300) + '<autoscroll time="7000">$PARAM[autoscroll]</autoscroll>' +
+		use('L_RowClick', id=ID, **({'place': 'Column'} if style == 'double' else {})) + use('L_Scroll', time=300) +
 		'<preloaditems>%d</preloaditems>' % (1 if style in ('bill', 'bord') else 2) +
 		'<itemlayout width="%d" height="%d">%s</itemlayout><focusedlayout width="%d" height="%d">%s</focusedlayout>' % (pitch, each, one, wide, each, selected) +
 		'<content target="videos" sortby="playlist">$PARAM[path]</content></control></definition></include>')

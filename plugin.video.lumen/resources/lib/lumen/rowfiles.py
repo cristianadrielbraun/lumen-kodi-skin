@@ -8,8 +8,7 @@ In addon_data/plugin.video.lumen/rows:
                             for each slot: Movies 1, TV 1, Movies 2, TV 2... with path and row. A row without cards (nothing
                             in it, or not fetched yet: refresh.py publishes each one as it comes) has neither, and Home
                             leaves it out without loading it. hero marks the row of each page whose card the hero shows
-                            while the focus is in the top bar; the page's first entry has turns when it goes through that
-                            row's cards by itself (the Top 10); after: it has others below it
+                            while the focus is in the top bar, the first one with cards; after: it has others below it
   index.<version>.m3u8      the same under a name of its own, given to Home as Window(Home).Property(lumen.rows) when it
                             changes: Kodi loads a list again when its path does. Same for a row's file
   state.json                what each file was made from: publish() writes only the rows that changed
@@ -174,8 +173,7 @@ class _Publisher:
 		out, hero = ['#EXTM3U\n'], {}
 		for page, rows in zip(config.PAGES, self.pages):
 			full = [n for n, r in enumerate(rows) if made[r['key']]['path']]
-			top = [n for n in full if rows[n]['source'] == 'top10']
-			hero[page] = (top or full or [-1])[0], bool(top)
+			hero[page] = (full or [-1])[0]
 		for n in range(max(len(rows) for rows in self.pages)):
 			for page, rows in zip(config.PAGES, self.pages):
 				title, props = '-', {}
@@ -185,10 +183,8 @@ class _Publisher:
 					props.update((k, made[row['key']][k]) for k in ('path', 'row') if made[row['key']][k])
 				if any(made[r['key']]['path'] for r in rows[n + 1:]):
 					props['after'] = '1'
-				if n == hero[page][0]:
+				if n == hero[page]:
 					props['hero'] = '1'
-				if n == 0 and hero[page][1]:
-					props['turns'] = '1'
 				out.append(entry(title, '/%s%d' % (page, n + 1), props))
 		return ''.join(out)
 

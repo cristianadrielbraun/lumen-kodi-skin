@@ -1267,7 +1267,6 @@
 		<param name="down">noop</param>
 		<param name="passed">false</param>
 		<param name="far">false</param>  <!-- the focus is rows below: the list is not drawn, but can have the focus (tools/build_home.py) -->
-		<param name="autoscroll">false</param>
 		<param name="lasts">false</param>  <!-- when far, it is drawn a moment longer (Surprise) -->
 		<param name="back">Action(PreviousMenu)</param>
 		<param name="home">false</param>  <!-- a row of Home: it comes back from an info page (tools/build_info_moves.py) -->
@@ -1313,7 +1312,6 @@
 					<ondown>$PARAM[down]</ondown>
 					<include content="L_RowClick"><param name="id" value="$PARAM[id]" /><param name="only" value="$PARAM[only]" /></include>
 					<include content="L_Scroll"><param name="time" value="300" /></include>
-					<autoscroll time="7000">$PARAM[autoscroll]</autoscroll>
 					<preloaditems>2</preloaditems>
 					<include content="L_PosterLayouts"><param name="id" value="$PARAM[id]" /><param name="watched" value="$PARAM[watched]" /><param name="again" value="$PARAM[home]" /></include>
 					<content target="videos" sortby="playlist">$PARAM[path]</content>
@@ -1328,7 +1326,6 @@
 		<param name="passed">false</param>
 		<param name="search">false</param>  <!-- a row of search results: says so when it has none -->
 		<param name="far">false</param>  <!-- the focus is rows below: the list is not drawn, but can have the focus (tools/build_home.py) -->
-		<param name="autoscroll">false</param>
 		<param name="lasts">false</param>  <!-- when far, it is drawn a moment longer (Surprise) -->
 		<param name="back">Action(PreviousMenu)</param>
 		<param name="home">false</param>  <!-- a row of Home: it comes back from an info page (tools/build_info_moves.py) -->
@@ -1377,7 +1374,6 @@
 					<ondown>$PARAM[down]</ondown>
 					<include content="L_RowClick"><param name="id" value="$PARAM[id]" /></include>
 					<include content="L_Scroll"><param name="time" value="300" /></include>
-					<autoscroll time="7000">$PARAM[autoscroll]</autoscroll>
 					<preloaditems>2</preloaditems>
 					<itemlayout width="428" height="310">
 						<include content="L_LandscapeCard"><param name="again" value="$PARAM[home]" /><param name="id" value="$PARAM[id]" /></include>

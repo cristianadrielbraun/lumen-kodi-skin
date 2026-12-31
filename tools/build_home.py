@@ -177,7 +177,7 @@ def has_cards(row):
 
 
 def featured(row):
-	"""The row the hero shows while the focus is in the top bar: the page's Top 10, else its first row with cards. A yes or no, too:
+	"""The row the hero shows while the focus is in the top bar: its first one with cards. A yes or no, too:
 	each row asks it on every frame."""
 	return slot(row['conf_page'], row['n'], 'Property(hero)')
 
@@ -194,7 +194,7 @@ HERO = (  # variable, what it takes from the card (its properties: lumen/cards.p
 def hero_cards(ps):
 	"""[(condition, list)]: the list whose card the hero shows, the first condition that holds. The focused row
 	(Container.ListItem: the card of the list with the focus, so one entry does for all); on the Surprise page the pick; with
-	the focus in the top bar the page's featured row (a Top 10 auto-scrolls, so the hero goes through it), and on the search
+	the focus in the top bar the page's first row with cards, and on the search
 	page the first of its rows with results."""
 	out = [('$EXP[L_OnRow]', '')]
 	out += [(PICKED % ON_PICKS[media], str(of)) for media, of in SURPRISE.items()]
@@ -244,10 +244,8 @@ def hero_vars(ps):
 		# the bar keeps the picture it had while there is nothing found yet: it only opens, and what it opens with lies over each other, so a picture that fades there shows lines
 		stays = [('%s + ![%s]' % (PAGE % 'search', SEARCHED), '$INFO[Window(Home).Property(%s)]' % BAR_KEPT)] if name == 'bar' else []
 		out.append(variable('L_Hero_' + name, stays + shows(parts, cards)))
-	# a long plot scrolls once nobody presses a key (Includes_Lumen.xml L_PlotText), but not where the hero turns to another title
-	turning = ' | '.join('%s + %s' % (PAGE % p['page'], turns(p['rows'][0])) for p in ps if 'n' in p['rows'][0])
-	out.append(expression('L_HomeRest', '$EXP[L_Rest] + ![%s + [%s]]' % (MENU, turning)))
-	out.append(variable('L_Hero_scrolled', [('$EXP[L_HomeRest]', '$VAR[L_Hero_plot]')]))
+	# a long plot scrolls once nobody presses a key (Includes_Lumen.xml L_PlotText)
+	out.append(variable('L_Hero_scrolled', [('$EXP[L_Rest]', '$VAR[L_Hero_plot]')]))
 	no_logo = lambda page: 'String.IsEmpty(Control.GetLabel(%d1))' % HERO_IDS[page]
 	out.append(variable('L_Hero_name', [('%s + %s | !%s + [%s]' % (LITE, no_logo('movies'), LITE, ' | '.join('%s + %s' % (at, no_logo(p)) for p, at in HERO_AT.items() if p != 'music' or p in there)), '$VAR[L_Hero_title]')]))  # L_HeroText says why
 	# Each page's own, but in Lite: from tab to tab one goes as the other comes (tab_moves). So what it shows doesn't ask which page is on the screen, but for
@@ -255,7 +253,7 @@ def hero_vars(ps):
 	for media, of in SURPRISE.items():  # one for each of its tabs, whose picks stay what they are as the other's come
 		own = PICKS_HERO[media]
 		out += [variable('L_Hero_%s_%s' % (own, name), shows(parts, [(None, str(of))])) for name, parts in HERO if name not in ('fanart', 'bar')]
-		out.append(variable('L_Hero_%s_scrolled' % own, [('$EXP[L_HomeRest] + %s' % HERO_AT[own], '$VAR[L_Hero_%s_plot]' % own)]))
+		out.append(variable('L_Hero_%s_scrolled' % own, [('$EXP[L_Rest] + %s' % HERO_AT[own], '$VAR[L_Hero_%s_plot]' % own)]))
 		out.append(variable('L_Hero_%s_name' % own, [(no_logo(own), '$VAR[L_Hero_%s_title]' % own)]))
 	for page in [p for p in HERO_IDS if p in there and p != 'surprise']:
 		out.append(expression('L_Top_' + page, '%s | !%s' % (MENU, PAGE % page)))
@@ -266,7 +264,7 @@ def hero_vars(ps):
 		for name, parts in HERO:
 			if name not in ('fanart', 'bar'):  # those dissolve into the next one's in their place
 				out.append(variable('L_Hero_%s_%s' % (page, name), shows(parts, cards)))
-		out.append(variable('L_Hero_%s_scrolled' % page, [('$EXP[L_HomeRest] + ' + PAGE % page, '$VAR[L_Hero_%s_plot]' % page)]))
+		out.append(variable('L_Hero_%s_scrolled' % page, [('$EXP[L_Rest] + ' + PAGE % page, '$VAR[L_Hero_%s_plot]' % page)]))
 		out.append(variable('L_Hero_%s_name' % page, [(no_logo(page), '$VAR[L_Hero_%s_title]' % page)]))
 	return out
 
@@ -414,7 +412,7 @@ LOOKS_OF_ROWS = {'L_LandscapeRow': 'L_HomeFirst', 'L_PosterRow': 'L_HomeRow'}  #
 def home_rows():
 	"""L_HomeFirst (Continue Watching) and L_HomeRow: a row of Movies or TV Shows, as posters, wide cards or in one of the other looks (build_row_styles.py). And
 	what tells which cards the focus is on, for when all rows are as they come: with other looks Kodi reads that file first, and has these from there."""
-	takes = 'id', 'title', 'path', 'shown', 'up', 'down', 'back', 'passed', 'far', 'home', 'cards', 'autoscroll'
+	takes = 'id', 'title', 'path', 'shown', 'up', 'down', 'back', 'passed', 'far', 'home', 'cards'
 	id = '$PARAM[id]'
 	out = []
 	for name, usual, other, style in (('L_HomeFirst', 'L_LandscapeRow', 'L_PosterRow', 'poster'), ('L_HomeRow', 'L_PosterRow', 'L_LandscapeRow', 'wide')):
@@ -460,17 +458,6 @@ def variable(name, values):
 	"""A <variable>: ((condition or None, value), ...)."""
 	return '\t<variable name="%s">%s</variable>' % (name, ''.join(
 		'<value%s>%s</value>' % (' condition=%s' % quoteattr(cond) if cond else '', escape(value)) for cond, value in values))
-
-
-def turns(row):
-	"""The hero goes through the page's Top 10 by itself while the focus is in the top bar."""
-	return slot(row['conf_page'], 1, 'Property(turns)')
-
-
-def autoscroll_condition(p, row):
-	if 'n' not in row:
-		return 'false'
-	return '%s + %s + %s + %s' % (MENU, PAGE % p['page'], turns(row), featured(row))
 
 
 def param(name, value):
@@ -591,7 +578,7 @@ def build():
 	w('\t\t\t<animation effect="slide" end="0,%d" time="%d" condition="%s">Conditional</animation>' % (LOWER, INSTANT, escape(PAGE % 'surprise')))
 	w('\t\t\t' + inc('L_BackHero'))
 	hero_text = lambda of, more, on: '<include content="L_HeroText"%s>%s</include>' % (on, ''.join(
-		[param(n, '$VAR[L_Hero_%s%s]' % (of, n)) for n in ('logo', 'name', 'translated', 'meta', 'plot', 'scrolled')] + [param('rest', '$EXP[L_HomeRest]'), param('home', 'true')] + more))
+		[param(n, '$VAR[L_Hero_%s%s]' % (of, n)) for n in ('logo', 'name', 'translated', 'meta', 'plot', 'scrolled')] + [param('rest', '$EXP[L_Rest]'), param('home', 'true')] + more))
 	w('\t\t\t' + hero_text('', [], ' condition="%s"' % LITE))
 	w('\t\t</control>')
 	for page in [p for p in ORDER if p in HERO_IDS and p != 'music']:
@@ -638,8 +625,7 @@ def build():
 			down = str(rows[i + 1]['id']) if i + 1 < len(rows) else 'noop'
 			when = is_built(r['n'], r['conf_page']) if 'n' in r else None
 			w('\t\t\t\t\t<include content="%s"%s>' % (LOOKS_OF_ROWS[r['include']] if 'n' in r else r['include'], ' condition="%s"' % escape(when) if when else ''))
-			for k, v in (('id', str(r['id'])), ('title', r['title']), ('path', r['path']), ('shown', shown_condition(rows, i)), ('up', up), ('down', down), ('back', 'SetFocus(%d)' % p['tab']), ('passed', on_rows(rows[i + 1:])), ('far', r.get('far') or far_condition(rows, i)), ('search', r.get('search', 'false')), ('home', 'true'), ('cards', has_cards(r) if 'n' in r else 'true'), *([('after', after_condition(rows, i))] if 'n' in r else []),
-			             ('autoscroll', autoscroll_condition(p, r))):
+			for k, v in (('id', str(r['id'])), ('title', r['title']), ('path', r['path']), ('shown', shown_condition(rows, i)), ('up', up), ('down', down), ('back', 'SetFocus(%d)' % p['tab']), ('passed', on_rows(rows[i + 1:])), ('far', r.get('far') or far_condition(rows, i)), ('search', r.get('search', 'false')), ('home', 'true'), ('cards', has_cards(r) if 'n' in r else 'true'), *([('after', after_condition(rows, i))] if 'n' in r else [])):
 				w('\t\t\t\t\t\t%s' % param(k, v))
 			w('\t\t\t\t\t</include>')
 		w('\t\t\t\t</control>')
@@ -1109,7 +1095,7 @@ def search_rows(p):
 	for i, r in enumerate(rows):
 		takes = [('id', str(r['id'])), ('title', r['title']), ('path', r['path']), ('shown', '[%s] + %s' % (shown_condition(rows, i), TURNED)), ('up', str(rows[i - 1]['id'] if i else p['tab'])), ('down', str(rows[i + 1]['id']) if i + 1 < len(rows) else 'noop'),
 			('back', 'SetFocus(%d)' % p['tab']), ('passed', on_rows(rows[i + 1:])), ('far', r.get('far') or 'false'), ('cards', 'true')]
-		takes += [('style', r['style'])] if 'style' in r else [('search', r.get('search', 'false')), ('home', 'true'), ('autoscroll', 'false')]
+		takes += [('style', r['style'])] if 'style' in r else [('search', r.get('search', 'false')), ('home', 'true')]
 		out.append('<include content="%s">%s</include>' % (r['include'], ''.join(param(k, v) for k, v in takes)))
 	return ''.join(out)
 
