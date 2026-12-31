@@ -8937,14 +8937,14 @@
 						<visible>[!String.IsEmpty(Window(Home).Property(lumen.setup)) + [String.IsEqual(Window(Home).Property(lumen.page),movies) | String.IsEqual(Window(Home).Property(lumen.page),tv) | String.IsEqual(Window(Home).Property(lumen.page),search)]] | [String.IsEqual(Window(Home).Property(lumen.page),movies) + !String.IsEmpty(Window(Home).Property(lumen.none.movie))] | [String.IsEqual(Window(Home).Property(lumen.page),tv) + !String.IsEmpty(Window(Home).Property(lumen.none.tv))]</visible>
 						<control type="image">
 							<width>720</width>
-							<height>176</height>
+							<height>152</height>
 							<texture border="32" colordiffuse="E61C1C22">lumen/panel.png</texture>
 						</control>
 						<control type="textbox">
 							<left>36</left>
-							<top>26</top>
 							<width>648</width>
-							<height>124</height>
+							<height>152</height>
+							<aligny>center</aligny>
 							<font>L_Plot</font>
 							<textcolor>E6FFFFFF</textcolor>
 							<label>$VAR[L_HomeSetup]</label>

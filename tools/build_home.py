@@ -482,11 +482,12 @@ NONE = {media: '%s + !String.IsEmpty(Window(Home).Property(lumen.none.%s))' % (P
 
 
 def setup_panel():
-	"""What the user has to set up first (refresh.py's lumen.setup: no MDBList account yet), over the backdrop."""
+	"""What the user has to set up first (refresh.py's lumen.setup: no MDBList account yet), over the backdrop. Its texts take
+	three lines, in Spanish too; as high as the panel and centred, so there is as much room above them as below."""
 	setup = '[!String.IsEmpty(Window(Home).Property(lumen.setup)) + [%s]] | %s' % (' | '.join(PAGE % p['page'] for p in pages()), ' | '.join('[%s]' % at for at in NONE.values()))
 	return ['\t\t<control type="group"><left>1160</left><top>130</top><visible>%s</visible><include condition="!%s">L_TabFades</include>' % (escape(setup), LITE),
-	        '\t\t\t<control type="image"><width>720</width><height>176</height><texture border="32" colordiffuse="E61C1C22">lumen/panel.png</texture></control>',
-	        '\t\t\t<control type="textbox"><left>36</left><top>26</top><width>648</width><height>124</height><font>L_Plot</font><textcolor>E6FFFFFF</textcolor><label>$VAR[L_HomeSetup]</label></control>',
+	        '\t\t\t<control type="image"><width>720</width><height>152</height><texture border="32" colordiffuse="E61C1C22">lumen/panel.png</texture></control>',
+	        '\t\t\t<control type="textbox"><left>36</left><width>648</width><height>152</height><aligny>center</aligny><font>L_Plot</font><textcolor>E6FFFFFF</textcolor><label>$VAR[L_HomeSetup]</label></control>',
 	        '\t\t</control>']
 
 
