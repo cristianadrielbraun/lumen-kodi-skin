@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.91.1" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.91.2" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 		<import addon="plugin.video.lumen" version="0.70.0"/>
@@ -32,7 +32,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.91.1: On the Add-ons page the light goes from the tabs to the add-ons as one piece, as it does in the other settings pages. Going down, it leaves its tab, grows to the size of the add-on's picture and opens into the ring around it; going up or Back, the ring closes into the tab again.</news>
+		<news>0.91.2: On the Add-ons page, the light that goes from the tabs to an add-on turns into a ring sooner: what fills it is gone as it leaves the tab, so no large white block crosses the page. On the way back it only fills in again once it has reached the tab.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>

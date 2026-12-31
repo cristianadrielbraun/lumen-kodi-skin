@@ -1026,7 +1026,8 @@ def tab_includes():
 
 	def to_wall(places, plain):
 		"""The same to a wall of cards (addon_browser): the light grows to the size of a card, and on the way what fills it goes, so what arrives is the ring around that card.
-		Each piece slides or gets longer, for the corners to stay round and the lines as thick; none lies over another of its kind, which would show as they fade. plain: the cards don't grow."""
+		Each piece slides or gets longer, for the corners to stay round and the lines as thick; none lies over another of its kind, which would show as they fade.
+		What fills it goes at once, and comes back last: most of the way is in the first 60 ms, and it would be a large white block. plain: the cards don't grow."""
 		w, r, line = TAB_PLACES[places], PILL_H // 2, 4
 		zoom, side = (100 if plain else 105) / 100, CARD_ICON + 20
 		first = lambda k: round(WALL_AT[k] + 128 + (10 - 128) * zoom)  # as L_GlideRing's there: 10 px in the cell, around its card's middle
@@ -1039,12 +1040,12 @@ def tab_includes():
 		same = 100, 100
 		# only the upper corners of the pill, or the lower ones: Kodi draws no more of a picture cut in nine than has room
 		cap = lambda y, border, *more: control('image', *box(0, y, w, r), E('texture', 'lumen/pill.png', border=border, colordiffuse='lumen_focus'), *more)
-		fill = control('group', *fades(('100', '0', 130, 40, wall), ('0', '100', 120, 0, lit)), *(grown(0, 0, (100, 100 * wide / w), same) if wide != w else []),
+		fill = control('group', *fades(('100', '0', 50, 0, wall), ('0', '100', 100, 70, lit)), *(grown(0, 0, (100, 100 * wide / w), same) if wide != w else []),
 			cap(0, '%d,%d,%d,0' % (r, r, r)), control('image', *box(0, r, w, high - 2 * r), E('texture', 'lumen/white.png', colordiffuse='lumen_focus'), *grown(0, r, same, (0, 100))), cap(r, '%d,0,%d,%d' % (r, r, r), step(0, high - PILL_H)))
 		corner = lambda right, low: control('image', *box(w - r if right else 0, r if low else 0, r, r), E('texture', 'lumen/ring_tile_way.png', **({'flipx': 'true'} if right else {}), **({'flipy': 'true'} if low else {})), step(wide - w if right else 0, high - PILL_H if low else 0))
 		across = lambda low: control('group', step(0, high - PILL_H) if low else None, image(r, PILL_H - line if low else 0, w - 2 * r, line, 'lumen/white.png', None, None, None, *(grown(r, 0, (100, 100 * (wide - 2 * r) / (w - 2 * r)), same) if wide != w else [])))
 		upright = lambda right: control('group', step(wide - w, 0) if right else None, image(w - line if right else 0, r, line, high - 2 * r, 'lumen/white.png', None, None, None, *grown(0, r, same, (0, 100))))
-		outline = control('group', *fades(('0', '100', 60, 0, wall), ('100', '0', 60, TRAVELS - 60, lit)), *[corner(right, low) for right in (0, 1) for low in (0, 1)], across(0), across(1), upright(0), upright(1))
+		outline = control('group', *fades(('0', '100', 30, 0, wall), ('100', '0', 60, TRAVELS - 60, lit)), *[corner(right, low) for right in (0, 1) for low in (0, 1)], across(0), across(1), upright(0), upright(1))
 		further = lambda what, n, most: '%s + [%s]' % (wall, ' | '.join('Container($PARAM[wall]).%s(%d)' % (what, k) for k in range(n, most)))
 		return include('L_TabToWall%d%s' % (places, 'Plain' if plain else ''), control('group', *box(40, PILLS_Y, ROWS_W, PILL_H), *fades(('100', '0', 1, TRAVELS + 40, lit), ('100', '0', 1, TRAVELS, wall)),
 			step(first(0) - 40, first(1) - PILLS_Y), *[step(CARD_WIDE, 0, further('Column', n, WALL_ACROSS)) for n in range(1, WALL_ACROSS)], *[step(0, CARD_HIGH, further('Row', n, WALL_DOWN)) for n in range(1, WALL_DOWN)],
