@@ -1013,6 +1013,35 @@
 			<visible>ListItem.Property(percent)</visible>
 		</control>
 	</include>
+	<!-- A card's picture comes in over the grey card under it as soon as it is there, each by itself; where there is none, a drawing (tools/make_textures.py nothing()).
+	     Kodi makes a card anew the first time it gets the focus, and as it scrolls back in, and would fade its picture in again each time, over the grey: L_PicStays, over
+	     the picture in the card with the focus, is there at once for as long as that takes, and keeps that card a moment longer as the focus leaves, until the other's has come -->
+	<include name="L_PicArrives">
+		<include content="L_FadeTime"><param name="time" value="320" /></include>
+		<aspectratio scalediffuse="false">scale</aspectratio>
+	</include>
+	<include name="L_PicStays">
+		<include content="L_PicStaysOn" condition="!Skin.HasSetting(lumen_lite)"><param name="id" value="$PARAM[id]" /><param name="top" value="$PARAM[top]" /><param name="w" value="$PARAM[w]" /><param name="h" value="$PARAM[h]" /><param name="mask" value="$PARAM[mask]" /><param name="none" value="$PARAM[none]" /><param name="picture" value="$PARAM[picture]" /></include>
+	</include>
+	<include name="L_PicStaysOn">
+		<control type="image">
+			<left>20</left>
+			<top>$PARAM[top]</top>
+			<width>$PARAM[w]</width>
+			<height>$PARAM[h]</height>
+			<aspectratio scalediffuse="false">scale</aspectratio>
+			<texture background="true" diffuse="lumen/$PARAM[mask]" fallback="lumen/$PARAM[none]">$PARAM[picture]</texture>
+			<visible>Control.HasFocus($PARAM[id]) + [!Container($PARAM[id]).Position(0) | Container($PARAM[id]).OnPrevious]</visible>  <!-- not the card that a list opens on: its picture comes in as the others do -->
+			<animation effect="fade" start="100" end="100" time="400">Hidden</animation>  <!-- (OnPrevious is true for one picture) -->
+			<animation effect="fade" start="100" end="0" delay="400" time="1">Focus</animation>  <!-- time 0 would not wait for its delay -->
+			<animation effect="fade" start="100" end="100" time="340">Unfocus</animation>
+		</control>
+	</include>
+	<include name="L_PosterBare">  <!-- its title, under the drawing (lumen/cards.py: bare); above a chip, and not with a Top 10 number, which stands there -->
+		<control type="textbox"><left>33</left><top>262</top><width>194</width><height>80</height><align>center</align><font>L_Small</font><textcolor>FFC9C8CE</textcolor><label>$INFO[ListItem.Property(bare)]</label><visible>ListItem.Property(bare) + ![ListItem.Property(rank) + !Skin.HasSetting(lumen_no_rank)]</visible>
+			<animation effect="slide" end="0,-22" time="0" condition="!String.IsEmpty(ListItem.Property(badge))">Conditional</animation>
+		</control>
+	</include>
 	<include name="L_PosterLayouts">
 		<param name="watched">false</param>
 		<definition>
@@ -1029,13 +1058,14 @@
 					<top>20</top>
 					<width>220</width>
 					<height>330</height>
-					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Property(poster)]</texture>
+					<include>L_PicArrives</include>
+					<texture background="true" diffuse="lumen/mask_poster.png" fallback="lumen/card_no_film.png">$INFO[ListItem.Property(poster)]</texture>
 				</control>
 				<include condition="$PARAM[watched]">L_PosterWatched</include>
 				<control type="group">  <!-- most cards have none of these: one check instead of ten, each frame -->
 					<visible>ListItem.Property(extra)</visible>
 					<include>L_PosterExtras</include>
+					<include>L_PosterBare</include>
 				</control>
 				<include content="L_CardDim"><param name="id" value="$PARAM[id]" /><param name="w" value="220" /><param name="h" value="330" /><param name="mask" value="mask_poster.png" /></include>
 				<control type="group">
@@ -1059,13 +1089,15 @@
 						<top>20</top>
 						<width>220</width>
 						<height>330</height>
-						<aspectratio scalediffuse="false">scale</aspectratio>
-						<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Property(poster)]</texture>
+						<include>L_PicArrives</include>
+						<texture background="true" diffuse="lumen/mask_poster.png" fallback="lumen/card_no_film.png">$INFO[ListItem.Property(poster)]</texture>
 					</control>
+					<include content="L_PicStays"><param name="id" value="$PARAM[id]" /><param name="top" value="20" /><param name="w" value="220" /><param name="h" value="330" /><param name="mask" value="mask_poster.png" /><param name="none" value="card_no_film.png" /><param name="picture" value="$INFO[ListItem.Property(poster)]" /></include>
 					<include condition="$PARAM[watched]">L_PosterWatched</include>
 					<control type="group">
 						<visible>ListItem.Property(extra)</visible>
 						<include>L_PosterExtras</include>
+						<include>L_PosterBare</include>
 					</control>
 					<include content="L_CardSettle"><param name="id" value="$PARAM[id]" /><param name="w" value="220" /><param name="h" value="330" /><param name="mask" value="mask_poster.png" /><param name="dark" value="47000000" /></include>
 					<control type="group">
@@ -1097,8 +1129,8 @@
 							<left>20</left>
 							<width>150</width>
 							<height>225</height>
-							<aspectratio scalediffuse="false">scale</aspectratio>
-							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Property(thumb)]</texture>
+							<include>L_PicArrives</include>
+							<texture background="true" diffuse="lumen/mask_poster.png" fallback="lumen/card_no_person.png">$INFO[ListItem.Property(thumb)]</texture>
 						</control>
 						<control type="label">
 							<left>20</left>
@@ -1138,9 +1170,10 @@
 								<left>20</left>
 								<width>150</width>
 								<height>225</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster.png">$INFO[ListItem.Property(thumb)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster.png" fallback="lumen/card_no_person.png">$INFO[ListItem.Property(thumb)]</texture>
 							</control>
+							<include content="L_PicStays"><param name="id" value="$PARAM[id]" /><param name="top" value="0" /><param name="w" value="150" /><param name="h" value="225" /><param name="mask" value="mask_poster.png" /><param name="none" value="card_no_person.png" /><param name="picture" value="$INFO[ListItem.Property(thumb)]" /></include>
 						</control>
 						<control type="group">
 							<animation effect="slide" start="0,0" end="0,6" time="180" tween="cubic" easing="out" condition="!Skin.HasSetting(lumen_lite) + !Skin.HasSetting(lumen_no_zoom)">Focus</animation>
@@ -1309,7 +1342,7 @@
 						<control type="group">
 							<include content="L_CardGlide"><param name="zoom" value="104" /><param name="center" value="220,132" /><param name="mid" value="220,132" /><param name="id" value="$PARAM[id]" /></include>
 							<include content="L_CardShadow"><param name="id" value="$PARAM[id]" /><param name="w" value="480" /><param name="h" value="305" /><param name="texture" value="shadow_landscape.png" /></include>
-							<include content="L_LandscapeCard" />
+							<include content="L_LandscapeCard"><param name="focused" value="true" /><param name="id" value="$PARAM[id]" /></include>
 							<include content="L_CardSettle"><param name="id" value="$PARAM[id]" /><param name="w" value="400" /><param name="h" value="225" /><param name="mask" value="mask_landscape.png" /><param name="dark" value="47000000" /></include>
 							<include content="L_DlBadge"><param name="show">!String.IsEqual(ListItem.Property(dbtype),episode)</param></include>
 							</control>
@@ -1320,57 +1353,62 @@
 		</definition>
 	</include>
 
-	<include name="L_LandscapeCard">
-		<control type="image">
-			<left>20</left>
-			<top>20</top>
-			<width>400</width>
-			<height>225</height>
-			<texture diffuse="lumen/mask_landscape.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
-		</control>
-		<control type="image">
-			<left>20</left>
-			<top>20</top>
-			<width>400</width>
-			<height>225</height>
-			<aspectratio scalediffuse="false">scale</aspectratio>
-			<texture background="true" diffuse="lumen/mask_landscape.png">$VAR[L_CardStill]</texture>
-		</control>
-		<control type="image">
-			<left>40</left>
-			<top>135</top>
-			<width>200</width>
-			<height>70</height>
-			<aspectratio align="left" aligny="bottom">keep</aspectratio>
-			<texture background="true">$INFO[ListItem.Property(clearlogo)]</texture>
-		</control>
-		<control type="image">
-			<left>350</left>
-			<top>22</top>
-			<width>68</width>
-			<height>68</height>
-			<texture>lumen/badge_check.png</texture>
-			<visible>ListItem.Property(watched)</visible>
-		</control>
-		<control type="progress">
-			<left>40</left>
-			<top>220</top>
-			<width>360</width>
-			<height>8</height>
-			<texturebg border="4" colordiffuse="59FFFFFF">lumen/bar.png</texturebg>
-			<midtexture border="4" colordiffuse="FFFFFFFF">lumen/bar.png</midtexture>
-			<info>ListItem.Property(percent)</info>
-			<visible>ListItem.Property(percent)</visible>
-		</control>
-		<control type="label">
-			<left>22</left>
-			<top>258</top>
-			<width>396</width>
-			<height>34</height>
-			<font>L_Card</font>
-			<textcolor>FFFFFFFF</textcolor>
-			<label>$VAR[L_CardCaption]</label>
-		</control>
+	<include name="L_LandscapeCard">  <!-- focused: in the focused layout of the list id -->
+		<param name="focused">false</param>
+		<param name="id">none</param>
+		<definition>
+			<control type="image">
+				<left>20</left>
+				<top>20</top>
+				<width>400</width>
+				<height>225</height>
+				<texture diffuse="lumen/mask_landscape.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
+			</control>
+			<control type="image">
+				<left>20</left>
+				<top>20</top>
+				<width>400</width>
+				<height>225</height>
+				<include>L_PicArrives</include>
+				<texture background="true" diffuse="lumen/mask_landscape.png" fallback="lumen/card_no_still.png">$VAR[L_CardStill]</texture>
+			</control>
+			<include content="L_PicStays" condition="$PARAM[focused]"><param name="id" value="$PARAM[id]" /><param name="top" value="20" /><param name="w" value="400" /><param name="h" value="225" /><param name="mask" value="mask_landscape.png" /><param name="none" value="card_no_still.png" /><param name="picture" value="$VAR[L_CardStill]" /></include>
+			<control type="image">
+				<left>40</left>
+				<top>135</top>
+				<width>200</width>
+				<height>70</height>
+				<aspectratio align="left" aligny="bottom">keep</aspectratio>
+				<texture background="true">$INFO[ListItem.Property(clearlogo)]</texture>
+			</control>
+			<control type="image">
+				<left>350</left>
+				<top>22</top>
+				<width>68</width>
+				<height>68</height>
+				<texture>lumen/badge_check.png</texture>
+				<visible>ListItem.Property(watched)</visible>
+			</control>
+			<control type="progress">
+				<left>40</left>
+				<top>220</top>
+				<width>360</width>
+				<height>8</height>
+				<texturebg border="4" colordiffuse="59FFFFFF">lumen/bar.png</texturebg>
+				<midtexture border="4" colordiffuse="FFFFFFFF">lumen/bar.png</midtexture>
+				<info>ListItem.Property(percent)</info>
+				<visible>ListItem.Property(percent)</visible>
+			</control>
+			<control type="label">
+				<left>22</left>
+				<top>258</top>
+				<width>396</width>
+				<height>34</height>
+				<font>L_Card</font>
+				<textcolor>FFFFFFFF</textcolor>
+				<label>$VAR[L_CardCaption]</label>
+			</control>
+		</definition>
 	</include>
 
 
@@ -1781,6 +1819,8 @@
 	<expression name="L_PersonLoaded">String.IsEqual(Window(Home).Property(lumen.person.loaded),Window(Home).Property(lumen.person.id))</expression>
 	<!-- the person page's row holds this person's cards (it keeps the last person's until it reloads) -->
 	<expression name="L_PersonCards">String.IsEqual(Container(1171).ListItemAbsolute(0).Property(owner),Window(Home).Property(lumen.person.id))</expression>
+	<!-- until then, grey ones; not for someone who isn't known for anything -->
+	<expression name="L_PersonWaits">!$EXP[L_PersonCards] + ![$EXP[L_PersonLoaded] + Integer.IsEqual(Container(1171).NumItems,0) + !Container(1171).IsUpdating]</expression>
 	<expression name="L_ShowLoaded">String.IsEqual(Window(Home).Property(lumen.show.loaded),Window(Home).Property(lumen.show.id))</expression>
 	<expression name="L_EpisodesLoaded">String.IsEqual(Window(Home).Property(lumen.show.eps_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Window(Home).Property(lumen.show.eps_season),Window(Home).Property(lumen.show.season))</expression>
 	<!-- the first list of the pages of a film, an episode, a show and a person: nothing while there is no title, as when Kodi starts and the pages are only built (Startup.xml) -->
@@ -1995,6 +2035,29 @@
 					<control type="image"><left>1428</left><top>24</top><width>150</width><height>225</height><texture diffuse="lumen/mask_poster.png" colordiffuse="1FFFFFFF">lumen/white.png</texture></control>
 					<control type="image"><left>1604</left><top>24</top><width>150</width><height>225</height><texture diffuse="lumen/mask_poster.png" colordiffuse="1FFFFFFF">lumen/white.png</texture></control>
 					<control type="image"><left>20</left><top>262</top><width>1712</width><height>48</height><texture colordiffuse="1FFFFFFF">lumen/skel_line_people.png</texture></control>  <!-- both lines under each of them: one picture in place of twenty -->
+				</control>
+			</control>
+		</definition>
+	</include>
+	<include name="L_SkelPosters">
+		<definition>
+			<control type="group">
+				<left>$PARAM[left]</left>
+				<top>$PARAM[top]</top>
+				<visible>$PARAM[visible]</visible>
+				<animation effect="fade" start="0" end="100" time="200" condition="!Skin.HasSetting(lumen_lite)">Visible</animation>
+				<animation effect="fade" start="100" end="0" time="250" condition="!Skin.HasSetting(lumen_lite)">Hidden</animation>
+				<control type="group">
+					<include>L_SkelPulse</include>
+					<control type="image"><left>20</left><top>20</top><width>220</width><height>330</height><texture diffuse="lumen/mask_poster.png" colordiffuse="1FFFFFFF">lumen/white.png</texture></control>
+					<control type="image"><left>268</left><top>20</top><width>220</width><height>330</height><texture diffuse="lumen/mask_poster.png" colordiffuse="1FFFFFFF">lumen/white.png</texture></control>
+					<control type="image"><left>516</left><top>20</top><width>220</width><height>330</height><texture diffuse="lumen/mask_poster.png" colordiffuse="1FFFFFFF">lumen/white.png</texture></control>
+					<control type="image"><left>764</left><top>20</top><width>220</width><height>330</height><texture diffuse="lumen/mask_poster.png" colordiffuse="1FFFFFFF">lumen/white.png</texture></control>
+					<control type="image"><left>1012</left><top>20</top><width>220</width><height>330</height><texture diffuse="lumen/mask_poster.png" colordiffuse="1FFFFFFF">lumen/white.png</texture></control>
+					<control type="image"><left>1260</left><top>20</top><width>220</width><height>330</height><texture diffuse="lumen/mask_poster.png" colordiffuse="1FFFFFFF">lumen/white.png</texture></control>
+					<control type="image"><left>1508</left><top>20</top><width>220</width><height>330</height><texture diffuse="lumen/mask_poster.png" colordiffuse="1FFFFFFF">lumen/white.png</texture></control>
+					<control type="image"><left>1756</left><top>20</top><width>220</width><height>330</height><texture diffuse="lumen/mask_poster.png" colordiffuse="1FFFFFFF">lumen/white.png</texture></control>
+					<control type="image"><left>2004</left><top>20</top><width>220</width><height>330</height><texture diffuse="lumen/mask_poster.png" colordiffuse="1FFFFFFF">lumen/white.png</texture></control>  <!-- on a wide screen -->
 				</control>
 			</control>
 		</definition>

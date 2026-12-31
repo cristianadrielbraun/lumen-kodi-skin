@@ -1094,6 +1094,46 @@ def place(n, on):
 	return out
 
 
+LIGHT, FRONT, BODY, CARD = '#EADBC0', '#4A4A54', '#3A3A42', '#232328'  # Lumen's light, who or what stands before it, a person's shoulders, the card
+LIT = .65  # how much light there is
+
+
+def nothing(kind):
+	"""What a card shows without a picture of its own: a person, a poster (film) or a frame (still) with Lumen's light behind it, turned down. It and its light are in the
+	middle of the card together; a person stands on the card's lower edge, and a poster leaves room for the title that the skin writes under it (L_NoPoster)."""
+	(w, h), across, (lx, ly, lr) = {'person': ((150, 225), 288, (104, 80, 31)), 'film': ((200, 300), 240, (128, 96, 42)), 'still': ((400, 225), 416, (236, 84, 44))}[kind]
+	soft, k = SHAPE == 'soft', 1 if SHAPE == 'round' else .9  # a disc, or a square that is a little smaller than it
+	block = lambda x, y, w, h, r, fill, more='': '<rect x="%g" y="%g" width="%g" height="%g" rx="%g" fill="%s"%s/>' % (x, y, w, h, r, fill, more)
+
+	def disc(x, y, r, fill, more=''):
+		if SHAPE == 'round':
+			return '<circle cx="%g" cy="%g" r="%g" fill="%s"%s/>' % (x, y, r, fill, more)
+		return block(x - r * k, y - r * k, 2 * r * k, 2 * r * k, min(9, r * .32) if soft else 0, fill, more)
+	if kind == 'person':
+		front, sides = lambda fill, gap=0: disc(75, 102, 29 + gap, fill), (75 - 29 * k, 75 + 29 * k, 73, 131)
+	else:
+		x, y, fw, fh = {'film': (50, 78, 72, 108), 'still': (130, 78, 128, 80)}[kind]
+		front = lambda fill, gap=0: block(x - gap, y - gap, fw + 2 * gap, fh + 2 * gap, corner(12 + gap * .7) if SHAPE == 'round' else (12 + gap * .7) * .6 if soft else 0, fill)
+		sides = x, x + fw, y, 237 if kind == 'film' else y + fh
+	left, right, top, low = sides[0], max(sides[1], lx + lr * k), min(sides[2], ly - lr * k), sides[3]
+	dx, dy = w / 2 - (left + right) / 2, 0 if kind == 'person' else h / 2 - (top + low) / 2
+	glow = LIT * .22
+	if SHAPE == 'round':
+		glow = ('<radialGradient id="g"><stop offset=".35" stop-color="%s" stop-opacity="%.3f"/><stop offset="1" stop-color="%s" stop-opacity="0"/></radialGradient>' % (LIGHT, glow, LIGHT)
+		        + '<circle cx="%g" cy="%g" r="%g" fill="url(#g)"/>' % (lx, ly, lr * 2.05))
+	else:
+		half = lr * 1.3
+		glow = ('<filter id="g" x="-60%%" y="-60%%" width="220%%" height="220%%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="%.2f"/></filter>' % (lr * .441)
+		        + block(lx - half, ly - half, 2 * half, 2 * half, 0, LIGHT, ' opacity="%.3f" filter="url(#g)"' % (glow * 1.1)))
+	body = ''
+	if kind == 'person':
+		wide = min(58, 75 + dx - 13)
+		body = ('<path d="M%g 225v%ga%g %g 0 0 1 %g 0v%gz" fill="%s"/>' % (75 - wide, wide - 78, wide, wide, 2 * wide, 78 - wide, BODY) if SHAPE == 'round'
+		        else block(77 - wide, 150, 2 * wide - 4, 100, 12 if soft else 0, BODY))
+	return rendered('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d"><rect width="%d" height="%d" fill="%s"/><g transform="translate(%.2f %.2f)">%s</g></svg>' % (
+		w, h, across, across * h // w, w, h, CARD, dx, dy, glow + disc(lx, ly, lr, LIGHT, ' opacity="%g"' % LIT) + front(CARD, 6) + front(FRONT) + body))
+
+
 def generate(shape):
 	"""Every texture, drawn for one shape: {name: image}."""
 	global SHAPE, DONE
@@ -1121,6 +1161,8 @@ def generate(shape):
 	save(shadow(240, 240, 16, 40, 18, 170), 'shadow_square.png')
 	# Rings sit 10 px outside the card (6 px gap + 4 px line); radius follows the card's.
 	save(more_card(220, 330), 'more_poster.png')
+	for kind in ('person', 'film', 'still'):
+		save(nothing(kind), 'card_no_%s.png' % kind)
 	progress_steps(640, 10, 'prog')
 	card_ring('ring_poster.png', 240, 350, around(16, 10), 4)
 	card_ring('ring_landscape.png', 420, 245, around(16, 10), 4)

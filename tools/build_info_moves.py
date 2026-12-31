@@ -279,7 +279,7 @@ def drawn(e, params=()):
 		return text
 	if e.tag == 'include':
 		name = e.get('content') or e.text.strip()
-		if name in ('L_FadeTime', 'L_BareFades', 'L_MusicBareFades') or name.startswith('L_Tab'):  # these pictures are on the screen already, and no tab changes (build_home.py tab_moves)
+		if name in ('L_FadeTime', 'L_PicStays', 'L_BareFades', 'L_MusicBareFades') or name.startswith('L_Tab'):  # these pictures are on the screen already, and no tab changes (build_home.py tab_moves)
 			return []
 		found = next(i for i in LUMEN if i.tag == 'include' and i.get('name') == name)
 		given = {p.get('name'): p.get('default') or p.text or '' for p in found if p.tag == 'param'}
@@ -333,8 +333,8 @@ def pieces(look):
 	if look is WIDE:
 		return drawn(ET.fromstring('<include content="L_LandscapeCard" />')), [], badge
 	w, h = look.picture
-	card = [masked(look, 'lumen/white.png', '1FFFFFFF'), control('image', *box(20, 20, w, h), E('aspectratio', 'scale', scalediffuse='false'), E('texture', '$INFO[ListItem.Property(poster)]', background='true', diffuse='lumen/' + look.mask))]
-	return card, drawn(ET.fromstring('<include>L_PosterExtras</include>')), badge
+	card = [masked(look, 'lumen/white.png', '1FFFFFFF'), control('image', *box(20, 20, w, h), E('aspectratio', 'scale', scalediffuse='false'), E('texture', '$INFO[ListItem.Property(poster)]', background='true', diffuse='lumen/' + look.mask, fallback=NO_POSTER))]
+	return card, drawn(ET.fromstring('<include>L_PosterExtras</include>')) + drawn(ET.fromstring('<include>L_PosterBare</include>')), badge
 
 
 def masked(look, texture, colour, cond=None):
@@ -609,8 +609,11 @@ def slides(start, end, time=FLIGHT, delay=0):
 	return effect('slide', start, end, str(time), **late(delay), **OUT)
 
 
-def poster(x, y, w, h, texture, cond=None, look=POSTERS):
-	return control('image', *box(x, y, w, h), E('aspectratio', 'scale', scalediffuse='false'), E('texture', texture, background='true', diffuse='lumen/' + look.mask), vis(cond))
+NO_POSTER, NO_PERSON = 'lumen/card_no_film.png', 'lumen/card_no_person.png'  # what is drawn of someone, or of a film, without a picture (make_textures.py nothing())
+
+
+def poster(x, y, w, h, texture, cond=None, look=POSTERS, none=None):
+	return control('image', *box(x, y, w, h), E('aspectratio', 'scale', scalediffuse='false'), E('texture', texture, background='true', diffuse='lumen/' + look.mask, fallback=none), vis(cond))
 
 
 def blank(x, y, w, h):
@@ -859,7 +862,7 @@ PEOPLE = 17 if WIDER else 11
 def person_card(name, told, here=None, ring=None):
 	"""An include: a card of a cast row. here: the light is on it; ring: with it."""
 	return include(name, control('group', vis('!String.IsEmpty(%s)' % told('label', False)),
-		control('group', anim('Conditional', effect('zoom', '100', '%.2f' % (100 * CARD[2] / 150), '1', center='95,112'), condition=ring) if ring else None, blank(20, 0, 150, 225), poster(20, 0, 150, 225, '$INFO[%s]' % told('thumb', False)),
+		control('group', anim('Conditional', effect('zoom', '100', '%.2f' % (100 * CARD[2] / 150), '1', center='95,112'), condition=ring) if ring else None, blank(20, 0, 150, 225), poster(20, 0, 150, 225, '$INFO[%s]' % told('thumb', False), none=NO_PERSON),
 			image(14, -6, 162, 237, 'lumen/ring_poster.png', None, None, ring) if ring else None),
 		control('group', lowered(6, here) if here else None,
 			control('label', *box(20, 236, 150, 30), E('font', 'L_Small'), E('textcolor', 'CCFFFFFF'), E('label', '$INFO[%s]' % told('label', False))),
@@ -983,9 +986,9 @@ def more_leaves(rows):
 	        *[put(name, value, '%s + Container.Position(%d)' % (rows, p)) for p in range(POSTERS.stops) for name, value in (('at', p), ('from', 'm%d' % p))],
 	        put('kind', '$INFO[Container.ListItem.Property(dbtype)]', rows), put('title', '$ESCINFO[Container.ListItemAbsolute(0).Property(row_title)]', rows), put('said', '$ESCINFO[Container.ListItem.Label]', rows), put('saidyear', '$INFO[Container.ListItem.Property(year)]', rows),
 	        E('onunload', 'ClearProperty(%snext,home)' % KEPT, condition=rows), *[p for id, cond in nexts for p in (put('next', '$ESCINFO[Container(%d).ListItemAbsolute(0).Property(row_title)]' % id, cond), put('nat', '$INFO[Container(%d).Position]' % id, cond),
-	                                                                                                 *[put('n%d' % c, '$ESCINFO[Container(%d).ListItemPosition(%d).Property(poster)]' % (id, c), cond) for c in range(POSTERS.places)])],
+	                                                                                                 *[put('n%d' % c, '$ESCINFO[Container(%d).ListItemPosition(%d).Property(poster)]$INFO[Container(%d).ListItemPosition(%d).Property(noposter)]' % (id, c, id, c), cond) for c in range(POSTERS.places)])],
 	        E('onunload', 'ClearProperty(%sabove,home)' % KEPT, condition=rows), *[p for id, cond in aboves for p in (put('above', '1', cond), put('uat', '$INFO[Container(%d).Position]' % id, cond),
-	                                                                                                  *[put('u%d' % c, '$ESCINFO[Container(%d).ListItemPosition(%d).Property(poster)]' % (id, c), cond) for c in range(POSTERS.places)])],
+	                                                                                                  *[put('u%d' % c, '$ESCINFO[Container(%d).ListItemPosition(%d).Property(poster)]$INFO[Container(%d).ListItemPosition(%d).Property(noposter)]' % (id, c, id, c), cond) for c in range(POSTERS.places)])],
 	        *keeps('p', POSTERS.places, 'Container', rows)]
 
 
@@ -1049,7 +1052,7 @@ AT_CARD = lambda k: (20 + 176 * k + CARD[0], 740 + CARD[1])
 def photo(*more):
 	"""Their photo as the page has it: the small one of the cast row under the large one."""
 	w, h = PHOTO[2:]
-	return [blank(0, 0, w, h), *[poster(0, 0, w, h, '$INFO[Window(Home).Property(lumen.person.%s)]' % which) for which in ('thumb', 'photo')], *more]
+	return [blank(0, 0, w, h), *[poster(0, 0, w, h, '$INFO[Window(Home).Property(lumen.person.%s)]' % which, none=none) for which, none in (('thumb', NO_PERSON), ('photo', None))], *more]
 
 
 def photo_ring(*moves_):
@@ -1816,7 +1819,7 @@ def styled():
 	# wide cards: L_PosterRow's neighbour, which the other file only knows on the search page
 	look = lambda c, what: '%s.ListItemPosition(%d).Property(%s)' % (list_of, c, what)
 	under = '%s + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]]' % leaves()
-	theirs = [put('nlook', 'wide', under), *[put('mw%d' % c, '$ESCINFO[%s]' % look(c, 'fanart'), under) for c in range(WIDE.places)]]
+	theirs = [put('nlook', 'wide', under), *[put('mw%d' % c, '$ESCINFO[%s]$INFO[%s]' % (look(c, 'fanart'), look(c, 'nofanart')), under) for c in range(WIDE.places)]]
 	out += [include('L_StyledNext_wide', *theirs, params={'id': '0'}), include('L_StyledNextAhead_wide', *ahead(theirs), params={'id': '0'})]
 	for id in styles.IDS:
 		if id not in styles.FIRST:
@@ -2171,7 +2174,7 @@ def row_vars():
 		('$EXP[L_TripBelow%d] + !String.IsEmpty(%s.Label)' % (r['id'], place(r, c)), NO_COVER), ('$EXP[L_TripBelow%d]' % r['id'], ''))]
 	return [*below, var('L_TripTitle', titles), var('L_TripNext', each(lambda r: r['title'], nexts)), var('L_TripNextAt', each(lambda r: '$INFO[Container(%d).Position]' % r['id'], nexts)),
 	        var('L_TripNextIs', [*each(is_, [r for r in nexts if 'n' not in r]), ('$EXP[L_NextStyled]', STYLED), (None, POSTERS_BELOW)]),  # Home's rows (n): the first is never below another
-	        *[var('L_TripNext%d' % c, each(lambda r: '$INFO[Container(%d).ListItemPosition(%d).Property(%s)]' % (r['id'], c, picture(r)), others) + covers(c)) for c in range(POSTERS.places)],
+	        *[var('L_TripNext%d' % c, each(lambda r: '$INFO[Container({0}).ListItemPosition({1}).Property({2})]$INFO[Container({0}).ListItemPosition({1}).Property(no{2})]'.format(r['id'], c, picture(r)), others) + covers(c)) for c in range(POSTERS.places)],
 	        *[var('L_TripNextName%d' % c, each(lambda r: '$INFO[%s.Label]' % place(r, c), [r for r in found if r['style'] == 'songs'])) for c in MUSIC_NAMES]]
 
 
@@ -2193,10 +2196,10 @@ def in_steps(root):
 
 def twice():
 	"""The names that two files give: Kodi would take either. But of the two files for the looks of the Library tab it loads one, as of those with
-	the Music tab and without."""
+	the Music tab and without, and of the rings of Home's rows for cards that grow and for those that don't."""
 	of = {}
 	for name in sorted(os.listdir(XML)):
-		if name.startswith('Includes') and not name.endswith('Wide.xml') and name not in ('Includes_LumenTripColumns.xml', 'Includes_LumenTripDetails.xml', 'Includes_LumenTripDetailsSide.xml', 'Includes_LumenOverTripColumns.xml', 'Includes_LumenOverTripDetails.xml', 'Includes_LumenOverTripDetailsSide.xml', 'Includes_LumenRowStyles.xml', 'Includes_LumenTripStyles.xml', 'Includes_LumenTopBarMusic.xml', 'Includes_LumenSlotsMusic.xml'):  # the latter is read before those it takes the place of
+		if name.startswith('Includes') and not name.endswith('Wide.xml') and name not in ('Includes_LumenRingWayPlain.xml', 'Includes_LumenTripColumns.xml', 'Includes_LumenTripDetails.xml', 'Includes_LumenTripDetailsSide.xml', 'Includes_LumenOverTripColumns.xml', 'Includes_LumenOverTripDetails.xml', 'Includes_LumenOverTripDetailsSide.xml', 'Includes_LumenRowStyles.xml', 'Includes_LumenTripStyles.xml', 'Includes_LumenTopBarMusic.xml', 'Includes_LumenSlotsMusic.xml'):  # the latter is read before those it takes the place of
 			for e in ET.parse(os.path.join(XML, name)).getroot():
 				if e.tag in ('include', 'variable', 'expression') and e.get('name'):
 					of.setdefault((e.tag, e.get('name')), []).append(name)

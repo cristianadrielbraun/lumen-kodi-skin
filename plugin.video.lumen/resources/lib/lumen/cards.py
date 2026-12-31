@@ -16,6 +16,7 @@ makes cards sets the same ones. A stored title's (facts()):
   continue (in Continue Watching), more (See all: opens the full list, which query asks for)
   still (in Continue Watching): the episode's own picture, which its card shows in place of fanart; blurred with Hide episode spoilers
   poster, fanart, clearlogo, bar (the slice of the backdrop behind Home's top bar, blurred): pictures
+  bare: without a poster, the name, which the skin writes on the card it draws then; noposter, nofanart: that drawing, for where a card is drawn away from its row
 The lists of the pages (movie.py, show.py, person.py, downloads.py) add their own: thumb (a person, an episode), owner...
 """
 import json
@@ -26,6 +27,7 @@ from lumen import chosen, config, paths, wrap
 from lumen.lang import t
 
 PICTURES = ('poster', 'fanart', 'clearlogo', 'bar')  # of a title's art, what the cards and the page behind them show
+NO_POSTER, NO_FANART = 'lumen/card_no_film.png', 'lumen/card_no_still.png'  # the skin's (tools/make_textures.py nothing())
 BRIEF = 330, 'L_Small', 6  # a fact card's plot: how wide, its font, how many lines (tools/build_row_styles.py)
 UNWATCHED = {0: 'movie', 1: 'episode'}  # the values of Kodi's setting videolibrary.showunwatchedplots
 PLUGIN = 'plugin://plugin.video.lumen/?'
@@ -189,4 +191,8 @@ def facts(it, look, mine=False, brief=False, large=False):
 		props.update(title=it.get('episode_title'), season=str(it['season']), episode=it['episode'],
 		             ep_index=str(int(it['episode']) - 1) if it.get('episode') else '', still=look.still(it.get('still'), large))
 	props.update((k, shown[k]) for k in PICTURES if k in shown)
+	if 'poster' not in shown:
+		props.update(extra='1', bare=it['label'], noposter=NO_POSTER)
+	if 'fanart' not in shown:
+		props['nofanart'] = NO_FANART
 	return it['label'], {k: str(v) for k, v in props.items() if v}, shown

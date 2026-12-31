@@ -18238,13 +18238,13 @@
 		<param name="id" default="0" />
 		<definition>
 			<onclick condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]]">SetProperty(lumen.trip.nlook,wide,home)</onclick>
-			<onclick condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]]">SetProperty(lumen.trip.mw0,$ESCINFO[Container($PARAM[id]).ListItemPosition(0).Property(fanart)],home)</onclick>
-			<onclick condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]]">SetProperty(lumen.trip.mw1,$ESCINFO[Container($PARAM[id]).ListItemPosition(1).Property(fanart)],home)</onclick>
-			<onclick condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]]">SetProperty(lumen.trip.mw2,$ESCINFO[Container($PARAM[id]).ListItemPosition(2).Property(fanart)],home)</onclick>
-			<onclick condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]]">SetProperty(lumen.trip.mw3,$ESCINFO[Container($PARAM[id]).ListItemPosition(3).Property(fanart)],home)</onclick>
-			<onclick condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]]">SetProperty(lumen.trip.mw4,$ESCINFO[Container($PARAM[id]).ListItemPosition(4).Property(fanart)],home)</onclick>
-			<onclick condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]]">SetProperty(lumen.trip.mw5,$ESCINFO[Container($PARAM[id]).ListItemPosition(5).Property(fanart)],home)</onclick>
-			<onclick condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]]">SetProperty(lumen.trip.mw6,$ESCINFO[Container($PARAM[id]).ListItemPosition(6).Property(fanart)],home)</onclick>
+			<onclick condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]]">SetProperty(lumen.trip.mw0,$ESCINFO[Container($PARAM[id]).ListItemPosition(0).Property(fanart)]$INFO[Container($PARAM[id]).ListItemPosition(0).Property(nofanart)],home)</onclick>
+			<onclick condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]]">SetProperty(lumen.trip.mw1,$ESCINFO[Container($PARAM[id]).ListItemPosition(1).Property(fanart)]$INFO[Container($PARAM[id]).ListItemPosition(1).Property(nofanart)],home)</onclick>
+			<onclick condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]]">SetProperty(lumen.trip.mw2,$ESCINFO[Container($PARAM[id]).ListItemPosition(2).Property(fanart)]$INFO[Container($PARAM[id]).ListItemPosition(2).Property(nofanart)],home)</onclick>
+			<onclick condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]]">SetProperty(lumen.trip.mw3,$ESCINFO[Container($PARAM[id]).ListItemPosition(3).Property(fanart)]$INFO[Container($PARAM[id]).ListItemPosition(3).Property(nofanart)],home)</onclick>
+			<onclick condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]]">SetProperty(lumen.trip.mw4,$ESCINFO[Container($PARAM[id]).ListItemPosition(4).Property(fanart)]$INFO[Container($PARAM[id]).ListItemPosition(4).Property(nofanart)],home)</onclick>
+			<onclick condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]]">SetProperty(lumen.trip.mw5,$ESCINFO[Container($PARAM[id]).ListItemPosition(5).Property(fanart)]$INFO[Container($PARAM[id]).ListItemPosition(5).Property(nofanart)],home)</onclick>
+			<onclick condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]]">SetProperty(lumen.trip.mw6,$ESCINFO[Container($PARAM[id]).ListItemPosition(6).Property(fanart)]$INFO[Container($PARAM[id]).ListItemPosition(6).Property(nofanart)],home)</onclick>
 		</definition>
 	</include>
 	<include name="L_StyledNextAhead_wide">

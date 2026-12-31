@@ -41,7 +41,7 @@ Ids: 1172 button row (1173 Biography), 1171 known for, 1170 the group around the
 				<width>280</width>
 				<height>420</height>
 				<aspectratio scalediffuse="false">scale</aspectratio>
-				<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.person.thumb)]</texture>
+				<texture background="true" diffuse="lumen/mask_poster.png" fallback="lumen/card_no_person.png">$INFO[Window(Home).Property(lumen.person.thumb)]</texture>
 			</control>
 			<control type="image">
 				<width>280</width>
@@ -137,8 +137,10 @@ Ids: 1172 button row (1173 Biography), 1171 known for, 1170 the group around the
 				<font>L_Header</font>
 				<textcolor>E6FFFFFF</textcolor>
 				<label>$LOCALIZE[31888]</label>
-				<visible>$EXP[L_PersonCards]</visible>
+				<visible>$EXP[L_PersonCards] | $EXP[L_PersonWaits]</visible>
+				<animation effect="fade" start="100" end="0" time="250" condition="!Skin.HasSetting(lumen_lite)">Hidden</animation>
 			</control>
+			<include content="L_SkelPosters"><param name="left" value="20" /><param name="top" value="640" /><param name="visible" value="$EXP[L_PersonWaits]" /></include>
 			<control type="list" id="1171">
 				<include content="L_RowBack" condition="!Skin.HasSetting(lumen_lite)"><param name="id" value="1171" /></include>
 				<left>20</left>
@@ -146,7 +148,8 @@ Ids: 1172 button row (1173 Biography), 1171 known for, 1170 the group around the
 				<width>S_right1900</width>
 				<height>370</height>
 				<orientation>horizontal</orientation>
-				<animation effect="fade" start="100" end="0" time="1" condition="!$EXP[L_PersonCards]">Conditional</animation>
+				<animation effect="fade" start="100" end="0" time="1" condition="!$EXP[L_PersonCards]">Conditional</animation>  <!-- at once: the fade in would only go backwards -->
+				<include content="L_FadeInWhen"><param name="condition" value="$EXP[L_PersonCards]" /></include>
 				<onup>1172</onup>
 				<include content="L_NavBack"><param name="sink" value="1170" /></include>
 				<include content="L_Press"><param name="what" value="1171" /></include>

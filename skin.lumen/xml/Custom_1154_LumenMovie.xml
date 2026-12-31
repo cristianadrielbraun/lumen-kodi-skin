@@ -480,6 +480,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 				<height>344</height>
 				<orientation>horizontal</orientation>
 				<include content="L_Scroll"><param name="time" value="250" /></include>
+				<preloaditems>2</preloaditems>
 				<onup>1179</onup>
 				<ondown condition="$EXP[L_MvRow1]">1191</ondown>
 				<ondown condition="!$EXP[L_MvRow1] + $EXP[L_MvRow2]">1193</ondown>
