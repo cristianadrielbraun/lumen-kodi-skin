@@ -16,8 +16,8 @@ ES = {
 	'The server answered with error %d.': 'El servidor respondió con el error %d.',
 	"No connection. Try again in a moment.": 'Sin conexión. Vuelve a intentarlo en un momento.',
 	"Lumen couldn't load this page.": 'Lumen no pudo cargar esta página.',
-	"Most of Lumen's rows come from your MDBList account. Sign in in Lumen settings > Home > MDBList account and they fill in.":
-		'Casi todas las filas de Lumen vienen de tu cuenta de MDBList. Inicia sesión en Ajustes de Lumen > Inicio > Cuenta de MDBList y se llenan.',
+	"Most of Lumen's rows come from your MDBList account. To see them, sign in from Lumen settings > Home > MDBList account.":
+		'Casi todas las filas de Lumen vienen de tu cuenta de MDBList. Para verlas, inicia sesión desde Ajustes de Lumen > Inicio > Cuenta de MDBList.',
 	'Signed in to MDBList. Fetching your rows': 'Sesión iniciada en MDBList. Cargando tus filas',
 	'Signed out of MDBList': 'Sesión de MDBList cerrada',
 	'MDBList account': 'Cuenta de MDBList',
@@ -29,8 +29,8 @@ ES = {
 		'MDBList todavía no sabe todo lo que viste, y ahora no se puede conectar. Eso se perdería.',
 	'POV recorded titles on this device that MDBList does not have: %d watched, %d stopped halfway. Add them?':
 		'POV registró en este equipo títulos que MDBList no tiene: %d vistos, %d a medias. ¿Agregarlos?',
-	'Your rows have stopped updating. Sign in to MDBList in Lumen settings > Home > MDBList account and they go on.':
-		'Tus filas dejaron de actualizarse. Inicia sesión en MDBList en Ajustes de Lumen > Inicio > Cuenta de MDBList y siguen.',
+	'Your rows have stopped updating. To update them again, sign in to MDBList in Lumen settings > Home > MDBList account.':
+		'Tus filas dejaron de actualizarse. Para que vuelvan a hacerlo, inicia sesión en MDBList desde Ajustes de Lumen > Inicio > Cuenta de MDBList.',
 	'Not signed in': 'Sin iniciar sesión',
 	'MDBList did not approve it.': 'MDBList no lo aprobó.',
 	'MDBList answered: %s': 'MDBList respondió: %s',

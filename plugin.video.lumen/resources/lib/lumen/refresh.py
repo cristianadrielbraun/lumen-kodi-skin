@@ -219,8 +219,8 @@ def more_path(spec, more):
 
 TMDB_ONLY = ('top10', 'discover', 'genres', 'library')  # rows that need no MDBList account
 SETUP = 'lumen.setup'  # Home property: what the home page asks the user to do (empty: nothing)
-NO_MDBLIST = "Most of Lumen's rows come from your MDBList account. Sign in in Lumen settings > Home > MDBList account and they fill in."
-STOPPED = 'Your rows have stopped updating. Sign in to MDBList in Lumen settings > Home > MDBList account and they go on.'
+NO_MDBLIST = "Most of Lumen's rows come from your MDBList account. To see them, sign in from Lumen settings > Home > MDBList account."
+STOPPED = 'Your rows have stopped updating. To update them again, sign in to MDBList in Lumen settings > Home > MDBList account.'
 MDBLIST = 'lumen.mdblist'  # Home property: in (signed in to MDBList), out; empty until known (Lumen settings > Home)
 MDBLIST_USER = 'lumen.mdblist.user'  # Home property: who is
 
