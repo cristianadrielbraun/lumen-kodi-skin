@@ -76,6 +76,7 @@ FROM_OVER, TO_OVER, ON_OVER = ('$EXP[L_Trip%s]' % name for name in ('Over', 'Ove
 STYLED = 'styled'  # as stage: a row of Home with another look (styled())
 HAS_STYLES = styles.STYLED  # for what is in the file of those looks
 BARE_OUT, ON_BARE = '$EXP[L_TripBareOut]', '$EXP[L_TripOnBare]'  # a billboard or fact cards, which take the place of the title and the picture at the top: on a page, it came from one; on Home, the focus is on one
+OPEN_OUT = '$EXP[L_TripOpenOut]'  # on the full list, from a card much wider than its posters
 FROM_TITLED = '%s + !%s' % (FROM_HOME, BARE_OUT)
 ROWS, FULL, SURPRISE, KNOWN_FOR, MORE_ROWS, WALLED, TILED = 'rows', 'list', 'surprise', 'person', 'film', 'wall', 'tile'  # the stage the card was on
 ON_LIST = 'Window.IsActive(%d)' % LIST
@@ -191,7 +192,7 @@ def expressions():
 	to_tile = '[%s + String.IsEmpty(Window(Home).Property(%s)) + %s + [%s]]' % (OPENING, EP_OPENS, ON_OVER, ' | '.join('Window.Previous(%d) + %s' % (w, of_tile % what) for w, what in ((MOVIE, 'movie'), (SHOW, 'show'))))
 	wide = on_look(WIDE)
 	return [E('expression', what, name='L_Trip' + name) for name, what in (
-		('BareOut', 'false'), ('OnBare', 'false'),  # styled() has others, read before these
+		('BareOut', 'false'), ('OnBare', 'false'), ('OpenOut', 'false'),  # styled() has others, read before these
 		('Out', '[[Window.Previous(home) + !%s + !%s + !%s | Window.Previous(%d) + !%s] + %s]' % (stage(WALLED), stage(TILED), WAY('toshow'), LIST, WAY('row'), OPENING)), ('ToShow', '[Window.Previous(home) + %s + %s]' % (OPENING, WAY('toshow'))), ('Wall', '[Window.Previous(home) + %s + %s]' % (stage(WALLED), OPENING)), ('OnWall', walls), ('WallLeaves', '%s + %s' % (there, ON_WALL)), ('Titled', '[Window.Previous(%d) + %s + %s]' % (PERSON, OPENING, WAY('title'))),
 		*((name, '[Window.Previous(%d) + %s + %s]' % (TURN, OPENING, WAY(way))) for name, way in (('More', 'more'), ('Less', 'less'))),
 		('Over', '[Window.Previous(home) + %s + !%s + %s]' % (stage(TILED), WAY('toshow'), OPENING)), ('OnOver', '[Window.IsActive(home) + %s + Control.HasFocus(%d)]' % (ON_LIBRARY, library.TOP_ONE)), ('OverBack', to_tile),
@@ -1395,7 +1396,7 @@ def home_back():
 	focus = 'Control.HasFocus($PARAM[id])'
 	here = lambda p: 'Container.Position(%s)' % p
 	on_episode = '[%s]' % ' | '.join(had('e%d' % c) for c in range(WIDE.stops))
-	waits = [ours('%s + %s' % (CLOSING, focus), effect('fade', '0', '100', '1', delay=str(COMING - 1))), *covered((effect('fade', '100', '0', '1'),), (effect('fade', '0', '100', '1', delay=str(COMING - 1)),), ' + ' + focus, stays=True)]  # L_StyledIn, L_StyledUnder draw it
+	waits = [ours('%s + %s' % (COMES, focus), effect('fade', '0', '100', '1', delay=str(COMING - 1))), *covered((effect('fade', '100', '0', '1'),), (effect('fade', '0', '100', '1', delay=str(COMING - 1)),), ' + ' + focus, stays=True)]  # L_StyledIn, L_StyledUnder, L_StyledFromList draw it
 	return [
 		*parts('L_PartIn', CLOSING, here, back=True, flies=FLIES), *[card(IN_OF[look], look, from_list, here(NTH), '$PARAM[ring]', 'list') for look in LOOKS],
 		include('L_HomeOpensElse', from_there('%s + !%s' % (LEFT, COMES), effect('fade', '40', '100', '200'))),
@@ -1409,10 +1410,10 @@ def home_back():
 		include('L_BackTranslated', from_there(UNCOVERED, effect('fade', '0', '100', '160', delay='100'))),  # an episode's page has its name there
 		include('L_BackMeta', *each(lambda p: [effect('fade', '0', '100', '80', delay='160'), slides('0,%d' % (p.meta - 330), '0,0', MOVES), settled(MOVES)]), *drifts(HOME_META)),
 		include('L_BackPlot', *each(lambda p: [effect('fade', '0', '100', '160'), slides('0,%d' % (p.plot - 374), '0,0', MOVES), settled(MOVES)]), from_there('%s + %s + !%s' % (SERIES.back, AIRED, on_episode), slides('0,%d' % LOWERS, '0,0', MOVES)), *drifts(HOME_PLOT)),
-		include('L_RowTitleBack', from_there(CLOSING, *from_above()), ours('%s + !%s + %s' % (ROLLS, SAME_ROW, focus), effect('fade', '0', '100', '200', delay='100')), from_there('%s + !%s' % (ROLLS, focus), effect('fade', '0', '100', '200', delay='120'), slides('0,80', '0,0', 380, 120), settled(500)), *above, params={'id': '0'}),
+		include('L_RowTitleBack', from_there(CLOSING, *from_above()), ours('%s + !%s + %s' % (ROLLS, SAME_ROW, focus), effect('fade', '0', '100', '200', delay='100')), from_there('%s + !%s' % (ROLLS, focus), effect('fade', '0', '100', '200', delay='120'), slides('0,80', '0,0', 380, 120), settled(500)), from_there('%s + %s + %s + %s' % (ROLLS, ON_BARE, SAME_ROW, focus), slides('0,%d' % styles.LIFT, '0,0', ROLLING)), *above, params={'id': '0'}),
 		include('L_RowBack', ours('%s + %s' % (COMES, focus), effect('fade', '0', '100', '1', delay=str(COMING - 1))), *rises('!' + focus),
 			*covered((effect('fade', '100', '0', '1'),), (effect('fade', '0', '100', '1', delay=str(COMING - 1)),), ' + ' + focus, stays=True), *row('!' + focus), params={'id': '0'}),  # in the second frame, as L_ShList
-		include('L_StyledBack', *waits, from_there('%s + !%s' % (CLOSING, focus), *from_above()), ours('%s + %s' % (ROLLS, focus), effect('fade', '0', '100', '220', delay='80'), slides('0,30', '0,0', 320, 80)), from_there('%s + !%s' % (ROLLS, focus), effect('fade', '0', '100', '200', delay='120'), slides('0,80', '0,0', 380, 120), settled(500)), *row('!' + focus), params={'id': '0'}),
+		include('L_StyledBack', *waits, from_there('%s + !%s' % (CLOSING, focus), *from_above()), from_there('%s + !%s' % (ROLLS, focus), effect('fade', '0', '100', '200', delay='120'), slides('0,80', '0,0', 380, 120), settled(500)), *row('!' + focus), params={'id': '0'}),
 		include('L_RingBack', ours(ROLLS, effect('fade', '0', '100', '1', delay=str(COMING - 1))), from_there('%s + !%s' % (CLOSING, by_itself), effect('fade', '0', '100', '1', delay=str(COMING - 1))), from_there('%s + %s' % (CLOSING, by_itself), *from_above()), *at_once(effect('fade', '0', '100', '1', delay=str(COMING - 1)))),
 		include('L_CardsBack', standing('%s + ![%s] + !%s + [%s | $EXP[L_OnRow]]' % (CLOSING, ON_SURPRISE, ON_WALL, BACK), COMING, row_moves(CLOSING, True), *[control('group', vis(focus_on(look)), *cards(IN_OF[look], look, 'L_PartIn', ring='true')) for look in LOOKS], E('include', 'L_StyledIn', condition=HAS_STYLES))),
 		include('L_JobsBack', *rises('Window.IsActive(home)')),
@@ -1465,7 +1466,7 @@ def list_moves():
 	of_film, of_home = stage(MORE_ROWS), '!' + stage(MORE_ROWS)
 	down = from_there('%s + %s' % (UNROLLS, of_film), slides('0,-%d' % DOWN, '0,0', ROLLING))  # a film's rows are higher up
 	old = [control('group', vis(is_a(look)), down if look is POSTERS else None, *rolls(UNROLLS, look, at), *cards(OUT_OF[look], look, 'L_PartAway')) for look in LOOKS]
-	grey = [control('group', *box(20 + POSTERS.pitch * c, CARDS), from_there(UNROLLS, effect('fade', '0', '100', '200', delay=str(110 + 30 * c)), slides('130,0', '0,0', 340, 110 + 30 * c)), vis('!' + TURNING) if not c else None,
+	grey = [control('group', *box(20 + POSTERS.pitch * c, CARDS), from_there(UNROLLS, effect('fade', '0', '100', '200', delay=str(110 + 30 * c)), slides('130,0', '0,0', 340, 110 + 30 * c)), vis('[!%s | %s]' % (TURNING, OPEN_OUT)) if not c else None,
 		masked(POSTERS, 'lumen/white.png', '1FFFFFFF')) for c in range(POSTERS.places)]
 	here = lambda p: 'Container.Position(%s)' % p
 	was = lambda q, by: from_there('%s + %s' % (ROLLS, at(q)), slides(*by, ROLLING))
@@ -1477,17 +1478,17 @@ def list_moves():
 		include('L_ListCountBack', from_there(BACK, *from_above()), from_there(UNROLLS, effect('fade', '0', '100', '200', delay='160'), slides('0,-40', '0,0', 300, 160), settled(460)), anim('Visible', effect('fade', '0', '100', '200'))),
 		include('L_ListHero', anim('Conditional', effect('fade', '100', '0', '200'), effect('slide', '0,0', '60,0', '300', tween='cubic', easing='in'), condition='%s + %s' % (EMPTY, TURNING)), from_there(UNROLLS, effect('fade', '0', '100', '200', delay='160'))),
 		include('L_ListRow', anim('Conditional', effect('fade', '100', '0', '200'), condition=EMPTY), from_there(UNROLLS, effect('fade', '0', '100', '200', delay='220')), down),
-		include('L_ListTitle', from_there('%s + %s + %s' % (UNROLLS, of_film, SAME_ROW), slides('0,-%d' % (DOWN - 10), '0,0', ROLLING)), from_there('%s + !%s' % (UNROLLS, SAME_ROW), effect('fade', '0', '100', '200', delay='100'))),
+		include('L_ListTitle', from_there('%s + %s + %s' % (UNROLLS, of_film, SAME_ROW), slides('0,-%d' % (DOWN - 10), '0,0', ROLLING)), from_there('%s + %s + %s' % (UNROLLS, BARE_OUT, SAME_ROW), slides('0,-%d' % styles.LIFT, '0,0', ROLLING)), from_there('%s + !%s' % (UNROLLS, SAME_ROW), effect('fade', '0', '100', '200', delay='100'))),
 		include('L_ListTurns', E('include', 'L_WallLeftToList', condition=A_WALL), control('group', vis(LOADING), anim('Hidden', effect('fade', '100', '0', '250')), control('group', down, control('group', E('include', 'L_SkelPulse'), *grey))),
-			control('group', vis('%s | %s + %s' % (UNROLLS, TURNING, LOADING)), anim('Hidden', effect('fade', '100', '0', '200', delay='220')), *old, E('include', 'L_WallToList', condition=A_WALL)),
-			standing('%s + %s' % (UNROLLS, of_home), ROLLING, use('L_HomeTops', where=UNROLLS), use('L_HomeSinks', where=UNROLLS, by='0,60'), hero_left(UNROLLS, '-90,0'),
-				control('group', vis('!' + SAME_ROW), goes(UNROLLS, 130), heading(home.ROWS_TOP - 10, '$INFO[%s]' % kept('title')))),
+			control('group', vis('%s | %s + %s' % (UNROLLS, TURNING, LOADING)), anim('Hidden', effect('fade', '100', '0', '200', delay='220')), *old, E('include', 'L_StyledToList', condition=HAS_STYLES), E('include', 'L_WallToList', condition=A_WALL)),
+			standing('%s + %s' % (UNROLLS, of_home), ROLLING, use('L_HomeTops', where=UNROLLS), use('L_HomeSinks', where=UNROLLS, by='0,60'), control('group', vis('!' + BARE_OUT), hero_left(UNROLLS, '-90,0')),
+				control('group', vis('!' + SAME_ROW), goes(UNROLLS, 130), lowered(-styles.LIFT, BARE_OUT), heading(home.ROWS_TOP - 10, '$INFO[%s]' % kept('title')))),
 			standing('%s + %s' % (UNROLLS, of_film), 300, *more_goes(UNROLLS, control('group', goes(UNROLLS, 100), more_said())))),
 		# back on Home
 		include('L_RollBack', standing(ROLLS, COMING,
 			control('group', goes(ROLLS, 130, slides('0,0', '0,-50', 300)), titles(kept('count'))), hero_left(ROLLS, '90,0'),
 			control('group', vis('!' + SAME_ROW), goes(ROLLS, 130), heading(home.ROWS_TOP - 10, '$INFO[Window(Home).Property(lumen.list.title)]')),
-			control('group', vis('[%s]' % ' | '.join(focus_on(look) for look in LOOKS)), goes(ROLLS, 200, late=40), *[was(q, ('0,0', '-%d,0' % (POSTERS.pitch * q))) for q in range(1, POSTERS.stops)],
+			control('group', vis('[%s | $EXP[L_OnStyledRow]]' % ' | '.join(focus_on(look) for look in LOOKS)), goes(ROLLS, 200, late=40), E('include', 'L_StyledPostersGo', condition=HAS_STYLES), *[was(q, ('0,0', '-%d,0' % (POSTERS.pitch * q))) for q in range(1, POSTERS.stops)],
 				*[from_there('%s + %s + %s' % (ROLLS, focus_on(look), here(p)), slides('0,0', '%d,0' % (look.pitch * p), ROLLING)) for look in LOOKS for p in range(1, look.stops)],
 				*cards(OUT_OF[POSTERS], POSTERS)),
 			*[control('group', vis(focus_on(look)),
@@ -1495,7 +1496,7 @@ def list_moves():
 					control('group', from_there(ROLLS, effect('fade', '0', '100', '200', delay='20')), *cards(IN_OF[look], look)),
 					control('group', *[anim('Conditional', effect('slide', '0,0', '%d,0' % (look.pitch * p), '1'), condition=here(p)) for p in range(1, look.stops)],
 						control('group', *box(20, CARDS), from_there(ROLLS, effect('fade', '0', '100', '160')) if look is WIDE else None, control('group', anim('Conditional', effect('zoom', '100', str(look.zoom), '1', center='%d,%d' % look.centre), condition='!Skin.HasSetting(lumen_no_zoom)'),
-							image(10, 10, look.ring[1], look.ring[2], 'lumen/' + look.ring[0])))))) for look in LOOKS]))]
+							image(10, 10, look.ring[1], look.ring[2], 'lumen/' + look.ring[0])))))) for look in LOOKS], E('include', 'L_StyledFromList', condition=HAS_STYLES)))]
 
 
 def pictures(name):
@@ -1657,6 +1658,7 @@ def over_to_page():
 
 STYLE_ANIMS = 'L_CardSettle', 'L_LogoPicture', 'L_Lights', 'L_OpenWords', 'L_BillWords', 'L_CardPressed'  # nothing of a card standing still
 NAMELESS = '!String.IsEmpty(%s)'
+WIDER_THAN = 'unfold', 'spine', 'bill', 'facts', 'logo'  # so much wider than a poster that on the full list it can't wait in the first place until the posters are there
 
 
 class Style:
@@ -1731,6 +1733,23 @@ class Style:
 		return control('group', E('left', x) if x else None, control('group', anim('Conditional', effect('zoom', '100', str(zoom), '1', center=centre), condition='!Skin.HasSetting(lumen_no_zoom)') if zoom != 100 else None,
 			image(10, 10, w, h, 'lumen/' + texture, None, border)))
 
+	def rolls(self, where, was, back, others, chosen):
+		"""Between Home and the full list, as rolls(): the row moves on until the card with the focus has its picture where the list's first poster has its own; back: from there.
+		was(p): that card is in place p. A picture that is taller or lower than a poster gets as high on the way. others, chosen: row()'s two groups, given what moves them."""
+		x, w, h = self.rings[self.name][:3]
+		tall = h - 20
+		size = '%.2f' % (100 * POSTERS.picture[1] / tall) if self.name in ('bill', 'double') else '100'
+		middle_ = 80 if self.name == 'logo' else 0  # half as high as a poster, so to the middle of it
+		way = lambda by: slides(*((by, '0,0') if back else ('0,0', by)), ROLLING)
+		moves_ = lambda own: [from_there('%s + %s' % (where, was(p)), way('%d,%d' % (-self.off(p)[0] - (x if own else 0), CARDS - self.top + (middle_ - self.off(p)[1] if own else 0))))
+			for p in range(self.stops) if p or self.top != CARDS or own and (x or middle_)]
+		out = effect('fade', '0', '100', '200', delay='60'), effect('fade', '0', '100', '200', delay='20')
+		if not back:
+			out = effect('fade', '100', '0', '160', delay='40'), effect('fade', '100', '0', '200', delay='120')
+		grown = [from_there(where, effect('zoom', *((size, '100') if back else ('100', size)), str(ROLLING), center='%d,20' % (20 + x), **OUT))] if size != '100' else []
+		pushed = [] if back else [from_there('%s + %s' % (where, PRESSED), effect('zoom', DOWN_TO, '100', '240', center=self.middle, **OUT))]
+		return [control('group', *moves_(False), others([from_there(where, out[0]), *(grown if self.stops == 1 else [])])), control('group', *moves_(True), chosen([*([from_there(where, out[1])] if back or self.name in WIDER_THAN else []), *grown, *pushed]))]
+
 	def row(self, one, selected, here, others=(), chosen=(), ring=True):
 		"""All of them in their places, from the list's left and top on. The one with the focus is over the others, as Kodi draws it."""
 		return [control('group', *others, *[control('group', *box(*self.off(c)), vis('!' + here(c)) if c < self.stops and (ring or self.lines == 1) else None,
@@ -1764,7 +1783,7 @@ def styled():
 			if i > 1 and r['id'] in styles.IDS:
 				ways = ['[%s + %s%s]' % (home.on_rows([rows[k]]), home.has_cards(rows[j]), ''.join(' + !' + home.has_cards(rows[m]) for m in range(k + 1, i) if m != j)) for k in range(max(0, i - 3), i - 1) for j in range(k + 1, i)]
 				third.append(('[%s] + %s' % (' | '.join(ways), home.has_cards(r)), r['title']))
-	out, names = [*just, var('L_TripThird', third)], {name: [] for name in ('Left', 'In', 'Under', 'Room', 'Sinks', 'Leaves', 'LeavesAhead', 'EpCard', 'Shrinks')}
+	out, names = [*just, var('L_TripThird', third)], {name: [] for name in ('Left', 'In', 'ToList', 'FromList', 'PostersGo', 'Under', 'Room', 'Sinks', 'Leaves', 'LeavesAhead', 'EpCard', 'Shrinks')}
 
 	def add(part, look, *body, when=None):
 		out.append(include('L_Styled%s_%s' % (part, look.name), *body))
@@ -1781,6 +1800,16 @@ def styled():
 		add('Left', look, control('group', vis(is_look(look)), heading(look.top - 50, '$INFO[%s]' % kept('title'), leaves_up(FROM_HOME)), place(row_moves(OPENED),
 			*look.row('L_SOut_' + n, 'L_SOutOne_' + n, at, [from_there(OPENED, OTHERS_GO)], chosen_leaves(OPENED, big(look))))))
 		add('In', look, control('group', vis(on(look)), place(*look.row('L_SIn_' + n, 'L_SInOne_' + n, here, [from_there(CLOSING, OTHERS_COME)], [chosen_comes(CLOSING, big(look))]))))
+		# to the full list, and back
+		for part, where, was, one_, sel_, cond in (('ToList', UNROLLS, at, 'L_SOut_', 'L_SOutOne_', is_look(look)), ('FromList', ROLLS, here, 'L_SIn_', 'L_SInOne_', on(look))):
+			row_ = lambda i: lambda how: look.row(one_ + n, sel_ + n, was, *((how, ()) if not i else ((), how)))[i]
+			body = look.rolls(where, was, part == 'FromList', row_(0), row_(1))
+			if part == 'FromList':  # from where the poster was that was left
+				body = [*[from_there('%s + %s' % (where, at(q)), slides('%d,0' % (POSTERS.pitch * q), '0,0', ROLLING)) for q in range(1, POSTERS.stops)], *body]
+			add(part, look, control('group', vis(cond), control('group', *box(20, look.top), *body)))
+		off_to = [(p, (look.off(p)[0] + look.rings[n][0], look.off(p)[1])) for p in range(look.stops)]  # where its picture is
+		posters_go = [from_there('%s + %s + %s' % (ROLLS, on(look), here(p)), slides('0,0', '%d,%d' % (dx, dy), ROLLING)) for p, (dx, dy) in off_to if dx or dy]
+		add('PostersGo', look, *posters_go)
 		shown = Shown(look) if n in ('unfold', 'spine', 'logo', 'bill') else None
 		covers = chosen_covered('', big(look), bool(shown), shown.late if shown else 0)
 		for i, (info_is, _) in enumerate(pictures('L_InfoBackdrop') if shown else ()):
@@ -1830,11 +1859,11 @@ def styled():
 	picture = lambda texture, colour=None, **more: control('image', *box(20, 20, *WIDE.picture), E('aspectratio', 'scale', scalediffuse='false') if more else None, E('texture', texture, diffuse='lumen/' + WIDE.mask, colordiffuse=colour, **more))
 	names['Sinks'].append(control('group', vis(next_is('wide')), *[control('group', vis('!String.IsEmpty(%s)' % kept('mw%d' % c)), *box(20 + WIDE.pitch * c, below), picture('lumen/white.png', '1FFFFFFF'), picture('$INFO[%s]' % kept('mw%d' % c), background='true'),
 		control('group', vis('!' + was_next(c)), picture('lumen/white.png', '47000000'))) for c in range(WIDE.places)]))
-	bare = '[%s]' % ' | '.join(is_look(look) for look in looks if look.name in styles.BARE)
+	bare, open_ = ('[%s]' % ' | '.join(is_look(look) for look in looks if look.name in names_) for names_ in (styles.BARE, WIDER_THAN))
 	leaving = lambda page: standing('%s + $EXP[L_OnBare]' % page.back, 360, page.head(goes_down('%s + $EXP[L_OnBare]' % page.back)))
 	names['Under'] = [landing(COMING, from_there(UNDER, effect('fade', '0', '100', '1')), row_moves(UNDER), row_moves(UNCOVERED, True), *names['Under'])]
-	write('Includes_LumenTripStyles%s.xml' % ('Wide' if WIDER else ''), as_clicks(E('includes', E('expression', '[%s + %s]' % (stage(STYLED), bare), name='L_TripBareOut'), E('expression', '[$EXP[L_OnBare]]', name='L_TripOnBare'),
-		*out, *[include('L_Styled' + name, *([control('group', vis(stage(STYLED)), *body)] if name == 'Left' else body)) for name, body in names.items()],
+	write('Includes_LumenTripStyles%s.xml' % ('Wide' if WIDER else ''), as_clicks(E('includes', E('expression', '[%s + %s]' % (stage(STYLED), bare), name='L_TripBareOut'), E('expression', '[%s + %s]' % (stage(STYLED), open_), name='L_TripOpenOut'), E('expression', '[$EXP[L_OnBare]]', name='L_TripOnBare'),
+		*out, *[include('L_Styled' + name, *([control('group', vis(stage(STYLED)), *body)] if name in ('Left', 'ToList') else body)) for name, body in names.items()],
 		include('L_BareWords', from_there('%s + $EXP[L_OnBare]' % CLOSING, effect('fade', '100', '0', '80'), slides('0,0', '0,%d' % (UP - 20), MOVES))),
 		include('L_BareArtUnder', from_there('%s + $EXP[L_OnBare]' % UNCOVERED, effect('fade', '100', '0', '260'))),
 		include('L_BareArt', from_there('%s + $EXP[L_OnBare]' % CLOSING, effect('fade', '100', '0', '260'))),  # Home has no picture there

@@ -1806,6 +1806,7 @@
 	</variable>
 	<expression name="L_TripBareOut">false</expression>
 	<expression name="L_TripOnBare">false</expression>
+	<expression name="L_TripOpenOut">false</expression>
 	<expression name="L_TripOut">[[Window.Previous(home) + !String.IsEqual(Window(Home).Property(lumen.trip.stage),wall) + !String.IsEqual(Window(Home).Property(lumen.trip.stage),tile) + !String.IsEqual(Window(Home).Property(lumen.trip.way),toshow) | Window.Previous(1153) + !String.IsEqual(Window(Home).Property(lumen.trip.way),row)] + !String.IsEmpty(Window(Home).Property(lumen.info.opens))]</expression>
 	<expression name="L_TripToShow">[Window.Previous(home) + !String.IsEmpty(Window(Home).Property(lumen.info.opens)) + String.IsEqual(Window(Home).Property(lumen.trip.way),toshow)]</expression>
 	<expression name="L_TripWall">[Window.Previous(home) + String.IsEqual(Window(Home).Property(lumen.trip.stage),wall) + !String.IsEmpty(Window(Home).Property(lumen.info.opens))]</expression>
@@ -20350,6 +20351,9 @@
 				<effect type="slide" start="0,0" end="0,80" time="380" tween="cubic" easing="in" delay="21" />
 				<effect type="fade" start="100" end="99" time="1" />
 			</animation>
+			<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_TripOnBare] + String.IsEqual(Window(Home).Property(lumen.trip.title),Window(Home).Property(lumen.list.title)) + Control.HasFocus($PARAM[id])">
+				<effect type="slide" start="0,0" end="0,380" time="380" tween="cubic" easing="in" />
+			</animation>
 			<animation type="Conditional" condition="Window.IsActive(1155)" reversible="false">
 				<effect type="fade" start="100" end="0" time="120" />
 				<effect type="slide" start="0,0" end="0,-120" time="400" tween="cubic" easing="out" />
@@ -20399,7 +20403,7 @@
 	<include name="L_StyledBack">
 		<param name="id" default="0" />
 		<definition>
-			<animation type="Conditional" condition="$EXP[L_TripClosing] + Control.HasFocus($PARAM[id])">
+			<animation type="Conditional" condition="$EXP[L_TripComes] + Control.HasFocus($PARAM[id])">
 				<effect type="fade" start="100" end="100" time="470" />
 				<effect type="fade" start="100" end="0" time="1" />
 			</animation>
@@ -20413,11 +20417,6 @@
 				<effect type="fade" start="100" end="0" time="120" delay="157" />
 				<effect type="slide" start="0,0" end="0,-120" time="400" tween="cubic" easing="in" delay="21" />
 				<effect type="fade" start="100" end="99" time="1" />
-			</animation>
-			<animation type="Conditional" condition="$EXP[L_TripRolls] + Control.HasFocus($PARAM[id])">
-				<effect type="fade" start="100" end="100" time="400" />
-				<effect type="fade" start="100" end="0" time="220" delay="100" />
-				<effect type="slide" start="0,0" end="0,30" time="320" tween="cubic" easing="in" />
 			</animation>
 			<animation type="Conditional" condition="$EXP[L_TripRolls] + !Control.HasFocus($PARAM[id])">
 				<effect type="fade" start="100" end="100" time="521" />
@@ -21106,6 +21105,9 @@
 		<animation type="Conditional" condition="$EXP[L_TripUnrolls] + String.IsEqual(Window(Home).Property(lumen.trip.stage),film) + String.IsEqual(Window(Home).Property(lumen.trip.title),Window(Home).Property(lumen.list.title))">
 			<effect type="slide" start="0,0" end="0,-380" time="380" tween="cubic" easing="in" />
 		</animation>
+		<animation type="Conditional" condition="$EXP[L_TripUnrolls] + $EXP[L_TripBareOut] + String.IsEqual(Window(Home).Property(lumen.trip.title),Window(Home).Property(lumen.list.title))">
+			<effect type="slide" start="0,0" end="0,-380" time="380" tween="cubic" easing="in" />
+		</animation>
 		<animation type="Conditional" condition="$EXP[L_TripUnrolls] + !String.IsEqual(Window(Home).Property(lumen.trip.title),Window(Home).Property(lumen.list.title))">
 			<effect type="fade" start="100" end="100" time="300" />
 			<effect type="fade" start="100" end="0" time="200" />
@@ -21132,7 +21134,7 @@
 							<effect type="fade" start="100" end="0" time="200" delay="140" />
 							<effect type="slide" start="0,0" end="130,0" time="340" tween="cubic" easing="in" />
 						</animation>
-						<visible>!!String.IsEmpty(Window(Home).Property(lumen.trip.turning))</visible>
+						<visible>[!!String.IsEmpty(Window(Home).Property(lumen.trip.turning)) | $EXP[L_TripOpenOut]]</visible>
 						<control type="image">
 							<left>20</left>
 							<top>20</top>
@@ -21466,6 +21468,7 @@
 					</include>
 				</control>
 			</control>
+			<include condition="!String.IsEmpty(Skin.String(lumen_styles))">L_StyledToList</include>
 			<include condition="!Skin.HasSetting(lumen_lite)">L_WallToList</include>
 		</control>
 		<control type="group">
@@ -21481,56 +21484,62 @@
 				<param name="by" value="0,60" />
 			</include>
 			<control type="group">
-				<left>40</left>
-				<animation type="Conditional" condition="$EXP[L_TripUnrolls]">
-					<effect type="fade" start="0" end="100" time="170" delay="210" />
-					<effect type="slide" start="-90,0" end="0,0" time="380" tween="cubic" easing="in" />
-				</animation>
-				<control type="image">
-					<left>0</left>
-					<top>120</top>
-					<width>560</width>
-					<height>190</height>
-					<aspectratio align="left" aligny="bottom">keep</aspectratio>
-					<texture background="true">$INFO[Window(Home).Property(lumen.trip.logo)]</texture>
-				</control>
-				<control type="textbox">
-					<left>0</left>
-					<top>160</top>
-					<width>1000</width>
-					<height>150</height>
-					<aligny>bottom</aligny>
-					<font>L_Title</font>
-					<textcolor>FFFFFFFF</textcolor>
-					<label>$INFO[Window(Home).Property(lumen.trip.name)]</label>
-					<visible>String.IsEmpty(Window(Home).Property(lumen.trip.logo))</visible>
-				</control>
-				<control type="label">
-					<left>0</left>
-					<top>330</top>
-					<width>1200</width>
-					<height>36</height>
-					<font>L_Meta</font>
-					<textcolor>CCFFFFFF</textcolor>
-					<selectedcolor>CCFFFFFF</selectedcolor>
-					<aligny>center</aligny>
-					<label>$INFO[Window(Home).Property(lumen.trip.meta)]</label>
-				</control>
-				<control type="label">
-					<left>0</left>
-					<top>374</top>
-					<width>900</width>
-					<height>93</height>
-					<aligny>top</aligny>
-					<font>L_Plot</font>
-					<textcolor>B3FFFFFF</textcolor>
-					<label>$INFO[Window(Home).Property(lumen.trip.plot)]</label>
+				<visible>!$EXP[L_TripBareOut]</visible>
+				<control type="group">
+					<left>40</left>
+					<animation type="Conditional" condition="$EXP[L_TripUnrolls]">
+						<effect type="fade" start="0" end="100" time="170" delay="210" />
+						<effect type="slide" start="-90,0" end="0,0" time="380" tween="cubic" easing="in" />
+					</animation>
+					<control type="image">
+						<left>0</left>
+						<top>120</top>
+						<width>560</width>
+						<height>190</height>
+						<aspectratio align="left" aligny="bottom">keep</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(lumen.trip.logo)]</texture>
+					</control>
+					<control type="textbox">
+						<left>0</left>
+						<top>160</top>
+						<width>1000</width>
+						<height>150</height>
+						<aligny>bottom</aligny>
+						<font>L_Title</font>
+						<textcolor>FFFFFFFF</textcolor>
+						<label>$INFO[Window(Home).Property(lumen.trip.name)]</label>
+						<visible>String.IsEmpty(Window(Home).Property(lumen.trip.logo))</visible>
+					</control>
+					<control type="label">
+						<left>0</left>
+						<top>330</top>
+						<width>1200</width>
+						<height>36</height>
+						<font>L_Meta</font>
+						<textcolor>CCFFFFFF</textcolor>
+						<selectedcolor>CCFFFFFF</selectedcolor>
+						<aligny>center</aligny>
+						<label>$INFO[Window(Home).Property(lumen.trip.meta)]</label>
+					</control>
+					<control type="label">
+						<left>0</left>
+						<top>374</top>
+						<width>900</width>
+						<height>93</height>
+						<aligny>top</aligny>
+						<font>L_Plot</font>
+						<textcolor>B3FFFFFF</textcolor>
+						<label>$INFO[Window(Home).Property(lumen.trip.plot)]</label>
+					</control>
 				</control>
 			</control>
 			<control type="group">
 				<visible>!String.IsEqual(Window(Home).Property(lumen.trip.title),Window(Home).Property(lumen.list.title))</visible>
 				<animation type="Conditional" condition="$EXP[L_TripUnrolls]">
 					<effect type="fade" start="0" end="100" time="130" />
+				</animation>
+				<animation type="Conditional" condition="$EXP[L_TripBareOut]">
+					<effect type="slide" start="0,0" end="0,-380" time="1" />
 				</animation>
 				<control type="label">
 					<left>40</left>
@@ -21817,11 +21826,12 @@
 				</control>
 			</control>
 			<control type="group">
-				<visible>[!$EXP[L_TripOnWide] + !$EXP[L_OnStyledRow] + !$EXP[L_TripOnWall] + !Control.HasFocus(1702) | $EXP[L_TripOnWide]]</visible>
+				<visible>[!$EXP[L_TripOnWide] + !$EXP[L_OnStyledRow] + !$EXP[L_TripOnWall] + !Control.HasFocus(1702) | $EXP[L_TripOnWide] | $EXP[L_OnStyledRow]]</visible>
 				<animation type="Conditional" condition="$EXP[L_TripRolls]">
 					<effect type="fade" start="100" end="100" time="240" />
 					<effect type="fade" start="0" end="100" time="200" />
 				</animation>
+				<include condition="!String.IsEmpty(Skin.String(lumen_styles))">L_StyledPostersGo</include>
 				<animation type="Conditional" condition="$EXP[L_TripRolls] + String.IsEqual(Window(Home).Property(lumen.trip.at),1)">
 					<effect type="slide" start="-248,0" end="0,0" time="380" tween="cubic" easing="in" />
 				</animation>
@@ -22229,6 +22239,7 @@
 					</control>
 				</control>
 			</control>
+			<include condition="!String.IsEmpty(Skin.String(lumen_styles))">L_StyledFromList</include>
 		</control>
 	</include>
 	<include name="L_FoldBack">

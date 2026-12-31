@@ -407,7 +407,7 @@ def bare():
 def expressions():
 	named = {'L_OnPosterRow': on_poster(), 'L_OnWideRow': on_wide(), **{'L_On_' + style: on(style) for style in STYLES},
 	         'L_OnStyledRow': ' | '.join('$EXP[L_On_%s]' % style for style in STYLES), 'L_OnBare': ' | '.join('$EXP[L_On_%s]' % style for style in BARE),
-	         'L_NextStyled': ' | '.join('[%s + $EXP[L_TripBelow%d]]' % (has(id), id) for id in IDS if id not in FIRST),  # it isn't drawn on the info page
+	         'L_NextStyled': ' | '.join('[%s + $EXP[L_TripJust%d]]' % (has(id), id) for id in IDS if id not in FIRST),  # it isn't drawn on the info page
 	         'L_Rows_next': moved('OnNext'), 'L_Rows_prev': moved('OnPrevious')}
 	return ''.join('<expression name="%s">%s</expression>\n' % (name, escape(what)) for name, what in named.items())
 
