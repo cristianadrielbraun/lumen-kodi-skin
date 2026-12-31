@@ -661,7 +661,8 @@ def build():
 
 	# one ring for all the rows, over them (L_GlideRing): the focused row is always at the same place
 	w('\t\t<!-- the ring -->')
-	w('\t\t<control type="group">' + inc('L_RingBack'))
+	w('\t\t<control type="group">' + inc('L_RingBack') + inc('L_RingWay'))  # from a row to one of another look: build_ring_way.py
+	w('\t\t<control type="group">' + inc('L_WayHides'))
 	wide = ' | '.join(['$EXP[L_OnWideRow]'] + ['[%s + Integer.IsGreater(Container(%d).NumItems,0)]' % (on_rows([r]), r['id'])  # a search still running: no cards yet
 	                  for p in ps for r in p['rows'] if 'n' not in r])
 	posters = '$EXP[L_OnPosterRow]'
@@ -674,6 +675,7 @@ def build():
 			param(k, v) for k, v in turned.items())))
 	w('\t\t<include condition="%s">L_StyledRings</include>' % escape(styles.STYLED))
 	w('\t\t' + with_music('L_MusicRings'))
+	w('\t\t</control>' + inc('L_RingWayWas'))
 	w('\t\t</control>')
 	w('\t\t' + inc('L_CardsBack') + inc('L_HomeUnder') + inc('L_RollBack') + inc('L_OverBack') + wall_inc('L_WallBack'))
 	w('\t\t</control>')

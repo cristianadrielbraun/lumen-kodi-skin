@@ -1258,6 +1258,8 @@ def generate(shape):
 	save(tiles, 'ring_landscape_tile.png')
 	# the ring that glides between them is put together from its corners and lines. Drawn at twice its size: Kodi softens the edge of a picture it enlarges, but not that of a line
 	save(ring(224, 224, around(32, 10) * 2, 12, exact=True).crop((0, 0, 96, 96)), 'ring_tile_corner.png')
+	# and the one that goes from a row of Home to one of another look (build_ring_way.py): as the rings of the cards, 4 px
+	save(ring(224, 224, around(16, 10) * 2, 8, exact=True).crop((0, 0, 64, 64)), 'ring_tile_way.png')
 	save(rounded(900, 430, 32), 'mask_tile.png')
 	save(empty_slot(220, 330, 16), 'slot_poster.png')
 	save(empty_slot(140, 210, 10, 5), 'slot_poster_small.png')  # drawn at about half of this

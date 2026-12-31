@@ -32,6 +32,8 @@
 	<!-- the other looks of the rows of Movies and TV Shows, when one has one (Manage rows): before the files that say how it is without -->
 	<include file="Includes_LumenRowStyles.xml" condition="!String.IsEmpty(Skin.String(lumen_styles))" />
 	<include file="Includes_LumenHomeTabs.xml" condition="!Skin.HasSetting(lumen_lite)" />
+	<include file="Includes_LumenRingWay.xml" condition="!Skin.HasSetting(lumen_lite) + !Skin.HasSetting(lumen_no_zoom)" />
+	<include file="Includes_LumenRingWayPlain.xml" condition="!Skin.HasSetting(lumen_lite) + Skin.HasSetting(lumen_no_zoom)" />
 	<include file="Includes_LumenTripStyles.xml" condition="![!String.IsEqual(Skin.AspectRatio,16:9)] + !Skin.HasSetting(lumen_lite) + !String.IsEmpty(Skin.String(lumen_styles))" />
 	<!-- its screen --><include file="Includes_LumenTripStylesWide.xml" condition="[!String.IsEqual(Skin.AspectRatio,16:9)] + !Skin.HasSetting(lumen_lite) + !String.IsEmpty(Skin.String(lumen_styles))" /><!-- /screen -->
 	<include file="Includes_LumenTrip.xml" condition="![!String.IsEqual(Skin.AspectRatio,16:9)] + !Skin.HasSetting(lumen_lite)" />

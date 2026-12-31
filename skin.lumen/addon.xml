@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.90.0" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.90.1" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 		<import addon="plugin.video.lumen" version="0.69.0"/>
@@ -32,7 +32,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.90.0: Music has a heart. In the player, beside the artist, OK on it likes the song that plays, and OK again takes it back. Your liked songs are a playlist of Kodi's, so other skins play it too: the first card of the Playlists row, the newest song at the top. The button beside the heart adds the song to a playlist, and Save the queue, over the queue, makes a playlist of all of it. Go up from the player's buttons to get there. Holding OK on a song likes it too, and liked songs show a small heart in lists. What plays in the top bar has the heart in its controls; a switch in Settings, Home, Rows takes it away. Rows of the Music tab, such as Recently played, are up to date again: since 0.88.0 they stood still until Kodi started anew.</news>
+		<news>0.90.1: The ring moves from row to row whatever the rows look like. Until now it jumped between rows of different styles, such as from Continue Watching to the posters below it, or to a row with two lines. Now it glides from the card you leave to the one you go to, and changes its size on the way, in Movies, TV Shows, Music and search.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>

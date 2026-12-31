@@ -2020,11 +2020,13 @@
 			<include condition="!Skin.HasSetting(lumen_lite)">L_OverTrip</include>
 		</control>
 		<!-- the ring -->
-		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_RingBack</include>
+		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_RingBack</include><include condition="!Skin.HasSetting(lumen_lite)">L_RingWay</include>
+		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_WayHides</include>
 		<include content="L_GlidePosters"><param name="top" value="570" /><param name="shown" value="$EXP[L_OnPosterRow]" /><param name="set" value="1102" /><param name="next" value="$EXP[L_Rows_next]" /><param name="prev" value="$EXP[L_Rows_prev]" /></include>
 		<include content="L_GlideWide"><param name="top" value="570" /><param name="shown" value="$EXP[L_OnWideRow] | [Control.HasFocus(1303) + Integer.IsGreater(Container(1303).NumItems,0)] | [Control.HasFocus(1301) + Integer.IsGreater(Container(1301).NumItems,0)] | [Control.HasFocus(1302) + Integer.IsGreater(Container(1302).NumItems,0)]" /><param name="set" value="1101" /><param name="next" value="$EXP[L_Rows_next] | Container(1303).OnNext | Container(1301).OnNext | Container(1302).OnNext" /><param name="prev" value="$EXP[L_Rows_prev] | Container(1303).OnPrevious | Container(1301).OnPrevious | Container(1302).OnPrevious" /></include>
 		<include condition="!String.IsEmpty(Skin.String(lumen_styles))">L_StyledRings</include>
 		<include condition="Skin.HasSetting(lumen_music)">L_MusicRings</include>
+		</control><include condition="!Skin.HasSetting(lumen_lite)">L_RingWayWas</include>
 		</control>
 		<include condition="!Skin.HasSetting(lumen_lite)">L_CardsBack</include><include condition="!Skin.HasSetting(lumen_lite)">L_HomeUnder</include><include condition="!Skin.HasSetting(lumen_lite)">L_RollBack</include><include condition="!Skin.HasSetting(lumen_lite)">L_OverBack</include><include condition="!Skin.HasSetting(lumen_lite)">L_WallBack</include>
 		</control>
