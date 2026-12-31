@@ -254,8 +254,8 @@
 					<top>20</top>
 					<width>220</width>
 					<height>330</height>
-					<texture diffuse="lumen/mask_poster.png" background="true">$INFO[Window(Home).Property(lumen.trip.g$PARAM[c].poster)]</texture>
 					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture background="true" diffuse="lumen/mask_poster.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.trip.g$PARAM[c].poster)]</texture>
 				</control>
 				<control type="group">
 					<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.g$PARAM[c].extra))</visible>
@@ -295,6 +295,28 @@
 						<aligny>center</aligny>
 						<label>$INFO[Window(Home).Property(lumen.trip.g$PARAM[c].badge)]</label>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.g$PARAM[c].badge))</visible>
+					</control>
+					<control type="textbox">
+						<left>33</left>
+						<top>262</top>
+						<width>194</width>
+						<height>80</height>
+						<align>center</align>
+						<font>L_Small</font>
+						<textcolor>FFC9C8CE</textcolor>
+						<label>$INFO[Window(Home).Property(lumen.trip.g$PARAM[c].bare)]</label>
+						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.g$PARAM[c].bare)) + !!String.IsEmpty(Window(Home).Property(lumen.trip.g$PARAM[c].badge)) + ![!String.IsEmpty(Window(Home).Property(lumen.trip.g$PARAM[c].rank)) + !Skin.HasSetting(lumen_no_rank)]</visible>
+					</control>
+					<control type="textbox">
+						<left>33</left>
+						<top>242</top>
+						<width>194</width>
+						<height>54</height>
+						<align>center</align>
+						<font>L_Small</font>
+						<textcolor>FFC9C8CE</textcolor>
+						<label>$INFO[Window(Home).Property(lumen.trip.g$PARAM[c].bare)]</label>
+						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.g$PARAM[c].bare)) + !String.IsEmpty(Window(Home).Property(lumen.trip.g$PARAM[c].badge)) + ![!String.IsEmpty(Window(Home).Property(lumen.trip.g$PARAM[c].rank)) + !Skin.HasSetting(lumen_no_rank)]</visible>
 					</control>
 				</control>
 				<control type="image">
@@ -337,8 +359,8 @@
 					<top>20</top>
 					<width>220</width>
 					<height>330</height>
-					<texture diffuse="lumen/mask_poster.png" background="true">$INFO[Container.ListItemPosition($PARAM[c]).Property(poster)]</texture>
 					<aspectratio scalediffuse="false">scale</aspectratio>
+					<texture background="true" diffuse="lumen/mask_poster.png" fallback="lumen/card_no_film.png">$INFO[Container.ListItemPosition($PARAM[c]).Property(poster)]</texture>
 				</control>
 				<control type="group">
 					<visible>Container.ListItemPosition($PARAM[c]).Property(extra)</visible>
@@ -378,6 +400,28 @@
 						<aligny>center</aligny>
 						<label>$INFO[Container.ListItemPosition($PARAM[c]).Property(badge)]</label>
 						<visible>Container.ListItemPosition($PARAM[c]).Property(badge)</visible>
+					</control>
+					<control type="textbox">
+						<left>33</left>
+						<top>262</top>
+						<width>194</width>
+						<height>80</height>
+						<align>center</align>
+						<font>L_Small</font>
+						<textcolor>FFC9C8CE</textcolor>
+						<label>$INFO[Container.ListItemPosition($PARAM[c]).Property(bare)]</label>
+						<visible>Container.ListItemPosition($PARAM[c]).Property(bare) + !Container.ListItemPosition($PARAM[c]).Property(badge) + ![Container.ListItemPosition($PARAM[c]).Property(rank) + !Skin.HasSetting(lumen_no_rank)]</visible>
+					</control>
+					<control type="textbox">
+						<left>33</left>
+						<top>242</top>
+						<width>194</width>
+						<height>54</height>
+						<align>center</align>
+						<font>L_Small</font>
+						<textcolor>FFC9C8CE</textcolor>
+						<label>$INFO[Container.ListItemPosition($PARAM[c]).Property(bare)]</label>
+						<visible>Container.ListItemPosition($PARAM[c]).Property(bare) + Container.ListItemPosition($PARAM[c]).Property(badge) + ![Container.ListItemPosition($PARAM[c]).Property(rank) + !Skin.HasSetting(lumen_no_rank)]</visible>
 					</control>
 				</control>
 			</control>
@@ -5722,144 +5766,200 @@
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.chosen,$ESCINFO[Container.ListItem.Label],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.facts,$ESCINFO[Container.ListItem.Property(facts)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(0).Property(extra)">SetProperty(lumen.trip.g0.badge,$ESCINFO[Container.ListItemPosition(0).Property(badge)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(0).Property(extra)">SetProperty(lumen.trip.g0.bare,$ESCINFO[Container.ListItemPosition(0).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g0.extra,$ESCINFO[Container.ListItemPosition(0).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(0).Property(extra)">SetProperty(lumen.trip.g0.mark,$ESCINFO[Container.ListItemPosition(0).Property(mark)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g0.poster,$ESCINFO[Container.ListItemPosition(0).Property(poster)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(0).Property(extra)">SetProperty(lumen.trip.g0.rank,$ESCINFO[Container.ListItemPosition(0).Property(rank)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(0).Property(extra)">SetProperty(lumen.trip.g0.watched,$ESCINFO[Container.ListItemPosition(0).Property(watched)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(1).Property(extra)">SetProperty(lumen.trip.g1.badge,$ESCINFO[Container.ListItemPosition(1).Property(badge)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(1).Property(extra)">SetProperty(lumen.trip.g1.bare,$ESCINFO[Container.ListItemPosition(1).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g1.extra,$ESCINFO[Container.ListItemPosition(1).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(1).Property(extra)">SetProperty(lumen.trip.g1.mark,$ESCINFO[Container.ListItemPosition(1).Property(mark)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g1.poster,$ESCINFO[Container.ListItemPosition(1).Property(poster)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(1).Property(extra)">SetProperty(lumen.trip.g1.rank,$ESCINFO[Container.ListItemPosition(1).Property(rank)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(1).Property(extra)">SetProperty(lumen.trip.g1.watched,$ESCINFO[Container.ListItemPosition(1).Property(watched)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(2).Property(extra)">SetProperty(lumen.trip.g2.badge,$ESCINFO[Container.ListItemPosition(2).Property(badge)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(2).Property(extra)">SetProperty(lumen.trip.g2.bare,$ESCINFO[Container.ListItemPosition(2).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g2.extra,$ESCINFO[Container.ListItemPosition(2).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(2).Property(extra)">SetProperty(lumen.trip.g2.mark,$ESCINFO[Container.ListItemPosition(2).Property(mark)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g2.poster,$ESCINFO[Container.ListItemPosition(2).Property(poster)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(2).Property(extra)">SetProperty(lumen.trip.g2.rank,$ESCINFO[Container.ListItemPosition(2).Property(rank)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(2).Property(extra)">SetProperty(lumen.trip.g2.watched,$ESCINFO[Container.ListItemPosition(2).Property(watched)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(3).Property(extra)">SetProperty(lumen.trip.g3.badge,$ESCINFO[Container.ListItemPosition(3).Property(badge)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(3).Property(extra)">SetProperty(lumen.trip.g3.bare,$ESCINFO[Container.ListItemPosition(3).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g3.extra,$ESCINFO[Container.ListItemPosition(3).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(3).Property(extra)">SetProperty(lumen.trip.g3.mark,$ESCINFO[Container.ListItemPosition(3).Property(mark)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g3.poster,$ESCINFO[Container.ListItemPosition(3).Property(poster)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(3).Property(extra)">SetProperty(lumen.trip.g3.rank,$ESCINFO[Container.ListItemPosition(3).Property(rank)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(3).Property(extra)">SetProperty(lumen.trip.g3.watched,$ESCINFO[Container.ListItemPosition(3).Property(watched)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(4).Property(extra)">SetProperty(lumen.trip.g4.badge,$ESCINFO[Container.ListItemPosition(4).Property(badge)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(4).Property(extra)">SetProperty(lumen.trip.g4.bare,$ESCINFO[Container.ListItemPosition(4).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g4.extra,$ESCINFO[Container.ListItemPosition(4).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(4).Property(extra)">SetProperty(lumen.trip.g4.mark,$ESCINFO[Container.ListItemPosition(4).Property(mark)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g4.poster,$ESCINFO[Container.ListItemPosition(4).Property(poster)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(4).Property(extra)">SetProperty(lumen.trip.g4.rank,$ESCINFO[Container.ListItemPosition(4).Property(rank)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(4).Property(extra)">SetProperty(lumen.trip.g4.watched,$ESCINFO[Container.ListItemPosition(4).Property(watched)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(5).Property(extra)">SetProperty(lumen.trip.g5.badge,$ESCINFO[Container.ListItemPosition(5).Property(badge)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(5).Property(extra)">SetProperty(lumen.trip.g5.bare,$ESCINFO[Container.ListItemPosition(5).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g5.extra,$ESCINFO[Container.ListItemPosition(5).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(5).Property(extra)">SetProperty(lumen.trip.g5.mark,$ESCINFO[Container.ListItemPosition(5).Property(mark)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g5.poster,$ESCINFO[Container.ListItemPosition(5).Property(poster)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(5).Property(extra)">SetProperty(lumen.trip.g5.rank,$ESCINFO[Container.ListItemPosition(5).Property(rank)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(5).Property(extra)">SetProperty(lumen.trip.g5.watched,$ESCINFO[Container.ListItemPosition(5).Property(watched)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(6).Property(extra)">SetProperty(lumen.trip.g6.badge,$ESCINFO[Container.ListItemPosition(6).Property(badge)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(6).Property(extra)">SetProperty(lumen.trip.g6.bare,$ESCINFO[Container.ListItemPosition(6).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g6.extra,$ESCINFO[Container.ListItemPosition(6).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(6).Property(extra)">SetProperty(lumen.trip.g6.mark,$ESCINFO[Container.ListItemPosition(6).Property(mark)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g6.poster,$ESCINFO[Container.ListItemPosition(6).Property(poster)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(6).Property(extra)">SetProperty(lumen.trip.g6.rank,$ESCINFO[Container.ListItemPosition(6).Property(rank)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(6).Property(extra)">SetProperty(lumen.trip.g6.watched,$ESCINFO[Container.ListItemPosition(6).Property(watched)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(7).Property(extra)">SetProperty(lumen.trip.g7.badge,$ESCINFO[Container.ListItemPosition(7).Property(badge)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(7).Property(extra)">SetProperty(lumen.trip.g7.bare,$ESCINFO[Container.ListItemPosition(7).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g7.extra,$ESCINFO[Container.ListItemPosition(7).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(7).Property(extra)">SetProperty(lumen.trip.g7.mark,$ESCINFO[Container.ListItemPosition(7).Property(mark)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g7.poster,$ESCINFO[Container.ListItemPosition(7).Property(poster)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(7).Property(extra)">SetProperty(lumen.trip.g7.rank,$ESCINFO[Container.ListItemPosition(7).Property(rank)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(7).Property(extra)">SetProperty(lumen.trip.g7.watched,$ESCINFO[Container.ListItemPosition(7).Property(watched)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(8).Property(extra)">SetProperty(lumen.trip.g8.badge,$ESCINFO[Container.ListItemPosition(8).Property(badge)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(8).Property(extra)">SetProperty(lumen.trip.g8.bare,$ESCINFO[Container.ListItemPosition(8).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g8.extra,$ESCINFO[Container.ListItemPosition(8).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(8).Property(extra)">SetProperty(lumen.trip.g8.mark,$ESCINFO[Container.ListItemPosition(8).Property(mark)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g8.poster,$ESCINFO[Container.ListItemPosition(8).Property(poster)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(8).Property(extra)">SetProperty(lumen.trip.g8.rank,$ESCINFO[Container.ListItemPosition(8).Property(rank)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(8).Property(extra)">SetProperty(lumen.trip.g8.watched,$ESCINFO[Container.ListItemPosition(8).Property(watched)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(9).Property(extra)">SetProperty(lumen.trip.g9.badge,$ESCINFO[Container.ListItemPosition(9).Property(badge)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(9).Property(extra)">SetProperty(lumen.trip.g9.bare,$ESCINFO[Container.ListItemPosition(9).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g9.extra,$ESCINFO[Container.ListItemPosition(9).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(9).Property(extra)">SetProperty(lumen.trip.g9.mark,$ESCINFO[Container.ListItemPosition(9).Property(mark)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g9.poster,$ESCINFO[Container.ListItemPosition(9).Property(poster)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(9).Property(extra)">SetProperty(lumen.trip.g9.rank,$ESCINFO[Container.ListItemPosition(9).Property(rank)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(9).Property(extra)">SetProperty(lumen.trip.g9.watched,$ESCINFO[Container.ListItemPosition(9).Property(watched)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(10).Property(extra)">SetProperty(lumen.trip.g10.badge,$ESCINFO[Container.ListItemPosition(10).Property(badge)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(10).Property(extra)">SetProperty(lumen.trip.g10.bare,$ESCINFO[Container.ListItemPosition(10).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g10.extra,$ESCINFO[Container.ListItemPosition(10).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(10).Property(extra)">SetProperty(lumen.trip.g10.mark,$ESCINFO[Container.ListItemPosition(10).Property(mark)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g10.poster,$ESCINFO[Container.ListItemPosition(10).Property(poster)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(10).Property(extra)">SetProperty(lumen.trip.g10.rank,$ESCINFO[Container.ListItemPosition(10).Property(rank)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(10).Property(extra)">SetProperty(lumen.trip.g10.watched,$ESCINFO[Container.ListItemPosition(10).Property(watched)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(11).Property(extra)">SetProperty(lumen.trip.g11.badge,$ESCINFO[Container.ListItemPosition(11).Property(badge)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(11).Property(extra)">SetProperty(lumen.trip.g11.bare,$ESCINFO[Container.ListItemPosition(11).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g11.extra,$ESCINFO[Container.ListItemPosition(11).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(11).Property(extra)">SetProperty(lumen.trip.g11.mark,$ESCINFO[Container.ListItemPosition(11).Property(mark)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g11.poster,$ESCINFO[Container.ListItemPosition(11).Property(poster)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(11).Property(extra)">SetProperty(lumen.trip.g11.rank,$ESCINFO[Container.ListItemPosition(11).Property(rank)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(11).Property(extra)">SetProperty(lumen.trip.g11.watched,$ESCINFO[Container.ListItemPosition(11).Property(watched)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(12).Property(extra)">SetProperty(lumen.trip.g12.badge,$ESCINFO[Container.ListItemPosition(12).Property(badge)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(12).Property(extra)">SetProperty(lumen.trip.g12.bare,$ESCINFO[Container.ListItemPosition(12).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g12.extra,$ESCINFO[Container.ListItemPosition(12).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(12).Property(extra)">SetProperty(lumen.trip.g12.mark,$ESCINFO[Container.ListItemPosition(12).Property(mark)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g12.poster,$ESCINFO[Container.ListItemPosition(12).Property(poster)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(12).Property(extra)">SetProperty(lumen.trip.g12.rank,$ESCINFO[Container.ListItemPosition(12).Property(rank)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(12).Property(extra)">SetProperty(lumen.trip.g12.watched,$ESCINFO[Container.ListItemPosition(12).Property(watched)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(13).Property(extra)">SetProperty(lumen.trip.g13.badge,$ESCINFO[Container.ListItemPosition(13).Property(badge)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(13).Property(extra)">SetProperty(lumen.trip.g13.bare,$ESCINFO[Container.ListItemPosition(13).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g13.extra,$ESCINFO[Container.ListItemPosition(13).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(13).Property(extra)">SetProperty(lumen.trip.g13.mark,$ESCINFO[Container.ListItemPosition(13).Property(mark)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g13.poster,$ESCINFO[Container.ListItemPosition(13).Property(poster)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(13).Property(extra)">SetProperty(lumen.trip.g13.rank,$ESCINFO[Container.ListItemPosition(13).Property(rank)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(13).Property(extra)">SetProperty(lumen.trip.g13.watched,$ESCINFO[Container.ListItemPosition(13).Property(watched)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(14).Property(extra)">SetProperty(lumen.trip.g14.badge,$ESCINFO[Container.ListItemPosition(14).Property(badge)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(14).Property(extra)">SetProperty(lumen.trip.g14.bare,$ESCINFO[Container.ListItemPosition(14).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g14.extra,$ESCINFO[Container.ListItemPosition(14).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(14).Property(extra)">SetProperty(lumen.trip.g14.mark,$ESCINFO[Container.ListItemPosition(14).Property(mark)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g14.poster,$ESCINFO[Container.ListItemPosition(14).Property(poster)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(14).Property(extra)">SetProperty(lumen.trip.g14.rank,$ESCINFO[Container.ListItemPosition(14).Property(rank)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(14).Property(extra)">SetProperty(lumen.trip.g14.watched,$ESCINFO[Container.ListItemPosition(14).Property(watched)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(15).Property(extra)">SetProperty(lumen.trip.g15.badge,$ESCINFO[Container.ListItemPosition(15).Property(badge)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(15).Property(extra)">SetProperty(lumen.trip.g15.bare,$ESCINFO[Container.ListItemPosition(15).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g15.extra,$ESCINFO[Container.ListItemPosition(15).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(15).Property(extra)">SetProperty(lumen.trip.g15.mark,$ESCINFO[Container.ListItemPosition(15).Property(mark)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g15.poster,$ESCINFO[Container.ListItemPosition(15).Property(poster)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(15).Property(extra)">SetProperty(lumen.trip.g15.rank,$ESCINFO[Container.ListItemPosition(15).Property(rank)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(15).Property(extra)">SetProperty(lumen.trip.g15.watched,$ESCINFO[Container.ListItemPosition(15).Property(watched)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(16).Property(extra)">SetProperty(lumen.trip.g16.badge,$ESCINFO[Container.ListItemPosition(16).Property(badge)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(16).Property(extra)">SetProperty(lumen.trip.g16.bare,$ESCINFO[Container.ListItemPosition(16).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g16.extra,$ESCINFO[Container.ListItemPosition(16).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(16).Property(extra)">SetProperty(lumen.trip.g16.mark,$ESCINFO[Container.ListItemPosition(16).Property(mark)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g16.poster,$ESCINFO[Container.ListItemPosition(16).Property(poster)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(16).Property(extra)">SetProperty(lumen.trip.g16.rank,$ESCINFO[Container.ListItemPosition(16).Property(rank)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(16).Property(extra)">SetProperty(lumen.trip.g16.watched,$ESCINFO[Container.ListItemPosition(16).Property(watched)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(17).Property(extra)">SetProperty(lumen.trip.g17.badge,$ESCINFO[Container.ListItemPosition(17).Property(badge)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(17).Property(extra)">SetProperty(lumen.trip.g17.bare,$ESCINFO[Container.ListItemPosition(17).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g17.extra,$ESCINFO[Container.ListItemPosition(17).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(17).Property(extra)">SetProperty(lumen.trip.g17.mark,$ESCINFO[Container.ListItemPosition(17).Property(mark)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g17.poster,$ESCINFO[Container.ListItemPosition(17).Property(poster)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(17).Property(extra)">SetProperty(lumen.trip.g17.rank,$ESCINFO[Container.ListItemPosition(17).Property(rank)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(17).Property(extra)">SetProperty(lumen.trip.g17.watched,$ESCINFO[Container.ListItemPosition(17).Property(watched)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(18).Property(extra)">SetProperty(lumen.trip.g18.badge,$ESCINFO[Container.ListItemPosition(18).Property(badge)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(18).Property(extra)">SetProperty(lumen.trip.g18.bare,$ESCINFO[Container.ListItemPosition(18).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g18.extra,$ESCINFO[Container.ListItemPosition(18).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(18).Property(extra)">SetProperty(lumen.trip.g18.mark,$ESCINFO[Container.ListItemPosition(18).Property(mark)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g18.poster,$ESCINFO[Container.ListItemPosition(18).Property(poster)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(18).Property(extra)">SetProperty(lumen.trip.g18.rank,$ESCINFO[Container.ListItemPosition(18).Property(rank)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(18).Property(extra)">SetProperty(lumen.trip.g18.watched,$ESCINFO[Container.ListItemPosition(18).Property(watched)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(19).Property(extra)">SetProperty(lumen.trip.g19.badge,$ESCINFO[Container.ListItemPosition(19).Property(badge)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(19).Property(extra)">SetProperty(lumen.trip.g19.bare,$ESCINFO[Container.ListItemPosition(19).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g19.extra,$ESCINFO[Container.ListItemPosition(19).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(19).Property(extra)">SetProperty(lumen.trip.g19.mark,$ESCINFO[Container.ListItemPosition(19).Property(mark)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g19.poster,$ESCINFO[Container.ListItemPosition(19).Property(poster)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(19).Property(extra)">SetProperty(lumen.trip.g19.rank,$ESCINFO[Container.ListItemPosition(19).Property(rank)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(19).Property(extra)">SetProperty(lumen.trip.g19.watched,$ESCINFO[Container.ListItemPosition(19).Property(watched)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(20).Property(extra)">SetProperty(lumen.trip.g20.badge,$ESCINFO[Container.ListItemPosition(20).Property(badge)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(20).Property(extra)">SetProperty(lumen.trip.g20.bare,$ESCINFO[Container.ListItemPosition(20).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g20.extra,$ESCINFO[Container.ListItemPosition(20).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(20).Property(extra)">SetProperty(lumen.trip.g20.mark,$ESCINFO[Container.ListItemPosition(20).Property(mark)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g20.poster,$ESCINFO[Container.ListItemPosition(20).Property(poster)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(20).Property(extra)">SetProperty(lumen.trip.g20.rank,$ESCINFO[Container.ListItemPosition(20).Property(rank)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(20).Property(extra)">SetProperty(lumen.trip.g20.watched,$ESCINFO[Container.ListItemPosition(20).Property(watched)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(21).Property(extra)">SetProperty(lumen.trip.g21.badge,$ESCINFO[Container.ListItemPosition(21).Property(badge)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(21).Property(extra)">SetProperty(lumen.trip.g21.bare,$ESCINFO[Container.ListItemPosition(21).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g21.extra,$ESCINFO[Container.ListItemPosition(21).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(21).Property(extra)">SetProperty(lumen.trip.g21.mark,$ESCINFO[Container.ListItemPosition(21).Property(mark)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g21.poster,$ESCINFO[Container.ListItemPosition(21).Property(poster)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(21).Property(extra)">SetProperty(lumen.trip.g21.rank,$ESCINFO[Container.ListItemPosition(21).Property(rank)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(21).Property(extra)">SetProperty(lumen.trip.g21.watched,$ESCINFO[Container.ListItemPosition(21).Property(watched)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(22).Property(extra)">SetProperty(lumen.trip.g22.badge,$ESCINFO[Container.ListItemPosition(22).Property(badge)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(22).Property(extra)">SetProperty(lumen.trip.g22.bare,$ESCINFO[Container.ListItemPosition(22).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g22.extra,$ESCINFO[Container.ListItemPosition(22).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(22).Property(extra)">SetProperty(lumen.trip.g22.mark,$ESCINFO[Container.ListItemPosition(22).Property(mark)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g22.poster,$ESCINFO[Container.ListItemPosition(22).Property(poster)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(22).Property(extra)">SetProperty(lumen.trip.g22.rank,$ESCINFO[Container.ListItemPosition(22).Property(rank)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(22).Property(extra)">SetProperty(lumen.trip.g22.watched,$ESCINFO[Container.ListItemPosition(22).Property(watched)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(23).Property(extra)">SetProperty(lumen.trip.g23.badge,$ESCINFO[Container.ListItemPosition(23).Property(badge)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(23).Property(extra)">SetProperty(lumen.trip.g23.bare,$ESCINFO[Container.ListItemPosition(23).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g23.extra,$ESCINFO[Container.ListItemPosition(23).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(23).Property(extra)">SetProperty(lumen.trip.g23.mark,$ESCINFO[Container.ListItemPosition(23).Property(mark)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g23.poster,$ESCINFO[Container.ListItemPosition(23).Property(poster)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(23).Property(extra)">SetProperty(lumen.trip.g23.rank,$ESCINFO[Container.ListItemPosition(23).Property(rank)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(23).Property(extra)">SetProperty(lumen.trip.g23.watched,$ESCINFO[Container.ListItemPosition(23).Property(watched)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(24).Property(extra)">SetProperty(lumen.trip.g24.badge,$ESCINFO[Container.ListItemPosition(24).Property(badge)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(24).Property(extra)">SetProperty(lumen.trip.g24.bare,$ESCINFO[Container.ListItemPosition(24).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g24.extra,$ESCINFO[Container.ListItemPosition(24).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(24).Property(extra)">SetProperty(lumen.trip.g24.mark,$ESCINFO[Container.ListItemPosition(24).Property(mark)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g24.poster,$ESCINFO[Container.ListItemPosition(24).Property(poster)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(24).Property(extra)">SetProperty(lumen.trip.g24.rank,$ESCINFO[Container.ListItemPosition(24).Property(rank)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(24).Property(extra)">SetProperty(lumen.trip.g24.watched,$ESCINFO[Container.ListItemPosition(24).Property(watched)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(25).Property(extra)">SetProperty(lumen.trip.g25.badge,$ESCINFO[Container.ListItemPosition(25).Property(badge)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(25).Property(extra)">SetProperty(lumen.trip.g25.bare,$ESCINFO[Container.ListItemPosition(25).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g25.extra,$ESCINFO[Container.ListItemPosition(25).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(25).Property(extra)">SetProperty(lumen.trip.g25.mark,$ESCINFO[Container.ListItemPosition(25).Property(mark)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g25.poster,$ESCINFO[Container.ListItemPosition(25).Property(poster)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(25).Property(extra)">SetProperty(lumen.trip.g25.rank,$ESCINFO[Container.ListItemPosition(25).Property(rank)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(25).Property(extra)">SetProperty(lumen.trip.g25.watched,$ESCINFO[Container.ListItemPosition(25).Property(watched)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(26).Property(extra)">SetProperty(lumen.trip.g26.badge,$ESCINFO[Container.ListItemPosition(26).Property(badge)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(26).Property(extra)">SetProperty(lumen.trip.g26.bare,$ESCINFO[Container.ListItemPosition(26).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g26.extra,$ESCINFO[Container.ListItemPosition(26).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(26).Property(extra)">SetProperty(lumen.trip.g26.mark,$ESCINFO[Container.ListItemPosition(26).Property(mark)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g26.poster,$ESCINFO[Container.ListItemPosition(26).Property(poster)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(26).Property(extra)">SetProperty(lumen.trip.g26.rank,$ESCINFO[Container.ListItemPosition(26).Property(rank)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(26).Property(extra)">SetProperty(lumen.trip.g26.watched,$ESCINFO[Container.ListItemPosition(26).Property(watched)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(27).Property(extra)">SetProperty(lumen.trip.g27.badge,$ESCINFO[Container.ListItemPosition(27).Property(badge)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(27).Property(extra)">SetProperty(lumen.trip.g27.bare,$ESCINFO[Container.ListItemPosition(27).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g27.extra,$ESCINFO[Container.ListItemPosition(27).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(27).Property(extra)">SetProperty(lumen.trip.g27.mark,$ESCINFO[Container.ListItemPosition(27).Property(mark)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves]">SetProperty(lumen.trip.g27.poster,$ESCINFO[Container.ListItemPosition(27).Property(poster)],home)</onclick>
+		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(27).Property(extra)">SetProperty(lumen.trip.g27.rank,$ESCINFO[Container.ListItemPosition(27).Property(rank)],home)</onclick>
 		<onclick condition="$EXP[L_TripWallLeaves] + Container.ListItemPosition(27).Property(extra)">SetProperty(lumen.trip.g27.watched,$ESCINFO[Container.ListItemPosition(27).Property(watched)],home)</onclick>
 	</include>
 	<include name="L_WallLeavesAhead">

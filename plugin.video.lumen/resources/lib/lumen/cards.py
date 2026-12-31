@@ -162,6 +162,12 @@ def art(it, lite):
 	return {k: v for k, v in config.card_art(pictures, lite).items() if v}
 
 
+def missing(name, shown):
+	"""What a card says of a title that has no poster, or no fanart."""
+	out = {} if 'poster' in shown else dict(extra='1', bare=name, noposter=NO_POSTER)
+	return out if 'fanart' in shown else dict(out, nofanart=NO_FANART)
+
+
 def facts(it, look, mine=False, brief=False, large=False):
 	"""(label, properties, art) of a stored title (sources.py _item), a genre tile or a See all card. Only what it has:
 	an empty property is left out. mine: a list of what you have, which needn't mark it so. brief: with the plot as a fact card has it. large: its card is as wide as the screen."""
@@ -191,8 +197,5 @@ def facts(it, look, mine=False, brief=False, large=False):
 		props.update(title=it.get('episode_title'), season=str(it['season']), episode=it['episode'],
 		             ep_index=str(int(it['episode']) - 1) if it.get('episode') else '', still=look.still(it.get('still'), large))
 	props.update((k, shown[k]) for k in PICTURES if k in shown)
-	if 'poster' not in shown:
-		props.update(extra='1', bare=it['label'], noposter=NO_POSTER)
-	if 'fanart' not in shown:
-		props['nofanart'] = NO_FANART
+	props.update(missing(it['label'], shown))
 	return it['label'], {k: str(v) for k, v in props.items() if v}, shown

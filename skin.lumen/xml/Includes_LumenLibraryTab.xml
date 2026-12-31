@@ -1170,8 +1170,8 @@
 					<top>0</top>
 					<width>100</width>
 					<height>150</height>
-					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.$PARAM[n].p3)]</texture>
+					<include>L_PicArrives</include>
+					<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.$PARAM[n].p3)]</texture>
 					<include content="L_OverGrows" condition="!Skin.HasSetting(lumen_lite)">
 						<param name="id" value="$PARAM[id]" />
 					</include>
@@ -1194,8 +1194,8 @@
 					<top>0</top>
 					<width>100</width>
 					<height>150</height>
-					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.$PARAM[n].p2)]</texture>
+					<include>L_PicArrives</include>
+					<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.$PARAM[n].p2)]</texture>
 					<include content="L_OverGrows" condition="!Skin.HasSetting(lumen_lite)">
 						<param name="id" value="$PARAM[id]" />
 					</include>
@@ -1218,8 +1218,8 @@
 					<top>0</top>
 					<width>100</width>
 					<height>150</height>
-					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.$PARAM[n].p1)]</texture>
+					<include>L_PicArrives</include>
+					<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.$PARAM[n].p1)]</texture>
 					<include content="L_OverGrows" condition="!Skin.HasSetting(lumen_lite)">
 						<param name="id" value="$PARAM[id]" />
 					</include>
@@ -3452,6 +3452,9 @@
 						<onback>SetFocus(9004)</onback>
 					</control>
 				</control>
+				<include content="L_ReadAgain">
+					<param name="id" value="1501" />
+				</include>
 				<control type="list" id="1501">
 					<left>40</left>
 					<top>150</top>
@@ -3576,9 +3579,19 @@
 							<top>0</top>
 							<width>900</width>
 							<height>430</height>
-							<texture diffuse="lumen/mask_tile.png" background="true">$INFO[ListItem.Property(fanart)]</texture>
-							<aspectratio scalediffuse="false">scale</aspectratio>
+							<texture diffuse="lumen/mask_tile.png" background="true" fallback="lumen/card_no_wide.png">$INFO[ListItem.Property(fanart)]</texture>
+							<include>L_PicArrives</include>
 						</control>
+						<include content="L_PicAgain">
+							<param name="id" value="1501" />
+							<param name="left" value="0" />
+							<param name="top" value="0" />
+							<param name="w" value="900" />
+							<param name="h" value="430" />
+							<param name="mask" value="mask_tile.png" />
+							<param name="none" value="lumen/card_no_wide.png" />
+							<param name="picture" value="$INFO[ListItem.Property(fanart)]" />
+						</include>
 						<control type="image">
 							<left>0</left>
 							<top>0</top>
@@ -3656,9 +3669,19 @@
 							<top>0</top>
 							<width>900</width>
 							<height>430</height>
-							<texture diffuse="lumen/mask_tile.png" background="true">$INFO[ListItem.Property(fanart)]</texture>
-							<aspectratio scalediffuse="false">scale</aspectratio>
+							<texture diffuse="lumen/mask_tile.png" background="true" fallback="lumen/card_no_wide.png">$INFO[ListItem.Property(fanart)]</texture>
+							<include>L_PicArrives</include>
 						</control>
+						<include content="L_PicAgain">
+							<param name="id" value="1501" />
+							<param name="left" value="0" />
+							<param name="top" value="0" />
+							<param name="w" value="900" />
+							<param name="h" value="430" />
+							<param name="mask" value="mask_tile.png" />
+							<param name="none" value="lumen/card_no_wide.png" />
+							<param name="picture" value="$INFO[ListItem.Property(fanart)]" />
+						</include>
 						<control type="image">
 							<left>0</left>
 							<top>0</top>
@@ -4019,8 +4042,8 @@
 							<top>84</top>
 							<width>206</width>
 							<height>309</height>
-							<aspectratio scalediffuse="false">scale</aspectratio>
-							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.over.new.p6)]</texture>
+							<include>L_PicArrives</include>
+							<texture background="true" diffuse="lumen/mask_poster.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.new.p6)]</texture>
 							<visible>!String.IsEmpty(Window(Home).Property(lumen.over.new.p6))</visible>
 						</control>
 						<control type="image">
@@ -4063,8 +4086,8 @@
 							<top>84</top>
 							<width>206</width>
 							<height>309</height>
-							<aspectratio scalediffuse="false">scale</aspectratio>
-							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.over.new.p5)]</texture>
+							<include>L_PicArrives</include>
+							<texture background="true" diffuse="lumen/mask_poster.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.new.p5)]</texture>
 							<visible>!String.IsEmpty(Window(Home).Property(lumen.over.new.p5))</visible>
 						</control>
 						<control type="image">
@@ -4149,8 +4172,8 @@
 							<top>84</top>
 							<width>206</width>
 							<height>309</height>
-							<aspectratio scalediffuse="false">scale</aspectratio>
-							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.over.new.p4)]</texture>
+							<include>L_PicArrives</include>
+							<texture background="true" diffuse="lumen/mask_poster.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.new.p4)]</texture>
 							<visible>!String.IsEmpty(Window(Home).Property(lumen.over.new.p4))</visible>
 						</control>
 						<control type="image">
@@ -4201,8 +4224,8 @@
 							<top>84</top>
 							<width>206</width>
 							<height>309</height>
-							<aspectratio scalediffuse="false">scale</aspectratio>
-							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.over.new.p3)]</texture>
+							<include>L_PicArrives</include>
+							<texture background="true" diffuse="lumen/mask_poster.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.new.p3)]</texture>
 							<visible>!String.IsEmpty(Window(Home).Property(lumen.over.new.p3))</visible>
 						</control>
 						<control type="image">
@@ -4253,8 +4276,8 @@
 							<top>84</top>
 							<width>206</width>
 							<height>309</height>
-							<aspectratio scalediffuse="false">scale</aspectratio>
-							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.over.new.p2)]</texture>
+							<include>L_PicArrives</include>
+							<texture background="true" diffuse="lumen/mask_poster.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.new.p2)]</texture>
 							<visible>!String.IsEmpty(Window(Home).Property(lumen.over.new.p2))</visible>
 						</control>
 						<control type="image">
@@ -4305,8 +4328,8 @@
 							<top>84</top>
 							<width>206</width>
 							<height>309</height>
-							<aspectratio scalediffuse="false">scale</aspectratio>
-							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.over.new.p1)]</texture>
+							<include>L_PicArrives</include>
+							<texture background="true" diffuse="lumen/mask_poster.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.new.p1)]</texture>
 							<visible>!String.IsEmpty(Window(Home).Property(lumen.over.new.p1))</visible>
 						</control>
 					</control>
@@ -4502,8 +4525,8 @@
 							<top>84</top>
 							<width>206</width>
 							<height>309</height>
-							<aspectratio scalediffuse="false">scale</aspectratio>
-							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.over.new.p13)]</texture>
+							<include>L_PicArrives</include>
+							<texture background="true" diffuse="lumen/mask_poster.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.new.p13)]</texture>
 							<visible>!String.IsEmpty(Window(Home).Property(lumen.over.new.p13))</visible>
 						</control>
 						<control type="image">
@@ -4546,8 +4569,8 @@
 							<top>84</top>
 							<width>206</width>
 							<height>309</height>
-							<aspectratio scalediffuse="false">scale</aspectratio>
-							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.over.new.p12)]</texture>
+							<include>L_PicArrives</include>
+							<texture background="true" diffuse="lumen/mask_poster.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.new.p12)]</texture>
 							<visible>!String.IsEmpty(Window(Home).Property(lumen.over.new.p12))</visible>
 						</control>
 						<control type="image">
@@ -4632,8 +4655,8 @@
 							<top>84</top>
 							<width>206</width>
 							<height>309</height>
-							<aspectratio scalediffuse="false">scale</aspectratio>
-							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.over.new.p11)]</texture>
+							<include>L_PicArrives</include>
+							<texture background="true" diffuse="lumen/mask_poster.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.new.p11)]</texture>
 							<visible>!String.IsEmpty(Window(Home).Property(lumen.over.new.p11))</visible>
 						</control>
 						<control type="image">
@@ -4684,8 +4707,8 @@
 							<top>84</top>
 							<width>206</width>
 							<height>309</height>
-							<aspectratio scalediffuse="false">scale</aspectratio>
-							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.over.new.p10)]</texture>
+							<include>L_PicArrives</include>
+							<texture background="true" diffuse="lumen/mask_poster.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.new.p10)]</texture>
 							<visible>!String.IsEmpty(Window(Home).Property(lumen.over.new.p10))</visible>
 						</control>
 						<control type="image">
@@ -4736,8 +4759,8 @@
 							<top>84</top>
 							<width>206</width>
 							<height>309</height>
-							<aspectratio scalediffuse="false">scale</aspectratio>
-							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.over.new.p9)]</texture>
+							<include>L_PicArrives</include>
+							<texture background="true" diffuse="lumen/mask_poster.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.new.p9)]</texture>
 							<visible>!String.IsEmpty(Window(Home).Property(lumen.over.new.p9))</visible>
 						</control>
 						<control type="image">
@@ -4788,8 +4811,8 @@
 							<top>84</top>
 							<width>206</width>
 							<height>309</height>
-							<aspectratio scalediffuse="false">scale</aspectratio>
-							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.over.new.p8)]</texture>
+							<include>L_PicArrives</include>
+							<texture background="true" diffuse="lumen/mask_poster.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.new.p8)]</texture>
 							<visible>!String.IsEmpty(Window(Home).Property(lumen.over.new.p8))</visible>
 						</control>
 						<control type="image">
@@ -4840,8 +4863,8 @@
 							<top>84</top>
 							<width>206</width>
 							<height>309</height>
-							<aspectratio scalediffuse="false">scale</aspectratio>
-							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.over.new.p7)]</texture>
+							<include>L_PicArrives</include>
+							<texture background="true" diffuse="lumen/mask_poster.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.new.p7)]</texture>
 							<visible>!String.IsEmpty(Window(Home).Property(lumen.over.new.p7))</visible>
 						</control>
 						<control type="image">
@@ -4892,8 +4915,8 @@
 							<top>84</top>
 							<width>206</width>
 							<height>309</height>
-							<aspectratio scalediffuse="false">scale</aspectratio>
-							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.over.new.p6)]</texture>
+							<include>L_PicArrives</include>
+							<texture background="true" diffuse="lumen/mask_poster.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.new.p6)]</texture>
 							<visible>!String.IsEmpty(Window(Home).Property(lumen.over.new.p6))</visible>
 						</control>
 						<control type="image">
@@ -4944,8 +4967,8 @@
 							<top>84</top>
 							<width>206</width>
 							<height>309</height>
-							<aspectratio scalediffuse="false">scale</aspectratio>
-							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.over.new.p5)]</texture>
+							<include>L_PicArrives</include>
+							<texture background="true" diffuse="lumen/mask_poster.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.new.p5)]</texture>
 							<visible>!String.IsEmpty(Window(Home).Property(lumen.over.new.p5))</visible>
 						</control>
 						<control type="image">
@@ -4996,8 +5019,8 @@
 							<top>84</top>
 							<width>206</width>
 							<height>309</height>
-							<aspectratio scalediffuse="false">scale</aspectratio>
-							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.over.new.p4)]</texture>
+							<include>L_PicArrives</include>
+							<texture background="true" diffuse="lumen/mask_poster.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.new.p4)]</texture>
 							<visible>!String.IsEmpty(Window(Home).Property(lumen.over.new.p4))</visible>
 						</control>
 						<control type="image">
@@ -5048,8 +5071,8 @@
 							<top>84</top>
 							<width>206</width>
 							<height>309</height>
-							<aspectratio scalediffuse="false">scale</aspectratio>
-							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.over.new.p3)]</texture>
+							<include>L_PicArrives</include>
+							<texture background="true" diffuse="lumen/mask_poster.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.new.p3)]</texture>
 							<visible>!String.IsEmpty(Window(Home).Property(lumen.over.new.p3))</visible>
 						</control>
 						<control type="image">
@@ -5100,8 +5123,8 @@
 							<top>84</top>
 							<width>206</width>
 							<height>309</height>
-							<aspectratio scalediffuse="false">scale</aspectratio>
-							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.over.new.p2)]</texture>
+							<include>L_PicArrives</include>
+							<texture background="true" diffuse="lumen/mask_poster.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.new.p2)]</texture>
 							<visible>!String.IsEmpty(Window(Home).Property(lumen.over.new.p2))</visible>
 						</control>
 						<control type="image">
@@ -5152,8 +5175,8 @@
 							<top>84</top>
 							<width>206</width>
 							<height>309</height>
-							<aspectratio scalediffuse="false">scale</aspectratio>
-							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.over.new.p1)]</texture>
+							<include>L_PicArrives</include>
+							<texture background="true" diffuse="lumen/mask_poster.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.new.p1)]</texture>
 							<visible>!String.IsEmpty(Window(Home).Property(lumen.over.new.p1))</visible>
 						</control>
 					</control>
@@ -5236,8 +5259,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p20)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p20)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p20))</visible>
 							</control>
 							<control type="image">
@@ -5322,8 +5345,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p19)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p19)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p19))</visible>
 							</control>
 							<control type="image">
@@ -5374,8 +5397,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p18)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p18)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p18))</visible>
 							</control>
 							<control type="image">
@@ -5426,8 +5449,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p17)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p17)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p17))</visible>
 							</control>
 							<control type="image">
@@ -5478,8 +5501,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p16)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p16)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p16))</visible>
 							</control>
 							<control type="image">
@@ -5530,8 +5553,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p15)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p15)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p15))</visible>
 							</control>
 							<control type="image">
@@ -5582,8 +5605,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p14)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p14)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p14))</visible>
 							</control>
 							<control type="image">
@@ -5634,8 +5657,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p13)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p13)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p13))</visible>
 							</control>
 							<control type="image">
@@ -5686,8 +5709,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p12)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p12)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p12))</visible>
 							</control>
 							<control type="image">
@@ -5738,8 +5761,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p11)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p11)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p11))</visible>
 							</control>
 							<control type="image">
@@ -5790,8 +5813,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p10)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p10)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p10))</visible>
 							</control>
 							<control type="image">
@@ -5842,8 +5865,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p9)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p9)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p9))</visible>
 							</control>
 							<control type="image">
@@ -5894,8 +5917,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p8)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p8)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p8))</visible>
 							</control>
 							<control type="image">
@@ -5946,8 +5969,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p7)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p7)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p7))</visible>
 							</control>
 							<control type="image">
@@ -5998,8 +6021,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p6)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p6)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p6))</visible>
 							</control>
 							<control type="image">
@@ -6050,8 +6073,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p5)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p5)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p5))</visible>
 							</control>
 							<control type="image">
@@ -6102,8 +6125,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p4)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p4)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p4))</visible>
 							</control>
 							<control type="image">
@@ -6154,8 +6177,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p3)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p3)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p3))</visible>
 							</control>
 							<control type="image">
@@ -6206,8 +6229,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p2)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p2)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p2))</visible>
 							</control>
 							<control type="image">
@@ -6258,8 +6281,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p1)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p1)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p1))</visible>
 							</control>
 						</control>
@@ -6350,8 +6373,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p12)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p12)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p12))</visible>
 							</control>
 							<control type="image">
@@ -6402,8 +6425,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p11)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p11)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p11))</visible>
 							</control>
 							<control type="image">
@@ -6454,8 +6477,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p10)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p10)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p10))</visible>
 							</control>
 							<control type="image">
@@ -6498,8 +6521,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p9)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p9)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p9))</visible>
 							</control>
 							<control type="image">
@@ -6584,8 +6607,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p8)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p8)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p8))</visible>
 							</control>
 							<control type="image">
@@ -6636,8 +6659,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p7)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p7)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p7))</visible>
 							</control>
 							<control type="image">
@@ -6688,8 +6711,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p6)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p6)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p6))</visible>
 							</control>
 							<control type="image">
@@ -6740,8 +6763,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p5)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p5)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p5))</visible>
 							</control>
 							<control type="image">
@@ -6792,8 +6815,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p4)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p4)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p4))</visible>
 							</control>
 							<control type="image">
@@ -6844,8 +6867,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p3)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p3)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p3))</visible>
 							</control>
 							<control type="image">
@@ -6896,8 +6919,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p2)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p2)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p2))</visible>
 							</control>
 							<control type="image">
@@ -6948,8 +6971,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p1)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p1)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p1))</visible>
 							</control>
 						</control>
@@ -7040,8 +7063,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p12)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p12)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p12))</visible>
 							</control>
 							<control type="image">
@@ -7092,8 +7115,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p11)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p11)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p11))</visible>
 							</control>
 							<control type="image">
@@ -7144,8 +7167,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p10)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p10)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p10))</visible>
 							</control>
 							<control type="image">
@@ -7188,8 +7211,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p9)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p9)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p9))</visible>
 							</control>
 							<control type="image">
@@ -7274,8 +7297,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p8)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p8)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p8))</visible>
 							</control>
 							<control type="image">
@@ -7326,8 +7349,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p7)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p7)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p7))</visible>
 							</control>
 							<control type="image">
@@ -7378,8 +7401,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p6)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p6)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p6))</visible>
 							</control>
 							<control type="image">
@@ -7430,8 +7453,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p5)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p5)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p5))</visible>
 							</control>
 							<control type="image">
@@ -7482,8 +7505,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p4)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p4)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p4))</visible>
 							</control>
 							<control type="image">
@@ -7534,8 +7557,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p3)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p3)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p3))</visible>
 							</control>
 							<control type="image">
@@ -7586,8 +7609,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p2)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p2)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p2))</visible>
 							</control>
 							<control type="image">
@@ -7638,8 +7661,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p1)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p1)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p1))</visible>
 							</control>
 						</control>
@@ -7730,8 +7753,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p8)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p8)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p8))</visible>
 							</control>
 							<control type="image">
@@ -7782,8 +7805,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p7)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p7)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p7))</visible>
 							</control>
 							<control type="image">
@@ -7834,8 +7857,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p6)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p6)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p6))</visible>
 							</control>
 							<control type="image">
@@ -7878,8 +7901,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p5)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p5)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p5))</visible>
 							</control>
 							<control type="image">
@@ -7964,8 +7987,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p4)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p4)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p4))</visible>
 							</control>
 							<control type="image">
@@ -8016,8 +8039,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p3)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p3)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p3))</visible>
 							</control>
 							<control type="image">
@@ -8068,8 +8091,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p2)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p2)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p2))</visible>
 							</control>
 							<control type="image">
@@ -8120,8 +8143,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p1)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p1)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p1))</visible>
 							</control>
 						</control>
@@ -8216,8 +8239,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p8)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p8)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p8))</visible>
 							</control>
 							<control type="image">
@@ -8268,8 +8291,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p7)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p7)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p7))</visible>
 							</control>
 							<control type="image">
@@ -8320,8 +8343,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p6)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p6)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p6))</visible>
 							</control>
 							<control type="image">
@@ -8364,8 +8387,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p5)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p5)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p5))</visible>
 							</control>
 							<control type="image">
@@ -8450,8 +8473,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p4)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p4)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p4))</visible>
 							</control>
 							<control type="image">
@@ -8502,8 +8525,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p3)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p3)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p3))</visible>
 							</control>
 							<control type="image">
@@ -8554,8 +8577,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p2)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p2)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p2))</visible>
 							</control>
 							<control type="image">
@@ -8606,8 +8629,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p1)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p1)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p1))</visible>
 							</control>
 						</control>
@@ -8698,8 +8721,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.3.p8)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.3.p8)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.3.p8))</visible>
 							</control>
 							<control type="image">
@@ -8750,8 +8773,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.3.p7)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.3.p7)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.3.p7))</visible>
 							</control>
 							<control type="image">
@@ -8802,8 +8825,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.3.p6)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.3.p6)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.3.p6))</visible>
 							</control>
 							<control type="image">
@@ -8846,8 +8869,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.3.p5)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.3.p5)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.3.p5))</visible>
 							</control>
 							<control type="image">
@@ -8932,8 +8955,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.3.p4)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.3.p4)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.3.p4))</visible>
 							</control>
 							<control type="image">
@@ -8984,8 +9007,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.3.p3)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.3.p3)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.3.p3))</visible>
 							</control>
 							<control type="image">
@@ -9036,8 +9059,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.3.p2)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.3.p2)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.3.p2))</visible>
 							</control>
 							<control type="image">
@@ -9088,8 +9111,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.3.p1)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.3.p1)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.3.p1))</visible>
 							</control>
 						</control>
@@ -9180,8 +9203,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p5)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p5)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p5))</visible>
 							</control>
 							<control type="image">
@@ -9224,8 +9247,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p4)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p4)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p4))</visible>
 							</control>
 							<control type="image">
@@ -9310,8 +9333,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p3)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p3)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p3))</visible>
 							</control>
 							<control type="image">
@@ -9362,8 +9385,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p2)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p2)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p2))</visible>
 							</control>
 							<control type="image">
@@ -9414,8 +9437,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p1)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p1)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p1))</visible>
 							</control>
 						</control>
@@ -9510,8 +9533,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p5)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p5)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p5))</visible>
 							</control>
 							<control type="image">
@@ -9554,8 +9577,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p4)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p4)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p4))</visible>
 							</control>
 							<control type="image">
@@ -9640,8 +9663,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p3)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p3)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p3))</visible>
 							</control>
 							<control type="image">
@@ -9692,8 +9715,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p2)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p2)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p2))</visible>
 							</control>
 							<control type="image">
@@ -9744,8 +9767,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p1)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p1)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p1))</visible>
 							</control>
 						</control>
@@ -9840,8 +9863,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.3.p5)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.3.p5)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.3.p5))</visible>
 							</control>
 							<control type="image">
@@ -9884,8 +9907,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.3.p4)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.3.p4)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.3.p4))</visible>
 							</control>
 							<control type="image">
@@ -9970,8 +9993,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.3.p3)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.3.p3)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.3.p3))</visible>
 							</control>
 							<control type="image">
@@ -10022,8 +10045,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.3.p2)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.3.p2)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.3.p2))</visible>
 							</control>
 							<control type="image">
@@ -10074,8 +10097,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.3.p1)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.3.p1)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.3.p1))</visible>
 							</control>
 						</control>
@@ -10166,8 +10189,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.4.p5)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.4.p5)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.4.p5))</visible>
 							</control>
 							<control type="image">
@@ -10210,8 +10233,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.4.p4)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.4.p4)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.4.p4))</visible>
 							</control>
 							<control type="image">
@@ -10296,8 +10319,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.4.p3)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.4.p3)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.4.p3))</visible>
 							</control>
 							<control type="image">
@@ -10348,8 +10371,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.4.p2)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.4.p2)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.4.p2))</visible>
 							</control>
 							<control type="image">
@@ -10400,8 +10423,8 @@
 								<top>70</top>
 								<width>112</width>
 								<height>168</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.4.p1)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.4.p1)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.4.p1))</visible>
 							</control>
 						</control>
@@ -10500,8 +10523,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p12)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p12)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p12))</visible>
 							</control>
 							<control type="image">
@@ -10552,8 +10575,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p11)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p11)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p11))</visible>
 							</control>
 							<control type="image">
@@ -10604,8 +10627,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p10)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p10)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p10))</visible>
 							</control>
 							<control type="image">
@@ -10656,8 +10679,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p9)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p9)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p9))</visible>
 							</control>
 							<control type="image">
@@ -10700,8 +10723,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p8)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p8)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p8))</visible>
 							</control>
 							<control type="image">
@@ -10786,8 +10809,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p7)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p7)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p7))</visible>
 							</control>
 							<control type="image">
@@ -10838,8 +10861,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p6)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p6)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p6))</visible>
 							</control>
 							<control type="image">
@@ -10890,8 +10913,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p5)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p5)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p5))</visible>
 							</control>
 							<control type="image">
@@ -10942,8 +10965,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p4)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p4)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p4))</visible>
 							</control>
 							<control type="image">
@@ -10994,8 +11017,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p3)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p3)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p3))</visible>
 							</control>
 							<control type="image">
@@ -11046,8 +11069,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p2)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p2)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p2))</visible>
 							</control>
 							<control type="image">
@@ -11098,8 +11121,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p1)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p1)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p1))</visible>
 							</control>
 						</control>
@@ -11202,8 +11225,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p12)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p12)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p12))</visible>
 							</control>
 							<control type="image">
@@ -11254,8 +11277,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p11)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p11)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p11))</visible>
 							</control>
 							<control type="image">
@@ -11306,8 +11329,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p10)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p10)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p10))</visible>
 							</control>
 							<control type="image">
@@ -11358,8 +11381,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p9)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p9)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p9))</visible>
 							</control>
 							<control type="image">
@@ -11402,8 +11425,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p8)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p8)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p8))</visible>
 							</control>
 							<control type="image">
@@ -11488,8 +11511,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p7)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p7)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p7))</visible>
 							</control>
 							<control type="image">
@@ -11540,8 +11563,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p6)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p6)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p6))</visible>
 							</control>
 							<control type="image">
@@ -11592,8 +11615,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p5)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p5)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p5))</visible>
 							</control>
 							<control type="image">
@@ -11644,8 +11667,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p4)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p4)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p4))</visible>
 							</control>
 							<control type="image">
@@ -11696,8 +11719,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p3)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p3)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p3))</visible>
 							</control>
 							<control type="image">
@@ -11748,8 +11771,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p2)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p2)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p2))</visible>
 							</control>
 							<control type="image">
@@ -11800,8 +11823,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p1)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p1)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p1))</visible>
 							</control>
 						</control>
@@ -11900,8 +11923,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.3.p12)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.3.p12)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.3.p12))</visible>
 							</control>
 							<control type="image">
@@ -11952,8 +11975,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.3.p11)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.3.p11)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.3.p11))</visible>
 							</control>
 							<control type="image">
@@ -12004,8 +12027,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.3.p10)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.3.p10)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.3.p10))</visible>
 							</control>
 							<control type="image">
@@ -12056,8 +12079,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.3.p9)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.3.p9)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.3.p9))</visible>
 							</control>
 							<control type="image">
@@ -12100,8 +12123,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.3.p8)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.3.p8)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.3.p8))</visible>
 							</control>
 							<control type="image">
@@ -12186,8 +12209,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.3.p7)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.3.p7)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.3.p7))</visible>
 							</control>
 							<control type="image">
@@ -12238,8 +12261,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.3.p6)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.3.p6)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.3.p6))</visible>
 							</control>
 							<control type="image">
@@ -12290,8 +12313,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.3.p5)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.3.p5)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.3.p5))</visible>
 							</control>
 							<control type="image">
@@ -12342,8 +12365,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.3.p4)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.3.p4)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.3.p4))</visible>
 							</control>
 							<control type="image">
@@ -12394,8 +12417,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.3.p3)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.3.p3)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.3.p3))</visible>
 							</control>
 							<control type="image">
@@ -12446,8 +12469,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.3.p2)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.3.p2)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.3.p2))</visible>
 							</control>
 							<control type="image">
@@ -12498,8 +12521,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.3.p1)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.3.p1)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.3.p1))</visible>
 							</control>
 						</control>
@@ -12602,8 +12625,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.4.p19)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.4.p19)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.4.p19))</visible>
 							</control>
 							<control type="image">
@@ -12654,8 +12677,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.4.p18)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.4.p18)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.4.p18))</visible>
 							</control>
 							<control type="image">
@@ -12706,8 +12729,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.4.p17)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.4.p17)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.4.p17))</visible>
 							</control>
 							<control type="image">
@@ -12758,8 +12781,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.4.p16)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.4.p16)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.4.p16))</visible>
 							</control>
 							<control type="image">
@@ -12810,8 +12833,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.4.p15)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.4.p15)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.4.p15))</visible>
 							</control>
 							<control type="image">
@@ -12854,8 +12877,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.4.p14)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.4.p14)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.4.p14))</visible>
 							</control>
 							<control type="image">
@@ -12940,8 +12963,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.4.p13)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.4.p13)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.4.p13))</visible>
 							</control>
 							<control type="image">
@@ -12992,8 +13015,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.4.p12)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.4.p12)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.4.p12))</visible>
 							</control>
 							<control type="image">
@@ -13044,8 +13067,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.4.p11)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.4.p11)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.4.p11))</visible>
 							</control>
 							<control type="image">
@@ -13096,8 +13119,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.4.p10)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.4.p10)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.4.p10))</visible>
 							</control>
 							<control type="image">
@@ -13148,8 +13171,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.4.p9)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.4.p9)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.4.p9))</visible>
 							</control>
 							<control type="image">
@@ -13200,8 +13223,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.4.p8)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.4.p8)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.4.p8))</visible>
 							</control>
 							<control type="image">
@@ -13252,8 +13275,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.4.p7)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.4.p7)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.4.p7))</visible>
 							</control>
 							<control type="image">
@@ -13304,8 +13327,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.4.p6)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.4.p6)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.4.p6))</visible>
 							</control>
 							<control type="image">
@@ -13356,8 +13379,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.4.p5)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.4.p5)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.4.p5))</visible>
 							</control>
 							<control type="image">
@@ -13408,8 +13431,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.4.p4)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.4.p4)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.4.p4))</visible>
 							</control>
 							<control type="image">
@@ -13460,8 +13483,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.4.p3)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.4.p3)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.4.p3))</visible>
 							</control>
 							<control type="image">
@@ -13512,8 +13535,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.4.p2)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.4.p2)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.4.p2))</visible>
 							</control>
 							<control type="image">
@@ -13564,8 +13587,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.4.p1)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.4.p1)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.4.p1))</visible>
 							</control>
 						</control>
@@ -13744,8 +13767,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p8)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p8)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p8))</visible>
 							</control>
 							<control type="image">
@@ -13796,8 +13819,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p7)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p7)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p7))</visible>
 							</control>
 							<control type="image">
@@ -13840,8 +13863,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p6)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p6)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p6))</visible>
 							</control>
 							<control type="image">
@@ -13926,8 +13949,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p5)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p5)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p5))</visible>
 							</control>
 							<control type="image">
@@ -13978,8 +14001,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p4)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p4)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p4))</visible>
 							</control>
 							<control type="image">
@@ -14030,8 +14053,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p3)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p3)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p3))</visible>
 							</control>
 							<control type="image">
@@ -14082,8 +14105,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p2)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p2)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p2))</visible>
 							</control>
 							<control type="image">
@@ -14134,8 +14157,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.1.p1)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.1.p1)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.1.p1))</visible>
 							</control>
 						</control>
@@ -14266,8 +14289,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p8)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p8)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p8))</visible>
 							</control>
 							<control type="image">
@@ -14318,8 +14341,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p7)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p7)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p7))</visible>
 							</control>
 							<control type="image">
@@ -14362,8 +14385,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p6)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p6)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p6))</visible>
 							</control>
 							<control type="image">
@@ -14448,8 +14471,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p5)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p5)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p5))</visible>
 							</control>
 							<control type="image">
@@ -14500,8 +14523,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p4)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p4)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p4))</visible>
 							</control>
 							<control type="image">
@@ -14552,8 +14575,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p3)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p3)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p3))</visible>
 							</control>
 							<control type="image">
@@ -14604,8 +14627,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p2)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p2)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p2))</visible>
 							</control>
 							<control type="image">
@@ -14656,8 +14679,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.2.p1)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.2.p1)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.2.p1))</visible>
 							</control>
 						</control>
@@ -14788,8 +14811,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.3.p8)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.3.p8)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.3.p8))</visible>
 							</control>
 							<control type="image">
@@ -14840,8 +14863,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.3.p7)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.3.p7)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.3.p7))</visible>
 							</control>
 							<control type="image">
@@ -14884,8 +14907,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.3.p6)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.3.p6)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.3.p6))</visible>
 							</control>
 							<control type="image">
@@ -14970,8 +14993,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.3.p5)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.3.p5)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.3.p5))</visible>
 							</control>
 							<control type="image">
@@ -15022,8 +15045,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.3.p4)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.3.p4)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.3.p4))</visible>
 							</control>
 							<control type="image">
@@ -15074,8 +15097,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.3.p3)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.3.p3)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.3.p3))</visible>
 							</control>
 							<control type="image">
@@ -15126,8 +15149,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.3.p2)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.3.p2)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.3.p2))</visible>
 							</control>
 							<control type="image">
@@ -15178,8 +15201,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.3.p1)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.3.p1)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.3.p1))</visible>
 							</control>
 						</control>
@@ -15302,8 +15325,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.4.p8)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.4.p8)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.4.p8))</visible>
 							</control>
 							<control type="image">
@@ -15354,8 +15377,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.4.p7)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.4.p7)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.4.p7))</visible>
 							</control>
 							<control type="image">
@@ -15398,8 +15421,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.4.p6)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.4.p6)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.4.p6))</visible>
 							</control>
 							<control type="image">
@@ -15484,8 +15507,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.4.p5)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.4.p5)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.4.p5))</visible>
 							</control>
 							<control type="image">
@@ -15536,8 +15559,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.4.p4)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.4.p4)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.4.p4))</visible>
 							</control>
 							<control type="image">
@@ -15588,8 +15611,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.4.p3)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.4.p3)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.4.p3))</visible>
 							</control>
 							<control type="image">
@@ -15640,8 +15663,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.4.p2)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.4.p2)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.4.p2))</visible>
 							</control>
 							<control type="image">
@@ -15692,8 +15715,8 @@
 								<top>70</top>
 								<width>76</width>
 								<height>114</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
-								<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.over.4.p1)]</texture>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.over.4.p1)]</texture>
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.over.4.p1))</visible>
 							</control>
 						</control>
@@ -16267,9 +16290,11 @@
 			<top>20</top>
 			<width>220</width>
 			<height>330</height>
-			<texture diffuse="lumen/mask_poster.png" background="true">$INFO[ListItem.Property(poster)]</texture>
-			<aspectratio scalediffuse="false">scale</aspectratio>
+			<include>L_PicArrives</include>
+			<texture background="true" diffuse="lumen/mask_poster.png" fallback="lumen/card_no_film.png">$INFO[ListItem.Property(poster)]</texture>
 		</control>
+	</include>
+	<include name="L_WallMarks">
 		<control type="group">
 			<visible>ListItem.Property(extra)</visible>
 			<control type="image">
@@ -16309,6 +16334,7 @@
 				<label>$INFO[ListItem.Property(badge)]</label>
 				<visible>ListItem.Property(badge)</visible>
 			</control>
+			<include>L_PosterBare</include>
 		</control>
 	</include>
 	<include name="L_TitlesArrive">

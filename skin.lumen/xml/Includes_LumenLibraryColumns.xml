@@ -1272,6 +1272,9 @@
 							<param name="above" value="false" />
 							<param name="below" value="String.IsEqual(Container(1440).ListItem.Property(key),movies) | String.IsEqual(Container(1440).ListItem.Property(key),tv) | String.IsEqual(Container(1440).ListItem.Property(key),unwatched) | String.IsEqual(Container(1440).ListItem.Property(key),sets) | String.IsEqual(Container(1440).ListItem.Property(key),downloading) | String.IsEqual(Container(1440).ListItem.Property(key),downloaded) | String.IsEqual(Container(1440).ListItem.Property(key),manage)" />
 						</include>
+						<include content="L_ReadAgain">
+							<param name="id" value="1457" />
+						</include>
 						<control type="group">
 							<include content="L_TitlesArrive" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1457" />
@@ -1300,6 +1303,15 @@
 								<preloaditems>1</preloaditems>
 								<itemlayout width="278" height="372">
 									<include>L_WallPoster</include>
+									<include content="L_PicAgain">
+										<param name="id" value="1457" />
+										<param name="w" value="220" />
+										<param name="h" value="330" />
+										<param name="mask" value="mask_poster.png" />
+										<param name="none" value="lumen/card_no_film.png" />
+										<param name="picture" value="$INFO[ListItem.Property(poster)]" />
+									</include>
+									<include>L_WallMarks</include>
 								</itemlayout>
 								<focusedlayout width="278" height="372">
 									<control type="group">
@@ -1316,6 +1328,15 @@
 											<param name="texture" value="shadow_poster.png" />
 										</include>
 										<include>L_WallPoster</include>
+										<include content="L_PicStays">
+											<param name="id" value="1457" />
+											<param name="w" value="220" />
+											<param name="h" value="330" />
+											<param name="mask" value="mask_poster.png" />
+											<param name="none" value="lumen/card_no_film.png" />
+											<param name="picture" value="$INFO[ListItem.Property(poster)]" />
+										</include>
+										<include>L_WallMarks</include>
 									</control>
 								</focusedlayout>
 								<content target="videos" sortby="playlist">$VAR[L_LibraryListAll]</content>
@@ -1483,6 +1504,9 @@
 							<param name="above" value="String.IsEqual(Container(1440).ListItem.Property(key),all)" />
 							<param name="below" value="String.IsEqual(Container(1440).ListItem.Property(key),tv) | String.IsEqual(Container(1440).ListItem.Property(key),unwatched) | String.IsEqual(Container(1440).ListItem.Property(key),sets) | String.IsEqual(Container(1440).ListItem.Property(key),downloading) | String.IsEqual(Container(1440).ListItem.Property(key),downloaded) | String.IsEqual(Container(1440).ListItem.Property(key),manage)" />
 						</include>
+						<include content="L_ReadAgain">
+							<param name="id" value="1451" />
+						</include>
 						<control type="group">
 							<include content="L_TitlesArrive" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1451" />
@@ -1511,6 +1535,15 @@
 								<preloaditems>1</preloaditems>
 								<itemlayout width="278" height="372">
 									<include>L_WallPoster</include>
+									<include content="L_PicAgain">
+										<param name="id" value="1451" />
+										<param name="w" value="220" />
+										<param name="h" value="330" />
+										<param name="mask" value="mask_poster.png" />
+										<param name="none" value="lumen/card_no_film.png" />
+										<param name="picture" value="$INFO[ListItem.Property(poster)]" />
+									</include>
+									<include>L_WallMarks</include>
 								</itemlayout>
 								<focusedlayout width="278" height="372">
 									<control type="group">
@@ -1527,6 +1560,15 @@
 											<param name="texture" value="shadow_poster.png" />
 										</include>
 										<include>L_WallPoster</include>
+										<include content="L_PicStays">
+											<param name="id" value="1451" />
+											<param name="w" value="220" />
+											<param name="h" value="330" />
+											<param name="mask" value="mask_poster.png" />
+											<param name="none" value="lumen/card_no_film.png" />
+											<param name="picture" value="$INFO[ListItem.Property(poster)]" />
+										</include>
+										<include>L_WallMarks</include>
 									</control>
 								</focusedlayout>
 								<content target="videos" sortby="playlist">$VAR[L_LibraryListMovies]</content>
@@ -1694,6 +1736,9 @@
 							<param name="above" value="String.IsEqual(Container(1440).ListItem.Property(key),all) | String.IsEqual(Container(1440).ListItem.Property(key),movies)" />
 							<param name="below" value="String.IsEqual(Container(1440).ListItem.Property(key),unwatched) | String.IsEqual(Container(1440).ListItem.Property(key),sets) | String.IsEqual(Container(1440).ListItem.Property(key),downloading) | String.IsEqual(Container(1440).ListItem.Property(key),downloaded) | String.IsEqual(Container(1440).ListItem.Property(key),manage)" />
 						</include>
+						<include content="L_ReadAgain">
+							<param name="id" value="1452" />
+						</include>
 						<control type="group">
 							<include content="L_TitlesArrive" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1452" />
@@ -1722,6 +1767,15 @@
 								<preloaditems>1</preloaditems>
 								<itemlayout width="278" height="372">
 									<include>L_WallPoster</include>
+									<include content="L_PicAgain">
+										<param name="id" value="1452" />
+										<param name="w" value="220" />
+										<param name="h" value="330" />
+										<param name="mask" value="mask_poster.png" />
+										<param name="none" value="lumen/card_no_film.png" />
+										<param name="picture" value="$INFO[ListItem.Property(poster)]" />
+									</include>
+									<include>L_WallMarks</include>
 								</itemlayout>
 								<focusedlayout width="278" height="372">
 									<control type="group">
@@ -1738,6 +1792,15 @@
 											<param name="texture" value="shadow_poster.png" />
 										</include>
 										<include>L_WallPoster</include>
+										<include content="L_PicStays">
+											<param name="id" value="1452" />
+											<param name="w" value="220" />
+											<param name="h" value="330" />
+											<param name="mask" value="mask_poster.png" />
+											<param name="none" value="lumen/card_no_film.png" />
+											<param name="picture" value="$INFO[ListItem.Property(poster)]" />
+										</include>
+										<include>L_WallMarks</include>
 									</control>
 								</focusedlayout>
 								<content target="videos" sortby="playlist">$VAR[L_LibraryListShows]</content>
@@ -1905,6 +1968,9 @@
 							<param name="above" value="String.IsEqual(Container(1440).ListItem.Property(key),all) | String.IsEqual(Container(1440).ListItem.Property(key),movies) | String.IsEqual(Container(1440).ListItem.Property(key),tv)" />
 							<param name="below" value="String.IsEqual(Container(1440).ListItem.Property(key),sets) | String.IsEqual(Container(1440).ListItem.Property(key),downloading) | String.IsEqual(Container(1440).ListItem.Property(key),downloaded) | String.IsEqual(Container(1440).ListItem.Property(key),manage)" />
 						</include>
+						<include content="L_ReadAgain">
+							<param name="id" value="1453" />
+						</include>
 						<control type="group">
 							<include content="L_TitlesArrive" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1453" />
@@ -1933,6 +1999,15 @@
 								<preloaditems>1</preloaditems>
 								<itemlayout width="278" height="372">
 									<include>L_WallPoster</include>
+									<include content="L_PicAgain">
+										<param name="id" value="1453" />
+										<param name="w" value="220" />
+										<param name="h" value="330" />
+										<param name="mask" value="mask_poster.png" />
+										<param name="none" value="lumen/card_no_film.png" />
+										<param name="picture" value="$INFO[ListItem.Property(poster)]" />
+									</include>
+									<include>L_WallMarks</include>
 								</itemlayout>
 								<focusedlayout width="278" height="372">
 									<control type="group">
@@ -1949,6 +2024,15 @@
 											<param name="texture" value="shadow_poster.png" />
 										</include>
 										<include>L_WallPoster</include>
+										<include content="L_PicStays">
+											<param name="id" value="1453" />
+											<param name="w" value="220" />
+											<param name="h" value="330" />
+											<param name="mask" value="mask_poster.png" />
+											<param name="none" value="lumen/card_no_film.png" />
+											<param name="picture" value="$INFO[ListItem.Property(poster)]" />
+										</include>
+										<include>L_WallMarks</include>
 									</control>
 								</focusedlayout>
 								<content target="videos" sortby="playlist">$VAR[L_LibraryListUnwatched]</content>
@@ -2116,6 +2200,9 @@
 							<param name="above" value="String.IsEqual(Container(1440).ListItem.Property(key),all) | String.IsEqual(Container(1440).ListItem.Property(key),movies) | String.IsEqual(Container(1440).ListItem.Property(key),tv) | String.IsEqual(Container(1440).ListItem.Property(key),unwatched)" />
 							<param name="below" value="String.IsEqual(Container(1440).ListItem.Property(key),downloading) | String.IsEqual(Container(1440).ListItem.Property(key),downloaded) | String.IsEqual(Container(1440).ListItem.Property(key),manage)" />
 						</include>
+						<include content="L_ReadAgain">
+							<param name="id" value="1456" />
+						</include>
 						<control type="group">
 							<include content="L_TitlesArrive" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1456" />
@@ -2144,6 +2231,15 @@
 								<preloaditems>1</preloaditems>
 								<itemlayout width="278" height="372">
 									<include>L_WallPoster</include>
+									<include content="L_PicAgain">
+										<param name="id" value="1456" />
+										<param name="w" value="220" />
+										<param name="h" value="330" />
+										<param name="mask" value="mask_poster.png" />
+										<param name="none" value="lumen/card_no_film.png" />
+										<param name="picture" value="$INFO[ListItem.Property(poster)]" />
+									</include>
+									<include>L_WallMarks</include>
 								</itemlayout>
 								<focusedlayout width="278" height="372">
 									<control type="group">
@@ -2160,6 +2256,15 @@
 											<param name="texture" value="shadow_poster.png" />
 										</include>
 										<include>L_WallPoster</include>
+										<include content="L_PicStays">
+											<param name="id" value="1456" />
+											<param name="w" value="220" />
+											<param name="h" value="330" />
+											<param name="mask" value="mask_poster.png" />
+											<param name="none" value="lumen/card_no_film.png" />
+											<param name="picture" value="$INFO[ListItem.Property(poster)]" />
+										</include>
+										<include>L_WallMarks</include>
 									</control>
 								</focusedlayout>
 								<content target="videos" sortby="playlist">$VAR[L_LibraryListSets]</content>
@@ -2299,6 +2404,9 @@
 							<param name="above" value="String.IsEqual(Container(1440).ListItem.Property(key),all) | String.IsEqual(Container(1440).ListItem.Property(key),movies) | String.IsEqual(Container(1440).ListItem.Property(key),tv) | String.IsEqual(Container(1440).ListItem.Property(key),unwatched) | String.IsEqual(Container(1440).ListItem.Property(key),sets)" />
 							<param name="below" value="String.IsEqual(Container(1440).ListItem.Property(key),downloaded) | String.IsEqual(Container(1440).ListItem.Property(key),manage)" />
 						</include>
+						<include content="L_ReadAgain">
+							<param name="id" value="1454" />
+						</include>
 						<include content="L_ScrollBar">
 							<param name="id" value="1464" />
 							<param name="of" value="1454" />
@@ -2341,6 +2449,8 @@
 								<include content="L_DlPageItem">
 									<param name="text" value="status" />
 									<param name="wide" value="1130" />
+									<param name="id" value="1454" />
+									<param name="focused" value="false" />
 								</include>
 							</itemlayout>
 							<focusedlayout width="1400" height="128">
@@ -2357,6 +2467,8 @@
 								<include content="L_DlPageItem">
 									<param name="text" value="status" />
 									<param name="wide" value="1130" />
+									<param name="id" value="1454" />
+									<param name="focused" value="true" />
 								</include>
 							</focusedlayout>
 							<content sortby="playlist">$VAR[L_LibraryListRunning]</content>
@@ -2379,6 +2491,9 @@
 							<param name="here" value="String.IsEqual(Container(1440).ListItem.Property(key),downloaded)" />
 							<param name="above" value="String.IsEqual(Container(1440).ListItem.Property(key),all) | String.IsEqual(Container(1440).ListItem.Property(key),movies) | String.IsEqual(Container(1440).ListItem.Property(key),tv) | String.IsEqual(Container(1440).ListItem.Property(key),unwatched) | String.IsEqual(Container(1440).ListItem.Property(key),sets) | String.IsEqual(Container(1440).ListItem.Property(key),downloading)" />
 							<param name="below" value="String.IsEqual(Container(1440).ListItem.Property(key),manage)" />
+						</include>
+						<include content="L_ReadAgain">
+							<param name="id" value="1455" />
 						</include>
 						<include content="L_ScrollBar">
 							<param name="id" value="1465" />
@@ -2422,6 +2537,8 @@
 								<include content="L_DlPageItem">
 									<param name="text" value="status" />
 									<param name="wide" value="1130" />
+									<param name="id" value="1455" />
+									<param name="focused" value="false" />
 								</include>
 							</itemlayout>
 							<focusedlayout width="1400" height="128">
@@ -2438,6 +2555,8 @@
 								<include content="L_DlPageItem">
 									<param name="text" value="status" />
 									<param name="wide" value="1130" />
+									<param name="id" value="1455" />
+									<param name="focused" value="true" />
 								</include>
 							</focusedlayout>
 							<content sortby="playlist">$VAR[L_LibraryListDone]</content>

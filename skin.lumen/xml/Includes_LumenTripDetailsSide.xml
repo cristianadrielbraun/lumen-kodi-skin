@@ -36,7 +36,7 @@
 							<top>6</top>
 							<width>40</width>
 							<height>60</height>
-							<texture diffuse="lumen/mask_poster_small.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
+							<texture diffuse="lumen/mask_poster_small.png" colordiffuse="40808085">lumen/white.png</texture>
 						</control>
 						<control type="image">
 							<left>30</left>
@@ -44,7 +44,7 @@
 							<width>40</width>
 							<height>60</height>
 							<aspectratio scalediffuse="false">scale</aspectratio>
-							<texture diffuse="lumen/mask_poster_small.png" background="true">$INFO[Window(Home).Property(lumen.trip.v$PARAM[c].poster)]</texture>
+							<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.trip.v$PARAM[c].poster)]</texture>
 						</control>
 					</control>
 					<control type="label">
@@ -129,7 +129,7 @@
 							<top>6</top>
 							<width>40</width>
 							<height>60</height>
-							<texture diffuse="lumen/mask_poster_small.png" colordiffuse="26000000">lumen/white.png</texture>
+							<texture diffuse="lumen/mask_poster_small.png" colordiffuse="40808085">lumen/white.png</texture>
 						</control>
 						<control type="image">
 							<left>30</left>
@@ -137,7 +137,7 @@
 							<width>40</width>
 							<height>60</height>
 							<aspectratio scalediffuse="false">scale</aspectratio>
-							<texture diffuse="lumen/mask_poster_small.png" background="true">$INFO[Window(Home).Property(lumen.trip.v$PARAM[c].poster)]</texture>
+							<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.trip.v$PARAM[c].poster)]</texture>
 						</control>
 					</control>
 					<control type="label">
@@ -224,7 +224,7 @@
 							<top>6</top>
 							<width>40</width>
 							<height>60</height>
-							<texture diffuse="lumen/mask_poster_small.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
+							<texture diffuse="lumen/mask_poster_small.png" colordiffuse="40808085">lumen/white.png</texture>
 						</control>
 						<control type="image">
 							<left>30</left>
@@ -232,7 +232,7 @@
 							<width>40</width>
 							<height>60</height>
 							<aspectratio scalediffuse="false">scale</aspectratio>
-							<texture diffuse="lumen/mask_poster_small.png" background="true">$INFO[Container.ListItemPosition($PARAM[c]).Property(poster)]</texture>
+							<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Container.ListItemPosition($PARAM[c]).Property(poster)]</texture>
 						</control>
 					</control>
 					<control type="label">
@@ -317,7 +317,7 @@
 							<top>6</top>
 							<width>40</width>
 							<height>60</height>
-							<texture diffuse="lumen/mask_poster_small.png" colordiffuse="26000000">lumen/white.png</texture>
+							<texture diffuse="lumen/mask_poster_small.png" colordiffuse="40808085">lumen/white.png</texture>
 						</control>
 						<control type="image">
 							<left>30</left>
@@ -325,7 +325,7 @@
 							<width>40</width>
 							<height>60</height>
 							<aspectratio scalediffuse="false">scale</aspectratio>
-							<texture diffuse="lumen/mask_poster_small.png" background="true">$INFO[Container.ListItemPosition($PARAM[c]).Property(poster)]</texture>
+							<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Container.ListItemPosition($PARAM[c]).Property(poster)]</texture>
 						</control>
 					</control>
 					<control type="label">
@@ -1020,7 +1020,7 @@
 						<width>480</width>
 						<height>270</height>
 						<aspectratio scalediffuse="false">scale</aspectratio>
-						<texture diffuse="lumen/mask_landscape.png" background="true">$INFO[Window(Home).Property(lumen.trip.v.art)]</texture>
+						<texture diffuse="lumen/mask_landscape.png" background="true" fallback="lumen/card_no_still.png">$INFO[Window(Home).Property(lumen.trip.v.art)]</texture>
 					</control>
 					<control type="label">
 						<left>1396</left>
@@ -1923,7 +1923,7 @@
 						<width>480</width>
 						<height>270</height>
 						<aspectratio scalediffuse="false">scale</aspectratio>
-						<texture diffuse="lumen/mask_landscape.png" background="true">$INFO[Window(Home).Property(lumen.trip.v.art)]</texture>
+						<texture diffuse="lumen/mask_landscape.png" background="true" fallback="lumen/card_no_still.png">$INFO[Window(Home).Property(lumen.trip.v.art)]</texture>
 					</control>
 					<control type="label">
 						<left>1396</left>
@@ -2126,7 +2126,7 @@
 					<width>231</width>
 					<height>346</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture diffuse="lumen/mask_poster.png" background="true">$INFO[Window(Home).Property(lumen.trip.v.poster)]</texture>
+					<texture diffuse="lumen/mask_poster.png" background="true" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.trip.v.poster)]</texture>
 				</control>
 			</control>
 		</control>

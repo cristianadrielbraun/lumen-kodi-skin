@@ -162,7 +162,7 @@ def cards(trip):
 		mask = 'lumen/mask_poster%s.png' % ('_small' if lined else '')
 		out.append(control('group', *box(0, 0, 1920, 1080), vis('%s + %s' % (there, CARDS)), *moves,
 		                   image(x, y, w, h, 'lumen/slot_poster%s.png' % ('_small' if lined else ''), None, None, HOLD),  # not as the poster fades: it would be darker
-		                   control('image', *box(x, y, w, h), E('aspectratio', 'scale', scalediffuse='false'), E('texture', '$VAR[L_OverPic%d]' % k, background='true', diffuse=mask)),
+		                   control('image', *box(x, y, w, h), E('aspectratio', 'scale', scalediffuse='false'), E('texture', '$VAR[L_OverPic%d]' % k, background='true', diffuse=mask, fallback=lib.NO_POSTER)),
 		                   shade(trip, cell, k, every, mask)))
 	return out[::-1]
 
@@ -183,7 +183,7 @@ def stay(trip):
 				moves += [plays(*there(fade(100, 0, .36 * T)), condition='%s + $EXP[L_OverFrom%d]' % (IN, n)), plays(*there(fade(0, 100, .4 * T, .55 * T)), condition='%s + $EXP[L_OverFrom%d]' % (BACK, n))]
 		some = ' | '.join('$EXP[L_OverFrom%d]' % n for n, _, seen, _ in every if k < seen)
 		out.append(control('group', *box(0, 0, 1920, 1080), vis('%s + %s + ![%s] + %s + [%s]' % (FLIES, CARDS, GROWS, MANY % k, some)), *moves, control('image', *box(*cell), E('aspectratio', 'scale', scalediffuse='false'),
-		                   E('texture', '$VAR[L_OverPic%d]' % k, background='true', diffuse='lumen/mask_poster.png')), shade(trip, cell, k, every, 'lumen/mask_poster.png')))
+		                   E('texture', '$VAR[L_OverPic%d]' % k, background='true', diffuse='lumen/mask_poster.png', fallback=lib.NO_POSTER)), shade(trip, cell, k, every, 'lumen/mask_poster.png')))
 	return out[::-1]
 
 

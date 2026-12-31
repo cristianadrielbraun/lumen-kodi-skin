@@ -1100,8 +1100,12 @@ LIT = .65  # how much light there is
 
 def nothing(kind):
 	"""What a card shows without a picture of its own: a person, a poster (film) or a frame (still) with Lumen's light behind it, turned down. It and its light are in the
-	middle of the card together; a person stands on the card's lower edge, and a poster leaves room for the title that the skin writes under it (L_NoPoster)."""
-	(w, h), across, (lx, ly, lr) = {'person': ((150, 225), 288, (104, 80, 31)), 'film': ((200, 300), 240, (128, 96, 42)), 'still': ((400, 225), 416, (236, 84, 44))}[kind]
+	middle of the card together; a person stands on the card's lower edge, and a poster leaves room for the title that the skin writes under it (L_PosterBare). wide: a frame on a
+	card as wide as the page, whose title is at its left (a billboard, the Overview's Continue): it is in the middle of what is right of that. spine: a small poster, near the
+	top of a narrow card, as its title comes up from below."""
+	(w, h), across, (lx, ly, lr) = {'person': ((150, 225), 288, (104, 80, 31)), 'film': ((200, 300), 240, (128, 96, 42)), 'still': ((400, 225), 416, (236, 84, 44)),
+		'wide': ((550, 225), 1560, (236, 84, 44)), 'spine': ((122, 330), 122, (128, 96, 42))}[kind]
+	high = kind in ('film', 'spine')
 	soft, k = SHAPE == 'soft', 1 if SHAPE == 'round' else .9  # a disc, or a square that is a little smaller than it
 	block = lambda x, y, w, h, r, fill, more='': '<rect x="%g" y="%g" width="%g" height="%g" rx="%g" fill="%s"%s/>' % (x, y, w, h, r, fill, more)
 
@@ -1112,11 +1116,12 @@ def nothing(kind):
 	if kind == 'person':
 		front, sides = lambda fill, gap=0: disc(75, 102, 29 + gap, fill), (75 - 29 * k, 75 + 29 * k, 73, 131)
 	else:
-		x, y, fw, fh = {'film': (50, 78, 72, 108), 'still': (130, 78, 128, 80)}[kind]
+		x, y, fw, fh = (50, 78, 72, 108) if high else (130, 78, 128, 80)
 		front = lambda fill, gap=0: block(x - gap, y - gap, fw + 2 * gap, fh + 2 * gap, corner(12 + gap * .7) if SHAPE == 'round' else (12 + gap * .7) * .6 if soft else 0, fill)
 		sides = x, x + fw, y, 237 if kind == 'film' else y + fh
 	left, right, top, low = sides[0], max(sides[1], lx + lr * k), min(sides[2], ly - lr * k), sides[3]
 	dx, dy = w / 2 - (left + right) / 2, 0 if kind == 'person' else h / 2 - (top + low) / 2
+	small = {'spine': 'translate(61 104) scale(.62) translate(-61 -165) ', 'wide': 'translate(418 112.5) scale(.8) translate(-275 -112.5) '}.get(kind, '')  # dx, dy put it in the middle
 	glow = LIT * .22
 	if SHAPE == 'round':
 		glow = ('<radialGradient id="g"><stop offset=".35" stop-color="%s" stop-opacity="%.3f"/><stop offset="1" stop-color="%s" stop-opacity="0"/></radialGradient>' % (LIGHT, glow, LIGHT)
@@ -1130,8 +1135,8 @@ def nothing(kind):
 		wide = min(58, 75 + dx - 13)
 		body = ('<path d="M%g 225v%ga%g %g 0 0 1 %g 0v%gz" fill="%s"/>' % (75 - wide, wide - 78, wide, wide, 2 * wide, 78 - wide, BODY) if SHAPE == 'round'
 		        else block(77 - wide, 150, 2 * wide - 4, 100, 12 if soft else 0, BODY))
-	return rendered('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d"><rect width="%d" height="%d" fill="%s"/><g transform="translate(%.2f %.2f)">%s</g></svg>' % (
-		w, h, across, across * h // w, w, h, CARD, dx, dy, glow + disc(lx, ly, lr, LIGHT, ' opacity="%g"' % LIT) + front(CARD, 6) + front(FRONT) + body))
+	return rendered('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d"><rect width="%d" height="%d" fill="%s"/><g transform="%stranslate(%.2f %.2f)">%s</g></svg>' % (
+		w, h, across, across * h // w, w, h, CARD, small, dx, dy, glow + disc(lx, ly, lr, LIGHT, ' opacity="%g"' % LIT) + front(CARD, 6) + front(FRONT) + body))
 
 
 def generate(shape):
@@ -1161,7 +1166,7 @@ def generate(shape):
 	save(shadow(240, 240, 16, 40, 18, 170), 'shadow_square.png')
 	# Rings sit 10 px outside the card (6 px gap + 4 px line); radius follows the card's.
 	save(more_card(220, 330), 'more_poster.png')
-	for kind in ('person', 'film', 'still'):
+	for kind in ('person', 'film', 'spine', 'still', 'wide'):
 		save(nothing(kind), 'card_no_%s.png' % kind)
 	progress_steps(640, 10, 'prog')
 	card_ring('ring_poster.png', 240, 350, around(16, 10), 4)

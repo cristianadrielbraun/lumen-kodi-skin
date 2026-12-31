@@ -843,12 +843,13 @@
 	<include name="L_InkUnder">
 		<param name="of" default="0" />
 		<definition>
-			<visible>!Skin.HasSetting(lumen_lite) + Control.IsVisible(78$PARAM[of]3) + !Control.IsVisible(78$PARAM[of]1) + !Control.IsVisible(78$PARAM[of]2) + Control.IsVisible($PARAM[of])</visible>
+			<visible>[!Skin.HasSetting(lumen_lite) + Control.IsVisible(78$PARAM[of]3) + !Control.IsVisible(78$PARAM[of]1) + !Control.IsVisible(78$PARAM[of]2)] + Control.IsVisible($PARAM[of]) | !Skin.HasSetting(lumen_lite) + Control.IsVisible($PARAM[of]) + !Integer.IsEqual(ListItem.CurrentItem,Container($PARAM[of]).CurrentItem)</visible>
 		</definition>
 	</include>
 	<include name="L_InkOver">
 		<param name="of" default="0" />
 		<definition>
+			<visible>!Skin.HasSetting(lumen_lite) + Control.IsVisible(78$PARAM[of]3) + !Control.IsVisible(78$PARAM[of]1) + !Control.IsVisible(78$PARAM[of]2) | ![Control.IsVisible($PARAM[of]) + !Integer.IsEqual(ListItem.CurrentItem,Container($PARAM[of]).CurrentItem)]</visible>
 			<animation type="Focus" condition="!Skin.HasSetting(lumen_lite) + Control.IsVisible(78$PARAM[of]3) + !Control.IsVisible(78$PARAM[of]1) + !Control.IsVisible(78$PARAM[of]2)" reversible="false">
 				<effect type="fade" start="0" end="100" time="180" tween="cubic" easing="out" />
 			</animation>

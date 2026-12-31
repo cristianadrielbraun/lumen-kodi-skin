@@ -136,6 +136,10 @@
 						</control>
 					</control>
 				</control>
+				<include content="L_ReadAgain">
+					<param name="id" value="$PARAM[id]"/>
+					<param name="same" value="[String.IsEqual(Container($PARAM[id]).ListItemAbsolute(0).Property(owner),Window(Home).Property(lumen.mus.a.key)) | String.IsEqual(Container($PARAM[id]).ListItemAbsolute(0).Property(owner),Window(Home).Property(lumen.mus.b.key))]"/>
+				</include>
 				<control type="list" id="$PARAM[id]">
 					<visible allowhiddenfocus="$PARAM[cards]">$PARAM[cards]</visible>
 					<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
@@ -176,9 +180,19 @@
 							<top>16</top>
 							<width>60</width>
 							<height>60</height>
-							<aspectratio scalediffuse="false">scale</aspectratio>
+							<include>L_PicArrives</include>
 							<texture background="true" diffuse="lumen/mask_song.png">$INFO[ListItem.Property(cover)]</texture>
 						</control>
+						<include content="L_PicAgain">
+							<param name="id" value="$PARAM[id]"/>
+							<param name="left" value="30"/>
+							<param name="top" value="16"/>
+							<param name="w" value="60"/>
+							<param name="h" value="60"/>
+							<param name="mask" value="mask_song.png"/>
+							<param name="none" value=""/>
+							<param name="picture" value="$INFO[ListItem.Property(cover)]"/>
+						</include>
 						<control type="group">
 							<visible>Player.HasAudio + String.IsEqual(ListItem.Property(file),Window(Home).Property(lumen.mus.song))</visible>
 							<control type="group">
@@ -334,66 +348,76 @@
 								<param name="mid" value="610,46"/>
 								<param name="id" value="$PARAM[id]"/>
 							</include>
+							<control type="image">
+								<left>30</left>
+								<top>16</top>
+								<width>60</width>
+								<height>60</height>
+								<texture diffuse="lumen/mask_song.png">$INFO[ListItem.Property(icon)]</texture>
+							</control>
+							<control type="image">
+								<left>30</left>
+								<top>16</top>
+								<width>60</width>
+								<height>60</height>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_song.png">$INFO[ListItem.Property(cover)]</texture>
+							</control>
+							<include content="L_PicStays">
+								<param name="id" value="$PARAM[id]"/>
+								<param name="left" value="30"/>
+								<param name="top" value="16"/>
+								<param name="w" value="60"/>
+								<param name="h" value="60"/>
+								<param name="mask" value="mask_song.png"/>
+								<param name="none" value=""/>
+								<param name="picture" value="$INFO[ListItem.Property(cover)]"/>
+							</include>
 							<control type="group">
-								<visible>![[Control.HasFocus($PARAM[id]) | [!Control.IsVisible($PARAM[id]) + !String.IsEmpty(Window(Home).Property(lumen.on.music.$PARAM[id]))]] | !String.IsEmpty(Window(Home).Property(lumen.mus.held))]</visible>
-								<control type="image">
-									<left>30</left>
-									<top>16</top>
-									<width>60</width>
-									<height>60</height>
-									<texture diffuse="lumen/mask_song.png">$INFO[ListItem.Property(icon)]</texture>
-								</control>
-								<control type="image">
-									<left>30</left>
-									<top>16</top>
-									<width>60</width>
-									<height>60</height>
-									<aspectratio scalediffuse="false">scale</aspectratio>
-									<texture background="true" diffuse="lumen/mask_song.png">$INFO[ListItem.Property(cover)]</texture>
-								</control>
+								<visible>Player.HasAudio + String.IsEqual(ListItem.Property(file),Window(Home).Property(lumen.mus.song))</visible>
 								<control type="group">
-									<visible>Player.HasAudio + String.IsEqual(ListItem.Property(file),Window(Home).Property(lumen.mus.song))</visible>
+									<visible>!String.IsEmpty(ListItem.Property(cover))</visible>
+									<control type="image">
+										<left>30</left>
+										<top>16</top>
+										<width>60</width>
+										<height>60</height>
+										<texture diffuse="lumen/mask_song.png" colordiffuse="99000000">lumen/white.png</texture>
+									</control>
 									<control type="group">
-										<visible>!String.IsEmpty(ListItem.Property(cover))</visible>
+										<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="420" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
 										<control type="image">
-											<left>30</left>
-											<top>16</top>
-											<width>60</width>
-											<height>60</height>
-											<texture diffuse="lumen/mask_song.png" colordiffuse="99000000">lumen/white.png</texture>
+											<left>47</left>
+											<top>39</top>
+											<width>6</width>
+											<height>18</height>
+											<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
 										</control>
-										<control type="group">
-											<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="420" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-											<control type="image">
-												<left>47</left>
-												<top>39</top>
-												<width>6</width>
-												<height>18</height>
-												<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-											</control>
+									</control>
+									<control type="group">
+										<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="560" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+										<control type="image">
+											<left>57</left>
+											<top>33</top>
+											<width>6</width>
+											<height>24</height>
+											<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
 										</control>
-										<control type="group">
-											<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="560" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-											<control type="image">
-												<left>57</left>
-												<top>33</top>
-												<width>6</width>
-												<height>24</height>
-												<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-											</control>
-										</control>
-										<control type="group">
-											<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="350" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-											<control type="image">
-												<left>67</left>
-												<top>43</top>
-												<width>6</width>
-												<height>14</height>
-												<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-											</control>
+									</control>
+									<control type="group">
+										<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="350" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+										<control type="image">
+											<left>67</left>
+											<top>43</top>
+											<width>6</width>
+											<height>14</height>
+											<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
 										</control>
 									</control>
 								</control>
+							</control>
+							<control type="group">
+								<visible>![[Control.HasFocus($PARAM[id]) | [!Control.IsVisible($PARAM[id]) + !String.IsEmpty(Window(Home).Property(lumen.on.music.$PARAM[id]))]] | !String.IsEmpty(Window(Home).Property(lumen.mus.held))]</visible>
 								<control type="group">
 									<control type="group">
 										<visible>![Player.HasAudio + String.IsEqual(ListItem.Property(file),Window(Home).Property(lumen.mus.song))]</visible>
@@ -501,64 +525,6 @@
 							</control>
 							<control type="group">
 								<visible>[[Control.HasFocus($PARAM[id]) | [!Control.IsVisible($PARAM[id]) + !String.IsEmpty(Window(Home).Property(lumen.on.music.$PARAM[id]))]] | !String.IsEmpty(Window(Home).Property(lumen.mus.held))] + !!String.IsEmpty(Window(Home).Property(lumen.mus.held))</visible>
-								<control type="image">
-									<left>30</left>
-									<top>16</top>
-									<width>60</width>
-									<height>60</height>
-									<texture diffuse="lumen/mask_song.png">$INFO[ListItem.Property(icon)]</texture>
-								</control>
-								<control type="image">
-									<left>30</left>
-									<top>16</top>
-									<width>60</width>
-									<height>60</height>
-									<aspectratio scalediffuse="false">scale</aspectratio>
-									<texture background="true" diffuse="lumen/mask_song.png">$INFO[ListItem.Property(cover)]</texture>
-								</control>
-								<control type="group">
-									<visible>Player.HasAudio + String.IsEqual(ListItem.Property(file),Window(Home).Property(lumen.mus.song))</visible>
-									<control type="group">
-										<visible>!String.IsEmpty(ListItem.Property(cover))</visible>
-										<control type="image">
-											<left>30</left>
-											<top>16</top>
-											<width>60</width>
-											<height>60</height>
-											<texture diffuse="lumen/mask_song.png" colordiffuse="99000000">lumen/white.png</texture>
-										</control>
-										<control type="group">
-											<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="420" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-											<control type="image">
-												<left>47</left>
-												<top>39</top>
-												<width>6</width>
-												<height>18</height>
-												<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-											</control>
-										</control>
-										<control type="group">
-											<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="560" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-											<control type="image">
-												<left>57</left>
-												<top>33</top>
-												<width>6</width>
-												<height>24</height>
-												<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-											</control>
-										</control>
-										<control type="group">
-											<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="350" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-											<control type="image">
-												<left>67</left>
-												<top>43</top>
-												<width>6</width>
-												<height>14</height>
-												<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-											</control>
-										</control>
-									</control>
-								</control>
 								<control type="group">
 									<include content="L_MusicGoes" condition="!Skin.HasSetting(lumen_lite)">
 										<param name="id" value="$PARAM[id]"/>
@@ -776,64 +742,6 @@
 							</control>
 							<control type="group">
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.mus.held))</visible>
-								<control type="image">
-									<left>30</left>
-									<top>16</top>
-									<width>60</width>
-									<height>60</height>
-									<texture diffuse="lumen/mask_song.png">$INFO[ListItem.Property(icon)]</texture>
-								</control>
-								<control type="image">
-									<left>30</left>
-									<top>16</top>
-									<width>60</width>
-									<height>60</height>
-									<aspectratio scalediffuse="false">scale</aspectratio>
-									<texture background="true" diffuse="lumen/mask_song.png">$INFO[ListItem.Property(cover)]</texture>
-								</control>
-								<control type="group">
-									<visible>Player.HasAudio + String.IsEqual(ListItem.Property(file),Window(Home).Property(lumen.mus.song))</visible>
-									<control type="group">
-										<visible>!String.IsEmpty(ListItem.Property(cover))</visible>
-										<control type="image">
-											<left>30</left>
-											<top>16</top>
-											<width>60</width>
-											<height>60</height>
-											<texture diffuse="lumen/mask_song.png" colordiffuse="99000000">lumen/white.png</texture>
-										</control>
-										<control type="group">
-											<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="420" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-											<control type="image">
-												<left>47</left>
-												<top>39</top>
-												<width>6</width>
-												<height>18</height>
-												<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-											</control>
-										</control>
-										<control type="group">
-											<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="560" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-											<control type="image">
-												<left>57</left>
-												<top>33</top>
-												<width>6</width>
-												<height>24</height>
-												<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-											</control>
-										</control>
-										<control type="group">
-											<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="350" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-											<control type="image">
-												<left>67</left>
-												<top>43</top>
-												<width>6</width>
-												<height>14</height>
-												<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-											</control>
-										</control>
-									</control>
-								</control>
 								<control type="group">
 									<control type="group">
 										<visible>![Player.HasAudio + String.IsEqual(ListItem.Property(file),Window(Home).Property(lumen.mus.song))]</visible>
@@ -1011,6 +919,10 @@
 						</control>
 					</control>
 				</control>
+				<include content="L_ReadAgain">
+					<param name="id" value="$PARAM[id]"/>
+					<param name="same" value="[String.IsEqual(Container($PARAM[id]).ListItemAbsolute(0).Property(owner),Window(Home).Property(lumen.mus.a.key)) | String.IsEqual(Container($PARAM[id]).ListItemAbsolute(0).Property(owner),Window(Home).Property(lumen.mus.b.key))]"/>
+				</include>
 				<control type="panel" id="$PARAM[id]">
 					<visible allowhiddenfocus="$PARAM[cards]">$PARAM[cards]</visible>
 					<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
@@ -1052,9 +964,19 @@
 								<top>16</top>
 								<width>60</width>
 								<height>60</height>
-								<aspectratio scalediffuse="false">scale</aspectratio>
+								<include>L_PicArrives</include>
 								<texture background="true" diffuse="lumen/mask_song.png">$INFO[ListItem.Property(cover)]</texture>
 							</control>
+							<include content="L_PicAgain">
+								<param name="id" value="$PARAM[id]"/>
+								<param name="left" value="30"/>
+								<param name="top" value="16"/>
+								<param name="w" value="60"/>
+								<param name="h" value="60"/>
+								<param name="mask" value="mask_song.png"/>
+								<param name="none" value=""/>
+								<param name="picture" value="$INFO[ListItem.Property(cover)]"/>
+							</include>
 							<control type="group">
 								<visible>Player.HasAudio + String.IsEqual(ListItem.Property(file),Window(Home).Property(lumen.mus.song))</visible>
 								<control type="group">
@@ -1377,66 +1299,76 @@
 								<param name="mid" value="315,46"/>
 								<param name="id" value="$PARAM[id]"/>
 							</include>
+							<control type="image">
+								<left>30</left>
+								<top>16</top>
+								<width>60</width>
+								<height>60</height>
+								<texture diffuse="lumen/mask_song.png">$INFO[ListItem.Property(icon)]</texture>
+							</control>
+							<control type="image">
+								<left>30</left>
+								<top>16</top>
+								<width>60</width>
+								<height>60</height>
+								<include>L_PicArrives</include>
+								<texture background="true" diffuse="lumen/mask_song.png">$INFO[ListItem.Property(cover)]</texture>
+							</control>
+							<include content="L_PicStays">
+								<param name="id" value="$PARAM[id]"/>
+								<param name="left" value="30"/>
+								<param name="top" value="16"/>
+								<param name="w" value="60"/>
+								<param name="h" value="60"/>
+								<param name="mask" value="mask_song.png"/>
+								<param name="none" value=""/>
+								<param name="picture" value="$INFO[ListItem.Property(cover)]"/>
+							</include>
 							<control type="group">
-								<visible>![[Control.HasFocus($PARAM[id]) | [!Control.IsVisible($PARAM[id]) + !String.IsEmpty(Window(Home).Property(lumen.on.music.$PARAM[id]))]] | !String.IsEmpty(Window(Home).Property(lumen.mus.held))]</visible>
-								<control type="image">
-									<left>30</left>
-									<top>16</top>
-									<width>60</width>
-									<height>60</height>
-									<texture diffuse="lumen/mask_song.png">$INFO[ListItem.Property(icon)]</texture>
-								</control>
-								<control type="image">
-									<left>30</left>
-									<top>16</top>
-									<width>60</width>
-									<height>60</height>
-									<aspectratio scalediffuse="false">scale</aspectratio>
-									<texture background="true" diffuse="lumen/mask_song.png">$INFO[ListItem.Property(cover)]</texture>
-								</control>
+								<visible>Player.HasAudio + String.IsEqual(ListItem.Property(file),Window(Home).Property(lumen.mus.song))</visible>
 								<control type="group">
-									<visible>Player.HasAudio + String.IsEqual(ListItem.Property(file),Window(Home).Property(lumen.mus.song))</visible>
+									<visible>!String.IsEmpty(ListItem.Property(cover))</visible>
+									<control type="image">
+										<left>30</left>
+										<top>16</top>
+										<width>60</width>
+										<height>60</height>
+										<texture diffuse="lumen/mask_song.png" colordiffuse="99000000">lumen/white.png</texture>
+									</control>
 									<control type="group">
-										<visible>!String.IsEmpty(ListItem.Property(cover))</visible>
+										<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="420" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
 										<control type="image">
-											<left>30</left>
-											<top>16</top>
-											<width>60</width>
-											<height>60</height>
-											<texture diffuse="lumen/mask_song.png" colordiffuse="99000000">lumen/white.png</texture>
+											<left>47</left>
+											<top>39</top>
+											<width>6</width>
+											<height>18</height>
+											<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
 										</control>
-										<control type="group">
-											<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="420" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-											<control type="image">
-												<left>47</left>
-												<top>39</top>
-												<width>6</width>
-												<height>18</height>
-												<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-											</control>
+									</control>
+									<control type="group">
+										<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="560" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+										<control type="image">
+											<left>57</left>
+											<top>33</top>
+											<width>6</width>
+											<height>24</height>
+											<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
 										</control>
-										<control type="group">
-											<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="560" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-											<control type="image">
-												<left>57</left>
-												<top>33</top>
-												<width>6</width>
-												<height>24</height>
-												<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-											</control>
-										</control>
-										<control type="group">
-											<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="350" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-											<control type="image">
-												<left>67</left>
-												<top>43</top>
-												<width>6</width>
-												<height>14</height>
-												<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-											</control>
+									</control>
+									<control type="group">
+										<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="350" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
+										<control type="image">
+											<left>67</left>
+											<top>43</top>
+											<width>6</width>
+											<height>14</height>
+											<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
 										</control>
 									</control>
 								</control>
+							</control>
+							<control type="group">
+								<visible>![[Control.HasFocus($PARAM[id]) | [!Control.IsVisible($PARAM[id]) + !String.IsEmpty(Window(Home).Property(lumen.on.music.$PARAM[id]))]] | !String.IsEmpty(Window(Home).Property(lumen.mus.held))]</visible>
 								<control type="group">
 									<control type="group">
 										<visible>![Player.HasAudio + String.IsEqual(ListItem.Property(file),Window(Home).Property(lumen.mus.song))]</visible>
@@ -1544,64 +1476,6 @@
 							</control>
 							<control type="group">
 								<visible>[[Control.HasFocus($PARAM[id]) | [!Control.IsVisible($PARAM[id]) + !String.IsEmpty(Window(Home).Property(lumen.on.music.$PARAM[id]))]] | !String.IsEmpty(Window(Home).Property(lumen.mus.held))] + !!String.IsEmpty(Window(Home).Property(lumen.mus.held))</visible>
-								<control type="image">
-									<left>30</left>
-									<top>16</top>
-									<width>60</width>
-									<height>60</height>
-									<texture diffuse="lumen/mask_song.png">$INFO[ListItem.Property(icon)]</texture>
-								</control>
-								<control type="image">
-									<left>30</left>
-									<top>16</top>
-									<width>60</width>
-									<height>60</height>
-									<aspectratio scalediffuse="false">scale</aspectratio>
-									<texture background="true" diffuse="lumen/mask_song.png">$INFO[ListItem.Property(cover)]</texture>
-								</control>
-								<control type="group">
-									<visible>Player.HasAudio + String.IsEqual(ListItem.Property(file),Window(Home).Property(lumen.mus.song))</visible>
-									<control type="group">
-										<visible>!String.IsEmpty(ListItem.Property(cover))</visible>
-										<control type="image">
-											<left>30</left>
-											<top>16</top>
-											<width>60</width>
-											<height>60</height>
-											<texture diffuse="lumen/mask_song.png" colordiffuse="99000000">lumen/white.png</texture>
-										</control>
-										<control type="group">
-											<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="420" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-											<control type="image">
-												<left>47</left>
-												<top>39</top>
-												<width>6</width>
-												<height>18</height>
-												<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-											</control>
-										</control>
-										<control type="group">
-											<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="560" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-											<control type="image">
-												<left>57</left>
-												<top>33</top>
-												<width>6</width>
-												<height>24</height>
-												<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-											</control>
-										</control>
-										<control type="group">
-											<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="350" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-											<control type="image">
-												<left>67</left>
-												<top>43</top>
-												<width>6</width>
-												<height>14</height>
-												<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-											</control>
-										</control>
-									</control>
-								</control>
 								<control type="group">
 									<include content="L_MusicGoes" condition="!Skin.HasSetting(lumen_lite)">
 										<param name="id" value="$PARAM[id]"/>
@@ -1819,64 +1693,6 @@
 							</control>
 							<control type="group">
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.mus.held))</visible>
-								<control type="image">
-									<left>30</left>
-									<top>16</top>
-									<width>60</width>
-									<height>60</height>
-									<texture diffuse="lumen/mask_song.png">$INFO[ListItem.Property(icon)]</texture>
-								</control>
-								<control type="image">
-									<left>30</left>
-									<top>16</top>
-									<width>60</width>
-									<height>60</height>
-									<aspectratio scalediffuse="false">scale</aspectratio>
-									<texture background="true" diffuse="lumen/mask_song.png">$INFO[ListItem.Property(cover)]</texture>
-								</control>
-								<control type="group">
-									<visible>Player.HasAudio + String.IsEqual(ListItem.Property(file),Window(Home).Property(lumen.mus.song))</visible>
-									<control type="group">
-										<visible>!String.IsEmpty(ListItem.Property(cover))</visible>
-										<control type="image">
-											<left>30</left>
-											<top>16</top>
-											<width>60</width>
-											<height>60</height>
-											<texture diffuse="lumen/mask_song.png" colordiffuse="99000000">lumen/white.png</texture>
-										</control>
-										<control type="group">
-											<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="420" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-											<control type="image">
-												<left>47</left>
-												<top>39</top>
-												<width>6</width>
-												<height>18</height>
-												<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-											</control>
-										</control>
-										<control type="group">
-											<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="560" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-											<control type="image">
-												<left>57</left>
-												<top>33</top>
-												<width>6</width>
-												<height>24</height>
-												<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-											</control>
-										</control>
-										<control type="group">
-											<animation effect="zoom" start="100,35" end="100,100" center="47,57" time="350" tween="sine" easing="inout" pulse="true" condition="Player.Playing + !Skin.HasSetting(lumen_lite)">Conditional</animation>
-											<control type="image">
-												<left>67</left>
-												<top>43</top>
-												<width>6</width>
-												<height>14</height>
-												<texture colordiffuse="FFF0B9A0">lumen/white.png</texture>
-											</control>
-										</control>
-									</control>
-								</control>
 								<control type="group">
 									<control type="group">
 										<visible>![Player.HasAudio + String.IsEqual(ListItem.Property(file),Window(Home).Property(lumen.mus.song))]</visible>
@@ -1991,6 +1807,10 @@
 	</include>
 	<include name="L_RecWall">
 		<definition>
+			<include content="L_ReadAgain">
+				<param name="id" value="$PARAM[id]"/>
+				<param name="same" value="[String.IsEqual(Container($PARAM[id]).ListItemAbsolute(0).Property(owner),Window(Home).Property(lumen.mus.a.key)) | String.IsEqual(Container($PARAM[id]).ListItemAbsolute(0).Property(owner),Window(Home).Property(lumen.mus.b.key))]"/>
+			</include>
 			<control type="panel" id="$PARAM[id]">
 				<visible allowhiddenfocus="$PARAM[cards]">$PARAM[cards]</visible>
 				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
@@ -2035,9 +1855,19 @@
 						<top>20</top>
 						<width>270</width>
 						<height>270</height>
-						<aspectratio scalediffuse="false">scale</aspectratio>
+						<include>L_PicArrives</include>
 						<texture background="true" diffuse="lumen/mask_cover.png">$INFO[ListItem.Property(cover)]</texture>
 					</control>
+					<include content="L_PicAgain">
+						<param name="id" value="$PARAM[id]"/>
+						<param name="left" value="20"/>
+						<param name="top" value="20"/>
+						<param name="w" value="270"/>
+						<param name="h" value="270"/>
+						<param name="mask" value="mask_cover.png"/>
+						<param name="none" value=""/>
+						<param name="picture" value="$INFO[ListItem.Property(cover)]"/>
+					</include>
 					<include content="L_CardDim">
 						<param name="id" value="$PARAM[id]"/>
 						<param name="w" value="270"/>
@@ -2102,9 +1932,19 @@
 							<top>20</top>
 							<width>270</width>
 							<height>270</height>
-							<aspectratio scalediffuse="false">scale</aspectratio>
+							<include>L_PicArrives</include>
 							<texture background="true" diffuse="lumen/mask_cover.png">$INFO[ListItem.Property(cover)]</texture>
 						</control>
+						<include content="L_PicStays">
+							<param name="id" value="$PARAM[id]"/>
+							<param name="left" value="20"/>
+							<param name="top" value="20"/>
+							<param name="w" value="270"/>
+							<param name="h" value="270"/>
+							<param name="mask" value="mask_cover.png"/>
+							<param name="none" value=""/>
+							<param name="picture" value="$INFO[ListItem.Property(cover)]"/>
+						</include>
 						<include content="L_CardSettle">
 							<param name="id" value="$PARAM[id]"/>
 							<param name="w" value="270"/>
@@ -2154,6 +1994,10 @@
 	</include>
 	<include name="L_RecRounds">
 		<definition>
+			<include content="L_ReadAgain">
+				<param name="id" value="$PARAM[id]"/>
+				<param name="same" value="[String.IsEqual(Container($PARAM[id]).ListItemAbsolute(0).Property(owner),Window(Home).Property(lumen.mus.a.key)) | String.IsEqual(Container($PARAM[id]).ListItemAbsolute(0).Property(owner),Window(Home).Property(lumen.mus.b.key))]"/>
+			</include>
 			<control type="panel" id="$PARAM[id]">
 				<visible allowhiddenfocus="$PARAM[cards]">$PARAM[cards]</visible>
 				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
@@ -2198,9 +2042,19 @@
 						<top>20</top>
 						<width>270</width>
 						<height>270</height>
-						<aspectratio scalediffuse="false">scale</aspectratio>
+						<include>L_PicArrives</include>
 						<texture background="true" diffuse="lumen/mask_round.png">$INFO[ListItem.Property(cover)]</texture>
 					</control>
+					<include content="L_PicAgain">
+						<param name="id" value="$PARAM[id]"/>
+						<param name="left" value="20"/>
+						<param name="top" value="20"/>
+						<param name="w" value="270"/>
+						<param name="h" value="270"/>
+						<param name="mask" value="mask_round.png"/>
+						<param name="none" value=""/>
+						<param name="picture" value="$INFO[ListItem.Property(cover)]"/>
+					</include>
 					<include content="L_CardDim">
 						<param name="id" value="$PARAM[id]"/>
 						<param name="w" value="270"/>
@@ -2259,9 +2113,19 @@
 							<top>20</top>
 							<width>270</width>
 							<height>270</height>
-							<aspectratio scalediffuse="false">scale</aspectratio>
+							<include>L_PicArrives</include>
 							<texture background="true" diffuse="lumen/mask_round.png">$INFO[ListItem.Property(cover)]</texture>
 						</control>
+						<include content="L_PicStays">
+							<param name="id" value="$PARAM[id]"/>
+							<param name="left" value="20"/>
+							<param name="top" value="20"/>
+							<param name="w" value="270"/>
+							<param name="h" value="270"/>
+							<param name="mask" value="mask_round.png"/>
+							<param name="none" value=""/>
+							<param name="picture" value="$INFO[ListItem.Property(cover)]"/>
+						</include>
 						<include content="L_CardSettle">
 							<param name="id" value="$PARAM[id]"/>
 							<param name="w" value="270"/>
@@ -2315,6 +2179,10 @@
 		<param name="below">true</param>
 		<param name="lower">noop</param>
 		<definition>
+			<include content="L_ReadAgain">
+				<param name="id" value="$PARAM[id]"/>
+				<param name="same" value="[String.IsEqual(Container($PARAM[id]).ListItemAbsolute(0).Property(owner),Window(Home).Property(lumen.mus.a.key)) | String.IsEqual(Container($PARAM[id]).ListItemAbsolute(0).Property(owner),Window(Home).Property(lumen.mus.b.key))]"/>
+			</include>
 			<control type="list" id="$PARAM[id]">
 				<visible allowhiddenfocus="$PARAM[cards]">$PARAM[cards]</visible>
 				<left>20</left>
@@ -2358,9 +2226,19 @@
 						<top>20</top>
 						<width>270</width>
 						<height>270</height>
-						<aspectratio scalediffuse="false">scale</aspectratio>
+						<include>L_PicArrives</include>
 						<texture background="true" diffuse="lumen/mask_cover.png">$INFO[ListItem.Property(cover)]</texture>
 					</control>
+					<include content="L_PicAgain">
+						<param name="id" value="$PARAM[id]"/>
+						<param name="left" value="20"/>
+						<param name="top" value="20"/>
+						<param name="w" value="270"/>
+						<param name="h" value="270"/>
+						<param name="mask" value="mask_cover.png"/>
+						<param name="none" value=""/>
+						<param name="picture" value="$INFO[ListItem.Property(cover)]"/>
+					</include>
 					<include content="L_CardDim">
 						<param name="id" value="$PARAM[id]"/>
 						<param name="w" value="270"/>
@@ -2425,9 +2303,19 @@
 							<top>20</top>
 							<width>270</width>
 							<height>270</height>
-							<aspectratio scalediffuse="false">scale</aspectratio>
+							<include>L_PicArrives</include>
 							<texture background="true" diffuse="lumen/mask_cover.png">$INFO[ListItem.Property(cover)]</texture>
 						</control>
+						<include content="L_PicStays">
+							<param name="id" value="$PARAM[id]"/>
+							<param name="left" value="20"/>
+							<param name="top" value="20"/>
+							<param name="w" value="270"/>
+							<param name="h" value="270"/>
+							<param name="mask" value="mask_cover.png"/>
+							<param name="none" value=""/>
+							<param name="picture" value="$INFO[ListItem.Property(cover)]"/>
+						</include>
 						<include content="L_CardSettle">
 							<param name="id" value="$PARAM[id]"/>
 							<param name="w" value="270"/>
@@ -2508,6 +2396,10 @@
 					</control>
 				</control>
 			</control>
+			<include content="L_ReadAgain">
+				<param name="id" value="$PARAM[id]"/>
+				<param name="same" value="[String.IsEqual(Container($PARAM[id]).ListItemAbsolute(0).Property(owner),Window(Home).Property(lumen.mus.a.key)) | String.IsEqual(Container($PARAM[id]).ListItemAbsolute(0).Property(owner),Window(Home).Property(lumen.mus.b.key))]"/>
+			</include>
 			<control type="panel" id="$PARAM[id]">
 				<visible allowhiddenfocus="$PARAM[cards]">$PARAM[cards]</visible>
 				<left>20</left>
@@ -2555,9 +2447,19 @@
 						<top>16</top>
 						<width>60</width>
 						<height>60</height>
-						<aspectratio scalediffuse="false">scale</aspectratio>
+						<include>L_PicArrives</include>
 						<texture background="true" diffuse="lumen/mask_song.png">$INFO[ListItem.Property(cover)]</texture>
 					</control>
+					<include content="L_PicAgain">
+						<param name="id" value="$PARAM[id]"/>
+						<param name="left" value="30"/>
+						<param name="top" value="16"/>
+						<param name="w" value="60"/>
+						<param name="h" value="60"/>
+						<param name="mask" value="mask_song.png"/>
+						<param name="none" value=""/>
+						<param name="picture" value="$INFO[ListItem.Property(cover)]"/>
+					</include>
 					<control type="group">
 						<control type="label">
 							<left>108</left>
@@ -2627,9 +2529,19 @@
 							<top>16</top>
 							<width>60</width>
 							<height>60</height>
-							<aspectratio scalediffuse="false">scale</aspectratio>
+							<include>L_PicArrives</include>
 							<texture background="true" diffuse="lumen/mask_song.png">$INFO[ListItem.Property(cover)]</texture>
 						</control>
+						<include content="L_PicStays">
+							<param name="id" value="$PARAM[id]"/>
+							<param name="left" value="30"/>
+							<param name="top" value="16"/>
+							<param name="w" value="60"/>
+							<param name="h" value="60"/>
+							<param name="mask" value="mask_song.png"/>
+							<param name="none" value=""/>
+							<param name="picture" value="$INFO[ListItem.Property(cover)]"/>
+						</include>
 						<control type="group">
 							<visible>![Control.HasFocus($PARAM[id]) | [!Control.IsVisible($PARAM[id]) + !String.IsEmpty(Window(Home).Property(lumen.on.music.$PARAM[id]))]]</visible>
 							<control type="group">
@@ -2783,6 +2695,10 @@
 		<param name="below">true</param>
 		<param name="lower">noop</param>
 		<definition>
+			<include content="L_ReadAgain">
+				<param name="id" value="$PARAM[id]"/>
+				<param name="same" value="[String.IsEqual(Container($PARAM[id]).ListItemAbsolute(0).Property(owner),Window(Home).Property(lumen.mus.a.key)) | String.IsEqual(Container($PARAM[id]).ListItemAbsolute(0).Property(owner),Window(Home).Property(lumen.mus.b.key))]"/>
+			</include>
 			<control type="list" id="$PARAM[id]">
 				<visible allowhiddenfocus="$PARAM[cards]">$PARAM[cards]</visible>
 				<left>20</left>
@@ -2826,9 +2742,19 @@
 						<top>20</top>
 						<width>260</width>
 						<height>260</height>
-						<aspectratio scalediffuse="false">scale</aspectratio>
+						<include>L_PicArrives</include>
 						<texture background="true" diffuse="lumen/mask_round.png">$INFO[ListItem.Property(cover)]</texture>
 					</control>
+					<include content="L_PicAgain">
+						<param name="id" value="$PARAM[id]"/>
+						<param name="left" value="20"/>
+						<param name="top" value="20"/>
+						<param name="w" value="260"/>
+						<param name="h" value="260"/>
+						<param name="mask" value="mask_round.png"/>
+						<param name="none" value=""/>
+						<param name="picture" value="$INFO[ListItem.Property(cover)]"/>
+					</include>
 					<include content="L_CardDim">
 						<param name="id" value="$PARAM[id]"/>
 						<param name="w" value="260"/>
@@ -2887,9 +2813,19 @@
 							<top>20</top>
 							<width>260</width>
 							<height>260</height>
-							<aspectratio scalediffuse="false">scale</aspectratio>
+							<include>L_PicArrives</include>
 							<texture background="true" diffuse="lumen/mask_round.png">$INFO[ListItem.Property(cover)]</texture>
 						</control>
+						<include content="L_PicStays">
+							<param name="id" value="$PARAM[id]"/>
+							<param name="left" value="20"/>
+							<param name="top" value="20"/>
+							<param name="w" value="260"/>
+							<param name="h" value="260"/>
+							<param name="mask" value="mask_round.png"/>
+							<param name="none" value=""/>
+							<param name="picture" value="$INFO[ListItem.Property(cover)]"/>
+						</include>
 						<include content="L_CardSettle">
 							<param name="id" value="$PARAM[id]"/>
 							<param name="w" value="260"/>

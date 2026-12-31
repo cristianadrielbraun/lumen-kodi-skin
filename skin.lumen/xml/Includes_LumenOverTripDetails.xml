@@ -6891,7 +6891,7 @@
 					<width>40</width>
 					<height>60</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_poster_small.png">$VAR[L_OverPic16]</texture>
+					<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$VAR[L_OverPic16]</texture>
 				</control>
 			</control>
 			<control type="group">
@@ -7082,7 +7082,7 @@
 					<width>40</width>
 					<height>60</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_poster_small.png">$VAR[L_OverPic15]</texture>
+					<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$VAR[L_OverPic15]</texture>
 				</control>
 			</control>
 			<control type="group">
@@ -7273,7 +7273,7 @@
 					<width>40</width>
 					<height>60</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_poster_small.png">$VAR[L_OverPic14]</texture>
+					<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$VAR[L_OverPic14]</texture>
 				</control>
 			</control>
 			<control type="group">
@@ -7467,7 +7467,7 @@
 					<width>40</width>
 					<height>60</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_poster_small.png">$VAR[L_OverPic13]</texture>
+					<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$VAR[L_OverPic13]</texture>
 				</control>
 				<control type="image">
 					<left>66</left>
@@ -7672,7 +7672,7 @@
 					<width>40</width>
 					<height>60</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_poster_small.png">$VAR[L_OverPic12]</texture>
+					<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$VAR[L_OverPic12]</texture>
 				</control>
 			</control>
 			<control type="group">
@@ -7866,7 +7866,7 @@
 					<width>40</width>
 					<height>60</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_poster_small.png">$VAR[L_OverPic11]</texture>
+					<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$VAR[L_OverPic11]</texture>
 				</control>
 				<control type="image">
 					<left>66</left>
@@ -8071,7 +8071,7 @@
 					<width>40</width>
 					<height>60</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_poster_small.png">$VAR[L_OverPic10]</texture>
+					<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$VAR[L_OverPic10]</texture>
 				</control>
 			</control>
 			<control type="group">
@@ -8262,7 +8262,7 @@
 					<width>40</width>
 					<height>60</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_poster_small.png">$VAR[L_OverPic9]</texture>
+					<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$VAR[L_OverPic9]</texture>
 				</control>
 			</control>
 			<control type="group">
@@ -8456,7 +8456,7 @@
 					<width>40</width>
 					<height>60</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_poster_small.png">$VAR[L_OverPic8]</texture>
+					<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$VAR[L_OverPic8]</texture>
 				</control>
 				<control type="image">
 					<left>66</left>
@@ -8664,7 +8664,7 @@
 					<width>40</width>
 					<height>60</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_poster_small.png">$VAR[L_OverPic7]</texture>
+					<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$VAR[L_OverPic7]</texture>
 				</control>
 				<control type="image">
 					<left>66</left>
@@ -8869,7 +8869,7 @@
 					<width>40</width>
 					<height>60</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_poster_small.png">$VAR[L_OverPic6]</texture>
+					<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$VAR[L_OverPic6]</texture>
 				</control>
 			</control>
 			<control type="group">
@@ -9063,7 +9063,7 @@
 					<width>40</width>
 					<height>60</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_poster_small.png">$VAR[L_OverPic5]</texture>
+					<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$VAR[L_OverPic5]</texture>
 				</control>
 				<control type="image">
 					<left>66</left>
@@ -9271,7 +9271,7 @@
 					<width>40</width>
 					<height>60</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_poster_small.png">$VAR[L_OverPic4]</texture>
+					<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$VAR[L_OverPic4]</texture>
 				</control>
 				<control type="image">
 					<left>66</left>
@@ -9479,7 +9479,7 @@
 					<width>40</width>
 					<height>60</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_poster_small.png">$VAR[L_OverPic3]</texture>
+					<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$VAR[L_OverPic3]</texture>
 				</control>
 				<control type="image">
 					<left>66</left>
@@ -9684,7 +9684,7 @@
 					<width>40</width>
 					<height>60</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_poster_small.png">$VAR[L_OverPic2]</texture>
+					<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$VAR[L_OverPic2]</texture>
 				</control>
 			</control>
 			<control type="group">
@@ -9875,7 +9875,7 @@
 					<width>40</width>
 					<height>60</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_poster_small.png">$VAR[L_OverPic1]</texture>
+					<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$VAR[L_OverPic1]</texture>
 				</control>
 			</control>
 			<control type="group">
@@ -10066,7 +10066,7 @@
 					<width>40</width>
 					<height>60</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_poster_small.png">$VAR[L_OverPic0]</texture>
+					<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$VAR[L_OverPic0]</texture>
 				</control>
 			</control>
 			<control type="group">

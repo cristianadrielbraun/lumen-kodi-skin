@@ -1279,6 +1279,9 @@
 							<param name="before" value="false" />
 							<param name="since" value="String.IsEqual(Window(Home).Property(lumen.lib.at),movies) | String.IsEqual(Window(Home).Property(lumen.lib.at),tv) | String.IsEqual(Window(Home).Property(lumen.lib.at),sets) | String.IsEqual(Window(Home).Property(lumen.lib.at),downloads) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage)" />
 						</include>
+						<include content="L_ReadAgain">
+							<param name="id" value="1414" />
+						</include>
 						<control type="group">
 							<include content="L_TitlesArrive" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1414" />
@@ -1307,6 +1310,15 @@
 								<preloaditems>1</preloaditems>
 								<itemlayout width="262" height="372">
 									<include>L_WallPoster</include>
+									<include content="L_PicAgain">
+										<param name="id" value="1414" />
+										<param name="w" value="220" />
+										<param name="h" value="330" />
+										<param name="mask" value="mask_poster.png" />
+										<param name="none" value="lumen/card_no_film.png" />
+										<param name="picture" value="$INFO[ListItem.Property(poster)]" />
+									</include>
+									<include>L_WallMarks</include>
 								</itemlayout>
 								<focusedlayout width="262" height="372">
 									<control type="group">
@@ -1323,6 +1335,15 @@
 											<param name="texture" value="shadow_poster.png" />
 										</include>
 										<include>L_WallPoster</include>
+										<include content="L_PicStays">
+											<param name="id" value="1414" />
+											<param name="w" value="220" />
+											<param name="h" value="330" />
+											<param name="mask" value="mask_poster.png" />
+											<param name="none" value="lumen/card_no_film.png" />
+											<param name="picture" value="$INFO[ListItem.Property(poster)]" />
+										</include>
+										<include>L_WallMarks</include>
 									</control>
 								</focusedlayout>
 								<content target="videos" sortby="playlist">$VAR[L_LibraryAll]</content>
@@ -2029,6 +2050,9 @@
 								<onunfocus>ClearProperty(lumen.on.Includes_LumenLibraryTab.1490,home)</onunfocus>
 							</control>
 						</control>
+						<include content="L_ReadAgain">
+							<param name="id" value="1411" />
+						</include>
 						<control type="group">
 							<include content="L_TitlesArrive" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1411" />
@@ -2057,6 +2081,15 @@
 								<preloaditems>1</preloaditems>
 								<itemlayout width="262" height="372">
 									<include>L_WallPoster</include>
+									<include content="L_PicAgain">
+										<param name="id" value="1411" />
+										<param name="w" value="220" />
+										<param name="h" value="330" />
+										<param name="mask" value="mask_poster.png" />
+										<param name="none" value="lumen/card_no_film.png" />
+										<param name="picture" value="$INFO[ListItem.Property(poster)]" />
+									</include>
+									<include>L_WallMarks</include>
 								</itemlayout>
 								<focusedlayout width="262" height="372">
 									<control type="group">
@@ -2073,6 +2106,15 @@
 											<param name="texture" value="shadow_poster.png" />
 										</include>
 										<include>L_WallPoster</include>
+										<include content="L_PicStays">
+											<param name="id" value="1411" />
+											<param name="w" value="220" />
+											<param name="h" value="330" />
+											<param name="mask" value="mask_poster.png" />
+											<param name="none" value="lumen/card_no_film.png" />
+											<param name="picture" value="$INFO[ListItem.Property(poster)]" />
+										</include>
+										<include>L_WallMarks</include>
 									</control>
 								</focusedlayout>
 								<content target="videos" sortby="playlist">$VAR[L_LibraryMovies]</content>
@@ -2238,6 +2280,9 @@
 							<param name="before" value="String.IsEqual(Window(Home).Property(lumen.lib.at),all) | String.IsEqual(Window(Home).Property(lumen.lib.at),movies)" />
 							<param name="since" value="String.IsEqual(Window(Home).Property(lumen.lib.at),sets) | String.IsEqual(Window(Home).Property(lumen.lib.at),downloads) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage)" />
 						</include>
+						<include content="L_ReadAgain">
+							<param name="id" value="1412" />
+						</include>
 						<control type="group">
 							<include content="L_TitlesArrive" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1412" />
@@ -2266,6 +2311,15 @@
 								<preloaditems>1</preloaditems>
 								<itemlayout width="262" height="372">
 									<include>L_WallPoster</include>
+									<include content="L_PicAgain">
+										<param name="id" value="1412" />
+										<param name="w" value="220" />
+										<param name="h" value="330" />
+										<param name="mask" value="mask_poster.png" />
+										<param name="none" value="lumen/card_no_film.png" />
+										<param name="picture" value="$INFO[ListItem.Property(poster)]" />
+									</include>
+									<include>L_WallMarks</include>
 								</itemlayout>
 								<focusedlayout width="262" height="372">
 									<control type="group">
@@ -2282,6 +2336,15 @@
 											<param name="texture" value="shadow_poster.png" />
 										</include>
 										<include>L_WallPoster</include>
+										<include content="L_PicStays">
+											<param name="id" value="1412" />
+											<param name="w" value="220" />
+											<param name="h" value="330" />
+											<param name="mask" value="mask_poster.png" />
+											<param name="none" value="lumen/card_no_film.png" />
+											<param name="picture" value="$INFO[ListItem.Property(poster)]" />
+										</include>
+										<include>L_WallMarks</include>
 									</control>
 								</focusedlayout>
 								<content target="videos" sortby="playlist">$VAR[L_LibraryShows]</content>
@@ -2447,6 +2510,9 @@
 							<param name="before" value="String.IsEqual(Window(Home).Property(lumen.lib.at),all) | String.IsEqual(Window(Home).Property(lumen.lib.at),movies) | String.IsEqual(Window(Home).Property(lumen.lib.at),tv)" />
 							<param name="since" value="String.IsEqual(Window(Home).Property(lumen.lib.at),downloads) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage)" />
 						</include>
+						<include content="L_ReadAgain">
+							<param name="id" value="1413" />
+						</include>
 						<control type="group">
 							<include content="L_TitlesArrive" condition="!Skin.HasSetting(lumen_lite)">
 								<param name="id" value="1413" />
@@ -2475,6 +2541,15 @@
 								<preloaditems>1</preloaditems>
 								<itemlayout width="262" height="372">
 									<include>L_WallPoster</include>
+									<include content="L_PicAgain">
+										<param name="id" value="1413" />
+										<param name="w" value="220" />
+										<param name="h" value="330" />
+										<param name="mask" value="mask_poster.png" />
+										<param name="none" value="lumen/card_no_film.png" />
+										<param name="picture" value="$INFO[ListItem.Property(poster)]" />
+									</include>
+									<include>L_WallMarks</include>
 								</itemlayout>
 								<focusedlayout width="262" height="372">
 									<control type="group">
@@ -2491,6 +2566,15 @@
 											<param name="texture" value="shadow_poster.png" />
 										</include>
 										<include>L_WallPoster</include>
+										<include content="L_PicStays">
+											<param name="id" value="1413" />
+											<param name="w" value="220" />
+											<param name="h" value="330" />
+											<param name="mask" value="mask_poster.png" />
+											<param name="none" value="lumen/card_no_film.png" />
+											<param name="picture" value="$INFO[ListItem.Property(poster)]" />
+										</include>
+										<include>L_WallMarks</include>
 									</control>
 								</focusedlayout>
 								<content target="videos" sortby="playlist">$VAR[L_LibrarySets]</content>

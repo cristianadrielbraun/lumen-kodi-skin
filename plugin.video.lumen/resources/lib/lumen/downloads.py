@@ -1007,7 +1007,10 @@ def page_groups():
 def page_items(key):
 	"""action=dl_items&group=: the Downloads tab's right column (one group's downloads)."""
 	jobs = [j for j in status().get('jobs', []) if group_key(j) == key]
-	return job_cards(sorted(jobs, key=lambda j: int(j['episode'])) if key.startswith('tv:') else _order(jobs))
+	items = job_cards(sorted(jobs, key=lambda j: int(j['episode'])) if key.startswith('tv:') else _order(jobs))
+	for card in items[:1]:
+		card.props['group'] = key  # the list tells by it whether it is the same one's downloads that are read again (Includes_Lumen.xml L_ReadAgain)
+	return items
 
 
 def _step(done, size):

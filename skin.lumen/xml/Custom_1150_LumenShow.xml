@@ -5763,6 +5763,7 @@ Ids: 1159 button row (1160 Play, 1161 season download, 1157 Auto-download, 1158 
 				<include content="L_SkelEpisodes"><param name="left" value="20" /><param name="top" value="690" /><param name="visible" value="!$EXP[L_EpisodesLoaded] + ![$EXP[L_ShowLoaded] + !Integer.IsGreater(Container(1151).NumItems,0)]" /></include>
 			</control>
 			<!-- Episodes of the selected season -->
+			<include content="L_ReadAgain"><param name="id" value="1152" /><param name="same" value="String.IsEqual(Container(1152).ListItemAbsolute(0).Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1152).ListItemAbsolute(0).Property(season),Window(Home).Property(lumen.show.season))" /></include>
 			<control type="list" id="1152">
 			<include condition="!Skin.HasSetting(lumen_lite)">L_ShLowest</include><include condition="!Skin.HasSetting(lumen_lite)">L_ShList</include>
 				<include content="L_NavBack"><param name="sink" value="1169" /></include>
@@ -5809,7 +5810,7 @@ Ids: 1159 button row (1160 Play, 1161 season download, 1157 Auto-download, 1158 
 				<itemlayout width="428" height="310">
 					<control type="group">
 						<visible>String.IsEqual(ListItem.Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(ListItem.Property(season),Window(Home).Property(lumen.show.season))</visible>
-						<include content="L_LandscapeCard" />
+						<include content="L_LandscapeCard"><param name="again" value="true" /><param name="id" value="1152" /></include>
 						<include content="L_CardDim"><param name="id" value="1152" /><param name="w" value="400" /><param name="h" value="225" /><param name="mask" value="mask_landscape.png" /></include>
 						<include content="L_DlBadge" />
 					</control>

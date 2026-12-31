@@ -10060,8 +10060,18 @@
 						<font>L_Small</font>
 						<textcolor>FFC9C8CE</textcolor>
 						<label>$INFO[Window(Home).Property(lumen.trip.p$PARAM[c].bare)]</label>
-						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.p$PARAM[c].bare)) + ![!String.IsEmpty(Window(Home).Property(lumen.trip.p$PARAM[c].rank)) + !Skin.HasSetting(lumen_no_rank)]</visible>
-						<animation effect="slide" end="0,-22" time="0" condition="!String.IsEmpty(Window(Home).Property(lumen.trip.p$PARAM[c].badge))">Conditional</animation>
+						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.p$PARAM[c].bare)) + !!String.IsEmpty(Window(Home).Property(lumen.trip.p$PARAM[c].badge)) + ![!String.IsEmpty(Window(Home).Property(lumen.trip.p$PARAM[c].rank)) + !Skin.HasSetting(lumen_no_rank)]</visible>
+					</control>
+					<control type="textbox">
+						<left>33</left>
+						<top>242</top>
+						<width>194</width>
+						<height>54</height>
+						<align>center</align>
+						<font>L_Small</font>
+						<textcolor>FFC9C8CE</textcolor>
+						<label>$INFO[Window(Home).Property(lumen.trip.p$PARAM[c].bare)]</label>
+						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.p$PARAM[c].bare)) + !String.IsEmpty(Window(Home).Property(lumen.trip.p$PARAM[c].badge)) + ![!String.IsEmpty(Window(Home).Property(lumen.trip.p$PARAM[c].rank)) + !Skin.HasSetting(lumen_no_rank)]</visible>
 					</control>
 				</control>
 				<control type="image">
@@ -23445,8 +23455,18 @@
 						<font>L_Small</font>
 						<textcolor>FFC9C8CE</textcolor>
 						<label>$INFO[Container.ListItemPosition($PARAM[c]).Property(bare)]</label>
-						<visible>Container.ListItemPosition($PARAM[c]).Property(bare) + ![Container.ListItemPosition($PARAM[c]).Property(rank) + !Skin.HasSetting(lumen_no_rank)]</visible>
-						<animation effect="slide" end="0,-22" time="0" condition="!String.IsEmpty(Container.ListItemPosition($PARAM[c]).Property(badge))">Conditional</animation>
+						<visible>Container.ListItemPosition($PARAM[c]).Property(bare) + !Container.ListItemPosition($PARAM[c]).Property(badge) + ![Container.ListItemPosition($PARAM[c]).Property(rank) + !Skin.HasSetting(lumen_no_rank)]</visible>
+					</control>
+					<control type="textbox">
+						<left>33</left>
+						<top>242</top>
+						<width>194</width>
+						<height>54</height>
+						<align>center</align>
+						<font>L_Small</font>
+						<textcolor>FFC9C8CE</textcolor>
+						<label>$INFO[Container.ListItemPosition($PARAM[c]).Property(bare)]</label>
+						<visible>Container.ListItemPosition($PARAM[c]).Property(bare) + Container.ListItemPosition($PARAM[c]).Property(badge) + ![Container.ListItemPosition($PARAM[c]).Property(rank) + !Skin.HasSetting(lumen_no_rank)]</visible>
 					</control>
 				</control>
 				<control type="image">

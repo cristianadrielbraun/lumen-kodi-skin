@@ -220,7 +220,9 @@ def inked(e, ink):
 def blend(of, dark, light):
 	"""What a list's focusedlayout has over the light. dark: its texts; light: the itemlayout's. What is the same in both (a picture, a line beside
 	the rows) is drawn once and doesn't fade; dark can have it in its groups, one with the focus and one without. The latter doesn't fade either: a row
-	that was left keeps its dark text faded out, and it would have none when the list goes back to it without having the focus."""
+	that was left keeps its dark text faded out, and it would have none when the list goes back to it without having the focus. A child with .once is drawn once
+	too, though it isn't the same in both (a picture that arrives: build_library_tab.py line_poster())."""
+	once, dark, light = [d for d in dark if getattr(d, 'once', False)], *([k for k in ks if not getattr(k, 'once', False)] for ks in (dark, light))
 	drawn = lambda k: k.lines() if hasattr(k, 'lines') else k
 	groups = [g for g in dark if g.attrs.get('type') == 'group' and drawn(g.children[0])[0].lstrip().startswith('<visible>')]
 	groups = groups if len(groups) > 1 and all(any(drawn(k) == drawn(l) for l in light) for k in groups[-1].children[1:]) else []
@@ -230,7 +232,7 @@ def blend(of, dark, light):
 	behind = [d for d in dark if d.attrs.get('type') == 'image' and drawn(d)[-2].strip() == '<visible>!Control.HasFocus(%s)</visible>' % of]  # the row's pill without the focus: under the texts
 	dark = [d for d in dark if d not in behind]
 	unlit = [d for d in dark if drawn(d)[0].strip() == '<control type="group">' and drawn(d)[1].strip().startswith('<visible>!Control.HasFocus(%s)' % of)]
-	return [*behind, *same, control('group', use('L_InkUnder', of=of), *light), *unlit, control('group', use('L_InkOver', of=of), *[d for d in dark if d not in unlit])]
+	return [*behind, *once, *same, control('group', use('L_InkUnder', of=of), *light), *unlit, control('group', use('L_InkOver', of=of), *[d for d in dark if d not in unlit])]
 
 
 # --- The switch of an on/off row, as it turns -------------------------------------------------------------------------
@@ -586,8 +588,11 @@ def components():
 	# 3: the window has been open for as long as the light takes: a list that opens on its chosen row has that row's text dark at once
 	moving = '!%s + Control.IsVisible(78$PARAM[of]3) + !Control.IsVisible(78$PARAM[of]1) + !Control.IsVisible(78$PARAM[of]2)' % LITE
 	fade = lambda kind, start, end: anim(kind, effect('fade', start, end, '180', tween='cubic', easing='out'), condition=moving, reversible='false')
-	c.append(include('L_InkUnder', vis(moving + ' + Control.IsVisible($PARAM[of])'), params={'of': '0'}))  # not under a dialog (remembers), where the clocks can't be read
-	c.append(include('L_InkOver', fade('Focus', '0', '100'), fade('Unfocus', '100', '0'), params={'of': '0'}))
+	# not under a dialog (remembers), where the clocks can't be read. A row that isn't the selected one any more is drawn a moment longer than the light takes, as its picture stays (L_PicStays),
+	# also when the selection jumps by two rows in one picture, which no clock sees: it has the text without the focus then
+	left = 'Control.IsVisible($PARAM[of]) + !Integer.IsEqual(ListItem.CurrentItem,Container($PARAM[of]).CurrentItem)'
+	c.append(include('L_InkUnder', vis('[%s] + Control.IsVisible($PARAM[of]) | !%s + %s' % (moving, LITE, left)), params={'of': '0'}))
+	c.append(include('L_InkOver', vis('%s | ![%s]' % (moving, left)), fade('Focus', '0', '100'), fade('Unfocus', '100', '0'), params={'of': '0'}))
 	c.append(include('L_ListClocks', *[clock('78$PARAM[of]%d' % which, '!Control.HasFocus($PARAM[of]) | Integer.Is%s(Container($PARAM[of]).CurrentItem)' % kind, 200) for which, kind in ((1, 'Odd'), (2, 'Even'))],
 	                 # counted from the second picture (4 comes after 3): the first one can take longer than all of it
 	                 control('group', vis('Control.IsVisible(78$PARAM[of]4)'), *[E('animation', kind, effect='fade', start='100', end='100', delay='200', time='1', reversible='false') for kind in ('WindowOpen', 'Visible')], id='78$PARAM[of]3'),

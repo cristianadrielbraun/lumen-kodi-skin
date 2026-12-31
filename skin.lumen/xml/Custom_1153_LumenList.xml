@@ -58,6 +58,7 @@ its letters and a Filter button. Ids: 1170 posters, 1600 the letters, 1406 the f
 				<param name="id" value="1170" />
 				<param name="title" value="$INFO[Window(Home).Property(lumen.list.title)]" />
 				<param name="path" value="$VAR[L_ListPath]" />
+				<param name="same" value="String.IsEqual(Container(1170).ListItemAbsolute(0).Property(owner),Window(Home).Property(lumen.list.query))" />
 				<param name="shown" value="true" />
 				<param name="down" value="SetFocus($VAR[L_ListDown])" />  <!-- the letters and the filter of a list of what you have: tools/build_library_tab.py -->
 				<param name="back" value="noop" />  <!-- Kodi's own Back: the default Action(PreviousMenu) went back twice (the movie page's See all, then Home) -->

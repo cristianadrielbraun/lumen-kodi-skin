@@ -113,9 +113,17 @@ def image(x, y, w, h, texture, colour=None, when=None, border=None, mask=None, m
 	return '<control type="image">%s<texture%s>%s</texture>%s%s</control>' % (box(x, y, w, h), attrs, texture, vis(when), more)
 
 
-def picture(x, y, w, h, of, mask, when=None, more=''):
+NO_POSTER, NO_SPINE, NO_WIDE = 'lumen/card_no_film.png', 'lumen/card_no_spine.png', 'lumen/card_no_wide.png'  # drawn where a title has none (make_textures.py nothing())
+
+
+def picture(x, y, w, h, of, mask, how='arrives', id=ID):
+	"""A picture of the title. how: 'arrives': it comes in over what is under it (Includes_Lumen.xml L_PicArrives); 'stays': the same in the card with the focus, which Kodi makes anew: what
+	was there already is there at once; 'plain': for what is only seen while something moves. All cards of a list that is read again are made anew: L_PicAgain."""
+	none = '' if of != 'poster' else NO_SPINE if mask == 'mask_spine.png' else NO_POSTER
 	of = '$VAR[L_CardStill]' if of == 'fanart' else '$INFO[%s]' % (P % of)  # an episode's own in Continue Watching (Includes_Lumen.xml)
-	return '<control type="image">%s<aspectratio scalediffuse="false">scale</aspectratio><texture background="true" diffuse="lumen/%s">%s</texture>%s%s</control>' % (box(x, y, w, h), mask, of, vis(when), more)
+	return ('<control type="image">%s%s<texture background="true" diffuse="lumen/%s"%s>%s</texture></control>' % (
+		box(x, y, w, h), '<aspectratio scalediffuse="false">scale</aspectratio>' if how == 'plain' else '<include>L_PicArrives</include>', mask, ' fallback="%s"' % none if none else '', of) +
+		(use({'stays': 'L_PicStays', 'arrives': 'L_PicAgain'}[how], id=id, left=x, top=y, w=w, h=h, mask=mask, none=none, picture=of) if how != 'plain' else ''))
 
 
 def blank(x, y, w, h, mask):
@@ -190,7 +198,13 @@ def grows(zoom, x, y, mid):
 MIDDLE = {'unfold': '313,185', 'spine': '313,185', 'bill': '800,340', 'logo': '170,105', 'facts': '315,185', 'double': '90,125', 'num': '130,185'}
 
 POSTER = 20, 20, 220, 330
-a_poster = lambda: blank(*POSTER, 'mask_poster.png') + picture(*POSTER, 'poster', 'mask_poster.png')
+a_poster = lambda how='arrives': blank(*POSTER, 'mask_poster.png') + picture(*POSTER, 'poster', 'mask_poster.png', how)
+NAMED = '<include>L_PosterExtras</include><include>L_PosterBare</include>'  # what a few posters have on them, and the name of a title without one
+
+
+def its_name(x, y, w, h, when=''):
+	"""The same name, on a card of another size than L_PosterBare's or without a number over it."""
+	return words(x, y, w, h, 'L_Small', '$INFO[%s]' % (P % 'bare'), 'FFC9C8CE', 'center', 'top', P % 'bare' + when, lines=True)
 
 
 # --- The cards: (a card, the selected one, how far from one to the next, how wide the selected one is) ----------------------
@@ -217,7 +231,7 @@ def turn_includes(narrow, OPEN=OPEN, card=None):
 	opens and the right one of the card that closes; to the left the other way round. L_Rides<narrow>: what keeps its size goes with the left edge.
 	By the time a card closes to the left Kodi has already put it where it will be, further right. So L_Shuts<narrow> has the open picture a second time, only for that, as much
 	further left; not the first one moved there, as Kodi cuts at the list's edge what is beyond it before it is moved."""
-	card = card or open_card()
+	card = card or open_card('plain')
 	by, thin = OPEN - narrow, '%.3f,100' % (100 * narrow / OPEN)
 	center = lambda x: ' center="%d,0"' % x
 	gone = 'fade', 100, 0, 40, ' delay="%d"' % (TURN - 40)  # under the closed card by then, whose corners are rounder
@@ -230,9 +244,9 @@ def turn_includes(narrow, OPEN=OPEN, card=None):
 		of('Rides', KEEPS_ON + turn('Unfocus', 'OnPrevious', ('slide', '-%d,0' % by, '0,0', TURN, '')) + turn('Focus', 'OnNext', ('slide', '%d,0' % by, '0,0', TURN, ''))))
 
 
-def open_card():
+def open_card(how='stays'):
 	return (shadow(OPEN, 330, 'shadow_open.png') + blank(20, 20, OPEN, 330, 'mask_open.png') + image(20, 20, OPEN, 330, 'lumen/white.png', 'FF26262B', mask='mask_open.png') +
-		picture(20, 20, OPEN, 330, 'fanart', 'mask_open.png') + group(picture(20, 20, 220, 330, 'poster', 'mask_poster_left.png'), when='!' + P % 'fanart') +
+		picture(20, 20, OPEN, 330, 'fanart', 'mask_open.png', how) + group(picture(20, 20, 220, 330, 'poster', 'mask_poster_left.png', how), when='!' + P % 'fanart') +
 		group(not_lite('L_OpenWords'),
 			group(logo(46, 210, 330, 110), when=P % 'fanart'), words(262, 20, 320, 330, 'L_Header', NAME, when='!' + P % 'fanart'),
 			bar(46, 328, 535), extras(tile(20, 20, OPEN, 330, 'mask_open.png'), chip(382, 290, 210, 'badge'), place(540, 30))) +
@@ -259,9 +273,8 @@ def nearby():
 
 
 def unfold():
-	extra = '<include>L_PosterExtras</include>'
-	return (a_poster() + bar(36, 330, 188) + extras(extra) + dim(220, 330, 'mask_poster.png') + marks(),
-	        opens(a_poster() + extras(extra), 220, 'mask_poster.png'), 248, 248 + OPEN - 220)
+	return (a_poster() + bar(36, 330, 188) + extras(NAMED) + dim(220, 330, 'mask_poster.png') + marks(),
+	        opens(a_poster('plain') + extras(NAMED), 220, 'mask_poster.png'), 248, 248 + OPEN - 220)
 
 
 def spine():
@@ -270,55 +283,54 @@ def spine():
 	mask = 'mask_spine.png'
 	name = lambda x: group('<animation effect="rotate" start="90" end="90" center="%d,185" time="1" condition="true">Conditional</animation>' % (81 + x), words(x - 69, 160, 300, 50, 'L_MenuFocus', NAME))
 	names = group(name(0), group('<animation effect="slide" start="0,0" end="-72,0" time="1" condition="true">Conditional</animation>', name(72)), when='!' + P % 'more')
-	side = blank(20, 20, 122, 330, mask) + picture(20, 20, 122, 330, 'poster', mask) + image(20, 20, 122, 330, 'lumen/white.png', '8C000000', '!' + P % 'more', mask=mask) + names
-	return side + dim(122, 330, mask) + marks(), opens(side, 122, mask), 138, 138 + OPEN - 122
+	side = lambda how='arrives': blank(20, 20, 122, 330, mask) + picture(20, 20, 122, 330, 'poster', mask, how) + image(20, 20, 122, 330, 'lumen/white.png', '8C000000', '!' + P % 'more', mask=mask) + names
+	return side() + dim(122, 330, mask) + marks(), opens(side('plain'), 122, mask), 138, 138 + OPEN - 122
 
 
 def bill():
 	w, h = 1560, 640
-	card = lambda: blank(20, 20, w, h, 'mask_bill.png') + picture(20, 20, w, h, 'fanart', 'mask_bill.png')
+	card = lambda how='arrives': blank(20, 20, w, h, 'mask_bill.png') + image(20, 20, w, h, NO_WIDE, when=P % 'nofanart', mask='mask_bill.png') + picture(20, 20, w, h, 'fanart', 'mask_bill.png', how)
 	text = group(not_lite('L_BillWords'),
 		image(20, 20, w, h, 'lumen/bill_left.png', mask='mask_bill.png'),
 		logo(76, 260, 700, 170, font='L_Title'), words(76, 452, 1100, 40, 'L_Meta', FACTS, 'E6FFFFFF'),
 		words(76, 500, 920, 93, 'L_Plot', '$INFO[%s]' % (P % 'plot'), 'CCFFFFFF', aligny='top'), bar(76, 628, 600), when='!' + P % 'more')
 	more = words(20, 20, w, h, 'L_Title', NAME, align='center', when=P % 'more')
 	return (card() + more + dim(w, h, 'mask_bill.png') + marks(left=36, top=36, es_left=94, es_top=40),
-	        card() + text + more + extras(chip(1340, 44, 210, 'badge'), place(1500, 44)) + settle(w, h, 'mask_bill.png') + marks(left=36, top=36, es_left=94, es_top=40), 1588, 1588)
+	        card('stays') + text + more + extras(chip(1340, 44, 210, 'badge'), place(1500, 44)) + settle(w, h, 'mask_bill.png') + marks(left=36, top=36, es_left=94, es_top=40), 1588, 1588)
 
 
 def logos():
 	w, h, mask = 300, 170, 'mask_logo.png'
-	ground = lambda: image(20, 20, w, h, 'lumen/white.png', 'FF26262B', mask=mask) + picture(20, 20, w, h, 'bar', mask)
+	ground = lambda how='arrives': image(20, 20, w, h, 'lumen/white.png', 'FF26262B', mask=mask) + picture(20, 20, w, h, 'bar', mask, how)
 	on_it = lambda: group(logo(50, 45, 240, 120, 'center', 'center'), when='!' + P % 'more') + words(30, 20, 280, h, 'L_Header', NAME, align='center', when=P % 'more')
 	extra = lambda: bar(40, 172, 260) + extras(tile(20, 20, w, h, mask), chip(65, 142, 210, 'badge'), place(258, 30))
 	return (ground() + on_it() + extra() + dim(w, h, mask) + marks(),
-	        group(grows(105, 170, 100, MIDDLE['logo']), shadow(w, h, 'shadow_landscape.png'), ground(),
-	              group(not_lite('L_LogoPicture'), picture(20, 20, w, h, 'fanart', mask), image(20, 20, w, h, 'lumen/white.png', '66000000', mask=mask)), on_it(), extra(), settle(w, h, mask), marks()), 328, 328)
+	        group(grows(105, 170, 100, MIDDLE['logo']), shadow(w, h, 'shadow_landscape.png'), ground('stays'),
+	              group(not_lite('L_LogoPicture'), picture(20, 20, w, h, 'fanart', mask, 'stays'), image(20, 20, w, h, 'lumen/white.png', '66000000', mask=mask)), on_it(), extra(), settle(w, h, mask), marks()), 328, 328)
 
 
 def facts():
-	def card(ink, lit=''):
-		return (image(240, 20, 370, 330, 'lumen/card_right.png', 'FF1C1C21', border=24) + lit + blank(*POSTER, 'mask_poster_left.png') + picture(*POSTER, 'poster', 'mask_poster_left.png') +
+	def card(ink, lit='', how='arrives'):
+		return (image(240, 20, 370, 330, 'lumen/card_right.png', 'FF1C1C21', border=24) + lit + blank(*POSTER, 'mask_poster_left.png') + picture(*POSTER, 'poster', 'mask_poster_left.png', how) +
 			words(262, 36, 330, 40, 'L_Header', NAME) + words(262, 78, 330, 30, 'L_Small', '$INFO[ListItem.Property(label2),,  •  ]$INFO[ListItem.Property(rating),TMDb ,]', 'D9FFFFFF') +
 			words(262, 108, 330, 30, 'L_Small', '$INFO[%s]' % (P % 'genre'), '99FFFFFF') + words(262, 146, 340, 160, 'L_Small', '$INFO[%s]' % (P % 'brief'), ink, aligny='top') +
 			bar(262, 326, 326) + extras('<include>L_PosterExtras</include>'))
 	return (card('A6FFFFFF') + dim(590, 330, 'mask_facts.png') + marks(),
-	        card('D9FFFFFF', image(240, 20, 370, 330, 'lumen/card_right.png', 'FF33333A', ON, 24)) + settle(590, 330, 'mask_facts.png') + marks(), 618, 618)
+	        card('D9FFFFFF', image(240, 20, 370, 330, 'lumen/card_right.png', 'FF33333A', ON, 24), 'stays') + settle(590, 330, 'mask_facts.png') + marks(), 618, 618)
 
 
 def double():
 	w, h, mask = 140, 210, 'mask_poster_small.png'
-	card = lambda: (blank(20, 20, w, h, mask) + picture(20, 20, w, h, 'poster', mask) + extras(tile(20, 20, w, h, mask, 'L_SrcL1'), place(100, 182)))
+	card = lambda how='arrives': (blank(20, 20, w, h, mask) + picture(20, 20, w, h, 'poster', mask, how) + extras(its_name(24, 156, 132, 52, ' + !' + P % 'rank'), tile(20, 20, w, h, mask, 'L_SrcL1'), place(100, 182)))
 	mark = marks(left=17, top=17, size=52, es_left=62, es_top=22, es_h=44, es_w=68, es_wide=94, es_font='L_SrcL2')
-	return card() + dim(w, h, mask) + mark, group(grows(106, 90, 110, MIDDLE['double']), card(), settle(w, h, mask), mark), 160, 160
+	return card() + dim(w, h, mask) + mark, group(grows(106, 90, 110, MIDDLE['double']), card('stays'), settle(w, h, mask), mark), 160, 160
 
 
 def num():
 	number = lambda on: image(0, 80, 230, 270, 'lumen/place_$INFO[%s]%s.png' % (P % 'rank', '_on' if on else ''), when=P % 'rank' + (' + ' + ON if on else ''), more=not_lite('L_Lights') if on else '')
-	poster = lambda *more: group(*more, a_poster())
-	mark = marks()
+	mark = extras(its_name(33, 262, 194, 80), use('L_DlBadge'))
 	return (number(False) + group(a_poster(), dim(220, 330, 'mask_poster.png'), mark, x=170),
-	        number(False) + number(True) + group(group(grows(105, 130, 100, MIDDLE['num']), shadow(220, 330, 'shadow_poster.png'), poster(), settle(220, 330, 'mask_poster.png'), mark), x=170), 410, 410)
+	        number(False) + number(True) + group(group(grows(105, 130, 100, MIDDLE['num']), shadow(220, 330, 'shadow_poster.png'), a_poster('stays'), settle(220, 330, 'mask_poster.png'), mark), x=170), 410, 410)
 
 
 CARDS = {'unfold': unfold, 'spine': spine, 'bill': bill, 'logo': logos, 'facts': facts, 'double': double, 'num': num}
@@ -337,7 +349,7 @@ def cards_of(style):
 		selected = group(use('L_CardPressed', '!' + LITE, mid=MIDDLE[style], id=ID), selected)
 	height = STYLES[style][1]
 	each = 226 if style == 'double' else height
-	return ('<include name="L_Cards_%s"><definition><control type="%s" id="%s">%s' % (style, 'panel' if style == 'double' else 'list', ID, use('L_StyledBack', '!' + LITE, id=ID)) +
+	return ('<include name="L_Cards_%s"><definition>%s<control type="%s" id="%s">%s' % (style, use('L_ReadAgain', id=ID), 'panel' if style == 'double' else 'list', ID, use('L_StyledBack', '!' + LITE, id=ID)) +
 		'<visible allowhiddenfocus="$PARAM[cards]">![$PARAM[far]] + $PARAM[cards]</visible>' + box(20, 40, 1900, height) + '<orientation>horizontal</orientation>' +
 		use('L_CurtainOff', to=ID) + '<onback condition="!$EXP[L_CurtainHolds]">$PARAM[back]</onback><onup>$PARAM[up]</onup><ondown>$PARAM[down]</ondown>' +
 		use('L_RowClick', id=ID, **({'place': 'Column'} if style == 'double' else {})) + use('L_Scroll', time=300) + '<autoscroll time="7000">$PARAM[autoscroll]</autoscroll>' +

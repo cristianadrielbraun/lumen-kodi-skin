@@ -49,11 +49,11 @@ NAME, WHO = '$INFO[ListItem.Label]', '$INFO[%s]' % (P % 'whose')
 # --- the cards --------------------------------------------------------------------------------------------------------
 
 
-def cover(x, y, side, mask):
-	"""A cover, or what stands for one."""
+def cover(x, y, side, mask, how='arrives'):
+	"""A cover, or what stands for one. how: build_row_styles.py picture()."""
 	icon = side * 5 // 9
 	return (image(x, y, side, side, 'lumen/white.png', 'FF26262B', mask=mask) + image(x + (side - icon) // 2, y + (side - icon) // 2, icon, icon, '$INFO[%s]' % (P % 'icon')) +
-		picture(x, y, side, side, 'cover', mask))
+		picture(x, y, side, side, 'cover', mask, how))
 
 
 def dims(least):
@@ -70,22 +70,22 @@ def named(x, y, w, focused, align='left', by=8):
 
 def covers():
 	side, mask = 270, 'mask_cover.png'
-	one = lambda: cover(20, 20, side, mask)
-	return (one() + dim(side, side, mask) + named(20, 296, side, False), group(grows(105, 155, 90, MIDDLE['cover']), shadow(side, side, 'shadow_cover.png'), one(), settle(side, side, mask)) + named(20, 296, side, True), 298, 298)
+	one = lambda how='arrives': cover(20, 20, side, mask, how)
+	return (one() + dim(side, side, mask) + named(20, 296, side, False), group(grows(105, 155, 90, MIDDLE['cover']), shadow(side, side, 'shadow_cover.png'), one('stays'), settle(side, side, mask)) + named(20, 296, side, True), 298, 298)
 
 
 def rounds(side=260):
 	mask = 'mask_round.png'
-	one = lambda: cover(20, 20, side, mask)
-	return (one() + dim(side, side, mask) + named(20, side + 28, side, False, 'center'), group(grows(105, 20 + side // 2, 90, '%d,%d' % (20 + side // 2, 20 + side // 2)), one(), settle(side, side, mask)) + named(20, side + 28, side, True, 'center'), side + 36, side + 36)
+	one = lambda how='arrives': cover(20, 20, side, mask, how)
+	return (one() + dim(side, side, mask) + named(20, side + 28, side, False, 'center'), group(grows(105, 20 + side // 2, 90, '%d,%d' % (20 + side // 2, 20 + side // 2)), one('stays'), settle(side, side, mask)) + named(20, side + 28, side, True, 'center'), side + 36, side + 36)
 
 
 def ranks():
 	side, mask, x = 270, 'mask_cover.png', 170
 	number = lambda lit: image(0, 28, 230, 270, 'lumen/place_$INFO[%s]%s.png' % (P % 'rank', '_on' if lit else ''), when=P % 'rank' + (' + ' + ON if lit else ''), more=not_lite('L_MusicLights') if lit else '')
-	one = lambda: cover(20, 20, side, mask)
+	one = lambda how='arrives': cover(20, 20, side, mask, how)
 	return (number(False) + group(one(), dim(side, side, mask), named(20, 296, side, False), x=x),
-	        number(False) + number(True) + group(group(grows(105, 155, 90, MIDDLE['rank']), shadow(side, side, 'shadow_cover.png'), one(), settle(side, side, mask)), named(20, 296, side, True), x=x), 460, 460)
+	        number(False) + number(True) + group(group(grows(105, 155, 90, MIDDLE['rank']), shadow(side, side, 'shadow_cover.png'), one('stays'), settle(side, side, mask)), named(20, 296, side, True), x=x), 460, 460)
 
 
 def vinyl():
@@ -93,11 +93,11 @@ def vinyl():
 	is seen to be, and its sleeve goes left from there, off it, while the one before goes back into its own. To the left the other way round."""
 	side, mask, out, time = 330, 'mask_sleeve.png', 160, styles.TURN
 	disc = image(30, 25, 320, 320, 'lumen/record.png') + image(138, 133, 104, 104, 'lumen/record_label.png', '$INFO[%s]' % (P % 'colour')) + image(184, 179, 12, 12, 'lumen/record_label.png', 'FF0B0B0F')
-	sleeve = lambda: cover(20, 20, side, mask)
+	sleeve = lambda how='arrives': cover(20, 20, side, mask, how)
 	slides = lambda kind, way, start, end: turn(kind, way, ('slide', '%d,0' % start, '%d,0' % end, time, ''))
 	return (sleeve() + dim(side, side, mask),
 		group(group(KEEPS_ON, slides('Focus', 'OnPrevious', -out, 0), slides('Unfocus', 'OnNext', 0, -out), slides('Unfocus', 'OnPrevious', -out, -out), disc, x=out),
-			group(KEEPS_ON, slides('Focus', 'OnNext', out, 0), slides('Unfocus', 'OnPrevious', -out, 0), shadow(side, side, 'shadow_sleeve.png'), sleeve(), settle(side, side, mask))), 358, 358 + out)
+			group(KEEPS_ON, slides('Focus', 'OnNext', out, 0), slides('Unfocus', 'OnPrevious', -out, 0), shadow(side, side, 'shadow_sleeve.png'), sleeve('stays'), settle(side, side, mask))), 358, 358 + out)
 
 
 CLOSED = {}
@@ -111,33 +111,33 @@ def shelf():
 			words(x - 99, 160, 300, 50, 'L_SrcL1', NAME + '$INFO[%s,$LBRACKETCOLOR 99FFFFFF$RBRACKET   ,$LBRACKET/COLOR$RBRACKET]' % (P % 'whose')))
 	names = lambda: group(name(0), group('<animation effect="slide" start="0,0" end="-102,0" time="1" condition="true">Conditional</animation>', name(102)))
 	side = lambda: image(20, 20, 62, 330, 'lumen/white.png', '$INFO[%s]' % (P % 'colour'), mask=mask) + image(20, 20, 3, 330, 'lumen/white.png', '26FFFFFF') + names()
-	opened = lambda: shadow(wide, wide, 'shadow_sleeve.png') + cover(20, 20, wide, 'mask_sleeve.png') + settle(wide, wide, 'mask_sleeve.png')
+	opened = lambda how='stays': shadow(wide, wide, 'shadow_sleeve.png') + cover(20, 20, wide, 'mask_sleeve.png', how) + settle(wide, wide, 'mask_sleeve.png')
 	near = group(*('<control type="image">%s<texture background="true" colordiffuse="01FFFFFF">$INFO[Container(%s).ListItem(%d).Property(cover)]</texture></control>' % (box(24, 24, 1, 1), ID, n) for n in (1, -1)), when=ON)
-	CLOSED['opened'] = opened()
+	CLOSED['opened'] = opened('plain')
 	return side() + dim(62, 330, mask), styles.opens(side(), 62, mask, opened(), wide, '', near, CLOSED), 70, 70 + wide - 62
 
 
 def stage():
 	w, h, mask = 1560, 640, 'mask_bill.png'
-	card = lambda: image(20, 20, w, h, 'lumen/white.png', 'FF1C1C21', mask=mask) + picture(20, 20, w, h, 'fanart', mask)
-	text = group(not_lite('L_MusicWords'), image(20, 20, w, h, 'lumen/bill_left.png', mask=mask), cover(76, 304, 300, 'mask_cover.png'),
+	card = lambda how='arrives': image(20, 20, w, h, 'lumen/white.png', 'FF1C1C21', mask=mask) + picture(20, 20, w, h, 'fanart', mask, how)
+	text = group(not_lite('L_MusicWords'), image(20, 20, w, h, 'lumen/bill_left.png', mask=mask), cover(76, 304, 300, 'mask_cover.png', 'stays'),
 		words(416, 330, 1100, 90, 'L_Title', NAME, more=styles.SHADED), words(416, 436, 1100, 40, 'L_Meta', '$INFO[%s]' % (P % 'facts'), 'E6FFFFFF'), words(416, 490, 920, 93, 'L_Plot', '$INFO[%s]' % (P % 'plot'), 'CCFFFFFF', aligny='top'))
-	return card() + dim(w, h, mask), card() + text + settle(w, h, mask), 1588, 1588
+	return card() + dim(w, h, mask), card('stays') + text + settle(w, h, mask), 1588, 1588
 
 
 def tracks():
 	mask = 'mask_tracks.png'
-	def card(ink, lit='', more=''):
-		return (image(350, 20, 410, 330, 'lumen/card_right.png', 'FF1C1C21', border=24) + lit + cover(20, 20, 330, 'mask_cover_left.png') + words(374, 32, 364, 40, 'L_Header', NAME) +
+	def card(ink, lit='', more='', how='arrives'):
+		return (image(350, 20, 410, 330, 'lumen/card_right.png', 'FF1C1C21', border=24) + lit + cover(20, 20, 330, 'mask_cover_left.png', how) + words(374, 32, 364, 40, 'L_Header', NAME) +
 			words(374, 72, 364, 30, 'L_Small', WHO + '$INFO[%s,  •  ,]' % (P % 'year'), 'B3FFFFFF') + words(374, 114, 300, 224, 'L_Small', '$INFO[%s]' % (P % 'songs'), ink, aligny='top', more=more) +
 			words(668, 114, 70, 224, 'L_Small', '$INFO[%s]' % (P % 'times'), '80FFFFFF', 'right', aligny='top'))
-	return card('A6FFFFFF') + dim(740, 330, mask), card('E6FFFFFF', image(350, 20, 410, 330, 'lumen/card_right.png', 'FF33333A', ON, 24, more=not_lite('L_MusicLights')), dims(72)) + settle(740, 330, mask), 768, 768
+	return card('A6FFFFFF') + dim(740, 330, mask), card('E6FFFFFF', image(350, 20, 410, 330, 'lumen/card_right.png', 'FF33333A', ON, 24, more=not_lite('L_MusicLights')), dims(72), 'stays') + settle(740, 330, mask), 768, 768
 
 
 def twin():
 	side, mask = 175, 'mask_cover_small.png'
-	one = lambda: cover(20, 20, side, mask)
-	return one() + dim(side, side, mask), group(grows(106, 107, 100, MIDDLE['twin']), one(), settle(side, side, mask)), 195, 195
+	one = lambda how='arrives': cover(20, 20, side, mask, how)
+	return one() + dim(side, side, mask), group(grows(106, 107, 100, MIDDLE['twin']), one('stays'), settle(side, side, mask)), 195, 195
 
 
 def liked(x, y, ink):
@@ -149,10 +149,10 @@ def songs():
 	"""A line: its cover, its name over whose it is, how long it takes. The light is not in it but goes from one to the next (light())."""
 	def line(ink, soft, more=''):
 		return group(more, words(108, 12, 366, 36, 'L_SrcL1', NAME, ink), words(108, 44, 366, 30, 'L_Small', WHO, soft), liked(482, 32, ink), words(500, 8, 86, 76, 'L_Small', '$INFO[%s]' % (P % 'time'), soft, 'right'))
-	art = lambda: cover(30, 16, 60, 'mask_song.png')
+	art = lambda how='arrives': cover(30, 16, 60, 'mask_song.png', how)
 	shown = lambda fade: not_lite(fade)
 	return (art() + line('E6FFFFFF', '80FFFFFF'),
-	        group(use('L_CardPressed', '!' + LITE, mid=MIDDLE['songs'], id=ID), art(), group(line('E6FFFFFF', '80FFFFFF'), when='!' + ON), group(line('E6FFFFFF', '80FFFFFF', shown('L_MusicGoes')), line(DARK, 'B3141418', shown('L_MusicLights')), when=ON)), 614, 614)
+	        group(use('L_CardPressed', '!' + LITE, mid=MIDDLE['songs'], id=ID), art('stays'), group(line('E6FFFFFF', '80FFFFFF'), when='!' + ON), group(line('E6FFFFFF', '80FFFFFF', shown('L_MusicGoes')), line(DARK, 'B3141418', shown('L_MusicLights')), when=ON)), 614, 614)
 
 
 # the middle of the selected card, which dips around it as OK is pressed
@@ -210,7 +210,7 @@ def cards_of(style):
 	(one, selected), keeps = remembers(one, selected)
 	height = STYLES[style][1]
 	each = PANELS.get(style, height)
-	return ('<include name="L_Music_%s"><definition>%s<control type="%s" id="%s">' % (style, light() if style == 'songs' else '', 'panel' if style in PANELS else 'list', ID) +
+	return ('<include name="L_Music_%s"><definition>%s<control type="%s" id="%s">' % (style, (light() if style == 'songs' else '') + use('L_ReadAgain', id=ID), 'panel' if style in PANELS else 'list', ID) +
 		'<visible allowhiddenfocus="$PARAM[cards]">![$PARAM[far]] + $PARAM[cards]</visible>' + box(20, 40, 1900, height) + '<orientation>horizontal</orientation>' +
 		keeps + '<onback>$PARAM[back]</onback><onup>$PARAM[up]</onup><ondown>$PARAM[down]</ondown><include content="L_MusicClick">%s</include>' % param('id', ID) + use('L_Scroll', time=300) +
 		'<preloaditems>%d</preloaditems>' % (1 if style == 'stage' else 2) +

@@ -145,14 +145,22 @@ def bars(x, y, colour):
 	return ''.join(bar(k, tall, time) for k, (tall, time) in enumerate(((18, 420), (24, 560), (14, 350))))
 
 
-def song(w, h, ink, soft, playing, more='', art=True):
-	"""A song's line: its number, its name (over whose it is, when that isn't the album's artist), how long it takes. art: with its cover too, and what lies on it while it
-	plays. Those are drawn once where one line fades into another: the cover of the upper one would hide what lies on the other's."""
+def face(h, how='arrives'):
+	"""A song's cover, and what lies on it while it plays. Drawn once where one line fades into another: the cover of the upper one would hide what lies on the other's. how:
+	build_row_styles.py picture()."""
+	mid, mask = 8 + h // 2, 'mask_song.png'
+	return (image(30, mid - 30, 60, 60, '$INFO[%s]' % (P % 'icon'), mask=mask) + styles.picture(30, mid - 30, 60, 60, 'cover', mask, how) +
+		group(vis(PLAYS), group(image(30, mid - 30, 60, 60, 'lumen/white.png', '99000000', mask=mask), bars(47, mid - 13, WARM), when=COVERED)))
+
+
+COVERED = '!String.IsEmpty(%s)' % (P % 'cover')  # of a playlist. An album's songs have neither cover nor icon, so nothing is drawn
+
+
+def song(w, h, ink, soft, playing, more=''):
+	"""A song's line, without its cover: its number, its name (over whose it is, when that isn't the album's artist), how long it takes."""
 	name = lambda y, tall, of, font, colour: words(108, y, w - 262, tall, font, '$INFO[%s]' % (P % of), colour)
 	mid = 8 + h // 2
-	covered, mask = '!String.IsEmpty(%s)' % (P % 'cover'), 'mask_song.png'  # of a playlist. An album's songs have neither cover nor icon, so nothing is drawn
-	face = image(30, mid - 30, 60, 60, '$INFO[%s]' % (P % 'icon'), mask=mask) + '<control type="image">%s<aspectratio scalediffuse="false">scale</aspectratio><texture background="true" diffuse="lumen/%s">$INFO[%s]</texture></control>' % (box(30, mid - 30, 60, 60), mask, P % 'cover') + group(vis(PLAYS), group(image(30, mid - 30, 60, 60, 'lumen/white.png', '99000000', mask=mask), bars(47, mid - 13, WARM), when=covered))
-	return (face if art else '') + group(more, group(words(30, mid - 20, 60, 40, 'L_Meta', '$INFO[%s]' % (P % 'number'), soft, 'center'), when='![%s]' % PLAYS), group(vis(PLAYS), group(bars(46, mid - 13, playing), when='!' + covered)),
+	return group(more, group(words(30, mid - 20, 60, 40, 'L_Meta', '$INFO[%s]' % (P % 'number'), soft, 'center'), when='![%s]' % PLAYS), group(vis(PLAYS), group(bars(46, mid - 13, playing), when='!' + COVERED)),
 		name(mid - 20, 40, 'one', 'L_SrcL1', ink), name(mid - 32, 36, 'two', 'L_SrcL1', ink), name(mid + 1, 30, 'under', 'L_Small', soft), words(w - 110, mid - 20, 104, 40, 'L_Meta', '$INFO[%s]' % (P % 'time'), soft, 'right'), music.liked(w - 140, mid - 14, ink))
 
 
@@ -168,7 +176,7 @@ def songs_row(w, h):
 	shown = lambda fade: use(fade, '!' + LITE, id='$PARAM[id]')
 	on = '[Control.HasFocus($PARAM[id]) | %s]' % HELD
 	line = lambda more='': song(w, h, 'E6FFFFFF', '80FFFFFF', WARM, more)
-	return line(), group(held_aside(), use('L_CardPressed', '!' + LITE, mid='%d,%d' % (20 + w // 2, 8 + h // 2), id='$PARAM[id]'), group(line(), when='!' + on), group(line(shown('L_MusicGoes')), song(w, h, music.DARK, 'B3141418', music.DARK, shown('L_MusicLights'), art=False), when='%s + !%s' % (on, HELD)),
+	return face(h) + line(), group(held_aside(), use('L_CardPressed', '!' + LITE, mid='%d,%d' % (20 + w // 2, 8 + h // 2), id='$PARAM[id]'), face(h, 'stays'), group(line(), when='!' + on), group(line(shown('L_MusicGoes')), song(w, h, music.DARK, 'B3141418', music.DARK, shown('L_MusicLights')), when='%s + !%s' % (on, HELD)),
 		group(song(w, h, music.DARK, 'B3141418', music.DARK), when=HELD))  # the others go by who has the focus: that is a button now
 
 
@@ -182,6 +190,10 @@ def either(way, when, one, other):
 	return '<%s condition="%s">%s</%s><%s condition="![%s]">%s</%s>' % (way, when, one, way, way, when, other, way)
 
 
+# a list that is read again has cards of the page it still shows (L_ReadAgain): theirs is its first card's
+SAME = '[%s]' % ' | '.join('String.IsEqual(Container($PARAM[id]).ListItemAbsolute(0).Property(owner),%s)' % prop('%s.key' % side) for side in SIDES)
+
+
 def lists():
 	"""L_RecSongs: beside the cover, L_RecLines: below it, in columns. L_RecAlbums, L_RecPlayed: build_music.py's rows of covers and of songs."""
 	x, y, w, pitch, count = SONGS
@@ -189,29 +201,30 @@ def lists():
 	keys = '<onback>%d</onback><onup>$PARAM[up]</onup><ondown>$PARAM[down]</ondown><onleft>$PARAM[left]</onleft><onfocus>$PARAM[focus]</onfocus><include content="L_MusicClick">%s</include>' % (BACK, home.param('id', '$PARAM[id]'))
 	shown = '<visible allowhiddenfocus="$PARAM[cards]">$PARAM[cards]</visible>' + STAYS
 	content = '<content target="music" sortby="playlist">$PARAM[path]</content>'
+	again = styles.use('L_ReadAgain', id='$PARAM[id]', same=SAME)
 	down = lambda time: ''.join(styles.there_and_back(' | '.join('Container($PARAM[id]).Position(%d)' % n for n in range(k, count)), '0,%d' % pitch, time) for k in range(1, count))
 	(one, selected), keeps = music.remembers(*songs_row(w, pitch - 6))  # both lists' rows ask the same
 	keys += keeps
 	steps = [use('L_RecSteps', cond, id='$PARAM[id]') for cond in ('!' + LITE,)] + [use('L_RecStepsLite', LITE, id='$PARAM[id]')]
 	out = ['<include name="L_RecSteps"><definition>%s</definition></include>' % down(180), '<include name="L_RecStepsLite"><definition>%s</definition></include>' % down(1),
 		'<include name="L_RecSongs"><definition><control type="group">%s%s<control type="list" id="$PARAM[id]">%s%s<orientation>vertical</orientation>%s%s<preloaditems>2</preloaditems><itemlayout width="%d" height="%d">%s</itemlayout><focusedlayout width="%d" height="%d">%s</focusedlayout>%s</control></control></definition></include>' % (
-			'<left>%d</left><top>%d</top>' % (x - 20, y), light(w, pitch - 6, steps), shown, box(0, 0, w + 40, pitch * count), keys.replace('<onup>$PARAM[up]</onup>', to_pill), use('L_Scroll', time=180), w + 40, pitch, one, w + 40, pitch, selected, content)]
+			'<left>%d</left><top>%d</top>' % (x - 20, y), light(w, pitch - 6, steps) + again, shown, box(0, 0, w + 40, pitch * count), keys.replace('<onup>$PARAM[up]</onup>', to_pill), use('L_Scroll', time=180), w + 40, pitch, one, w + 40, pitch, selected, content)]
 	tall, many = LINE
 	across = lambda time: music.places('($PARAM[id])', 3, LIST_LINES, 614, tall, time)
 	(one, selected), _ = music.remembers(*songs_row(590, tall - 8))
 	# Kodi draws no row of a panel as the selected one while something else has the focus: here the one that is moved knows it by its mark
 	this = '[%s + String.IsEqual(%s,%s)]' % (HELD, P % 'mark', prop('held'))
-	one = group(one, when='!' + this) + group(vis(this), held_aside(), song(590, tall - 8, music.DARK, 'B3141418', music.DARK))
+	one = group(one, when='!' + this) + group(vis(this), held_aside(), face(tall - 8, 'plain'), song(590, tall - 8, music.DARK, 'B3141418', music.DARK))
 	out += ['<include name="L_RecAcross"><definition>%s</definition></include>' % across(180), '<include name="L_RecAcrossLite"><definition>%s</definition></include>' % across(1),
 		'<include name="L_RecLines"><definition><control type="group"><left>20</left><top>$PARAM[top]</top>%s<control type="panel" id="$PARAM[id]">%s%s<orientation>horizontal</orientation>%s%s<preloaditems>1</preloaditems><itemlayout width="614" height="%d">%s</itemlayout><focusedlayout width="614" height="%d">%s</focusedlayout>%s</control></control></definition></include>' % (
-			light(590, tall - 8, [use('L_RecAcross', '!' + LITE, id='$PARAM[id]'), use('L_RecAcrossLite', LITE, id='$PARAM[id]')]), shown, box(0, 0, 1900, 777).replace('777', '$PARAM[high]'), keys, use('L_Scroll', time=300), tall, one, tall, selected, content)]
+			light(590, tall - 8, [use('L_RecAcross', '!' + LITE, id='$PARAM[id]'), use('L_RecAcrossLite', LITE, id='$PARAM[id]')]) + again, shown, box(0, 0, 1900, 777).replace('777', '$PARAM[high]'), keys, use('L_Scroll', time=300), tall, one, tall, selected, content)]
 	for name, (one, selected, *_) in (('L_RecWall', music.covers()), ('L_RecRounds', music.rounds(270))):
 		(one, selected), keeps_ = music.remembers(one, selected)
-		out.append('<include name="%s"><definition><control type="panel" id="$PARAM[id]">%s%s<orientation>vertical</orientation>%s<onback>%d</onback><onup>$PARAM[up]</onup><ondown>noop</ondown><onleft>noop</onleft>%s<onfocus>$PARAM[focus]</onfocus><include content="L_MusicClick">%s</include>%s'
+		out.append('<include name="%s"><definition>%s<control type="panel" id="$PARAM[id]">%s%s<orientation>vertical</orientation>%s<onback>%d</onback><onup>$PARAM[up]</onup><ondown>noop</ondown><onleft>noop</onleft>%s<onfocus>$PARAM[focus]</onfocus><include content="L_MusicClick">%s</include>%s'
 			'<preloaditems>2</preloaditems><itemlayout width="%d" height="%d">%s</itemlayout><focusedlayout width="%d" height="%d">%s</focusedlayout>%s</control></definition></include>' % (
-				name, shown, box(20, WALL_TOP - 20, 6 * ACROSS + 24, 1100 - WALL_TOP), keeps_, BACK, either('onright', '$PARAM[lettered]', '$PARAM[letters]', 'noop'), home.param('id', '$PARAM[id]'), use('L_Scroll', time=300), ACROSS, WALL_PITCH, one, ACROSS, WALL_PITCH, selected, content))
+				name, again, shown, box(20, WALL_TOP - 20, 6 * ACROSS + 24, 1100 - WALL_TOP), keeps_, BACK, either('onright', '$PARAM[lettered]', '$PARAM[letters]', 'noop'), home.param('id', '$PARAM[id]'), use('L_Scroll', time=300), ACROSS, WALL_PITCH, one, ACROSS, WALL_PITCH, selected, content))
 	for name, style in (('L_RecAlbums', 'cover'), ('L_RecPlayed', 'songs'), ('L_RecPeople', 'round')):
-		text = music.cards_of(style).replace('L_Music_' + style, name, 1).replace('![$PARAM[far]] + $PARAM[cards]', '$PARAM[cards]')
+		text = music.cards_of(style).replace(styles.use('L_ReadAgain', id='$PARAM[id]'), again).replace('L_Music_' + style, name, 1).replace('![$PARAM[far]] + $PARAM[cards]', '$PARAM[cards]')
 		assert '<ondown>' in text and '$PARAM[far]' not in text
 		assert '<onup>$PARAM[up]</onup><ondown>$PARAM[down]</ondown>' in text
 		text = text.replace('<onup>$PARAM[up]</onup><ondown>$PARAM[down]</ondown>', STAYS + '<onfocus>$PARAM[focus]</onfocus>' + either('onup', '$PARAM[above]', '$PARAM[up]', '$PARAM[upper]') + either('ondown', '$PARAM[below]', '$PARAM[down]', '$PARAM[lower]'))

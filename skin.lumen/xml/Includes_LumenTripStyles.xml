@@ -113,7 +113,7 @@
 					<width>220</width>
 					<height>330</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.trip.unfold$PARAM[c].poster)]</texture>
+					<texture background="true" diffuse="lumen/mask_poster.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.trip.unfold$PARAM[c].poster)]</texture>
 				</control>
 				<control type="image">
 					<left>36</left>
@@ -185,6 +185,28 @@
 						<shadowcolor>99000000</shadowcolor>
 						<label>$INFO[Window(Home).Property(lumen.trip.unfold$PARAM[c].label)]</label>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.unfold$PARAM[c].tile))</visible>
+					</control>
+					<control type="textbox">
+						<left>33</left>
+						<top>262</top>
+						<width>194</width>
+						<height>80</height>
+						<align>center</align>
+						<font>L_Small</font>
+						<textcolor>FFC9C8CE</textcolor>
+						<label>$INFO[Window(Home).Property(lumen.trip.unfold$PARAM[c].bare)]</label>
+						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.unfold$PARAM[c].bare)) + String.IsEmpty(Window(Home).Property(lumen.trip.unfold$PARAM[c].badge)) + ![!String.IsEmpty(Window(Home).Property(lumen.trip.unfold$PARAM[c].rank)) + !Skin.HasSetting(lumen_no_rank)]</visible>
+					</control>
+					<control type="textbox">
+						<left>33</left>
+						<top>242</top>
+						<width>194</width>
+						<height>54</height>
+						<align>center</align>
+						<font>L_Small</font>
+						<textcolor>FFC9C8CE</textcolor>
+						<label>$INFO[Window(Home).Property(lumen.trip.unfold$PARAM[c].bare)]</label>
+						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.unfold$PARAM[c].bare)) + !String.IsEmpty(Window(Home).Property(lumen.trip.unfold$PARAM[c].badge)) + ![!String.IsEmpty(Window(Home).Property(lumen.trip.unfold$PARAM[c].rank)) + !Skin.HasSetting(lumen_no_rank)]</visible>
 					</control>
 				</control>
 				<control type="image">
@@ -282,7 +304,7 @@
 					<width>220</width>
 					<height>330</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_poster_left.png">$INFO[Window(Home).Property(lumen.trip.unfoldo.poster)]</texture>
+					<texture background="true" diffuse="lumen/mask_poster_left.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.trip.unfoldo.poster)]</texture>
 				</control>
 			</control>
 			<control type="group">
@@ -460,7 +482,7 @@
 					<width>220</width>
 					<height>330</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Container.ListItemPosition($PARAM[c]).Property(poster)]</texture>
+					<texture background="true" diffuse="lumen/mask_poster.png" fallback="lumen/card_no_film.png">$INFO[Container.ListItemPosition($PARAM[c]).Property(poster)]</texture>
 				</control>
 				<control type="image">
 					<left>36</left>
@@ -532,6 +554,28 @@
 						<shadowcolor>99000000</shadowcolor>
 						<label>$INFO[Container.ListItemPosition($PARAM[c]).Label]</label>
 						<visible>Container.ListItemPosition($PARAM[c]).Property(tile)</visible>
+					</control>
+					<control type="textbox">
+						<left>33</left>
+						<top>262</top>
+						<width>194</width>
+						<height>80</height>
+						<align>center</align>
+						<font>L_Small</font>
+						<textcolor>FFC9C8CE</textcolor>
+						<label>$INFO[Container.ListItemPosition($PARAM[c]).Property(bare)]</label>
+						<visible>Container.ListItemPosition($PARAM[c]).Property(bare) + !Container.ListItemPosition($PARAM[c]).Property(badge) + ![Container.ListItemPosition($PARAM[c]).Property(rank) + !Skin.HasSetting(lumen_no_rank)]</visible>
+					</control>
+					<control type="textbox">
+						<left>33</left>
+						<top>242</top>
+						<width>194</width>
+						<height>54</height>
+						<align>center</align>
+						<font>L_Small</font>
+						<textcolor>FFC9C8CE</textcolor>
+						<label>$INFO[Container.ListItemPosition($PARAM[c]).Property(bare)]</label>
+						<visible>Container.ListItemPosition($PARAM[c]).Property(bare) + Container.ListItemPosition($PARAM[c]).Property(badge) + ![Container.ListItemPosition($PARAM[c]).Property(rank) + !Skin.HasSetting(lumen_no_rank)]</visible>
 					</control>
 				</control>
 				<control type="image">
@@ -630,7 +674,7 @@
 					<width>220</width>
 					<height>330</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_poster_left.png">$INFO[Container.ListItem.Property(poster)]</texture>
+					<texture background="true" diffuse="lumen/mask_poster_left.png" fallback="lumen/card_no_film.png">$INFO[Container.ListItem.Property(poster)]</texture>
 				</control>
 			</control>
 			<control type="group">
@@ -808,7 +852,7 @@
 					<width>220</width>
 					<height>330</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.trip.munfold$PARAM[c].poster)]</texture>
+					<texture background="true" diffuse="lumen/mask_poster.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.trip.munfold$PARAM[c].poster)]</texture>
 				</control>
 				<control type="image">
 					<left>36</left>
@@ -868,7 +912,7 @@
 					<width>220</width>
 					<height>330</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_poster_left.png">$INFO[Window(Home).Property(lumen.trip.munfoldo.poster)]</texture>
+					<texture background="true" diffuse="lumen/mask_poster_left.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.trip.munfoldo.poster)]</texture>
 				</control>
 			</control>
 			<control type="group">
@@ -2476,6 +2520,7 @@
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItem.Property(extra)">SetProperty(lumen.trip.unfoldo.subs_es,$ESCINFO[Container.ListItem.Property(subs_es)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold]">SetProperty(lumen.trip.unfoldo.tile,$ESCINFO[Container.ListItem.Property(tile)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItemPosition(0).Property(extra)">SetProperty(lumen.trip.unfold0.badge,$ESCINFO[Container.ListItemPosition(0).Property(badge)],home)</onclick>
+		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItemPosition(0).Property(extra)">SetProperty(lumen.trip.unfold0.bare,$ESCINFO[Container.ListItemPosition(0).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItemPosition(0).Property(extra)">SetProperty(lumen.trip.unfold0.extra,$ESCINFO[Container.ListItemPosition(0).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold]">SetProperty(lumen.trip.unfold0.label,$ESCINFO[Container.ListItemPosition(0).Label],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItemPosition(0).Property(extra)">SetProperty(lumen.trip.unfold0.mark,$ESCINFO[Container.ListItemPosition(0).Property(mark)],home)</onclick>
@@ -2486,6 +2531,7 @@
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItemPosition(0).Property(extra)">SetProperty(lumen.trip.unfold0.subs_es,$ESCINFO[Container.ListItemPosition(0).Property(subs_es)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItemPosition(0).Property(extra)">SetProperty(lumen.trip.unfold0.tile,$ESCINFO[Container.ListItemPosition(0).Property(tile)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItemPosition(1).Property(extra)">SetProperty(lumen.trip.unfold1.badge,$ESCINFO[Container.ListItemPosition(1).Property(badge)],home)</onclick>
+		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItemPosition(1).Property(extra)">SetProperty(lumen.trip.unfold1.bare,$ESCINFO[Container.ListItemPosition(1).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItemPosition(1).Property(extra)">SetProperty(lumen.trip.unfold1.extra,$ESCINFO[Container.ListItemPosition(1).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold]">SetProperty(lumen.trip.unfold1.label,$ESCINFO[Container.ListItemPosition(1).Label],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItemPosition(1).Property(extra)">SetProperty(lumen.trip.unfold1.mark,$ESCINFO[Container.ListItemPosition(1).Property(mark)],home)</onclick>
@@ -2496,6 +2542,7 @@
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItemPosition(1).Property(extra)">SetProperty(lumen.trip.unfold1.subs_es,$ESCINFO[Container.ListItemPosition(1).Property(subs_es)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItemPosition(1).Property(extra)">SetProperty(lumen.trip.unfold1.tile,$ESCINFO[Container.ListItemPosition(1).Property(tile)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItemPosition(2).Property(extra)">SetProperty(lumen.trip.unfold2.badge,$ESCINFO[Container.ListItemPosition(2).Property(badge)],home)</onclick>
+		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItemPosition(2).Property(extra)">SetProperty(lumen.trip.unfold2.bare,$ESCINFO[Container.ListItemPosition(2).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItemPosition(2).Property(extra)">SetProperty(lumen.trip.unfold2.extra,$ESCINFO[Container.ListItemPosition(2).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold]">SetProperty(lumen.trip.unfold2.label,$ESCINFO[Container.ListItemPosition(2).Label],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItemPosition(2).Property(extra)">SetProperty(lumen.trip.unfold2.mark,$ESCINFO[Container.ListItemPosition(2).Property(mark)],home)</onclick>
@@ -2506,6 +2553,7 @@
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItemPosition(2).Property(extra)">SetProperty(lumen.trip.unfold2.subs_es,$ESCINFO[Container.ListItemPosition(2).Property(subs_es)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItemPosition(2).Property(extra)">SetProperty(lumen.trip.unfold2.tile,$ESCINFO[Container.ListItemPosition(2).Property(tile)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItemPosition(3).Property(extra)">SetProperty(lumen.trip.unfold3.badge,$ESCINFO[Container.ListItemPosition(3).Property(badge)],home)</onclick>
+		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItemPosition(3).Property(extra)">SetProperty(lumen.trip.unfold3.bare,$ESCINFO[Container.ListItemPosition(3).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItemPosition(3).Property(extra)">SetProperty(lumen.trip.unfold3.extra,$ESCINFO[Container.ListItemPosition(3).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold]">SetProperty(lumen.trip.unfold3.label,$ESCINFO[Container.ListItemPosition(3).Label],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItemPosition(3).Property(extra)">SetProperty(lumen.trip.unfold3.mark,$ESCINFO[Container.ListItemPosition(3).Property(mark)],home)</onclick>
@@ -2516,6 +2564,7 @@
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItemPosition(3).Property(extra)">SetProperty(lumen.trip.unfold3.subs_es,$ESCINFO[Container.ListItemPosition(3).Property(subs_es)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItemPosition(3).Property(extra)">SetProperty(lumen.trip.unfold3.tile,$ESCINFO[Container.ListItemPosition(3).Property(tile)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItemPosition(4).Property(extra)">SetProperty(lumen.trip.unfold4.badge,$ESCINFO[Container.ListItemPosition(4).Property(badge)],home)</onclick>
+		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItemPosition(4).Property(extra)">SetProperty(lumen.trip.unfold4.bare,$ESCINFO[Container.ListItemPosition(4).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItemPosition(4).Property(extra)">SetProperty(lumen.trip.unfold4.extra,$ESCINFO[Container.ListItemPosition(4).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold]">SetProperty(lumen.trip.unfold4.label,$ESCINFO[Container.ListItemPosition(4).Label],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItemPosition(4).Property(extra)">SetProperty(lumen.trip.unfold4.mark,$ESCINFO[Container.ListItemPosition(4).Property(mark)],home)</onclick>
@@ -2526,6 +2575,7 @@
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItemPosition(4).Property(extra)">SetProperty(lumen.trip.unfold4.subs_es,$ESCINFO[Container.ListItemPosition(4).Property(subs_es)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItemPosition(4).Property(extra)">SetProperty(lumen.trip.unfold4.tile,$ESCINFO[Container.ListItemPosition(4).Property(tile)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItemPosition(5).Property(extra)">SetProperty(lumen.trip.unfold5.badge,$ESCINFO[Container.ListItemPosition(5).Property(badge)],home)</onclick>
+		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItemPosition(5).Property(extra)">SetProperty(lumen.trip.unfold5.bare,$ESCINFO[Container.ListItemPosition(5).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItemPosition(5).Property(extra)">SetProperty(lumen.trip.unfold5.extra,$ESCINFO[Container.ListItemPosition(5).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold]">SetProperty(lumen.trip.unfold5.label,$ESCINFO[Container.ListItemPosition(5).Label],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItemPosition(5).Property(extra)">SetProperty(lumen.trip.unfold5.mark,$ESCINFO[Container.ListItemPosition(5).Property(mark)],home)</onclick>
@@ -2536,6 +2586,7 @@
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItemPosition(5).Property(extra)">SetProperty(lumen.trip.unfold5.subs_es,$ESCINFO[Container.ListItemPosition(5).Property(subs_es)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItemPosition(5).Property(extra)">SetProperty(lumen.trip.unfold5.tile,$ESCINFO[Container.ListItemPosition(5).Property(tile)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItemPosition(6).Property(extra)">SetProperty(lumen.trip.unfold6.badge,$ESCINFO[Container.ListItemPosition(6).Property(badge)],home)</onclick>
+		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItemPosition(6).Property(extra)">SetProperty(lumen.trip.unfold6.bare,$ESCINFO[Container.ListItemPosition(6).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItemPosition(6).Property(extra)">SetProperty(lumen.trip.unfold6.extra,$ESCINFO[Container.ListItemPosition(6).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold]">SetProperty(lumen.trip.unfold6.label,$ESCINFO[Container.ListItemPosition(6).Label],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_unfold] + Container.ListItemPosition(6).Property(extra)">SetProperty(lumen.trip.unfold6.mark,$ESCINFO[Container.ListItemPosition(6).Property(mark)],home)</onclick>
@@ -2615,7 +2666,7 @@
 					<width>122</width>
 					<height>330</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_spine.png">$INFO[Window(Home).Property(lumen.trip.spine$PARAM[c].poster)]</texture>
+					<texture background="true" diffuse="lumen/mask_spine.png" fallback="lumen/card_no_spine.png">$INFO[Window(Home).Property(lumen.trip.spine$PARAM[c].poster)]</texture>
 				</control>
 				<control type="image">
 					<left>20</left>
@@ -2754,7 +2805,7 @@
 					<width>220</width>
 					<height>330</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_poster_left.png">$INFO[Window(Home).Property(lumen.trip.spineo.poster)]</texture>
+					<texture background="true" diffuse="lumen/mask_poster_left.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.trip.spineo.poster)]</texture>
 				</control>
 			</control>
 			<control type="group">
@@ -2932,7 +2983,7 @@
 					<width>122</width>
 					<height>330</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_spine.png">$INFO[Container.ListItemPosition($PARAM[c]).Property(poster)]</texture>
+					<texture background="true" diffuse="lumen/mask_spine.png" fallback="lumen/card_no_spine.png">$INFO[Container.ListItemPosition($PARAM[c]).Property(poster)]</texture>
 				</control>
 				<control type="image">
 					<left>20</left>
@@ -3072,7 +3123,7 @@
 					<width>220</width>
 					<height>330</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_poster_left.png">$INFO[Container.ListItem.Property(poster)]</texture>
+					<texture background="true" diffuse="lumen/mask_poster_left.png" fallback="lumen/card_no_film.png">$INFO[Container.ListItem.Property(poster)]</texture>
 				</control>
 			</control>
 			<control type="group">
@@ -3250,7 +3301,7 @@
 					<width>122</width>
 					<height>330</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_spine.png">$INFO[Window(Home).Property(lumen.trip.mspine$PARAM[c].poster)]</texture>
+					<texture background="true" diffuse="lumen/mask_spine.png" fallback="lumen/card_no_spine.png">$INFO[Window(Home).Property(lumen.trip.mspine$PARAM[c].poster)]</texture>
 				</control>
 				<control type="image">
 					<left>20</left>
@@ -3344,7 +3395,7 @@
 					<width>220</width>
 					<height>330</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_poster_left.png">$INFO[Window(Home).Property(lumen.trip.mspineo.poster)]</texture>
+					<texture background="true" diffuse="lumen/mask_poster_left.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.trip.mspineo.poster)]</texture>
 				</control>
 			</control>
 			<control type="group">
@@ -5647,6 +5698,14 @@
 					<top>20</top>
 					<width>1560</width>
 					<height>640</height>
+					<texture diffuse="lumen/mask_bill.png">lumen/card_no_wide.png</texture>
+					<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.bill$PARAM[c].nofanart))</visible>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>1560</width>
+					<height>640</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
 					<texture background="true" diffuse="lumen/mask_bill.png">$VAR[L_CardStill_left_bill$PARAM[c]]</texture>
 				</control>
@@ -5726,6 +5785,14 @@
 				<width>1560</width>
 				<height>640</height>
 				<texture diffuse="lumen/mask_bill.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
+			</control>
+			<control type="image">
+				<left>20</left>
+				<top>20</top>
+				<width>1560</width>
+				<height>640</height>
+				<texture diffuse="lumen/mask_bill.png">lumen/card_no_wide.png</texture>
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.billo.nofanart))</visible>
 			</control>
 			<control type="image">
 				<left>20</left>
@@ -5915,6 +5982,14 @@
 					<top>20</top>
 					<width>1560</width>
 					<height>640</height>
+					<texture diffuse="lumen/mask_bill.png">lumen/card_no_wide.png</texture>
+					<visible>Container.ListItemPosition($PARAM[c]).Property(nofanart)</visible>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>1560</width>
+					<height>640</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
 					<texture background="true" diffuse="lumen/mask_bill.png">$VAR[L_CardStill_here_bill$PARAM[c]]</texture>
 				</control>
@@ -5994,6 +6069,14 @@
 				<width>1560</width>
 				<height>640</height>
 				<texture diffuse="lumen/mask_bill.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
+			</control>
+			<control type="image">
+				<left>20</left>
+				<top>20</top>
+				<width>1560</width>
+				<height>640</height>
+				<texture diffuse="lumen/mask_bill.png">lumen/card_no_wide.png</texture>
+				<visible>Container.ListItem.Property(nofanart)</visible>
 			</control>
 			<control type="image">
 				<left>20</left>
@@ -6183,6 +6266,14 @@
 					<top>20</top>
 					<width>1560</width>
 					<height>640</height>
+					<texture diffuse="lumen/mask_bill.png">lumen/card_no_wide.png</texture>
+					<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.mbill$PARAM[c].nofanart))</visible>
+				</control>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>1560</width>
+					<height>640</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
 					<texture background="true" diffuse="lumen/mask_bill.png">$VAR[L_CardStill_next_bill$PARAM[c]]</texture>
 				</control>
@@ -6217,6 +6308,14 @@
 				<width>1560</width>
 				<height>640</height>
 				<texture diffuse="lumen/mask_bill.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
+			</control>
+			<control type="image">
+				<left>20</left>
+				<top>20</top>
+				<width>1560</width>
+				<height>640</height>
+				<texture diffuse="lumen/mask_bill.png">lumen/card_no_wide.png</texture>
+				<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.mbillo.nofanart))</visible>
 			</control>
 			<control type="image">
 				<left>20</left>
@@ -7119,6 +7218,7 @@
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_bill] + Container.ListItem.Property(extra)">SetProperty(lumen.trip.billo.mark,$ESCINFO[Container.ListItem.Property(mark)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_bill]">SetProperty(lumen.trip.billo.mins,$ESCINFO[Container.ListItem.Property(mins)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_bill]">SetProperty(lumen.trip.billo.more,$ESCINFO[Container.ListItem.Property(more)],home)</onclick>
+		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_bill]">SetProperty(lumen.trip.billo.nofanart,$ESCINFO[Container.ListItem.Property(nofanart)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_bill]">SetProperty(lumen.trip.billo.percent,$ESCINFO[Container.ListItem.Property(percent)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_bill]">SetProperty(lumen.trip.billo.plot,$ESCINFO[Container.ListItem.Property(plot)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_bill] + Container.ListItem.Property(extra)">SetProperty(lumen.trip.billo.rank,$ESCINFO[Container.ListItem.Property(rank)],home)</onclick>
@@ -7132,6 +7232,7 @@
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_bill]">SetProperty(lumen.trip.bill0.label,$ESCINFO[Container.ListItemPosition(0).Label],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_bill] + Container.ListItemPosition(0).Property(extra)">SetProperty(lumen.trip.bill0.mark,$ESCINFO[Container.ListItemPosition(0).Property(mark)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_bill]">SetProperty(lumen.trip.bill0.more,$ESCINFO[Container.ListItemPosition(0).Property(more)],home)</onclick>
+		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_bill]">SetProperty(lumen.trip.bill0.nofanart,$ESCINFO[Container.ListItemPosition(0).Property(nofanart)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_bill]">SetProperty(lumen.trip.bill0.still,$ESCINFO[Container.ListItemPosition(0).Property(still)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_bill] + Container.ListItemPosition(0).Property(extra)">SetProperty(lumen.trip.bill0.subs_code,$ESCINFO[Container.ListItemPosition(0).Property(subs_code)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_bill] + Container.ListItemPosition(0).Property(extra)">SetProperty(lumen.trip.bill0.subs_es,$ESCINFO[Container.ListItemPosition(0).Property(subs_es)],home)</onclick>
@@ -7140,6 +7241,7 @@
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_bill]">SetProperty(lumen.trip.bill1.label,$ESCINFO[Container.ListItemPosition(1).Label],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_bill] + Container.ListItemPosition(1).Property(extra)">SetProperty(lumen.trip.bill1.mark,$ESCINFO[Container.ListItemPosition(1).Property(mark)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_bill]">SetProperty(lumen.trip.bill1.more,$ESCINFO[Container.ListItemPosition(1).Property(more)],home)</onclick>
+		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_bill]">SetProperty(lumen.trip.bill1.nofanart,$ESCINFO[Container.ListItemPosition(1).Property(nofanart)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_bill]">SetProperty(lumen.trip.bill1.still,$ESCINFO[Container.ListItemPosition(1).Property(still)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_bill] + Container.ListItemPosition(1).Property(extra)">SetProperty(lumen.trip.bill1.subs_code,$ESCINFO[Container.ListItemPosition(1).Property(subs_code)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_bill] + Container.ListItemPosition(1).Property(extra)">SetProperty(lumen.trip.bill1.subs_es,$ESCINFO[Container.ListItemPosition(1).Property(subs_es)],home)</onclick>
@@ -7161,6 +7263,7 @@
 			<onclick condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]]">SetProperty(lumen.trip.mbillo.label2,$ESCINFO[Container($PARAM[id]).ListItem.Property(label2)],home)</onclick>
 			<onclick condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]]">SetProperty(lumen.trip.mbillo.mins,$ESCINFO[Container($PARAM[id]).ListItem.Property(mins)],home)</onclick>
 			<onclick condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]]">SetProperty(lumen.trip.mbillo.more,$ESCINFO[Container($PARAM[id]).ListItem.Property(more)],home)</onclick>
+			<onclick condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]]">SetProperty(lumen.trip.mbillo.nofanart,$ESCINFO[Container($PARAM[id]).ListItem.Property(nofanart)],home)</onclick>
 			<onclick condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]]">SetProperty(lumen.trip.mbillo.percent,$ESCINFO[Container($PARAM[id]).ListItem.Property(percent)],home)</onclick>
 			<onclick condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]]">SetProperty(lumen.trip.mbillo.plot,$ESCINFO[Container($PARAM[id]).ListItem.Property(plot)],home)</onclick>
 			<onclick condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]]">SetProperty(lumen.trip.mbillo.rating,$ESCINFO[Container($PARAM[id]).ListItem.Property(rating)],home)</onclick>
@@ -7169,10 +7272,12 @@
 			<onclick condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]]">SetProperty(lumen.trip.mbill0.fanart,$ESCINFO[Container($PARAM[id]).ListItemPosition(0).Property(fanart)],home)</onclick>
 			<onclick condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]]">SetProperty(lumen.trip.mbill0.label,$ESCINFO[Container($PARAM[id]).ListItemPosition(0).Label],home)</onclick>
 			<onclick condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]]">SetProperty(lumen.trip.mbill0.more,$ESCINFO[Container($PARAM[id]).ListItemPosition(0).Property(more)],home)</onclick>
+			<onclick condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]]">SetProperty(lumen.trip.mbill0.nofanart,$ESCINFO[Container($PARAM[id]).ListItemPosition(0).Property(nofanart)],home)</onclick>
 			<onclick condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]]">SetProperty(lumen.trip.mbill0.still,$ESCINFO[Container($PARAM[id]).ListItemPosition(0).Property(still)],home)</onclick>
 			<onclick condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]]">SetProperty(lumen.trip.mbill1.fanart,$ESCINFO[Container($PARAM[id]).ListItemPosition(1).Property(fanart)],home)</onclick>
 			<onclick condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]]">SetProperty(lumen.trip.mbill1.label,$ESCINFO[Container($PARAM[id]).ListItemPosition(1).Label],home)</onclick>
 			<onclick condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]]">SetProperty(lumen.trip.mbill1.more,$ESCINFO[Container($PARAM[id]).ListItemPosition(1).Property(more)],home)</onclick>
+			<onclick condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]]">SetProperty(lumen.trip.mbill1.nofanart,$ESCINFO[Container($PARAM[id]).ListItemPosition(1).Property(nofanart)],home)</onclick>
 			<onclick condition="$EXP[L_TripLeaves] + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]]">SetProperty(lumen.trip.mbill1.still,$ESCINFO[Container($PARAM[id]).ListItemPosition(1).Property(still)],home)</onclick>
 		</definition>
 	</include>
@@ -9817,7 +9922,7 @@
 					<width>220</width>
 					<height>330</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_poster_left.png">$INFO[Window(Home).Property(lumen.trip.facts$PARAM[c].poster)]</texture>
+					<texture background="true" diffuse="lumen/mask_poster_left.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.trip.facts$PARAM[c].poster)]</texture>
 				</control>
 				<control type="label">
 					<left>262</left>
@@ -10021,7 +10126,7 @@
 				<width>220</width>
 				<height>330</height>
 				<aspectratio scalediffuse="false">scale</aspectratio>
-				<texture background="true" diffuse="lumen/mask_poster_left.png">$INFO[Window(Home).Property(lumen.trip.factso.poster)]</texture>
+				<texture background="true" diffuse="lumen/mask_poster_left.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.trip.factso.poster)]</texture>
 			</control>
 			<control type="label">
 				<left>262</left>
@@ -10211,7 +10316,7 @@
 					<width>220</width>
 					<height>330</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_poster_left.png">$INFO[Container.ListItemPosition($PARAM[c]).Property(poster)]</texture>
+					<texture background="true" diffuse="lumen/mask_poster_left.png" fallback="lumen/card_no_film.png">$INFO[Container.ListItemPosition($PARAM[c]).Property(poster)]</texture>
 				</control>
 				<control type="label">
 					<left>262</left>
@@ -10415,7 +10520,7 @@
 				<width>220</width>
 				<height>330</height>
 				<aspectratio scalediffuse="false">scale</aspectratio>
-				<texture background="true" diffuse="lumen/mask_poster_left.png">$INFO[Container.ListItem.Property(poster)]</texture>
+				<texture background="true" diffuse="lumen/mask_poster_left.png" fallback="lumen/card_no_film.png">$INFO[Container.ListItem.Property(poster)]</texture>
 			</control>
 			<control type="label">
 				<left>262</left>
@@ -10605,7 +10710,7 @@
 					<width>220</width>
 					<height>330</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_poster_left.png">$INFO[Window(Home).Property(lumen.trip.mfacts$PARAM[c].poster)]</texture>
+					<texture background="true" diffuse="lumen/mask_poster_left.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.trip.mfacts$PARAM[c].poster)]</texture>
 				</control>
 				<control type="label">
 					<left>262</left>
@@ -10700,7 +10805,7 @@
 				<width>220</width>
 				<height>330</height>
 				<aspectratio scalediffuse="false">scale</aspectratio>
-				<texture background="true" diffuse="lumen/mask_poster_left.png">$INFO[Window(Home).Property(lumen.trip.mfactso.poster)]</texture>
+				<texture background="true" diffuse="lumen/mask_poster_left.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.trip.mfactso.poster)]</texture>
 			</control>
 			<control type="label">
 				<left>262</left>
@@ -11286,10 +11391,22 @@
 					<width>140</width>
 					<height>210</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.trip.double$PARAM[c].poster)]</texture>
+					<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.trip.double$PARAM[c].poster)]</texture>
 				</control>
 				<control type="group">
 					<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.double$PARAM[c].extra))</visible>
+					<control type="textbox">
+						<left>24</left>
+						<top>156</top>
+						<width>132</width>
+						<height>52</height>
+						<align>center</align>
+						<aligny>top</aligny>
+						<font>L_Small</font>
+						<textcolor>FFC9C8CE</textcolor>
+						<label>$INFO[Window(Home).Property(lumen.trip.double$PARAM[c].bare)]</label>
+						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.double$PARAM[c].bare)) + String.IsEmpty(Window(Home).Property(lumen.trip.double$PARAM[c].rank))</visible>
+					</control>
 					<control type="image">
 						<left>20</left>
 						<top>20</top>
@@ -11405,10 +11522,22 @@
 					<width>140</width>
 					<height>210</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.trip.doubleo.poster)]</texture>
+					<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.trip.doubleo.poster)]</texture>
 				</control>
 				<control type="group">
 					<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.doubleo.extra))</visible>
+					<control type="textbox">
+						<left>24</left>
+						<top>156</top>
+						<width>132</width>
+						<height>52</height>
+						<align>center</align>
+						<aligny>top</aligny>
+						<font>L_Small</font>
+						<textcolor>FFC9C8CE</textcolor>
+						<label>$INFO[Window(Home).Property(lumen.trip.doubleo.bare)]</label>
+						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.doubleo.bare)) + String.IsEmpty(Window(Home).Property(lumen.trip.doubleo.rank))</visible>
+					</control>
 					<control type="image">
 						<left>20</left>
 						<top>20</top>
@@ -11517,10 +11646,22 @@
 					<width>140</width>
 					<height>210</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Container.ListItemPosition($PARAM[c]).Property(poster)]</texture>
+					<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Container.ListItemPosition($PARAM[c]).Property(poster)]</texture>
 				</control>
 				<control type="group">
 					<visible>Container.ListItemPosition($PARAM[c]).Property(extra)</visible>
+					<control type="textbox">
+						<left>24</left>
+						<top>156</top>
+						<width>132</width>
+						<height>52</height>
+						<align>center</align>
+						<aligny>top</aligny>
+						<font>L_Small</font>
+						<textcolor>FFC9C8CE</textcolor>
+						<label>$INFO[Container.ListItemPosition($PARAM[c]).Property(bare)]</label>
+						<visible>Container.ListItemPosition($PARAM[c]).Property(bare) + !Container.ListItemPosition($PARAM[c]).Property(rank)</visible>
+					</control>
 					<control type="image">
 						<left>20</left>
 						<top>20</top>
@@ -11636,10 +11777,22 @@
 					<width>140</width>
 					<height>210</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Container.ListItem.Property(poster)]</texture>
+					<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Container.ListItem.Property(poster)]</texture>
 				</control>
 				<control type="group">
 					<visible>Container.ListItem.Property(extra)</visible>
+					<control type="textbox">
+						<left>24</left>
+						<top>156</top>
+						<width>132</width>
+						<height>52</height>
+						<align>center</align>
+						<aligny>top</aligny>
+						<font>L_Small</font>
+						<textcolor>FFC9C8CE</textcolor>
+						<label>$INFO[Container.ListItem.Property(bare)]</label>
+						<visible>Container.ListItem.Property(bare) + !Container.ListItem.Property(rank)</visible>
+					</control>
 					<control type="image">
 						<left>20</left>
 						<top>20</top>
@@ -11748,7 +11901,7 @@
 					<width>140</width>
 					<height>210</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.trip.mdouble$PARAM[c].poster)]</texture>
+					<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.trip.mdouble$PARAM[c].poster)]</texture>
 				</control>
 				<control type="image">
 					<left>20</left>
@@ -11778,7 +11931,7 @@
 					<width>140</width>
 					<height>210</height>
 					<aspectratio scalediffuse="false">scale</aspectratio>
-					<texture background="true" diffuse="lumen/mask_poster_small.png">$INFO[Window(Home).Property(lumen.trip.mdoubleo.poster)]</texture>
+					<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.trip.mdoubleo.poster)]</texture>
 				</control>
 			</control>
 		</control>
@@ -13271,6 +13424,7 @@
 	</variable>
 	<include name="L_StyledLeaves_double">
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double]">SetProperty(lumen.trip.look,double,home)</onclick>
+		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItem.Property(extra)">SetProperty(lumen.trip.doubleo.bare,$ESCINFO[Container.ListItem.Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItem.Property(extra)">SetProperty(lumen.trip.doubleo.extra,$ESCINFO[Container.ListItem.Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double]">SetProperty(lumen.trip.doubleo.label,$ESCINFO[Container.ListItem.Label],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItem.Property(extra)">SetProperty(lumen.trip.doubleo.mark,$ESCINFO[Container.ListItem.Property(mark)],home)</onclick>
@@ -13279,6 +13433,7 @@
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItem.Property(extra)">SetProperty(lumen.trip.doubleo.subs_code,$ESCINFO[Container.ListItem.Property(subs_code)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItem.Property(extra)">SetProperty(lumen.trip.doubleo.subs_es,$ESCINFO[Container.ListItem.Property(subs_es)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItem.Property(extra)">SetProperty(lumen.trip.doubleo.tile,$ESCINFO[Container.ListItem.Property(tile)],home)</onclick>
+		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(0).Property(extra)">SetProperty(lumen.trip.double0.bare,$ESCINFO[Container.ListItemPosition(0).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(0).Property(extra)">SetProperty(lumen.trip.double0.extra,$ESCINFO[Container.ListItemPosition(0).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double]">SetProperty(lumen.trip.double0.label,$ESCINFO[Container.ListItemPosition(0).Label],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(0).Property(extra)">SetProperty(lumen.trip.double0.mark,$ESCINFO[Container.ListItemPosition(0).Property(mark)],home)</onclick>
@@ -13287,6 +13442,7 @@
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(0).Property(extra)">SetProperty(lumen.trip.double0.subs_code,$ESCINFO[Container.ListItemPosition(0).Property(subs_code)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(0).Property(extra)">SetProperty(lumen.trip.double0.subs_es,$ESCINFO[Container.ListItemPosition(0).Property(subs_es)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(0).Property(extra)">SetProperty(lumen.trip.double0.tile,$ESCINFO[Container.ListItemPosition(0).Property(tile)],home)</onclick>
+		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(1).Property(extra)">SetProperty(lumen.trip.double1.bare,$ESCINFO[Container.ListItemPosition(1).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(1).Property(extra)">SetProperty(lumen.trip.double1.extra,$ESCINFO[Container.ListItemPosition(1).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double]">SetProperty(lumen.trip.double1.label,$ESCINFO[Container.ListItemPosition(1).Label],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(1).Property(extra)">SetProperty(lumen.trip.double1.mark,$ESCINFO[Container.ListItemPosition(1).Property(mark)],home)</onclick>
@@ -13295,6 +13451,7 @@
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(1).Property(extra)">SetProperty(lumen.trip.double1.subs_code,$ESCINFO[Container.ListItemPosition(1).Property(subs_code)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(1).Property(extra)">SetProperty(lumen.trip.double1.subs_es,$ESCINFO[Container.ListItemPosition(1).Property(subs_es)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(1).Property(extra)">SetProperty(lumen.trip.double1.tile,$ESCINFO[Container.ListItemPosition(1).Property(tile)],home)</onclick>
+		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(2).Property(extra)">SetProperty(lumen.trip.double2.bare,$ESCINFO[Container.ListItemPosition(2).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(2).Property(extra)">SetProperty(lumen.trip.double2.extra,$ESCINFO[Container.ListItemPosition(2).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double]">SetProperty(lumen.trip.double2.label,$ESCINFO[Container.ListItemPosition(2).Label],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(2).Property(extra)">SetProperty(lumen.trip.double2.mark,$ESCINFO[Container.ListItemPosition(2).Property(mark)],home)</onclick>
@@ -13303,6 +13460,7 @@
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(2).Property(extra)">SetProperty(lumen.trip.double2.subs_code,$ESCINFO[Container.ListItemPosition(2).Property(subs_code)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(2).Property(extra)">SetProperty(lumen.trip.double2.subs_es,$ESCINFO[Container.ListItemPosition(2).Property(subs_es)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(2).Property(extra)">SetProperty(lumen.trip.double2.tile,$ESCINFO[Container.ListItemPosition(2).Property(tile)],home)</onclick>
+		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(3).Property(extra)">SetProperty(lumen.trip.double3.bare,$ESCINFO[Container.ListItemPosition(3).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(3).Property(extra)">SetProperty(lumen.trip.double3.extra,$ESCINFO[Container.ListItemPosition(3).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double]">SetProperty(lumen.trip.double3.label,$ESCINFO[Container.ListItemPosition(3).Label],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(3).Property(extra)">SetProperty(lumen.trip.double3.mark,$ESCINFO[Container.ListItemPosition(3).Property(mark)],home)</onclick>
@@ -13311,6 +13469,7 @@
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(3).Property(extra)">SetProperty(lumen.trip.double3.subs_code,$ESCINFO[Container.ListItemPosition(3).Property(subs_code)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(3).Property(extra)">SetProperty(lumen.trip.double3.subs_es,$ESCINFO[Container.ListItemPosition(3).Property(subs_es)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(3).Property(extra)">SetProperty(lumen.trip.double3.tile,$ESCINFO[Container.ListItemPosition(3).Property(tile)],home)</onclick>
+		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(4).Property(extra)">SetProperty(lumen.trip.double4.bare,$ESCINFO[Container.ListItemPosition(4).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(4).Property(extra)">SetProperty(lumen.trip.double4.extra,$ESCINFO[Container.ListItemPosition(4).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double]">SetProperty(lumen.trip.double4.label,$ESCINFO[Container.ListItemPosition(4).Label],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(4).Property(extra)">SetProperty(lumen.trip.double4.mark,$ESCINFO[Container.ListItemPosition(4).Property(mark)],home)</onclick>
@@ -13319,6 +13478,7 @@
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(4).Property(extra)">SetProperty(lumen.trip.double4.subs_code,$ESCINFO[Container.ListItemPosition(4).Property(subs_code)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(4).Property(extra)">SetProperty(lumen.trip.double4.subs_es,$ESCINFO[Container.ListItemPosition(4).Property(subs_es)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(4).Property(extra)">SetProperty(lumen.trip.double4.tile,$ESCINFO[Container.ListItemPosition(4).Property(tile)],home)</onclick>
+		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(5).Property(extra)">SetProperty(lumen.trip.double5.bare,$ESCINFO[Container.ListItemPosition(5).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(5).Property(extra)">SetProperty(lumen.trip.double5.extra,$ESCINFO[Container.ListItemPosition(5).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double]">SetProperty(lumen.trip.double5.label,$ESCINFO[Container.ListItemPosition(5).Label],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(5).Property(extra)">SetProperty(lumen.trip.double5.mark,$ESCINFO[Container.ListItemPosition(5).Property(mark)],home)</onclick>
@@ -13327,6 +13487,7 @@
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(5).Property(extra)">SetProperty(lumen.trip.double5.subs_code,$ESCINFO[Container.ListItemPosition(5).Property(subs_code)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(5).Property(extra)">SetProperty(lumen.trip.double5.subs_es,$ESCINFO[Container.ListItemPosition(5).Property(subs_es)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(5).Property(extra)">SetProperty(lumen.trip.double5.tile,$ESCINFO[Container.ListItemPosition(5).Property(tile)],home)</onclick>
+		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(6).Property(extra)">SetProperty(lumen.trip.double6.bare,$ESCINFO[Container.ListItemPosition(6).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(6).Property(extra)">SetProperty(lumen.trip.double6.extra,$ESCINFO[Container.ListItemPosition(6).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double]">SetProperty(lumen.trip.double6.label,$ESCINFO[Container.ListItemPosition(6).Label],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(6).Property(extra)">SetProperty(lumen.trip.double6.mark,$ESCINFO[Container.ListItemPosition(6).Property(mark)],home)</onclick>
@@ -13335,6 +13496,7 @@
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(6).Property(extra)">SetProperty(lumen.trip.double6.subs_code,$ESCINFO[Container.ListItemPosition(6).Property(subs_code)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(6).Property(extra)">SetProperty(lumen.trip.double6.subs_es,$ESCINFO[Container.ListItemPosition(6).Property(subs_es)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(6).Property(extra)">SetProperty(lumen.trip.double6.tile,$ESCINFO[Container.ListItemPosition(6).Property(tile)],home)</onclick>
+		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(7).Property(extra)">SetProperty(lumen.trip.double7.bare,$ESCINFO[Container.ListItemPosition(7).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(7).Property(extra)">SetProperty(lumen.trip.double7.extra,$ESCINFO[Container.ListItemPosition(7).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double]">SetProperty(lumen.trip.double7.label,$ESCINFO[Container.ListItemPosition(7).Label],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(7).Property(extra)">SetProperty(lumen.trip.double7.mark,$ESCINFO[Container.ListItemPosition(7).Property(mark)],home)</onclick>
@@ -13343,6 +13505,7 @@
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(7).Property(extra)">SetProperty(lumen.trip.double7.subs_code,$ESCINFO[Container.ListItemPosition(7).Property(subs_code)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(7).Property(extra)">SetProperty(lumen.trip.double7.subs_es,$ESCINFO[Container.ListItemPosition(7).Property(subs_es)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(7).Property(extra)">SetProperty(lumen.trip.double7.tile,$ESCINFO[Container.ListItemPosition(7).Property(tile)],home)</onclick>
+		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(8).Property(extra)">SetProperty(lumen.trip.double8.bare,$ESCINFO[Container.ListItemPosition(8).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(8).Property(extra)">SetProperty(lumen.trip.double8.extra,$ESCINFO[Container.ListItemPosition(8).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double]">SetProperty(lumen.trip.double8.label,$ESCINFO[Container.ListItemPosition(8).Label],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(8).Property(extra)">SetProperty(lumen.trip.double8.mark,$ESCINFO[Container.ListItemPosition(8).Property(mark)],home)</onclick>
@@ -13351,6 +13514,7 @@
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(8).Property(extra)">SetProperty(lumen.trip.double8.subs_code,$ESCINFO[Container.ListItemPosition(8).Property(subs_code)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(8).Property(extra)">SetProperty(lumen.trip.double8.subs_es,$ESCINFO[Container.ListItemPosition(8).Property(subs_es)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(8).Property(extra)">SetProperty(lumen.trip.double8.tile,$ESCINFO[Container.ListItemPosition(8).Property(tile)],home)</onclick>
+		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(9).Property(extra)">SetProperty(lumen.trip.double9.bare,$ESCINFO[Container.ListItemPosition(9).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(9).Property(extra)">SetProperty(lumen.trip.double9.extra,$ESCINFO[Container.ListItemPosition(9).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double]">SetProperty(lumen.trip.double9.label,$ESCINFO[Container.ListItemPosition(9).Label],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(9).Property(extra)">SetProperty(lumen.trip.double9.mark,$ESCINFO[Container.ListItemPosition(9).Property(mark)],home)</onclick>
@@ -13359,6 +13523,7 @@
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(9).Property(extra)">SetProperty(lumen.trip.double9.subs_code,$ESCINFO[Container.ListItemPosition(9).Property(subs_code)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(9).Property(extra)">SetProperty(lumen.trip.double9.subs_es,$ESCINFO[Container.ListItemPosition(9).Property(subs_es)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(9).Property(extra)">SetProperty(lumen.trip.double9.tile,$ESCINFO[Container.ListItemPosition(9).Property(tile)],home)</onclick>
+		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(10).Property(extra)">SetProperty(lumen.trip.double10.bare,$ESCINFO[Container.ListItemPosition(10).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(10).Property(extra)">SetProperty(lumen.trip.double10.extra,$ESCINFO[Container.ListItemPosition(10).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double]">SetProperty(lumen.trip.double10.label,$ESCINFO[Container.ListItemPosition(10).Label],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(10).Property(extra)">SetProperty(lumen.trip.double10.mark,$ESCINFO[Container.ListItemPosition(10).Property(mark)],home)</onclick>
@@ -13367,6 +13532,7 @@
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(10).Property(extra)">SetProperty(lumen.trip.double10.subs_code,$ESCINFO[Container.ListItemPosition(10).Property(subs_code)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(10).Property(extra)">SetProperty(lumen.trip.double10.subs_es,$ESCINFO[Container.ListItemPosition(10).Property(subs_es)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(10).Property(extra)">SetProperty(lumen.trip.double10.tile,$ESCINFO[Container.ListItemPosition(10).Property(tile)],home)</onclick>
+		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(11).Property(extra)">SetProperty(lumen.trip.double11.bare,$ESCINFO[Container.ListItemPosition(11).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(11).Property(extra)">SetProperty(lumen.trip.double11.extra,$ESCINFO[Container.ListItemPosition(11).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double]">SetProperty(lumen.trip.double11.label,$ESCINFO[Container.ListItemPosition(11).Label],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(11).Property(extra)">SetProperty(lumen.trip.double11.mark,$ESCINFO[Container.ListItemPosition(11).Property(mark)],home)</onclick>
@@ -13375,6 +13541,7 @@
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(11).Property(extra)">SetProperty(lumen.trip.double11.subs_code,$ESCINFO[Container.ListItemPosition(11).Property(subs_code)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(11).Property(extra)">SetProperty(lumen.trip.double11.subs_es,$ESCINFO[Container.ListItemPosition(11).Property(subs_es)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(11).Property(extra)">SetProperty(lumen.trip.double11.tile,$ESCINFO[Container.ListItemPosition(11).Property(tile)],home)</onclick>
+		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(12).Property(extra)">SetProperty(lumen.trip.double12.bare,$ESCINFO[Container.ListItemPosition(12).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(12).Property(extra)">SetProperty(lumen.trip.double12.extra,$ESCINFO[Container.ListItemPosition(12).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double]">SetProperty(lumen.trip.double12.label,$ESCINFO[Container.ListItemPosition(12).Label],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(12).Property(extra)">SetProperty(lumen.trip.double12.mark,$ESCINFO[Container.ListItemPosition(12).Property(mark)],home)</onclick>
@@ -13383,6 +13550,7 @@
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(12).Property(extra)">SetProperty(lumen.trip.double12.subs_code,$ESCINFO[Container.ListItemPosition(12).Property(subs_code)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(12).Property(extra)">SetProperty(lumen.trip.double12.subs_es,$ESCINFO[Container.ListItemPosition(12).Property(subs_es)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(12).Property(extra)">SetProperty(lumen.trip.double12.tile,$ESCINFO[Container.ListItemPosition(12).Property(tile)],home)</onclick>
+		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(13).Property(extra)">SetProperty(lumen.trip.double13.bare,$ESCINFO[Container.ListItemPosition(13).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(13).Property(extra)">SetProperty(lumen.trip.double13.extra,$ESCINFO[Container.ListItemPosition(13).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double]">SetProperty(lumen.trip.double13.label,$ESCINFO[Container.ListItemPosition(13).Label],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(13).Property(extra)">SetProperty(lumen.trip.double13.mark,$ESCINFO[Container.ListItemPosition(13).Property(mark)],home)</onclick>
@@ -13391,6 +13559,7 @@
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(13).Property(extra)">SetProperty(lumen.trip.double13.subs_code,$ESCINFO[Container.ListItemPosition(13).Property(subs_code)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(13).Property(extra)">SetProperty(lumen.trip.double13.subs_es,$ESCINFO[Container.ListItemPosition(13).Property(subs_es)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(13).Property(extra)">SetProperty(lumen.trip.double13.tile,$ESCINFO[Container.ListItemPosition(13).Property(tile)],home)</onclick>
+		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(14).Property(extra)">SetProperty(lumen.trip.double14.bare,$ESCINFO[Container.ListItemPosition(14).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(14).Property(extra)">SetProperty(lumen.trip.double14.extra,$ESCINFO[Container.ListItemPosition(14).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double]">SetProperty(lumen.trip.double14.label,$ESCINFO[Container.ListItemPosition(14).Label],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(14).Property(extra)">SetProperty(lumen.trip.double14.mark,$ESCINFO[Container.ListItemPosition(14).Property(mark)],home)</onclick>
@@ -13399,6 +13568,7 @@
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(14).Property(extra)">SetProperty(lumen.trip.double14.subs_code,$ESCINFO[Container.ListItemPosition(14).Property(subs_code)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(14).Property(extra)">SetProperty(lumen.trip.double14.subs_es,$ESCINFO[Container.ListItemPosition(14).Property(subs_es)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(14).Property(extra)">SetProperty(lumen.trip.double14.tile,$ESCINFO[Container.ListItemPosition(14).Property(tile)],home)</onclick>
+		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(15).Property(extra)">SetProperty(lumen.trip.double15.bare,$ESCINFO[Container.ListItemPosition(15).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(15).Property(extra)">SetProperty(lumen.trip.double15.extra,$ESCINFO[Container.ListItemPosition(15).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double]">SetProperty(lumen.trip.double15.label,$ESCINFO[Container.ListItemPosition(15).Label],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(15).Property(extra)">SetProperty(lumen.trip.double15.mark,$ESCINFO[Container.ListItemPosition(15).Property(mark)],home)</onclick>
@@ -13407,6 +13577,7 @@
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(15).Property(extra)">SetProperty(lumen.trip.double15.subs_code,$ESCINFO[Container.ListItemPosition(15).Property(subs_code)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(15).Property(extra)">SetProperty(lumen.trip.double15.subs_es,$ESCINFO[Container.ListItemPosition(15).Property(subs_es)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(15).Property(extra)">SetProperty(lumen.trip.double15.tile,$ESCINFO[Container.ListItemPosition(15).Property(tile)],home)</onclick>
+		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(16).Property(extra)">SetProperty(lumen.trip.double16.bare,$ESCINFO[Container.ListItemPosition(16).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(16).Property(extra)">SetProperty(lumen.trip.double16.extra,$ESCINFO[Container.ListItemPosition(16).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double]">SetProperty(lumen.trip.double16.label,$ESCINFO[Container.ListItemPosition(16).Label],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(16).Property(extra)">SetProperty(lumen.trip.double16.mark,$ESCINFO[Container.ListItemPosition(16).Property(mark)],home)</onclick>
@@ -13415,6 +13586,7 @@
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(16).Property(extra)">SetProperty(lumen.trip.double16.subs_code,$ESCINFO[Container.ListItemPosition(16).Property(subs_code)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(16).Property(extra)">SetProperty(lumen.trip.double16.subs_es,$ESCINFO[Container.ListItemPosition(16).Property(subs_es)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(16).Property(extra)">SetProperty(lumen.trip.double16.tile,$ESCINFO[Container.ListItemPosition(16).Property(tile)],home)</onclick>
+		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(17).Property(extra)">SetProperty(lumen.trip.double17.bare,$ESCINFO[Container.ListItemPosition(17).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(17).Property(extra)">SetProperty(lumen.trip.double17.extra,$ESCINFO[Container.ListItemPosition(17).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double]">SetProperty(lumen.trip.double17.label,$ESCINFO[Container.ListItemPosition(17).Label],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(17).Property(extra)">SetProperty(lumen.trip.double17.mark,$ESCINFO[Container.ListItemPosition(17).Property(mark)],home)</onclick>
@@ -13423,6 +13595,7 @@
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(17).Property(extra)">SetProperty(lumen.trip.double17.subs_code,$ESCINFO[Container.ListItemPosition(17).Property(subs_code)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(17).Property(extra)">SetProperty(lumen.trip.double17.subs_es,$ESCINFO[Container.ListItemPosition(17).Property(subs_es)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(17).Property(extra)">SetProperty(lumen.trip.double17.tile,$ESCINFO[Container.ListItemPosition(17).Property(tile)],home)</onclick>
+		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(18).Property(extra)">SetProperty(lumen.trip.double18.bare,$ESCINFO[Container.ListItemPosition(18).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(18).Property(extra)">SetProperty(lumen.trip.double18.extra,$ESCINFO[Container.ListItemPosition(18).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double]">SetProperty(lumen.trip.double18.label,$ESCINFO[Container.ListItemPosition(18).Label],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(18).Property(extra)">SetProperty(lumen.trip.double18.mark,$ESCINFO[Container.ListItemPosition(18).Property(mark)],home)</onclick>
@@ -13431,6 +13604,7 @@
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(18).Property(extra)">SetProperty(lumen.trip.double18.subs_code,$ESCINFO[Container.ListItemPosition(18).Property(subs_code)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(18).Property(extra)">SetProperty(lumen.trip.double18.subs_es,$ESCINFO[Container.ListItemPosition(18).Property(subs_es)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(18).Property(extra)">SetProperty(lumen.trip.double18.tile,$ESCINFO[Container.ListItemPosition(18).Property(tile)],home)</onclick>
+		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(19).Property(extra)">SetProperty(lumen.trip.double19.bare,$ESCINFO[Container.ListItemPosition(19).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(19).Property(extra)">SetProperty(lumen.trip.double19.extra,$ESCINFO[Container.ListItemPosition(19).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double]">SetProperty(lumen.trip.double19.label,$ESCINFO[Container.ListItemPosition(19).Label],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(19).Property(extra)">SetProperty(lumen.trip.double19.mark,$ESCINFO[Container.ListItemPosition(19).Property(mark)],home)</onclick>
@@ -13439,6 +13613,7 @@
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(19).Property(extra)">SetProperty(lumen.trip.double19.subs_code,$ESCINFO[Container.ListItemPosition(19).Property(subs_code)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(19).Property(extra)">SetProperty(lumen.trip.double19.subs_es,$ESCINFO[Container.ListItemPosition(19).Property(subs_es)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(19).Property(extra)">SetProperty(lumen.trip.double19.tile,$ESCINFO[Container.ListItemPosition(19).Property(tile)],home)</onclick>
+		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(20).Property(extra)">SetProperty(lumen.trip.double20.bare,$ESCINFO[Container.ListItemPosition(20).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(20).Property(extra)">SetProperty(lumen.trip.double20.extra,$ESCINFO[Container.ListItemPosition(20).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double]">SetProperty(lumen.trip.double20.label,$ESCINFO[Container.ListItemPosition(20).Label],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(20).Property(extra)">SetProperty(lumen.trip.double20.mark,$ESCINFO[Container.ListItemPosition(20).Property(mark)],home)</onclick>
@@ -13447,6 +13622,7 @@
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(20).Property(extra)">SetProperty(lumen.trip.double20.subs_code,$ESCINFO[Container.ListItemPosition(20).Property(subs_code)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(20).Property(extra)">SetProperty(lumen.trip.double20.subs_es,$ESCINFO[Container.ListItemPosition(20).Property(subs_es)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(20).Property(extra)">SetProperty(lumen.trip.double20.tile,$ESCINFO[Container.ListItemPosition(20).Property(tile)],home)</onclick>
+		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(21).Property(extra)">SetProperty(lumen.trip.double21.bare,$ESCINFO[Container.ListItemPosition(21).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(21).Property(extra)">SetProperty(lumen.trip.double21.extra,$ESCINFO[Container.ListItemPosition(21).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double]">SetProperty(lumen.trip.double21.label,$ESCINFO[Container.ListItemPosition(21).Label],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(21).Property(extra)">SetProperty(lumen.trip.double21.mark,$ESCINFO[Container.ListItemPosition(21).Property(mark)],home)</onclick>
@@ -13455,6 +13631,7 @@
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(21).Property(extra)">SetProperty(lumen.trip.double21.subs_code,$ESCINFO[Container.ListItemPosition(21).Property(subs_code)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(21).Property(extra)">SetProperty(lumen.trip.double21.subs_es,$ESCINFO[Container.ListItemPosition(21).Property(subs_es)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(21).Property(extra)">SetProperty(lumen.trip.double21.tile,$ESCINFO[Container.ListItemPosition(21).Property(tile)],home)</onclick>
+		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(22).Property(extra)">SetProperty(lumen.trip.double22.bare,$ESCINFO[Container.ListItemPosition(22).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(22).Property(extra)">SetProperty(lumen.trip.double22.extra,$ESCINFO[Container.ListItemPosition(22).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double]">SetProperty(lumen.trip.double22.label,$ESCINFO[Container.ListItemPosition(22).Label],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(22).Property(extra)">SetProperty(lumen.trip.double22.mark,$ESCINFO[Container.ListItemPosition(22).Property(mark)],home)</onclick>
@@ -13463,6 +13640,7 @@
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(22).Property(extra)">SetProperty(lumen.trip.double22.subs_code,$ESCINFO[Container.ListItemPosition(22).Property(subs_code)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(22).Property(extra)">SetProperty(lumen.trip.double22.subs_es,$ESCINFO[Container.ListItemPosition(22).Property(subs_es)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(22).Property(extra)">SetProperty(lumen.trip.double22.tile,$ESCINFO[Container.ListItemPosition(22).Property(tile)],home)</onclick>
+		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(23).Property(extra)">SetProperty(lumen.trip.double23.bare,$ESCINFO[Container.ListItemPosition(23).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(23).Property(extra)">SetProperty(lumen.trip.double23.extra,$ESCINFO[Container.ListItemPosition(23).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double]">SetProperty(lumen.trip.double23.label,$ESCINFO[Container.ListItemPosition(23).Label],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_double] + Container.ListItemPosition(23).Property(extra)">SetProperty(lumen.trip.double23.mark,$ESCINFO[Container.ListItemPosition(23).Property(mark)],home)</onclick>
@@ -13621,7 +13799,7 @@
 						<width>220</width>
 						<height>330</height>
 						<aspectratio scalediffuse="false">scale</aspectratio>
-						<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.trip.num$PARAM[c].poster)]</texture>
+						<texture background="true" diffuse="lumen/mask_poster.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.trip.num$PARAM[c].poster)]</texture>
 					</control>
 					<control type="image">
 						<left>20</left>
@@ -13632,6 +13810,18 @@
 					</control>
 					<control type="group">
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.num$PARAM[c].extra))</visible>
+						<control type="textbox">
+							<left>33</left>
+							<top>262</top>
+							<width>194</width>
+							<height>80</height>
+							<align>center</align>
+							<aligny>top</aligny>
+							<font>L_Small</font>
+							<textcolor>FFC9C8CE</textcolor>
+							<label>$INFO[Window(Home).Property(lumen.trip.num$PARAM[c].bare)]</label>
+							<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.num$PARAM[c].bare))</visible>
+						</control>
 						<control type="image">
 							<left>22</left>
 							<top>22</top>
@@ -13710,25 +13900,35 @@
 						<height>410</height>
 						<texture>lumen/shadow_poster.png</texture>
 					</control>
-					<control type="group">
-						<control type="image">
-							<left>20</left>
-							<top>20</top>
-							<width>220</width>
-							<height>330</height>
-							<texture diffuse="lumen/mask_poster.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
-						</control>
-						<control type="image">
-							<left>20</left>
-							<top>20</top>
-							<width>220</width>
-							<height>330</height>
-							<aspectratio scalediffuse="false">scale</aspectratio>
-							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.trip.numo.poster)]</texture>
-						</control>
+					<control type="image">
+						<left>20</left>
+						<top>20</top>
+						<width>220</width>
+						<height>330</height>
+						<texture diffuse="lumen/mask_poster.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
+					</control>
+					<control type="image">
+						<left>20</left>
+						<top>20</top>
+						<width>220</width>
+						<height>330</height>
+						<aspectratio scalediffuse="false">scale</aspectratio>
+						<texture background="true" diffuse="lumen/mask_poster.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.trip.numo.poster)]</texture>
 					</control>
 					<control type="group">
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.numo.extra))</visible>
+						<control type="textbox">
+							<left>33</left>
+							<top>262</top>
+							<width>194</width>
+							<height>80</height>
+							<align>center</align>
+							<aligny>top</aligny>
+							<font>L_Small</font>
+							<textcolor>FFC9C8CE</textcolor>
+							<label>$INFO[Window(Home).Property(lumen.trip.numo.bare)]</label>
+							<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.numo.bare))</visible>
+						</control>
 						<control type="image">
 							<left>22</left>
 							<top>22</top>
@@ -13805,7 +14005,7 @@
 						<width>220</width>
 						<height>330</height>
 						<aspectratio scalediffuse="false">scale</aspectratio>
-						<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Container.ListItemPosition($PARAM[c]).Property(poster)]</texture>
+						<texture background="true" diffuse="lumen/mask_poster.png" fallback="lumen/card_no_film.png">$INFO[Container.ListItemPosition($PARAM[c]).Property(poster)]</texture>
 					</control>
 					<control type="image">
 						<left>20</left>
@@ -13816,6 +14016,18 @@
 					</control>
 					<control type="group">
 						<visible>Container.ListItemPosition($PARAM[c]).Property(extra)</visible>
+						<control type="textbox">
+							<left>33</left>
+							<top>262</top>
+							<width>194</width>
+							<height>80</height>
+							<align>center</align>
+							<aligny>top</aligny>
+							<font>L_Small</font>
+							<textcolor>FFC9C8CE</textcolor>
+							<label>$INFO[Container.ListItemPosition($PARAM[c]).Property(bare)]</label>
+							<visible>Container.ListItemPosition($PARAM[c]).Property(bare)</visible>
+						</control>
 						<control type="image">
 							<left>22</left>
 							<top>22</top>
@@ -13894,25 +14106,35 @@
 						<height>410</height>
 						<texture>lumen/shadow_poster.png</texture>
 					</control>
-					<control type="group">
-						<control type="image">
-							<left>20</left>
-							<top>20</top>
-							<width>220</width>
-							<height>330</height>
-							<texture diffuse="lumen/mask_poster.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
-						</control>
-						<control type="image">
-							<left>20</left>
-							<top>20</top>
-							<width>220</width>
-							<height>330</height>
-							<aspectratio scalediffuse="false">scale</aspectratio>
-							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Container.ListItem.Property(poster)]</texture>
-						</control>
+					<control type="image">
+						<left>20</left>
+						<top>20</top>
+						<width>220</width>
+						<height>330</height>
+						<texture diffuse="lumen/mask_poster.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
+					</control>
+					<control type="image">
+						<left>20</left>
+						<top>20</top>
+						<width>220</width>
+						<height>330</height>
+						<aspectratio scalediffuse="false">scale</aspectratio>
+						<texture background="true" diffuse="lumen/mask_poster.png" fallback="lumen/card_no_film.png">$INFO[Container.ListItem.Property(poster)]</texture>
 					</control>
 					<control type="group">
 						<visible>Container.ListItem.Property(extra)</visible>
+						<control type="textbox">
+							<left>33</left>
+							<top>262</top>
+							<width>194</width>
+							<height>80</height>
+							<align>center</align>
+							<aligny>top</aligny>
+							<font>L_Small</font>
+							<textcolor>FFC9C8CE</textcolor>
+							<label>$INFO[Container.ListItem.Property(bare)]</label>
+							<visible>Container.ListItem.Property(bare)</visible>
+						</control>
 						<control type="image">
 							<left>22</left>
 							<top>22</top>
@@ -13989,7 +14211,7 @@
 						<width>220</width>
 						<height>330</height>
 						<aspectratio scalediffuse="false">scale</aspectratio>
-						<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.trip.mnum$PARAM[c].poster)]</texture>
+						<texture background="true" diffuse="lumen/mask_poster.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.trip.mnum$PARAM[c].poster)]</texture>
 					</control>
 					<control type="image">
 						<left>20</left>
@@ -14033,22 +14255,20 @@
 						<height>410</height>
 						<texture>lumen/shadow_poster.png</texture>
 					</control>
-					<control type="group">
-						<control type="image">
-							<left>20</left>
-							<top>20</top>
-							<width>220</width>
-							<height>330</height>
-							<texture diffuse="lumen/mask_poster.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
-						</control>
-						<control type="image">
-							<left>20</left>
-							<top>20</top>
-							<width>220</width>
-							<height>330</height>
-							<aspectratio scalediffuse="false">scale</aspectratio>
-							<texture background="true" diffuse="lumen/mask_poster.png">$INFO[Window(Home).Property(lumen.trip.mnumo.poster)]</texture>
-						</control>
+					<control type="image">
+						<left>20</left>
+						<top>20</top>
+						<width>220</width>
+						<height>330</height>
+						<texture diffuse="lumen/mask_poster.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
+					</control>
+					<control type="image">
+						<left>20</left>
+						<top>20</top>
+						<width>220</width>
+						<height>330</height>
+						<aspectratio scalediffuse="false">scale</aspectratio>
+						<texture background="true" diffuse="lumen/mask_poster.png" fallback="lumen/card_no_film.png">$INFO[Window(Home).Property(lumen.trip.mnumo.poster)]</texture>
 					</control>
 				</control>
 			</control>
@@ -14506,6 +14726,7 @@
 	</variable>
 	<include name="L_StyledLeaves_num">
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_num]">SetProperty(lumen.trip.look,num,home)</onclick>
+		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_num] + Container.ListItem.Property(extra)">SetProperty(lumen.trip.numo.bare,$ESCINFO[Container.ListItem.Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_num] + Container.ListItem.Property(extra)">SetProperty(lumen.trip.numo.extra,$ESCINFO[Container.ListItem.Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_num]">SetProperty(lumen.trip.numo.label,$ESCINFO[Container.ListItem.Label],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_num] + Container.ListItem.Property(extra)">SetProperty(lumen.trip.numo.mark,$ESCINFO[Container.ListItem.Property(mark)],home)</onclick>
@@ -14513,6 +14734,7 @@
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_num]">SetProperty(lumen.trip.numo.rank,$ESCINFO[Container.ListItem.Property(rank)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_num] + Container.ListItem.Property(extra)">SetProperty(lumen.trip.numo.subs_code,$ESCINFO[Container.ListItem.Property(subs_code)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_num] + Container.ListItem.Property(extra)">SetProperty(lumen.trip.numo.subs_es,$ESCINFO[Container.ListItem.Property(subs_es)],home)</onclick>
+		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_num] + Container.ListItemPosition(0).Property(extra)">SetProperty(lumen.trip.num0.bare,$ESCINFO[Container.ListItemPosition(0).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_num] + Container.ListItemPosition(0).Property(extra)">SetProperty(lumen.trip.num0.extra,$ESCINFO[Container.ListItemPosition(0).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_num]">SetProperty(lumen.trip.num0.label,$ESCINFO[Container.ListItemPosition(0).Label],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_num] + Container.ListItemPosition(0).Property(extra)">SetProperty(lumen.trip.num0.mark,$ESCINFO[Container.ListItemPosition(0).Property(mark)],home)</onclick>
@@ -14520,6 +14742,7 @@
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_num]">SetProperty(lumen.trip.num0.rank,$ESCINFO[Container.ListItemPosition(0).Property(rank)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_num] + Container.ListItemPosition(0).Property(extra)">SetProperty(lumen.trip.num0.subs_code,$ESCINFO[Container.ListItemPosition(0).Property(subs_code)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_num] + Container.ListItemPosition(0).Property(extra)">SetProperty(lumen.trip.num0.subs_es,$ESCINFO[Container.ListItemPosition(0).Property(subs_es)],home)</onclick>
+		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_num] + Container.ListItemPosition(1).Property(extra)">SetProperty(lumen.trip.num1.bare,$ESCINFO[Container.ListItemPosition(1).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_num] + Container.ListItemPosition(1).Property(extra)">SetProperty(lumen.trip.num1.extra,$ESCINFO[Container.ListItemPosition(1).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_num]">SetProperty(lumen.trip.num1.label,$ESCINFO[Container.ListItemPosition(1).Label],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_num] + Container.ListItemPosition(1).Property(extra)">SetProperty(lumen.trip.num1.mark,$ESCINFO[Container.ListItemPosition(1).Property(mark)],home)</onclick>
@@ -14527,6 +14750,7 @@
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_num]">SetProperty(lumen.trip.num1.rank,$ESCINFO[Container.ListItemPosition(1).Property(rank)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_num] + Container.ListItemPosition(1).Property(extra)">SetProperty(lumen.trip.num1.subs_code,$ESCINFO[Container.ListItemPosition(1).Property(subs_code)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_num] + Container.ListItemPosition(1).Property(extra)">SetProperty(lumen.trip.num1.subs_es,$ESCINFO[Container.ListItemPosition(1).Property(subs_es)],home)</onclick>
+		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_num] + Container.ListItemPosition(2).Property(extra)">SetProperty(lumen.trip.num2.bare,$ESCINFO[Container.ListItemPosition(2).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_num] + Container.ListItemPosition(2).Property(extra)">SetProperty(lumen.trip.num2.extra,$ESCINFO[Container.ListItemPosition(2).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_num]">SetProperty(lumen.trip.num2.label,$ESCINFO[Container.ListItemPosition(2).Label],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_num] + Container.ListItemPosition(2).Property(extra)">SetProperty(lumen.trip.num2.mark,$ESCINFO[Container.ListItemPosition(2).Property(mark)],home)</onclick>
@@ -14534,6 +14758,7 @@
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_num]">SetProperty(lumen.trip.num2.rank,$ESCINFO[Container.ListItemPosition(2).Property(rank)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_num] + Container.ListItemPosition(2).Property(extra)">SetProperty(lumen.trip.num2.subs_code,$ESCINFO[Container.ListItemPosition(2).Property(subs_code)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_num] + Container.ListItemPosition(2).Property(extra)">SetProperty(lumen.trip.num2.subs_es,$ESCINFO[Container.ListItemPosition(2).Property(subs_es)],home)</onclick>
+		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_num] + Container.ListItemPosition(3).Property(extra)">SetProperty(lumen.trip.num3.bare,$ESCINFO[Container.ListItemPosition(3).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_num] + Container.ListItemPosition(3).Property(extra)">SetProperty(lumen.trip.num3.extra,$ESCINFO[Container.ListItemPosition(3).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_num]">SetProperty(lumen.trip.num3.label,$ESCINFO[Container.ListItemPosition(3).Label],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_num] + Container.ListItemPosition(3).Property(extra)">SetProperty(lumen.trip.num3.mark,$ESCINFO[Container.ListItemPosition(3).Property(mark)],home)</onclick>
@@ -14541,6 +14766,7 @@
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_num]">SetProperty(lumen.trip.num3.rank,$ESCINFO[Container.ListItemPosition(3).Property(rank)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_num] + Container.ListItemPosition(3).Property(extra)">SetProperty(lumen.trip.num3.subs_code,$ESCINFO[Container.ListItemPosition(3).Property(subs_code)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_num] + Container.ListItemPosition(3).Property(extra)">SetProperty(lumen.trip.num3.subs_es,$ESCINFO[Container.ListItemPosition(3).Property(subs_es)],home)</onclick>
+		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_num] + Container.ListItemPosition(4).Property(extra)">SetProperty(lumen.trip.num4.bare,$ESCINFO[Container.ListItemPosition(4).Property(bare)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_num] + Container.ListItemPosition(4).Property(extra)">SetProperty(lumen.trip.num4.extra,$ESCINFO[Container.ListItemPosition(4).Property(extra)],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_num]">SetProperty(lumen.trip.num4.label,$ESCINFO[Container.ListItemPosition(4).Label],home)</onclick>
 		<onclick condition="$EXP[L_TripLeaves] + $EXP[L_On_num] + Container.ListItemPosition(4).Property(extra)">SetProperty(lumen.trip.num4.mark,$ESCINFO[Container.ListItemPosition(4).Property(mark)],home)</onclick>

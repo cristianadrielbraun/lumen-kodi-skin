@@ -279,7 +279,7 @@ def drawn(e, params=()):
 		return text
 	if e.tag == 'include':
 		name = e.get('content') or e.text.strip()
-		if name in ('L_FadeTime', 'L_PicStays', 'L_BareFades', 'L_MusicBareFades') or name.startswith('L_Tab'):  # these pictures are on the screen already, and no tab changes (build_home.py tab_moves)
+		if name in ('L_FadeTime', 'L_PicStays', 'L_PicAgain', 'L_ReadAgain', 'L_BareFades', 'L_MusicBareFades') or name.startswith('L_Tab'):  # these pictures are on the screen already, and no tab changes (build_home.py tab_moves)
 			return []
 		found = next(i for i in LUMEN if i.tag == 'include' and i.get('name') == name)
 		given = {p.get('name'): p.get('default') or p.text or '' for p in found if p.tag == 'param'}
@@ -1961,7 +1961,7 @@ def walls(wall):
 	middle_ = '%d,%d' % (20 + POSTERS.picture[0] // 2, 20 + POSTERS.picture[1] // 2)
 	def wall_card(name, told, here, place, *more):
 		"""An include: the $PARAM[c]-th card, L_WallPoster's; more: over it."""
-		first, second, extras = [d for c in ET.fromstring('\n'.join(library.poster().lines())) for d in drawn(c)]
+		first, second, extras = [d for part in library.poster() for c in ET.fromstring('\n'.join(part.lines())) for d in drawn(c)]
 		own = lambda e: of_card(e, told, '%s_wall%s' % (place, NTH))
 		body = [own(first), own(second)]
 		of_extras[0] = True
@@ -2022,7 +2022,8 @@ def lined(wall):
 
 	def line(name, told, here, place):
 		"""An include: the $PARAM[c]-th line on the screen."""
-		row = lambda lit: [of_card(e, told, '%s_line%s' % (place, NTH)) for e in library.line_row(p, lit, still=True)]
+		pic = lambda: [of_card(d, told, '%s_line%s' % (place, NTH)) for d in drawn(ET.fromstring('\n'.join(library.line_poster(still=True).lines())))]
+		row = lambda lit: [*pic(), *[of_card(e, told, '%s_line%s' % (place, NTH)) for e in library.line_row(p, lit)]]
 		return include(name, control('group', vis('!String.IsEmpty(%s)' % told('label', False)), control('group', vis('!' + here(NTH)), *row(False)), control('group', vis(here(NTH)), image(0, 0, p.w, p.row, 'lumen/list_pill.png', 'lumen_focus', '32'), *row(True))), params={'c': '0', 'd': '1'})
 
 	def lines_of(name, here, own, others):
@@ -2043,7 +2044,7 @@ def lined(wall):
 	from_line = lambda what, asked: 'Container.ListItemPosition(%s).%s' % (NTH, 'Label' if what == 'label' else 'Property(%s)' % what)
 	# to a collection's list: the small poster grows into the first place there
 	flies = lambda n: from_there('%s + %s' % (UNROLLS, at(n)), slides('%d,%d' % (p.x + px - lx, p.y + p.row * n + py - ly), '0,0', ROLLING), effect('zoom', '%.1f' % (100 * pw / lw), '100', str(ROLLING), center='%d,%d' % (lx, ly), **OUT))
-	first = lambda *more: control('group', *more, *[control('image', *box(lx, ly, lw, lh), E('aspectratio', 'scale', scalediffuse='false') if picture else None, E('texture', texture, diffuse='lumen/' + POSTERS.mask, colordiffuse=colour, **({'background': 'true'} if picture else {})))
+	first = lambda *more: control('group', *more, *[control('image', *box(lx, ly, lw, lh), E('aspectratio', 'scale', scalediffuse='false') if picture else None, E('texture', texture, diffuse='lumen/' + POSTERS.mask, colordiffuse=colour, **({'background': 'true', 'fallback': NO_POSTER} if picture else {})))
 		for picture, texture, colour in ((False, 'lumen/white.png', 'FF1F1F22'), (True, '$INFO[%s]' % kept('v.poster'), None))])
 	body = [line('L_LineOut', from_kept('v'), at, 'kept'), line('L_LineIn', from_line, is_at, 'list'),
 		include('L_WallLeft', standing(FROM_WALL, GOING, use('L_HomeTops', where=FROM_WALL), *around_wall(wall)(FROM_WALL), control('group', leaves_up(FROM_WALL), beside()),

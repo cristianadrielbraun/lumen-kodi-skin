@@ -1023,6 +1023,9 @@
 							<param name="before" value="false" />
 							<param name="since" value="String.IsEqual(Window(Home).Property(lumen.lib.at),movies) | String.IsEqual(Window(Home).Property(lumen.lib.at),tv) | String.IsEqual(Window(Home).Property(lumen.lib.at),sets) | String.IsEqual(Window(Home).Property(lumen.lib.at),downloads) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage)" />
 						</include>
+						<include content="L_ReadAgain">
+							<param name="id" value="1414" />
+						</include>
 						<control type="group">
 							<include condition="!Skin.HasSetting(lumen_lite)">L_WallsBack</include>
 							<control type="group">
@@ -1074,16 +1077,26 @@
 												<top>6</top>
 												<width>40</width>
 												<height>60</height>
-												<texture diffuse="lumen/mask_poster_small.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
+												<texture diffuse="lumen/mask_poster_small.png" colordiffuse="40808085">lumen/white.png</texture>
 											</control>
 											<control type="image">
 												<left>30</left>
 												<top>6</top>
 												<width>40</width>
 												<height>60</height>
-												<aspectratio scalediffuse="false">scale</aspectratio>
-												<texture diffuse="lumen/mask_poster_small.png" background="true">$INFO[ListItem.Property(poster)]</texture>
+												<include>L_PicArrives</include>
+												<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[ListItem.Property(poster)]</texture>
 											</control>
+											<include content="L_PicAgain">
+												<param name="id" value="1414" />
+												<param name="left" value="30" />
+												<param name="top" value="6" />
+												<param name="w" value="40" />
+												<param name="h" value="60" />
+												<param name="mask" value="mask_poster_small.png" />
+												<param name="none" value="lumen/card_no_film.png" />
+												<param name="picture" value="$INFO[ListItem.Property(poster)]" />
+											</include>
 										</control>
 										<control type="label">
 											<left>88</left>
@@ -1172,27 +1185,37 @@
 											<visible>![Control.HasFocus(1414) | [!Control.IsVisible(1414) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1414))]]</visible>
 										</control>
 										<control type="group">
+											<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
+											<control type="image">
+												<left>30</left>
+												<top>6</top>
+												<width>40</width>
+												<height>60</height>
+												<texture diffuse="lumen/mask_poster_small.png" colordiffuse="40808085">lumen/white.png</texture>
+											</control>
+											<control type="image">
+												<left>30</left>
+												<top>6</top>
+												<width>40</width>
+												<height>60</height>
+												<include>L_PicArrives</include>
+												<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[ListItem.Property(poster)]</texture>
+											</control>
+											<include content="L_PicStays">
+												<param name="id" value="1414" />
+												<param name="left" value="30" />
+												<param name="top" value="6" />
+												<param name="w" value="40" />
+												<param name="h" value="60" />
+												<param name="mask" value="mask_poster_small.png" />
+												<param name="none" value="lumen/card_no_film.png" />
+												<param name="picture" value="$INFO[ListItem.Property(poster)]" />
+											</include>
+										</control>
+										<control type="group">
 											<include content="L_InkUnder">
 												<param name="of" value="1414" />
 											</include>
-											<control type="group">
-												<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
-												<control type="image">
-													<left>30</left>
-													<top>6</top>
-													<width>40</width>
-													<height>60</height>
-													<texture diffuse="lumen/mask_poster_small.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
-												</control>
-												<control type="image">
-													<left>30</left>
-													<top>6</top>
-													<width>40</width>
-													<height>60</height>
-													<aspectratio scalediffuse="false">scale</aspectratio>
-													<texture diffuse="lumen/mask_poster_small.png" background="true">$INFO[ListItem.Property(poster)]</texture>
-												</control>
-											</control>
 											<control type="label">
 												<left>88</left>
 												<top>0</top>
@@ -1262,24 +1285,6 @@
 										</control>
 										<control type="group">
 											<visible>![Control.HasFocus(1414) | [!Control.IsVisible(1414) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1414))]]</visible>
-											<control type="group">
-												<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
-												<control type="image">
-													<left>30</left>
-													<top>6</top>
-													<width>40</width>
-													<height>60</height>
-													<texture diffuse="lumen/mask_poster_small.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
-												</control>
-												<control type="image">
-													<left>30</left>
-													<top>6</top>
-													<width>40</width>
-													<height>60</height>
-													<aspectratio scalediffuse="false">scale</aspectratio>
-													<texture diffuse="lumen/mask_poster_small.png" background="true">$INFO[ListItem.Property(poster)]</texture>
-												</control>
-											</control>
 											<control type="label">
 												<left>88</left>
 												<top>0</top>
@@ -1353,24 +1358,6 @@
 											</include>
 											<control type="group">
 												<visible>[Control.HasFocus(1414) | [!Control.IsVisible(1414) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1414))]]</visible>
-												<control type="group">
-													<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
-													<control type="image">
-														<left>30</left>
-														<top>6</top>
-														<width>40</width>
-														<height>60</height>
-														<texture diffuse="lumen/mask_poster_small.png" colordiffuse="26000000">lumen/white.png</texture>
-													</control>
-													<control type="image">
-														<left>30</left>
-														<top>6</top>
-														<width>40</width>
-														<height>60</height>
-														<aspectratio scalediffuse="false">scale</aspectratio>
-														<texture diffuse="lumen/mask_poster_small.png" background="true">$INFO[ListItem.Property(poster)]</texture>
-													</control>
-												</control>
 												<control type="label">
 													<left>88</left>
 													<top>0</top>
@@ -2131,6 +2118,9 @@
 								<onunfocus>ClearProperty(lumen.on.Includes_LumenLibraryTab.1490,home)</onunfocus>
 							</control>
 						</control>
+						<include content="L_ReadAgain">
+							<param name="id" value="1411" />
+						</include>
 						<control type="group">
 							<include condition="!Skin.HasSetting(lumen_lite)">L_WallsBack</include>
 							<control type="group">
@@ -2182,16 +2172,26 @@
 												<top>6</top>
 												<width>40</width>
 												<height>60</height>
-												<texture diffuse="lumen/mask_poster_small.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
+												<texture diffuse="lumen/mask_poster_small.png" colordiffuse="40808085">lumen/white.png</texture>
 											</control>
 											<control type="image">
 												<left>30</left>
 												<top>6</top>
 												<width>40</width>
 												<height>60</height>
-												<aspectratio scalediffuse="false">scale</aspectratio>
-												<texture diffuse="lumen/mask_poster_small.png" background="true">$INFO[ListItem.Property(poster)]</texture>
+												<include>L_PicArrives</include>
+												<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[ListItem.Property(poster)]</texture>
 											</control>
+											<include content="L_PicAgain">
+												<param name="id" value="1411" />
+												<param name="left" value="30" />
+												<param name="top" value="6" />
+												<param name="w" value="40" />
+												<param name="h" value="60" />
+												<param name="mask" value="mask_poster_small.png" />
+												<param name="none" value="lumen/card_no_film.png" />
+												<param name="picture" value="$INFO[ListItem.Property(poster)]" />
+											</include>
 										</control>
 										<control type="label">
 											<left>88</left>
@@ -2280,27 +2280,37 @@
 											<visible>![Control.HasFocus(1411) | [!Control.IsVisible(1411) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1411))]]</visible>
 										</control>
 										<control type="group">
+											<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
+											<control type="image">
+												<left>30</left>
+												<top>6</top>
+												<width>40</width>
+												<height>60</height>
+												<texture diffuse="lumen/mask_poster_small.png" colordiffuse="40808085">lumen/white.png</texture>
+											</control>
+											<control type="image">
+												<left>30</left>
+												<top>6</top>
+												<width>40</width>
+												<height>60</height>
+												<include>L_PicArrives</include>
+												<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[ListItem.Property(poster)]</texture>
+											</control>
+											<include content="L_PicStays">
+												<param name="id" value="1411" />
+												<param name="left" value="30" />
+												<param name="top" value="6" />
+												<param name="w" value="40" />
+												<param name="h" value="60" />
+												<param name="mask" value="mask_poster_small.png" />
+												<param name="none" value="lumen/card_no_film.png" />
+												<param name="picture" value="$INFO[ListItem.Property(poster)]" />
+											</include>
+										</control>
+										<control type="group">
 											<include content="L_InkUnder">
 												<param name="of" value="1411" />
 											</include>
-											<control type="group">
-												<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
-												<control type="image">
-													<left>30</left>
-													<top>6</top>
-													<width>40</width>
-													<height>60</height>
-													<texture diffuse="lumen/mask_poster_small.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
-												</control>
-												<control type="image">
-													<left>30</left>
-													<top>6</top>
-													<width>40</width>
-													<height>60</height>
-													<aspectratio scalediffuse="false">scale</aspectratio>
-													<texture diffuse="lumen/mask_poster_small.png" background="true">$INFO[ListItem.Property(poster)]</texture>
-												</control>
-											</control>
 											<control type="label">
 												<left>88</left>
 												<top>0</top>
@@ -2370,24 +2380,6 @@
 										</control>
 										<control type="group">
 											<visible>![Control.HasFocus(1411) | [!Control.IsVisible(1411) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1411))]]</visible>
-											<control type="group">
-												<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
-												<control type="image">
-													<left>30</left>
-													<top>6</top>
-													<width>40</width>
-													<height>60</height>
-													<texture diffuse="lumen/mask_poster_small.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
-												</control>
-												<control type="image">
-													<left>30</left>
-													<top>6</top>
-													<width>40</width>
-													<height>60</height>
-													<aspectratio scalediffuse="false">scale</aspectratio>
-													<texture diffuse="lumen/mask_poster_small.png" background="true">$INFO[ListItem.Property(poster)]</texture>
-												</control>
-											</control>
 											<control type="label">
 												<left>88</left>
 												<top>0</top>
@@ -2461,24 +2453,6 @@
 											</include>
 											<control type="group">
 												<visible>[Control.HasFocus(1411) | [!Control.IsVisible(1411) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1411))]]</visible>
-												<control type="group">
-													<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
-													<control type="image">
-														<left>30</left>
-														<top>6</top>
-														<width>40</width>
-														<height>60</height>
-														<texture diffuse="lumen/mask_poster_small.png" colordiffuse="26000000">lumen/white.png</texture>
-													</control>
-													<control type="image">
-														<left>30</left>
-														<top>6</top>
-														<width>40</width>
-														<height>60</height>
-														<aspectratio scalediffuse="false">scale</aspectratio>
-														<texture diffuse="lumen/mask_poster_small.png" background="true">$INFO[ListItem.Property(poster)]</texture>
-													</control>
-												</control>
 												<control type="label">
 													<left>88</left>
 													<top>0</top>
@@ -2698,6 +2672,9 @@
 							<param name="before" value="String.IsEqual(Window(Home).Property(lumen.lib.at),all) | String.IsEqual(Window(Home).Property(lumen.lib.at),movies)" />
 							<param name="since" value="String.IsEqual(Window(Home).Property(lumen.lib.at),sets) | String.IsEqual(Window(Home).Property(lumen.lib.at),downloads) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage)" />
 						</include>
+						<include content="L_ReadAgain">
+							<param name="id" value="1412" />
+						</include>
 						<control type="group">
 							<include condition="!Skin.HasSetting(lumen_lite)">L_WallsBack</include>
 							<control type="group">
@@ -2749,16 +2726,26 @@
 												<top>6</top>
 												<width>40</width>
 												<height>60</height>
-												<texture diffuse="lumen/mask_poster_small.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
+												<texture diffuse="lumen/mask_poster_small.png" colordiffuse="40808085">lumen/white.png</texture>
 											</control>
 											<control type="image">
 												<left>30</left>
 												<top>6</top>
 												<width>40</width>
 												<height>60</height>
-												<aspectratio scalediffuse="false">scale</aspectratio>
-												<texture diffuse="lumen/mask_poster_small.png" background="true">$INFO[ListItem.Property(poster)]</texture>
+												<include>L_PicArrives</include>
+												<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[ListItem.Property(poster)]</texture>
 											</control>
+											<include content="L_PicAgain">
+												<param name="id" value="1412" />
+												<param name="left" value="30" />
+												<param name="top" value="6" />
+												<param name="w" value="40" />
+												<param name="h" value="60" />
+												<param name="mask" value="mask_poster_small.png" />
+												<param name="none" value="lumen/card_no_film.png" />
+												<param name="picture" value="$INFO[ListItem.Property(poster)]" />
+											</include>
 										</control>
 										<control type="label">
 											<left>88</left>
@@ -2847,27 +2834,37 @@
 											<visible>![Control.HasFocus(1412) | [!Control.IsVisible(1412) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1412))]]</visible>
 										</control>
 										<control type="group">
+											<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
+											<control type="image">
+												<left>30</left>
+												<top>6</top>
+												<width>40</width>
+												<height>60</height>
+												<texture diffuse="lumen/mask_poster_small.png" colordiffuse="40808085">lumen/white.png</texture>
+											</control>
+											<control type="image">
+												<left>30</left>
+												<top>6</top>
+												<width>40</width>
+												<height>60</height>
+												<include>L_PicArrives</include>
+												<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[ListItem.Property(poster)]</texture>
+											</control>
+											<include content="L_PicStays">
+												<param name="id" value="1412" />
+												<param name="left" value="30" />
+												<param name="top" value="6" />
+												<param name="w" value="40" />
+												<param name="h" value="60" />
+												<param name="mask" value="mask_poster_small.png" />
+												<param name="none" value="lumen/card_no_film.png" />
+												<param name="picture" value="$INFO[ListItem.Property(poster)]" />
+											</include>
+										</control>
+										<control type="group">
 											<include content="L_InkUnder">
 												<param name="of" value="1412" />
 											</include>
-											<control type="group">
-												<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
-												<control type="image">
-													<left>30</left>
-													<top>6</top>
-													<width>40</width>
-													<height>60</height>
-													<texture diffuse="lumen/mask_poster_small.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
-												</control>
-												<control type="image">
-													<left>30</left>
-													<top>6</top>
-													<width>40</width>
-													<height>60</height>
-													<aspectratio scalediffuse="false">scale</aspectratio>
-													<texture diffuse="lumen/mask_poster_small.png" background="true">$INFO[ListItem.Property(poster)]</texture>
-												</control>
-											</control>
 											<control type="label">
 												<left>88</left>
 												<top>0</top>
@@ -2937,24 +2934,6 @@
 										</control>
 										<control type="group">
 											<visible>![Control.HasFocus(1412) | [!Control.IsVisible(1412) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1412))]]</visible>
-											<control type="group">
-												<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
-												<control type="image">
-													<left>30</left>
-													<top>6</top>
-													<width>40</width>
-													<height>60</height>
-													<texture diffuse="lumen/mask_poster_small.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
-												</control>
-												<control type="image">
-													<left>30</left>
-													<top>6</top>
-													<width>40</width>
-													<height>60</height>
-													<aspectratio scalediffuse="false">scale</aspectratio>
-													<texture diffuse="lumen/mask_poster_small.png" background="true">$INFO[ListItem.Property(poster)]</texture>
-												</control>
-											</control>
 											<control type="label">
 												<left>88</left>
 												<top>0</top>
@@ -3028,24 +3007,6 @@
 											</include>
 											<control type="group">
 												<visible>[Control.HasFocus(1412) | [!Control.IsVisible(1412) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1412))]]</visible>
-												<control type="group">
-													<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
-													<control type="image">
-														<left>30</left>
-														<top>6</top>
-														<width>40</width>
-														<height>60</height>
-														<texture diffuse="lumen/mask_poster_small.png" colordiffuse="26000000">lumen/white.png</texture>
-													</control>
-													<control type="image">
-														<left>30</left>
-														<top>6</top>
-														<width>40</width>
-														<height>60</height>
-														<aspectratio scalediffuse="false">scale</aspectratio>
-														<texture diffuse="lumen/mask_poster_small.png" background="true">$INFO[ListItem.Property(poster)]</texture>
-													</control>
-												</control>
 												<control type="label">
 													<left>88</left>
 													<top>0</top>
@@ -3265,6 +3226,9 @@
 							<param name="before" value="String.IsEqual(Window(Home).Property(lumen.lib.at),all) | String.IsEqual(Window(Home).Property(lumen.lib.at),movies) | String.IsEqual(Window(Home).Property(lumen.lib.at),tv)" />
 							<param name="since" value="String.IsEqual(Window(Home).Property(lumen.lib.at),downloads) | String.IsEqual(Window(Home).Property(lumen.lib.at),manage)" />
 						</include>
+						<include content="L_ReadAgain">
+							<param name="id" value="1413" />
+						</include>
 						<control type="group">
 							<include condition="!Skin.HasSetting(lumen_lite)">L_WallsBack</include>
 							<control type="group">
@@ -3316,16 +3280,26 @@
 												<top>6</top>
 												<width>40</width>
 												<height>60</height>
-												<texture diffuse="lumen/mask_poster_small.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
+												<texture diffuse="lumen/mask_poster_small.png" colordiffuse="40808085">lumen/white.png</texture>
 											</control>
 											<control type="image">
 												<left>30</left>
 												<top>6</top>
 												<width>40</width>
 												<height>60</height>
-												<aspectratio scalediffuse="false">scale</aspectratio>
-												<texture diffuse="lumen/mask_poster_small.png" background="true">$INFO[ListItem.Property(poster)]</texture>
+												<include>L_PicArrives</include>
+												<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[ListItem.Property(poster)]</texture>
 											</control>
+											<include content="L_PicAgain">
+												<param name="id" value="1413" />
+												<param name="left" value="30" />
+												<param name="top" value="6" />
+												<param name="w" value="40" />
+												<param name="h" value="60" />
+												<param name="mask" value="mask_poster_small.png" />
+												<param name="none" value="lumen/card_no_film.png" />
+												<param name="picture" value="$INFO[ListItem.Property(poster)]" />
+											</include>
 										</control>
 										<control type="label">
 											<left>88</left>
@@ -3414,27 +3388,37 @@
 											<visible>![Control.HasFocus(1413) | [!Control.IsVisible(1413) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1413))]]</visible>
 										</control>
 										<control type="group">
+											<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
+											<control type="image">
+												<left>30</left>
+												<top>6</top>
+												<width>40</width>
+												<height>60</height>
+												<texture diffuse="lumen/mask_poster_small.png" colordiffuse="40808085">lumen/white.png</texture>
+											</control>
+											<control type="image">
+												<left>30</left>
+												<top>6</top>
+												<width>40</width>
+												<height>60</height>
+												<include>L_PicArrives</include>
+												<texture background="true" diffuse="lumen/mask_poster_small.png" fallback="lumen/card_no_film.png">$INFO[ListItem.Property(poster)]</texture>
+											</control>
+											<include content="L_PicStays">
+												<param name="id" value="1413" />
+												<param name="left" value="30" />
+												<param name="top" value="6" />
+												<param name="w" value="40" />
+												<param name="h" value="60" />
+												<param name="mask" value="mask_poster_small.png" />
+												<param name="none" value="lumen/card_no_film.png" />
+												<param name="picture" value="$INFO[ListItem.Property(poster)]" />
+											</include>
+										</control>
+										<control type="group">
 											<include content="L_InkUnder">
 												<param name="of" value="1413" />
 											</include>
-											<control type="group">
-												<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
-												<control type="image">
-													<left>30</left>
-													<top>6</top>
-													<width>40</width>
-													<height>60</height>
-													<texture diffuse="lumen/mask_poster_small.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
-												</control>
-												<control type="image">
-													<left>30</left>
-													<top>6</top>
-													<width>40</width>
-													<height>60</height>
-													<aspectratio scalediffuse="false">scale</aspectratio>
-													<texture diffuse="lumen/mask_poster_small.png" background="true">$INFO[ListItem.Property(poster)]</texture>
-												</control>
-											</control>
 											<control type="label">
 												<left>88</left>
 												<top>0</top>
@@ -3504,24 +3488,6 @@
 										</control>
 										<control type="group">
 											<visible>![Control.HasFocus(1413) | [!Control.IsVisible(1413) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1413))]]</visible>
-											<control type="group">
-												<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
-												<control type="image">
-													<left>30</left>
-													<top>6</top>
-													<width>40</width>
-													<height>60</height>
-													<texture diffuse="lumen/mask_poster_small.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
-												</control>
-												<control type="image">
-													<left>30</left>
-													<top>6</top>
-													<width>40</width>
-													<height>60</height>
-													<aspectratio scalediffuse="false">scale</aspectratio>
-													<texture diffuse="lumen/mask_poster_small.png" background="true">$INFO[ListItem.Property(poster)]</texture>
-												</control>
-											</control>
 											<control type="label">
 												<left>88</left>
 												<top>0</top>
@@ -3595,24 +3561,6 @@
 											</include>
 											<control type="group">
 												<visible>[Control.HasFocus(1413) | [!Control.IsVisible(1413) + !String.IsEmpty(Window(Home).Property(lumen.on.Includes_LumenLibraryTab.1413))]]</visible>
-												<control type="group">
-													<visible>![!String.IsEmpty(Window(Home).Property(lumen.over.hold))]</visible>
-													<control type="image">
-														<left>30</left>
-														<top>6</top>
-														<width>40</width>
-														<height>60</height>
-														<texture diffuse="lumen/mask_poster_small.png" colordiffuse="26000000">lumen/white.png</texture>
-													</control>
-													<control type="image">
-														<left>30</left>
-														<top>6</top>
-														<width>40</width>
-														<height>60</height>
-														<aspectratio scalediffuse="false">scale</aspectratio>
-														<texture diffuse="lumen/mask_poster_small.png" background="true">$INFO[ListItem.Property(poster)]</texture>
-													</control>
-												</control>
 												<control type="label">
 													<left>88</left>
 													<top>0</top>
@@ -4357,7 +4305,7 @@
 								<param name="time" value="200" />
 							</include>
 							<aspectratio scalediffuse="false">scale</aspectratio>
-							<texture diffuse="lumen/mask_landscape.png" background="true">$VAR[L_LibraryArt]</texture>
+							<texture diffuse="lumen/mask_landscape.png" background="true" fallback="lumen/card_no_still.png">$VAR[L_LibraryArt]</texture>
 						</control>
 						<control type="label">
 							<left>1180</left>

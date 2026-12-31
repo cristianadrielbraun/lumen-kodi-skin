@@ -183,7 +183,7 @@ def sets(params):
 		out.append(cards.Card(saga.name, cards.PLUGIN + urlencode({'action': 'mine_set', 'id': saga.id}), dict(
 			shown, more='true', query=urlencode({'action': 'mine_set', 'id': saga.id}), plot=wrap.lines(saga.plot), label2=tally if rating else '', genre=span if rating else '', rating=rating,
 			facts=facts, brief=facts, what=t('%d of %d') % (have, every), **_lines_of(saga, sizes, params), badge=t('%d of %d') % (have, every) if have < every else '', watched='1' if seen else '',
-			extra='1' if seen or have < every else '', rev=params.get('v') or '', jump=at.get(n, '')), art=shown))
+			rev=params.get('v') or '', jump=at.get(n, ''), **{'extra': '1' if seen or have < every else '', **cards.missing(saga.name, shown)}), art=shown))
 	return out
 
 

@@ -132,18 +132,18 @@ def _sort(wall):
 
 
 def _first(some, wall=None):
-	"""The posters of the first of these titles, as that wall has them (mine.page()); None: the last ones that came."""
-	from lumen import mine
+	"""The posters of the first of these titles, as that wall has them (mine.page()), or the drawing of one without; None: the last ones that came."""
+	from lumen import cards, mine
 	some, by = sorted(some, key=lambda title: title.added, reverse=True), mine.ORDERS.get(_sort(wall)) if wall else None
 	items = mine.shown(some if by else some[:FLYING])
 	if by:
 		items = [item for _, item in sorted(zip(some, items), key=lambda pair: by(*pair))[:FLYING]]
-	return [item['art'].get('poster') or '' for item in items]
+	return [item['art'].get('poster') or cards.NO_POSTER for item in items]
 
 
 def _tiles(movies, shows):
 	"""[{kind, name...}] of what there is."""
-	from lumen import browse, downloads, identify, mine
+	from lumen import browse, cards, downloads, identify, mine
 	pictures = lambda some, wall: {'p%d' % n: poster for n, poster in enumerate(_first(some, wall), 1)}
 	out = []
 	unseen = [title for title in movies + shows if not title.done]
@@ -153,7 +153,7 @@ def _tiles(movies, shows):
 			out.append(dict(kind=kind, name=name, big=mine._number(len(some)), many=len(some), **pictures(some, wall)))
 	sagas = browse.sagas(movies)
 	if sagas:
-		out.append(dict(kind='sets', name=t('Collections'), big=mine._number(len(sagas)), many=len(sagas), **{'p%d' % n: saga.poster or saga.yours[0].poster for n, saga in enumerate(sagas[:FLYING], 1)}))
+		out.append(dict(kind='sets', name=t('Collections'), big=mine._number(len(sagas)), many=len(sagas), **{'p%d' % n: saga.poster or saga.yours[0].poster or cards.NO_POSTER for n, saga in enumerate(sagas[:FLYING], 1)}))
 	on, jobs = downloads.enabled(), downloads.index().values()
 	if on:
 		out.append(_downloads())
