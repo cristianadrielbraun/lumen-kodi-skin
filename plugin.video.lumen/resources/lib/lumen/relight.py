@@ -11,7 +11,8 @@ import xbmcgui
 
 from lumen import config
 
-NOTED, WINDOW = 'lumen.unlit', 1187
+NOTED, WINDOW, NOWHERE = 'lumen.unlit', 1187, 9016  # that: a button of Home's that does nothing (tools/build_pages.py)
+BELOW = 10  # times
 _lock, _thread, _latest = threading.Lock(), None, None
 
 
@@ -33,7 +34,7 @@ def told(method, data):
 
 def rows(full, of):
 	"""Home's Music tab gets or loses rows: these places of so many have cards then. The rows below move, and Kodi leaves the one in focus wherever that
-	takes it, with the ring round nothing. The window has the page go to it as well."""
+	takes it, with the ring round nothing. The window has the page go to it as well. While a page of the music lies over Home it is done below that, so nothing of it is seen."""
 	global _latest
 	if not config.skin_before(0, 84):
 		_latest = full, of
@@ -42,7 +43,7 @@ def rows(full, of):
 
 def _settle(this):
 	full, of = this
-	monitor, seen = xbmc.Monitor(), 0
+	monitor, seen, below = xbmc.Monitor(), 0, 0
 	there = ' + '.join(['String.IsEqual(Window(Home).Property(lumen.page),music)'] + [
 		'%sString.IsEmpty(Container(9901).ListItemAbsolute(%d).Property(path))' % ('!' if n in full else '', n) for n in range(of)])
 	while _latest is this and not monitor.waitForAbort(.1 if seen else .3):  # Home may come much later: the player is there
@@ -52,6 +53,22 @@ def _settle(this):
 				return xbmc.executebuiltin('ActivateWindow(%d)' % WINDOW)
 		else:
 			seen = 0
+			# what Home's rows have can't be asked while a dialog is over it: again for as long as they take to load
+			if below < BELOW and config.in_front(10000) and xbmc.getCondVisibility('Window.IsActive(1180) + !String.IsEmpty(Window(Home).Property(lumen.mus.at))'):
+				below += 1
+				_again()
+
+
+def _again():
+	"""What the window does, on Home under a dialog: SetFocus would go to that."""
+	home = xbmcgui.Window(10000)
+	try:
+		id = home.getFocusId()
+	except RuntimeError:  # nothing has it
+		return
+	if id in range(2601, 2700):
+		home.setFocusId(NOWHERE)
+		home.setFocusId(id)
 
 
 def _light():

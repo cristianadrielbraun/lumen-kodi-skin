@@ -96,7 +96,7 @@
 		<!-- its logo, facts and plot; on the Surprise page lower (LOWER), below its Movies / TV Shows tabs. In Lite one for all the pages, else one for each (tab_moves) -->
 		<control type="group">
 			<animation effect="slide" end="0,98" time="1" condition="String.IsEqual(Window(Home).Property(lumen.page),surprise)">Conditional</animation>
-			<include condition="!Skin.HasSetting(lumen_lite)">L_BackHero</include>
+			<include condition="!Skin.HasSetting(lumen_lite)">L_BackHero</include><include condition="Skin.HasSetting(lumen_lite) + Skin.HasSetting(lumen_music)">L_MusicBareFades</include>
 			<include content="L_HeroText" condition="Skin.HasSetting(lumen_lite)"><param name="logo" value="$VAR[L_Hero_logo]" /><param name="name" value="$VAR[L_Hero_name]" /><param name="translated" value="$VAR[L_Hero_translated]" /><param name="meta" value="$VAR[L_Hero_meta]" /><param name="plot" value="$VAR[L_Hero_plot]" /><param name="scrolled" value="$VAR[L_Hero_scrolled]" /><param name="rest" value="$EXP[L_Rest]" /><param name="home" value="true" /></include>
 		</control>
 		<control type="group"><visible>String.IsEqual(Window(Home).Property(lumen.page),search)</visible><include content="L_Tab_search" condition="!Skin.HasSetting(lumen_lite)"><param name="delay" value="60" /></include>

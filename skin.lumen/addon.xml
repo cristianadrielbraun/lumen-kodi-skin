@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.97.0" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.97.1" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
-		<import addon="plugin.video.lumen" version="0.75.0"/>
+		<import addon="plugin.video.lumen" version="0.75.1"/>
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false">
 		<res width="1920" height="1536" aspect="1920:1536" folder="xml" />
@@ -32,7 +32,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.97.0: Rows from TMDb, ready to add. In Manage rows, Add a row now has Choose from TMDb: a window with 44 rows for films and 44 for shows, in six tabs. What is new, the best rated ever and by decade, streaming services such as Netflix or Disney+, topics such as heists or time travel, studios or networks, and genres. Each shows its first titles before you add it, and services, topics, studios and genres can go by the most popular, the best rated or the newest. They need no MDBList account. The services and the cinemas are those of your country: Kodi's region, or the one you choose in Lumen settings, General, Metadata, Country.</news>
+		<news>0.97.1: Two small flaws of the Music tab are gone. In Lite, half of a title no longer shows behind the tall rows, Tracks and Stage. And after the first song you ever play, when the row Recently played appears on Home, Back from the album's page finds the selected card in its place, no longer an empty ring for a moment.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>

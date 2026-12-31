@@ -579,7 +579,7 @@ def build():
 	w('\t\t<!-- its logo, facts and plot; on the Surprise page lower (LOWER), below its Movies / TV Shows tabs. In Lite one for all the pages, else one for each (tab_moves) -->')
 	w('\t\t<control type="group">')
 	w('\t\t\t<animation effect="slide" end="0,%d" time="%d" condition="%s">Conditional</animation>' % (LOWER, INSTANT, escape(PAGE % 'surprise')))
-	w('\t\t\t' + inc('L_BackHero'))
+	w('\t\t\t' + inc('L_BackHero') + '<include condition="%s">L_MusicBareFades</include>' % escape('%s + Skin.HasSetting(lumen_music)' % LITE))  # else the music has its own, which does that itself
 	hero_text = lambda of, more, on: '<include content="L_HeroText"%s>%s</include>' % (on, ''.join(
 		[param(n, '$VAR[L_Hero_%s%s]' % (of, n)) for n in ('logo', 'name', 'translated', 'meta', 'plot', 'scrolled')] + [param('rest', '$EXP[L_Rest]'), param('home', 'true')] + more))
 	w('\t\t\t' + hero_text('', [], ' condition="%s"' % LITE))
