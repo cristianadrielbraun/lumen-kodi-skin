@@ -1023,7 +1023,33 @@ def tab_includes():
 			# the rows had the focus a frame ago: before that Kodi still says which one it was the last time, maybe on another page
 			control('group', vis(rows), id='76$PARAM[of]4'),
 			params={**{k: None for k in ('of', 'lit', 'shown')}, **{'at%d' % n: 'false' for n in range(1, ROWS_SEEN)}, **unsaid})
-	return [include('L_TabStays', anim('Hidden', effect('fade', '100', '100', '200'))), *[travel_(places) for places in TAB_PLACES], *[glide(places, time) for places in TAB_PLACES for time in (180, 1)], *[bar(places) for places in TAB_PLACES], *[around_(places) for places in TAB_PLACES],
+
+	def to_wall(places, plain):
+		"""The same to a wall of cards (addon_browser): the light grows to the size of a card, and on the way what fills it goes, so what arrives is the ring around that card.
+		Each piece slides or gets longer, for the corners to stay round and the lines as thick; none lies over another of its kind, which would show as they fade. plain: the cards don't grow."""
+		w, r, line = TAB_PLACES[places], PILL_H // 2, 4
+		zoom, side = (100 if plain else 105) / 100, CARD_ICON + 20
+		first = lambda k: round(WALL_AT[k] + 128 + (10 - 128) * zoom)  # as L_GlideRing's there: 10 px in the cell, around its card's middle
+		wide = high = round(side * zoom)
+		lit, wall = '$PARAM[lit]', '![$PARAM[lit]]'
+		step = lambda x, y, at=wall: use('L_GlideStep', at=at, by='%d,%d' % (x, y), time=str(TRAVELS)) if x or y else None
+		both = lambda kind, start, end, **more: [anim('Conditional', effect(kind, a, b, str(TRAVELS), tween='cubic', easing='out', **more), reversible='false', condition=when) for a, b, when in ((start, end, wall), (end, start, lit))]
+		fades = lambda *ways: [anim('Conditional', effect('fade', a, b, str(time), delay=str(delay)), reversible='false', condition=when) for a, b, time, delay, when in ways]
+		grown = lambda x, y, across, down: both('zoom', '%.4f,%.4f' % (across[0], down[0]), '%.4f,%.4f' % (across[1], down[1]), center='%d,%d' % (x, y))
+		same = 100, 100
+		# only the upper corners of the pill, or the lower ones: Kodi draws no more of a picture cut in nine than has room
+		cap = lambda y, border, *more: control('image', *box(0, y, w, r), E('texture', 'lumen/pill.png', border=border, colordiffuse='lumen_focus'), *more)
+		fill = control('group', *fades(('100', '0', 130, 40, wall), ('0', '100', 120, 0, lit)), *(grown(0, 0, (100, 100 * wide / w), same) if wide != w else []),
+			cap(0, '%d,%d,%d,0' % (r, r, r)), control('image', *box(0, r, w, high - 2 * r), E('texture', 'lumen/white.png', colordiffuse='lumen_focus'), *grown(0, r, same, (0, 100))), cap(r, '%d,0,%d,%d' % (r, r, r), step(0, high - PILL_H)))
+		corner = lambda right, low: control('image', *box(w - r if right else 0, r if low else 0, r, r), E('texture', 'lumen/ring_tile_way.png', **({'flipx': 'true'} if right else {}), **({'flipy': 'true'} if low else {})), step(wide - w if right else 0, high - PILL_H if low else 0))
+		across = lambda low: control('group', step(0, high - PILL_H) if low else None, image(r, PILL_H - line if low else 0, w - 2 * r, line, 'lumen/white.png', None, None, None, *(grown(r, 0, (100, 100 * (wide - 2 * r) / (w - 2 * r)), same) if wide != w else [])))
+		upright = lambda right: control('group', step(wide - w, 0) if right else None, image(w - line if right else 0, r, line, high - 2 * r, 'lumen/white.png', None, None, None, *grown(0, r, same, (0, 100))))
+		outline = control('group', *fades(('0', '100', 60, 0, wall), ('100', '0', 60, TRAVELS - 60, lit)), *[corner(right, low) for right in (0, 1) for low in (0, 1)], across(0), across(1), upright(0), upright(1))
+		further = lambda what, n, most: '%s + [%s]' % (wall, ' | '.join('Container($PARAM[wall]).%s(%d)' % (what, k) for k in range(n, most)))
+		return include('L_TabToWall%d%s' % (places, 'Plain' if plain else ''), control('group', *box(40, PILLS_Y, ROWS_W, PILL_H), *fades(('100', '0', 1, TRAVELS + 40, lit), ('100', '0', 1, TRAVELS, wall)),
+			step(first(0) - 40, first(1) - PILLS_Y), *[step(CARD_WIDE, 0, further('Column', n, WALL_ACROSS)) for n in range(1, WALL_ACROSS)], *[step(0, CARD_HIGH, further('Row', n, WALL_DOWN)) for n in range(1, WALL_DOWN)],
+			control('group', use('L_TabGlide%d' % places, of='$PARAM[of]', held='$PARAM[held]'), fill, outline)), params={'of': None, 'lit': None, 'held': None, 'wall': None})
+	return [include('L_TabStays', anim('Hidden', effect('fade', '100', '100', '200'))), *[travel_(places) for places in TAB_PLACES], *[to_wall(places, plain) for places in TAB_PLACES for plain in (False, True)], *[glide(places, time) for places in TAB_PLACES for time in (180, 1)], *[bar(places) for places in TAB_PLACES], *[around_(places) for places in TAB_PLACES],
 	        include('L_TabBar', control('group', *box(40, PILLS_Y, ROWS_W, PILL_H),
 	                                    E('include', *of, content='L_TabBar5', condition='!$PARAM[wide] + ' + ENGLISH),
 	                                    E('include', *of, content='L_TabBar4', condition='$PARAM[wide] | !' + ENGLISH),
@@ -1032,6 +1058,7 @@ def tab_includes():
 	        *[include('L_TabPlace%d' % places, E('width', w)) for places, w in TAB_PLACES.items()]]
 
 
+TRAVELS = 180  # ms: the light from a tab to a row, or to a card
 AWAY, NEAR, LEAVES_IN, COMES_IN = 10, 16, 100, 240  # px and ms: a hint of what Home's tabs do (build_home.py tab_moves), as these are gone through quickly
 
 
@@ -1102,12 +1129,12 @@ def tab(id, *more, focused='$VAR[L_InkTabNear]', wide=False):
 	               E('textoffsetx', 5), E('include', 'L_InkLeft', condition='!' + LITE), *[E(name) for name in ('texturefocus', 'texturenofocus', 'alttexturefocus', 'alttexturenofocus')], *more, id=id)
 
 
-def tab_line(id, down, lit, *tabs, held=None, wide=False, left=(), rows=None, row=None, kept=()):
+def tab_line(id, down, lit, *tabs, held=None, wide=False, left=(), rows=None, wall=None, row=None, kept=()):
 	"""The tabs and their bar. row: the first page's row that this page's posters are in: the light comes from there (light_goes). lit: a condition, while the focus is in them, not in the rows. held: one for the pill to leave the first tab at all.
 	kept: for a page that goes to a tab and on to a row as it opens: (a condition for 'the tab in place 1 or a later one had the focus last', 2...).
 	left: what down does, when it isn't just going to a control (down). rows: when what is under them is rows that light up, (a condition,
 	while they have the focus; a function that gives one for 'the n-th in sight, from 0, or a later one, has the light'): the light then goes from the tab
-	to the row and back, as if it were one."""
+	to the row and back, as if it were one. wall: the number of a wall of cards that is under them instead: the light goes to the card and becomes its ring."""
 	place = lambda which: in_place(id, '[%s]' % lit, which)
 	kept = {'kept%d' % n: when for n, when in enumerate(kept, 1)}
 	travel = [ink_clocks('8', lit, place('Odd'), place('Even'))]
@@ -1115,12 +1142,15 @@ def tab_line(id, down, lit, *tabs, held=None, wide=False, left=(), rows=None, ro
 		has, reached = rows
 		params = dict(of=str(id), lit=lit, shown='[%s] | [%s]' % (lit, has), **{'at%d' % n: reached(n) for n in range(1, ROWS_SEEN)}, **kept)
 		travel += [far_clocks('8', lit), far_clocks('0', '![%s]' % lit)] + [use_if('!%s + %s' % (LITE, on), 'L_TabTravel%d' % places, **params) for places, on in ([(4, 'true')] if wide else [(5, ENGLISH), (4, '!' + ENGLISH)])]
+	if wall:
+		travel += [far_clocks('8', lit)] + [use_if('!%s + %s + %sSkin.HasSetting(lumen_no_zoom)' % (LITE, on, no), 'L_TabToWall%d%s' % (places, plain), of=str(id), lit=lit, held=held or 'true', wall=str(wall))
+		                                    for places, on in ((5, ENGLISH), (4, '!' + ENGLISH)) for no, plain in (('!', ''), ('', 'Plain'))]
 	if row is not None:
 		come = [use_if('!%s + %s' % (LITE, on), 'L_LightIn%d' % places, **{'at%d' % c: when for c, when in sections_of(row, 'Window.IsActive')}) for places, on in ([(4, 'true')] if wide else [(5, ENGLISH), (4, '!' + ENGLISH)])]
 		for e in come:
 			e.flies = True
 		travel += come
-	return [use('L_TabBar', of=str(id), lit=lit, **({'lands': FROM_HUB} if row is not None else {}), **({'held': held} if held else {}), **({'wide': 'true'} if wide else {}), **({'travels': 'true'} if rows else {}), **kept), *travel,
+	return [use('L_TabBar', of=str(id), lit=lit, **({'lands': FROM_HUB} if row is not None else {}), **({'held': held} if held else {}), **({'wide': 'true'} if wide else {}), **({'travels': 'true'} if rows or wall else {}), **kept), *travel,
 	        control('grouplist', *box(40, PILLS_Y, ROWS_W, PILL_H), E('orientation', 'horizontal'), E('itemgap', 0),
 	                use('L_Scroll', time='180'), *(left or [E('ondown', down)]), E('onup', id), *tabs, id=id)]
 
@@ -1996,7 +2026,7 @@ def addon_browser():
 		# it waits until the focus is no longer on a tab after it. Once there it stays
 		after = [on % n for n in (*range(id + 1, ADDON_TABS + len(ADDON_FOLDERS) + 1), 9)]
 		waits = ' + [%s] + [Control.IsVisible(%d) | ![%s]]' % (' | '.join(there), id, ' | '.join(after)) if there else ''
-		return tab(id, E('label', '$LOCALIZE[%d]' % name), vis(AT_FIRST + waits), E('usealttexture', lit), *leaves_page(ADDON_LINE), *more)
+		return tab(id, E('label', '$LOCALIZE[%d]' % name), vis(AT_FIRST + waits), E('usealttexture', lit), *leaves_page(ADDON_LINE), *more, focused='$VAR[L_InkTab]')
 
 	def opens(path):
 		return E('onclick', 'InstallFromZip' if path == 'install' else 'Container.Update(addons://%s/)' % path)
@@ -2006,7 +2036,7 @@ def addon_browser():
 	                 # one that comes and goes is looked for where it can be in Kodi's list
 	                 *[folder(ADDON_TABS + n, name, opens(path), there=['String.StartsWith(Container(%d).ListItemAbsolute(%d).FolderPath,addons://%s)' % (ADDONS_THERE, at, path) for at in places])
 	                   for n, (path, name, _, places) in enumerate(ADDON_FOLDERS, 1)], folder(9, 31110),
-	                 held='!ControlGroup(%d).HasFocus(%d)' % (ADDON_LINE, ADDON_TABS), left=[E('ondown', 'SetFocus(%d)' % ADDON_TABS), E('ondown', 'SetFocus(9501)', condition='!' + WALL_EMPTY)], row=2))
+	                 held='!ControlGroup(%d).HasFocus(%d)' % (ADDON_LINE, ADDON_TABS), left=[E('ondown', 'SetFocus(%d)' % ADDON_TABS), E('ondown', 'SetFocus(9501)', condition='!' + WALL_EMPTY)], wall=9501, row=2))
 	# the animation does nothing, but without one Kodi doesn't run an <onfocus>
 	folders = control('list', *box(-200, -200, 100, 100), E('orientation', 'vertical'), vis(AT_FIRST), E('onfocus', 'SetFocus(%d)' % ADDON_LINE), anim('Focus', effect('fade', '100', '100', '1')),
 	                  E('itemlayout', width=100, height=10), E('focusedlayout', width=100, height=10), id=51)
@@ -2023,7 +2053,7 @@ def addon_browser():
 	first = control('group', vis(AT_FIRST), new_folder('addonbrowser'),
 		control('group', vis('!' + on % 9501), *drifts(0, 20), help_beside('$VAR[L_AddonTabAbout]')),
 		control('group', vis(on % 9501), *drifts(0, 20), *about('1', one, '[COLOR CCFFFFFF]$VAR[L_AddonNow][/COLOR][CR][CR]$VAR[L_AddonSays]')),
-		*wall, loads, loads_light, control('group', *gives_way((effect('fade', '100', '0', '100'),), (effect('fade', '0', '100', '120', delay='320'),)), ring), control('group', *drifts(0, 0), fills(), use('L_ScrollBar', id='61', of='9501', left='1300', top=str(ROWS_Y + 4), height=str(ROWS_H - 8))), id=9500)
+		*wall, loads, loads_light, control('group', *gives_way((effect('fade', '100', '0', '100'),), (effect('fade', '0', '100', '120', delay='320'),)), control('group', use_if('!' + LITE, 'L_AfterTravel', when=on % 9501), ring)), control('group', *drifts(0, 0), fills(), use('L_ScrollBar', id='61', of='9501', left='1300', top=str(ROWS_Y + 4), height=str(ROWS_H - 8))), id=9500)
 
 	# a folder
 	W, R = ROWS_W, 80

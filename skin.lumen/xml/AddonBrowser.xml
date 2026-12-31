@@ -487,21 +487,26 @@
 					<animation type="Conditional" condition="![[Window.IsActive(addoninformation) + String.IsEmpty(Control.GetLabel(76020))] + !Skin.HasSetting(lumen_lite)]" reversible="false">
 						<effect type="fade" start="0" end="100" time="120" delay="320" />
 					</animation>
-					<include content="L_GlideRing">
-						<param name="wall" value="true" />
-						<param name="of" value="9501" />
-						<param name="left" value="20" />
-						<param name="top" value="310" />
-						<param name="pitch" value="256" />
-						<param name="drop" value="352" />
-						<param name="w" value="236" />
-						<param name="h" value="236" />
-						<param name="texture" value="ring_square.png" />
-						<param name="zoom" value="105" />
-						<param name="center" value="128,128" />
-						<param name="mid" value="128,128" />
-						<param name="shown" value="Control.HasFocus(9501) + Integer.IsGreater(Container(9501).NumItems,0)" />
-					</include>
+					<control type="group">
+						<include content="L_AfterTravel" condition="!Skin.HasSetting(lumen_lite)">
+							<param name="when" value="Control.HasFocus(9501)" />
+						</include>
+						<include content="L_GlideRing">
+							<param name="wall" value="true" />
+							<param name="of" value="9501" />
+							<param name="left" value="20" />
+							<param name="top" value="310" />
+							<param name="pitch" value="256" />
+							<param name="drop" value="352" />
+							<param name="w" value="236" />
+							<param name="h" value="236" />
+							<param name="texture" value="ring_square.png" />
+							<param name="zoom" value="105" />
+							<param name="center" value="128,128" />
+							<param name="mid" value="128,128" />
+							<param name="shown" value="Control.HasFocus(9501) + Integer.IsGreater(Container(9501).NumItems,0)" />
+						</include>
+					</control>
 				</control>
 				<control type="group">
 					<animation type="Conditional" condition="[Window.IsActive(addoninformation) + String.IsEmpty(Control.GetLabel(76020))] + !Skin.HasSetting(lumen_lite)" reversible="false">
@@ -551,11 +556,40 @@
 					<param name="lit" value="!Control.HasFocus(9501)" />
 					<param name="lands" value="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))" />
 					<param name="held" value="!ControlGroup(9509).HasFocus(9510)" />
+					<param name="travels" value="true" />
 				</include>
 				<include content="L_InkClocks" condition="!Skin.HasSetting(lumen_lite)">
 					<param name="set" value="8" />
 					<param name="odd" value="[[!Control.HasFocus(9501)] + Integer.IsOdd(Container(9509).CurrentItem)] | [![!Control.HasFocus(9501)] + true]" />
 					<param name="even" value="[[!Control.HasFocus(9501)] + Integer.IsEven(Container(9509).CurrentItem)] | [![!Control.HasFocus(9501)] + true]" />
+				</include>
+				<include content="L_InkFarClocks" condition="!Skin.HasSetting(lumen_lite)">
+					<param name="set" value="8" />
+					<param name="when" value="!Control.HasFocus(9501)" />
+				</include>
+				<include content="L_TabToWall5" condition="!Skin.HasSetting(lumen_lite) + String.StartsWith(System.Language,English) + !Skin.HasSetting(lumen_no_zoom)">
+					<param name="of" value="9509" />
+					<param name="lit" value="!Control.HasFocus(9501)" />
+					<param name="held" value="!ControlGroup(9509).HasFocus(9510)" />
+					<param name="wall" value="9501" />
+				</include>
+				<include content="L_TabToWall5Plain" condition="!Skin.HasSetting(lumen_lite) + String.StartsWith(System.Language,English) + Skin.HasSetting(lumen_no_zoom)">
+					<param name="of" value="9509" />
+					<param name="lit" value="!Control.HasFocus(9501)" />
+					<param name="held" value="!ControlGroup(9509).HasFocus(9510)" />
+					<param name="wall" value="9501" />
+				</include>
+				<include content="L_TabToWall4" condition="!Skin.HasSetting(lumen_lite) + !String.StartsWith(System.Language,English) + !Skin.HasSetting(lumen_no_zoom)">
+					<param name="of" value="9509" />
+					<param name="lit" value="!Control.HasFocus(9501)" />
+					<param name="held" value="!ControlGroup(9509).HasFocus(9510)" />
+					<param name="wall" value="9501" />
+				</include>
+				<include content="L_TabToWall4Plain" condition="!Skin.HasSetting(lumen_lite) + !String.StartsWith(System.Language,English) + Skin.HasSetting(lumen_no_zoom)">
+					<param name="of" value="9509" />
+					<param name="lit" value="!Control.HasFocus(9501)" />
+					<param name="held" value="!ControlGroup(9509).HasFocus(9510)" />
+					<param name="wall" value="9501" />
 				</include>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
 					<effect type="fade" start="100" end="0" time="200" delay="80" />
@@ -1684,7 +1718,7 @@
 						<height>64</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text_dim</textcolor>
-						<focusedcolor>$VAR[L_InkTabNear]</focusedcolor>
+						<focusedcolor>$VAR[L_InkTab]</focusedcolor>
 						<disabledcolor>lumen_disabled</disabledcolor>
 						<align>center</align>
 						<aligny>center</aligny>
@@ -1708,7 +1742,7 @@
 						<height>64</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text_dim</textcolor>
-						<focusedcolor>$VAR[L_InkTabNear]</focusedcolor>
+						<focusedcolor>$VAR[L_InkTab]</focusedcolor>
 						<disabledcolor>lumen_disabled</disabledcolor>
 						<align>center</align>
 						<aligny>center</aligny>
@@ -1731,7 +1765,7 @@
 						<height>64</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text_dim</textcolor>
-						<focusedcolor>$VAR[L_InkTabNear]</focusedcolor>
+						<focusedcolor>$VAR[L_InkTab]</focusedcolor>
 						<disabledcolor>lumen_disabled</disabledcolor>
 						<align>center</align>
 						<aligny>center</aligny>
@@ -1754,7 +1788,7 @@
 						<height>64</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text_dim</textcolor>
-						<focusedcolor>$VAR[L_InkTabNear]</focusedcolor>
+						<focusedcolor>$VAR[L_InkTab]</focusedcolor>
 						<disabledcolor>lumen_disabled</disabledcolor>
 						<align>center</align>
 						<aligny>center</aligny>
@@ -1777,7 +1811,7 @@
 						<height>64</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text_dim</textcolor>
-						<focusedcolor>$VAR[L_InkTabNear]</focusedcolor>
+						<focusedcolor>$VAR[L_InkTab]</focusedcolor>
 						<disabledcolor>lumen_disabled</disabledcolor>
 						<align>center</align>
 						<aligny>center</aligny>
@@ -1800,7 +1834,7 @@
 						<height>64</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text_dim</textcolor>
-						<focusedcolor>$VAR[L_InkTabNear]</focusedcolor>
+						<focusedcolor>$VAR[L_InkTab]</focusedcolor>
 						<disabledcolor>lumen_disabled</disabledcolor>
 						<align>center</align>
 						<aligny>center</aligny>
@@ -1823,7 +1857,7 @@
 						<height>64</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text_dim</textcolor>
-						<focusedcolor>$VAR[L_InkTabNear]</focusedcolor>
+						<focusedcolor>$VAR[L_InkTab]</focusedcolor>
 						<disabledcolor>lumen_disabled</disabledcolor>
 						<align>center</align>
 						<aligny>center</aligny>
@@ -1846,7 +1880,7 @@
 						<height>64</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text_dim</textcolor>
-						<focusedcolor>$VAR[L_InkTabNear]</focusedcolor>
+						<focusedcolor>$VAR[L_InkTab]</focusedcolor>
 						<disabledcolor>lumen_disabled</disabledcolor>
 						<align>center</align>
 						<aligny>center</aligny>
@@ -1869,7 +1903,7 @@
 						<height>64</height>
 						<font>L_Menu</font>
 						<textcolor>lumen_text_dim</textcolor>
-						<focusedcolor>$VAR[L_InkTabNear]</focusedcolor>
+						<focusedcolor>$VAR[L_InkTab]</focusedcolor>
 						<disabledcolor>lumen_disabled</disabledcolor>
 						<align>center</align>
 						<aligny>center</aligny>
