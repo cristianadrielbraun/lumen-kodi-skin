@@ -2815,3 +2815,13 @@ msgstr "Cuando elegir o mantener pulsado está en Página de información, qué 
 msgctxt "#31383"
 msgid "Episode page"
 msgstr "Página del episodio"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31387"
+msgid "Country"
+msgstr "País"
+
+#: /xml/SkinSettings.xml
+msgctxt "#31388"
+msgid "Whose streaming services and cinemas the rows from TMDb go by, such as Netflix or In cinemas. You add those rows in Home > Manage rows. Same as Kodi: the region set in Kodi."
+msgstr "De qué país son los servicios de streaming y los cines de las filas de TMDb, como Netflix o En cines. Esas filas se agregan en Inicio > Administrar filas. Igual que Kodi: la región elegida en Kodi."

@@ -22,7 +22,7 @@ ROOM = {'poster': 198, 'wide': 180, 'unfold': 198, 'spine': 198, 'bill': 336, 'l
 	'cover': 198, 'round': 198, 'vinyl': 198, 'shelf': 198, 'stage': 336, 'tracks': 198, 'twin': 246, 'rank': 198, 'songs': 198}
 TOP, PAGE, SLOT, LAST = 206, 788, max(ROOM.values()), 104  # over the rows; how much of the page is seen; a row's button, and Add a row's, are as tall
 LEAST, PARTS, TURNS = min(ROOM.values()), ('top', 'high', 'low', 'end'), 3  # the ring
-FROM = {'continue': 'Always the first row', 'library': 'From your library', 'mdblist': 'A list from MDBList'}
+FROM = {'continue': 'Always the first row', 'library': 'From your library', 'mdblist': 'A list from MDBList', 'tmdb': 'From TMDb'}
 WORDS = {'title': 'Manage rows', 'movies': 'Movies', 'shows': 'TV Shows', 'music': 'Music', 'add': 'Add a row', 'move': 'Move', 'rename': 'Rename', 'remove': 'Remove',
          'numbers_title': 'Numbers', 'hint': 'Up and Down move the row, OK leaves it there'}
 BACK = xbmcgui.ACTION_NAV_BACK, xbmcgui.ACTION_PREVIOUS_MENU
@@ -289,7 +289,7 @@ class Builder(stage.Stage):
 		if config.local_only():
 			offers = mine
 		else:
-			offers = [(t('Choose from MDBList'), 'MDBList', None)] + [(t(r['title']), 'Lumen', r) for r in config.BUILTIN[self.page] if r['key'] not in have and not of_library(r)] + mine
+			offers = [(t('Choose from MDBList'), 'MDBList', 'picker'), (t('Choose from TMDb'), 'TMDb', 'tmdbpicker')] + [(t(r['title']), 'Lumen', r) for r in config.BUILTIN[self.page] if r['key'] not in have and not of_library(r)] + mine
 		self.offered(offers)
 
 	def offered(self, offers):
@@ -438,8 +438,8 @@ class Builder(stage.Stage):
 		if len(self.list) >= config.SLOTS:
 			return manager.notify(t('A page holds up to %d lists; remove one first') % (config.SLOTS - 1))
 		_, whose, row = self.offers[n]
-		if row is None:
-			return self.browse()
+		if isinstance(row, str):
+			return self.browse(row)
 		if self.page == 'music':
 			row = row() if callable(row) else row
 			if callable(row):  # there is nothing to choose from yet, and Kodi's own window for that can't open over this one
@@ -462,9 +462,10 @@ class Builder(stage.Stage):
 		self.fetch.put(row['key'])
 		self.go(FIRST + len(self.list) - 1)
 
-	def browse(self):
-		"""MDBList's lists, in a window of their own, which stays open while several are added."""
-		from lumen import picker
+	def browse(self, name):
+		"""MDBList's lists (picker.py) or TMDb's rows (tmdbpicker.py), in a window of their own, which stays open while several are added."""
+		import importlib
+		picker = importlib.import_module('lumen.' + name)
 		before = {r['key'] for r in self.list}
 		self.waits = picker.run(self)
 		new = [n for n, r in enumerate(self.list) if r['key'] not in before]
@@ -483,6 +484,11 @@ class Builder(stage.Stage):
 		self.keep()
 		self.fetch.put(row['key'])
 		return True
+
+	def remake(self, row):
+		"""From that window: a row that is there is made in another way."""
+		self.keep()
+		self.fetch.put(row['key'])
 
 	def take(self, key):
 		"""From that window: a row goes from the page."""

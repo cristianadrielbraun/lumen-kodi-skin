@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Generates skin.lumen/xml/script-lumen-lists.xml: choosing lists of MDBList for a page of Home (plugin.video.lumen lumen/picker.py), over Manage rows.
+"""Generates skin.lumen/xml/script-lumen-lists.xml: choosing lists of MDBList for a page of Home (plugin.video.lumen lumen/picker.py), over Manage rows; and
+script-lumen-tmdb.xml: the same window for rows made of TMDb's filters (lumen/tmdbpicker.py), with other tabs, and without a search, people and likes.
 
 Run: python3 tools/build_list_picker.py, then build_all_lights.py. The ring, the mask and the shade are made by make_textures.py from the sizes here.
 
@@ -23,6 +24,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 WAIT, FIRST_TAB, FIELD, GRID, FOUND, ADD, MORE, LIKE, ACTIONS = 9, 31, 40, 50, 51, 41, 42, 43, 9000  # keep in sync with lumen/picker.py
 TABS = 'official', 'popular', 'curated', 'search', 'mine', 'liked'
+OF_TMDB = 'new', 'best', 'services', 'topics', 'studios', 'genres'  # keep in sync with lumen/tmdbrows.py
 W, H, PAD = 1760, 960, 48
 LEFT_W = 884
 CARD_W, CARD_H, ACROSS, DOWN = 428, 232, 456, 248  # a list's card, and from one to the next
@@ -32,7 +34,8 @@ SIDE, SIDE_W, HERO_H = PAD + LEFT_W + 48, W - 2 * PAD - LEFT_W - 48, 306
 BOTTOM = GRID_Y + 2 * DOWN + CARD_H
 
 
-def window():
+def window(tmdb=False):
+	tabs_of = OF_TMDB if tmdb else TABS
 	from build_dialogs import E, LITE, backlight, box, control, dialog, fades, heading, image, label, pill_button, use, use_if, vis
 	prop = lambda name: 'Window.Property(l.%s)' % name
 	said = lambda name: '$INFO[%s]' % prop(name)
@@ -44,7 +47,7 @@ def window():
 		return E('animation', 'Conditional', effect=effect, start=start, end=end, time=str(time), tween='cubic', easing='out', reversible='false', condition=when, **more)
 	turns = lambda key, effect, start, end, time=180, also='', **more: [starts('String.IsEqual(%s,%s)%s' % (prop(key), ab, also), effect, start, end, time, **more) for ab in 'ab']
 	# for what changes places with something else there: a fade out would lie under what comes, and l.flip would light it up again
-	comes = lambda when: (vis(when), E('animation', 'Visible', effect='fade', start='0', end='100', time='160', condition='!' + LITE))
+	comes = lambda when: () if when is None else (vis(when), E('animation', 'Visible', effect='fade', start='0', end='100', time='160', condition='!' + LITE))
 	bare = lambda id, w, h, *more: control('button', *box(0, 0, w, h), E('label', ''), E('texturefocus', ''), E('texturenofocus', ''), *more, id=id)
 	shown = lambda texture, mask, x, y, w, h, *more: control('image', *box(x, y, w, h), E('aspectratio', 'scale', scalediffuse='false'), *more, E('texture', texture, background='true', diffuse=mask))
 
@@ -54,18 +57,18 @@ def window():
 			shown(picture, 'lumen/mask_face.png', x, y, size, size)]
 
 	# the tabs, or whose lists these are
-	tab_w = LEFT_W // len(TABS)
-	bar_w = tab_w * len(TABS)
+	tab_w = LEFT_W // len(tabs_of)
+	bar_w = tab_w * len(tabs_of)
 
 	def tab(n, key):
 		id = FIRST_TAB + n
 		return control('button', *box(PAD + n * tab_w, 96, tab_w, 64), E('font', 'L_SrcL1'), E('textcolor', 'lumen_text'), E('focusedcolor', 'lumen_focus_text'),
 			E('align', 'center'), E('aligny', 'center'), E('textoffsetx', 0), E('texturefocus', 'lumen/pill.png', border='32', colordiffuse='lumen_focus'), E('texturenofocus', ''), E('label', said('t.' + key)),
-			E('onleft', id - 1 if n else FIRST_TAB + len(TABS) - 1), E('onright', id + 1 if n < len(TABS) - 1 else FIRST_TAB), E('onup', 'noop'),
-			*([E('ondown', FIELD)] if key == 'search' else [E('ondown', GRID, condition='Integer.IsGreater(Container(%d).NumItems,0)' % GRID), E('ondown', 'noop')]), id=id)
-	steps = [use_if(lite, 'L_GlideStep', at='String.Contains(%s,.%d.)' % (prop('at'), n), by='%d,0' % tab_w, time=time) for lite, time in (('!' + LITE, 180), (LITE, 1)) for n in range(1, len(TABS))]
+			E('onleft', id - 1 if n else FIRST_TAB + len(tabs_of) - 1), E('onright', id + 1 if n < len(tabs_of) - 1 else FIRST_TAB), E('onup', 'noop'),
+			*([E('ondown', FIELD)] if key == 'search' and not tmdb else [E('ondown', GRID, condition='Integer.IsGreater(Container(%d).NumItems,0)' % GRID), E('ondown', 'noop')]), id=id)
+	steps = [use_if(lite, 'L_GlideStep', at='String.Contains(%s,.%d.)' % (prop('at'), n), by='%d,0' % tab_w, time=time) for lite, time in (('!' + LITE, 180), (LITE, 1)) for n in range(1, len(tabs_of))]
 	tabs = control('group', vis('!' + has('person')), *fades(), image(PAD, 96, bar_w, 64, 'lumen/pill.png', 'lumen_button', '32'),
-		control('group', *steps, image(PAD, 96, tab_w, 64, 'lumen/pill.png', 'lumen_soft', '32')), *[tab(n, key) for n, key in enumerate(TABS)])
+		control('group', *steps, image(PAD, 96, tab_w, 64, 'lumen/pill.png', 'lumen_soft', '32')), *[tab(n, key) for n, key in enumerate(tabs_of)])
 	person = control('group', vis(has('person')), *fades(), *face(PAD, 100, 56, said('face'), said('initial'), 'L_MenuFocus'),
 		label(PAD + 74, 96, 760, 64, 'L_Meta', 'lumen_text_dim', said('back')))
 	heads = [control('group', vis('!' + has('person')), *fades(), heading(PAD, 40, 620, None, said('title'))),
@@ -105,13 +108,13 @@ def window():
 				image(PAD, ends, LEFT_W, H - 2 - ends, 'lumen/fade_under.png', 'lumen_panel'),
 				image(PAD + (CARD_W + ACROSS) // 2 - 16, H - 38, 32, 32, 'lumen/icon_down.png', 'E6FFFFFF', None, more, *fades(120))),
 			control('group', vis('Control.HasFocus(%d)' % id), *fades(120), image(PAD - 6, y - 6, CARD_W + 12, CARD_H + 12, 'lumen/ring_list.png', None, None, None, *ways)))
-	to_tab = [E('onup', FIRST_TAB + n, condition='String.IsEqual(%s,%s) + !%s' % (prop('tab'), key, has('person'))) for n, key in enumerate(TABS)]
+	to_tab = [E('onup', FIRST_TAB + n, condition='String.IsEqual(%s,%s) + !%s' % (prop('tab'), key, has('person'))) for n, key in enumerate(tabs_of)]
 	field = control('group', *comes(searching),
 		control('button', *box(PAD, FIELD_Y, bar_w, 64), E('font', 'L_MenuFocus'), E('textcolor', 'lumen_text'), E('focusedcolor', 'lumen_focus_text'), E('align', 'left'), E('aligny', 'center'), E('textoffsetx', 78),
 			E('texturefocus', 'lumen/pill.png', border='32', colordiffuse='lumen_focus'), E('texturenofocus', 'lumen/pill.png', border='32', colordiffuse='lumen_soft'), E('label', said('query')),
 			E('onup', FIRST_TAB + TABS.index('search')), E('ondown', FOUND, condition='Integer.IsGreater(Container(%d).NumItems,0)' % FOUND), E('ondown', 'noop'), E('onleft', 'noop'), E('onright', 'noop'), id=FIELD),
 		*[image(PAD + 28, FIELD_Y + 14, 36, 36, 'lumen/icon_search.png', ink, None, '%sControl.HasFocus(%d)' % (no, FIELD), *fades(120)) for ink, no in (('lumen_focus_text', ''), ('lumen_text', '!'))])
-	left = [field, grid(GRID, GRID_Y, 3, [*to_tab, E('onup', 'noop')], '![%s]' % searching), grid(FOUND, FOUND_Y, 2, [E('onup', FIELD)], searching),
+	left = [grid(GRID, GRID_Y, 3, to_tab, None)] if tmdb else [field, grid(GRID, GRID_Y, 3, [*to_tab, E('onup', 'noop')], '![%s]' % searching), grid(FOUND, FOUND_Y, 2, [E('onup', FIELD)], searching),
 		backlight(PAD + LEFT_W // 2, 540, 84, has('loading')), control('group', *comes(has('note')), label(PAD + 40, 480, LEFT_W - 80, 120, 'L_Meta', 'lumen_text_dim', said('note'), None, 'center', E('wrapmultiline', 'true')))]
 
 	# the list with the focus
@@ -120,9 +123,10 @@ def window():
 		control('image', *box(x, 48, SIDE_W, HERO_H), E('aspectratio', 'scale', scalediffuse='false', aligny='top'), E('fadetime', '260'), E('texture', said('fan'), background='true', diffuse='lumen/mask_hero.png')),
 		image(x, 48, SIDE_W, HERO_H, 'lumen/shade_hero.png'),
 		control('group', *turns('turn', 'fade', '0', '100'), label(x + 28, 232, SIDE_W - 56, 56, 'L_PageTitle', 'lumen_text', said('name')),
+			label(x + 28, 292, SIDE_W - 56, 40, 'L_Meta', 'lumen_text', said('by')) if tmdb else
 			control('group', vis(has('by')), *face(x + 28, 298, 36, said('bface'), said('binitial'), 'L_Small'), label(x + 76, 296, 600, 40, 'L_Meta', 'lumen_text', said('by')))))
 	fact = lambda at, wide, key, name, *more: control('group', *more, label(x + at, 454, wide, 36, 'L_SrcL1', 'lumen_text', said(key)), label(x + at, 488, wide, 28, 'L_Small', 'lumen_text_dim', said(name), None, None, vis(has(key))))
-	facts = [fact(0, 130, 'n', 'movies'), fact(140, 140, 'nlikes', 'likes', *turns('beat', 'fade', '30', '100')), fact(290, 210, 'when', 'updated'), fact(520, SIDE_W - 520, 'what', 'kind')]
+	facts = [fact(0, 150, 'n', 'movies'), fact(170, 240, 'what', 'kind'), fact(430, SIDE_W - 430, 'when', 'updated')] if tmdb else [fact(0, 130, 'n', 'movies'), fact(140, 140, 'nlikes', 'likes', *turns('beat', 'fade', '30', '100')), fact(290, 210, 'when', 'updated'), fact(520, SIDE_W - 520, 'what', 'kind')]
 	wide, step, tall = 130, (SIDE_W - 130) // 4, 195
 	titles = [label(x, 532, 400, 38, 'L_SrcL1', 'lumen_text', said('first')), label(x, 620, SIDE_W, 40, 'L_Meta', 'lumen_text_dim', said('empty'))]
 	for n in range(5):
@@ -132,14 +136,14 @@ def window():
 			control('group', E('animation', 'Conditional', effect='fade', start='100', end='0', time='0', condition='String.IsEmpty(%s)' % prop(p)),
 				control('image', *box(x + n * step, 580, wide, tall), E('aspectratio', 'scale', scalediffuse='false'), E('fadetime', '200'), E('texture', said(p), background='true', diffuse='lumen/mask_poster_small.png'))),
 			label(x + n * step, 780, wide + 8, 28, 'L_Small', 'lumen_text_dim', said('t%d' % (n + 1)))]
-	to_grid = [E('onleft', FOUND, condition=searching), E('onleft', GRID)]
+	to_grid = [E('onleft', GRID)] if tmdb else [E('onleft', FOUND, condition=searching), E('onleft', GRID)]
 	icons = [image(24, 14, 36, 36, 'lumen/icon_heart%s.png' % name, ink, None, '%s%s + %sControl.HasFocus(%d)' % (liked, has('liked'), no, LIKE), *fades(120))
 		for name, liked in (('_on', ''), ('', '!')) for ink, no in (('lumen_focus_text', ''), ('lumen_text', '!'))]
 	actions = control('grouplist', *box(x, BOTTOM - 64, SIDE_W, 64), E('orientation', 'horizontal'), E('itemgap', 16), E('usecontrolcoords', 'true'),
 		*to_grid, E('onright', 'noop'), E('onup', 'noop'), E('ondown', 'noop'),
-		pill_button(ADD, said('add'), None, width=320), pill_button(MORE, said('more'), has('canmore'), width=SIDE_W - 320 - 84 - 32), pill_button(LIKE, '', has('canlike'), width=84), id=ACTIONS)
+		pill_button(ADD, said('add'), None, width=320), pill_button(MORE, said('more'), has('canmore'), width=SIDE_W - 320 - 16 if tmdb else SIDE_W - 320 - 84 - 32), *([] if tmdb else [pill_button(LIKE, '', has('canlike'), width=84)]), id=ACTIONS)
 	# the heart lies over its button, whose place follows from whether the one before is there
-	hearts = [control('group', *box(x + at, BOTTOM - 64, 84, 64), vis('%s + %s%s' % (has('canlike'), no, has('canmore'))),
+	hearts = [] if tmdb else [control('group', *box(x + at, BOTTOM - 64, 84, 64), vis('%s + %s%s' % (has('canlike'), no, has('canmore'))),
 		*turns('beat', 'zoom', '70', '100', 220, center='%d,%d' % (x + at + 42, BOTTOM - 32)), *icons) for at, no in ((SIDE_W - 84, ''), (336, '!'))]
 	side = control('group', vis(has('has')), *fades(), hero,
 		control('group', *turns('turn', 'fade', '0', '100'), control('textbox', *box(x, 372, SIDE_W, 62), E('font', 'L_Meta'), E('textcolor', 'lumen_text_dim'), E('label', said('text'))), *facts, *titles),
@@ -156,4 +160,5 @@ def window():
 if __name__ == '__main__':
 	from build_dialogs import write
 	write('script-lumen-lists.xml', window(), "Choosing MDBList's lists for a page of Home")
+	write('script-lumen-tmdb.xml', window(True), "Choosing rows made of TMDb's filters for a page of Home")
 	print('ok')

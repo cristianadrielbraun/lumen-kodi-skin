@@ -192,6 +192,9 @@ def build(f, spec):
 		return f.top10_widget(media)
 	if source == 'discover':
 		return f.discover_widget(media, spec.get('params') or {})
+	if source == 'tmdb':
+		from lumen import tmdbrows
+		return tmdbrows.widget(f, spec, sources.LIST_LIMIT)
 	if source == 'genres':
 		return f.genres_widget(media)
 	if source == 'library':
@@ -209,6 +212,8 @@ def more_path(spec, more):
 		return 'plugin://plugin.video.lumen/?' + urlencode({'action': 'list', 'list_id': spec['list_id'], 'media': spec['media']})
 	if spec['source'] == 'discover':
 		return 'plugin://plugin.video.lumen/?' + urlencode(dict({'action': 'discover', 'media': spec['media'], 'title': spec['title']}, **(spec.get('params') or {})))
+	if spec['source'] == 'tmdb':
+		return 'plugin://plugin.video.lumen/?' + urlencode({'action': 'discover', 'media': spec['media'], 'title': spec['title'], 'what': spec['what'], 'sort': spec['sort']})
 	if spec['source'] == 'library':
 		from lumen import library, mine
 		if spec['mode'] == 'filter':
@@ -217,7 +222,7 @@ def more_path(spec, more):
 	return ''
 
 
-TMDB_ONLY = ('top10', 'discover', 'genres', 'library')  # rows that need no MDBList account
+TMDB_ONLY = ('top10', 'discover', 'tmdb', 'genres', 'library')  # rows that need no MDBList account
 SETUP = 'lumen.setup'  # Home property: what the home page asks the user to do (empty: nothing)
 NO_MDBLIST = "Most of Lumen's rows come from your MDBList account. To see them, sign in from Lumen settings > Home > MDBList account."
 STOPPED = 'Your rows have stopped updating. To update them again, sign in to MDBList in Lumen settings > Home > MDBList account.'

@@ -43,6 +43,8 @@ class Picker(stage.Stage):
 	mark = 'l.'
 	lock = threading.RLock()
 	started, home = False, None  # home: Manage rows (builder.py), which has the page
+	nothing = 'Nothing for this page in this list'
+	names, opens = TABS, 32  # its tabs, and the one it opens on (tmdbpicker.py has others)
 
 	def onInit(self):
 		if self.started:
@@ -50,15 +52,11 @@ class Picker(stage.Stage):
 		self.started, opened = True, time.time()
 		self.begin()
 		self.wants, self.threads, self.views, self.known = {}, [], {}, {}  # later(), and what is known of the lists' titles
-		self.page, self.tab, self.person, self.fetcher, self.shown = self.home.page, 32, None, None, None
+		self.page, self.tab, self.person, self.fetcher, self.shown = self.home.page, self.opens, None, None, None
 		self.dates, self.meta_lock = lists.Dates(), threading.Lock()
-		movies = self.page == 'movie'
 		with self.together():
-			for key, text in WORDS.items():
-				self.say(key, t(text))
-			self.say('movies', t('Movies') if movies else t('TV Shows'))
-			self.say('title', t('Add a list to Movies') if movies else t('Add a list to TV Shows'))
-			self.say('query', t('Search MDBList lists'))
+			for key, text in self.words().items():
+				self.say(key, text)
 			self.tabs()
 			self.say('open', '1')
 		self.show()
@@ -67,13 +65,21 @@ class Picker(stage.Stage):
 		self.say('ready', '1')
 		self.settle(self.tab)
 
+	def words(self):
+		movies = self.page == 'movie'
+		return dict({key: t(text) for key, text in WORDS.items()}, movies=t('Movies') if movies else t('TV Shows'), query=t('Search MDBList lists'),
+		            title=t('Add a list to Movies') if movies else t('Add a list to TV Shows'))
+
 	# what is shown
 	@property
 	def view(self):
-		key = ('person', self.person[0]) if self.person else (TABS[self.tab], '')
+		key = ('person', self.person[0]) if self.person else (self.names[self.tab], '')
 		if key not in self.views:
-			self.views[key] = View(*key)
+			self.views[key] = self.make(*key)
 		return self.views[key]
+
+	def make(self, kind, what=''):
+		return View(kind, what)
 
 	@property
 	def grid(self):
@@ -87,7 +93,7 @@ class Picker(stage.Stage):
 	def tabs(self):
 		n = self.tab - 31
 		self.say('at', '.%s.' % '.'.join(map(str, range(1, n + 1))))  # the pill has gone so many steps
-		self.say('tab', TABS[self.tab])
+		self.say('tab', self.names[self.tab])
 
 	def show(self):
 		"""The lists of the tab, or of the person."""
@@ -115,10 +121,13 @@ class Picker(stage.Stage):
 	def card(self, l):
 		if not l['posters']:
 			l['posters'] = [m['poster'] for m in self.known.get(l['id']) or () if m['poster']]
-		item = xbmcgui.ListItem(l['name'], ' · '.join(filter(None, (l['by'], self.many(l['count'])))), offscreen=True)
+		item = xbmcgui.ListItem(l['name'], self.subtitle(l), offscreen=True)
 		item.setProperties(dict({'id': str(l['id']), 'added': '1' if self.on_page(l) else '', 'updated': self.updated(l)}, **self.posters(l)))
 		l['item'] = item
 		return item
+
+	def subtitle(self, l):
+		return ' · '.join(filter(None, (l['by'], self.many(l['count']))))
 
 	@staticmethod
 	def posters(l):
@@ -154,8 +163,20 @@ class Picker(stage.Stage):
 			if v is self.view and loading() and not self.gone:
 				self.say('loading', '1')
 
+	def rows_of(self, l):
+		"""The rows of the page it is there as."""
+		return [r for r in self.home.list if r.get('list_id') == l['id']]
+
 	def on_page(self, l):
-		return any(r.get('list_id') == l['id'] for r in self.home.list)
+		return bool(self.rows_of(l))
+
+	def about(self, l):
+		"""What the right side says of a list."""
+		return (('name', l['name']), ('by', t('by %s') % l['by'] if l['by'] else ''), ('bface', l['face']), ('binitial', l['by'][:1].upper()),
+		        ('text', l['text'] or t('No description')), ('n', number(l['count'])), ('nlikes', number(l['likes'])),
+		        ('when', self.updated(l)), ('what', t(KINDS[l['kind']])), ('liked', '1' if l['liked'] else ''),
+		        ('canlike', '' if l['mine'] or l['kind'] == 'official' else '1'),
+		        ('canmore', '' if self.person or l['mine'] or l['kind'] == 'official' or not l['by'] else '1'), ('more', t('More by %s') % l['by']))
 
 	def detail(self):
 		"""What is at the right: at once what is known of the list the focus is on, its titles when the focus rests on it."""
@@ -169,17 +190,13 @@ class Picker(stage.Stage):
 				self.shown = l['id']
 				self.turn('turn')
 			self.say('has', '1')
-			for key, text in (('name', l['name']), ('by', t('by %s') % l['by'] if l['by'] else ''), ('bface', l['face']), ('binitial', l['by'][:1].upper()),
-			                  ('text', l['text'] or t('No description')), ('n', number(l['count'])), ('nlikes', number(l['likes'])),
-			                  ('when', self.updated(l)), ('what', t(KINDS[l['kind']])), ('liked', '1' if l['liked'] else ''),
-			                  ('canlike', '' if l['mine'] or l['kind'] == 'official' else '1'),
-			                  ('canmore', '' if self.person or l['mine'] or l['kind'] == 'official' or not l['by'] else '1'), ('more', t('More by %s') % l['by'])):
+			for key, text in self.about(l):
 				self.say(key, text)
 			self.button()
 			self.titles(l, not new)
 		if new:
 			self.later('titles', .3, lambda: self.rested(l))
-		if new and not l['updated'] and self.dates.get(l['id']) is None and l['kind'] != 'official':
+		if new and 'updated' in l and not l['updated'] and self.dates.get(l['id']) is None and l['kind'] != 'official':
 			self.later('date', .3, lambda: self.ask_dates([l]))
 
 	def button(self):
@@ -205,7 +222,7 @@ class Picker(stage.Stage):
 			m = found[n] if found and n < len(found) else None
 			self.say('p%d' % (n + 1), m['poster'] if m else '')
 			self.say('t%d' % (n + 1), m['title'] if m else '')
-		self.say('empty', t('Nothing for this page in this list') if found == [] else '')
+		self.say('empty', t(self.nothing) if found == [] else '')
 		self.say('dloading', '1' if found is None else '')
 
 	# what takes time
@@ -332,7 +349,7 @@ class Picker(stage.Stage):
 	# what the user does
 	def onFocus(self, id):
 		with self.lock:
-			if self.started and not self.gone and id in TABS and id != self.tab and not self.person:
+			if self.started and not self.gone and id in self.names and id != self.tab and not self.person:
 				self.tab = id
 				self.show()
 
@@ -368,8 +385,8 @@ class Picker(stage.Stage):
 	def onClick(self, id):
 		with self.lock:
 			l = self.list
-			if id in TABS:
-				self.setFocusId(FIELD if TABS[id] == 'search' else self.grid)
+			if id in self.names:
+				self.setFocusId(FIELD if self.names[id] == 'search' else self.grid)
 			elif id == FIELD:
 				self.search()
 			elif not l:
@@ -380,15 +397,21 @@ class Picker(stage.Stage):
 			elif id == ADD:
 				self.add(l)
 			elif id == MORE:
-				self.person = l['by'], l['face']
-				self.view.at = 0
-				self.show()
-				if self.view.lists:
-					self.settle(GRID)
-				else:
-					self.setFocusId(WAIT)  # the buttons go with the list they are of; fetch() gives the focus on
+				self.more(l)
 			elif id == LIKE:
 				self.like(l)
+
+	def more(self, l):
+		self.person = l['by'], l['face']
+		self.view.at = 0
+		self.show()
+		if self.view.lists:
+			self.settle(GRID)
+		else:
+			self.setFocusId(WAIT)  # the buttons go with the list they are of; fetch() gives the focus on
+
+	def row(self, l):
+		return config.list_row(self.page, l)
 
 	def search(self):
 		v = self.views.get(('search', '')) or self.view
@@ -402,13 +425,12 @@ class Picker(stage.Stage):
 		self.fetch(v)
 
 	def add(self, l):
-		row = config.list_row(self.page, l)
 		if self.on_page(l):
 			if not manager.dialog.yesno(t('Remove row'), t(manager.REMOVE[self.page]) % l['name']):
 				return
-			for r in [r for r in self.home.list if r.get('list_id') == l['id']]:
+			for r in self.rows_of(l):
 				self.home.take(r['key'])
-		elif not self.home.put(row):
+		elif not self.home.put(self.row(l)):
 			return
 		with self.together():
 			self.button()
@@ -450,8 +472,12 @@ def run(home):
 	if not refresh.tokens()[0]:
 		manager.notify(t('Sign in to MDBList first, in Lumen settings > Home'))
 		return ()
+	return open_over(home, Picker, XML)
+
+
+def open_over(home, kind, xml):
 	try:
-		window = Picker(XML, xbmcvfs.translatePath('special://home/addons/plugin.video.lumen'), 'Default', '1080i')
+		window = kind(xml, xbmcvfs.translatePath('special://home/addons/plugin.video.lumen'), 'Default', '1080i')
 	except RuntimeError:  # the add-on is updated before the skin
 		manager.notify(t('Update the Lumen skin first'))
 		return ()

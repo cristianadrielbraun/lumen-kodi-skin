@@ -238,11 +238,15 @@ def discover_list(profile, params):
 	from lumen import refresh, show
 	media = params.get('media', 'movie')
 	query = {k: v for k, v in params.items() if k not in ('action', 'media', 'title')}
+	ready = params.get('what')  # a row of tmdbrows.py
+	if ready:
+		from lumen import tmdbrows
+		query = {'what': ready, 'sort': params.get('sort') or 'popular', **({'in': tmdbrows.country()[0]} if tmdbrows.by_country(ready) else {})}
 	if 'genre' in query:
 		query['with_genres'] = query.pop('genre')
 	def fetch():
 		f = refresh.fetcher()
-		items = f.discover_widget(media, query, limit=100)
+		items = tmdbrows.widget(f, dict(params, media=media), 100) if ready else f.discover_widget(media, query, limit=100)
 		f.meta.save()
 		return items
 	name = 'discover_%s_%s' % (media, '_'.join('%s-%s' % kv for kv in sorted(query.items())))

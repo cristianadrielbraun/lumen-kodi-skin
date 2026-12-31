@@ -1114,6 +1114,12 @@
 					<onclick>$VAR[L_Run]action=meta_language)</onclick>
 					<label2>$VAR[LumenSetting863]</label2>
 				</control>
+				<control type="button" id="904">
+					<label>$LOCALIZE[31387]</label>
+					<include content="L_SettingRow"><param name="width" value="1240" /><param name="ink" value="$VAR[L_InkFar]" /></include>
+					<onclick>$VAR[L_Run]action=country)</onclick>
+					<label2>$VAR[LumenSetting904]</label2>
+				</control>
 				<control type="radiobutton" id="864">
 					<label>$LOCALIZE[31745]</label>
 					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /><param name="switch" value="$VAR[L_SwitchFar]" /></include>
@@ -2320,6 +2326,10 @@
 		<value condition="String.IsEqual(Skin.String(lumen_meta_lang),es-ES)">Español (España)</value>
 		<value condition="String.IsEmpty(Skin.String(lumen_meta_lang))">$LOCALIZE[31744]</value>
 	</variable>
+	<variable name="LumenSetting904">
+		<value condition="String.IsEmpty(Skin.String(lumen_country))">$LOCALIZE[31744]</value>
+		<value condition="!String.IsEmpty(Skin.String(lumen_country))">$INFO[Skin.String(lumen_country_name)]</value>
+	</variable>
 	<variable name="LumenSetting874">
 		<value condition="Skin.HasSetting(lumen_tmdb_own)">$LOCALIZE[31850]</value>
 		<value condition="!Skin.HasSetting(lumen_tmdb_own)">$LOCALIZE[31849]</value>
@@ -2681,6 +2691,7 @@
 		<value condition="Control.HasFocus(878)">$LOCALIZE[31892]</value>
 		<value condition="Control.HasFocus(892)">$LOCALIZE[31300]</value>
 		<value condition="Control.HasFocus(863)">$LOCALIZE[31743]</value>
+		<value condition="Control.HasFocus(904)">$LOCALIZE[31388]</value>
 		<value condition="Control.HasFocus(864)">$LOCALIZE[31746]</value>
 		<value condition="Control.HasFocus(865)">$LOCALIZE[31748]</value>
 		<value condition="Control.HasFocus(874)">$LOCALIZE[31999]</value>

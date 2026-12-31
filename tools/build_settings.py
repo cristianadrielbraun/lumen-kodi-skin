@@ -259,6 +259,7 @@ STRINGS = {
     'Settings lists': 31739,
     'The highlight of setting rows and lists, and their on/off switches and sliders.': 31740,
     'Same as Corners': 31741,
+    'Country': 31387, "Whose streaming services and cinemas the rows from TMDb go by, such as Netflix or In cinemas. You add those rows in Home > Manage rows. Same as Kodi: the region set in Kodi.": 31388,  # tmdbrows.py
     'Metadata language': 31742,
     "Titles, plots, taglines, genres and episode names, from TMDb. Same as Kodi: in Kodi's language when Lumen has it, English otherwise.": 31743,
     'Same as Kodi': 31744,
@@ -367,6 +368,9 @@ TABS = [
                                                   ('String.IsEqual(Skin.String(lumen_meta_lang),es-MX)', 'Español (Latinoamérica)'),
                                                   ('String.IsEqual(Skin.String(lumen_meta_lang),es-ES)', 'Español (España)'),
                                                   ('String.IsEmpty(Skin.String(lumen_meta_lang))', loc('Same as Kodi'))])),
+  # plugin.video.lumen lumen/tmdbrows.py
+  (904, 'action', 'Country', "Whose streaming services and cinemas the rows from TMDb go by, such as Netflix or In cinemas. You add those rows in Home > Manage rows. Same as Kodi: the region set in Kodi.",
+     dict(onclick=PLUGIN % 'country', label2=[('String.IsEmpty(Skin.String(lumen_country))', loc('Same as Kodi')), ('!String.IsEmpty(Skin.String(lumen_country))', '$INFO[Skin.String(lumen_country_name)]')])),
   (864, 'toggle', 'Titles in the original language', "Movie and show titles as they were released (La casa de papel, Amélie); the rest stays in the metadata language. Titles in alphabets Lumen can't draw (Japanese, Korean, Chinese...) stay translated.",
      dict(name='lumen_original_titles')),
   (865, 'toggle', 'Translated title below', "With original titles on: the title in the metadata language too, in smaller text under the title logo, when it reads differently (Le Fabuleux Destin d'Amélie Poulain, then Amélie).",

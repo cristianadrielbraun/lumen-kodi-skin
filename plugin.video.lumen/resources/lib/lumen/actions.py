@@ -226,6 +226,7 @@ ACTIONS = {  # what one returns, if anything, is called afterwards: something it
 	'toggle_downloads': lambda p: _m('manager').toggle_downloads(),
 	'language': lambda p: _m('manager').language(),
 	'meta_language': lambda p: _m('manager').meta_language(),
+	'country': lambda p: _m('manager').country(),
 	'mdblist_quota': lambda p: _m('refresh').check_quota(p.get('force') == '1'),
 }
 

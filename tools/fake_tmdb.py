@@ -173,7 +173,19 @@ def tmdb(path, query):
 			return dict(_page(1, p[1], page), results=[], total_results=0, total_pages=1)
 		return _page(sum(map(ord, query.get('query') or '')), p[1], page)
 	if p[0] == 'discover':
-		return _page(int(re.sub(r'\D', '', query.get('with_genres') or '7') or 7) % 400, p[1], page)
+		if query.get('with_companies') == '3172':  # a studio with nothing
+			return dict(_page(1, p[1], page), results=[], total_results=0, total_pages=1)
+		seed, what = int(re.sub(r'\D', '', query.get('with_genres') or '7') or 7), [(k, v) for k, v in sorted(query.items()) if k.startswith('with_w') or k in ('with_companies', 'with_networks', 'with_keywords')]
+		if what:  # tmdbrows.py: another row, or order, has other titles
+			seed += sum(map(ord, str(what) + query.get('sort_by', '')))
+		return dict(_page(seed % 400, p[1], page), total_results=180)
+	if p[0] == 'watch' and p[-1] == 'regions':
+		return {'results': [{'iso_3166_1': a, 'english_name': b, 'native_name': b} for a, b in (
+			('AR', 'Argentina'), ('ES', 'Spain'), ('US', 'United States of America'), ('AX', 'Åland Islands'), ('CD', 'Congo, DR'))]}
+	if p[0] == 'watch':
+		return {'results': [{'provider_id': n, 'provider_name': name} for n, name in (
+			(8, 'Netflix'), (1796, 'Netflix Standard with Ads'), (119, 'Amazon Prime Video'), (10, 'Amazon Video'), (337, 'Disney Plus'), (1899, 'HBO Max'),
+			(1825, 'HBO Max Amazon Channel'), (2, 'Apple TV Store'), (350, 'Apple TV'), (531, 'Paramount Plus'), (11, 'MUBI'))]}
 	if p[0] == 'trending':
 		return _page(int(time.time() // 86400) % 100, p[1], page)
 	if p[0] == 'collection':

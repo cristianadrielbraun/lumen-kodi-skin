@@ -121,6 +121,34 @@ def meta_language():
 		xbmc.executebuiltin('Skin.Reset(%s)' % lang.META_SETTING)
 
 
+def country():
+	"""Lumen settings > General > Country: which country's services and cinemas the rows from TMDb go by (tmdbrows.py); Kodi's region when none is chosen."""
+	from lumen import lang, show, tmdbrows
+	now = xbmc.getInfoLabel('Skin.String(%s)' % tmdbrows.COUNTRY)
+	try:
+		every = show.cached(refresh.PROFILE, lang.key('countries'), 30 * 86400, lambda: [
+			[r['iso_3166_1'], r.get('native_name') or r.get('english_name') or r['iso_3166_1']]
+			for r in refresh.fetcher().tmdb('/watch/providers/regions', language=lang.code()).get('results') or []])
+	except Exception as e:
+		refresh.log('countries not fetched: %s' % e, xbmc.LOGWARNING)
+		return notify(t('Could not reach TMDb'))
+	import unicodedata
+	every = [('', t('Same as Kodi'))] + sorted(every, key=lambda r: unicodedata.normalize('NFKD', r[1]).casefold())
+	ids = [r[0] for r in every]
+	choice = dialog.select(t('Country'), [r[1] for r in every], preselect=ids.index(now) if now in ids else 0)
+	if choice < 0 or ids[choice] == now:
+		return
+	for key, value in zip((tmdbrows.COUNTRY, tmdbrows.COUNTRY_NAME), every[choice]):
+		xbmc.executebuiltin('Skin.SetString(%s,"%s")' % (key, value) if ids[choice] else 'Skin.Reset(%s)' % key, True)
+	for _ in range(20):
+		if xbmc.getInfoLabel('Skin.String(%s)' % tmdbrows.COUNTRY) == ids[choice]:
+			break
+		xbmc.sleep(50)
+	keys = tmdbrows.keys_by_country()
+	if keys:
+		refresh.refresh(keys)
+
+
 def refresh_now():
 	"""Re-fetch every row from MDBList right away (the service does it every 6 hours)."""
 	from lumen.sources import RateLimited
