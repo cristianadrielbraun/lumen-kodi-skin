@@ -99,6 +99,7 @@ class _Publisher:
 		self.mine = {row['key'] for page in config.PAGES for row in rows[page] if row['source'] == 'library'}
 		self.large = {row['key'] for page in config.PAGES for row in rows[page] if rowstyles.of(row) == 'bill'}
 		self.brief = {row['key'] for page in config.PAGES for row in rows[page] if rowstyles.of(row) == 'facts'}
+		self.number = {row['key']: rowstyles.told_as(row) for page in config.PAGES for row in rows[page] if row['source'] == 'top10'}
 		self.pages = [rows[page][:config.SLOTS] for page in config.PAGES]
 		self.look = cards.Look()
 		self.limit = config.row_limit()
@@ -118,6 +119,7 @@ class _Publisher:
 		"""What a row's file depends on; ids: its titles' download ids."""
 		return self.basis + [self.store.stamp(key), {i: list(self.look.badge(i)) for i in ids if i in self.look.jobs},
 		                     [i for i in ids if i in self.look.own]] + ([self.have] if self.local and key in config.CONTINUE.values() else []) + (['brief'] if key in self.brief else []) + (
+			[self.number[key]] if self.number.get(key, 'rank') != 'rank' else []) + (
 			[self.look.guard, key in self.large] if key == config.CONTINUE['tv'] else [])  # its cards show stills
 
 	def write(self, name, text):
@@ -143,17 +145,17 @@ class _Publisher:
 			spoilers.blurred([it['still'] for it in row if it.get('still')], xbmc.log)
 		if not self.plain:
 			try:
-				self.write(name + '.m3u8', self.text(row, name, key in self.mine, key in self.brief, key in self.large))
+				self.write(name + '.m3u8', self.text(row, name, key in self.mine, key in self.brief, key in self.large, self.number.get(key, 'rank')))
 				return dict(made, path=FOLDER + name + '.m3u8')
 			except (OSError, ValueError) as e:
 				xbmc.log('[lumen] row %s not written: %s' % (key, e), xbmc.LOGWARNING)
 		return dict(made, path=PLUGIN % (key, version))
 
-	def text(self, row, name, mine, brief, large=False):
-		"""A row's file; name: row_name(); mine, brief, large: cards.facts()."""
+	def text(self, row, name, mine, brief, large=False, number='rank'):
+		"""A row's file; name: row_name(); mine, brief, large, number: cards.facts()."""
 		out = ['#EXTM3U\n']
 		for it in row:
-			label, props, _ = cards.facts(it, self.look, mine, brief, large)
+			label, props, _ = cards.facts(it, self.look, mine, brief, large, number)
 			path = it['path']
 			if it.get('mediatype') in ('movie', 'episode'):
 				props['isplayable'] = 'true'  # for the remote's Play key

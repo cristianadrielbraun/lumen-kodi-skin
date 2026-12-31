@@ -994,8 +994,8 @@
 	<!-- Poster card extras: Top 10 number, an episode badge (New · S2 E4 / Fri 12 Dec · S2 E5), genre tiles. -->
 	<!-- Rank number (Top 10), a text badge, or a text tile (See all): flat controls, no groups (see L_DlBadge) -->
 	<include name="L_PosterExtras">
-		<control type="image"><left>20</left><top>210</top><width>220</width><height>140</height><texture>lumen/grad_rank.png</texture><visible>ListItem.Property(rank) + !Skin.HasSetting(lumen_no_rank)</visible></control>
-		<control type="label"><left>32</left><top>232</top><width>200</width><height>120</height><aligny>bottom</aligny><font>L_Rank</font><textcolor>FFFFFFFF</textcolor><shadowcolor>B3000000</shadowcolor><label>$INFO[ListItem.Property(rank)]</label><visible>ListItem.Property(rank) + !Skin.HasSetting(lumen_no_rank)</visible></control>
+		<control type="image"><left>20</left><top>210</top><width>220</width><height>140</height><texture>lumen/grad_rank.png</texture><visible>ListItem.Property(rank)</visible></control>
+		<control type="label"><left>32</left><top>232</top><width>200</width><height>120</height><aligny>bottom</aligny><font>L_Rank</font><textcolor>FFFFFFFF</textcolor><shadowcolor>B3000000</shadowcolor><label>$INFO[ListItem.Property(rank)]</label><visible>ListItem.Property(rank)</visible></control>
 		<control type="image"><left>25</left><top>300</top><width>210</width><height>40</height><texture border="9" colordiffuse="E60B0B0F">lumen/chip9.png</texture><visible>ListItem.Property(badge)</visible></control>
 		<control type="label"><left>22</left><top>300</top><width>216</width><height>40</height><align>center</align><aligny>center</aligny><font>L_SrcL2</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Property(badge)]</label><visible>ListItem.Property(badge)</visible></control>
 		<control type="image"><left>20</left><top>20</top><width>220</width><height>330</height><texture diffuse="lumen/mask_poster.png" colordiffuse="99000000">lumen/white.png</texture><visible>ListItem.Property(tile)</visible></control>
@@ -1083,8 +1083,8 @@
 		</control>
 	</include>
 	<include name="L_PosterBare">  <!-- its title, under the drawing (lumen/cards.py: bare): three lines at most, two above a chip, and not with a Top 10 number, which stands there -->
-		<control type="textbox"><left>33</left><top>262</top><width>194</width><height>80</height><align>center</align><font>L_Small</font><textcolor>FFC9C8CE</textcolor><label>$INFO[ListItem.Property(bare)]</label><visible>ListItem.Property(bare) + !ListItem.Property(badge) + ![ListItem.Property(rank) + !Skin.HasSetting(lumen_no_rank)]</visible></control>
-		<control type="textbox"><left>33</left><top>242</top><width>194</width><height>54</height><align>center</align><font>L_Small</font><textcolor>FFC9C8CE</textcolor><label>$INFO[ListItem.Property(bare)]</label><visible>ListItem.Property(bare) + ListItem.Property(badge) + ![ListItem.Property(rank) + !Skin.HasSetting(lumen_no_rank)]</visible></control>
+		<control type="textbox"><left>33</left><top>262</top><width>194</width><height>80</height><align>center</align><font>L_Small</font><textcolor>FFC9C8CE</textcolor><label>$INFO[ListItem.Property(bare)]</label><visible>ListItem.Property(bare) + !ListItem.Property(badge) + !ListItem.Property(rank)</visible></control>
+		<control type="textbox"><left>33</left><top>242</top><width>194</width><height>54</height><align>center</align><font>L_Small</font><textcolor>FFC9C8CE</textcolor><label>$INFO[ListItem.Property(bare)]</label><visible>ListItem.Property(bare) + ListItem.Property(badge) + !ListItem.Property(rank)</visible></control>
 	</include>
 	<include name="L_PosterLayouts">
 		<param name="watched">false</param>

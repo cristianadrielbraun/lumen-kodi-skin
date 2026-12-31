@@ -262,7 +262,7 @@
 						<font>L_Small</font>
 						<textcolor>FFC9C8CE</textcolor>
 						<label>$INFO[Window(Home).Property(lumen.trip.g$PARAM[c].bare)]</label>
-						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.g$PARAM[c].bare)) + !!String.IsEmpty(Window(Home).Property(lumen.trip.g$PARAM[c].badge)) + ![!String.IsEmpty(Window(Home).Property(lumen.trip.g$PARAM[c].rank)) + !Skin.HasSetting(lumen_no_rank)]</visible>
+						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.g$PARAM[c].bare)) + !!String.IsEmpty(Window(Home).Property(lumen.trip.g$PARAM[c].badge)) + !!String.IsEmpty(Window(Home).Property(lumen.trip.g$PARAM[c].rank))</visible>
 					</control>
 					<control type="textbox">
 						<left>33</left>
@@ -273,7 +273,7 @@
 						<font>L_Small</font>
 						<textcolor>FFC9C8CE</textcolor>
 						<label>$INFO[Window(Home).Property(lumen.trip.g$PARAM[c].bare)]</label>
-						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.g$PARAM[c].bare)) + !String.IsEmpty(Window(Home).Property(lumen.trip.g$PARAM[c].badge)) + ![!String.IsEmpty(Window(Home).Property(lumen.trip.g$PARAM[c].rank)) + !Skin.HasSetting(lumen_no_rank)]</visible>
+						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.g$PARAM[c].bare)) + !String.IsEmpty(Window(Home).Property(lumen.trip.g$PARAM[c].badge)) + !!String.IsEmpty(Window(Home).Property(lumen.trip.g$PARAM[c].rank))</visible>
 					</control>
 				</control>
 				<control type="image">
@@ -367,7 +367,7 @@
 						<font>L_Small</font>
 						<textcolor>FFC9C8CE</textcolor>
 						<label>$INFO[Container.ListItemPosition($PARAM[c]).Property(bare)]</label>
-						<visible>Container.ListItemPosition($PARAM[c]).Property(bare) + !Container.ListItemPosition($PARAM[c]).Property(badge) + ![Container.ListItemPosition($PARAM[c]).Property(rank) + !Skin.HasSetting(lumen_no_rank)]</visible>
+						<visible>Container.ListItemPosition($PARAM[c]).Property(bare) + !Container.ListItemPosition($PARAM[c]).Property(badge) + !Container.ListItemPosition($PARAM[c]).Property(rank)</visible>
 					</control>
 					<control type="textbox">
 						<left>33</left>
@@ -378,7 +378,7 @@
 						<font>L_Small</font>
 						<textcolor>FFC9C8CE</textcolor>
 						<label>$INFO[Container.ListItemPosition($PARAM[c]).Property(bare)]</label>
-						<visible>Container.ListItemPosition($PARAM[c]).Property(bare) + Container.ListItemPosition($PARAM[c]).Property(badge) + ![Container.ListItemPosition($PARAM[c]).Property(rank) + !Skin.HasSetting(lumen_no_rank)]</visible>
+						<visible>Container.ListItemPosition($PARAM[c]).Property(bare) + Container.ListItemPosition($PARAM[c]).Property(badge) + !Container.ListItemPosition($PARAM[c]).Property(rank)</visible>
 					</control>
 				</control>
 			</control>

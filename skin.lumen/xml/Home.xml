@@ -64,7 +64,7 @@
 		<include>L_ShadedPage</include>
 		<!-- The hero: the title in focus (hero_vars, in Includes_LumenSlots.xml): its backdrop -->
 		<include condition="!Skin.HasSetting(lumen_lite)">L_ElseArt</include><include condition="!Skin.HasSetting(lumen_lite)">L_PageArt</include><include condition="!Skin.HasSetting(lumen_lite)">L_ListArtBack</include><include condition="!Skin.HasSetting(lumen_lite)">L_WallPictureBack</include>
-		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_HomePictureBack</include><include condition="[String.Contains(Skin.String(lumen_styles),bill) | String.Contains(Skin.String(lumen_styles),facts)]">L_BareFades</include><include condition="Skin.HasSetting(lumen_music)">L_MusicBareFades</include><include content="L_Backdrop"><param name="art" value="$VAR[L_Hero_fanart]" /></include></control><include condition="!Skin.HasSetting(lumen_lite)">L_HomeShrinks</include>
+		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_HomePictureBack</include><include condition="[String.Contains(Skin.String(lumen_styles),bill) | String.Contains(Skin.String(lumen_styles),facts) | String.Contains(Skin.String(lumen_styles),bord)]">L_BareFades</include><include condition="Skin.HasSetting(lumen_music)">L_MusicBareFades</include><include content="L_Backdrop"><param name="art" value="$VAR[L_Hero_fanart]" /></include></control><include condition="!Skin.HasSetting(lumen_lite)">L_HomeShrinks</include>
 		<control type="image"><top>S_top0</top><!-- not said --><left>S_left0</left><!-- not said --><width>S_wide1920</width><height>S_tall1080</height><texture colordiffuse="99000000">lumen/white.png</texture><visible>String.IsEqual(Window(Home).Property(lumen.page),search)</visible><include condition="!Skin.HasSetting(lumen_lite)">L_TabFades</include></control>
 		</control>
 		<include condition="!Skin.HasSetting(lumen_lite)">L_SunkUnder</include>
@@ -84,7 +84,7 @@
 		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_HomeBar</include><include condition="!Skin.HasSetting(lumen_lite)">L_HomeBarBack</include>
 		<include>L_HomeBarGlass</include>
 		</control>
-		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_HomeWords</include><include condition="[String.Contains(Skin.String(lumen_styles),bill) | String.Contains(Skin.String(lumen_styles),facts)]">L_BareFades</include>
+		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_HomeWords</include><include condition="[String.Contains(Skin.String(lumen_styles),bill) | String.Contains(Skin.String(lumen_styles),facts) | String.Contains(Skin.String(lumen_styles),bord)]">L_BareFades</include>
 		<control type="group" id="1714"><visible>Control.IsVisible(1713)</visible></control>
 		<control type="group" id="1713"><visible>Control.IsVisible(1712)</visible></control>
 		<control type="group" id="1712"><visible>!Container(1710).IsUpdating</visible></control>
@@ -129,9 +129,9 @@
 			<visible>String.IsEqual(Window(Home).Property(lumen.page),movies)</visible><include content="L_Tab_movies" condition="!Skin.HasSetting(lumen_lite)"><param name="delay" value="110" /></include>
 			<control type="group">
 				<top>530</top>
-				<include condition="[String.Contains(Skin.String(lumen_styles),bill) | String.Contains(Skin.String(lumen_styles),facts)]">L_BareLift</include>
+				<include condition="[String.Contains(Skin.String(lumen_styles),bill) | String.Contains(Skin.String(lumen_styles),facts) | String.Contains(Skin.String(lumen_styles),bord)]">L_BareLift</include>
 				<control type="grouplist" id="1100">
-					<width>S_right1920</width><include condition="[String.Contains(Skin.String(lumen_styles),bill) | String.Contains(Skin.String(lumen_styles),facts)]">L_TallPage</include>
+					<width>S_right1920</width><include condition="[String.Contains(Skin.String(lumen_styles),bill) | String.Contains(Skin.String(lumen_styles),facts) | String.Contains(Skin.String(lumen_styles),bord)]">L_TallPage</include>
 					<height>S_high550</height>
 					<itemgap>S_top-110</itemgap>
 					<include content="L_Scroll"><param name="time" value="250" /></include>
@@ -528,9 +528,9 @@
 			<visible>String.IsEqual(Window(Home).Property(lumen.page),tv)</visible><include content="L_Tab_tv" condition="!Skin.HasSetting(lumen_lite)"><param name="delay" value="110" /></include>
 			<control type="group">
 				<top>530</top>
-				<include condition="[String.Contains(Skin.String(lumen_styles),bill) | String.Contains(Skin.String(lumen_styles),facts)]">L_BareLift</include>
+				<include condition="[String.Contains(Skin.String(lumen_styles),bill) | String.Contains(Skin.String(lumen_styles),facts) | String.Contains(Skin.String(lumen_styles),bord)]">L_BareLift</include>
 				<control type="grouplist" id="1200">
-					<width>S_right1920</width><include condition="[String.Contains(Skin.String(lumen_styles),bill) | String.Contains(Skin.String(lumen_styles),facts)]">L_TallPage</include>
+					<width>S_right1920</width><include condition="[String.Contains(Skin.String(lumen_styles),bill) | String.Contains(Skin.String(lumen_styles),facts) | String.Contains(Skin.String(lumen_styles),bord)]">L_TallPage</include>
 					<height>S_high550</height>
 					<itemgap>S_top-110</itemgap>
 					<include content="L_Scroll"><param name="time" value="250" /></include>

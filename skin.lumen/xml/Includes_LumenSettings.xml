@@ -1500,12 +1500,6 @@
 					<onclick condition="Skin.HasSetting(lumen_lite)">Notification(Lumen,$LOCALIZE[31776],3000)</onclick>
 					<onclick condition="!Skin.HasSetting(lumen_lite)">Skin.ToggleSetting(lumen_no_zoom)</onclick>
 				</control>
-				<control type="radiobutton" id="807">
-					<label>$LOCALIZE[31924]</label>
-					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /><param name="switch" value="$VAR[L_SwitchFar]" /></include>
-					<selected>!Skin.HasSetting(lumen_no_rank)</selected>
-					<onclick>Skin.ToggleSetting(lumen_no_rank)</onclick>
-				</control>
 				<control type="radiobutton" id="881">
 					<label>$LOCALIZE[31248]</label>
 					<include content="L_SettingToggle"><param name="width" value="1240" /><param name="switchx" value="1132" /><param name="ink" value="$VAR[L_InkFar]" /><param name="switch" value="$VAR[L_SwitchFar]" /></include>
@@ -2719,7 +2713,6 @@
 		<value condition="Control.HasFocus(810)">$LOCALIZE[31784]</value>
 		<value condition="Control.HasFocus(803)">$LOCALIZE[31919]</value>
 		<value condition="Control.HasFocus(806)">$LOCALIZE[31923]</value>
-		<value condition="Control.HasFocus(807)">$LOCALIZE[31925]</value>
 		<value condition="Control.HasFocus(881)">$LOCALIZE[31249]</value>
 		<value condition="Control.HasFocus(804)">$LOCALIZE[31927]</value>
 		<value condition="Control.HasFocus(808)">$LOCALIZE[31727]</value>

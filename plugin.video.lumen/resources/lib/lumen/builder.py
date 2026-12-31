@@ -16,18 +16,23 @@ from lumen.lang import t
 
 XML = 'script-lumen-rows.xml'
 # keep in sync with tools/build_manage_rows.py
-PLACE, FIRST, ADD, TABS, STYLES, MORE, MOVE, RENAME, REMOVE = 21, 100, 199, {30: 'movie', 31: 'tv', 32: 'music'}, 50, 60, 41, 42, 43
-ROOM = {'poster': 198, 'wide': 180, 'unfold': 198, 'spine': 198, 'bill': 336, 'logo': 128, 'facts': 198, 'double': 246, 'num': 198,
+PLACE, FIRST, ADD, TABS, STYLES, FORMS, NUMBERS, MORE, MOVE, RENAME, REMOVE = 21, 100, 199, {30: 'movie', 31: 'tv', 32: 'music'}, 50, 51, 52, 60, 41, 42, 43
+CHOICES = STYLES, FORMS, NUMBERS  # a row's styles; a Top 10's, and how it shows its numbers
+ROOM = {'poster': 198, 'wide': 180, 'unfold': 198, 'spine': 198, 'bill': 336, 'logo': 128, 'facts': 198, 'double': 246,
 	'cover': 198, 'round': 198, 'vinyl': 198, 'shelf': 198, 'stage': 336, 'tracks': 198, 'twin': 246, 'rank': 198, 'songs': 198}
 TOP, PAGE, SLOT, LAST = 206, 788, max(ROOM.values()), 104  # over the rows; how much of the page is seen; a row's button, and Add a row's, are as tall
 LEAST, PARTS, TURNS = min(ROOM.values()), ('top', 'high', 'low', 'end'), 3  # the ring
 FROM = {'continue': 'Always the first row', 'library': 'From your library', 'mdblist': 'A list from MDBList'}
 WORDS = {'title': 'Manage rows', 'movies': 'Movies', 'shows': 'TV Shows', 'music': 'Music', 'add': 'Add a row', 'move': 'Move', 'rename': 'Rename', 'remove': 'Remove',
-         'hint': 'Up and Down move the row, OK leaves it there'}
+         'numbers_title': 'Numbers', 'hint': 'Up and Down move the row, OK leaves it there'}
 BACK = xbmcgui.ACTION_NAV_BACK, xbmcgui.ACTION_PREVIOUS_MENU
 ENDS = {'movie': 'It goes to the end of Movies', 'tv': 'It goes to the end of TV Shows', 'music': 'It goes to the end of Music'}
 NAMES = {key: name for key, name, _ in (*rowstyles.STYLES, *music.STYLES)}
 ABOUT = {key: text for key, _, text in (*rowstyles.STYLES, *music.STYLES)}
+NUMBER_NAMES, NUMBER_ABOUT = {key: name for key, name, _ in rowstyles.NUMBERS}, {key: text for key, _, text in rowstyles.NUMBERS}
+for _style in rowstyles.OF_TOP10:  # drawn_as()
+	for _look in NUMBER_NAMES:
+		ROOM['%s_%s' % (_style, _look)], NAMES['%s_%s' % (_style, _look)] = ROOM[_style], NAMES[_style]
 
 
 def looks(row):
@@ -39,6 +44,17 @@ def style_of(row):
 	return looks(row).of(row)
 
 
+def numbers_of(row):
+	"""How a Top 10 shows its numbers; None: another row, or a skin that can't be asked for it yet."""
+	return None if 'kind' in row or config.skin_before(*rowstyles.LOOKS_SINCE) else rowstyles.numbers(row)
+
+
+def drawn_as(row, style=None, look=None):
+	"""Which drawing a row has: that of its style, for a Top 10 with its numbers. style, look: with another one."""
+	style, look = style or style_of(row), look or numbers_of(row)
+	return '%s_%s' % (style, look) if look else style
+
+
 def origin(row):
 	if 'kind' not in row:
 		return t(FROM.get(row['source'], 'A row Lumen makes'))
@@ -48,7 +64,7 @@ def origin(row):
 class Builder(stage.Stage):
 	mark = 'b.'
 	lock = threading.RLock()  # Kodi calls onFocus, onClick and onAction from this script's thread, and also while a dialog that one of them opened is there
-	page, at, moving, trying, started = 'movie', FIRST, None, False, False
+	page, at, moving, trying, started = 'movie', FIRST, None, None, False  # trying: the choices (CHOICES) one of which is looked at that isn't the row's
 	shown, off = (None, []), 0  # move(), scroll()
 	inside, ways, turned, rest = False, None, 0, None  # ring(): whether it is seen, how its parts go on, which turn is next, and rested() to come
 	changed, after, waits = False, None, ()  # after: what to do once this is closed
@@ -56,7 +72,7 @@ class Builder(stage.Stage):
 	def onInit(self):
 		if self.started:
 			return
-		self.started, self.choices, self.offers = True, [], []
+		self.started, self.choices, self.cards, self.offers = True, {}, {}, []
 		self.begin()
 		opened = time.time()
 		with self.together():
@@ -86,10 +102,11 @@ class Builder(stage.Stage):
 		return self.list[n] if 0 <= n < len(self.list) else None
 
 	# what the window shows
-	def draw(self, style=None):
-		"""The page. style: one the selected row is only shown with."""
-		looks = [(row, style if style and row is self.row else style_of(row)) for row in self.list[:config.SLOTS]]
+	def draw(self, style=None, look=None):
+		"""The page. style, look: those the selected row is only shown with."""
+		looks = [(row, drawn_as(row, style, look) if row is self.row else drawn_as(row)) for row in self.list[:config.SLOTS]]
 		with self.together():
+			self.drawn(style, look)
 			self.move([(row['key'], now) for row, now in looks])
 			# in one word: were it one for each row, the page would get longer or shorter in between, and Kodi's scrollbar forgets where it is (rested())
 			self.say('rooms', '.%s.' % '.'.join('%dr%d' % (n, ROOM[now]) for n, (_, now) in enumerate(looks)))
@@ -104,6 +121,14 @@ class Builder(stage.Stage):
 					self.say('%d.label' % n, t(NAMES[now]))
 					self.say('%d.look' % n, sum(map(ord, row['key'])) % 2)  # a row keeps its colours as it moves
 			self.ring()
+
+	def drawn(self, style=None, look=None):
+		"""A Top 10's choices are drawn each with the other one as it is now. The cards are told, as a list asks for a property of the window only for the card with the focus."""
+		if self.row and numbers_of(self.row):
+			for id, name in ((FORMS, lambda key: drawn_as(self.row, key, look)), (NUMBERS, lambda key: drawn_as(self.row, style, key))):
+				for key, card in self.cards.get(id, {}).items():
+					if card.getProperty('drawing') != name(key):
+						card.setProperty('drawing', name(key))
 
 	def move(self, now):
 		"""Say how the rows come from what was there to what is: slide, and fade when they look different or are new. now: [(key, style)]."""
@@ -218,24 +243,40 @@ class Builder(stage.Stage):
 		self.say('place', t('%d of %d') % (id - FIRST + 1, len(self.list)))
 		self.say('chosen', style_of(row))
 		self.tell()
-		keys, grid = looks(row).for_row(row), self.getControl(STYLES)
-		if keys != self.choices:
+		look, keys = numbers_of(row), looks(row).for_row(row)
+		if bool(look) != bool(self.said.get('numbered')) or keys != self.choices.get(FORMS if look else STYLES):
 			self.turn('grid')
-			self.choices, items = keys, []
-			for key in keys:
-				items.append(xbmcgui.ListItem(t(NAMES[key]), offscreen=True))
-				items[-1].setProperty('key', key)
-			grid.reset()
-			grid.addItems(items)
-		grid.selectItem(keys.index(style_of(row)))
+		self.say('numbered', '1' if look else '')
+		if look:
+			self.say('chosen_n', look)
+			self.fill(FORMS, keys, NAMES, style_of(row))
+			self.fill(NUMBERS, list(NUMBER_NAMES), NUMBER_NAMES, look)
+			self.drawn()
+		else:
+			self.fill(STYLES, keys, NAMES, style_of(row))
 
-	def tell(self, style=None):
-		"""Under the styles: what the row's is, or the one the focus is on."""
-		now = style_of(self.row)
-		if self.said.get('what') != t(NAMES[style or now]):
+	def fill(self, id, keys, names, now):
+		"""What there is to choose from, and which one the focus comes to."""
+		grid = self.getControl(id)
+		if keys != self.choices.get(id):
+			self.choices[id], self.cards[id] = keys, {key: xbmcgui.ListItem(t(names[key])) for key in keys}
+			for key, card in self.cards[id].items():
+				card.setProperty('key', key)
+				card.setProperty('drawing', key if id == STYLES else '')
+			if id != STYLES:
+				self.drawn()
+			grid.reset()
+			grid.addItems(list(self.cards[id].values()))
+		grid.selectItem(keys.index(now))
+
+	def tell(self, style=None, look=None):
+		"""Under the styles: what the row's is, or the one the focus is on; look: with a Top 10's numbers."""
+		now = style or style_of(self.row)
+		what, about = (NUMBER_NAMES[look], NUMBER_ABOUT[look]) if look else (NAMES[now], ABOUT[now])
+		if self.said.get('what') != t(what):
 			self.turn('tell')
-		self.say('what', t(NAMES[style or now]))
-		self.say('about', t(ABOUT[style or now]))
+		self.say('what', t(what))
+		self.say('about', t(about))
 
 	def offer(self):
 		"""What can be added: (its name, whose it is, the row or how to get to one)."""
@@ -277,8 +318,8 @@ class Builder(stage.Stage):
 		with self.lock:
 			if not self.started:
 				return
-			if self.trying and id != STYLES:  # a style that was looked at and not chosen
-				self.trying = False
+			if self.trying and id != self.trying:  # a style that was looked at and not chosen
+				self.trying = None
 				self.draw()
 				if self.row:
 					self.tell()
@@ -292,8 +333,8 @@ class Builder(stage.Stage):
 					self.carry(id)
 				else:
 					self.select(id)
-			elif id == STYLES:
-				self.look()
+			elif id in CHOICES:
+				self.look(id)
 			self.inside = FIRST <= id < ADD
 
 	def carry(self, id):
@@ -309,14 +350,18 @@ class Builder(stage.Stage):
 			self.select(id)
 		self.go(id)
 
-	def look(self):
-		"""Show the row with the style the focus is on."""
-		n = self.getControl(STYLES).getSelectedPosition()
-		if self.row and 0 <= n < len(self.choices):
-			self.trying = self.choices[n] != style_of(self.row)
+	def picked(self, id):
+		n, keys = self.getControl(id).getSelectedPosition(), self.choices.get(id, ())
+		return keys[n] if 0 <= n < len(keys) else None
+
+	def look(self, id):
+		"""Show the row with the style, or the numbers, the focus is on."""
+		key = self.picked(id)
+		if self.row and key:
+			self.trying = id if key != (numbers_of(self.row) if id == NUMBERS else style_of(self.row)) else None
 			with self.together():
-				self.draw(self.choices[n])
-				self.tell(self.choices[n])
+				self.draw(*((None, key) if id == NUMBERS else (key,)))
+				self.tell(*((None, key) if id == NUMBERS else (key,)))
 
 	def onAction(self, action):
 		with self.lock:
@@ -328,12 +373,12 @@ class Builder(stage.Stage):
 					self.drop()
 					self.draw()
 					self.go(self.at)
-				elif self.getFocusId() in (STYLES, MORE, MOVE, RENAME, REMOVE):
+				elif self.getFocusId() in (*CHOICES, MORE, MOVE, RENAME, REMOVE):
 					self.setFocusId(self.at)
 				else:
 					self.close()
-			elif self.getFocusId() == STYLES:
-				self.look()
+			elif self.getFocusId() in CHOICES:
+				self.look(self.getFocusId())
 
 	def drop(self):
 		self.moving = None
@@ -348,20 +393,13 @@ class Builder(stage.Stage):
 				if before != self.list:
 					self.keep()
 			elif FIRST <= id < ADD:
-				self.setFocusId(STYLES)
+				self.setFocusId(FORMS if numbers_of(self.row) else STYLES)
 			elif id == ADD:
 				self.setFocusId(MORE)
 			elif id in TABS:
 				self.setFocusId(FIRST)
-			elif id == STYLES and self.row:
-				looks(self.row).put(self.row, self.choices[self.getControl(STYLES).getSelectedPosition()])
-				self.trying = False
-				if self.said.get('chosen') != style_of(self.row):
-					self.turn('picked')
-					threading.Timer(.4, self.say, ('picked', '')).start()  # else it would start again where the list draws the card anew
-				self.say('chosen', style_of(self.row))
-				self.tell()
-				self.keep()
+			elif id in CHOICES and self.row and self.picked(id):
+				self.choose(id, self.picked(id))
 			elif id == MORE:
 				self.add()
 			elif id == MOVE:
@@ -381,6 +419,17 @@ class Builder(stage.Stage):
 					self.at = min(self.at, FIRST + len(self.list) - 1)
 					self.keep()
 					self.go(self.at)
+
+	def choose(self, id, key):
+		(rowstyles.put_numbers if id == NUMBERS else looks(self.row).put)(self.row, key)
+		self.trying = None
+		said, mark, now = ('chosen_n', 'pickedn', numbers_of(self.row)) if id == NUMBERS else ('chosen', 'picked', style_of(self.row))
+		if self.said.get(said) != now:
+			self.turn(mark)
+			threading.Timer(.4, self.say, (mark, '')).start()  # else it would start again where the list draws the card anew
+		self.say(said, now)
+		self.tell(look=key if id == NUMBERS else None)
+		self.keep()
 
 	def add(self):
 		n = self.getControl(MORE).getSelectedPosition()

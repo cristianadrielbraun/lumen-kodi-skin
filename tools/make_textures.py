@@ -996,6 +996,25 @@ def row_styles():
 	card_ring('ring_landscape_facts.png', 610, 350, around(16, 10), 4)
 	save(rounded(140, 210, 10), 'mask_poster_small.png')
 	card_ring('ring_poster_small.png', 160, 230, around(10, 10), 4)
+	# a Top 10's numbers: cards that go on at the left with a strip, that strip, and the tab in a corner
+	right = lambda w, h, r: rounded(w + 40, h, r).crop((40, 0, w + 40, h))
+	save(right(220, 330, 16), 'mask_poster_right.png')
+	save(right(400, 225, 16), 'mask_landscape_right.png')
+	save(right(587, 330, 16), 'mask_open_right.png')
+	save(right(1410, 640, 22).resize((705, 320), Image.BOX), 'mask_bill_right.png')  # drawn at twice this
+	save(rounded(240, 330, 22).crop((0, 0, 200, 330)), 'card_left_big.png')  # 9-slice, border 32
+	card_ring('ring_poster_strip.png', 316, 350, around(16, 10), 4)
+	card_ring('ring_landscape_strip.png', 496, 245, around(16, 10), 4)
+	card_ring('ring_landscape_open_strip.png', 683, 350, around(16, 10), 4)
+	for name, side, outer, inner in (('card_tab.png', 78, 16, 18), ('card_tab_big.png', 150, 22, 30)):
+		both = [rounded(side * 2, side * 2, r).getchannel('A').crop(at) for r, at in ((outer, (side, 0, side * 2, side)), (inner, (0, side, side, side * 2)))]
+		tab = Image.new('RGBA', (side, side), (255, 255, 255, 0))
+		tab.putalpha(ImageChops.darker(*both))
+		save(tab, name)
+	for name, w, h in (('grad_rank_open.png', 587, 330), ('grad_rank_wide.png', 400, 225)):
+		shade = gradient(w, 140, False, [(0, 0), (1, 215)])
+		shade.putalpha(ImageChops.multiply(shade.getchannel('A'), rounded(w, h, 16).getchannel('A').crop((0, h - 140, w, h))))
+		save(shade, name)
 	music_styles()
 	if SHAPE == 'round':  # no corners
 		save(record(), 'record.png')
@@ -1007,6 +1026,7 @@ def row_styles():
 		for n in range(1, 11):
 			save(place(n, False), 'place_%d.png' % n)
 			save(place(n, True), 'place_%d_on.png' % n)
+			save(place(n, None, (378, 444, 6)), 'place_big_%d.png' % n)
 		# over a billboard's picture, for the words on it
 		save(gradient(256, 16, True, [(0, 215), (0.5, 95), (0.75, 0), (1, 0)]), 'bill_left.png')
 
@@ -1062,11 +1082,12 @@ def record(by=1, thin=3):
 	return img.resize((side, side), Image.LANCZOS if by > 1 else Image.BOX)
 
 
-def place(n, on):
-	"""The place in a ranking, as large as the poster beside it: 230 x 270, the number's right side goes behind the poster. on: white, else its outline."""
+def place(n, on, size=(230, 270, 4)):
+	"""The place in a ranking, as large as the poster beside it: 230 x 270, the number's right side goes behind the poster. on: white, else its outline; None: a white outline that
+	darkens what is behind it. size: its width, height and line."""
 	from PIL import ImageFont
-	w, h, line, k = 230, 270, 4, 4
-	font = ImageFont.truetype(os.path.join(OUT, '..', '..', 'fonts', 'Inter-Bold.ttf'), 350 * k)
+	(w, h, line), k = size, 2 if on is None else 4
+	font = ImageFont.truetype(os.path.join(OUT, '..', '..', 'fonts', 'Inter-Bold.ttf'), 350 * k * h // 270)
 	glyphs = []
 	for c in str(n):
 		x0, y0, x1, y1 = font.getbbox(c)
@@ -1089,6 +1110,11 @@ def place(n, on):
 			inner = inner.filter(ImageFilter.MinFilter(3))
 			inner = ImageChops.darker(ImageChops.darker(inner, ImageChops.offset(inner, 1, 0)), ImageChops.darker(ImageChops.offset(inner, 0, 1), ImageChops.darker(ImageChops.offset(inner, -1, 0), ImageChops.offset(inner, 0, -1))))
 		mask = ImageChops.subtract(mask, inner)
+	if on is None:
+		edge, dark = (m.resize((w, h), Image.BOX) for m in (mask, inner))
+		out = Image.composite(Image.new('RGB', (w, h), 'white'), Image.new('RGB', (w, h)), edge).convert('RGBA')
+		out.putalpha(ImageChops.lighter(edge, dark.point(lambda a: a * 36 // 100)))
+		return out
 	out = Image.new('RGBA', (w, h), (255, 255, 255, 0) if on else (0x8E, 0x8E, 0x96, 0))
 	out.putalpha(mask.resize((w, h), Image.BOX))
 	return out

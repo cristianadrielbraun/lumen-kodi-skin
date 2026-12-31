@@ -1162,16 +1162,8 @@ msgid "The focused card grows a little. Off in Lite mode."
 msgstr "La tarjeta enfocada crece un poco. Desactivado en el modo Ligero."
 
 #: /xml/SkinSettings.xml
-msgctxt "#31924"
-msgid "Top 10 rank numbers"
-msgstr "Números del Top 10"
-
 #: /xml/Includes_LumenSettings.xml
 #. help
-msgctxt "#31925"
-msgid "The big 1 to 10 numbers on the Top 10 rows."
-msgstr "Los números grandes del 1 al 10 en las filas Top 10."
-
 #: /xml/SkinSettings.xml
 msgctxt "#31926"
 msgid "Slide animations"

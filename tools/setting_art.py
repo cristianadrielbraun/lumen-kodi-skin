@@ -441,7 +441,8 @@ def source_looks(corner, w, h):
 
 
 # The rows of Home as Manage rows draws them (build_manage_rows.py), over the real ones (build_row_styles.py): {style: how tall its cards are}
-ROWS = {'poster': 330, 'wide': 286, 'unfold': 330, 'spine': 330, 'bill': 640, 'logo': 170, 'facts': 330, 'double': 436, 'num': 330}
+ROWS = {'poster': 330, 'wide': 286, 'unfold': 330, 'spine': 330, 'bill': 640, 'logo': 170, 'facts': 330, 'double': 436}
+TOP_ROWS, NUMBERS = ('poster', 'wide', 'unfold', 'bill'), ('none', 'over', 'beside', 'corner', 'strip')  # a Top 10's, each with each: <style>_<numbers> (lumen/rowstyles.py)
 MUSIC_ROWS = 'cover', 'round', 'vinyl', 'shelf', 'stage', 'tracks', 'twin', 'rank', 'songs'  # those of the Music tab
 ROW_SCALE = .44
 ROW_W, ROW_H = 845, 282  # a row's picture: the screen's width and the tallest row, at that scale
@@ -499,8 +500,44 @@ def row_looks(corner):
 		return r(28, -4, 590, 80, corner(16), '#F2F2F4') + ''.join(sleeve(i * 4 + j, 40 + i * 614, 6 + j * 86, 60, 8) + bar(120 + i * 614, 14 + j * 86, 170 + (i + j) * 53 % 110, 18, '#141418' if not i + j else '#8A8A92')
 			+ bar(120 + i * 614, 44 + j * 86, 120 + (i + j) * 37 % 60, 14, '#5E5E66') + bar(548 + i * 614, 28 + j * 86, 44, 14, '#5E5E66') for i in range(4) for j in range(4))
 
+	def digits(n, x, y, size, on=True, anchor='middle'):
+		"""y: their lower edge. Not on: only their outline."""
+		return '<text x="%.1f" y="%.1f" font-family="Inter, DejaVu Sans, sans-serif" font-weight="800" font-size="%d" text-anchor="%s" fill="%s" stroke="#8A8A92" stroke-width="%d">%d</text>' % (x, y, size, anchor, '#F2F2F4' if on else '#0D0D10', 0 if on else 5, n)
+
+	def top_row(style, numbers, n):
+		"""A Top 10: its number on the picture, beside it, in its corner or on a strip; the first card is the selected one."""
+		h, wide, step, rad, away, side = {'poster': (330, 220, 248, 16, 170, 76), 'wide': (225, 400, 428, 16, 150, 76), 'unfold': (330, 220, 248, 16, 170, 76), 'bill': (640, 1560, 1588, 22, 0, 150)}[style]
+		away, side = away if numbers == 'beside' else 0, side if numbers == 'strip' else 0
+		out, x = '', 40
+		for i in range(8 if style == 'poster' else 7 if style == 'unfold' else 5 if style == 'wide' else 2):
+			w, on = 587 if style == 'unfold' and not i else wide, not i
+			flat = w > 220  # a wide picture has its title at the left, and so its number at the right
+			if away:
+				out += digits(i + 1, x + away * .53, h - 12, 330 if h > 300 else 270, on)
+			at, w = x + away, w - side if style == 'bill' else w
+			total = w + side
+			words = (bright(at + side + 56, 300, 520, 84) + bar(at + side + 56, 446, 460, 22, '#D0D0D4') + ''.join(bar(at + side + 56, 496 + j * 38, long, 18) for j, long in enumerate((800, 760, 520)))) if style == 'bill' else (
+				bright(at + side + 26, h - 47, 130 if style == 'wide' else 230, 22 if style == 'wide' else 30) if flat else '')
+			picture = across(n(i), at + side, 0, w, h, 0, (r(at + side, 0, w, h, 0, 'url(#left)') if style == 'bill' else '') + words) if flat else upright(n(i), at + side, 0, w, h, 0, numbers != 'over')
+			on_it = ''
+			if numbers == 'over':
+				on_it = digits(i + 1, at + w - 24, h - 22, 300 if style == 'bill' else 130, True, 'end') if flat else digits(i + 1, at + 18, h - 20, 130, True, 'start')
+			elif numbers == 'beside' and style == 'bill':
+				on_it = digits(i + 1, at + w - 60, h - 50, 520, False, 'end')
+			elif numbers == 'corner':
+				box = 150 if style == 'bill' else 86
+				on_it = r(at + w - box, -30, box + 30, box + 30, corner(24), '#F2F2F4' if on else '#0D0D10') + digits(i + 1, at + w - box / 2, box * .74, box * .66).replace('#F2F2F4', '#141418' if on else '#F2F2F4')
+			elif side:
+				on_it = r(at, 0, side, h, 0, '#F2F2F4' if on else '#33333A') + digits(i + 1, at + side / 2, h / 2 + side * .25, side * .72).replace('#F2F2F4', '#141418' if on else '#D0D0D4')
+			out += cut(at, 0, total, h, rad, picture + on_it)
+			out += bar(at + 2, 250, 210 + i * 53 % 90, 20) if style == 'wide' else ''
+			x = at + total + step - wide
+		return out
+
 	def row(style, k):
 		n = lambda i: i * 5 + k * 4
+		if '_' in style:
+			return top_row(*style.split('_'), n)
 		if style == 'poster':
 			return ''.join(upright(n(i), 40 + i * 248, 0) for i in range(8))
 		if style == 'wide':
@@ -523,16 +560,15 @@ def row_looks(corner):
 			return ''.join(upright(n(i) + j * 5, 40 + i * 160, j * 226, 140, 210, 10) for i in range(12) for j in range(2))
 		if style in MUSIC_ROWS:
 			return record_row(style, n)
-		return ''.join('<text x="%d" y="318" font-family="Inter, DejaVu Sans, sans-serif" font-weight="800" font-size="330" text-anchor="middle" fill="%s" stroke="#8A8A92" stroke-width="%d">%d</text>' % (
-			130 + i * 410, '#F2F2F4' if not i else '#0D0D10', 0 if not i else 5, i + 1) + upright(n(i), 210 + i * 410, 0) for i in range(5))
 	fades_ = '<defs><linearGradient id="left"><stop offset="0" stop-color="#0D0D10" stop-opacity=".85"/><stop offset=".6" stop-color="#0D0D10" stop-opacity="0"/></linearGradient></defs>'
 	svg = lambda w, h, view, body: render('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="%s">%s%s</svg>' % (w, h, view, fades_, body))
-	out = {'row_%s_%d' % (style, k): svg(ROW_W, ROW_H, '0 0 %.2f %.2f' % (ROW_W / ROW_SCALE, ROW_H / ROW_SCALE), row(style, k)) for style in (*ROWS, *MUSIC_ROWS) for k in (0, 1)}
+	out = {'row_%s_%d' % (style, k): svg(ROW_W, ROW_H, '0 0 %.2f %.2f' % (ROW_W / ROW_SCALE, ROW_H / ROW_SCALE), row(style, k)) for style in (*ROWS, *MUSIC_ROWS, *(s + '_' + n for s in TOP_ROWS for n in NUMBERS)) for k in (0, 1)}
 	# how much of the row a choice shows: as much as makes them all begin 12 from the frame's side and look about as large; and how tall what is in it is
-	seen = {'poster': (800, 330), 'wide': (790, 270), 'unfold': (890, 330), 'spine': (880, 330), 'bill': (1640, 640), 'logo': (600, 170), 'facts': (860, 330), 'double': (1000, 436), 'num': (880, 330),
+	seen = {'poster': (800, 330), 'wide': (790, 270), 'unfold': (890, 330), 'spine': (880, 330), 'bill': (1640, 640), 'logo': (600, 170), 'facts': (860, 330), 'double': (1000, 436),
 		'cover': (800, 330), 'round': (800, 310), 'vinyl': (880, 330), 'shelf': (880, 330), 'stage': (1640, 640), 'tracks': (860, 330), 'twin': (900, 386), 'rank': (880, 330), 'songs': (640, 330)}
+	seen.update({'%s_%s' % (style, n): seen[style] for style in TOP_ROWS for n in NUMBERS})
 	for style, (w, tall) in seen.items():
-		h, left = w * 122 / 228, 30 if style in ('num', 'rank') else 24 if style == 'songs' else 40
+		h, left = w * 122 / 228, 30 if style == 'rank' else 24 if style == 'songs' else 40
 		out['style_' + style] = svg(228, 122, '%.1f %.1f %d %.1f' % (left - 12 * w / 228, (tall - h) / 2, w, h), r(-1000, -1000, 6000, 3000, 0, '#0D0D10') + row(style, 0))
 	pill = lambda x, y, w, f, h=64: r(x, y, w, h, corner(h / 2), f)
 	top = lambda tv: (r(700, 0, 1240, 500, 0, '#26384C') + c(1560, 190, 90, '#C98F6B', 'opacity=".8"') + p('M620 470L960 260 1180 370 1400 240 1660 360 1930 260V520H620z', '#1D2A38') + r(690, 0, 1240, 520, 0, 'url(#side)') + r(0, 240, 1930, 280, 0, 'url(#down)')

@@ -129,8 +129,6 @@ STRINGS = {
     'The dice tab in the top bar, which picks a movie or show for you.': 31921,
     'Zoom on focus': 31922,
     'The focused card grows a little. Off in Lite mode.': 31923,
-    'Top 10 rank numbers': 31924,
-    'The big 1 to 10 numbers on the Top 10 rows.': 31925,
     'Slide animations': 31926,
     'Windows slide in instead of fading in. Off in Lite mode, where windows open without animation.': 31927,
     'Manage rows': 31928,
@@ -444,7 +442,6 @@ TABS = [
   (803, 'toggle', 'Show clock', 'The time in the top bar, next to the settings gear.', dict(name='lumen_no_clock', invert=True)),
   (806, 'toggle', 'Zoom on focus', 'The focused card grows a little. Off in Lite mode.',
      dict(name='lumen_no_zoom', invert=True, lite=True)),
-  (807, 'toggle', 'Top 10 rank numbers', 'The big 1 to 10 numbers on the Top 10 rows.', dict(name='lumen_no_rank', invert=True)),
   (881, 'toggle', 'Lumen start picture', "The picture Kodi starts with: Kodi's logo and Lumen's name over a warm light, until Home is there. Off: Kodi's own. You see the change the next time Kodi starts. On a device where Kodi shows no picture of its own, such as CoreELEC, off means none. A splash.jpg or splash.png of yours in Kodi's media folder is never changed.",
      dict(name='lumen_no_splash', invert=True, also='NotifyAll(plugin.video.lumen,start_picture)')),  # Startup.xml, and the add-on's splash.py
   (804, 'toggle', 'Slide animations', 'Windows slide in instead of fading in. Off in Lite mode, where windows open without animation.', dict(name='slide_animations', lite=True)),

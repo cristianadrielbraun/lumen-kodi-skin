@@ -10,7 +10,7 @@ makes cards sets the same ones. A stored title's (facts()):
   title, season, episode, ep_index (from 0): episodes
   brief: the plot in the lines of a fact card, only in a row that has that style (rowstyles.py)
   percent (how far it was watched), watched
-  rank (Top 10), badge (New · S2 E4), mark (its download: done, downloading, queued, failed; else local, one you have in Kodi's library:
+  rank, corner or big (its place in a Top 10, one of them), badge (New · S2 E4), mark (its download: done, downloading, queued, failed; else local, one you have in Kodi's library:
     the disc in the corner), subs_es, subs_code; tile (a genre): drawn over the picture; extra says that a card has one of them
   download (as mark, without local), local (Play plays that file: library.py)
   continue (in Continue Watching), more (See all: opens the full list, which query asks for)
@@ -44,9 +44,9 @@ class Card:
 		self.art = art or {k: self.props[k] for k in ('poster', 'thumb', 'fanart') if k in self.props}
 
 
-def of(it, look, mine=False, brief=False, **more):
-	"""The card of a stored title, with more properties. mine, brief: facts()."""
-	label, props, art = facts(it, look, mine, brief)
+def of(it, look, mine=False, brief=False, number='rank', **more):
+	"""The card of a stored title, with more properties. mine, brief, number: facts()."""
+	label, props, art = facts(it, look, mine, brief, number=number)
 	return Card(label, it['path'], dict(props, **more), it, art)
 
 
@@ -168,9 +168,10 @@ def missing(name, shown):
 	return out if 'fanart' in shown else dict(out, nofanart=NO_FANART)
 
 
-def facts(it, look, mine=False, brief=False, large=False):
+def facts(it, look, mine=False, brief=False, large=False, number='rank'):
 	"""(label, properties, art) of a stored title (sources.py _item), a genre tile or a See all card. Only what it has:
-	an empty property is left out. mine: a list of what you have, which needn't mark it so. brief: with the plot as a fact card has it. large: its card is as wide as the screen."""
+	an empty property is left out. mine: a list of what you have, which needn't mark it so. brief: with the plot as a fact card has it. large: its card is as wide as the screen. number: what its place in a Top 10 is called,
+	by which the skin knows where it goes, '': it isn't shown (rowstyles.told_as())."""
 	kind = it.get('kind')
 	if kind == 'more':
 		shown = {'poster': 'special://skin/media/lumen/more_poster.png'}
@@ -188,9 +189,11 @@ def facts(it, look, mine=False, brief=False, large=False):
 		'dbtype': kind, 'tmdb_id': m['tmdb_id'], 'label2': it.get('label2'),
 		'year': m['year'] or (m['premiered'] or '')[:4], 'plot': plot, 'genre': ' / '.join(m['genres']),
 		'rating': '%.1f' % m['rating'] if m['rating'] > 0 else '', 'mins': round((m['duration'] or 0) / 60),
-		'percent': percent(it.get('resume')), 'translated': m.get('translated'), 'rank': it.get('rank'), 'badge': it.get('badge'),
+		'percent': percent(it.get('resume')), 'translated': m.get('translated'), 'badge': it.get('badge'),
 		'download': state, 'mark': mark, 'subs_es': '1' if chip else '', 'subs_code': chip,
-		'local': '1' if local else '', 'extra': '1' if mark or it.get('rank') or it.get('badge') else '', 'continue': '1' if it.get('cw') else ''}
+		'local': '1' if local else '', 'extra': '1' if mark or it.get('rank') and number or it.get('badge') else '', 'continue': '1' if it.get('cw') else ''}
+	if number:
+		props[number] = it.get('rank')
 	if brief:
 		props['brief'] = wrap.lines(' '.join(look.plot(m['plot'], kind).split()), *BRIEF)
 	if kind == 'episode':

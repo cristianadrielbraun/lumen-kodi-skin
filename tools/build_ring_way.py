@@ -31,6 +31,8 @@ LOOKS = {
 	'poster': (0, 0, 240, 350, 105, (130, 100), 248), 'wide': (0, 0, 420, 245, 104, (220, 132), 428),
 	'unfold': (0, 0, 607, 350, 100, (0, 0), 248), 'spine': (0, 0, 607, 350, 100, (0, 0), 138), 'logo': (0, 0, 320, 190, 105, (170, 100), 328), 'facts': (0, -B, 610, 350, 100, (0, 0), 618),
 	'num': (170, 0, 240, 350, 105, (130, 100), 410), 'bill': (0, -B, 1580, 660, 100, (0, 0), 0), 'double': (0, 0, 160, 230, 106, (90, 110), 160),
+	'tab': (0, 0, 240, 350, 105, (130, 100), 248), 'slip': (0, 0, 316, 350, 105, (168, 100), 324), 'scene': (0, 0, 420, 245, 104, (220, 132), 428), 'broad': (150, 0, 420, 245, 104, (220, 132), 578),
+	'slat': (0, 0, 496, 245, 104, (258, 132), 504), 'opens': (170, 0, 607, 350, 100, (0, 0), 410), 'flap': (0, 0, 683, 350, 100, (0, 0), 324), 'bord': (0, -B, 1580, 660, 100, (0, 0), 0),
 	'cover': (0, 0, 290, 290, 105, (155, 90), 298), 'round': (0, 0, 280, 280, 105, (150, 90), 296), 'vinyl': (0, 0, 350, 350, 100, (0, 0), 358), 'tracks': (0, -M, 760, 350, 100, (0, 0), 768),
 	'rank': (170, 0, 290, 290, 105, (155, 90), 460), 'stage': (0, -M, 1580, 660, 100, (0, 0), 0), 'shelf': (0, 0, 350, 350, 100, (0, 0), 70), 'twin': (0, 0, 195, 195, 106, (107, 100), 195),
 	'songs': (0, -12, 610, 96, 100, (0, 0), 614)}  # the songs have a light, not a ring: this goes around it, 10 px
@@ -94,7 +96,7 @@ def places():
 
 ROWS_ = tuple(k for k in LOOKS if k not in MUSIC)
 SETS = {  # the looks that a page can have, for no more pieces than those need
-	'Few': ('poster', 'wide'), 'Rows': tuple(k for k in ROWS_ if k != 'bill'), 'RowsAll': ROWS_,
+	'Few': ('poster', 'wide'), 'Rows': tuple(k for k in ROWS_ if k not in ('bill', 'bord')), 'RowsAll': ROWS_,
 	'Music': tuple(k for k in MUSIC if k != 'stage'), 'MusicAll': MUSIC, 'Found': ('poster', 'wide', *music.FOUND)}
 
 
@@ -161,7 +163,7 @@ def flags():
 def build(zoomed):
 	defined, asked = places()
 	before, after, more = flags()
-	bill, stage, page = 'String.Contains(%s,bill)' % styles.SETTING, music.used('stage'), lambda name: home.PAGE % name
+	bill, stage, page = '[String.Contains({0},bill) | String.Contains({0},bord)]'.format(styles.SETTING), music.used('stage'), lambda name: home.PAGE % name
 	pages = (('![%s | %s]' % (page('music'), page('search')), (('Few', '![%s]' % styles.STYLED), ('Rows', '%s + !%s' % (styles.STYLED, bill)), ('RowsAll', bill))),
 	         (page('music'), (('Music', '%s + !%s' % (home.MUSIC, stage)), ('MusicAll', '%s + %s' % (home.MUSIC, stage)))),
 	         (page('search'), (('Few', '!' + home.MUSIC), ('Found', home.MUSIC))))

@@ -61,8 +61,9 @@ def _page(action, params):
 		from lumen import refresh, rowfiles, rowstyles
 		data = read_widget(params['key']) or {}
 		first = data.get('items', [{}])[0] if data.get('items') else {}
+		of = refresh.widgets().get(params['key']) or {'source': ''}
 		# row: which row they are from (build_home.py slot_var)
-		return Page(_titles(cards.row(data, params['key'], config.row_limit()), mine='_library_' in params['key'] or config.local_only(), brief=rowstyles.of(refresh.widgets().get(params['key']) or {'source': ''}) == 'facts', row=rowfiles.row_name(params['key'], params.get('v', ''))),
+		return Page(_titles(cards.row(data, params['key'], config.row_limit()), mine='_library_' in params['key'] or config.local_only(), brief=rowstyles.of(of) == 'facts', number=rowstyles.told_as(of), row=rowfiles.row_name(params['key'], params.get('v', ''))),
 		            CONTENT.get(first.get('mediatype') == 'episode' and 'episode' or data.get('media'), 'videos'))
 	media = params.get('media', 'movie')
 	content = CONTENT.get(media, 'videos')

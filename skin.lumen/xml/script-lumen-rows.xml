@@ -660,7 +660,8 @@
 									<ondown condition="!String.IsEmpty(Window.Property(b.1.name))">101</ondown>
 									<ondown condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.1.name))">199</ondown>
 									<onleft>noop</onleft>
-									<onright condition="!!String.IsEmpty(Window.Property(b.moving))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.numbered))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !String.IsEmpty(Window.Property(b.numbered))">51</onright>
 								</control>
 							</control>
 							<control type="group">
@@ -864,7 +865,8 @@
 									<ondown condition="!String.IsEmpty(Window.Property(b.2.name))">102</ondown>
 									<ondown condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.2.name))">199</ondown>
 									<onleft>noop</onleft>
-									<onright condition="!!String.IsEmpty(Window.Property(b.moving))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.numbered))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !String.IsEmpty(Window.Property(b.numbered))">51</onright>
 								</control>
 							</control>
 							<control type="group">
@@ -1067,7 +1069,8 @@
 									<ondown condition="!String.IsEmpty(Window.Property(b.3.name))">103</ondown>
 									<ondown condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.3.name))">199</ondown>
 									<onleft>noop</onleft>
-									<onright condition="!!String.IsEmpty(Window.Property(b.moving))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.numbered))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !String.IsEmpty(Window.Property(b.numbered))">51</onright>
 								</control>
 							</control>
 							<control type="group">
@@ -1270,7 +1273,8 @@
 									<ondown condition="!String.IsEmpty(Window.Property(b.4.name))">104</ondown>
 									<ondown condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.4.name))">199</ondown>
 									<onleft>noop</onleft>
-									<onright condition="!!String.IsEmpty(Window.Property(b.moving))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.numbered))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !String.IsEmpty(Window.Property(b.numbered))">51</onright>
 								</control>
 							</control>
 							<control type="group">
@@ -1473,7 +1477,8 @@
 									<ondown condition="!String.IsEmpty(Window.Property(b.5.name))">105</ondown>
 									<ondown condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.5.name))">199</ondown>
 									<onleft>noop</onleft>
-									<onright condition="!!String.IsEmpty(Window.Property(b.moving))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.numbered))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !String.IsEmpty(Window.Property(b.numbered))">51</onright>
 								</control>
 							</control>
 							<control type="group">
@@ -1676,7 +1681,8 @@
 									<ondown condition="!String.IsEmpty(Window.Property(b.6.name))">106</ondown>
 									<ondown condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.6.name))">199</ondown>
 									<onleft>noop</onleft>
-									<onright condition="!!String.IsEmpty(Window.Property(b.moving))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.numbered))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !String.IsEmpty(Window.Property(b.numbered))">51</onright>
 								</control>
 							</control>
 							<control type="group">
@@ -1879,7 +1885,8 @@
 									<ondown condition="!String.IsEmpty(Window.Property(b.7.name))">107</ondown>
 									<ondown condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.7.name))">199</ondown>
 									<onleft>noop</onleft>
-									<onright condition="!!String.IsEmpty(Window.Property(b.moving))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.numbered))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !String.IsEmpty(Window.Property(b.numbered))">51</onright>
 								</control>
 							</control>
 							<control type="group">
@@ -2082,7 +2089,8 @@
 									<ondown condition="!String.IsEmpty(Window.Property(b.8.name))">108</ondown>
 									<ondown condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.8.name))">199</ondown>
 									<onleft>noop</onleft>
-									<onright condition="!!String.IsEmpty(Window.Property(b.moving))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.numbered))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !String.IsEmpty(Window.Property(b.numbered))">51</onright>
 								</control>
 							</control>
 							<control type="group">
@@ -2285,7 +2293,8 @@
 									<ondown condition="!String.IsEmpty(Window.Property(b.9.name))">109</ondown>
 									<ondown condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.9.name))">199</ondown>
 									<onleft>noop</onleft>
-									<onright condition="!!String.IsEmpty(Window.Property(b.moving))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.numbered))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !String.IsEmpty(Window.Property(b.numbered))">51</onright>
 								</control>
 							</control>
 							<control type="group">
@@ -2488,7 +2497,8 @@
 									<ondown condition="!String.IsEmpty(Window.Property(b.10.name))">110</ondown>
 									<ondown condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.10.name))">199</ondown>
 									<onleft>noop</onleft>
-									<onright condition="!!String.IsEmpty(Window.Property(b.moving))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.numbered))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !String.IsEmpty(Window.Property(b.numbered))">51</onright>
 								</control>
 							</control>
 							<control type="group">
@@ -2691,7 +2701,8 @@
 									<ondown condition="!String.IsEmpty(Window.Property(b.11.name))">111</ondown>
 									<ondown condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.11.name))">199</ondown>
 									<onleft>noop</onleft>
-									<onright condition="!!String.IsEmpty(Window.Property(b.moving))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.numbered))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !String.IsEmpty(Window.Property(b.numbered))">51</onright>
 								</control>
 							</control>
 							<control type="group">
@@ -2894,7 +2905,8 @@
 									<ondown condition="!String.IsEmpty(Window.Property(b.12.name))">112</ondown>
 									<ondown condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.12.name))">199</ondown>
 									<onleft>noop</onleft>
-									<onright condition="!!String.IsEmpty(Window.Property(b.moving))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.numbered))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !String.IsEmpty(Window.Property(b.numbered))">51</onright>
 								</control>
 							</control>
 							<control type="group">
@@ -3097,7 +3109,8 @@
 									<ondown condition="!String.IsEmpty(Window.Property(b.13.name))">113</ondown>
 									<ondown condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.13.name))">199</ondown>
 									<onleft>noop</onleft>
-									<onright condition="!!String.IsEmpty(Window.Property(b.moving))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.numbered))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !String.IsEmpty(Window.Property(b.numbered))">51</onright>
 								</control>
 							</control>
 							<control type="group">
@@ -3300,7 +3313,8 @@
 									<ondown condition="!String.IsEmpty(Window.Property(b.14.name))">114</ondown>
 									<ondown condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.14.name))">199</ondown>
 									<onleft>noop</onleft>
-									<onright condition="!!String.IsEmpty(Window.Property(b.moving))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.numbered))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !String.IsEmpty(Window.Property(b.numbered))">51</onright>
 								</control>
 							</control>
 							<control type="group">
@@ -3503,7 +3517,8 @@
 									<ondown condition="!String.IsEmpty(Window.Property(b.15.name))">115</ondown>
 									<ondown condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.15.name))">199</ondown>
 									<onleft>noop</onleft>
-									<onright condition="!!String.IsEmpty(Window.Property(b.moving))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.numbered))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !String.IsEmpty(Window.Property(b.numbered))">51</onright>
 								</control>
 							</control>
 							<control type="group">
@@ -3706,7 +3721,8 @@
 									<ondown condition="!String.IsEmpty(Window.Property(b.16.name))">116</ondown>
 									<ondown condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.16.name))">199</ondown>
 									<onleft>noop</onleft>
-									<onright condition="!!String.IsEmpty(Window.Property(b.moving))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.numbered))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !String.IsEmpty(Window.Property(b.numbered))">51</onright>
 								</control>
 							</control>
 							<control type="group">
@@ -3909,7 +3925,8 @@
 									<ondown condition="!String.IsEmpty(Window.Property(b.17.name))">117</ondown>
 									<ondown condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.17.name))">199</ondown>
 									<onleft>noop</onleft>
-									<onright condition="!!String.IsEmpty(Window.Property(b.moving))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.numbered))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !String.IsEmpty(Window.Property(b.numbered))">51</onright>
 								</control>
 							</control>
 							<control type="group">
@@ -4112,7 +4129,8 @@
 									<ondown condition="!String.IsEmpty(Window.Property(b.18.name))">118</ondown>
 									<ondown condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.18.name))">199</ondown>
 									<onleft>noop</onleft>
-									<onright condition="!!String.IsEmpty(Window.Property(b.moving))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.numbered))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !String.IsEmpty(Window.Property(b.numbered))">51</onright>
 								</control>
 							</control>
 							<control type="group">
@@ -4315,7 +4333,8 @@
 									<ondown condition="!String.IsEmpty(Window.Property(b.19.name))">119</ondown>
 									<ondown condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.19.name))">199</ondown>
 									<onleft>noop</onleft>
-									<onright condition="!!String.IsEmpty(Window.Property(b.moving))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.numbered))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !String.IsEmpty(Window.Property(b.numbered))">51</onright>
 								</control>
 							</control>
 							<control type="group">
@@ -4518,7 +4537,8 @@
 									<ondown condition="!String.IsEmpty(Window.Property(b.20.name))">120</ondown>
 									<ondown condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.20.name))">199</ondown>
 									<onleft>noop</onleft>
-									<onright condition="!!String.IsEmpty(Window.Property(b.moving))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.numbered))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !String.IsEmpty(Window.Property(b.numbered))">51</onright>
 								</control>
 							</control>
 							<control type="group">
@@ -4721,7 +4741,8 @@
 									<ondown condition="!String.IsEmpty(Window.Property(b.21.name))">121</ondown>
 									<ondown condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.21.name))">199</ondown>
 									<onleft>noop</onleft>
-									<onright condition="!!String.IsEmpty(Window.Property(b.moving))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.numbered))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !String.IsEmpty(Window.Property(b.numbered))">51</onright>
 								</control>
 							</control>
 							<control type="group">
@@ -4924,7 +4945,8 @@
 									<ondown condition="!String.IsEmpty(Window.Property(b.22.name))">122</ondown>
 									<ondown condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.22.name))">199</ondown>
 									<onleft>noop</onleft>
-									<onright condition="!!String.IsEmpty(Window.Property(b.moving))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.numbered))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !String.IsEmpty(Window.Property(b.numbered))">51</onright>
 								</control>
 							</control>
 							<control type="group">
@@ -5127,7 +5149,8 @@
 									<ondown condition="!String.IsEmpty(Window.Property(b.23.name))">123</ondown>
 									<ondown condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.23.name))">199</ondown>
 									<onleft>noop</onleft>
-									<onright condition="!!String.IsEmpty(Window.Property(b.moving))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.numbered))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !String.IsEmpty(Window.Property(b.numbered))">51</onright>
 								</control>
 							</control>
 							<control type="group">
@@ -5329,7 +5352,8 @@
 									<onup>122</onup>
 									<ondown condition="!!String.IsEmpty(Window.Property(b.moving))">199</ondown>
 									<onleft>noop</onleft>
-									<onright condition="!!String.IsEmpty(Window.Property(b.moving))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !!String.IsEmpty(Window.Property(b.numbered))">50</onright>
+									<onright condition="!!String.IsEmpty(Window.Property(b.moving)) + !String.IsEmpty(Window.Property(b.numbered))">51</onright>
 								</control>
 							</control>
 							<control type="group">
@@ -5832,6 +5856,7 @@
 									<top>186</top>
 									<width>753</width>
 									<height>540</height>
+									<visible>!!String.IsEmpty(Window.Property(b.numbered))</visible>
 									<orientation>vertical</orientation>
 									<onleft>SetFocus($INFO[Window.Property(b.at)])</onleft>
 									<onright>noop</onright>
@@ -5858,7 +5883,7 @@
 											<top>42</top>
 											<width>228</width>
 											<height>122</height>
-											<texture>lumen/settings/rows_style_$INFO[ListItem.Property(key)].png</texture>
+											<texture>lumen/settings/rows_style_$INFO[ListItem.Property(drawing)].png</texture>
 											<visible>String.IsEqual(ListItem.Property(key),Window.Property(b.chosen))</visible>
 										</control>
 										<control type="label">
@@ -5878,7 +5903,7 @@
 											<top>42</top>
 											<width>228</width>
 											<height>122</height>
-											<texture colordiffuse="B3FFFFFF">lumen/settings/rows_style_$INFO[ListItem.Property(key)].png</texture>
+											<texture colordiffuse="B3FFFFFF">lumen/settings/rows_style_$INFO[ListItem.Property(drawing)].png</texture>
 											<visible>!String.IsEqual(ListItem.Property(key),Window.Property(b.chosen))</visible>
 										</control>
 										<control type="group">
@@ -5924,7 +5949,7 @@
 											<top>42</top>
 											<width>228</width>
 											<height>122</height>
-											<texture>lumen/settings/rows_style_$INFO[ListItem.Property(key)].png</texture>
+											<texture>lumen/settings/rows_style_$INFO[ListItem.Property(drawing)].png</texture>
 										</control>
 										<control type="group">
 											<left>186</left>
@@ -5936,6 +5961,269 @@
 											<animation effect="fade" start="0" end="100" time="160" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window.Property(b.picked),b)">Conditional</animation>
 											<animation effect="zoom" start="60" end="100" time="200" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window.Property(b.picked),a)" center="203,67">Conditional</animation>
 											<animation effect="zoom" start="60" end="100" time="200" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window.Property(b.picked),b)" center="203,67">Conditional</animation>
+											<control type="image">
+												<left>0</left>
+												<top>0</top>
+												<width>34</width>
+												<height>34</height>
+												<texture colordiffuse="lumen_text">lumen/disc.png</texture>
+											</control>
+											<control type="image">
+												<left>1</left>
+												<top>1</top>
+												<width>32</width>
+												<height>32</height>
+												<texture colordiffuse="lumen_focus_text">lumen/tick.png</texture>
+											</control>
+										</control>
+									</focusedlayout>
+								</control>
+								<control type="panel" id="51">
+									<left>982</left>
+									<top>186</top>
+									<width>744</width>
+									<height>150</height>
+									<visible>!String.IsEmpty(Window.Property(b.numbered))</visible>
+									<orientation>vertical</orientation>
+									<onleft>SetFocus($INFO[Window.Property(b.at)])</onleft>
+									<onright>noop</onright>
+									<onup>noop</onup>
+									<ondown>52</ondown>
+									<itemlayout width="186" height="150">
+										<control type="label">
+											<left>0</left>
+											<top>0</top>
+											<width>170</width>
+											<height>30</height>
+											<font>L_SrcL1</font>
+											<textcolor>lumen_text</textcolor>
+											<selectedcolor>lumen_text</selectedcolor>
+											<aligny>center</aligny>
+											<label>$INFO[ListItem.Label]</label>
+											<visible>String.IsEqual(ListItem.Property(key),Window.Property(b.chosen))</visible>
+										</control>
+										<control type="image">
+											<left>0</left>
+											<top>42</top>
+											<width>170</width>
+											<height>91</height>
+											<texture>lumen/settings/rows_style_$INFO[ListItem.Property(drawing)].png</texture>
+											<visible>String.IsEqual(ListItem.Property(key),Window.Property(b.chosen))</visible>
+										</control>
+										<control type="label">
+											<left>0</left>
+											<top>0</top>
+											<width>170</width>
+											<height>30</height>
+											<font>L_Meta</font>
+											<textcolor>lumen_text_dim</textcolor>
+											<selectedcolor>lumen_text_dim</selectedcolor>
+											<aligny>center</aligny>
+											<label>$INFO[ListItem.Label]</label>
+											<visible>!String.IsEqual(ListItem.Property(key),Window.Property(b.chosen))</visible>
+										</control>
+										<control type="image">
+											<left>0</left>
+											<top>42</top>
+											<width>170</width>
+											<height>91</height>
+											<texture colordiffuse="B3FFFFFF">lumen/settings/rows_style_$INFO[ListItem.Property(drawing)].png</texture>
+											<visible>!String.IsEqual(ListItem.Property(key),Window.Property(b.chosen))</visible>
+										</control>
+										<control type="group">
+											<left>128</left>
+											<top>50</top>
+											<width>34</width>
+											<height>34</height>
+											<visible>String.IsEqual(ListItem.Property(key),Window.Property(b.chosen))</visible>
+											<animation effect="fade" start="0" end="100" time="160" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window.Property(b.picked),a)">Conditional</animation>
+											<animation effect="fade" start="0" end="100" time="160" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window.Property(b.picked),b)">Conditional</animation>
+											<animation effect="zoom" start="60" end="100" time="200" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window.Property(b.picked),a)" center="145,67">Conditional</animation>
+											<animation effect="zoom" start="60" end="100" time="200" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window.Property(b.picked),b)" center="145,67">Conditional</animation>
+											<control type="image">
+												<left>0</left>
+												<top>0</top>
+												<width>34</width>
+												<height>34</height>
+												<texture colordiffuse="lumen_text">lumen/disc.png</texture>
+											</control>
+											<control type="image">
+												<left>1</left>
+												<top>1</top>
+												<width>32</width>
+												<height>32</height>
+												<texture colordiffuse="lumen_focus_text">lumen/tick.png</texture>
+											</control>
+										</control>
+									</itemlayout>
+									<focusedlayout width="186" height="150">
+										<control type="label">
+											<left>0</left>
+											<top>0</top>
+											<width>170</width>
+											<height>30</height>
+											<font>L_Meta</font>
+											<textcolor>lumen_text</textcolor>
+											<selectedcolor>lumen_text</selectedcolor>
+											<aligny>center</aligny>
+											<label>$INFO[ListItem.Label]</label>
+										</control>
+										<control type="image">
+											<left>0</left>
+											<top>42</top>
+											<width>170</width>
+											<height>91</height>
+											<texture>lumen/settings/rows_style_$INFO[ListItem.Property(drawing)].png</texture>
+										</control>
+										<control type="group">
+											<left>128</left>
+											<top>50</top>
+											<width>34</width>
+											<height>34</height>
+											<visible>String.IsEqual(ListItem.Property(key),Window.Property(b.chosen))</visible>
+											<animation effect="fade" start="0" end="100" time="160" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window.Property(b.picked),a)">Conditional</animation>
+											<animation effect="fade" start="0" end="100" time="160" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window.Property(b.picked),b)">Conditional</animation>
+											<animation effect="zoom" start="60" end="100" time="200" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window.Property(b.picked),a)" center="145,67">Conditional</animation>
+											<animation effect="zoom" start="60" end="100" time="200" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window.Property(b.picked),b)" center="145,67">Conditional</animation>
+											<control type="image">
+												<left>0</left>
+												<top>0</top>
+												<width>34</width>
+												<height>34</height>
+												<texture colordiffuse="lumen_text">lumen/disc.png</texture>
+											</control>
+											<control type="image">
+												<left>1</left>
+												<top>1</top>
+												<width>32</width>
+												<height>32</height>
+												<texture colordiffuse="lumen_focus_text">lumen/tick.png</texture>
+											</control>
+										</control>
+									</focusedlayout>
+								</control>
+								<control type="label">
+									<left>982</left>
+									<top>344</top>
+									<width>730</width>
+									<height>36</height>
+									<font>L_SrcL1</font>
+									<textcolor>lumen_text</textcolor>
+									<selectedcolor>lumen_text</selectedcolor>
+									<aligny>center</aligny>
+									<label>$INFO[Window.Property(b.numbers_title)]</label>
+									<visible>!String.IsEmpty(Window.Property(b.numbered))</visible>
+								</control>
+								<control type="panel" id="52">
+									<left>982</left>
+									<top>390</top>
+									<width>753</width>
+									<height>344</height>
+									<visible>!String.IsEmpty(Window.Property(b.numbered))</visible>
+									<orientation>vertical</orientation>
+									<onleft>SetFocus($INFO[Window.Property(b.at)])</onleft>
+									<onright>noop</onright>
+									<onup>51</onup>
+									<ondown condition="String.IsEmpty(Window.Property(b.first)) + Container(52).Column(0)">41</ondown>
+									<ondown condition="String.IsEmpty(Window.Property(b.first)) + Container(52).Column(1)">42</ondown>
+									<ondown condition="String.IsEmpty(Window.Property(b.first)) + Container(52).Column(2)">43</ondown>
+									<ondown condition="!String.IsEmpty(Window.Property(b.first))">noop</ondown>
+									<itemlayout width="251" height="172">
+										<control type="label">
+											<left>0</left>
+											<top>0</top>
+											<width>228</width>
+											<height>30</height>
+											<font>L_SrcL1</font>
+											<textcolor>lumen_text</textcolor>
+											<selectedcolor>lumen_text</selectedcolor>
+											<aligny>center</aligny>
+											<label>$INFO[ListItem.Label]</label>
+											<visible>String.IsEqual(ListItem.Property(key),Window.Property(b.chosen_n))</visible>
+										</control>
+										<control type="image">
+											<left>0</left>
+											<top>42</top>
+											<width>228</width>
+											<height>122</height>
+											<texture>lumen/settings/rows_style_$INFO[ListItem.Property(drawing)].png</texture>
+											<visible>String.IsEqual(ListItem.Property(key),Window.Property(b.chosen_n))</visible>
+										</control>
+										<control type="label">
+											<left>0</left>
+											<top>0</top>
+											<width>228</width>
+											<height>30</height>
+											<font>L_Meta</font>
+											<textcolor>lumen_text_dim</textcolor>
+											<selectedcolor>lumen_text_dim</selectedcolor>
+											<aligny>center</aligny>
+											<label>$INFO[ListItem.Label]</label>
+											<visible>!String.IsEqual(ListItem.Property(key),Window.Property(b.chosen_n))</visible>
+										</control>
+										<control type="image">
+											<left>0</left>
+											<top>42</top>
+											<width>228</width>
+											<height>122</height>
+											<texture colordiffuse="B3FFFFFF">lumen/settings/rows_style_$INFO[ListItem.Property(drawing)].png</texture>
+											<visible>!String.IsEqual(ListItem.Property(key),Window.Property(b.chosen_n))</visible>
+										</control>
+										<control type="group">
+											<left>186</left>
+											<top>50</top>
+											<width>34</width>
+											<height>34</height>
+											<visible>String.IsEqual(ListItem.Property(key),Window.Property(b.chosen_n))</visible>
+											<animation effect="fade" start="0" end="100" time="160" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window.Property(b.pickedn),a)">Conditional</animation>
+											<animation effect="fade" start="0" end="100" time="160" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window.Property(b.pickedn),b)">Conditional</animation>
+											<animation effect="zoom" start="60" end="100" time="200" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window.Property(b.pickedn),a)" center="203,67">Conditional</animation>
+											<animation effect="zoom" start="60" end="100" time="200" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window.Property(b.pickedn),b)" center="203,67">Conditional</animation>
+											<control type="image">
+												<left>0</left>
+												<top>0</top>
+												<width>34</width>
+												<height>34</height>
+												<texture colordiffuse="lumen_text">lumen/disc.png</texture>
+											</control>
+											<control type="image">
+												<left>1</left>
+												<top>1</top>
+												<width>32</width>
+												<height>32</height>
+												<texture colordiffuse="lumen_focus_text">lumen/tick.png</texture>
+											</control>
+										</control>
+									</itemlayout>
+									<focusedlayout width="251" height="172">
+										<control type="label">
+											<left>0</left>
+											<top>0</top>
+											<width>228</width>
+											<height>30</height>
+											<font>L_Meta</font>
+											<textcolor>lumen_text</textcolor>
+											<selectedcolor>lumen_text</selectedcolor>
+											<aligny>center</aligny>
+											<label>$INFO[ListItem.Label]</label>
+										</control>
+										<control type="image">
+											<left>0</left>
+											<top>42</top>
+											<width>228</width>
+											<height>122</height>
+											<texture>lumen/settings/rows_style_$INFO[ListItem.Property(drawing)].png</texture>
+										</control>
+										<control type="group">
+											<left>186</left>
+											<top>50</top>
+											<width>34</width>
+											<height>34</height>
+											<visible>String.IsEqual(ListItem.Property(key),Window.Property(b.chosen_n))</visible>
+											<animation effect="fade" start="0" end="100" time="160" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window.Property(b.pickedn),a)">Conditional</animation>
+											<animation effect="fade" start="0" end="100" time="160" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window.Property(b.pickedn),b)">Conditional</animation>
+											<animation effect="zoom" start="60" end="100" time="200" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window.Property(b.pickedn),a)" center="203,67">Conditional</animation>
+											<animation effect="zoom" start="60" end="100" time="200" tween="cubic" easing="out" reversible="false" condition="String.IsEqual(Window.Property(b.pickedn),b)" center="203,67">Conditional</animation>
 											<control type="image">
 												<left>0</left>
 												<top>0</top>
@@ -6006,6 +6294,90 @@
 									</include>
 								</control>
 							</control>
+							<control type="group">
+								<visible>Control.HasFocus(51)</visible>
+								<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite)">Visible</animation>
+								<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite)">Hidden</animation>
+								<control type="image">
+									<left>972</left>
+									<top>218</top>
+									<width>190</width>
+									<height>111</height>
+									<texture border="30">lumen/ring_style.png</texture>
+									<include content="L_GlideStep" condition="!Skin.HasSetting(lumen_lite)">
+										<param name="at" value="Container(51).Column(1) | Container(51).Column(2) | Container(51).Column(3)" />
+										<param name="by" value="186,0" />
+										<param name="time" value="180" />
+									</include>
+									<include content="L_GlideStep" condition="!Skin.HasSetting(lumen_lite)">
+										<param name="at" value="Container(51).Column(2) | Container(51).Column(3)" />
+										<param name="by" value="186,0" />
+										<param name="time" value="180" />
+									</include>
+									<include content="L_GlideStep" condition="!Skin.HasSetting(lumen_lite)">
+										<param name="at" value="Container(51).Column(3)" />
+										<param name="by" value="186,0" />
+										<param name="time" value="180" />
+									</include>
+									<include content="L_GlideStep" condition="Skin.HasSetting(lumen_lite)">
+										<param name="at" value="Container(51).Column(1) | Container(51).Column(2) | Container(51).Column(3)" />
+										<param name="by" value="186,0" />
+										<param name="time" value="1" />
+									</include>
+									<include content="L_GlideStep" condition="Skin.HasSetting(lumen_lite)">
+										<param name="at" value="Container(51).Column(2) | Container(51).Column(3)" />
+										<param name="by" value="186,0" />
+										<param name="time" value="1" />
+									</include>
+									<include content="L_GlideStep" condition="Skin.HasSetting(lumen_lite)">
+										<param name="at" value="Container(51).Column(3)" />
+										<param name="by" value="186,0" />
+										<param name="time" value="1" />
+									</include>
+								</control>
+							</control>
+							<control type="group">
+								<visible>Control.HasFocus(52)</visible>
+								<animation effect="fade" start="0" end="100" time="120" condition="!Skin.HasSetting(lumen_lite)">Visible</animation>
+								<animation effect="fade" start="100" end="0" time="120" condition="!Skin.HasSetting(lumen_lite)">Hidden</animation>
+								<control type="image">
+									<left>972</left>
+									<top>422</top>
+									<width>248</width>
+									<height>142</height>
+									<texture border="30">lumen/ring_style.png</texture>
+									<include content="L_GlideStep" condition="!Skin.HasSetting(lumen_lite)">
+										<param name="at" value="Container(52).Column(1) | Container(52).Column(2)" />
+										<param name="by" value="251,0" />
+										<param name="time" value="180" />
+									</include>
+									<include content="L_GlideStep" condition="!Skin.HasSetting(lumen_lite)">
+										<param name="at" value="Container(52).Column(2)" />
+										<param name="by" value="251,0" />
+										<param name="time" value="180" />
+									</include>
+									<include content="L_GlideStep" condition="!Skin.HasSetting(lumen_lite)">
+										<param name="at" value="Container(52).Row(1)" />
+										<param name="by" value="0,172" />
+										<param name="time" value="180" />
+									</include>
+									<include content="L_GlideStep" condition="Skin.HasSetting(lumen_lite)">
+										<param name="at" value="Container(52).Column(1) | Container(52).Column(2)" />
+										<param name="by" value="251,0" />
+										<param name="time" value="1" />
+									</include>
+									<include content="L_GlideStep" condition="Skin.HasSetting(lumen_lite)">
+										<param name="at" value="Container(52).Column(2)" />
+										<param name="by" value="251,0" />
+										<param name="time" value="1" />
+									</include>
+									<include content="L_GlideStep" condition="Skin.HasSetting(lumen_lite)">
+										<param name="at" value="Container(52).Row(1)" />
+										<param name="by" value="0,172" />
+										<param name="time" value="1" />
+									</include>
+								</control>
+							</control>
 							<control type="grouplist" id="9000">
 								<left>982</left>
 								<top>856</top>
@@ -6017,7 +6389,8 @@
 								<usecontrolcoords>true</usecontrolcoords>
 								<onleft>SetFocus($INFO[Window.Property(b.at)])</onleft>
 								<onright>noop</onright>
-								<onup>50</onup>
+								<onup condition="!!String.IsEmpty(Window.Property(b.numbered))">50</onup>
+								<onup condition="!String.IsEmpty(Window.Property(b.numbered))">52</onup>
 								<ondown>noop</ondown>
 								<control type="button" id="41">
 									<!-- its light -->

@@ -1658,7 +1658,7 @@ def over_to_page():
 
 STYLE_ANIMS = 'L_CardSettle', 'L_LogoPicture', 'L_Lights', 'L_OpenWords', 'L_BillWords', 'L_CardPressed'  # nothing of a card standing still
 NAMELESS = '!String.IsEmpty(%s)'
-WIDER_THAN = 'unfold', 'spine', 'bill', 'facts', 'logo'  # so much wider than a poster that on the full list it can't wait in the first place until the posters are there
+WIDER_THAN = 'unfold', 'spine', 'bill', 'facts', 'logo', 'slip', 'scene', 'broad', 'slat', 'opens', 'flap', 'bord'  # so much wider than a poster that on the full list it can't wait in the first place until the posters are there
 
 
 class Style:
@@ -1666,13 +1666,17 @@ class Style:
 	rings = {  # its ring, as build_row_styles.py rings() has it: how far from the card's left, its size, texture, border, and how the card grows
 		'unfold': (0, 607, 350, 'ring_landscape_open.png', None, 100, '0,0'), 'spine': (0, 607, 350, 'ring_landscape_open.png', None, 100, '0,0'), 'logo': (0, 320, 190, 'ring_landscape_logo.png', None, 105, '170,100'),
 		'facts': (0, 610, 350, 'ring_landscape_facts.png', None, 100, '0,0'), 'num': (170, 240, 350, 'ring_poster.png', None, 105, '130,100'),
-		'bill': (0, 1580, 660, 'ring_landscape_bill.png', '40', 100, '0,0'), 'double': (0, 160, 230, 'ring_poster_small.png', None, 106, '90,110')}
+		'bill': (0, 1580, 660, 'ring_landscape_bill.png', '40', 100, '0,0'), 'double': (0, 160, 230, 'ring_poster_small.png', None, 106, '90,110'),
+		'tab': (0, 240, 350, 'ring_poster.png', None, 105, '130,100'), 'slip': (0, 316, 350, 'ring_poster_strip.png', None, 105, '168,100'), 'scene': (0, 420, 245, 'ring_landscape.png', None, 104, '220,132'),
+		'broad': (150, 420, 245, 'ring_landscape.png', None, 104, '220,132'), 'slat': (0, 496, 245, 'ring_landscape_strip.png', None, 104, '258,132'), 'opens': (170, 607, 350, 'ring_landscape_open.png', None, 100, '0,0'),
+		'flap': (0, 683, 350, 'ring_landscape_open_strip.png', None, 100, '0,0'), 'bord': (0, 1580, 660, 'ring_landscape_bill.png', '40', 100, '0,0')}
+	strips = {'slip': styles.STRIP, 'slat': styles.STRIP, 'flap': styles.STRIP, 'bord': styles.WIDE_STRIP}  # in the ring too, before the picture
 
 	def __init__(self, name):
 		self.name = name
 		self.one, self.selected, self.pitch, self.wide = styles.CARDS[name]()
-		if name in ('unfold', 'spine'):
-			self.selected = styles.open_card() + styles.marks()
+		if name in styles.STANDS:
+			self.selected = styles.STANDS[name]()
 		self.lines = 2 if name == 'double' else 1
 		width = 2860 if WIDER else 1900
 		self.stops = ((width - self.wide) // self.pitch + 1) * self.lines
@@ -1680,7 +1684,8 @@ class Style:
 		self.top = CARDS - (styles.LIFT if name in styles.BARE else 0)
 		self.room = styles.STYLES[name][0]
 		x, y = map(int, styles.MIDDLE[name].split(','))
-		self.middle = '%d,%d' % (300 if name == 'num' else x, y)
+		self.middle = '%d,%d' % (x + styles.AWAY.get(name, 0), y)
+		self.at = self.rings[name][0] + self.strips.get(name, 0)  # its picture's left, in the card
 
 	def off(self, c):
 		return self.pitch * (c // self.lines), 226 * (c % self.lines)
@@ -1707,7 +1712,7 @@ class Style:
 		kept_ones(root)
 		for e in root.iter():
 			if e.text and styles.ON in e.text:
-				e.text = e.text.replace(styles.ON, 'true')
+				e.text = e.text.replace(styles.ON, 'true' if full else 'false')  # in a row without the focus nothing is lit
 		return [d for c in root for d in drawn(c)]
 
 	def card(self, name, xml, told, place, full=True, params=None):
@@ -1736,10 +1741,10 @@ class Style:
 	def rolls(self, where, was, back, others, chosen):
 		"""Between Home and the full list, as rolls(): the row moves on until the card with the focus has its picture where the list's first poster has its own; back: from there.
 		was(p): that card is in place p. A picture that is taller or lower than a poster gets as high on the way. others, chosen: row()'s two groups, given what moves them."""
-		x, w, h = self.rings[self.name][:3]
+		x, h = self.at, self.rings[self.name][2]
 		tall = h - 20
-		size = '%.2f' % (100 * POSTERS.picture[1] / tall) if self.name in ('bill', 'double') else '100'
-		middle_ = 80 if self.name == 'logo' else 0  # half as high as a poster, so to the middle of it
+		size = '%.2f' % (100 * POSTERS.picture[1] / tall) if self.name in ('bill', 'bord', 'double') else '100'
+		middle_ = {170: 80, 225: 52}.get(tall, 0)  # lower than a poster, so to the middle of it
 		way = lambda by: slides(*((by, '0,0') if back else ('0,0', by)), ROLLING)
 		moves_ = lambda own: [from_there('%s + %s' % (where, was(p)), way('%d,%d' % (-self.off(p)[0] - (x if own else 0), CARDS - self.top + (middle_ - self.off(p)[1] if own else 0))))
 			for p in range(self.stops) if p or self.top != CARDS or own and (x or middle_)]
@@ -1783,7 +1788,9 @@ def styled():
 			if i > 1 and r['id'] in styles.IDS:
 				ways = ['[%s + %s%s]' % (home.on_rows([rows[k]]), home.has_cards(rows[j]), ''.join(' + !' + home.has_cards(rows[m]) for m in range(k + 1, i) if m != j)) for k in range(max(0, i - 3), i - 1) for j in range(k + 1, i)]
 				third.append(('[%s] + %s' % (' | '.join(ways), home.has_cards(r)), r['title']))
-	out, names = [*just, var('L_TripThird', third)], {name: [] for name in ('Left', 'In', 'ToList', 'FromList', 'PostersGo', 'Under', 'Room', 'Sinks', 'Leaves', 'LeavesAhead', 'EpCard', 'Shrinks')}
+	# those that only a Top 10 can have are in a file of their own, read when one has: names of it, and what leaves() of all their rows
+	common, tops, tops_leave = [*just, var('L_TripThird', third)], [], {'Leaves': [], 'LeavesAhead': []}
+	out, names = common, {name: [] for name in ('Left', 'In', 'ToList', 'FromList', 'PostersGo', 'Under', 'Room', 'Sinks', 'Leaves', 'LeavesAhead', 'EpCard', 'Shrinks')}
 
 	def add(part, look, *body, when=None):
 		out.append(include('L_Styled%s_%s' % (part, look.name), *body))
@@ -1791,6 +1798,7 @@ def styled():
 
 	for look in looks:
 		n = look.name
+		out, next_leaves = (tops, tops_leave) if n in styles.TOP10 else (common, names)
 		left, chosen, next_, next_one = n, n + 'o', 'm' + n, 'm' + n + 'o'
 		one = lambda name, *more, **k: look.card('L_S%s_%s' % (name, n), look.one, *more, params={'c': '0'}, **k)
 		sel = lambda name, *more, xml=look.selected, **k: look.card('L_S%s_%s' % (name, n), xml, *more, **k)
@@ -1807,7 +1815,7 @@ def styled():
 			if part == 'FromList':  # from where the poster was that was left
 				body = [*[from_there('%s + %s' % (where, at(q)), slides('%d,0' % (POSTERS.pitch * q), '0,0', ROLLING)) for q in range(1, POSTERS.stops)], *body]
 			add(part, look, control('group', vis(cond), control('group', *box(20, look.top), *body)))
-		off_to = [(p, (look.off(p)[0] + look.rings[n][0], look.off(p)[1])) for p in range(look.stops)]  # where its picture is
+		off_to = [(p, (look.off(p)[0] + look.at, look.off(p)[1])) for p in range(look.stops)]  # where its picture is
 		posters_go = [from_there('%s + %s + %s' % (ROLLS, on(look), here(p)), slides('0,0', '%d,%d' % (dx, dy), ROLLING)) for p, (dx, dy) in off_to if dx or dy]
 		add('PostersGo', look, *posters_go)
 		shown = Shown(look) if n in ('unfold', 'spine', 'logo', 'bill') else None
@@ -1843,8 +1851,12 @@ def styled():
 		out += [include('L_StyledNext_' + n, *theirs, params={'id': '0'}), include('L_StyledNextAhead_' + n, *ahead(theirs), params={'id': '0'})]
 		for id in styles.IDS:
 			if id not in styles.FIRST:
-				names['Leaves'].append(use_if(styles.has(id, n), 'L_StyledNext_' + n, id=id))
-				names['LeavesAhead'].append(use_if(styles.has(id, n), 'L_StyledNextAhead_' + n, id=id))
+				next_leaves['Leaves'].append(use_if(styles.has(id, n), 'L_StyledNext_' + n, id=id))
+				next_leaves['LeavesAhead'].append(use_if(styles.has(id, n), 'L_StyledNextAhead_' + n, id=id))
+	out = common
+	for name, body in tops_leave.items():
+		tops.append(include('L_StyledTop' + name, *body))
+		names[name].append(E('include', 'L_StyledTop' + name, condition=styles.IS_TOP))
 	# wide cards: L_PosterRow's neighbour, which the other file only knows on the search page
 	look = lambda c, what: '%s.ListItemPosition(%d).Property(%s)' % (list_of, c, what)
 	under = '%s + $EXP[L_OnRow] + $EXP[L_TripJust$PARAM[id]]' % leaves()
@@ -1861,6 +1873,7 @@ def styled():
 	bare, open_ = ('[%s]' % ' | '.join(is_look(look) for look in looks if look.name in names_) for names_ in (styles.BARE, WIDER_THAN))
 	leaving = lambda page: standing('%s + $EXP[L_OnBare]' % page.back, 360, page.head(goes_down('%s + $EXP[L_OnBare]' % page.back)))
 	names['Under'] = [landing(COMING, from_there(UNDER, effect('fade', '0', '100', '1')), row_moves(UNDER), row_moves(UNCOVERED, True), *names['Under'])]
+	write('Includes_LumenTripTops%s.xml' % ('Wide' if WIDER else ''), as_clicks(E('includes', *tops)), 'the same from a Top 10 with cards of its own (tools/build_row_styles.py)')
 	write('Includes_LumenTripStyles%s.xml' % ('Wide' if WIDER else ''), as_clicks(E('includes', E('expression', '[%s + %s]' % (stage(STYLED), bare), name='L_TripBareOut'), E('expression', '[%s + %s]' % (stage(STYLED), open_), name='L_TripOpenOut'), E('expression', '[$EXP[L_OnBare]]', name='L_TripOnBare'),
 		*out, *[include('L_Styled' + name, *([control('group', vis(stage(STYLED)), *body)] if name in ('Left', 'ToList') else body)) for name, body in names.items()],
 		include('L_BareWords', from_there('%s + $EXP[L_OnBare]' % CLOSING, effect('fade', '100', '0', '80'), slides('0,0', '0,%d' % (UP - 20), MOVES))),
@@ -2228,7 +2241,7 @@ def twice():
 	the Music tab and without, and of the rings of Home's rows for cards that grow and for those that don't."""
 	of = {}
 	for name in sorted(os.listdir(XML)):
-		if name.startswith('Includes') and not name.endswith('Wide.xml') and name not in ('Includes_LumenRingWayPlain.xml', 'Includes_LumenTripColumns.xml', 'Includes_LumenTripDetails.xml', 'Includes_LumenTripDetailsSide.xml', 'Includes_LumenOverTripColumns.xml', 'Includes_LumenOverTripDetails.xml', 'Includes_LumenOverTripDetailsSide.xml', 'Includes_LumenRowStyles.xml', 'Includes_LumenTripStyles.xml', 'Includes_LumenTopBarMusic.xml', 'Includes_LumenSlotsMusic.xml'):  # the latter is read before those it takes the place of
+		if name.startswith('Includes') and not name.endswith('Wide.xml') and name not in ('Includes_LumenRingWayPlain.xml', 'Includes_LumenTripColumns.xml', 'Includes_LumenTripDetails.xml', 'Includes_LumenTripDetailsSide.xml', 'Includes_LumenOverTripColumns.xml', 'Includes_LumenOverTripDetails.xml', 'Includes_LumenOverTripDetailsSide.xml', 'Includes_LumenRowStyles.xml', 'Includes_LumenTripStyles.xml', 'Includes_LumenTripTops.xml', 'Includes_LumenTopBarMusic.xml', 'Includes_LumenSlotsMusic.xml'):  # the latter is read before those it takes the place of
 			for e in ET.parse(os.path.join(XML, name)).getroot():
 				if e.tag in ('include', 'variable', 'expression') and e.get('name'):
 					of.setdefault((e.tag, e.get('name')), []).append(name)

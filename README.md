@@ -136,7 +136,7 @@ Several skin files are generated. Edit the generator, then run it:
 | File | Generator |
 |---|---|
 | `Home.xml`, `Includes_LumenSlots.xml` and `Includes_LumenHomeTabs.xml`, the movement from tab to tab | `tools/build_home.py` |
-| The other styles of the rows of Movies and TV Shows (`Includes_LumenRowStyles.xml`), read only when a row has one. The styles themselves are listed in `lumen/rowstyles.py`. Run it before `build_home.py` | `tools/build_row_styles.py` |
+| The other styles of the rows of Movies and TV Shows (`Includes_LumenRowStyles.xml`), read only when a row has one. The styles themselves are listed in `lumen/rowstyles.py`. A Top 10's style and numbers together make one look (`LOOKS` there); its movements to a page are in files of their own (`Includes_LumenTripTops.xml`). Run it before `build_home.py` | `tools/build_row_styles.py` |
 | Home's Library tab (`Includes_LumenLibraryTab.xml`) | `tools/build_library_tab.py` |
 | `SkinSettings.xml` and `Includes_LumenSettings.xml` | `tools/build_settings.py` |
 | `Includes_LumenTracks.xml` | `tools/build_osd_tracks.py` |
@@ -144,7 +144,7 @@ Several skin files are generated. Edit the generator, then run it:
 | `Defaults.xml`, `Font.xml`, `Timers.xml` | `tools/build_foundation.py` |
 | The dialogs (`Dialog*.xml`, `FileBrowser.xml`, `Pointer.xml`...) and `Includes_LumenCore.xml`, `Includes_LumenDialogs.xml` | `tools/build_dialogs.py` |
 | Kodi's settings and add-on windows (`Settings*.xml`, `AddonBrowser.xml`...) and `Includes_LumenPages.xml` | `tools/build_pages.py` |
-| Manage rows (`script-lumen-rows.xml`): the window where the rows of Movies and TV Shows are seen on a small page, given a style, moved, renamed, removed and added. `lumen/builder.py` runs it; its drawings are in `tools/setting_art.py` (`row_looks`), so a style whose look changes needs its drawing changed too. Run it before `build_all_lights.py` | `tools/build_manage_rows.py` |
+| Manage rows (`script-lumen-rows.xml`): the window where the rows of Movies and TV Shows are seen on a small page, given a style, moved, renamed, removed and added. `lumen/builder.py` runs it; its drawings are in `tools/setting_art.py` (`row_looks`), so a style whose look changes needs its drawing changed too. A Top 10 has few styles and a choice for its numbers, drawn together as `<style>_<numbers>`. Run it before `build_all_lights.py` | `tools/build_manage_rows.py` |
 | The list picker (`script-lumen-lists.xml`): the window where MDBList lists are looked through and added to Movies or TV Shows, opened from Manage rows > Add a row. `lumen/picker.py` runs it, `lumen/lists.py` asks MDBList. Run it before `build_all_lights.py` | `tools/build_list_picker.py` |
 | The light of the buttons: `Includes_LumenButtons.xml` (the pages of films, shows, episodes and people, and Surprise) and `Includes_LumenLights.xml` with what stands between `<!-- its light -->` and `<!-- /light -->` in the other pages. Run both in this order after a change to any button, before `build_info_moves.py` | `tools/build_button_lights.py`, `tools/build_all_lights.py` |
 | `Includes_LumenTrip.xml`, the movement between Home, the full list and the pages of films and shows, and `Includes_LumenTripTabs.xml` and `Includes_LumenTripColumns.xml`, the same from the posters of Home's Library tab: Kodi reads only that of the look which is chosen. Run it last, after a change to Home's rows, its top bar, the Library tab, the Surprise page, the cards or those pages | `tools/build_info_moves.py` |

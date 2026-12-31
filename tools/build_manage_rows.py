@@ -12,7 +12,8 @@ its name, the styles it can have, and what else can be done with it; for Add a r
   b.open, b.ready   the window has been loaded: its panel comes in; that has come to rest: what is on it fades in
   b.what, b.about   under the styles: the name of the one the focus is on, and what it is
   b.<n>.go    how row n comes to where it is and to its look (rides()), and b.<n>.was, .wasroom   the look it had; b.199.go   the same for Add a row
-  b.turn, b.tell, b.grid, b.picked   a, then b, then a: another row is selected, other words are under the styles, other styles are there, one was chosen; b.flip   the page changed: r or l
+  b.numbered   it is a Top 10: at the right its few styles are in one line, and under them how it can show its numbers; b.chosen_n   its numbers
+  b.turn, b.tell, b.grid, b.picked, b.pickedn   a, then b, then a: another row is selected, other words are under the styles, other styles are there, one was chosen; b.flip   the page changed: r or l
   b.ring.<part>, b.ring.<part>.<turn>   where each part of the ring is, and how it goes on from there (glides())
   b.<n>.name, .style, .label, .look, .room   row n: its name, the style, its name, which set of colours, and how much room it takes (ROOM)
   b.rooms   the last of all rows at once, for the length of the page: .0r180.1r198.
@@ -26,17 +27,18 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 SLOTS, FIRST = 24, 100  # lumen/config.py SLOTS; the first row's button
 HEAD = 40  # a row's name, over its cards
-ROOM = {'poster': 198, 'wide': 180, 'unfold': 198, 'spine': 198, 'bill': 336, 'logo': 128, 'facts': 198, 'double': 246, 'num': 198}  # keep in sync with lumen/builder.py
+ROOM = {'poster': 198, 'wide': 180, 'unfold': 198, 'spine': 198, 'bill': 336, 'logo': 128, 'facts': 198, 'double': 246}  # keep in sync with lumen/builder.py
 ROOM.update({'cover': 198, 'round': 198, 'vinyl': 198, 'shelf': 198, 'stage': 336, 'tracks': 198, 'twin': 246, 'rank': 198, 'songs': 198})  # Music's
 SLOT, LEAST = max(ROOM.values()), min(ROOM.values())
 PART = LEAST - 4  # the ring round the selected row is of four parts, two ends and two pieces of its sides, which lie over each other as far as the row is low. They are all
 CORNER = 16  # there in the lowest, as tall as this, so each leaves free the corners that aren't its own
 TURNS = 3  # keep in sync with lumen/builder.py
 TIME = 220  # ms, as long as the page takes to scroll
-PLACE, WAIT, ADD, MOVIES, SHOWS, MUSIC, STYLES, MORE, ACTIONS, MOVE, RENAME, REMOVE = 21, 9, 199, 30, 31, 32, 50, 60, 9000, 41, 42, 43
+PLACE, WAIT, ADD, MOVIES, SHOWS, MUSIC, STYLES, FORMS, NUMBERS, MORE, ACTIONS, MOVE, RENAME, REMOVE = 21, 9, 199, 30, 31, 32, 50, 51, 52, 60, 9000, 41, 42, 43
 W, H, PAD = 1760, 960, 48
 PAGE_W, PAGE_Y, PAGE_H = 884, 116, 804
 CARD_W, CARD_H, STEP, TALL = 228, 122, 251, 180  # a style's drawing, and from one to the next
+FORM_W, FORM_H, FORM_STEP = 170, 91, 186  # and those of a Top 10, four in one line
 SIDE, SIDE_W = PAD + PAGE_W + 40, W - 2 * PAD - PAGE_W - 40
 LEFT, WIDE = SIDE + 10, SIDE_W - 10  # what is written at the right, and all of its three columns
 
@@ -49,6 +51,7 @@ def window():
 	held = '!String.IsEmpty(%s)' % prop('held')
 	there = lambda n: '!String.IsEmpty(%s)' % prop('%d.name' % n)
 	selected = lambda id: 'String.IsEqual(%s,%d)' % (prop('at'), id)
+	numbered = '!String.IsEmpty(%s)' % prop('numbered')  # a Top 10
 	on_rows = 'ControlGroup(20).HasFocus()'
 	back = E('onleft', 'SetFocus(%s)' % said('at'))
 	bare = lambda id, w, h, *more: control('button', *box(0, 0, w, h), E('label', ''), E('texturefocus', ''), E('texturenofocus', ''), *more, id=id)
@@ -99,7 +102,7 @@ def window():
 			label(28, 4, 560, 34, 'L_SrcL1', 'lumen_text', said('%d.name' % n)),
 			label(596, 4, 260, 34, 'L_Small', 'lumen_text_dim', said('%d.label' % n), None, 'right', vis('![%s + %s]' % (mine, moving)), *comes(n, '0', '100')),
 			label(596, 4, 260, 34, 'L_Small', 'lumen_text', said('place'), None, 'right', vis('%s + %s' % (mine, moving)))),
-			bare(id, PAGE_W, SLOT, *goes(n), E('onleft', 'noop'), E('onright', STYLES, condition='!' + moving)))
+			bare(id, PAGE_W, SLOT, *goes(n), E('onleft', 'noop'), E('onright', STYLES, condition='!%s + !%s' % (moving, numbered)), E('onright', FORMS, condition='!%s + %s' % (moving, numbered))))
 		gaps = [control('group', E('height', tall - LEAST + SLOT - LEAST), E('width', 1), vis('%s + String.Contains(%s,.%dr%d.)' % (there(n), prop('rooms'), n, tall)))
 		        for tall in sorted(set(ROOM.values())) if tall > LEAST]
 		return [row, *gaps]
@@ -137,33 +140,41 @@ def window():
 	# the selected row
 	# three columns from LEFT to as far from the window's right side as the page is from its left: the styles, and the three buttons, each under one
 	top, name_h = 186, 42
-	chosen = 'String.IsEqual(ListItem.Property(key),%s)' % prop('chosen')
-
-	def choice(on):
-		look = lambda bright, when=None: [label(0, 0, CARD_W, 30, 'L_SrcL1' if bright and not on else 'L_Meta', 'lumen_text' if bright else 'lumen_text_dim', '$INFO[ListItem.Label]', None, None, vis(when)),
-			image(0, name_h, CARD_W, CARD_H, 'lumen/settings/rows_style_$INFO[ListItem.Property(key)].png', None if bright else 'B3FFFFFF', None, when)]
-		return [*(look(True) if on else [*look(True, chosen), *look(False, '!' + chosen)]),
-			control('group', *box(CARD_W - 42, name_h + 8, 34, 34), vis(chosen), *turns('picked', 'fade', '0', '100'), *[starts('String.IsEqual(%s,%s)' % (prop('picked'), ab), 'zoom', '60', '100', 200, center='%d,%d' % (CARD_W - 25, name_h + 25)) for ab in 'ab'],
-				image(0, 0, 34, 34, 'lumen/disc.png', 'lumen_text'), image(1, 1, 32, 32, 'lumen/tick.png', 'lumen_focus_text'))]
-	column = lambda n: 'Container(%d).Column(%d)' % (STYLES, n)
 	acts = 'String.IsEmpty(%s)' % prop('first')
-	grid = control('panel', *box(LEFT, top, STEP * 3, TALL * 3), E('orientation', 'vertical'), back, E('onright', 'noop'), E('onup', 'noop'),
-		*[E('ondown', id, condition='%s + %s' % (acts, column(n))) for n, id in enumerate((MOVE, RENAME, REMOVE))], E('ondown', 'noop', condition='!' + acts),
-		E('itemlayout', *choice(False), width=STEP, height=TALL), E('focusedlayout', *choice(True), width=STEP, height=TALL), id=STYLES)
-	ways = [use_if(lite, 'L_GlideStep', at=at, by=by, time=time) for lite, time in (('!' + LITE, 180), (LITE, 1)) for at, by in (
-		('Container(50).Column(1) | Container(50).Column(2)', '%d,0' % STEP), ('Container(50).Column(2)', '%d,0' % STEP),
-		('Container(50).Row(1) | Container(50).Row(2)', '0,%d' % TALL), ('Container(50).Row(2)', '0,%d' % TALL))]
-	ring = control('group', vis('Control.HasFocus(%d)' % STYLES), *fades(120), image(LEFT - 10, top + name_h - 10, CARD_W + 20, CARD_H + 20, 'lumen/ring_style.png', None, '30', None, *ways))
+
+	def choices(id, x, y, step, tall, w, h, columns, rows, up, down, is_='chosen', picked='picked', when=None):
+		"""Drawings to choose from, each with its name over it, and the ring that glides over them. is_: what says which one it is now; picked: which word starts its mark."""
+		chosen = 'String.IsEqual(ListItem.Property(key),%s)' % prop(is_)
+
+		def choice(on):
+			look = lambda bright, when=None: [label(0, 0, w, 30, 'L_SrcL1' if bright and not on else 'L_Meta', 'lumen_text' if bright else 'lumen_text_dim', '$INFO[ListItem.Label]', None, None, vis(when)),
+				image(0, name_h, w, h, 'lumen/settings/rows_style_$INFO[ListItem.Property(drawing)].png', None if bright else 'B3FFFFFF', None, when)]
+			return [*(look(True) if on else [*look(True, chosen), *look(False, '!' + chosen)]),
+				control('group', *box(w - 42, name_h + 8, 34, 34), vis(chosen), *turns(picked, 'fade', '0', '100'), *[starts('String.IsEqual(%s,%s)' % (prop(picked), ab), 'zoom', '60', '100', 200, center='%d,%d' % (w - 25, name_h + 25)) for ab in 'ab'],
+					image(0, 0, 34, 34, 'lumen/disc.png', 'lumen_text'), image(1, 1, 32, 32, 'lumen/tick.png', 'lumen_focus_text'))]
+		panel = control('panel', *box(x, y, step * columns, tall * rows), vis(when), E('orientation', 'vertical'), back, E('onright', 'noop'), up, *down,
+			E('itemlayout', *choice(False), width=step, height=tall), E('focusedlayout', *choice(True), width=step, height=tall), id=id)
+		further = lambda what, count, by: [(' | '.join('Container(%d).%s(%d)' % (id, what, n) for n in range(least, count)), by) for least in range(1, count)]
+		ways = [use_if(lite, 'L_GlideStep', at=at, by=by, time=time) for lite, time in (('!' + LITE, 180), (LITE, 1)) for at, by in (*further('Column', columns, '%d,0' % step), *further('Row', rows, '0,%d' % tall))]
+		return panel, control('group', vis('Control.HasFocus(%d)' % id), *fades(120), image(x - 10, y + name_h - 10, w + 20, h + 20, 'lumen/ring_style.png', None, '30', None, *ways))
+	to_actions = lambda id: [*[E('ondown', to, condition='%s + Container(%d).Column(%d)' % (acts, id, n)) for n, to in enumerate((MOVE, RENAME, REMOVE))], E('ondown', 'noop', condition='!' + acts)]
+	grid, ring = choices(STYLES, LEFT, top, STEP, TALL, CARD_W, CARD_H, 3, 3, E('onup', 'noop'), to_actions(STYLES), when='!' + numbered)
+	# a Top 10: each choice is drawn with the other one as it is now (builder.py drawn())
+	forms, forms_ring = choices(FORMS, LEFT, top, FORM_STEP, 150, FORM_W, FORM_H, 4, 1, E('onup', 'noop'), [E('ondown', NUMBERS)], when=numbered)
+	numbers_y = 344
+	numbers, numbers_ring = choices(NUMBERS, LEFT, numbers_y + 46, STEP, 172, CARD_W, CARD_H, 3, 2, E('onup', FORMS), to_actions(NUMBERS), 'chosen_n', 'pickedn', numbered)
+	grids = [grid, forms, label(LEFT, numbers_y, WIDE, 36, 'L_SrcL1', 'lumen_text', said('numbers_title'), None, None, vis(numbered)), numbers]
+	rings = [ring, forms_ring, numbers_ring]
 	action = lambda id, key: pill_button(id, said(key), None, width=CARD_W)
 	actions = control('grouplist', *box(LEFT, PAGE_Y + PAGE_H - 64, WIDE, 64), vis(acts), E('orientation', 'horizontal'), E('itemgap', STEP - CARD_W), E('usecontrolcoords', 'true'),
-		back, E('onright', 'noop'), E('onup', STYLES), E('ondown', 'noop'), action(MOVE, 'move'), action(RENAME, 'rename'), action(REMOVE, 'remove'), id=ACTIONS)
+		back, E('onright', 'noop'), E('onup', STYLES, condition='!' + numbered), E('onup', NUMBERS, condition=numbered), E('ondown', 'noop'), action(MOVE, 'move'), action(RENAME, 'rename'), action(REMOVE, 'remove'), id=ACTIONS)
 	under = 738
 	about = [label(LEFT, under + 14, WIDE, 38, 'L_SrcL1', 'lumen_text', said('what')),
 		label(LEFT, under + 52, WIDE, 36, 'L_Meta', 'lumen_text_dim', said('about'))]
 	adding = selected(ADD)
 	side = control('group', vis('!' + adding), *fades(),
 		control('group', *turns('turn', 'fade', '0', '100'), label(LEFT, 70, WIDE, 56, 'L_PageTitle', 'lumen_text', said('name')), label(LEFT, 126, WIDE, 34, 'L_Meta', 'lumen_text_dim', said('from'))),
-		control('group', E('animation', 'Conditional', effect='fade', start='100', end='30', time='160', condition=moving), control('group', *turns('grid', 'fade', '0', '100'), grid), ring, actions),
+		control('group', E('animation', 'Conditional', effect='fade', start='100', end='30', time='160', condition=moving), control('group', *turns('grid', 'fade', '0', '100'), *grids), *rings, actions),
 		image(LEFT, under, WIDE, 2, 'lumen/white.png', '1FFFFFFF'), control('group', vis('!' + moving), *turns('tell', 'fade', '0', '100'), *about),
 		label(LEFT, under + 14, WIDE, 38, 'L_Meta', 'lumen_text', said('hint'), None, None, vis(moving)))
 	more = control('group', vis(adding), *fades(),
