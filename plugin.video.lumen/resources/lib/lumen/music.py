@@ -979,20 +979,22 @@ def press(params):
 	if not (params.get('n') or '').isdigit():
 		return None
 	n = int(params['n'])
+	spot = records.spot_of(row, params)
 	if row and n == allmusic.PLACE:
 		more = allmusic.card(row, _read(_file(key), {}).get('total'))
-		return page(more) if more else None
+		return page(more, spot) if more else None
 	if key.startswith('find.'):  # of the search page
 		from lumen import findmusic
 		row, items, n = findmusic.pressed(key, n)
 	if n >= len(items):
 		return None
 	spot = records.spot_of(row, params)
+	seen = records.origin(row if not key.startswith('find.') else None, params, spot, items[n].get('cover') or '')
 	of = records.whole(params.get('row') or '')
 	if do == 'menu':
 		from lumen import musicmenu
-		return menu(items, n, spot, of, musicmenu.place(row if not key.startswith('find.') else None, params))
-	return act(items, n, spot, of)
+		return menu(items, n, spot, of, musicmenu.place(row if not key.startswith('find.') else None, params), seen)
+	return act(items, n, spot, of, seen)
 
 
 def _where(it):
@@ -1008,21 +1010,21 @@ def _plays(it):
 	return bool(it.get('path')) and xbmc.getCondVisibility('Player.HasAudio') and xbmcgui.Window(10000).getProperty(PLAYING) == it['path']
 
 
-def act(items, n, spot='', of=''):
+def act(items, n, spot='', of='', seen=None):
 	from lumen import records
 	it = items[n]
 	if it['what'] in ('song', 'radio'):
 		if records.on() and _plays(it):
-			records.to_player()
+			records.to_player(seen)
 		else:
-			foreground(lambda: queue(items, n, of))
+			foreground(lambda: queue(items, n, of), seen)
 	else:
 		page(it, spot)
 
 
-def foreground(start):
+def foreground(start, seen=None):
 	"""Play something, and show the player once its first song has begun: Kodi leaves that window again while nothing plays, and a song that was
-	playing would be seen there for a moment. Not when it takes too long, when something else was pressed, or in another window by then."""
+	playing would be seen there for a moment. Not when it takes too long, when something else was pressed, or in another window by then. seen: where its picture is (records.py origin())."""
 	from lumen import nowplaying, records
 	if not records.on():
 		return start()
@@ -1039,15 +1041,15 @@ def foreground(start):
 		nowplaying.screen.tell('ready')
 	# a song pressed while the one before was still opening: that one began, and this one comes in its place
 	if not home.getProperty(AWAITED) and there() == here and records._until('Player.HasAudio', 3):
-		records.to_player()
+		records.to_player(seen)
 
 
-def page(it, spot=''):
+def page(it, spot='', other=False):
 	"""Open an album, an artist, a folder that is an album on Lumen's page; what has none in Kodi's list."""
 	from lumen import records
 	if records.on() and it['what'] in ('album', 'artist') and it.get('id'):
 		try:
-			if records.show('%s.%d' % (it['what'], it['id']), spot):
+			if records.show('%s.%d' % (it['what'], it['id']), spot, other=other):
 				return
 		except (RuntimeError, KeyError) as e:  # no longer in the library
 			log('%s %s: %s' % (it['what'], it['id'], e), xbmc.LOGWARNING)
@@ -1240,19 +1242,19 @@ def lists_changed():
 	wake('list')
 
 
-def menu(items, n, spot='', of='', where=None):
-	"""A long press on a card or a song. where: it is on the screen (musicmenu.place())."""
+def menu(items, n, spot='', of='', where=None, seen=None):
+	"""A long press on a card or a song. where: it is on the screen (musicmenu.place()); seen: its picture (records.py origin())."""
 	from lumen import liked, musicmenu, records
 	it, what = items[n], items[n]['what']
 	if what == 'all':
-		return page(it)
+		return page(it, spot)
 	some, playing = [], xbmc.getCondVisibility('Player.HasAudio')
 	if what in ('song', 'radio'):
-		some.append((t('Play'), 'play', 0, lambda: foreground(lambda: queue(items, n, of))))
+		some.append((t('Play'), 'play', 0, lambda: foreground(lambda: queue(items, n, of), seen)))
 	else:
-		some += [(t('Play'), 'play', 0, lambda: foreground(lambda: play(it))), (t('Shuffle'), 'shuffle', 0, lambda: foreground(lambda: play(it, True)))]
+		some += [(t('Play'), 'play', 0, lambda: foreground(lambda: play(it), seen)), (t('Shuffle'), 'shuffle', 0, lambda: foreground(lambda: play(it, True), seen))]
 	if what == 'song' and len(items) > 1:
-		some.append((t('Play only this one'), 'note', 0, lambda: foreground(lambda: play(it))))
+		some.append((t('Play only this one'), 'note', 0, lambda: foreground(lambda: play(it), seen)))
 	if playing and (what in ('song', 'playlist') or what in ('album', 'artist') and it.get('id')):
 		some.append((t('Play next'), 'next', 1, lambda: play_next(it)))
 	if what != 'radio':

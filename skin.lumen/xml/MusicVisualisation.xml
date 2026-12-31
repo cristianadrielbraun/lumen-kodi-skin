@@ -10,6 +10,10 @@
 	<onunload condition="!String.IsEmpty(Window(Home).Property(lumen.np.rest))">ClearProperty(lumen.np.rest,home)</onunload>
 	<onunload condition="!String.IsEmpty(Window(Home).Property(lumen.np.held))">ClearProperty(lumen.np.held,home)</onunload>
 	<onunload condition="!String.IsEmpty(Window(Home).Property(lumen.np.from))">ClearProperty(lumen.np.from,home)</onunload>
+	<onunload condition="!String.IsEmpty(Window(Home).Property(lumen.np.to))">ClearProperty(lumen.np.to,home)</onunload>
+	<onunload condition="!String.IsEmpty(Window(Home).Property(lumen.np.other))">ClearProperty(lumen.np.other,home)</onunload>
+	<onunload condition="!String.IsEmpty(Window(Home).Property(lumen.np.way))">ClearProperty(lumen.np.way,home)</onunload>
+	<onunload condition="!String.IsEmpty(Window(Home).Property(lumen.np.cover))">ClearProperty(lumen.np.cover,home)</onunload>
 	<onunload condition="!String.IsEmpty(Window(Home).Property(lumen.np.placed))">ClearProperty(lumen.np.placed,home)</onunload>
 	<onunload condition="!String.IsEmpty(Window(Home).Property(lumen.np.queue))">ClearProperty(lumen.np.queue,home)</onunload>
 	<onunload condition="!String.IsEmpty(Window(Home).Property(lumen.np.pop))">ClearProperty(lumen.np.pop,home)</onunload>
@@ -21,14 +25,61 @@
 					<effect type="slide" start="5000,0" end="5000,0" time="280"/>
 					<effect type="slide" start="0,0" end="-5000,0" delay="280" time="0"/>
 				</animation>
-				<animation effect="slide" start="5000,0" end="5000,0" time="220">WindowClose</animation>
+				<control type="group">
+					<visible>!String.IsEmpty(Window(Home).Property(lumen.np.home)) + String.IsEmpty(Window(Home).Property(lumen.mus.veil))</visible>
+					<include>L_ShadedPage</include>
+					<include content="L_NotLite" condition="![Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_backdrop),small)] + !String.IsEqual(Skin.String(lumen_backdrop),card)">
+						<control type="image">
+							<left>480</left>
+							<top>0</top>
+							<width>S_right1440</width>
+							<height>810</height>
+							<aspectratio scalediffuse="false">scale</aspectratio>
+							<texture background="true" diffuse="lumen/bd_large.png">$INFO[Window(Home).Property(lumen.np.home)]</texture>
+						</control>
+					</include>
+					<include content="L_NotLite" condition="String.IsEqual(Skin.String(lumen_backdrop),card)">
+						<control type="image">
+							<left>1080</left>
+							<top>128</top>
+							<width>800</width>
+							<height>450</height>
+							<aspectratio scalediffuse="false">scale</aspectratio>
+							<texture background="true" diffuse="lumen/card_backdrop.png">$INFO[Window(Home).Property(lumen.np.home)]</texture>
+						</control>
+					</include>
+					<include content="L_NotLite" condition="[Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_backdrop),small)] + !String.IsEqual(Skin.String(lumen_backdrop),card)">
+						<control type="image">
+							<left>1060</left>
+							<top>150</top>
+							<width>S_right860</width>
+							<height>484</height>
+							<aspectratio scalediffuse="false">scale</aspectratio>
+							<texture background="true" diffuse="lumen/bd_small.png">$INFO[Window(Home).Property(lumen.np.home)]</texture>
+						</control>
+					</include>
+					<include content="L_NotLite" condition="[Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_backdrop),small)] + !String.IsEqual(Skin.String(lumen_backdrop),card)">
+						<control type="image">
+							<left>1060</left>
+							<top>-334</top>
+							<width>S_right860</width>
+							<height>484</height>
+							<aspectratio scalediffuse="false">scale</aspectratio>
+							<texture background="true" flipy="true" diffuse="lumen/bd_small_top.png">$INFO[Window(Home).Property(lumen.np.home)]</texture>
+						</control>
+					</include>
+				</control>
 				<include>L_RecordsVeil</include>
+				<control type="group">
+					<visible>!String.IsEmpty(Window(Home).Property(lumen.np.other))</visible>
+					<include content="L_RecordsCover"/>
+				</control>
 			</control>
 		</include>
 		<control type="group">
 			<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 				<animation effect="fade" start="0" end="100" time="260" reversible="false">WindowOpen</animation>
-				<animation effect="fade" start="100" end="0" time="200" reversible="false">WindowClose</animation>
+				<animation effect="fade" start="100" end="0" time="200" reversible="false" condition="![!String.IsEmpty(Window(Home).Property(lumen.np.home)) | String.StartsWith(Window(Home).Property(lumen.mus.veil),a) | String.StartsWith(Window(Home).Property(lumen.mus.veil),b)]">WindowClose</animation>
 			</include>
 			<include>L_ShadedPage</include>
 			<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
@@ -129,7 +180,7 @@
 			</control>
 		</control>
 		<control type="group">
-			<visible>Visualisation.Enabled + $EXP[L_NpPhoto]</visible>
+			<visible>Visualisation.Enabled + ![!String.IsEmpty(Window(Home).Property(lumen.np.home)) | String.StartsWith(Window(Home).Property(lumen.mus.veil),a) | String.StartsWith(Window(Home).Property(lumen.mus.veil),b)] + $EXP[L_NpPhoto]</visible>
 			<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 				<animation type="WindowClose">
 					<effect type="slide" start="S_wide1920,0" end="S_wide1920,0" time="200"/>
@@ -144,6 +195,69 @@
 				<texture colordiffuse="FF000000">lumen/white.png</texture>
 			</control>
 		</control>
+		<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+			<control type="group">
+				<visible>[!String.IsEmpty(Window(Home).Property(lumen.np.home)) | String.StartsWith(Window(Home).Property(lumen.mus.veil),a) | String.StartsWith(Window(Home).Property(lumen.mus.veil),b)]</visible>
+				<animation effect="slide" start="0,0" end="-5000,0" time="0" condition="true">Conditional</animation>
+				<animation type="WindowClose">
+					<effect type="slide" start="5000,0" end="5000,0" time="240"/>
+				</animation>
+				<control type="group">
+					<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+						<animation effect="fade" start="0" end="100" time="200" reversible="false">WindowClose</animation>
+					</include>
+					<control type="group">
+						<visible>!String.IsEmpty(Window(Home).Property(lumen.np.home)) + String.IsEmpty(Window(Home).Property(lumen.mus.veil))</visible>
+						<include>L_ShadedPage</include>
+						<include content="L_NotLite" condition="![Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_backdrop),small)] + !String.IsEqual(Skin.String(lumen_backdrop),card)">
+							<control type="image">
+								<left>480</left>
+								<top>0</top>
+								<width>S_right1440</width>
+								<height>810</height>
+								<aspectratio scalediffuse="false">scale</aspectratio>
+								<texture background="true" diffuse="lumen/bd_large.png">$INFO[Window(Home).Property(lumen.np.home)]</texture>
+							</control>
+						</include>
+						<include content="L_NotLite" condition="String.IsEqual(Skin.String(lumen_backdrop),card)">
+							<control type="image">
+								<left>1080</left>
+								<top>128</top>
+								<width>800</width>
+								<height>450</height>
+								<aspectratio scalediffuse="false">scale</aspectratio>
+								<texture background="true" diffuse="lumen/card_backdrop.png">$INFO[Window(Home).Property(lumen.np.home)]</texture>
+							</control>
+						</include>
+						<include content="L_NotLite" condition="[Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_backdrop),small)] + !String.IsEqual(Skin.String(lumen_backdrop),card)">
+							<control type="image">
+								<left>1060</left>
+								<top>150</top>
+								<width>S_right860</width>
+								<height>484</height>
+								<aspectratio scalediffuse="false">scale</aspectratio>
+								<texture background="true" diffuse="lumen/bd_small.png">$INFO[Window(Home).Property(lumen.np.home)]</texture>
+							</control>
+						</include>
+						<include content="L_NotLite" condition="[Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_backdrop),small)] + !String.IsEqual(Skin.String(lumen_backdrop),card)">
+							<control type="image">
+								<left>1060</left>
+								<top>-334</top>
+								<width>S_right860</width>
+								<height>484</height>
+								<aspectratio scalediffuse="false">scale</aspectratio>
+								<texture background="true" flipy="true" diffuse="lumen/bd_small_top.png">$INFO[Window(Home).Property(lumen.np.home)]</texture>
+							</control>
+						</include>
+					</control>
+					<include>L_RecordsVeil</include>
+					<control type="group">
+						<visible>!$EXP[L_NpLands] | !Player.HasAudio</visible>
+						<include content="L_RecordsCover"/>
+					</control>
+				</control>
+			</control>
+		</include>
 		<control type="group">
 			<visible>!Window.IsActive(musicosd)</visible>
 			<control type="group">
@@ -184,6 +298,7 @@
 								<width>254</width>
 								<height>254</height>
 								<texture diffuse="lumen/record_face.png" colordiffuse="FF26262B">lumen/white.png</texture>
+								<visible>Player.HasAudio</visible>
 							</control>
 							<control type="image">
 								<left>333</left>
@@ -191,7 +306,7 @@
 								<width>254</width>
 								<height>254</height>
 								<texture diffuse="lumen/record_face.png">lumen/cover_none.png</texture>
-								<visible>String.IsEmpty(MusicPlayer.Cover) | String.Contains(MusicPlayer.Cover,DefaultAlbumCover)</visible>
+								<visible>Player.HasAudio + [String.IsEmpty(MusicPlayer.Cover) | String.Contains(MusicPlayer.Cover,DefaultAlbumCover)]</visible>
 							</control>
 							<control type="image">
 								<left>333</left>
@@ -219,6 +334,7 @@
 									<width>254</width>
 									<height>254</height>
 									<texture diffuse="lumen/record_face.png" colordiffuse="FF26262B">lumen/white.png</texture>
+									<visible>Player.HasAudio</visible>
 								</control>
 								<control type="image">
 									<left>333</left>
@@ -226,7 +342,7 @@
 									<width>254</width>
 									<height>254</height>
 									<texture diffuse="lumen/record_face.png">lumen/cover_none.png</texture>
-									<visible>String.IsEmpty(MusicPlayer.Cover) | String.Contains(MusicPlayer.Cover,DefaultAlbumCover)</visible>
+									<visible>Player.HasAudio + [String.IsEmpty(MusicPlayer.Cover) | String.Contains(MusicPlayer.Cover,DefaultAlbumCover)]</visible>
 								</control>
 								<control type="image">
 									<left>333</left>
@@ -258,6 +374,544 @@
 					</control>
 				</control>
 			</control>
+			<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+				<control type="group">
+					<visible>$EXP[L_NpDisc] + !String.IsEmpty(Window(Home).Property(lumen.np.from))</visible>
+					<animation effect="slide" start="0,0" end="-5000,0" time="0" condition="true">Conditional</animation>
+					<animation type="WindowOpen">
+						<effect type="slide" start="5000,0" end="5000,0" time="380"/>
+						<effect type="slide" start="0,0" end="-5000,0" delay="380" time="0"/>
+					</animation>
+					<control type="group">
+						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+							<animation type="WindowOpen">
+								<effect type="fade" start="100" end="100" time="260"/>
+								<effect type="fade" start="100" end="0" delay="260" time="120" tween="sine" easing="in"/>
+							</animation>
+						</include>
+						<control type="group">
+							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+								<animation effect="fade" start="0" end="100" time="260" reversible="false" condition="String.IsEmpty(Window(Home).Property(lumen.np.from))">WindowOpen</animation>
+								<animation effect="fade" start="0" end="100" time="180" reversible="false" condition="!String.IsEmpty(Window(Home).Property(lumen.np.from)) + !String.IsEmpty(Window(Home).Property(lumen.np.other))">WindowOpen</animation>
+								<animation effect="fade" start="100" end="0" time="200" reversible="false" condition="![[Player.HasAudio + [String.IsEqual(Window(Home).Property(lumen.np.from),pill) | String.IsEqual(Window(Home).Property(lumen.np.to),pill)]] | [$EXP[L_NpLands] + String.IsEqual(Window(Home).Property(lumen.np.to),side)] | [$EXP[L_NpLands] + String.IsEqual(Window(Home).Property(lumen.np.to),below)] | [Player.HasAudio + ![$EXP[L_NpLands]] + [String.IsEqual(Window(Home).Property(lumen.np.to),side) | String.IsEqual(Window(Home).Property(lumen.np.to),below) | String.IsEqual(Window(Home).Property(lumen.np.to),corner)]]]">WindowClose</animation>
+							</include>
+							<control type="group">
+								<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+									<animation effect="slide" start="0,1" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a01)">WindowOpen</animation>
+									<animation effect="slide" start="0,2" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a02)">WindowOpen</animation>
+									<animation effect="slide" start="0,3" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a03)">WindowOpen</animation>
+									<animation effect="slide" start="1,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a10)">WindowOpen</animation>
+									<animation effect="slide" start="1,1" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a11)">WindowOpen</animation>
+									<animation effect="slide" start="1,2" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a12)">WindowOpen</animation>
+									<animation effect="slide" start="1,3" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a13)">WindowOpen</animation>
+									<animation effect="slide" start="2,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a20)">WindowOpen</animation>
+									<animation effect="slide" start="2,1" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a21)">WindowOpen</animation>
+									<animation effect="slide" start="2,2" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a22)">WindowOpen</animation>
+									<animation effect="slide" start="2,3" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a23)">WindowOpen</animation>
+									<animation effect="slide" start="3,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a30)">WindowOpen</animation>
+									<animation effect="slide" start="3,1" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a31)">WindowOpen</animation>
+									<animation effect="slide" start="3,2" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a32)">WindowOpen</animation>
+									<animation effect="slide" start="3,3" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a33)">WindowOpen</animation>
+								</include>
+								<control type="group">
+									<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+										<animation effect="slide" start="0,4" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b01)">WindowOpen</animation>
+										<animation effect="slide" start="0,8" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b02)">WindowOpen</animation>
+										<animation effect="slide" start="0,12" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b03)">WindowOpen</animation>
+										<animation effect="slide" start="4,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b10)">WindowOpen</animation>
+										<animation effect="slide" start="4,4" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b11)">WindowOpen</animation>
+										<animation effect="slide" start="4,8" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b12)">WindowOpen</animation>
+										<animation effect="slide" start="4,12" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b13)">WindowOpen</animation>
+										<animation effect="slide" start="8,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b20)">WindowOpen</animation>
+										<animation effect="slide" start="8,4" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b21)">WindowOpen</animation>
+										<animation effect="slide" start="8,8" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b22)">WindowOpen</animation>
+										<animation effect="slide" start="8,12" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b23)">WindowOpen</animation>
+										<animation effect="slide" start="12,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b30)">WindowOpen</animation>
+										<animation effect="slide" start="12,4" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b31)">WindowOpen</animation>
+										<animation effect="slide" start="12,8" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b32)">WindowOpen</animation>
+										<animation effect="slide" start="12,12" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b33)">WindowOpen</animation>
+									</include>
+									<control type="group">
+										<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+											<animation effect="slide" start="0,16" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c01)">WindowOpen</animation>
+											<animation effect="slide" start="0,32" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c02)">WindowOpen</animation>
+											<animation effect="slide" start="0,48" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c03)">WindowOpen</animation>
+											<animation effect="slide" start="16,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c10)">WindowOpen</animation>
+											<animation effect="slide" start="16,16" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c11)">WindowOpen</animation>
+											<animation effect="slide" start="16,32" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c12)">WindowOpen</animation>
+											<animation effect="slide" start="16,48" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c13)">WindowOpen</animation>
+											<animation effect="slide" start="32,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c20)">WindowOpen</animation>
+											<animation effect="slide" start="32,16" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c21)">WindowOpen</animation>
+											<animation effect="slide" start="32,32" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c22)">WindowOpen</animation>
+											<animation effect="slide" start="32,48" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c23)">WindowOpen</animation>
+											<animation effect="slide" start="48,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c30)">WindowOpen</animation>
+											<animation effect="slide" start="48,16" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c31)">WindowOpen</animation>
+											<animation effect="slide" start="48,32" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c32)">WindowOpen</animation>
+											<animation effect="slide" start="48,48" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c33)">WindowOpen</animation>
+										</include>
+										<control type="group">
+											<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+												<animation effect="slide" start="0,64" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d01)">WindowOpen</animation>
+												<animation effect="slide" start="0,128" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d02)">WindowOpen</animation>
+												<animation effect="slide" start="0,192" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d03)">WindowOpen</animation>
+												<animation effect="slide" start="64,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d10)">WindowOpen</animation>
+												<animation effect="slide" start="64,64" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d11)">WindowOpen</animation>
+												<animation effect="slide" start="64,128" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d12)">WindowOpen</animation>
+												<animation effect="slide" start="64,192" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d13)">WindowOpen</animation>
+												<animation effect="slide" start="128,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d20)">WindowOpen</animation>
+												<animation effect="slide" start="128,64" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d21)">WindowOpen</animation>
+												<animation effect="slide" start="128,128" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d22)">WindowOpen</animation>
+												<animation effect="slide" start="128,192" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d23)">WindowOpen</animation>
+												<animation effect="slide" start="192,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d30)">WindowOpen</animation>
+												<animation effect="slide" start="192,64" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d31)">WindowOpen</animation>
+												<animation effect="slide" start="192,128" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d32)">WindowOpen</animation>
+												<animation effect="slide" start="192,192" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d33)">WindowOpen</animation>
+											</include>
+											<control type="group">
+												<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+													<animation effect="slide" start="0,256" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e01)">WindowOpen</animation>
+													<animation effect="slide" start="0,512" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e02)">WindowOpen</animation>
+													<animation effect="slide" start="0,768" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e03)">WindowOpen</animation>
+													<animation effect="slide" start="256,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e10)">WindowOpen</animation>
+													<animation effect="slide" start="256,256" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e11)">WindowOpen</animation>
+													<animation effect="slide" start="256,512" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e12)">WindowOpen</animation>
+													<animation effect="slide" start="256,768" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e13)">WindowOpen</animation>
+													<animation effect="slide" start="512,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e20)">WindowOpen</animation>
+													<animation effect="slide" start="512,256" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e21)">WindowOpen</animation>
+													<animation effect="slide" start="512,512" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e22)">WindowOpen</animation>
+													<animation effect="slide" start="512,768" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e23)">WindowOpen</animation>
+													<animation effect="slide" start="768,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e30)">WindowOpen</animation>
+													<animation effect="slide" start="768,256" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e31)">WindowOpen</animation>
+													<animation effect="slide" start="768,512" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e32)">WindowOpen</animation>
+													<animation effect="slide" start="768,768" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e33)">WindowOpen</animation>
+												</include>
+												<control type="group">
+													<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+														<animation effect="slide" start="0,1024" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f01)">WindowOpen</animation>
+														<animation effect="slide" start="0,2048" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f02)">WindowOpen</animation>
+														<animation effect="slide" start="0,3072" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f03)">WindowOpen</animation>
+														<animation effect="slide" start="1024,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f10)">WindowOpen</animation>
+														<animation effect="slide" start="1024,1024" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f11)">WindowOpen</animation>
+														<animation effect="slide" start="1024,2048" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f12)">WindowOpen</animation>
+														<animation effect="slide" start="1024,3072" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f13)">WindowOpen</animation>
+														<animation effect="slide" start="2048,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f20)">WindowOpen</animation>
+														<animation effect="slide" start="2048,1024" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f21)">WindowOpen</animation>
+														<animation effect="slide" start="2048,2048" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f22)">WindowOpen</animation>
+														<animation effect="slide" start="2048,3072" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f23)">WindowOpen</animation>
+														<animation effect="slide" start="3072,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f30)">WindowOpen</animation>
+														<animation effect="slide" start="3072,1024" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f31)">WindowOpen</animation>
+														<animation effect="slide" start="3072,2048" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f32)">WindowOpen</animation>
+														<animation effect="slide" start="3072,3072" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f33)">WindowOpen</animation>
+													</include>
+													<control type="group">
+														<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+															<animation effect="slide" start="1043,-365" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),pill) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+															<animation effect="slide" start="0,0" end="1043,-365" time="240" reversible="false" tween="cubic" easing="out" condition="Player.HasAudio + [String.IsEqual(Window(Home).Property(lumen.np.from),pill) | String.IsEqual(Window(Home).Property(lumen.np.to),pill)] + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowClose</animation>
+															<animation effect="slide" start="-293,-323" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),side) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+															<animation effect="slide" start="0,0" end="-293,-323" time="240" reversible="false" tween="cubic" easing="out" condition="$EXP[L_NpLands] + String.IsEqual(Window(Home).Property(lumen.np.to),side) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowClose</animation>
+															<animation effect="slide" start="-293,-327" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),below) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+															<animation effect="slide" start="0,0" end="-293,-327" time="240" reversible="false" tween="cubic" easing="out" condition="$EXP[L_NpLands] + String.IsEqual(Window(Home).Property(lumen.np.to),below) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowClose</animation>
+															<animation effect="slide" start="1279,-365" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),corner) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+															<animation effect="slide" start="0,0" end="1279,-365" time="240" reversible="false" tween="cubic" easing="out" condition="Player.HasAudio + ![$EXP[L_NpLands]] + [String.IsEqual(Window(Home).Property(lumen.np.to),side) | String.IsEqual(Window(Home).Property(lumen.np.to),below) | String.IsEqual(Window(Home).Property(lumen.np.to),corner)] + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowClose</animation>
+															<animation effect="slide" start="-733,-413" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+															<animation effect="slide" start="1663,-365" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),pill) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+															<animation effect="slide" start="0,0" end="1663,-365" time="240" reversible="false" tween="cubic" easing="out" condition="Player.HasAudio + [String.IsEqual(Window(Home).Property(lumen.np.from),pill) | String.IsEqual(Window(Home).Property(lumen.np.to),pill)] + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowClose</animation>
+															<animation effect="slide" start="327,-323" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),side) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+															<animation effect="slide" start="0,0" end="327,-323" time="240" reversible="false" tween="cubic" easing="out" condition="$EXP[L_NpLands] + String.IsEqual(Window(Home).Property(lumen.np.to),side) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowClose</animation>
+															<animation effect="slide" start="327,-327" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),below) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+															<animation effect="slide" start="0,0" end="327,-327" time="240" reversible="false" tween="cubic" easing="out" condition="$EXP[L_NpLands] + String.IsEqual(Window(Home).Property(lumen.np.to),below) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowClose</animation>
+															<animation effect="slide" start="1899,-365" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),corner) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+															<animation effect="slide" start="0,0" end="1899,-365" time="240" reversible="false" tween="cubic" easing="out" condition="Player.HasAudio + ![$EXP[L_NpLands]] + [String.IsEqual(Window(Home).Property(lumen.np.to),side) | String.IsEqual(Window(Home).Property(lumen.np.to),below) | String.IsEqual(Window(Home).Property(lumen.np.to),corner)] + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowClose</animation>
+															<animation effect="slide" start="-113,-413" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+														</include>
+														<control type="group">
+															<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+																<animation effect="slide" start="0,0" end="-620,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_NpOpen]">Conditional</animation>
+																<animation effect="slide" start="-620,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="![$EXP[L_NpOpen]]">Conditional</animation>
+															</include>
+															<include content="L_NotLite" condition="Skin.HasSetting(lumen_lite)">
+																<animation effect="slide" start="0,0" end="-620,0" time="1" reversible="false" tween="cubic" easing="out" condition="$EXP[L_NpOpen]">Conditional</animation>
+																<animation effect="slide" start="-620,0" end="0,0" time="1" reversible="false" tween="cubic" easing="out" condition="![$EXP[L_NpOpen]]">Conditional</animation>
+															</include>
+															<control type="group">
+																<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+																	<animation effect="zoom" start="18.90" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),pill) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="100" end="18.90" time="240" reversible="false" tween="cubic" easing="out" center="333,413" condition="Player.HasAudio + [String.IsEqual(Window(Home).Property(lumen.np.from),pill) | String.IsEqual(Window(Home).Property(lumen.np.to),pill)] + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowClose</animation>
+																	<animation effect="zoom" start="188.98" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),side) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="100" end="188.98" time="240" reversible="false" tween="cubic" easing="out" center="333,413" condition="$EXP[L_NpLands] + String.IsEqual(Window(Home).Property(lumen.np.to),side) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowClose</animation>
+																	<animation effect="zoom" start="125.98" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),below) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="100" end="125.98" time="240" reversible="false" tween="cubic" easing="out" center="333,413" condition="$EXP[L_NpLands] + String.IsEqual(Window(Home).Property(lumen.np.to),below) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowClose</animation>
+																	<animation effect="zoom" start="18.90" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),corner) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="100" end="18.90" time="240" reversible="false" tween="cubic" easing="out" center="333,413" condition="Player.HasAudio + ![$EXP[L_NpLands]] + [String.IsEqual(Window(Home).Property(lumen.np.to),side) | String.IsEqual(Window(Home).Property(lumen.np.to),below) | String.IsEqual(Window(Home).Property(lumen.np.to),corner)] + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowClose</animation>
+																	<animation effect="zoom" start="18.90" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z48.) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="23.62" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z60.) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="25.20" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z64.) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="68.90" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z175.) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="86.61" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z220.) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="100.00" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z254.) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="107.48" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z273.) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="111.81" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z284.) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="118.11" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z300.) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="125.98" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z320.) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="129.92" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z330.) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="188.98" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z480.) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="212.60" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z540.) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="236.22" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z600.) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="18.90" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),pill) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="100" end="18.90" time="240" reversible="false" tween="cubic" easing="out" center="333,413" condition="Player.HasAudio + [String.IsEqual(Window(Home).Property(lumen.np.from),pill) | String.IsEqual(Window(Home).Property(lumen.np.to),pill)] + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowClose</animation>
+																	<animation effect="zoom" start="188.98" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),side) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="100" end="188.98" time="240" reversible="false" tween="cubic" easing="out" center="333,413" condition="$EXP[L_NpLands] + String.IsEqual(Window(Home).Property(lumen.np.to),side) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowClose</animation>
+																	<animation effect="zoom" start="125.98" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),below) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="100" end="125.98" time="240" reversible="false" tween="cubic" easing="out" center="333,413" condition="$EXP[L_NpLands] + String.IsEqual(Window(Home).Property(lumen.np.to),below) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowClose</animation>
+																	<animation effect="zoom" start="18.90" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),corner) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="100" end="18.90" time="240" reversible="false" tween="cubic" easing="out" center="333,413" condition="Player.HasAudio + ![$EXP[L_NpLands]] + [String.IsEqual(Window(Home).Property(lumen.np.to),side) | String.IsEqual(Window(Home).Property(lumen.np.to),below) | String.IsEqual(Window(Home).Property(lumen.np.to),corner)] + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowClose</animation>
+																	<animation effect="zoom" start="18.90" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z48.) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="23.62" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z60.) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="25.20" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z64.) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="68.90" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z175.) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="86.61" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z220.) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="100.00" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z254.) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="107.48" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z273.) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="111.81" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z284.) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="118.11" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z300.) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="125.98" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z320.) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="129.92" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z330.) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="188.98" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z480.) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="212.60" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z540.) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="236.22" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z600.) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+																</include>
+																<control type="image">
+																	<left>296</left>
+																	<top>376</top>
+																	<width>329</width>
+																	<height>329</height>
+																	<texture colordiffuse="99FFFFFF">lumen/shadow_cover.png</texture>
+																</control>
+																<control type="image">
+																	<left>333</left>
+																	<top>413</top>
+																	<width>254</width>
+																	<height>254</height>
+																	<texture diffuse="lumen/mask_record.png" colordiffuse="FF26262B">lumen/white.png</texture>
+																	<visible>Player.HasAudio</visible>
+																</control>
+																<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+																	<control type="group">
+																		<visible>!String.IsEmpty(Window(Home).Property(lumen.np.cover))</visible>
+																		<animation effect="slide" start="0,0" end="-90000,0" time="0" condition="true">Conditional</animation>
+																		<animation type="WindowOpen">
+																			<effect type="slide" start="90000,0" end="90000,0" time="900"/>
+																			<effect type="slide" start="0,0" end="-90000,0" delay="900" time="0"/>
+																		</animation>
+																		<control type="image">
+																			<left>333</left>
+																			<top>413</top>
+																			<width>254</width>
+																			<height>254</height>
+																			<aspectratio scalediffuse="false">scale</aspectratio>
+																			<texture diffuse="lumen/mask_record.png">$INFO[Window(Home).Property(lumen.np.cover)]</texture>
+																		</control>
+																	</control>
+																</include>
+																<control type="image">
+																	<left>333</left>
+																	<top>413</top>
+																	<width>254</width>
+																	<height>254</height>
+																	<texture diffuse="lumen/mask_record.png">lumen/cover_none.png</texture>
+																	<visible>Player.HasAudio + [String.IsEmpty(MusicPlayer.Cover) | String.Contains(MusicPlayer.Cover,DefaultAlbumCover)]</visible>
+																</control>
+																<control type="image">
+																	<left>333</left>
+																	<top>413</top>
+																	<width>254</width>
+																	<height>254</height>
+																	<aspectratio scalediffuse="false">scale</aspectratio>
+																	<include content="L_FadeTime">
+																		<param name="time" value="300"/>
+																	</include>
+																	<texture background="true" diffuse="lumen/mask_record.png">$INFO[MusicPlayer.Cover]</texture>
+																</control>
+															</control>
+														</control>
+													</control>
+												</control>
+											</control>
+										</control>
+									</control>
+								</control>
+							</control>
+						</control>
+					</control>
+				</control>
+			</include>
+			<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+				<control type="group">
+					<visible>$EXP[L_NpDisc] + [[Player.HasAudio + [String.IsEqual(Window(Home).Property(lumen.np.from),pill) | String.IsEqual(Window(Home).Property(lumen.np.to),pill)]] | [$EXP[L_NpLands] + String.IsEqual(Window(Home).Property(lumen.np.to),side)] | [$EXP[L_NpLands] + String.IsEqual(Window(Home).Property(lumen.np.to),below)] | [Player.HasAudio + ![$EXP[L_NpLands]] + [String.IsEqual(Window(Home).Property(lumen.np.to),side) | String.IsEqual(Window(Home).Property(lumen.np.to),below) | String.IsEqual(Window(Home).Property(lumen.np.to),corner)]]]</visible>
+					<animation effect="slide" start="0,0" end="-5000,0" time="0" condition="true">Conditional</animation>
+					<animation type="WindowClose">
+						<effect type="slide" start="5000,0" end="5000,0" time="240"/>
+					</animation>
+					<control type="group">
+						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+							<animation effect="fade" start="0" end="100" time="60" reversible="false">WindowClose</animation>
+						</include>
+						<control type="group">
+							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+								<animation effect="fade" start="0" end="100" time="260" reversible="false" condition="String.IsEmpty(Window(Home).Property(lumen.np.from))">WindowOpen</animation>
+								<animation effect="fade" start="0" end="100" time="180" reversible="false" condition="!String.IsEmpty(Window(Home).Property(lumen.np.from)) + !String.IsEmpty(Window(Home).Property(lumen.np.other))">WindowOpen</animation>
+								<animation effect="fade" start="100" end="0" time="200" reversible="false" condition="![[Player.HasAudio + [String.IsEqual(Window(Home).Property(lumen.np.from),pill) | String.IsEqual(Window(Home).Property(lumen.np.to),pill)]] | [$EXP[L_NpLands] + String.IsEqual(Window(Home).Property(lumen.np.to),side)] | [$EXP[L_NpLands] + String.IsEqual(Window(Home).Property(lumen.np.to),below)] | [Player.HasAudio + ![$EXP[L_NpLands]] + [String.IsEqual(Window(Home).Property(lumen.np.to),side) | String.IsEqual(Window(Home).Property(lumen.np.to),below) | String.IsEqual(Window(Home).Property(lumen.np.to),corner)]]]">WindowClose</animation>
+							</include>
+							<control type="group">
+								<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+									<animation effect="slide" start="0,1" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a01)">WindowOpen</animation>
+									<animation effect="slide" start="0,2" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a02)">WindowOpen</animation>
+									<animation effect="slide" start="0,3" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a03)">WindowOpen</animation>
+									<animation effect="slide" start="1,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a10)">WindowOpen</animation>
+									<animation effect="slide" start="1,1" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a11)">WindowOpen</animation>
+									<animation effect="slide" start="1,2" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a12)">WindowOpen</animation>
+									<animation effect="slide" start="1,3" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a13)">WindowOpen</animation>
+									<animation effect="slide" start="2,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a20)">WindowOpen</animation>
+									<animation effect="slide" start="2,1" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a21)">WindowOpen</animation>
+									<animation effect="slide" start="2,2" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a22)">WindowOpen</animation>
+									<animation effect="slide" start="2,3" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a23)">WindowOpen</animation>
+									<animation effect="slide" start="3,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a30)">WindowOpen</animation>
+									<animation effect="slide" start="3,1" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a31)">WindowOpen</animation>
+									<animation effect="slide" start="3,2" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a32)">WindowOpen</animation>
+									<animation effect="slide" start="3,3" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a33)">WindowOpen</animation>
+								</include>
+								<control type="group">
+									<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+										<animation effect="slide" start="0,4" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b01)">WindowOpen</animation>
+										<animation effect="slide" start="0,8" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b02)">WindowOpen</animation>
+										<animation effect="slide" start="0,12" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b03)">WindowOpen</animation>
+										<animation effect="slide" start="4,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b10)">WindowOpen</animation>
+										<animation effect="slide" start="4,4" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b11)">WindowOpen</animation>
+										<animation effect="slide" start="4,8" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b12)">WindowOpen</animation>
+										<animation effect="slide" start="4,12" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b13)">WindowOpen</animation>
+										<animation effect="slide" start="8,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b20)">WindowOpen</animation>
+										<animation effect="slide" start="8,4" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b21)">WindowOpen</animation>
+										<animation effect="slide" start="8,8" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b22)">WindowOpen</animation>
+										<animation effect="slide" start="8,12" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b23)">WindowOpen</animation>
+										<animation effect="slide" start="12,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b30)">WindowOpen</animation>
+										<animation effect="slide" start="12,4" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b31)">WindowOpen</animation>
+										<animation effect="slide" start="12,8" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b32)">WindowOpen</animation>
+										<animation effect="slide" start="12,12" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b33)">WindowOpen</animation>
+									</include>
+									<control type="group">
+										<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+											<animation effect="slide" start="0,16" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c01)">WindowOpen</animation>
+											<animation effect="slide" start="0,32" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c02)">WindowOpen</animation>
+											<animation effect="slide" start="0,48" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c03)">WindowOpen</animation>
+											<animation effect="slide" start="16,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c10)">WindowOpen</animation>
+											<animation effect="slide" start="16,16" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c11)">WindowOpen</animation>
+											<animation effect="slide" start="16,32" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c12)">WindowOpen</animation>
+											<animation effect="slide" start="16,48" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c13)">WindowOpen</animation>
+											<animation effect="slide" start="32,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c20)">WindowOpen</animation>
+											<animation effect="slide" start="32,16" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c21)">WindowOpen</animation>
+											<animation effect="slide" start="32,32" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c22)">WindowOpen</animation>
+											<animation effect="slide" start="32,48" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c23)">WindowOpen</animation>
+											<animation effect="slide" start="48,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c30)">WindowOpen</animation>
+											<animation effect="slide" start="48,16" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c31)">WindowOpen</animation>
+											<animation effect="slide" start="48,32" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c32)">WindowOpen</animation>
+											<animation effect="slide" start="48,48" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c33)">WindowOpen</animation>
+										</include>
+										<control type="group">
+											<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+												<animation effect="slide" start="0,64" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d01)">WindowOpen</animation>
+												<animation effect="slide" start="0,128" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d02)">WindowOpen</animation>
+												<animation effect="slide" start="0,192" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d03)">WindowOpen</animation>
+												<animation effect="slide" start="64,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d10)">WindowOpen</animation>
+												<animation effect="slide" start="64,64" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d11)">WindowOpen</animation>
+												<animation effect="slide" start="64,128" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d12)">WindowOpen</animation>
+												<animation effect="slide" start="64,192" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d13)">WindowOpen</animation>
+												<animation effect="slide" start="128,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d20)">WindowOpen</animation>
+												<animation effect="slide" start="128,64" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d21)">WindowOpen</animation>
+												<animation effect="slide" start="128,128" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d22)">WindowOpen</animation>
+												<animation effect="slide" start="128,192" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d23)">WindowOpen</animation>
+												<animation effect="slide" start="192,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d30)">WindowOpen</animation>
+												<animation effect="slide" start="192,64" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d31)">WindowOpen</animation>
+												<animation effect="slide" start="192,128" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d32)">WindowOpen</animation>
+												<animation effect="slide" start="192,192" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d33)">WindowOpen</animation>
+											</include>
+											<control type="group">
+												<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+													<animation effect="slide" start="0,256" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e01)">WindowOpen</animation>
+													<animation effect="slide" start="0,512" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e02)">WindowOpen</animation>
+													<animation effect="slide" start="0,768" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e03)">WindowOpen</animation>
+													<animation effect="slide" start="256,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e10)">WindowOpen</animation>
+													<animation effect="slide" start="256,256" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e11)">WindowOpen</animation>
+													<animation effect="slide" start="256,512" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e12)">WindowOpen</animation>
+													<animation effect="slide" start="256,768" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e13)">WindowOpen</animation>
+													<animation effect="slide" start="512,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e20)">WindowOpen</animation>
+													<animation effect="slide" start="512,256" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e21)">WindowOpen</animation>
+													<animation effect="slide" start="512,512" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e22)">WindowOpen</animation>
+													<animation effect="slide" start="512,768" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e23)">WindowOpen</animation>
+													<animation effect="slide" start="768,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e30)">WindowOpen</animation>
+													<animation effect="slide" start="768,256" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e31)">WindowOpen</animation>
+													<animation effect="slide" start="768,512" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e32)">WindowOpen</animation>
+													<animation effect="slide" start="768,768" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e33)">WindowOpen</animation>
+												</include>
+												<control type="group">
+													<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+														<animation effect="slide" start="0,1024" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f01)">WindowOpen</animation>
+														<animation effect="slide" start="0,2048" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f02)">WindowOpen</animation>
+														<animation effect="slide" start="0,3072" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f03)">WindowOpen</animation>
+														<animation effect="slide" start="1024,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f10)">WindowOpen</animation>
+														<animation effect="slide" start="1024,1024" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f11)">WindowOpen</animation>
+														<animation effect="slide" start="1024,2048" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f12)">WindowOpen</animation>
+														<animation effect="slide" start="1024,3072" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f13)">WindowOpen</animation>
+														<animation effect="slide" start="2048,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f20)">WindowOpen</animation>
+														<animation effect="slide" start="2048,1024" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f21)">WindowOpen</animation>
+														<animation effect="slide" start="2048,2048" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f22)">WindowOpen</animation>
+														<animation effect="slide" start="2048,3072" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f23)">WindowOpen</animation>
+														<animation effect="slide" start="3072,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f30)">WindowOpen</animation>
+														<animation effect="slide" start="3072,1024" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f31)">WindowOpen</animation>
+														<animation effect="slide" start="3072,2048" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f32)">WindowOpen</animation>
+														<animation effect="slide" start="3072,3072" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f33)">WindowOpen</animation>
+													</include>
+													<control type="group">
+														<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+															<animation effect="slide" start="1043,-365" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),pill) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+															<animation effect="slide" start="0,0" end="1043,-365" time="240" reversible="false" tween="cubic" easing="out" condition="Player.HasAudio + [String.IsEqual(Window(Home).Property(lumen.np.from),pill) | String.IsEqual(Window(Home).Property(lumen.np.to),pill)] + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowClose</animation>
+															<animation effect="slide" start="-293,-323" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),side) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+															<animation effect="slide" start="0,0" end="-293,-323" time="240" reversible="false" tween="cubic" easing="out" condition="$EXP[L_NpLands] + String.IsEqual(Window(Home).Property(lumen.np.to),side) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowClose</animation>
+															<animation effect="slide" start="-293,-327" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),below) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+															<animation effect="slide" start="0,0" end="-293,-327" time="240" reversible="false" tween="cubic" easing="out" condition="$EXP[L_NpLands] + String.IsEqual(Window(Home).Property(lumen.np.to),below) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowClose</animation>
+															<animation effect="slide" start="1279,-365" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),corner) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+															<animation effect="slide" start="0,0" end="1279,-365" time="240" reversible="false" tween="cubic" easing="out" condition="Player.HasAudio + ![$EXP[L_NpLands]] + [String.IsEqual(Window(Home).Property(lumen.np.to),side) | String.IsEqual(Window(Home).Property(lumen.np.to),below) | String.IsEqual(Window(Home).Property(lumen.np.to),corner)] + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowClose</animation>
+															<animation effect="slide" start="-733,-413" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+															<animation effect="slide" start="1663,-365" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),pill) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+															<animation effect="slide" start="0,0" end="1663,-365" time="240" reversible="false" tween="cubic" easing="out" condition="Player.HasAudio + [String.IsEqual(Window(Home).Property(lumen.np.from),pill) | String.IsEqual(Window(Home).Property(lumen.np.to),pill)] + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowClose</animation>
+															<animation effect="slide" start="327,-323" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),side) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+															<animation effect="slide" start="0,0" end="327,-323" time="240" reversible="false" tween="cubic" easing="out" condition="$EXP[L_NpLands] + String.IsEqual(Window(Home).Property(lumen.np.to),side) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowClose</animation>
+															<animation effect="slide" start="327,-327" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),below) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+															<animation effect="slide" start="0,0" end="327,-327" time="240" reversible="false" tween="cubic" easing="out" condition="$EXP[L_NpLands] + String.IsEqual(Window(Home).Property(lumen.np.to),below) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowClose</animation>
+															<animation effect="slide" start="1899,-365" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),corner) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+															<animation effect="slide" start="0,0" end="1899,-365" time="240" reversible="false" tween="cubic" easing="out" condition="Player.HasAudio + ![$EXP[L_NpLands]] + [String.IsEqual(Window(Home).Property(lumen.np.to),side) | String.IsEqual(Window(Home).Property(lumen.np.to),below) | String.IsEqual(Window(Home).Property(lumen.np.to),corner)] + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowClose</animation>
+															<animation effect="slide" start="-113,-413" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+														</include>
+														<control type="group">
+															<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+																<animation effect="slide" start="0,0" end="-620,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_NpOpen]">Conditional</animation>
+																<animation effect="slide" start="-620,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="![$EXP[L_NpOpen]]">Conditional</animation>
+															</include>
+															<include content="L_NotLite" condition="Skin.HasSetting(lumen_lite)">
+																<animation effect="slide" start="0,0" end="-620,0" time="1" reversible="false" tween="cubic" easing="out" condition="$EXP[L_NpOpen]">Conditional</animation>
+																<animation effect="slide" start="-620,0" end="0,0" time="1" reversible="false" tween="cubic" easing="out" condition="![$EXP[L_NpOpen]]">Conditional</animation>
+															</include>
+															<control type="group">
+																<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+																	<animation effect="zoom" start="18.90" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),pill) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="100" end="18.90" time="240" reversible="false" tween="cubic" easing="out" center="333,413" condition="Player.HasAudio + [String.IsEqual(Window(Home).Property(lumen.np.from),pill) | String.IsEqual(Window(Home).Property(lumen.np.to),pill)] + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowClose</animation>
+																	<animation effect="zoom" start="188.98" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),side) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="100" end="188.98" time="240" reversible="false" tween="cubic" easing="out" center="333,413" condition="$EXP[L_NpLands] + String.IsEqual(Window(Home).Property(lumen.np.to),side) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowClose</animation>
+																	<animation effect="zoom" start="125.98" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),below) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="100" end="125.98" time="240" reversible="false" tween="cubic" easing="out" center="333,413" condition="$EXP[L_NpLands] + String.IsEqual(Window(Home).Property(lumen.np.to),below) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowClose</animation>
+																	<animation effect="zoom" start="18.90" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),corner) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="100" end="18.90" time="240" reversible="false" tween="cubic" easing="out" center="333,413" condition="Player.HasAudio + ![$EXP[L_NpLands]] + [String.IsEqual(Window(Home).Property(lumen.np.to),side) | String.IsEqual(Window(Home).Property(lumen.np.to),below) | String.IsEqual(Window(Home).Property(lumen.np.to),corner)] + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowClose</animation>
+																	<animation effect="zoom" start="18.90" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z48.) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="23.62" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z60.) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="25.20" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z64.) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="68.90" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z175.) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="86.61" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z220.) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="100.00" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z254.) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="107.48" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z273.) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="111.81" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z284.) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="118.11" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z300.) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="125.98" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z320.) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="129.92" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z330.) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="188.98" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z480.) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="212.60" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z540.) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="236.22" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z600.) + $EXP[L_NpDisc] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="18.90" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),pill) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="100" end="18.90" time="240" reversible="false" tween="cubic" easing="out" center="333,413" condition="Player.HasAudio + [String.IsEqual(Window(Home).Property(lumen.np.from),pill) | String.IsEqual(Window(Home).Property(lumen.np.to),pill)] + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowClose</animation>
+																	<animation effect="zoom" start="188.98" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),side) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="100" end="188.98" time="240" reversible="false" tween="cubic" easing="out" center="333,413" condition="$EXP[L_NpLands] + String.IsEqual(Window(Home).Property(lumen.np.to),side) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowClose</animation>
+																	<animation effect="zoom" start="125.98" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),below) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="100" end="125.98" time="240" reversible="false" tween="cubic" easing="out" center="333,413" condition="$EXP[L_NpLands] + String.IsEqual(Window(Home).Property(lumen.np.to),below) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowClose</animation>
+																	<animation effect="zoom" start="18.90" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),corner) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="100" end="18.90" time="240" reversible="false" tween="cubic" easing="out" center="333,413" condition="Player.HasAudio + ![$EXP[L_NpLands]] + [String.IsEqual(Window(Home).Property(lumen.np.to),side) | String.IsEqual(Window(Home).Property(lumen.np.to),below) | String.IsEqual(Window(Home).Property(lumen.np.to),corner)] + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowClose</animation>
+																	<animation effect="zoom" start="18.90" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z48.) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="23.62" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z60.) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="25.20" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z64.) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="68.90" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z175.) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="86.61" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z220.) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="100.00" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z254.) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="107.48" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z273.) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="111.81" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z284.) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="118.11" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z300.) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="125.98" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z320.) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="129.92" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z330.) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="188.98" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z480.) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="212.60" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z540.) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+																	<animation effect="zoom" start="236.22" end="100" time="320" reversible="false" tween="cubic" easing="out" center="333,413" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z600.) + $EXP[L_NpDisc] + $EXP[L_NpOpen]">WindowOpen</animation>
+																</include>
+																<control type="image">
+																	<left>296</left>
+																	<top>376</top>
+																	<width>329</width>
+																	<height>329</height>
+																	<texture colordiffuse="99FFFFFF">lumen/shadow_cover.png</texture>
+																</control>
+																<control type="image">
+																	<left>333</left>
+																	<top>413</top>
+																	<width>254</width>
+																	<height>254</height>
+																	<texture diffuse="lumen/mask_record.png" colordiffuse="FF26262B">lumen/white.png</texture>
+																	<visible>Player.HasAudio</visible>
+																</control>
+																<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+																	<control type="group">
+																		<visible>!String.IsEmpty(Window(Home).Property(lumen.np.cover))</visible>
+																		<animation effect="slide" start="0,0" end="-90000,0" time="0" condition="true">Conditional</animation>
+																		<animation type="WindowOpen">
+																			<effect type="slide" start="90000,0" end="90000,0" time="900"/>
+																			<effect type="slide" start="0,0" end="-90000,0" delay="900" time="0"/>
+																		</animation>
+																		<control type="image">
+																			<left>333</left>
+																			<top>413</top>
+																			<width>254</width>
+																			<height>254</height>
+																			<aspectratio scalediffuse="false">scale</aspectratio>
+																			<texture diffuse="lumen/mask_record.png">$INFO[Window(Home).Property(lumen.np.cover)]</texture>
+																		</control>
+																	</control>
+																</include>
+																<control type="image">
+																	<left>333</left>
+																	<top>413</top>
+																	<width>254</width>
+																	<height>254</height>
+																	<texture diffuse="lumen/mask_record.png">lumen/cover_none.png</texture>
+																	<visible>Player.HasAudio + [String.IsEmpty(MusicPlayer.Cover) | String.Contains(MusicPlayer.Cover,DefaultAlbumCover)]</visible>
+																</control>
+																<control type="image">
+																	<left>333</left>
+																	<top>413</top>
+																	<width>254</width>
+																	<height>254</height>
+																	<aspectratio scalediffuse="false">scale</aspectratio>
+																	<include content="L_FadeTime">
+																		<param name="time" value="300"/>
+																	</include>
+																	<texture background="true" diffuse="lumen/mask_record.png">$INFO[MusicPlayer.Cover]</texture>
+																</control>
+															</control>
+														</control>
+													</control>
+												</control>
+											</control>
+										</control>
+									</control>
+								</control>
+							</control>
+						</control>
+					</control>
+				</control>
+			</include>
 			<control type="group">
 				<visible>!$EXP[L_NpDisc]</visible>
 				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
@@ -269,133 +923,354 @@
 					</animation>
 				</include>
 				<control type="group">
-					<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
-						<animation effect="fade" start="0" end="100" time="260" reversible="false" condition="String.IsEmpty(Window(Home).Property(lumen.np.from))">WindowOpen</animation>
-						<animation effect="fade" start="100" end="0" time="200" reversible="false" condition="!String.IsEqual(Window(Home).Property(lumen.np.from),pill)">WindowClose</animation>
-					</include>
+					<visible>String.IsEmpty(Window(Home).Property(lumen.mus.own))</visible>
 					<control type="group">
 						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
-							<animation effect="slide" start="1336,-42" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),pill) + $EXP[L_NpSide]">WindowOpen</animation>
-							<animation effect="slide" start="0,0" end="1336,-42" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),pill) + $EXP[L_NpSide]">WindowClose</animation>
-							<animation effect="slide" start="716,-22" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),pill) + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowOpen</animation>
-							<animation effect="slide" start="0,0" end="716,-22" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),pill) + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowClose</animation>
-							<animation effect="slide" start="1056,-22" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),pill) + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowOpen</animation>
-							<animation effect="slide" start="0,0" end="1056,-22" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),pill) + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowClose</animation>
-							<animation effect="slide" start="1336,-644" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),pill) + $EXP[L_NpPhoto]">WindowOpen</animation>
-							<animation effect="slide" start="0,0" end="1336,-644" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),pill) + $EXP[L_NpPhoto]">WindowClose</animation>
-							<animation effect="slide" start="0,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),side) + $EXP[L_NpSide]">WindowOpen</animation>
-							<animation effect="slide" start="-620,20" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),side) + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowOpen</animation>
-							<animation effect="slide" start="-280,20" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),side) + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowOpen</animation>
-							<animation effect="slide" start="0,-602" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),side) + $EXP[L_NpPhoto]">WindowOpen</animation>
-							<animation effect="slide" start="0,-4" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),below) + $EXP[L_NpSide]">WindowOpen</animation>
-							<animation effect="slide" start="-620,16" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),below) + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowOpen</animation>
-							<animation effect="slide" start="-280,16" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),below) + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowOpen</animation>
-							<animation effect="slide" start="0,-606" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),below) + $EXP[L_NpPhoto]">WindowOpen</animation>
-							<animation effect="slide" start="1572,-42" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),corner) + $EXP[L_NpSide]">WindowOpen</animation>
-							<animation effect="slide" start="952,-22" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),corner) + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowOpen</animation>
-							<animation effect="slide" start="1292,-22" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),corner) + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowOpen</animation>
-							<animation effect="slide" start="1572,-644" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),corner) + $EXP[L_NpPhoto]">WindowOpen</animation>
+							<animation effect="fade" start="0" end="100" time="260" reversible="false" condition="String.IsEmpty(Window(Home).Property(lumen.np.from))">WindowOpen</animation>
+							<animation effect="fade" start="0" end="100" time="180" reversible="false" condition="!String.IsEmpty(Window(Home).Property(lumen.np.from)) + !String.IsEmpty(Window(Home).Property(lumen.np.other))">WindowOpen</animation>
+							<animation effect="fade" start="100" end="0" time="200" reversible="false" condition="![[Player.HasAudio + [String.IsEqual(Window(Home).Property(lumen.np.from),pill) | String.IsEqual(Window(Home).Property(lumen.np.to),pill)]] | [$EXP[L_NpLands] + String.IsEqual(Window(Home).Property(lumen.np.to),side)] | [$EXP[L_NpLands] + String.IsEqual(Window(Home).Property(lumen.np.to),below)] | [Player.HasAudio + ![$EXP[L_NpLands]] + [String.IsEqual(Window(Home).Property(lumen.np.to),side) | String.IsEqual(Window(Home).Property(lumen.np.to),below) | String.IsEqual(Window(Home).Property(lumen.np.to),corner)]]]">WindowClose</animation>
 						</include>
 						<control type="group">
 							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
-								<animation effect="slide" start="0,0" end="620,-20" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_NpMid]">Conditional</animation>
-								<animation effect="slide" start="620,-20" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="![$EXP[L_NpMid]]">Conditional</animation>
-							</include>
-							<include content="L_NotLite" condition="Skin.HasSetting(lumen_lite)">
-								<animation effect="slide" start="0,0" end="620,-20" time="1" reversible="false" tween="cubic" easing="out" condition="$EXP[L_NpMid]">Conditional</animation>
-								<animation effect="slide" start="620,-20" end="0,0" time="1" reversible="false" tween="cubic" easing="out" condition="![$EXP[L_NpMid]]">Conditional</animation>
+								<animation effect="slide" start="0,1" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a01)">WindowOpen</animation>
+								<animation effect="slide" start="0,2" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a02)">WindowOpen</animation>
+								<animation effect="slide" start="0,3" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a03)">WindowOpen</animation>
+								<animation effect="slide" start="1,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a10)">WindowOpen</animation>
+								<animation effect="slide" start="1,1" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a11)">WindowOpen</animation>
+								<animation effect="slide" start="1,2" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a12)">WindowOpen</animation>
+								<animation effect="slide" start="1,3" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a13)">WindowOpen</animation>
+								<animation effect="slide" start="2,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a20)">WindowOpen</animation>
+								<animation effect="slide" start="2,1" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a21)">WindowOpen</animation>
+								<animation effect="slide" start="2,2" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a22)">WindowOpen</animation>
+								<animation effect="slide" start="2,3" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a23)">WindowOpen</animation>
+								<animation effect="slide" start="3,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a30)">WindowOpen</animation>
+								<animation effect="slide" start="3,1" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a31)">WindowOpen</animation>
+								<animation effect="slide" start="3,2" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a32)">WindowOpen</animation>
+								<animation effect="slide" start="3,3" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),a33)">WindowOpen</animation>
 							</include>
 							<control type="group">
 								<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
-									<animation effect="slide" start="0,0" end="0,602" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_NpPhoto]">Conditional</animation>
-									<animation effect="slide" start="0,602" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="![$EXP[L_NpPhoto]]">Conditional</animation>
-								</include>
-								<include content="L_NotLite" condition="Skin.HasSetting(lumen_lite)">
-									<animation effect="slide" start="0,0" end="0,602" time="1" reversible="false" tween="cubic" easing="out" condition="$EXP[L_NpPhoto]">Conditional</animation>
-									<animation effect="slide" start="0,602" end="0,0" time="1" reversible="false" tween="cubic" easing="out" condition="![$EXP[L_NpPhoto]]">Conditional</animation>
+									<animation effect="slide" start="0,4" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b01)">WindowOpen</animation>
+									<animation effect="slide" start="0,8" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b02)">WindowOpen</animation>
+									<animation effect="slide" start="0,12" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b03)">WindowOpen</animation>
+									<animation effect="slide" start="4,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b10)">WindowOpen</animation>
+									<animation effect="slide" start="4,4" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b11)">WindowOpen</animation>
+									<animation effect="slide" start="4,8" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b12)">WindowOpen</animation>
+									<animation effect="slide" start="4,12" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b13)">WindowOpen</animation>
+									<animation effect="slide" start="8,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b20)">WindowOpen</animation>
+									<animation effect="slide" start="8,4" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b21)">WindowOpen</animation>
+									<animation effect="slide" start="8,8" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b22)">WindowOpen</animation>
+									<animation effect="slide" start="8,12" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b23)">WindowOpen</animation>
+									<animation effect="slide" start="12,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b30)">WindowOpen</animation>
+									<animation effect="slide" start="12,4" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b31)">WindowOpen</animation>
+									<animation effect="slide" start="12,8" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b32)">WindowOpen</animation>
+									<animation effect="slide" start="12,12" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),b33)">WindowOpen</animation>
 								</include>
 								<control type="group">
 									<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
-										<animation effect="slide" start="0,0" end="-340,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_NpMid] + $EXP[L_NpOpen]">Conditional</animation>
-										<animation effect="slide" start="-340,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="![$EXP[L_NpMid] + $EXP[L_NpOpen]]">Conditional</animation>
-									</include>
-									<include content="L_NotLite" condition="Skin.HasSetting(lumen_lite)">
-										<animation effect="slide" start="0,0" end="-340,0" time="1" reversible="false" tween="cubic" easing="out" condition="$EXP[L_NpMid] + $EXP[L_NpOpen]">Conditional</animation>
-										<animation effect="slide" start="-340,0" end="0,0" time="1" reversible="false" tween="cubic" easing="out" condition="![$EXP[L_NpMid] + $EXP[L_NpOpen]]">Conditional</animation>
+										<animation effect="slide" start="0,16" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c01)">WindowOpen</animation>
+										<animation effect="slide" start="0,32" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c02)">WindowOpen</animation>
+										<animation effect="slide" start="0,48" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c03)">WindowOpen</animation>
+										<animation effect="slide" start="16,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c10)">WindowOpen</animation>
+										<animation effect="slide" start="16,16" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c11)">WindowOpen</animation>
+										<animation effect="slide" start="16,32" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c12)">WindowOpen</animation>
+										<animation effect="slide" start="16,48" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c13)">WindowOpen</animation>
+										<animation effect="slide" start="32,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c20)">WindowOpen</animation>
+										<animation effect="slide" start="32,16" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c21)">WindowOpen</animation>
+										<animation effect="slide" start="32,32" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c22)">WindowOpen</animation>
+										<animation effect="slide" start="32,48" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c23)">WindowOpen</animation>
+										<animation effect="slide" start="48,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c30)">WindowOpen</animation>
+										<animation effect="slide" start="48,16" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c31)">WindowOpen</animation>
+										<animation effect="slide" start="48,32" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c32)">WindowOpen</animation>
+										<animation effect="slide" start="48,48" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),c33)">WindowOpen</animation>
 									</include>
 									<control type="group">
 										<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
-											<animation effect="zoom" start="8.89" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),pill) + $EXP[L_NpSide]">WindowOpen</animation>
-											<animation effect="zoom" start="100" end="8.89" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),pill) + $EXP[L_NpSide]">WindowClose</animation>
-											<animation effect="zoom" start="8.00" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),pill) + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowOpen</animation>
-											<animation effect="zoom" start="100" end="8.00" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),pill) + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowClose</animation>
-											<animation effect="zoom" start="8.00" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),pill) + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowOpen</animation>
-											<animation effect="zoom" start="100" end="8.00" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),pill) + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowClose</animation>
-											<animation effect="zoom" start="21.82" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),pill) + $EXP[L_NpPhoto]">WindowOpen</animation>
-											<animation effect="zoom" start="100" end="21.82" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),pill) + $EXP[L_NpPhoto]">WindowClose</animation>
-											<animation effect="zoom" start="88.89" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),side) + $EXP[L_NpSide]">WindowOpen</animation>
-											<animation effect="zoom" start="80.00" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),side) + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowOpen</animation>
-											<animation effect="zoom" start="80.00" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),side) + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowOpen</animation>
-											<animation effect="zoom" start="218.18" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),side) + $EXP[L_NpPhoto]">WindowOpen</animation>
-											<animation effect="zoom" start="59.26" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),below) + $EXP[L_NpSide]">WindowOpen</animation>
-											<animation effect="zoom" start="53.33" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),below) + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowOpen</animation>
-											<animation effect="zoom" start="53.33" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),below) + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowOpen</animation>
-											<animation effect="zoom" start="145.45" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),below) + $EXP[L_NpPhoto]">WindowOpen</animation>
-											<animation effect="zoom" start="8.89" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),corner) + $EXP[L_NpSide]">WindowOpen</animation>
-											<animation effect="zoom" start="8.00" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),corner) + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowOpen</animation>
-											<animation effect="zoom" start="8.00" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),corner) + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowOpen</animation>
-											<animation effect="zoom" start="21.82" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),corner) + $EXP[L_NpPhoto]">WindowOpen</animation>
+											<animation effect="slide" start="0,64" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d01)">WindowOpen</animation>
+											<animation effect="slide" start="0,128" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d02)">WindowOpen</animation>
+											<animation effect="slide" start="0,192" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d03)">WindowOpen</animation>
+											<animation effect="slide" start="64,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d10)">WindowOpen</animation>
+											<animation effect="slide" start="64,64" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d11)">WindowOpen</animation>
+											<animation effect="slide" start="64,128" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d12)">WindowOpen</animation>
+											<animation effect="slide" start="64,192" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d13)">WindowOpen</animation>
+											<animation effect="slide" start="128,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d20)">WindowOpen</animation>
+											<animation effect="slide" start="128,64" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d21)">WindowOpen</animation>
+											<animation effect="slide" start="128,128" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d22)">WindowOpen</animation>
+											<animation effect="slide" start="128,192" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d23)">WindowOpen</animation>
+											<animation effect="slide" start="192,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d30)">WindowOpen</animation>
+											<animation effect="slide" start="192,64" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d31)">WindowOpen</animation>
+											<animation effect="slide" start="192,128" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d32)">WindowOpen</animation>
+											<animation effect="slide" start="192,192" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),d33)">WindowOpen</animation>
 										</include>
 										<control type="group">
 											<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
-												<animation effect="zoom" start="100" end="111.11" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_NpMid]">Conditional</animation>
-												<animation effect="zoom" start="111.11" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="![$EXP[L_NpMid]]">Conditional</animation>
-											</include>
-											<include content="L_NotLite" condition="Skin.HasSetting(lumen_lite)">
-												<animation effect="zoom" start="100" end="111.11" time="1" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_NpMid]">Conditional</animation>
-												<animation effect="zoom" start="111.11" end="100" time="1" reversible="false" tween="cubic" easing="out" center="40,90" condition="![$EXP[L_NpMid]]">Conditional</animation>
+												<animation effect="slide" start="0,256" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e01)">WindowOpen</animation>
+												<animation effect="slide" start="0,512" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e02)">WindowOpen</animation>
+												<animation effect="slide" start="0,768" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e03)">WindowOpen</animation>
+												<animation effect="slide" start="256,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e10)">WindowOpen</animation>
+												<animation effect="slide" start="256,256" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e11)">WindowOpen</animation>
+												<animation effect="slide" start="256,512" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e12)">WindowOpen</animation>
+												<animation effect="slide" start="256,768" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e13)">WindowOpen</animation>
+												<animation effect="slide" start="512,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e20)">WindowOpen</animation>
+												<animation effect="slide" start="512,256" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e21)">WindowOpen</animation>
+												<animation effect="slide" start="512,512" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e22)">WindowOpen</animation>
+												<animation effect="slide" start="512,768" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e23)">WindowOpen</animation>
+												<animation effect="slide" start="768,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e30)">WindowOpen</animation>
+												<animation effect="slide" start="768,256" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e31)">WindowOpen</animation>
+												<animation effect="slide" start="768,512" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e32)">WindowOpen</animation>
+												<animation effect="slide" start="768,768" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),e33)">WindowOpen</animation>
 											</include>
 											<control type="group">
 												<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
-													<animation effect="zoom" start="100" end="40.74" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_NpPhoto]">Conditional</animation>
-													<animation effect="zoom" start="40.74" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="![$EXP[L_NpPhoto]]">Conditional</animation>
+													<animation effect="slide" start="0,1024" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f01)">WindowOpen</animation>
+													<animation effect="slide" start="0,2048" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f02)">WindowOpen</animation>
+													<animation effect="slide" start="0,3072" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f03)">WindowOpen</animation>
+													<animation effect="slide" start="1024,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f10)">WindowOpen</animation>
+													<animation effect="slide" start="1024,1024" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f11)">WindowOpen</animation>
+													<animation effect="slide" start="1024,2048" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f12)">WindowOpen</animation>
+													<animation effect="slide" start="1024,3072" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f13)">WindowOpen</animation>
+													<animation effect="slide" start="2048,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f20)">WindowOpen</animation>
+													<animation effect="slide" start="2048,1024" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f21)">WindowOpen</animation>
+													<animation effect="slide" start="2048,2048" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f22)">WindowOpen</animation>
+													<animation effect="slide" start="2048,3072" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f23)">WindowOpen</animation>
+													<animation effect="slide" start="3072,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f30)">WindowOpen</animation>
+													<animation effect="slide" start="3072,1024" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f31)">WindowOpen</animation>
+													<animation effect="slide" start="3072,2048" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f32)">WindowOpen</animation>
+													<animation effect="slide" start="3072,3072" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.Contains(Window(Home).Property(lumen.np.way),f33)">WindowOpen</animation>
 												</include>
-												<include content="L_NotLite" condition="Skin.HasSetting(lumen_lite)">
-													<animation effect="zoom" start="100" end="40.74" time="1" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_NpPhoto]">Conditional</animation>
-													<animation effect="zoom" start="40.74" end="100" time="1" reversible="false" tween="cubic" easing="out" center="40,90" condition="![$EXP[L_NpPhoto]]">Conditional</animation>
-												</include>
-												<control type="image">
-													<left>-40</left>
-													<top>10</top>
-													<width>700</width>
-													<height>700</height>
-													<texture colordiffuse="99FFFFFF">lumen/shadow_cover.png</texture>
-												</control>
-												<control type="image">
-													<left>40</left>
-													<top>90</top>
-													<width>540</width>
-													<height>540</height>
-													<texture diffuse="lumen/mask_record.png" colordiffuse="FF26262B">lumen/white.png</texture>
-												</control>
-												<control type="image">
-													<left>40</left>
-													<top>90</top>
-													<width>540</width>
-													<height>540</height>
-													<texture diffuse="lumen/mask_record.png">lumen/cover_none.png</texture>
-													<visible>String.IsEmpty(MusicPlayer.Cover) | String.Contains(MusicPlayer.Cover,DefaultAlbumCover)</visible>
-												</control>
-												<control type="image">
-													<left>40</left>
-													<top>90</top>
-													<width>540</width>
-													<height>540</height>
-													<aspectratio scalediffuse="false">scale</aspectratio>
-													<include content="L_FadeTime">
-														<param name="time" value="300"/>
+												<control type="group">
+													<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+														<animation effect="slide" start="1336,-42" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),pill) + $EXP[L_NpSide]">WindowOpen</animation>
+														<animation effect="slide" start="0,0" end="1336,-42" time="240" reversible="false" tween="cubic" easing="out" condition="Player.HasAudio + [String.IsEqual(Window(Home).Property(lumen.np.from),pill) | String.IsEqual(Window(Home).Property(lumen.np.to),pill)] + $EXP[L_NpSide]">WindowClose</animation>
+														<animation effect="slide" start="0,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),side) + $EXP[L_NpSide]">WindowOpen</animation>
+														<animation effect="slide" start="0,0" end="0,0" time="240" reversible="false" tween="cubic" easing="out" condition="$EXP[L_NpLands] + String.IsEqual(Window(Home).Property(lumen.np.to),side) + $EXP[L_NpSide]">WindowClose</animation>
+														<animation effect="slide" start="0,-4" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),below) + $EXP[L_NpSide]">WindowOpen</animation>
+														<animation effect="slide" start="0,0" end="0,-4" time="240" reversible="false" tween="cubic" easing="out" condition="$EXP[L_NpLands] + String.IsEqual(Window(Home).Property(lumen.np.to),below) + $EXP[L_NpSide]">WindowClose</animation>
+														<animation effect="slide" start="1572,-42" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),corner) + $EXP[L_NpSide]">WindowOpen</animation>
+														<animation effect="slide" start="0,0" end="1572,-42" time="240" reversible="false" tween="cubic" easing="out" condition="Player.HasAudio + ![$EXP[L_NpLands]] + [String.IsEqual(Window(Home).Property(lumen.np.to),side) | String.IsEqual(Window(Home).Property(lumen.np.to),below) | String.IsEqual(Window(Home).Property(lumen.np.to),corner)] + $EXP[L_NpSide]">WindowClose</animation>
+														<animation effect="slide" start="-440,-90" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + $EXP[L_NpSide]">WindowOpen</animation>
+														<animation effect="slide" start="716,-22" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),pill) + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowOpen</animation>
+														<animation effect="slide" start="0,0" end="716,-22" time="240" reversible="false" tween="cubic" easing="out" condition="Player.HasAudio + [String.IsEqual(Window(Home).Property(lumen.np.from),pill) | String.IsEqual(Window(Home).Property(lumen.np.to),pill)] + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowClose</animation>
+														<animation effect="slide" start="-620,20" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),side) + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowOpen</animation>
+														<animation effect="slide" start="0,0" end="-620,20" time="240" reversible="false" tween="cubic" easing="out" condition="$EXP[L_NpLands] + String.IsEqual(Window(Home).Property(lumen.np.to),side) + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowClose</animation>
+														<animation effect="slide" start="-620,16" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),below) + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowOpen</animation>
+														<animation effect="slide" start="0,0" end="-620,16" time="240" reversible="false" tween="cubic" easing="out" condition="$EXP[L_NpLands] + String.IsEqual(Window(Home).Property(lumen.np.to),below) + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowClose</animation>
+														<animation effect="slide" start="952,-22" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),corner) + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowOpen</animation>
+														<animation effect="slide" start="0,0" end="952,-22" time="240" reversible="false" tween="cubic" easing="out" condition="Player.HasAudio + ![$EXP[L_NpLands]] + [String.IsEqual(Window(Home).Property(lumen.np.to),side) | String.IsEqual(Window(Home).Property(lumen.np.to),below) | String.IsEqual(Window(Home).Property(lumen.np.to),corner)] + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowClose</animation>
+														<animation effect="slide" start="-1060,-70" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowOpen</animation>
+														<animation effect="slide" start="1056,-22" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),pill) + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowOpen</animation>
+														<animation effect="slide" start="0,0" end="1056,-22" time="240" reversible="false" tween="cubic" easing="out" condition="Player.HasAudio + [String.IsEqual(Window(Home).Property(lumen.np.from),pill) | String.IsEqual(Window(Home).Property(lumen.np.to),pill)] + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowClose</animation>
+														<animation effect="slide" start="-280,20" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),side) + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowOpen</animation>
+														<animation effect="slide" start="0,0" end="-280,20" time="240" reversible="false" tween="cubic" easing="out" condition="$EXP[L_NpLands] + String.IsEqual(Window(Home).Property(lumen.np.to),side) + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowClose</animation>
+														<animation effect="slide" start="-280,16" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),below) + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowOpen</animation>
+														<animation effect="slide" start="0,0" end="-280,16" time="240" reversible="false" tween="cubic" easing="out" condition="$EXP[L_NpLands] + String.IsEqual(Window(Home).Property(lumen.np.to),below) + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowClose</animation>
+														<animation effect="slide" start="1292,-22" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),corner) + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowOpen</animation>
+														<animation effect="slide" start="0,0" end="1292,-22" time="240" reversible="false" tween="cubic" easing="out" condition="Player.HasAudio + ![$EXP[L_NpLands]] + [String.IsEqual(Window(Home).Property(lumen.np.to),side) | String.IsEqual(Window(Home).Property(lumen.np.to),below) | String.IsEqual(Window(Home).Property(lumen.np.to),corner)] + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowClose</animation>
+														<animation effect="slide" start="-720,-70" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowOpen</animation>
+														<animation effect="slide" start="1336,-644" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),pill) + $EXP[L_NpPhoto]">WindowOpen</animation>
+														<animation effect="slide" start="0,0" end="1336,-644" time="240" reversible="false" tween="cubic" easing="out" condition="Player.HasAudio + [String.IsEqual(Window(Home).Property(lumen.np.from),pill) | String.IsEqual(Window(Home).Property(lumen.np.to),pill)] + $EXP[L_NpPhoto]">WindowClose</animation>
+														<animation effect="slide" start="0,-602" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),side) + $EXP[L_NpPhoto]">WindowOpen</animation>
+														<animation effect="slide" start="0,0" end="0,-602" time="240" reversible="false" tween="cubic" easing="out" condition="$EXP[L_NpLands] + String.IsEqual(Window(Home).Property(lumen.np.to),side) + $EXP[L_NpPhoto]">WindowClose</animation>
+														<animation effect="slide" start="0,-606" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),below) + $EXP[L_NpPhoto]">WindowOpen</animation>
+														<animation effect="slide" start="0,0" end="0,-606" time="240" reversible="false" tween="cubic" easing="out" condition="$EXP[L_NpLands] + String.IsEqual(Window(Home).Property(lumen.np.to),below) + $EXP[L_NpPhoto]">WindowClose</animation>
+														<animation effect="slide" start="1572,-644" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),corner) + $EXP[L_NpPhoto]">WindowOpen</animation>
+														<animation effect="slide" start="0,0" end="1572,-644" time="240" reversible="false" tween="cubic" easing="out" condition="Player.HasAudio + ![$EXP[L_NpLands]] + [String.IsEqual(Window(Home).Property(lumen.np.to),side) | String.IsEqual(Window(Home).Property(lumen.np.to),below) | String.IsEqual(Window(Home).Property(lumen.np.to),corner)] + $EXP[L_NpPhoto]">WindowClose</animation>
+														<animation effect="slide" start="-440,-692" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + $EXP[L_NpPhoto]">WindowOpen</animation>
 													</include>
-													<texture background="true" diffuse="lumen/mask_record.png">$INFO[MusicPlayer.Cover]</texture>
+													<control type="group">
+														<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+															<animation effect="slide" start="0,0" end="620,-20" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_NpMid]">Conditional</animation>
+															<animation effect="slide" start="620,-20" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="![$EXP[L_NpMid]]">Conditional</animation>
+														</include>
+														<include content="L_NotLite" condition="Skin.HasSetting(lumen_lite)">
+															<animation effect="slide" start="0,0" end="620,-20" time="1" reversible="false" tween="cubic" easing="out" condition="$EXP[L_NpMid]">Conditional</animation>
+															<animation effect="slide" start="620,-20" end="0,0" time="1" reversible="false" tween="cubic" easing="out" condition="![$EXP[L_NpMid]]">Conditional</animation>
+														</include>
+														<control type="group">
+															<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+																<animation effect="slide" start="0,0" end="0,602" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_NpPhoto]">Conditional</animation>
+																<animation effect="slide" start="0,602" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="![$EXP[L_NpPhoto]]">Conditional</animation>
+															</include>
+															<include content="L_NotLite" condition="Skin.HasSetting(lumen_lite)">
+																<animation effect="slide" start="0,0" end="0,602" time="1" reversible="false" tween="cubic" easing="out" condition="$EXP[L_NpPhoto]">Conditional</animation>
+																<animation effect="slide" start="0,602" end="0,0" time="1" reversible="false" tween="cubic" easing="out" condition="![$EXP[L_NpPhoto]]">Conditional</animation>
+															</include>
+															<control type="group">
+																<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+																	<animation effect="slide" start="0,0" end="-340,0" time="320" reversible="false" tween="cubic" easing="out" condition="$EXP[L_NpMid] + $EXP[L_NpOpen]">Conditional</animation>
+																	<animation effect="slide" start="-340,0" end="0,0" time="320" reversible="false" tween="cubic" easing="out" condition="![$EXP[L_NpMid] + $EXP[L_NpOpen]]">Conditional</animation>
+																</include>
+																<include content="L_NotLite" condition="Skin.HasSetting(lumen_lite)">
+																	<animation effect="slide" start="0,0" end="-340,0" time="1" reversible="false" tween="cubic" easing="out" condition="$EXP[L_NpMid] + $EXP[L_NpOpen]">Conditional</animation>
+																	<animation effect="slide" start="-340,0" end="0,0" time="1" reversible="false" tween="cubic" easing="out" condition="![$EXP[L_NpMid] + $EXP[L_NpOpen]]">Conditional</animation>
+																</include>
+																<control type="group">
+																	<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+																		<animation effect="zoom" start="8.89" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),pill) + $EXP[L_NpSide]">WindowOpen</animation>
+																		<animation effect="zoom" start="100" end="8.89" time="240" reversible="false" tween="cubic" easing="out" center="40,90" condition="Player.HasAudio + [String.IsEqual(Window(Home).Property(lumen.np.from),pill) | String.IsEqual(Window(Home).Property(lumen.np.to),pill)] + $EXP[L_NpSide]">WindowClose</animation>
+																		<animation effect="zoom" start="88.89" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),side) + $EXP[L_NpSide]">WindowOpen</animation>
+																		<animation effect="zoom" start="100" end="88.89" time="240" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_NpLands] + String.IsEqual(Window(Home).Property(lumen.np.to),side) + $EXP[L_NpSide]">WindowClose</animation>
+																		<animation effect="zoom" start="59.26" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),below) + $EXP[L_NpSide]">WindowOpen</animation>
+																		<animation effect="zoom" start="100" end="59.26" time="240" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_NpLands] + String.IsEqual(Window(Home).Property(lumen.np.to),below) + $EXP[L_NpSide]">WindowClose</animation>
+																		<animation effect="zoom" start="8.89" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),corner) + $EXP[L_NpSide]">WindowOpen</animation>
+																		<animation effect="zoom" start="100" end="8.89" time="240" reversible="false" tween="cubic" easing="out" center="40,90" condition="Player.HasAudio + ![$EXP[L_NpLands]] + [String.IsEqual(Window(Home).Property(lumen.np.to),side) | String.IsEqual(Window(Home).Property(lumen.np.to),below) | String.IsEqual(Window(Home).Property(lumen.np.to),corner)] + $EXP[L_NpSide]">WindowClose</animation>
+																		<animation effect="zoom" start="8.89" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z48.) + $EXP[L_NpSide]">WindowOpen</animation>
+																		<animation effect="zoom" start="11.11" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z60.) + $EXP[L_NpSide]">WindowOpen</animation>
+																		<animation effect="zoom" start="11.85" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z64.) + $EXP[L_NpSide]">WindowOpen</animation>
+																		<animation effect="zoom" start="32.41" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z175.) + $EXP[L_NpSide]">WindowOpen</animation>
+																		<animation effect="zoom" start="40.74" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z220.) + $EXP[L_NpSide]">WindowOpen</animation>
+																		<animation effect="zoom" start="47.04" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z254.) + $EXP[L_NpSide]">WindowOpen</animation>
+																		<animation effect="zoom" start="50.56" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z273.) + $EXP[L_NpSide]">WindowOpen</animation>
+																		<animation effect="zoom" start="52.59" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z284.) + $EXP[L_NpSide]">WindowOpen</animation>
+																		<animation effect="zoom" start="55.56" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z300.) + $EXP[L_NpSide]">WindowOpen</animation>
+																		<animation effect="zoom" start="59.26" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z320.) + $EXP[L_NpSide]">WindowOpen</animation>
+																		<animation effect="zoom" start="61.11" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z330.) + $EXP[L_NpSide]">WindowOpen</animation>
+																		<animation effect="zoom" start="88.89" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z480.) + $EXP[L_NpSide]">WindowOpen</animation>
+																		<animation effect="zoom" start="100.00" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z540.) + $EXP[L_NpSide]">WindowOpen</animation>
+																		<animation effect="zoom" start="111.11" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z600.) + $EXP[L_NpSide]">WindowOpen</animation>
+																		<animation effect="zoom" start="8.00" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),pill) + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																		<animation effect="zoom" start="100" end="8.00" time="240" reversible="false" tween="cubic" easing="out" center="40,90" condition="Player.HasAudio + [String.IsEqual(Window(Home).Property(lumen.np.from),pill) | String.IsEqual(Window(Home).Property(lumen.np.to),pill)] + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowClose</animation>
+																		<animation effect="zoom" start="80.00" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),side) + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																		<animation effect="zoom" start="100" end="80.00" time="240" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_NpLands] + String.IsEqual(Window(Home).Property(lumen.np.to),side) + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowClose</animation>
+																		<animation effect="zoom" start="53.33" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),below) + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																		<animation effect="zoom" start="100" end="53.33" time="240" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_NpLands] + String.IsEqual(Window(Home).Property(lumen.np.to),below) + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowClose</animation>
+																		<animation effect="zoom" start="8.00" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),corner) + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																		<animation effect="zoom" start="100" end="8.00" time="240" reversible="false" tween="cubic" easing="out" center="40,90" condition="Player.HasAudio + ![$EXP[L_NpLands]] + [String.IsEqual(Window(Home).Property(lumen.np.to),side) | String.IsEqual(Window(Home).Property(lumen.np.to),below) | String.IsEqual(Window(Home).Property(lumen.np.to),corner)] + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowClose</animation>
+																		<animation effect="zoom" start="8.00" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z48.) + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																		<animation effect="zoom" start="10.00" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z60.) + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																		<animation effect="zoom" start="10.67" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z64.) + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																		<animation effect="zoom" start="29.17" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z175.) + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																		<animation effect="zoom" start="36.67" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z220.) + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																		<animation effect="zoom" start="42.33" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z254.) + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																		<animation effect="zoom" start="45.50" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z273.) + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																		<animation effect="zoom" start="47.33" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z284.) + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																		<animation effect="zoom" start="50.00" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z300.) + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																		<animation effect="zoom" start="53.33" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z320.) + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																		<animation effect="zoom" start="55.00" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z330.) + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																		<animation effect="zoom" start="80.00" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z480.) + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																		<animation effect="zoom" start="90.00" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z540.) + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																		<animation effect="zoom" start="100.00" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z600.) + $EXP[L_NpMid] + !$EXP[L_NpOpen]">WindowOpen</animation>
+																		<animation effect="zoom" start="8.00" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),pill) + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowOpen</animation>
+																		<animation effect="zoom" start="100" end="8.00" time="240" reversible="false" tween="cubic" easing="out" center="40,90" condition="Player.HasAudio + [String.IsEqual(Window(Home).Property(lumen.np.from),pill) | String.IsEqual(Window(Home).Property(lumen.np.to),pill)] + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowClose</animation>
+																		<animation effect="zoom" start="80.00" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),side) + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowOpen</animation>
+																		<animation effect="zoom" start="100" end="80.00" time="240" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_NpLands] + String.IsEqual(Window(Home).Property(lumen.np.to),side) + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowClose</animation>
+																		<animation effect="zoom" start="53.33" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),below) + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowOpen</animation>
+																		<animation effect="zoom" start="100" end="53.33" time="240" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_NpLands] + String.IsEqual(Window(Home).Property(lumen.np.to),below) + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowClose</animation>
+																		<animation effect="zoom" start="8.00" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),corner) + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowOpen</animation>
+																		<animation effect="zoom" start="100" end="8.00" time="240" reversible="false" tween="cubic" easing="out" center="40,90" condition="Player.HasAudio + ![$EXP[L_NpLands]] + [String.IsEqual(Window(Home).Property(lumen.np.to),side) | String.IsEqual(Window(Home).Property(lumen.np.to),below) | String.IsEqual(Window(Home).Property(lumen.np.to),corner)] + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowClose</animation>
+																		<animation effect="zoom" start="8.00" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z48.) + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowOpen</animation>
+																		<animation effect="zoom" start="10.00" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z60.) + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowOpen</animation>
+																		<animation effect="zoom" start="10.67" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z64.) + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowOpen</animation>
+																		<animation effect="zoom" start="29.17" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z175.) + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowOpen</animation>
+																		<animation effect="zoom" start="36.67" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z220.) + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowOpen</animation>
+																		<animation effect="zoom" start="42.33" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z254.) + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowOpen</animation>
+																		<animation effect="zoom" start="45.50" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z273.) + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowOpen</animation>
+																		<animation effect="zoom" start="47.33" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z284.) + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowOpen</animation>
+																		<animation effect="zoom" start="50.00" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z300.) + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowOpen</animation>
+																		<animation effect="zoom" start="53.33" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z320.) + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowOpen</animation>
+																		<animation effect="zoom" start="55.00" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z330.) + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowOpen</animation>
+																		<animation effect="zoom" start="80.00" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z480.) + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowOpen</animation>
+																		<animation effect="zoom" start="90.00" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z540.) + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowOpen</animation>
+																		<animation effect="zoom" start="100.00" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z600.) + $EXP[L_NpMid] + $EXP[L_NpOpen]">WindowOpen</animation>
+																		<animation effect="zoom" start="21.82" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),pill) + $EXP[L_NpPhoto]">WindowOpen</animation>
+																		<animation effect="zoom" start="100" end="21.82" time="240" reversible="false" tween="cubic" easing="out" center="40,90" condition="Player.HasAudio + [String.IsEqual(Window(Home).Property(lumen.np.from),pill) | String.IsEqual(Window(Home).Property(lumen.np.to),pill)] + $EXP[L_NpPhoto]">WindowClose</animation>
+																		<animation effect="zoom" start="218.18" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),side) + $EXP[L_NpPhoto]">WindowOpen</animation>
+																		<animation effect="zoom" start="100" end="218.18" time="240" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_NpLands] + String.IsEqual(Window(Home).Property(lumen.np.to),side) + $EXP[L_NpPhoto]">WindowClose</animation>
+																		<animation effect="zoom" start="145.45" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),below) + $EXP[L_NpPhoto]">WindowOpen</animation>
+																		<animation effect="zoom" start="100" end="145.45" time="240" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_NpLands] + String.IsEqual(Window(Home).Property(lumen.np.to),below) + $EXP[L_NpPhoto]">WindowClose</animation>
+																		<animation effect="zoom" start="21.82" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),corner) + $EXP[L_NpPhoto]">WindowOpen</animation>
+																		<animation effect="zoom" start="100" end="21.82" time="240" reversible="false" tween="cubic" easing="out" center="40,90" condition="Player.HasAudio + ![$EXP[L_NpLands]] + [String.IsEqual(Window(Home).Property(lumen.np.to),side) | String.IsEqual(Window(Home).Property(lumen.np.to),below) | String.IsEqual(Window(Home).Property(lumen.np.to),corner)] + $EXP[L_NpPhoto]">WindowClose</animation>
+																		<animation effect="zoom" start="21.82" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z48.) + $EXP[L_NpPhoto]">WindowOpen</animation>
+																		<animation effect="zoom" start="27.27" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z60.) + $EXP[L_NpPhoto]">WindowOpen</animation>
+																		<animation effect="zoom" start="29.09" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z64.) + $EXP[L_NpPhoto]">WindowOpen</animation>
+																		<animation effect="zoom" start="79.55" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z175.) + $EXP[L_NpPhoto]">WindowOpen</animation>
+																		<animation effect="zoom" start="100.00" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z220.) + $EXP[L_NpPhoto]">WindowOpen</animation>
+																		<animation effect="zoom" start="115.45" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z254.) + $EXP[L_NpPhoto]">WindowOpen</animation>
+																		<animation effect="zoom" start="124.09" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z273.) + $EXP[L_NpPhoto]">WindowOpen</animation>
+																		<animation effect="zoom" start="129.09" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z284.) + $EXP[L_NpPhoto]">WindowOpen</animation>
+																		<animation effect="zoom" start="136.36" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z300.) + $EXP[L_NpPhoto]">WindowOpen</animation>
+																		<animation effect="zoom" start="145.45" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z320.) + $EXP[L_NpPhoto]">WindowOpen</animation>
+																		<animation effect="zoom" start="150.00" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z330.) + $EXP[L_NpPhoto]">WindowOpen</animation>
+																		<animation effect="zoom" start="218.18" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z480.) + $EXP[L_NpPhoto]">WindowOpen</animation>
+																		<animation effect="zoom" start="245.45" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z540.) + $EXP[L_NpPhoto]">WindowOpen</animation>
+																		<animation effect="zoom" start="272.73" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="String.IsEqual(Window(Home).Property(lumen.np.from),spot) + String.Contains(Window(Home).Property(lumen.np.way),z600.) + $EXP[L_NpPhoto]">WindowOpen</animation>
+																	</include>
+																	<control type="group">
+																		<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+																			<animation effect="zoom" start="100" end="111.11" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_NpMid]">Conditional</animation>
+																			<animation effect="zoom" start="111.11" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="![$EXP[L_NpMid]]">Conditional</animation>
+																		</include>
+																		<include content="L_NotLite" condition="Skin.HasSetting(lumen_lite)">
+																			<animation effect="zoom" start="100" end="111.11" time="1" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_NpMid]">Conditional</animation>
+																			<animation effect="zoom" start="111.11" end="100" time="1" reversible="false" tween="cubic" easing="out" center="40,90" condition="![$EXP[L_NpMid]]">Conditional</animation>
+																		</include>
+																		<control type="group">
+																			<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+																				<animation effect="zoom" start="100" end="40.74" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_NpPhoto]">Conditional</animation>
+																				<animation effect="zoom" start="40.74" end="100" time="320" reversible="false" tween="cubic" easing="out" center="40,90" condition="![$EXP[L_NpPhoto]]">Conditional</animation>
+																			</include>
+																			<include content="L_NotLite" condition="Skin.HasSetting(lumen_lite)">
+																				<animation effect="zoom" start="100" end="40.74" time="1" reversible="false" tween="cubic" easing="out" center="40,90" condition="$EXP[L_NpPhoto]">Conditional</animation>
+																				<animation effect="zoom" start="40.74" end="100" time="1" reversible="false" tween="cubic" easing="out" center="40,90" condition="![$EXP[L_NpPhoto]]">Conditional</animation>
+																			</include>
+																			<control type="image">
+																				<left>-40</left>
+																				<top>10</top>
+																				<width>700</width>
+																				<height>700</height>
+																				<texture colordiffuse="99FFFFFF">lumen/shadow_cover.png</texture>
+																			</control>
+																			<control type="image">
+																				<left>40</left>
+																				<top>90</top>
+																				<width>540</width>
+																				<height>540</height>
+																				<texture diffuse="lumen/mask_record.png" colordiffuse="FF26262B">lumen/white.png</texture>
+																				<visible>Player.HasAudio</visible>
+																			</control>
+																			<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+																				<control type="group">
+																					<visible>!String.IsEmpty(Window(Home).Property(lumen.np.cover))</visible>
+																					<animation effect="slide" start="0,0" end="-90000,0" time="0" condition="true">Conditional</animation>
+																					<animation type="WindowOpen">
+																						<effect type="slide" start="90000,0" end="90000,0" time="900"/>
+																						<effect type="slide" start="0,0" end="-90000,0" delay="900" time="0"/>
+																					</animation>
+																					<control type="image">
+																						<left>40</left>
+																						<top>90</top>
+																						<width>540</width>
+																						<height>540</height>
+																						<aspectratio scalediffuse="false">scale</aspectratio>
+																						<texture diffuse="lumen/mask_record.png">$INFO[Window(Home).Property(lumen.np.cover)]</texture>
+																					</control>
+																				</control>
+																			</include>
+																			<control type="image">
+																				<left>40</left>
+																				<top>90</top>
+																				<width>540</width>
+																				<height>540</height>
+																				<texture diffuse="lumen/mask_record.png">lumen/cover_none.png</texture>
+																				<visible>Player.HasAudio + [String.IsEmpty(MusicPlayer.Cover) | String.Contains(MusicPlayer.Cover,DefaultAlbumCover)]</visible>
+																			</control>
+																			<control type="image">
+																				<left>40</left>
+																				<top>90</top>
+																				<width>540</width>
+																				<height>540</height>
+																				<aspectratio scalediffuse="false">scale</aspectratio>
+																				<include content="L_FadeTime">
+																					<param name="time" value="300"/>
+																				</include>
+																				<texture background="true" diffuse="lumen/mask_record.png">$INFO[MusicPlayer.Cover]</texture>
+																			</control>
+																		</control>
+																	</control>
+																</control>
+															</control>
+														</control>
+													</control>
 												</control>
 											</control>
 										</control>

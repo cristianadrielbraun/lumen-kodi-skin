@@ -184,7 +184,7 @@ def page(key):
 	lists = {{(True, True): 'rounds', (True, False): 'wall', (False, True): 'faces', (False, False): 'line'}[wall, kind == 'artists']: items}
 	if len(letters) > 1:
 		lists['rail'] = [{'title': letter} for letter, _ in letters]
-	return {'kind': 'every', 'key': key, 'title': title, 'who': '', 'facts': music.many(len(items), one, more), 'text': '', 'cover': '', 'wide': '', 'what': 'all', 'lists': lists, 'orders': [t(name) for _, name in ORDERS[kind]],
+	return {'kind': 'every', 'key': key, 'title': title, 'who': '', 'facts': music.many(len(items), one, more), 'text': '', 'cover': '', 'wide': '', 'what': kind.rstrip('s'), 'lists': lists, 'orders': [t(name) for _, name in ORDERS[kind]],
 		'order': [o for o, _ in ORDERS[kind]].index(order) + 1}
 
 

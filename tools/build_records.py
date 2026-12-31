@@ -50,7 +50,15 @@ SOFT, DIM = 'CCFFFFFF', 'B3FFFFFF'
 WALL = 12  # covers of it: as lumen/records.py has them
 
 # where a page has its cover: x, y, how large, its mask. The songs beside it: x, y, w, a row's height, how many
-PLACES = {'side': (40, 90, 480, 'mask_record.png'), 'below': (40, 86, 320, 'mask_sleeve.png'), 'round': (40, 86, 320, 'mask_round.png')}
+PLACES = {'side': (40, 90, 480, 'mask_record.png'), 'below': (40, 86, 320, 'mask_sleeve.png'), 'round': (40, 86, 320, 'mask_round.png'),
+	# where one goes that has no place on the page, and melts into what is there: the large picture, the first card of all there are, on their wall and in their row
+	'wide': (1010, 20, 720, 'mask_round.png'), 'wall': (33, 214, 284, 'mask_record.png'), 'line': (33, 556, 284, 'mask_record.png')}
+FIRSTS = 'wall', 'line'
+MELTS = ('wide', *FIRSTS)
+ASIDE = 400  # a point's x is said as so much more: a cover can begin beside the screen. Keep in sync with lumen/records.py marks()
+# and where the player has it, when a page opens over that: as in build_now_playing.py COVER, COVERS, OPENED, LABEL, and in its queue, wide and narrow
+PLAYER = {'npside': (40, 90, 540), 'npmid': (660, 70, 600), 'npmido': (320, 70, 600), 'npphoto': (40, 692, 220), 'npphotoo': (40, 692, 220), 'npdisc': (333, 413, 254), 'npdisco': (-287, 413, 254),
+	**{'%s%d' % (name, n): (x + 12, 182 + 88 * n, 60) for name, x in (('npq', 680), ('npr', 1180)) for n in range(10)}}
 SONGS = 700, 78, 1180, 82, 11
 LINE = 84, 5  # below: a line's height, how many in a column
 TEXT = 400  # beside the smaller cover
@@ -99,6 +107,9 @@ def flights():
 	"""L_RecSlides_<place>_<from> and L_RecSizes_...: of a cover in its place, which comes from a card's, and goes back to it."""
 	out = []
 	for place, (x, y, side, _) in PLACES.items():
+		out.append(from_anywhere(place))
+		if place in MELTS:
+			continue
 		for style, there in spots().items():
 			slides, sizes = [], []
 			for spot, (sx, sy, small) in there.items():
@@ -111,8 +122,36 @@ def flights():
 			for name, moves in (('Slides', slides), ('Sizes', sizes)):
 				out.append('<include name="L_Rec%s_%s_%s"><definition>%s</definition></include>' % (name, place, style, ''.join(moves)))
 		for name in ('Slides', 'Sizes'):
-			out.append('<include name="L_Rec%s_%s"><definition>%s</definition></include>' % (name, place, ''.join(use('L_Rec%s_%s_%s' % (name, place, style), None if style in ('page', *music.FOUND) else music.used(style), side='$PARAM[side]') for style in spots())))
+			out.append('<include name="L_Rec%s_%s"><definition>%s</definition></include>' % (name, place, ''.join(use('L_Rec%s_%s_%s' % (name, place, style), None if style in ('page', *music.FOUND) else music.used(style), side='$PARAM[side]') for style in spots()) + use('L_RecAny%s_%s' % (name, place), side='$PARAM[side]', at='far')))
 	return ''.join(out)
+
+
+def digits():
+	"""[(mark, x, y)]: a point of the screen as steps that add up to it (plugin.video.lumen lumen/records.py marks()), for where Kodi begins one movement of a control only: six groups, four
+	steps across and four down in each. Of a table with a line for each card there would be one for each place."""
+	return [('%s%d%d' % (letter, x, y), x * 4 ** k, y * 4 ** k) for k, letter in enumerate('abcdef') for x in range(4) for y in range(4) if x or y]
+
+
+def bits():
+	"""The same for movements that go by a condition, which add up by themselves."""
+	return [('%s%s' % (axis, letter), *((2 ** k, 0) if axis == 'x' else (0, 2 ** k))) for axis in 'xy' for k, letter in enumerate('abcdefghijkl')]
+
+
+def sizes(*some_):
+	return sorted({round(size) for there in some_ or (*spots().values(), PLAYER) for _, _, size in there.values()} | (set() if some_ else {48, 60, 64, 320, 480}))
+
+
+def from_anywhere(place):
+	"""L_RecAnySlides_<place>, L_RecAnySizes_...: from where lumen.mus.<at> says: 'near' the place on Home, 'far' what no table has, in the player."""
+	x, y, side, _ = PLACES[place]
+	said = lambda mark: 'String.Contains(Window(Home).Property(lumen.mus.$PARAM[at]),%s)' % mark
+	def both(effect, there, rest, mark, more=''):
+		return ''.join(anim('Conditional', effect, *ends, TIME, '$EXP[L_Rec%s_$PARAM[side]] + %s' % (way, said(mark)), SMOOTH + more) for way, ends in (('In', (there, rest)), ('Out', (rest, there))))
+	slides = both('slide', '%d,%d' % (-x - ASIDE, -y), '0,0', 'p') + use('L_RecBits', side='$PARAM[side]', at='$PARAM[at]')
+	home_ = [there for style, there in spots().items() if style != 'page']
+	zooms = ''.join(both('zoom', '%.2f' % (100 * size / side), '100', 'z%d.' % size, ' center="%d,%d"' % (x, y)) for size in (sizes(*home_) if place in MELTS else sizes(PLAYER)))
+	return ('<include name="L_RecBits"><definition>%s</definition></include>' % ''.join(both('slide', '%d,%d' % (dx, dy), '0,0', mark) for mark, dx, dy in bits()) if place == 'side' else '') + ''.join(
+		'<include name="L_RecAny%s_%s"><definition>%s</definition></include>' % (name, place, moves) for name, moves in (('Slides', slides), ('Sizes', zooms)))
 
 
 def expressions(side):
@@ -120,16 +159,49 @@ def expressions(side):
 	return ('<expression name="L_RecIn_%s">%s + %s</expression>' % (side, at, is_('way', 'in')) + '<expression name="L_RecOut_%s">!%s + %s</expression>' % (side, at, is_('way', 'back')))
 
 
-def cover_at(side, place, when):
-	"""A side's cover, over both pages. The way of one that comes begins at its card, so it is there at once; one that has no way fades with its page."""
-	x, y, w, mask = PLACES[place]
-	at, own = is_('at', side), lambda name: prop('%s.%s' % (side, name))
-	icon = w * 5 // 9
-	art = (image(x, y, w, w, 'lumen/white.png', 'FF26262B', mask=mask) + image(x + (w - icon) // 2, y + (w - icon) // 2, icon, icon, '$INFO[%s]' % own('icon')) +
+ONE_ROW = 'String.IsEqual(Skin.String(lumen_all_page),row)'
+FIRST_IS = {'wall': '![%s]' % ONE_ROW, 'line': ONE_ROW}
+
+
+def art_of(side, place, mask=None):
+	(x, y, w, its), own = PLACES[place], lambda name: prop('%s.%s' % (side, name))
+	icon, mask = w * 5 // 9, mask or its
+	return (image(x, y, w, w, 'lumen/white.png', 'FF26262B', mask=mask) + image(x + (w - icon) // 2, y + (w - icon) // 2, icon, icon, '$INFO[%s]' % own('icon')) +
 		'<control type="image">%s<aspectratio scalediffuse="false">scale</aspectratio><texture background="true" diffuse="lumen/%s">$INFO[%s]</texture></control>' % (box(x, y, w, w), mask, own('cover')))
+
+
+def cover_at(side, place, when, art=None):
+	"""A side's cover, over both pages. The way of one that comes begins at its card, so it is there at once; one that has no way fades with its page, and one that comes from another picture
+	(lumen.mus.other) fades on its way. To and from the player it goes and comes at once: the veil has the same one below it (veil())."""
+	at, art, melts = is_('at', side), art or art_of(side, place), place in MELTS
 	flies = '[%s + %s]' % (some('spot'), '[%s]' % ' | '.join('$EXP[L_Rec%s_%s]' % (way, side) for way in ('In', 'Out')))
-	fades = (anim('Conditional', 'fade', 0, 100, FADE, '%s + !%s' % (at, flies)) + anim('Conditional', 'fade', 100, 0, LEAVES, '!%s + !%s' % (at, flies)))
-	return group(vis(at), not_lite(anim('Hidden', 'fade', 100, 100, TIME)), group(vis(when), not_lite(roll(side)), rolls_at_once(side), group(not_lite(fades), group(not_lite(use('L_RecSlides_' + place, side=side)), group(not_lite(use('L_RecSizes_' + place, side=side)), art)))))
+	comes, goes = '$EXP[L_RecIn_%s] + %s' % (side, some('spot')), '$EXP[L_RecOut_%s] + %s' % (side, some('spot'))
+	if melts:
+		fades = anim('Conditional', 'fade', 100, 0, TIME, comes, ' tween="cubic" easing="in"') + anim('Conditional', 'fade', 0, 100, 140, goes)
+	else:
+		fades = (anim('Conditional', 'fade', 100, 0, LEAVES, '!%s + !%s + %s' % (at, flies, BARE)) + anim('Conditional', 'fade', 100, 0, 0, '!%s + !%s + !%s' % (at, flies, BARE)) +
+			anim('Conditional', 'fade', 0, 100, 180, '%s + %s' % (comes, some('other'))) + anim('Conditional', 'fade', 100, 0, 180, '%s + %s' % (goes, some('other')), ' delay="%d"' % (TIME - 180)))
+	# that it comes is asked once, as it is there: the veil goes a moment later, and a condition that turns true then would fade it in again
+	return group(vis(at), not_lite(anim('Hidden', 'fade', 100, 100, TIME), '' if melts else anim('Visible', 'fade', 0, 100, FADE, '!%s + %s' % (flies, BARE))), group(vis('%s + %s' % (when, flies + ' + !' + LITE) if melts else when), '' if melts else not_lite(roll(side)) + rolls_at_once(side), group(not_lite(fades), group(not_lite(way('Slides', place, side)), group(not_lite(way('Sizes', place, side)), art)))))
+
+
+def way(what, place, side):
+	return use('L_RecAny%s_%s' % (what, place), side=side, at='near') if place in MELTS else use('L_Rec%s_%s' % (what, place), side=side)
+
+
+def places_of(side):
+	"""[(what the skin is set to, the cover's place, when)]: only one is true of a page."""
+	kind = lambda *some_: '[%s]' % ' | '.join(is_(side + '.kind', k) for k in some_)
+	return [('![%s]' % BELOW, 'side', kind('album', 'playlist')), (None, 'below', '[%s + %s] | [%s + %s]' % (kind('genre'), '!' + WIDE, BELOW, kind('album', 'playlist'))),
+		(None, 'round', '%s + ![%s + %s]' % (kind('artist'), WIDE, some(side + '.wide')))]
+
+
+def covers(side):
+	made = lambda when, text: only(when, text) if when else text
+	shaped = lambda place, round_, mask: group(art_of(side, place, 'mask_round.png'), when=round_) + group(art_of(side, place, mask), when='![%s]' % round_)
+	of, theirs = lambda k: is_(side + '.kind', k), lambda name: some('%s.%s' % (side, name))
+	return (''.join(made(set_, cover_at(side, place, when)) for set_, place, when in places_of(side)) + only(WIDE, cover_at(side, 'wide', '[%s + %s | %s]' % (of('artist'), theirs('wide'), of('genre')), shaped('wide', of('artist'), 'mask_sleeve.png'))) +
+		''.join(only(FIRST_IS[place], cover_at(side, place, of('every'), shaped(place, '[%s | %s]' % (theirs('rounds'), theirs('faces')), 'mask_record.png'))) for place in FIRSTS))
 
 
 # --- the songs ------------------------------------------------------------------------------------------------------------
@@ -350,14 +422,15 @@ def every(side, filled):
 	out = [group('<animation effect="slide" start="0,0" end="0,-84" time="0" condition="%s">Conditional</animation>' % one_row, orders),
 		group(words(40, 36, 1200, 64, 'L_PageTitle', '$INFO[%s]' % own('title')), words(1240, 124, 640, 64, 'L_Meta', '$INFO[%s]' % own('facts'), DIM, 'right'), when='!' + one_row),
 		words(40, GENRE_TOP - 56, 1200, 40, 'L_Header', '$INFO[%s]$INFO[%s,  •  ]' % (own('title'), own('facts')), 'E6FFFFFF', when=one_row)]
+	came = lambda place, *parts: only(FIRST_IS[place], group(not_lite(way('Slides', place, side)), *parts))  # the row it was opened from rolls on: the card See all is the first one here
 	of = dict(focus='ClearProperty(lumen.mus.%s.low,home)' % side, up='SetFocus(%d$INFO[%s])' % ((n + 40) // 10, own('order')))  # the order it is in
 	for (name, id), style, ring_ in zip(list(lists_.items())[:2], ('L_RecWall', 'L_RecRounds'), ('ring_square_cover.png', 'ring_face_big.png')):
 		rail, spot = id + 5, id + 7
-		out += [filled(id, use(style, id=id, cards='%s + %s' % (here, has(name)), path='$INFO[%s]' % own(name), lettered=has('rail'), letters=spot, **of)),
-			use('L_GlideRing', wall='true', of=id, left=20, top=WALL_TOP - 20, pitch=ACROSS, drop=WALL_PITCH, w=290, h=290, texture=ring_, zoom=105, center='155,90', mid='155,155', shown='Control.HasFocus(%d)' % id),
+		out += [came('wall', filled(id, use(style, id=id, cards='%s + %s' % (here, has(name)), path='$INFO[%s]' % own(name), lettered=has('rail'), letters=spot, **of)),
+			use('L_GlideRing', wall='true', of=id, left=20, top=WALL_TOP - 20, pitch=ACROSS, drop=WALL_PITCH, w=290, h=290, texture=ring_, zoom=105, center='155,90', mid='155,155', shown='Control.HasFocus(%d)' % id)),
 			letters(id, rail, spot, own('rail'), '%s + %s + %s' % (here, has(name), has('rail')))]
 	for (name, id), style, round_ in zip(list(lists_.items())[2:], ('L_RecAlbums', 'L_RecPeople'), ('cover', 'round')):
-		out += [filled(id, use(style, id=id, cards='%s + %s' % (here, has(name)), path='$INFO[%s]' % own(name), back=BACK, down='noop', **of), y=GENRE_TOP - 60), ring(id, GENRE_TOP - 20, round_),
+		out += [came('line', filled(id, use(style, id=id, cards='%s + %s' % (here, has(name)), path='$INFO[%s]' % own(name), back=BACK, down='noop', **of), y=GENRE_TOP - 60), ring(id, GENRE_TOP - 20, round_)),
 			group(words(40, 196, 1840, 100, 'L_Title', '$INFO[Container(%d).ListItem.Label]' % id), words(40, 312, 1840, 36, 'L_Meta', '$INFO[Container(%d).ListItem.Property(facts)]' % id, SOFT), when=has(name))]
 	return group(*out)
 
@@ -385,7 +458,7 @@ def ring(id, top, style='cover'):
 	return use('L_GlideRing', set=id, next='Container(%d).OnNext' % id, prev='Container(%d).OnPrevious' % id, left=20, top=top, shown='Control.HasFocus(%d)' % id, pitch=298, w=290, h=290, texture='ring_square_cover.png', zoom=105, center='155,90', mid=music.MIDDLE['cover'])
 
 
-BARE = 'String.IsEmpty(%s)' % prop('veil')  # over the veil the same comes and goes at once: a fade would be darker halfway
+BARE = '[String.IsEmpty(%s) | %s]' % (prop('veil'), some('over'))  # over the veil the same comes and goes at once: a fade would be darker halfway. Not over the player (lumen.mus.over), whose own page has a veil waiting
 
 
 def behind(side, of='at'):
@@ -394,7 +467,15 @@ def behind(side, of='at'):
 	large = '%s + %s + %s' % (WIDE, is_(side + '.kind', 'artist'), some(side + '.wide'))
 	return group(vis(is_(of, side)), not_lite(anim('Hidden', 'fade', 100, 0, 300, BARE), anim('Visible', 'fade', 0, 100, 300, BARE)) if of == 'at' else '',
 		group(not_lite('<control type="image">%s<aspectratio>scale</aspectratio>%s colordiffuse="6EFFFFFF">$INFO[%s]</texture></control>' % (box(0, 0, 1920, 1080), '<fadetime>300</fadetime><texture background="true"' if of == 'at' else '<texture', own('back'))).replace('$INFO[%s]' % own('back'), '$VAR[L_RecBack_%s]' % side if of == 'at' else '$INFO[%s]' % own('back')), when='![%s]' % large),
-		only(WIDE, group(use('L_InfoBackdrop', art='$INFO[%s]' % own('wide')), when=large)), only(WIDE, wall(side)))
+		only(WIDE, group(group(use('L_InfoBackdrop', art='$INFO[%s]' % own('wide'))) if of == 'at' else '', group('' if of != 'at' else vis(some('veil')) + not_lite(anim('Hidden', 'fade', 100, 100, 400)), at_once('$INFO[%s]' % own('wide'))), when=large)), only(WIDE, wall(side)))
+
+
+def at_once(art):
+	"""L_InfoBackdrop, which fades in as it loads: while the page goes to the player or comes from there the same picture is there already, and has to stay."""
+	name, lite = lambda value: 'String.IsEqual(Skin.String(lumen_info_backdrop),%s)' % value, '[%s | %s]' % (LITE, 'String.IsEqual(Skin.String(lumen_info_backdrop),small)')
+	one = lambda when, x, y, w, h, mask, flip='': only(when, '<control type="image">%s<aspectratio scalediffuse="false">scale</aspectratio><texture%s diffuse="lumen/%s">%s</texture></control>' % (box(x, y, w, h), flip, mask, art))
+	return (one('!%s + !%s + !%s' % (lite, name('large'), name('card')), 0, 0, 1920, 1080, 'bd_full.png') + one('!%s + %s' % (LITE, name('large')), 480, 0, 1440, 810, 'bd_large.png') + one(name('card'), 1080, 128, 800, 450, 'card_backdrop.png') +
+		one('%s + !%s' % (lite, name('card')), 920, 130, 1000, 563, 'bd_info.png') + one('%s + !%s' % (lite, name('card')), 920, -433, 1000, 563, 'bd_info_top.png', ' flipy="true"'))
 
 
 def wall(side):
@@ -409,8 +490,12 @@ def wall(side):
 
 def veil():
 	"""L_RecordsVeil: what is behind a page, over Home (build_home.py) and under the player (build_now_playing.py), from when a page closes for the
-	player until it is there again (lumen/records.py): a page is a dialog on Home, and Home would be seen between the two."""
-	return ('<include name="L_RecordsVeil">' + group(vis(some('veil')), not_lite(anim('Hidden', 'fade', 100, 0, 200)), '<include>L_ShadedPage</include>', *(behind(side, 'veil') for side in SIDES)) + '</include>')
+	player until it is there again (lumen/records.py): a page is a dialog on Home, and Home would be seen between the two. With the page's cover, and what plays, as they
+	are on the page: they stay where they are while the page goes and comes over them. In the player that says itself when the cover is there (build_now_playing.py), as its own flies from there."""
+	made = lambda when, text: only(when, text) if when else text
+	covers_ = ''.join(group(vis('%s + !%s' % (is_('veil', side), some(side + '.low'))), *(made(set_, group(art_of(side, place), when=when)) for set_, place, when in places_of(side))) for side in SIDES)
+	return ('<include name="L_RecordsVeil">' + group(vis(some('veil')), not_lite(anim('Hidden', 'fade', 100, 0, 200)), '<include>L_ShadedPage</include>', *(behind(side, 'veil') for side in SIDES),
+		group(use('L_RecordsCover'), when='!Window.IsActive(visualisation)'), group(music.pill(True, x=PILL_X), when=home.PLAYS)) + '</include><include name="L_RecordsCover">' + covers_ + '</include>')
 
 
 def window():
@@ -419,16 +504,12 @@ def window():
 	starts = invisible(STARTS, '<onfocus condition="%s">SetProperty(lumen.mus.at,$INFO[%s],home)</onfocus>' % (none, prop('first')), when=none)
 	deep = some('deep')
 	back = invisible(BACK, *('<onfocus condition="%s">%s</onfocus>' % ('!' + deep, do) for do in (
-		'SetProperty(lumen.mus.way,back,home)', 'SetProperty(lumen.mus.spot,$INFO[%s],home)' % prop('home'), 'ClearProperty(lumen.mus.at,home)', 'Dialog.Close(%d)' % WINDOW)),
+		'SetProperty(lumen.mus.way,back,home)', 'SetProperty(lumen.mus.spot,$INFO[%s],home)' % prop('home'), *('SetProperty(lumen.mus.%s,$INFO[%s],home)' % (name, prop('home.' + name)) for name in ('other', 'near', 'far')), 'ClearProperty(lumen.mus.at,home)', 'Dialog.Close(%d)' % WINDOW)),
 		'<onfocus condition="%s">$VAR[L_Run]action=music&amp;do=page_back)</onfocus>' % deep)
 	tells = lambda what: 'NotifyAll(plugin.video.lumen,np.%s)' % what
 	holds = invisible(HOLDS, '<onup>%s</onup><ondown>%s</ondown><onleft>noop</onleft><onright>noop</onright><onclick>%s</onclick><onback>%s</onback>' % tuple(map(tells, ('carry_song.up', 'carry_song.down', 'put', 'put'))))
-	covers = lambda side: ''.join((
-		only('![%s]' % BELOW, cover_at(side, 'side', '[%s | %s]' % tuple(is_(side + '.kind', kind) for kind in ('album', 'playlist')))),
-		cover_at(side, 'below', '[%s + %s] | [%s + [%s | %s]]' % (is_(side + '.kind', 'genre'), '!' + WIDE, BELOW, *(is_(side + '.kind', kind) for kind in ('album', 'playlist')))),
-		cover_at(side, 'round', '%s + ![%s + %s]' % (is_(side + '.kind', 'artist'), WIDE, some(side + '.wide')))))
 	base = group(vis(some('at')), not_lite(anim('Hidden', 'fade', 100, 0, 240, BARE), anim('Visible', 'fade', 0, 100, 240, BARE)), '<include>L_ShadedPage</include>', *map(behind, SIDES))
-	return ('<window type="dialog" id="%d"><defaultcontrol always="true">%d</defaultcontrol><onload>ClearProperty(lumen.press,home)</onload><onunload>ClearProperty(lumen.mus.at,home)</onunload><onunload>ClearProperty(lumen.mus.held,home)</onunload>' % (WINDOW, GROUP) +
+	return ('<window type="dialog" id="%d"><defaultcontrol always="true">%d</defaultcontrol><onload>ClearProperty(lumen.press,home)</onload><onunload>ClearProperty(lumen.mus.at,home)</onunload><onunload>ClearProperty(lumen.mus.held,home)</onunload><onunload>ClearProperty(lumen.mus.own,home)</onunload>' % (WINDOW, GROUP) +
 		'<animation effect="fade" start="100" end="100" time="%d" condition="!%s">WindowClose</animation><controls>' % (TIME, LITE) + base +
 		'<control type="group" id="%d">%s%s</control>' % (GROUP, starts, ''.join(map(page, SIDES)) + playing()) + ''.join(map(covers, SIDES)) + holds + back + '</controls></window>')
 
@@ -457,7 +538,7 @@ def playing():
 	songs = [('%s + [%s | %s] + !%s + %s' % (is_('at', side), is_(side + '.kind', 'album'), is_(side + '.kind', 'playlist'), BELOW, some(side + '.songs')), n + 30) for side, n in SIDES.items()]
 	to = lambda tag, some_, unless='': ''.join('<%s condition="%s%s">%s</%s>' % (tag, when, unless, id if tag != 'onback' else 'SetFocus(%d)' % id, tag) for when, id in some_)
 	keys = '<onclick>$VAR[L_Run]action=music&amp;do=page_player)</onclick><onup>noop</onup><onright>noop</onright>' + to('onleft', ways) + to('onback', ways) + to('ondown', songs) + to('ondown', ways, ''.join(' + ![%s]' % when for when, _ in songs))
-	return group(vis(some('at')), not_lite(anim('Hidden', 'fade', 100, 0, LEAVES), anim('Visible', 'fade', 0, 100, FADE)), music.pill(x=PILL_X, id=PLAYING, keys=keys + STAYS))
+	return group(vis(some('at')), not_lite(anim('Hidden', 'fade', 100, 0, LEAVES, BARE), anim('Visible', 'fade', 0, 100, FADE, BARE)), music.pill(x=PILL_X, id=PLAYING, keys=keys + STAYS))
 
 
 # --- where the cards are, for their menu ------------------------------------------------------------------------------------
@@ -476,6 +557,7 @@ def places():
 	x, y, w, pitch, _ = SONGS
 	songs = lambda y: line(40, y + 48, 590, 76, 614, music.PANELS['songs'], 'column')  # y: of the group the row is in
 	return {
+		'spots': {name: [round(v) for v in at] for there in (*spots().values(), PLAYER) for name, at in there.items()},  # and their pictures, for the player (lumen/records.py origin())
 		'home': {'cover': cover(top + 20), 'round': face(top + 20), 'vinyl': ringed(20, top, 350, 350, 'sleeve', 358), 'shelf': ringed(20, top, 350, 350, 'sleeve', 70), 'stage': ringed(20, top - lift, 1580, 660, 'bill', 0),
 			'tracks': ringed(20, top - lift, 760, 350, 'tracks', 768), 'rank': cover(top + 20, 190, 460), 'twin': ringed(20, top, 195, 195, 'small', 195, music.PANELS['twin'], 106, 107, 100, 'column'), 'songs': songs(top - 40)},
 		'page': {'albums': cover(ALBUMS_TOP), 'lower': cover(ALBUMS_TOP + WIDE_BY), 'more': cover(MORE_TOP - MORE_UP), 'genre': cover(GENRE_TOP), 'genrew': cover(GENRE_WIDE), 'artists': face(ARTISTS_AT), 'people': face(GENRE_TOP), 'peoplew': face(GENRE_WIDE),

@@ -9,6 +9,7 @@
 	<expression name="L_NpMid">![$EXP[L_NpSide] | $EXP[L_NpDisc] | $EXP[L_NpPhoto]]</expression>
 	<expression name="L_NpLyrics">String.IsEqual(Window(Home).Property(lumen.np.beside),lyrics) + !String.IsEmpty(Window(Home).Property(lumen.np.words)) + !$EXP[L_NpRadio]</expression>
 	<expression name="L_NpQueue">!$EXP[L_NpRadio] + [$EXP[L_NpSide] + !$EXP[L_NpLyrics] | !$EXP[L_NpSide] + String.IsEqual(Window(Home).Property(lumen.np.beside),queue)]</expression>
+	<expression name="L_NpLands">[String.IsEqual(Window(Home).Property(lumen.np.to),side) | String.IsEqual(Window(Home).Property(lumen.np.to),below)] + [[String.IsEqual(Window(Home).Property(lumen.mus.veil),a) + String.IsEmpty(Window(Home).Property(lumen.mus.a.low)) + String.IsEqual(Window(Home).Property(lumen.mus.a.title),MusicPlayer.Album)] | [String.IsEqual(Window(Home).Property(lumen.mus.veil),b) + String.IsEmpty(Window(Home).Property(lumen.mus.b.low)) + String.IsEqual(Window(Home).Property(lumen.mus.b.title),MusicPlayer.Album)]]</expression>
 	<expression name="L_NpOpen">!$EXP[L_NpSide] + [$EXP[L_NpLyrics] | $EXP[L_NpQueue]]</expression>
 	<variable name="L_NpTitle">
 		<value condition="$EXP[L_NpRadio] + !String.IsEmpty(Window(Home).Property(lumen.np.station))">$INFO[Window(Home).Property(lumen.np.station)]</value>

@@ -563,6 +563,19 @@ class Screen:
 		up = sum(int(many or 0) <= n for n in (2, 4, 6))  # a short one is moved up
 		return x, 170 + 88 * (int(place) - up), w, 84, 'song'
 
+	def _spot(self, n):
+		"""Where a page's cover comes from (tools/build_records.py PLAYER): that of the song that plays, else the one in its row."""
+		from lumen import records
+		if config.skin_before(*records.FLIES):
+			return ''
+		look, what = _get('look') or xbmc.getInfoLabel('Skin.String(lumen_np)') or 'side', _get('beside')
+		if n == self.queue.position():
+			look = 'mid' if look == 'side' and _get('radio') else look
+			return 'np' + look + ('o' if look != 'side' and (what == 'queue' or what == 'lyrics' and _get('words')) else '')
+		at = self._lies()
+		row = (at[1] - 170) // 88 if at else -1
+		return 'np%s%d' % ('r' if at[0] > 1000 else 'q', row) if 0 <= row < 10 else ''
+
 	def _acts(self):
 		"""Where the button is that adds the song that plays."""
 		look, what = _get('look') or xbmc.getInfoLabel('Skin.String(lumen_np)'), _get('beside')
@@ -588,7 +601,7 @@ class Screen:
 		if not 0 <= row < len(q.items):
 			return
 		from lumen import musicmenu
-		it, at, some = q.items[row], q.position(), []
+		it, at, some, spot = q.items[row], q.position(), [], self._spot(n)
 		if n > at:
 			some.append((t('Move'), 'move', 0, lambda: self.tell('hold.%d' % n)))
 		if n > at + 1:
@@ -601,10 +614,10 @@ class Screen:
 			some.append(music.like_row(it, 1))
 			some.append((t('Add to a playlist'), 'playlist', 1, musicmenu.More(lambda: music.add_to(it))))
 		if it['album'] > 0:
-			some.append((t('Open the album'), 'disc', 2, lambda: music.page({'what': 'album', 'id': it['album']})))
+			some.append((t('Open the album'), 'disc', 2, lambda: music.page({'what': 'album', 'id': it['album']}, spot)))
 		who = music.rpc('AudioLibrary.GetSongDetails', songid=it['id'], properties=['artistid']).get('songdetails', {}).get('artistid') if (it['id'] or 0) > 0 else None
 		if who:
-			some.append((t('Go to the artist'), 'person', 2, lambda: music.page({'what': 'artist', 'id': who[0]})))
+			some.append((t('Go to the artist'), 'person', 2, lambda: music.page({'what': 'artist', 'id': who[0]}, spot, True)))
 		if q.total > at + 1:
 			some.append((t('Clear what comes next'), 'trash', 3, lambda: self.tell('clear')))
 		if not some:

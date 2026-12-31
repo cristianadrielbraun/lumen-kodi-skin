@@ -6,20 +6,21 @@
 	<onload>ClearProperty(lumen.press,home)</onload>
 	<onunload>ClearProperty(lumen.mus.at,home)</onunload>
 	<onunload>ClearProperty(lumen.mus.held,home)</onunload>
+	<onunload>ClearProperty(lumen.mus.own,home)</onunload>
 	<animation effect="fade" start="100" end="100" time="320" condition="!Skin.HasSetting(lumen_lite)">WindowClose</animation>
 	<controls>
 		<control type="group">
 			<visible>!String.IsEmpty(Window(Home).Property(lumen.mus.at))</visible>
 			<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
-				<animation effect="fade" start="100" end="0" time="240" reversible="false" condition="String.IsEmpty(Window(Home).Property(lumen.mus.veil))">Hidden</animation>
-				<animation effect="fade" start="0" end="100" time="240" reversible="false" condition="String.IsEmpty(Window(Home).Property(lumen.mus.veil))">Visible</animation>
+				<animation effect="fade" start="100" end="0" time="240" reversible="false" condition="[String.IsEmpty(Window(Home).Property(lumen.mus.veil)) | !String.IsEmpty(Window(Home).Property(lumen.mus.over))]">Hidden</animation>
+				<animation effect="fade" start="0" end="100" time="240" reversible="false" condition="[String.IsEmpty(Window(Home).Property(lumen.mus.veil)) | !String.IsEmpty(Window(Home).Property(lumen.mus.over))]">Visible</animation>
 			</include>
 			<include>L_ShadedPage</include>
 			<control type="group">
 				<visible>String.IsEqual(Window(Home).Property(lumen.mus.at),a)</visible>
 				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
-					<animation effect="fade" start="100" end="0" time="300" reversible="false" condition="String.IsEmpty(Window(Home).Property(lumen.mus.veil))">Hidden</animation>
-					<animation effect="fade" start="0" end="100" time="300" reversible="false" condition="String.IsEmpty(Window(Home).Property(lumen.mus.veil))">Visible</animation>
+					<animation effect="fade" start="100" end="0" time="300" reversible="false" condition="[String.IsEmpty(Window(Home).Property(lumen.mus.veil)) | !String.IsEmpty(Window(Home).Property(lumen.mus.over))]">Hidden</animation>
+					<animation effect="fade" start="0" end="100" time="300" reversible="false" condition="[String.IsEmpty(Window(Home).Property(lumen.mus.veil)) | !String.IsEmpty(Window(Home).Property(lumen.mus.over))]">Visible</animation>
 				</include>
 				<control type="group">
 					<visible>![String.IsEqual(Skin.String(lumen_artist_page),wide) + String.IsEqual(Window(Home).Property(lumen.mus.a.kind),artist) + !String.IsEmpty(Window(Home).Property(lumen.mus.a.wide))]</visible>
@@ -38,9 +39,67 @@
 				<include content="L_NotLite" condition="String.IsEqual(Skin.String(lumen_artist_page),wide)">
 					<control type="group">
 						<visible>String.IsEqual(Skin.String(lumen_artist_page),wide) + String.IsEqual(Window(Home).Property(lumen.mus.a.kind),artist) + !String.IsEmpty(Window(Home).Property(lumen.mus.a.wide))</visible>
-						<include content="L_InfoBackdrop">
-							<param name="art" value="$INFO[Window(Home).Property(lumen.mus.a.wide)]"/>
-						</include>
+						<control type="group">
+							<include content="L_InfoBackdrop">
+								<param name="art" value="$INFO[Window(Home).Property(lumen.mus.a.wide)]"/>
+							</include>
+						</control>
+						<control type="group">
+							<visible>!String.IsEmpty(Window(Home).Property(lumen.mus.veil))</visible>
+							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+								<animation effect="fade" start="100" end="100" time="400" reversible="false">Hidden</animation>
+							</include>
+							<include content="L_NotLite" condition="![Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_info_backdrop),small)] + !String.IsEqual(Skin.String(lumen_info_backdrop),large) + !String.IsEqual(Skin.String(lumen_info_backdrop),card)">
+								<control type="image">
+									<left>S_left0</left>
+									<top>0</top>
+									<width>S_wide1920</width>
+									<height>S_high1080</height>
+									<aspectratio scalediffuse="false">scale</aspectratio>
+									<texture diffuse="lumen/bd_full.png">$INFO[Window(Home).Property(lumen.mus.a.wide)]</texture>
+								</control>
+							</include>
+							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite) + String.IsEqual(Skin.String(lumen_info_backdrop),large)">
+								<control type="image">
+									<left>480</left>
+									<top>0</top>
+									<width>S_right1440</width>
+									<height>810</height>
+									<aspectratio scalediffuse="false">scale</aspectratio>
+									<texture diffuse="lumen/bd_large.png">$INFO[Window(Home).Property(lumen.mus.a.wide)]</texture>
+								</control>
+							</include>
+							<include content="L_NotLite" condition="String.IsEqual(Skin.String(lumen_info_backdrop),card)">
+								<control type="image">
+									<left>1080</left>
+									<top>128</top>
+									<width>800</width>
+									<height>450</height>
+									<aspectratio scalediffuse="false">scale</aspectratio>
+									<texture diffuse="lumen/card_backdrop.png">$INFO[Window(Home).Property(lumen.mus.a.wide)]</texture>
+								</control>
+							</include>
+							<include content="L_NotLite" condition="[Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_info_backdrop),small)] + !String.IsEqual(Skin.String(lumen_info_backdrop),card)">
+								<control type="image">
+									<left>920</left>
+									<top>130</top>
+									<width>S_right1000</width>
+									<height>563</height>
+									<aspectratio scalediffuse="false">scale</aspectratio>
+									<texture diffuse="lumen/bd_info.png">$INFO[Window(Home).Property(lumen.mus.a.wide)]</texture>
+								</control>
+							</include>
+							<include content="L_NotLite" condition="[Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_info_backdrop),small)] + !String.IsEqual(Skin.String(lumen_info_backdrop),card)">
+								<control type="image">
+									<left>920</left>
+									<top>-433</top>
+									<width>S_right1000</width>
+									<height>563</height>
+									<aspectratio scalediffuse="false">scale</aspectratio>
+									<texture flipy="true" diffuse="lumen/bd_info_top.png">$INFO[Window(Home).Property(lumen.mus.a.wide)]</texture>
+								</control>
+							</include>
+						</control>
 					</control>
 				</include>
 				<include content="L_NotLite" condition="String.IsEqual(Skin.String(lumen_artist_page),wide)">
@@ -348,8 +407,8 @@
 			<control type="group">
 				<visible>String.IsEqual(Window(Home).Property(lumen.mus.at),b)</visible>
 				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
-					<animation effect="fade" start="100" end="0" time="300" reversible="false" condition="String.IsEmpty(Window(Home).Property(lumen.mus.veil))">Hidden</animation>
-					<animation effect="fade" start="0" end="100" time="300" reversible="false" condition="String.IsEmpty(Window(Home).Property(lumen.mus.veil))">Visible</animation>
+					<animation effect="fade" start="100" end="0" time="300" reversible="false" condition="[String.IsEmpty(Window(Home).Property(lumen.mus.veil)) | !String.IsEmpty(Window(Home).Property(lumen.mus.over))]">Hidden</animation>
+					<animation effect="fade" start="0" end="100" time="300" reversible="false" condition="[String.IsEmpty(Window(Home).Property(lumen.mus.veil)) | !String.IsEmpty(Window(Home).Property(lumen.mus.over))]">Visible</animation>
 				</include>
 				<control type="group">
 					<visible>![String.IsEqual(Skin.String(lumen_artist_page),wide) + String.IsEqual(Window(Home).Property(lumen.mus.b.kind),artist) + !String.IsEmpty(Window(Home).Property(lumen.mus.b.wide))]</visible>
@@ -368,9 +427,67 @@
 				<include content="L_NotLite" condition="String.IsEqual(Skin.String(lumen_artist_page),wide)">
 					<control type="group">
 						<visible>String.IsEqual(Skin.String(lumen_artist_page),wide) + String.IsEqual(Window(Home).Property(lumen.mus.b.kind),artist) + !String.IsEmpty(Window(Home).Property(lumen.mus.b.wide))</visible>
-						<include content="L_InfoBackdrop">
-							<param name="art" value="$INFO[Window(Home).Property(lumen.mus.b.wide)]"/>
-						</include>
+						<control type="group">
+							<include content="L_InfoBackdrop">
+								<param name="art" value="$INFO[Window(Home).Property(lumen.mus.b.wide)]"/>
+							</include>
+						</control>
+						<control type="group">
+							<visible>!String.IsEmpty(Window(Home).Property(lumen.mus.veil))</visible>
+							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+								<animation effect="fade" start="100" end="100" time="400" reversible="false">Hidden</animation>
+							</include>
+							<include content="L_NotLite" condition="![Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_info_backdrop),small)] + !String.IsEqual(Skin.String(lumen_info_backdrop),large) + !String.IsEqual(Skin.String(lumen_info_backdrop),card)">
+								<control type="image">
+									<left>S_left0</left>
+									<top>0</top>
+									<width>S_wide1920</width>
+									<height>S_high1080</height>
+									<aspectratio scalediffuse="false">scale</aspectratio>
+									<texture diffuse="lumen/bd_full.png">$INFO[Window(Home).Property(lumen.mus.b.wide)]</texture>
+								</control>
+							</include>
+							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite) + String.IsEqual(Skin.String(lumen_info_backdrop),large)">
+								<control type="image">
+									<left>480</left>
+									<top>0</top>
+									<width>S_right1440</width>
+									<height>810</height>
+									<aspectratio scalediffuse="false">scale</aspectratio>
+									<texture diffuse="lumen/bd_large.png">$INFO[Window(Home).Property(lumen.mus.b.wide)]</texture>
+								</control>
+							</include>
+							<include content="L_NotLite" condition="String.IsEqual(Skin.String(lumen_info_backdrop),card)">
+								<control type="image">
+									<left>1080</left>
+									<top>128</top>
+									<width>800</width>
+									<height>450</height>
+									<aspectratio scalediffuse="false">scale</aspectratio>
+									<texture diffuse="lumen/card_backdrop.png">$INFO[Window(Home).Property(lumen.mus.b.wide)]</texture>
+								</control>
+							</include>
+							<include content="L_NotLite" condition="[Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_info_backdrop),small)] + !String.IsEqual(Skin.String(lumen_info_backdrop),card)">
+								<control type="image">
+									<left>920</left>
+									<top>130</top>
+									<width>S_right1000</width>
+									<height>563</height>
+									<aspectratio scalediffuse="false">scale</aspectratio>
+									<texture diffuse="lumen/bd_info.png">$INFO[Window(Home).Property(lumen.mus.b.wide)]</texture>
+								</control>
+							</include>
+							<include content="L_NotLite" condition="[Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_info_backdrop),small)] + !String.IsEqual(Skin.String(lumen_info_backdrop),card)">
+								<control type="image">
+									<left>920</left>
+									<top>-433</top>
+									<width>S_right1000</width>
+									<height>563</height>
+									<aspectratio scalediffuse="false">scale</aspectratio>
+									<texture flipy="true" diffuse="lumen/bd_info_top.png">$INFO[Window(Home).Property(lumen.mus.b.wide)]</texture>
+								</control>
+							</include>
+						</control>
 					</control>
 				</include>
 				<include content="L_NotLite" condition="String.IsEqual(Skin.String(lumen_artist_page),wide)">
@@ -1275,32 +1392,42 @@
 								<label>$INFO[Window(Home).Property(lumen.mus.a.title)]$INFO[Window(Home).Property(lumen.mus.a.facts),  •  ]</label>
 								<visible>[!String.IsEmpty(Window(Home).Property(lumen.mus.a.line)) | !String.IsEmpty(Window(Home).Property(lumen.mus.a.faces))]</visible>
 							</control>
-							<control type="group">
-								<animation effect="fade" start="100" end="0" time="0" condition="!String.IsEqual(Container(2790).ListItemAbsolute(0).Property(owner),Window(Home).Property(lumen.mus.a.key))">Conditional</animation>
-								<include content="L_RecWall">
-									<param name="id" value="2790"/>
-									<param name="cards" value="String.IsEqual(Window(Home).Property(lumen.mus.at),a) + String.IsEqual(Window(Home).Property(lumen.mus.a.kind),every) + !String.IsEmpty(Window(Home).Property(lumen.mus.a.wall))"/>
-									<param name="path" value="$INFO[Window(Home).Property(lumen.mus.a.wall)]"/>
-									<param name="lettered" value="!String.IsEmpty(Window(Home).Property(lumen.mus.a.rail))"/>
-									<param name="letters" value="2797"/>
-									<param name="focus" value="ClearProperty(lumen.mus.a.low,home)"/>
-									<param name="up" value="SetFocus(274$INFO[Window(Home).Property(lumen.mus.a.order)])"/>
-								</include>
-							</control>
-							<include content="L_GlideRing">
-								<param name="wall" value="true"/>
-								<param name="of" value="2790"/>
-								<param name="left" value="20"/>
-								<param name="top" value="198"/>
-								<param name="pitch" value="298"/>
-								<param name="drop" value="372"/>
-								<param name="w" value="290"/>
-								<param name="h" value="290"/>
-								<param name="texture" value="ring_square_cover.png"/>
-								<param name="zoom" value="105"/>
-								<param name="center" value="155,90"/>
-								<param name="mid" value="155,155"/>
-								<param name="shown" value="Control.HasFocus(2790)"/>
+							<include content="L_NotLite" condition="![String.IsEqual(Skin.String(lumen_all_page),row)]">
+								<control type="group">
+									<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+										<include content="L_RecAnySlides_wall">
+											<param name="side" value="a"/>
+											<param name="at" value="near"/>
+										</include>
+									</include>
+									<control type="group">
+										<animation effect="fade" start="100" end="0" time="0" condition="!String.IsEqual(Container(2790).ListItemAbsolute(0).Property(owner),Window(Home).Property(lumen.mus.a.key))">Conditional</animation>
+										<include content="L_RecWall">
+											<param name="id" value="2790"/>
+											<param name="cards" value="String.IsEqual(Window(Home).Property(lumen.mus.at),a) + String.IsEqual(Window(Home).Property(lumen.mus.a.kind),every) + !String.IsEmpty(Window(Home).Property(lumen.mus.a.wall))"/>
+											<param name="path" value="$INFO[Window(Home).Property(lumen.mus.a.wall)]"/>
+											<param name="lettered" value="!String.IsEmpty(Window(Home).Property(lumen.mus.a.rail))"/>
+											<param name="letters" value="2797"/>
+											<param name="focus" value="ClearProperty(lumen.mus.a.low,home)"/>
+											<param name="up" value="SetFocus(274$INFO[Window(Home).Property(lumen.mus.a.order)])"/>
+										</include>
+									</control>
+									<include content="L_GlideRing">
+										<param name="wall" value="true"/>
+										<param name="of" value="2790"/>
+										<param name="left" value="20"/>
+										<param name="top" value="198"/>
+										<param name="pitch" value="298"/>
+										<param name="drop" value="372"/>
+										<param name="w" value="290"/>
+										<param name="h" value="290"/>
+										<param name="texture" value="ring_square_cover.png"/>
+										<param name="zoom" value="105"/>
+										<param name="center" value="155,90"/>
+										<param name="mid" value="155,155"/>
+										<param name="shown" value="Control.HasFocus(2790)"/>
+									</include>
+								</control>
 							</include>
 							<control type="group">
 								<visible>String.IsEqual(Window(Home).Property(lumen.mus.at),a) + String.IsEqual(Window(Home).Property(lumen.mus.a.kind),every) + !String.IsEmpty(Window(Home).Property(lumen.mus.a.wall)) + !String.IsEmpty(Window(Home).Property(lumen.mus.a.rail))</visible>
@@ -1451,32 +1578,42 @@
 									<label>$INFO[Container(2790).ListItem.Property(letter)]</label>
 								</control>
 							</control>
-							<control type="group">
-								<animation effect="fade" start="100" end="0" time="0" condition="!String.IsEqual(Container(2791).ListItemAbsolute(0).Property(owner),Window(Home).Property(lumen.mus.a.key))">Conditional</animation>
-								<include content="L_RecRounds">
-									<param name="id" value="2791"/>
-									<param name="cards" value="String.IsEqual(Window(Home).Property(lumen.mus.at),a) + String.IsEqual(Window(Home).Property(lumen.mus.a.kind),every) + !String.IsEmpty(Window(Home).Property(lumen.mus.a.rounds))"/>
-									<param name="path" value="$INFO[Window(Home).Property(lumen.mus.a.rounds)]"/>
-									<param name="lettered" value="!String.IsEmpty(Window(Home).Property(lumen.mus.a.rail))"/>
-									<param name="letters" value="2798"/>
-									<param name="focus" value="ClearProperty(lumen.mus.a.low,home)"/>
-									<param name="up" value="SetFocus(274$INFO[Window(Home).Property(lumen.mus.a.order)])"/>
-								</include>
-							</control>
-							<include content="L_GlideRing">
-								<param name="wall" value="true"/>
-								<param name="of" value="2791"/>
-								<param name="left" value="20"/>
-								<param name="top" value="198"/>
-								<param name="pitch" value="298"/>
-								<param name="drop" value="372"/>
-								<param name="w" value="290"/>
-								<param name="h" value="290"/>
-								<param name="texture" value="ring_face_big.png"/>
-								<param name="zoom" value="105"/>
-								<param name="center" value="155,90"/>
-								<param name="mid" value="155,155"/>
-								<param name="shown" value="Control.HasFocus(2791)"/>
+							<include content="L_NotLite" condition="![String.IsEqual(Skin.String(lumen_all_page),row)]">
+								<control type="group">
+									<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+										<include content="L_RecAnySlides_wall">
+											<param name="side" value="a"/>
+											<param name="at" value="near"/>
+										</include>
+									</include>
+									<control type="group">
+										<animation effect="fade" start="100" end="0" time="0" condition="!String.IsEqual(Container(2791).ListItemAbsolute(0).Property(owner),Window(Home).Property(lumen.mus.a.key))">Conditional</animation>
+										<include content="L_RecRounds">
+											<param name="id" value="2791"/>
+											<param name="cards" value="String.IsEqual(Window(Home).Property(lumen.mus.at),a) + String.IsEqual(Window(Home).Property(lumen.mus.a.kind),every) + !String.IsEmpty(Window(Home).Property(lumen.mus.a.rounds))"/>
+											<param name="path" value="$INFO[Window(Home).Property(lumen.mus.a.rounds)]"/>
+											<param name="lettered" value="!String.IsEmpty(Window(Home).Property(lumen.mus.a.rail))"/>
+											<param name="letters" value="2798"/>
+											<param name="focus" value="ClearProperty(lumen.mus.a.low,home)"/>
+											<param name="up" value="SetFocus(274$INFO[Window(Home).Property(lumen.mus.a.order)])"/>
+										</include>
+									</control>
+									<include content="L_GlideRing">
+										<param name="wall" value="true"/>
+										<param name="of" value="2791"/>
+										<param name="left" value="20"/>
+										<param name="top" value="198"/>
+										<param name="pitch" value="298"/>
+										<param name="drop" value="372"/>
+										<param name="w" value="290"/>
+										<param name="h" value="290"/>
+										<param name="texture" value="ring_face_big.png"/>
+										<param name="zoom" value="105"/>
+										<param name="center" value="155,90"/>
+										<param name="mid" value="155,155"/>
+										<param name="shown" value="Control.HasFocus(2791)"/>
+									</include>
+								</control>
 							</include>
 							<control type="group">
 								<visible>String.IsEqual(Window(Home).Property(lumen.mus.at),a) + String.IsEqual(Window(Home).Property(lumen.mus.a.kind),every) + !String.IsEmpty(Window(Home).Property(lumen.mus.a.rounds)) + !String.IsEmpty(Window(Home).Property(lumen.mus.a.rail))</visible>
@@ -1627,34 +1764,44 @@
 									<label>$INFO[Container(2791).ListItem.Property(letter)]</label>
 								</control>
 							</control>
-							<control type="group">
-								<left>0</left>
-								<top>500</top>
-								<animation effect="fade" start="100" end="0" time="0" condition="!String.IsEqual(Container(2792).ListItemAbsolute(0).Property(owner),Window(Home).Property(lumen.mus.a.key))">Conditional</animation>
-								<include content="L_RecAlbums">
-									<param name="id" value="2792"/>
-									<param name="cards" value="String.IsEqual(Window(Home).Property(lumen.mus.at),a) + String.IsEqual(Window(Home).Property(lumen.mus.a.kind),every) + !String.IsEmpty(Window(Home).Property(lumen.mus.a.line))"/>
-									<param name="path" value="$INFO[Window(Home).Property(lumen.mus.a.line)]"/>
-									<param name="back" value="2692"/>
-									<param name="down" value="noop"/>
-									<param name="focus" value="ClearProperty(lumen.mus.a.low,home)"/>
-									<param name="up" value="SetFocus(274$INFO[Window(Home).Property(lumen.mus.a.order)])"/>
-								</include>
-							</control>
-							<include content="L_GlideRing">
-								<param name="set" value="2792"/>
-								<param name="next" value="Container(2792).OnNext"/>
-								<param name="prev" value="Container(2792).OnPrevious"/>
-								<param name="left" value="20"/>
-								<param name="top" value="540"/>
-								<param name="shown" value="Control.HasFocus(2792)"/>
-								<param name="pitch" value="298"/>
-								<param name="w" value="290"/>
-								<param name="h" value="290"/>
-								<param name="texture" value="ring_square_cover.png"/>
-								<param name="zoom" value="105"/>
-								<param name="center" value="155,90"/>
-								<param name="mid" value="155,155"/>
+							<include content="L_NotLite" condition="String.IsEqual(Skin.String(lumen_all_page),row)">
+								<control type="group">
+									<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+										<include content="L_RecAnySlides_line">
+											<param name="side" value="a"/>
+											<param name="at" value="near"/>
+										</include>
+									</include>
+									<control type="group">
+										<left>0</left>
+										<top>500</top>
+										<animation effect="fade" start="100" end="0" time="0" condition="!String.IsEqual(Container(2792).ListItemAbsolute(0).Property(owner),Window(Home).Property(lumen.mus.a.key))">Conditional</animation>
+										<include content="L_RecAlbums">
+											<param name="id" value="2792"/>
+											<param name="cards" value="String.IsEqual(Window(Home).Property(lumen.mus.at),a) + String.IsEqual(Window(Home).Property(lumen.mus.a.kind),every) + !String.IsEmpty(Window(Home).Property(lumen.mus.a.line))"/>
+											<param name="path" value="$INFO[Window(Home).Property(lumen.mus.a.line)]"/>
+											<param name="back" value="2692"/>
+											<param name="down" value="noop"/>
+											<param name="focus" value="ClearProperty(lumen.mus.a.low,home)"/>
+											<param name="up" value="SetFocus(274$INFO[Window(Home).Property(lumen.mus.a.order)])"/>
+										</include>
+									</control>
+									<include content="L_GlideRing">
+										<param name="set" value="2792"/>
+										<param name="next" value="Container(2792).OnNext"/>
+										<param name="prev" value="Container(2792).OnPrevious"/>
+										<param name="left" value="20"/>
+										<param name="top" value="540"/>
+										<param name="shown" value="Control.HasFocus(2792)"/>
+										<param name="pitch" value="298"/>
+										<param name="w" value="290"/>
+										<param name="h" value="290"/>
+										<param name="texture" value="ring_square_cover.png"/>
+										<param name="zoom" value="105"/>
+										<param name="center" value="155,90"/>
+										<param name="mid" value="155,155"/>
+									</include>
+								</control>
 							</include>
 							<control type="group">
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.mus.a.line))</visible>
@@ -1681,34 +1828,44 @@
 									<label>$INFO[Container(2792).ListItem.Property(facts)]</label>
 								</control>
 							</control>
-							<control type="group">
-								<left>0</left>
-								<top>500</top>
-								<animation effect="fade" start="100" end="0" time="0" condition="!String.IsEqual(Container(2793).ListItemAbsolute(0).Property(owner),Window(Home).Property(lumen.mus.a.key))">Conditional</animation>
-								<include content="L_RecPeople">
-									<param name="id" value="2793"/>
-									<param name="cards" value="String.IsEqual(Window(Home).Property(lumen.mus.at),a) + String.IsEqual(Window(Home).Property(lumen.mus.a.kind),every) + !String.IsEmpty(Window(Home).Property(lumen.mus.a.faces))"/>
-									<param name="path" value="$INFO[Window(Home).Property(lumen.mus.a.faces)]"/>
-									<param name="back" value="2692"/>
-									<param name="down" value="noop"/>
-									<param name="focus" value="ClearProperty(lumen.mus.a.low,home)"/>
-									<param name="up" value="SetFocus(274$INFO[Window(Home).Property(lumen.mus.a.order)])"/>
-								</include>
-							</control>
-							<include content="L_GlideRing">
-								<param name="set" value="2793"/>
-								<param name="next" value="Container(2793).OnNext"/>
-								<param name="prev" value="Container(2793).OnPrevious"/>
-								<param name="left" value="20"/>
-								<param name="top" value="540"/>
-								<param name="shown" value="Control.HasFocus(2793)"/>
-								<param name="pitch" value="296"/>
-								<param name="w" value="280"/>
-								<param name="h" value="280"/>
-								<param name="texture" value="ring_face_big.png"/>
-								<param name="zoom" value="105"/>
-								<param name="center" value="150,90"/>
-								<param name="mid" value="150,150"/>
+							<include content="L_NotLite" condition="String.IsEqual(Skin.String(lumen_all_page),row)">
+								<control type="group">
+									<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+										<include content="L_RecAnySlides_line">
+											<param name="side" value="a"/>
+											<param name="at" value="near"/>
+										</include>
+									</include>
+									<control type="group">
+										<left>0</left>
+										<top>500</top>
+										<animation effect="fade" start="100" end="0" time="0" condition="!String.IsEqual(Container(2793).ListItemAbsolute(0).Property(owner),Window(Home).Property(lumen.mus.a.key))">Conditional</animation>
+										<include content="L_RecPeople">
+											<param name="id" value="2793"/>
+											<param name="cards" value="String.IsEqual(Window(Home).Property(lumen.mus.at),a) + String.IsEqual(Window(Home).Property(lumen.mus.a.kind),every) + !String.IsEmpty(Window(Home).Property(lumen.mus.a.faces))"/>
+											<param name="path" value="$INFO[Window(Home).Property(lumen.mus.a.faces)]"/>
+											<param name="back" value="2692"/>
+											<param name="down" value="noop"/>
+											<param name="focus" value="ClearProperty(lumen.mus.a.low,home)"/>
+											<param name="up" value="SetFocus(274$INFO[Window(Home).Property(lumen.mus.a.order)])"/>
+										</include>
+									</control>
+									<include content="L_GlideRing">
+										<param name="set" value="2793"/>
+										<param name="next" value="Container(2793).OnNext"/>
+										<param name="prev" value="Container(2793).OnPrevious"/>
+										<param name="left" value="20"/>
+										<param name="top" value="540"/>
+										<param name="shown" value="Control.HasFocus(2793)"/>
+										<param name="pitch" value="296"/>
+										<param name="w" value="280"/>
+										<param name="h" value="280"/>
+										<param name="texture" value="ring_face_big.png"/>
+										<param name="zoom" value="105"/>
+										<param name="center" value="150,90"/>
+										<param name="mid" value="150,150"/>
+									</include>
+								</control>
 							</include>
 							<control type="group">
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.mus.a.faces))</visible>
@@ -4721,32 +4878,42 @@
 								<label>$INFO[Window(Home).Property(lumen.mus.b.title)]$INFO[Window(Home).Property(lumen.mus.b.facts),  •  ]</label>
 								<visible>[!String.IsEmpty(Window(Home).Property(lumen.mus.b.line)) | !String.IsEmpty(Window(Home).Property(lumen.mus.b.faces))]</visible>
 							</control>
-							<control type="group">
-								<animation effect="fade" start="100" end="0" time="0" condition="!String.IsEqual(Container(2890).ListItemAbsolute(0).Property(owner),Window(Home).Property(lumen.mus.b.key))">Conditional</animation>
-								<include content="L_RecWall">
-									<param name="id" value="2890"/>
-									<param name="cards" value="String.IsEqual(Window(Home).Property(lumen.mus.at),b) + String.IsEqual(Window(Home).Property(lumen.mus.b.kind),every) + !String.IsEmpty(Window(Home).Property(lumen.mus.b.wall))"/>
-									<param name="path" value="$INFO[Window(Home).Property(lumen.mus.b.wall)]"/>
-									<param name="lettered" value="!String.IsEmpty(Window(Home).Property(lumen.mus.b.rail))"/>
-									<param name="letters" value="2897"/>
-									<param name="focus" value="ClearProperty(lumen.mus.b.low,home)"/>
-									<param name="up" value="SetFocus(284$INFO[Window(Home).Property(lumen.mus.b.order)])"/>
-								</include>
-							</control>
-							<include content="L_GlideRing">
-								<param name="wall" value="true"/>
-								<param name="of" value="2890"/>
-								<param name="left" value="20"/>
-								<param name="top" value="198"/>
-								<param name="pitch" value="298"/>
-								<param name="drop" value="372"/>
-								<param name="w" value="290"/>
-								<param name="h" value="290"/>
-								<param name="texture" value="ring_square_cover.png"/>
-								<param name="zoom" value="105"/>
-								<param name="center" value="155,90"/>
-								<param name="mid" value="155,155"/>
-								<param name="shown" value="Control.HasFocus(2890)"/>
+							<include content="L_NotLite" condition="![String.IsEqual(Skin.String(lumen_all_page),row)]">
+								<control type="group">
+									<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+										<include content="L_RecAnySlides_wall">
+											<param name="side" value="b"/>
+											<param name="at" value="near"/>
+										</include>
+									</include>
+									<control type="group">
+										<animation effect="fade" start="100" end="0" time="0" condition="!String.IsEqual(Container(2890).ListItemAbsolute(0).Property(owner),Window(Home).Property(lumen.mus.b.key))">Conditional</animation>
+										<include content="L_RecWall">
+											<param name="id" value="2890"/>
+											<param name="cards" value="String.IsEqual(Window(Home).Property(lumen.mus.at),b) + String.IsEqual(Window(Home).Property(lumen.mus.b.kind),every) + !String.IsEmpty(Window(Home).Property(lumen.mus.b.wall))"/>
+											<param name="path" value="$INFO[Window(Home).Property(lumen.mus.b.wall)]"/>
+											<param name="lettered" value="!String.IsEmpty(Window(Home).Property(lumen.mus.b.rail))"/>
+											<param name="letters" value="2897"/>
+											<param name="focus" value="ClearProperty(lumen.mus.b.low,home)"/>
+											<param name="up" value="SetFocus(284$INFO[Window(Home).Property(lumen.mus.b.order)])"/>
+										</include>
+									</control>
+									<include content="L_GlideRing">
+										<param name="wall" value="true"/>
+										<param name="of" value="2890"/>
+										<param name="left" value="20"/>
+										<param name="top" value="198"/>
+										<param name="pitch" value="298"/>
+										<param name="drop" value="372"/>
+										<param name="w" value="290"/>
+										<param name="h" value="290"/>
+										<param name="texture" value="ring_square_cover.png"/>
+										<param name="zoom" value="105"/>
+										<param name="center" value="155,90"/>
+										<param name="mid" value="155,155"/>
+										<param name="shown" value="Control.HasFocus(2890)"/>
+									</include>
+								</control>
 							</include>
 							<control type="group">
 								<visible>String.IsEqual(Window(Home).Property(lumen.mus.at),b) + String.IsEqual(Window(Home).Property(lumen.mus.b.kind),every) + !String.IsEmpty(Window(Home).Property(lumen.mus.b.wall)) + !String.IsEmpty(Window(Home).Property(lumen.mus.b.rail))</visible>
@@ -4897,32 +5064,42 @@
 									<label>$INFO[Container(2890).ListItem.Property(letter)]</label>
 								</control>
 							</control>
-							<control type="group">
-								<animation effect="fade" start="100" end="0" time="0" condition="!String.IsEqual(Container(2891).ListItemAbsolute(0).Property(owner),Window(Home).Property(lumen.mus.b.key))">Conditional</animation>
-								<include content="L_RecRounds">
-									<param name="id" value="2891"/>
-									<param name="cards" value="String.IsEqual(Window(Home).Property(lumen.mus.at),b) + String.IsEqual(Window(Home).Property(lumen.mus.b.kind),every) + !String.IsEmpty(Window(Home).Property(lumen.mus.b.rounds))"/>
-									<param name="path" value="$INFO[Window(Home).Property(lumen.mus.b.rounds)]"/>
-									<param name="lettered" value="!String.IsEmpty(Window(Home).Property(lumen.mus.b.rail))"/>
-									<param name="letters" value="2898"/>
-									<param name="focus" value="ClearProperty(lumen.mus.b.low,home)"/>
-									<param name="up" value="SetFocus(284$INFO[Window(Home).Property(lumen.mus.b.order)])"/>
-								</include>
-							</control>
-							<include content="L_GlideRing">
-								<param name="wall" value="true"/>
-								<param name="of" value="2891"/>
-								<param name="left" value="20"/>
-								<param name="top" value="198"/>
-								<param name="pitch" value="298"/>
-								<param name="drop" value="372"/>
-								<param name="w" value="290"/>
-								<param name="h" value="290"/>
-								<param name="texture" value="ring_face_big.png"/>
-								<param name="zoom" value="105"/>
-								<param name="center" value="155,90"/>
-								<param name="mid" value="155,155"/>
-								<param name="shown" value="Control.HasFocus(2891)"/>
+							<include content="L_NotLite" condition="![String.IsEqual(Skin.String(lumen_all_page),row)]">
+								<control type="group">
+									<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+										<include content="L_RecAnySlides_wall">
+											<param name="side" value="b"/>
+											<param name="at" value="near"/>
+										</include>
+									</include>
+									<control type="group">
+										<animation effect="fade" start="100" end="0" time="0" condition="!String.IsEqual(Container(2891).ListItemAbsolute(0).Property(owner),Window(Home).Property(lumen.mus.b.key))">Conditional</animation>
+										<include content="L_RecRounds">
+											<param name="id" value="2891"/>
+											<param name="cards" value="String.IsEqual(Window(Home).Property(lumen.mus.at),b) + String.IsEqual(Window(Home).Property(lumen.mus.b.kind),every) + !String.IsEmpty(Window(Home).Property(lumen.mus.b.rounds))"/>
+											<param name="path" value="$INFO[Window(Home).Property(lumen.mus.b.rounds)]"/>
+											<param name="lettered" value="!String.IsEmpty(Window(Home).Property(lumen.mus.b.rail))"/>
+											<param name="letters" value="2898"/>
+											<param name="focus" value="ClearProperty(lumen.mus.b.low,home)"/>
+											<param name="up" value="SetFocus(284$INFO[Window(Home).Property(lumen.mus.b.order)])"/>
+										</include>
+									</control>
+									<include content="L_GlideRing">
+										<param name="wall" value="true"/>
+										<param name="of" value="2891"/>
+										<param name="left" value="20"/>
+										<param name="top" value="198"/>
+										<param name="pitch" value="298"/>
+										<param name="drop" value="372"/>
+										<param name="w" value="290"/>
+										<param name="h" value="290"/>
+										<param name="texture" value="ring_face_big.png"/>
+										<param name="zoom" value="105"/>
+										<param name="center" value="155,90"/>
+										<param name="mid" value="155,155"/>
+										<param name="shown" value="Control.HasFocus(2891)"/>
+									</include>
+								</control>
 							</include>
 							<control type="group">
 								<visible>String.IsEqual(Window(Home).Property(lumen.mus.at),b) + String.IsEqual(Window(Home).Property(lumen.mus.b.kind),every) + !String.IsEmpty(Window(Home).Property(lumen.mus.b.rounds)) + !String.IsEmpty(Window(Home).Property(lumen.mus.b.rail))</visible>
@@ -5073,34 +5250,44 @@
 									<label>$INFO[Container(2891).ListItem.Property(letter)]</label>
 								</control>
 							</control>
-							<control type="group">
-								<left>0</left>
-								<top>500</top>
-								<animation effect="fade" start="100" end="0" time="0" condition="!String.IsEqual(Container(2892).ListItemAbsolute(0).Property(owner),Window(Home).Property(lumen.mus.b.key))">Conditional</animation>
-								<include content="L_RecAlbums">
-									<param name="id" value="2892"/>
-									<param name="cards" value="String.IsEqual(Window(Home).Property(lumen.mus.at),b) + String.IsEqual(Window(Home).Property(lumen.mus.b.kind),every) + !String.IsEmpty(Window(Home).Property(lumen.mus.b.line))"/>
-									<param name="path" value="$INFO[Window(Home).Property(lumen.mus.b.line)]"/>
-									<param name="back" value="2692"/>
-									<param name="down" value="noop"/>
-									<param name="focus" value="ClearProperty(lumen.mus.b.low,home)"/>
-									<param name="up" value="SetFocus(284$INFO[Window(Home).Property(lumen.mus.b.order)])"/>
-								</include>
-							</control>
-							<include content="L_GlideRing">
-								<param name="set" value="2892"/>
-								<param name="next" value="Container(2892).OnNext"/>
-								<param name="prev" value="Container(2892).OnPrevious"/>
-								<param name="left" value="20"/>
-								<param name="top" value="540"/>
-								<param name="shown" value="Control.HasFocus(2892)"/>
-								<param name="pitch" value="298"/>
-								<param name="w" value="290"/>
-								<param name="h" value="290"/>
-								<param name="texture" value="ring_square_cover.png"/>
-								<param name="zoom" value="105"/>
-								<param name="center" value="155,90"/>
-								<param name="mid" value="155,155"/>
+							<include content="L_NotLite" condition="String.IsEqual(Skin.String(lumen_all_page),row)">
+								<control type="group">
+									<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+										<include content="L_RecAnySlides_line">
+											<param name="side" value="b"/>
+											<param name="at" value="near"/>
+										</include>
+									</include>
+									<control type="group">
+										<left>0</left>
+										<top>500</top>
+										<animation effect="fade" start="100" end="0" time="0" condition="!String.IsEqual(Container(2892).ListItemAbsolute(0).Property(owner),Window(Home).Property(lumen.mus.b.key))">Conditional</animation>
+										<include content="L_RecAlbums">
+											<param name="id" value="2892"/>
+											<param name="cards" value="String.IsEqual(Window(Home).Property(lumen.mus.at),b) + String.IsEqual(Window(Home).Property(lumen.mus.b.kind),every) + !String.IsEmpty(Window(Home).Property(lumen.mus.b.line))"/>
+											<param name="path" value="$INFO[Window(Home).Property(lumen.mus.b.line)]"/>
+											<param name="back" value="2692"/>
+											<param name="down" value="noop"/>
+											<param name="focus" value="ClearProperty(lumen.mus.b.low,home)"/>
+											<param name="up" value="SetFocus(284$INFO[Window(Home).Property(lumen.mus.b.order)])"/>
+										</include>
+									</control>
+									<include content="L_GlideRing">
+										<param name="set" value="2892"/>
+										<param name="next" value="Container(2892).OnNext"/>
+										<param name="prev" value="Container(2892).OnPrevious"/>
+										<param name="left" value="20"/>
+										<param name="top" value="540"/>
+										<param name="shown" value="Control.HasFocus(2892)"/>
+										<param name="pitch" value="298"/>
+										<param name="w" value="290"/>
+										<param name="h" value="290"/>
+										<param name="texture" value="ring_square_cover.png"/>
+										<param name="zoom" value="105"/>
+										<param name="center" value="155,90"/>
+										<param name="mid" value="155,155"/>
+									</include>
+								</control>
 							</include>
 							<control type="group">
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.mus.b.line))</visible>
@@ -5127,34 +5314,44 @@
 									<label>$INFO[Container(2892).ListItem.Property(facts)]</label>
 								</control>
 							</control>
-							<control type="group">
-								<left>0</left>
-								<top>500</top>
-								<animation effect="fade" start="100" end="0" time="0" condition="!String.IsEqual(Container(2893).ListItemAbsolute(0).Property(owner),Window(Home).Property(lumen.mus.b.key))">Conditional</animation>
-								<include content="L_RecPeople">
-									<param name="id" value="2893"/>
-									<param name="cards" value="String.IsEqual(Window(Home).Property(lumen.mus.at),b) + String.IsEqual(Window(Home).Property(lumen.mus.b.kind),every) + !String.IsEmpty(Window(Home).Property(lumen.mus.b.faces))"/>
-									<param name="path" value="$INFO[Window(Home).Property(lumen.mus.b.faces)]"/>
-									<param name="back" value="2692"/>
-									<param name="down" value="noop"/>
-									<param name="focus" value="ClearProperty(lumen.mus.b.low,home)"/>
-									<param name="up" value="SetFocus(284$INFO[Window(Home).Property(lumen.mus.b.order)])"/>
-								</include>
-							</control>
-							<include content="L_GlideRing">
-								<param name="set" value="2893"/>
-								<param name="next" value="Container(2893).OnNext"/>
-								<param name="prev" value="Container(2893).OnPrevious"/>
-								<param name="left" value="20"/>
-								<param name="top" value="540"/>
-								<param name="shown" value="Control.HasFocus(2893)"/>
-								<param name="pitch" value="296"/>
-								<param name="w" value="280"/>
-								<param name="h" value="280"/>
-								<param name="texture" value="ring_face_big.png"/>
-								<param name="zoom" value="105"/>
-								<param name="center" value="150,90"/>
-								<param name="mid" value="150,150"/>
+							<include content="L_NotLite" condition="String.IsEqual(Skin.String(lumen_all_page),row)">
+								<control type="group">
+									<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+										<include content="L_RecAnySlides_line">
+											<param name="side" value="b"/>
+											<param name="at" value="near"/>
+										</include>
+									</include>
+									<control type="group">
+										<left>0</left>
+										<top>500</top>
+										<animation effect="fade" start="100" end="0" time="0" condition="!String.IsEqual(Container(2893).ListItemAbsolute(0).Property(owner),Window(Home).Property(lumen.mus.b.key))">Conditional</animation>
+										<include content="L_RecPeople">
+											<param name="id" value="2893"/>
+											<param name="cards" value="String.IsEqual(Window(Home).Property(lumen.mus.at),b) + String.IsEqual(Window(Home).Property(lumen.mus.b.kind),every) + !String.IsEmpty(Window(Home).Property(lumen.mus.b.faces))"/>
+											<param name="path" value="$INFO[Window(Home).Property(lumen.mus.b.faces)]"/>
+											<param name="back" value="2692"/>
+											<param name="down" value="noop"/>
+											<param name="focus" value="ClearProperty(lumen.mus.b.low,home)"/>
+											<param name="up" value="SetFocus(284$INFO[Window(Home).Property(lumen.mus.b.order)])"/>
+										</include>
+									</control>
+									<include content="L_GlideRing">
+										<param name="set" value="2893"/>
+										<param name="next" value="Container(2893).OnNext"/>
+										<param name="prev" value="Container(2893).OnPrevious"/>
+										<param name="left" value="20"/>
+										<param name="top" value="540"/>
+										<param name="shown" value="Control.HasFocus(2893)"/>
+										<param name="pitch" value="296"/>
+										<param name="w" value="280"/>
+										<param name="h" value="280"/>
+										<param name="texture" value="ring_face_big.png"/>
+										<param name="zoom" value="105"/>
+										<param name="center" value="150,90"/>
+										<param name="mid" value="150,150"/>
+									</include>
+								</control>
 							</include>
 							<control type="group">
 								<visible>!String.IsEmpty(Window(Home).Property(lumen.mus.b.faces))</visible>
@@ -7583,8 +7780,8 @@
 			<control type="group">
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.mus.at))</visible>
 				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
-					<animation effect="fade" start="100" end="0" time="200" reversible="false">Hidden</animation>
-					<animation effect="fade" start="0" end="100" time="260" reversible="false">Visible</animation>
+					<animation effect="fade" start="100" end="0" time="200" reversible="false" condition="[String.IsEmpty(Window(Home).Property(lumen.mus.veil)) | !String.IsEmpty(Window(Home).Property(lumen.mus.over))]">Hidden</animation>
+					<animation effect="fade" start="0" end="100" time="260" reversible="false" condition="[String.IsEmpty(Window(Home).Property(lumen.mus.veil)) | !String.IsEmpty(Window(Home).Property(lumen.mus.over))]">Visible</animation>
 				</include>
 				<control type="group">
 					<visible>Player.HasAudio</visible>
@@ -7852,6 +8049,7 @@
 				<visible>String.IsEqual(Window(Home).Property(lumen.mus.at),a)</visible>
 				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 					<animation effect="fade" start="100" end="100" time="320" reversible="false">Hidden</animation>
+					<animation effect="fade" start="0" end="100" time="260" reversible="false" condition="![!String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + [$EXP[L_RecIn_a] | $EXP[L_RecOut_a]]] + [String.IsEmpty(Window(Home).Property(lumen.mus.veil)) | !String.IsEmpty(Window(Home).Property(lumen.mus.over))]">Visible</animation>
 				</include>
 				<control type="group">
 					<visible>[String.IsEqual(Window(Home).Property(lumen.mus.a.kind),album) | String.IsEqual(Window(Home).Property(lumen.mus.a.kind),playlist)]</visible>
@@ -7877,8 +8075,10 @@
 					</include>
 					<control type="group">
 						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
-							<animation effect="fade" start="0" end="100" time="260" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.mus.at),a) + ![!String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + [$EXP[L_RecIn_a] | $EXP[L_RecOut_a]]]">Conditional</animation>
-							<animation effect="fade" start="100" end="0" time="200" reversible="false" condition="!String.IsEqual(Window(Home).Property(lumen.mus.at),a) + ![!String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + [$EXP[L_RecIn_a] | $EXP[L_RecOut_a]]]">Conditional</animation>
+							<animation effect="fade" start="100" end="0" time="200" reversible="false" condition="!String.IsEqual(Window(Home).Property(lumen.mus.at),a) + ![!String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + [$EXP[L_RecIn_a] | $EXP[L_RecOut_a]]] + [String.IsEmpty(Window(Home).Property(lumen.mus.veil)) | !String.IsEmpty(Window(Home).Property(lumen.mus.over))]">Conditional</animation>
+							<animation effect="fade" start="100" end="0" time="0" reversible="false" condition="!String.IsEqual(Window(Home).Property(lumen.mus.at),a) + ![!String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + [$EXP[L_RecIn_a] | $EXP[L_RecOut_a]]] + ![String.IsEmpty(Window(Home).Property(lumen.mus.veil)) | !String.IsEmpty(Window(Home).Property(lumen.mus.over))]">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="180" reversible="false" condition="$EXP[L_RecIn_a] + !String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + !String.IsEmpty(Window(Home).Property(lumen.mus.other))">Conditional</animation>
+							<animation effect="fade" start="100" end="0" time="180" reversible="false" delay="140" condition="$EXP[L_RecOut_a] + !String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + !String.IsEmpty(Window(Home).Property(lumen.mus.other))">Conditional</animation>
 						</include>
 						<control type="group">
 							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
@@ -7924,9 +8124,10 @@
 			<visible>String.IsEqual(Window(Home).Property(lumen.mus.at),a)</visible>
 			<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 				<animation effect="fade" start="100" end="100" time="320" reversible="false">Hidden</animation>
+				<animation effect="fade" start="0" end="100" time="260" reversible="false" condition="![!String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + [$EXP[L_RecIn_a] | $EXP[L_RecOut_a]]] + [String.IsEmpty(Window(Home).Property(lumen.mus.veil)) | !String.IsEmpty(Window(Home).Property(lumen.mus.over))]">Visible</animation>
 			</include>
 			<control type="group">
-				<visible>[String.IsEqual(Window(Home).Property(lumen.mus.a.kind),genre) + !String.IsEqual(Skin.String(lumen_artist_page),wide)] | [String.IsEqual(Skin.String(lumen_album_page),below) + [String.IsEqual(Window(Home).Property(lumen.mus.a.kind),album) | String.IsEqual(Window(Home).Property(lumen.mus.a.kind),playlist)]]</visible>
+				<visible>[[String.IsEqual(Window(Home).Property(lumen.mus.a.kind),genre)] + !String.IsEqual(Skin.String(lumen_artist_page),wide)] | [String.IsEqual(Skin.String(lumen_album_page),below) + [String.IsEqual(Window(Home).Property(lumen.mus.a.kind),album) | String.IsEqual(Window(Home).Property(lumen.mus.a.kind),playlist)]]</visible>
 				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 					<animation effect="slide" start="0,0" end="0,-560" time="260" reversible="false" tween="cubic" easing="out" condition="!String.IsEmpty(Window(Home).Property(lumen.mus.a.low)) + String.IsEqual(Window(Home).Property(lumen.mus.a.kind),album)">Conditional</animation>
 					<animation effect="slide" start="0,-560" end="0,0" time="260" reversible="false" tween="cubic" easing="out" condition="![!String.IsEmpty(Window(Home).Property(lumen.mus.a.low)) + String.IsEqual(Window(Home).Property(lumen.mus.a.kind),album)]">Conditional</animation>
@@ -7949,8 +8150,10 @@
 				</include>
 				<control type="group">
 					<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
-						<animation effect="fade" start="0" end="100" time="260" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.mus.at),a) + ![!String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + [$EXP[L_RecIn_a] | $EXP[L_RecOut_a]]]">Conditional</animation>
-						<animation effect="fade" start="100" end="0" time="200" reversible="false" condition="!String.IsEqual(Window(Home).Property(lumen.mus.at),a) + ![!String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + [$EXP[L_RecIn_a] | $EXP[L_RecOut_a]]]">Conditional</animation>
+						<animation effect="fade" start="100" end="0" time="200" reversible="false" condition="!String.IsEqual(Window(Home).Property(lumen.mus.at),a) + ![!String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + [$EXP[L_RecIn_a] | $EXP[L_RecOut_a]]] + [String.IsEmpty(Window(Home).Property(lumen.mus.veil)) | !String.IsEmpty(Window(Home).Property(lumen.mus.over))]">Conditional</animation>
+						<animation effect="fade" start="100" end="0" time="0" reversible="false" condition="!String.IsEqual(Window(Home).Property(lumen.mus.at),a) + ![!String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + [$EXP[L_RecIn_a] | $EXP[L_RecOut_a]]] + ![String.IsEmpty(Window(Home).Property(lumen.mus.veil)) | !String.IsEmpty(Window(Home).Property(lumen.mus.over))]">Conditional</animation>
+						<animation effect="fade" start="0" end="100" time="180" reversible="false" condition="$EXP[L_RecIn_a] + !String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + !String.IsEmpty(Window(Home).Property(lumen.mus.other))">Conditional</animation>
+						<animation effect="fade" start="100" end="0" time="180" reversible="false" delay="140" condition="$EXP[L_RecOut_a] + !String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + !String.IsEmpty(Window(Home).Property(lumen.mus.other))">Conditional</animation>
 					</include>
 					<control type="group">
 						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
@@ -7995,9 +8198,10 @@
 			<visible>String.IsEqual(Window(Home).Property(lumen.mus.at),a)</visible>
 			<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 				<animation effect="fade" start="100" end="100" time="320" reversible="false">Hidden</animation>
+				<animation effect="fade" start="0" end="100" time="260" reversible="false" condition="![!String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + [$EXP[L_RecIn_a] | $EXP[L_RecOut_a]]] + [String.IsEmpty(Window(Home).Property(lumen.mus.veil)) | !String.IsEmpty(Window(Home).Property(lumen.mus.over))]">Visible</animation>
 			</include>
 			<control type="group">
-				<visible>String.IsEqual(Window(Home).Property(lumen.mus.a.kind),artist) + ![String.IsEqual(Skin.String(lumen_artist_page),wide) + !String.IsEmpty(Window(Home).Property(lumen.mus.a.wide))]</visible>
+				<visible>[String.IsEqual(Window(Home).Property(lumen.mus.a.kind),artist)] + ![String.IsEqual(Skin.String(lumen_artist_page),wide) + !String.IsEmpty(Window(Home).Property(lumen.mus.a.wide))]</visible>
 				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 					<animation effect="slide" start="0,0" end="0,-560" time="260" reversible="false" tween="cubic" easing="out" condition="!String.IsEmpty(Window(Home).Property(lumen.mus.a.low)) + String.IsEqual(Window(Home).Property(lumen.mus.a.kind),album)">Conditional</animation>
 					<animation effect="slide" start="0,-560" end="0,0" time="260" reversible="false" tween="cubic" easing="out" condition="![!String.IsEmpty(Window(Home).Property(lumen.mus.a.low)) + String.IsEqual(Window(Home).Property(lumen.mus.a.kind),album)]">Conditional</animation>
@@ -8020,8 +8224,10 @@
 				</include>
 				<control type="group">
 					<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
-						<animation effect="fade" start="0" end="100" time="260" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.mus.at),a) + ![!String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + [$EXP[L_RecIn_a] | $EXP[L_RecOut_a]]]">Conditional</animation>
-						<animation effect="fade" start="100" end="0" time="200" reversible="false" condition="!String.IsEqual(Window(Home).Property(lumen.mus.at),a) + ![!String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + [$EXP[L_RecIn_a] | $EXP[L_RecOut_a]]]">Conditional</animation>
+						<animation effect="fade" start="100" end="0" time="200" reversible="false" condition="!String.IsEqual(Window(Home).Property(lumen.mus.at),a) + ![!String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + [$EXP[L_RecIn_a] | $EXP[L_RecOut_a]]] + [String.IsEmpty(Window(Home).Property(lumen.mus.veil)) | !String.IsEmpty(Window(Home).Property(lumen.mus.over))]">Conditional</animation>
+						<animation effect="fade" start="100" end="0" time="0" reversible="false" condition="!String.IsEqual(Window(Home).Property(lumen.mus.at),a) + ![!String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + [$EXP[L_RecIn_a] | $EXP[L_RecOut_a]]] + ![String.IsEmpty(Window(Home).Property(lumen.mus.veil)) | !String.IsEmpty(Window(Home).Property(lumen.mus.over))]">Conditional</animation>
+						<animation effect="fade" start="0" end="100" time="180" reversible="false" condition="$EXP[L_RecIn_a] + !String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + !String.IsEmpty(Window(Home).Property(lumen.mus.other))">Conditional</animation>
+						<animation effect="fade" start="100" end="0" time="180" reversible="false" delay="140" condition="$EXP[L_RecOut_a] + !String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + !String.IsEmpty(Window(Home).Property(lumen.mus.other))">Conditional</animation>
 					</include>
 					<control type="group">
 						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
@@ -8062,11 +8268,261 @@
 				</control>
 			</control>
 		</control>
+		<include content="L_NotLite" condition="String.IsEqual(Skin.String(lumen_artist_page),wide)">
+			<control type="group">
+				<visible>String.IsEqual(Window(Home).Property(lumen.mus.at),a)</visible>
+				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+					<animation effect="fade" start="100" end="100" time="320" reversible="false">Hidden</animation>
+				</include>
+				<control type="group">
+					<visible>[String.IsEqual(Window(Home).Property(lumen.mus.a.kind),artist) + !String.IsEmpty(Window(Home).Property(lumen.mus.a.wide)) | String.IsEqual(Window(Home).Property(lumen.mus.a.kind),genre)] + [!String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + [$EXP[L_RecIn_a] | $EXP[L_RecOut_a]]] + !Skin.HasSetting(lumen_lite)</visible>
+					<control type="group">
+						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+							<animation effect="fade" start="100" end="0" time="320" reversible="false" tween="cubic" easing="in" condition="$EXP[L_RecIn_a] + !String.IsEmpty(Window(Home).Property(lumen.mus.spot))">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="140" reversible="false" condition="$EXP[L_RecOut_a] + !String.IsEmpty(Window(Home).Property(lumen.mus.spot))">Conditional</animation>
+						</include>
+						<control type="group">
+							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+								<include content="L_RecAnySlides_wide">
+									<param name="side" value="a"/>
+									<param name="at" value="near"/>
+								</include>
+							</include>
+							<control type="group">
+								<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+									<include content="L_RecAnySizes_wide">
+										<param name="side" value="a"/>
+										<param name="at" value="near"/>
+									</include>
+								</include>
+								<control type="group">
+									<visible>String.IsEqual(Window(Home).Property(lumen.mus.a.kind),artist)</visible>
+									<control type="image">
+										<left>1010</left>
+										<top>20</top>
+										<width>720</width>
+										<height>720</height>
+										<texture diffuse="lumen/mask_round.png" colordiffuse="FF26262B">lumen/white.png</texture>
+									</control>
+									<control type="image">
+										<left>1170</left>
+										<top>180</top>
+										<width>400</width>
+										<height>400</height>
+										<texture>$INFO[Window(Home).Property(lumen.mus.a.icon)]</texture>
+									</control>
+									<control type="image">
+										<left>1010</left>
+										<top>20</top>
+										<width>720</width>
+										<height>720</height>
+										<aspectratio scalediffuse="false">scale</aspectratio>
+										<texture background="true" diffuse="lumen/mask_round.png">$INFO[Window(Home).Property(lumen.mus.a.cover)]</texture>
+									</control>
+								</control>
+								<control type="group">
+									<visible>![String.IsEqual(Window(Home).Property(lumen.mus.a.kind),artist)]</visible>
+									<control type="image">
+										<left>1010</left>
+										<top>20</top>
+										<width>720</width>
+										<height>720</height>
+										<texture diffuse="lumen/mask_sleeve.png" colordiffuse="FF26262B">lumen/white.png</texture>
+									</control>
+									<control type="image">
+										<left>1170</left>
+										<top>180</top>
+										<width>400</width>
+										<height>400</height>
+										<texture>$INFO[Window(Home).Property(lumen.mus.a.icon)]</texture>
+									</control>
+									<control type="image">
+										<left>1010</left>
+										<top>20</top>
+										<width>720</width>
+										<height>720</height>
+										<aspectratio scalediffuse="false">scale</aspectratio>
+										<texture background="true" diffuse="lumen/mask_sleeve.png">$INFO[Window(Home).Property(lumen.mus.a.cover)]</texture>
+									</control>
+								</control>
+							</control>
+						</control>
+					</control>
+				</control>
+			</control>
+		</include>
+		<include content="L_NotLite" condition="![String.IsEqual(Skin.String(lumen_all_page),row)]">
+			<control type="group">
+				<visible>String.IsEqual(Window(Home).Property(lumen.mus.at),a)</visible>
+				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+					<animation effect="fade" start="100" end="100" time="320" reversible="false">Hidden</animation>
+				</include>
+				<control type="group">
+					<visible>String.IsEqual(Window(Home).Property(lumen.mus.a.kind),every) + [!String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + [$EXP[L_RecIn_a] | $EXP[L_RecOut_a]]] + !Skin.HasSetting(lumen_lite)</visible>
+					<control type="group">
+						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+							<animation effect="fade" start="100" end="0" time="320" reversible="false" tween="cubic" easing="in" condition="$EXP[L_RecIn_a] + !String.IsEmpty(Window(Home).Property(lumen.mus.spot))">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="140" reversible="false" condition="$EXP[L_RecOut_a] + !String.IsEmpty(Window(Home).Property(lumen.mus.spot))">Conditional</animation>
+						</include>
+						<control type="group">
+							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+								<include content="L_RecAnySlides_wall">
+									<param name="side" value="a"/>
+									<param name="at" value="near"/>
+								</include>
+							</include>
+							<control type="group">
+								<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+									<include content="L_RecAnySizes_wall">
+										<param name="side" value="a"/>
+										<param name="at" value="near"/>
+									</include>
+								</include>
+								<control type="group">
+									<visible>[!String.IsEmpty(Window(Home).Property(lumen.mus.a.rounds)) | !String.IsEmpty(Window(Home).Property(lumen.mus.a.faces))]</visible>
+									<control type="image">
+										<left>33</left>
+										<top>214</top>
+										<width>284</width>
+										<height>284</height>
+										<texture diffuse="lumen/mask_round.png" colordiffuse="FF26262B">lumen/white.png</texture>
+									</control>
+									<control type="image">
+										<left>96</left>
+										<top>277</top>
+										<width>157</width>
+										<height>157</height>
+										<texture>$INFO[Window(Home).Property(lumen.mus.a.icon)]</texture>
+									</control>
+									<control type="image">
+										<left>33</left>
+										<top>214</top>
+										<width>284</width>
+										<height>284</height>
+										<aspectratio scalediffuse="false">scale</aspectratio>
+										<texture background="true" diffuse="lumen/mask_round.png">$INFO[Window(Home).Property(lumen.mus.a.cover)]</texture>
+									</control>
+								</control>
+								<control type="group">
+									<visible>![[!String.IsEmpty(Window(Home).Property(lumen.mus.a.rounds)) | !String.IsEmpty(Window(Home).Property(lumen.mus.a.faces))]]</visible>
+									<control type="image">
+										<left>33</left>
+										<top>214</top>
+										<width>284</width>
+										<height>284</height>
+										<texture diffuse="lumen/mask_record.png" colordiffuse="FF26262B">lumen/white.png</texture>
+									</control>
+									<control type="image">
+										<left>96</left>
+										<top>277</top>
+										<width>157</width>
+										<height>157</height>
+										<texture>$INFO[Window(Home).Property(lumen.mus.a.icon)]</texture>
+									</control>
+									<control type="image">
+										<left>33</left>
+										<top>214</top>
+										<width>284</width>
+										<height>284</height>
+										<aspectratio scalediffuse="false">scale</aspectratio>
+										<texture background="true" diffuse="lumen/mask_record.png">$INFO[Window(Home).Property(lumen.mus.a.cover)]</texture>
+									</control>
+								</control>
+							</control>
+						</control>
+					</control>
+				</control>
+			</control>
+		</include>
+		<include content="L_NotLite" condition="String.IsEqual(Skin.String(lumen_all_page),row)">
+			<control type="group">
+				<visible>String.IsEqual(Window(Home).Property(lumen.mus.at),a)</visible>
+				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+					<animation effect="fade" start="100" end="100" time="320" reversible="false">Hidden</animation>
+				</include>
+				<control type="group">
+					<visible>String.IsEqual(Window(Home).Property(lumen.mus.a.kind),every) + [!String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + [$EXP[L_RecIn_a] | $EXP[L_RecOut_a]]] + !Skin.HasSetting(lumen_lite)</visible>
+					<control type="group">
+						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+							<animation effect="fade" start="100" end="0" time="320" reversible="false" tween="cubic" easing="in" condition="$EXP[L_RecIn_a] + !String.IsEmpty(Window(Home).Property(lumen.mus.spot))">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="140" reversible="false" condition="$EXP[L_RecOut_a] + !String.IsEmpty(Window(Home).Property(lumen.mus.spot))">Conditional</animation>
+						</include>
+						<control type="group">
+							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+								<include content="L_RecAnySlides_line">
+									<param name="side" value="a"/>
+									<param name="at" value="near"/>
+								</include>
+							</include>
+							<control type="group">
+								<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+									<include content="L_RecAnySizes_line">
+										<param name="side" value="a"/>
+										<param name="at" value="near"/>
+									</include>
+								</include>
+								<control type="group">
+									<visible>[!String.IsEmpty(Window(Home).Property(lumen.mus.a.rounds)) | !String.IsEmpty(Window(Home).Property(lumen.mus.a.faces))]</visible>
+									<control type="image">
+										<left>33</left>
+										<top>556</top>
+										<width>284</width>
+										<height>284</height>
+										<texture diffuse="lumen/mask_round.png" colordiffuse="FF26262B">lumen/white.png</texture>
+									</control>
+									<control type="image">
+										<left>96</left>
+										<top>619</top>
+										<width>157</width>
+										<height>157</height>
+										<texture>$INFO[Window(Home).Property(lumen.mus.a.icon)]</texture>
+									</control>
+									<control type="image">
+										<left>33</left>
+										<top>556</top>
+										<width>284</width>
+										<height>284</height>
+										<aspectratio scalediffuse="false">scale</aspectratio>
+										<texture background="true" diffuse="lumen/mask_round.png">$INFO[Window(Home).Property(lumen.mus.a.cover)]</texture>
+									</control>
+								</control>
+								<control type="group">
+									<visible>![[!String.IsEmpty(Window(Home).Property(lumen.mus.a.rounds)) | !String.IsEmpty(Window(Home).Property(lumen.mus.a.faces))]]</visible>
+									<control type="image">
+										<left>33</left>
+										<top>556</top>
+										<width>284</width>
+										<height>284</height>
+										<texture diffuse="lumen/mask_record.png" colordiffuse="FF26262B">lumen/white.png</texture>
+									</control>
+									<control type="image">
+										<left>96</left>
+										<top>619</top>
+										<width>157</width>
+										<height>157</height>
+										<texture>$INFO[Window(Home).Property(lumen.mus.a.icon)]</texture>
+									</control>
+									<control type="image">
+										<left>33</left>
+										<top>556</top>
+										<width>284</width>
+										<height>284</height>
+										<aspectratio scalediffuse="false">scale</aspectratio>
+										<texture background="true" diffuse="lumen/mask_record.png">$INFO[Window(Home).Property(lumen.mus.a.cover)]</texture>
+									</control>
+								</control>
+							</control>
+						</control>
+					</control>
+				</control>
+			</control>
+		</include>
 		<include content="L_NotLite" condition="![String.IsEqual(Skin.String(lumen_album_page),below)]">
 			<control type="group">
 				<visible>String.IsEqual(Window(Home).Property(lumen.mus.at),b)</visible>
 				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 					<animation effect="fade" start="100" end="100" time="320" reversible="false">Hidden</animation>
+					<animation effect="fade" start="0" end="100" time="260" reversible="false" condition="![!String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + [$EXP[L_RecIn_b] | $EXP[L_RecOut_b]]] + [String.IsEmpty(Window(Home).Property(lumen.mus.veil)) | !String.IsEmpty(Window(Home).Property(lumen.mus.over))]">Visible</animation>
 				</include>
 				<control type="group">
 					<visible>[String.IsEqual(Window(Home).Property(lumen.mus.b.kind),album) | String.IsEqual(Window(Home).Property(lumen.mus.b.kind),playlist)]</visible>
@@ -8092,8 +8548,10 @@
 					</include>
 					<control type="group">
 						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
-							<animation effect="fade" start="0" end="100" time="260" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.mus.at),b) + ![!String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + [$EXP[L_RecIn_b] | $EXP[L_RecOut_b]]]">Conditional</animation>
-							<animation effect="fade" start="100" end="0" time="200" reversible="false" condition="!String.IsEqual(Window(Home).Property(lumen.mus.at),b) + ![!String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + [$EXP[L_RecIn_b] | $EXP[L_RecOut_b]]]">Conditional</animation>
+							<animation effect="fade" start="100" end="0" time="200" reversible="false" condition="!String.IsEqual(Window(Home).Property(lumen.mus.at),b) + ![!String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + [$EXP[L_RecIn_b] | $EXP[L_RecOut_b]]] + [String.IsEmpty(Window(Home).Property(lumen.mus.veil)) | !String.IsEmpty(Window(Home).Property(lumen.mus.over))]">Conditional</animation>
+							<animation effect="fade" start="100" end="0" time="0" reversible="false" condition="!String.IsEqual(Window(Home).Property(lumen.mus.at),b) + ![!String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + [$EXP[L_RecIn_b] | $EXP[L_RecOut_b]]] + ![String.IsEmpty(Window(Home).Property(lumen.mus.veil)) | !String.IsEmpty(Window(Home).Property(lumen.mus.over))]">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="180" reversible="false" condition="$EXP[L_RecIn_b] + !String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + !String.IsEmpty(Window(Home).Property(lumen.mus.other))">Conditional</animation>
+							<animation effect="fade" start="100" end="0" time="180" reversible="false" delay="140" condition="$EXP[L_RecOut_b] + !String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + !String.IsEmpty(Window(Home).Property(lumen.mus.other))">Conditional</animation>
 						</include>
 						<control type="group">
 							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
@@ -8139,9 +8597,10 @@
 			<visible>String.IsEqual(Window(Home).Property(lumen.mus.at),b)</visible>
 			<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 				<animation effect="fade" start="100" end="100" time="320" reversible="false">Hidden</animation>
+				<animation effect="fade" start="0" end="100" time="260" reversible="false" condition="![!String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + [$EXP[L_RecIn_b] | $EXP[L_RecOut_b]]] + [String.IsEmpty(Window(Home).Property(lumen.mus.veil)) | !String.IsEmpty(Window(Home).Property(lumen.mus.over))]">Visible</animation>
 			</include>
 			<control type="group">
-				<visible>[String.IsEqual(Window(Home).Property(lumen.mus.b.kind),genre) + !String.IsEqual(Skin.String(lumen_artist_page),wide)] | [String.IsEqual(Skin.String(lumen_album_page),below) + [String.IsEqual(Window(Home).Property(lumen.mus.b.kind),album) | String.IsEqual(Window(Home).Property(lumen.mus.b.kind),playlist)]]</visible>
+				<visible>[[String.IsEqual(Window(Home).Property(lumen.mus.b.kind),genre)] + !String.IsEqual(Skin.String(lumen_artist_page),wide)] | [String.IsEqual(Skin.String(lumen_album_page),below) + [String.IsEqual(Window(Home).Property(lumen.mus.b.kind),album) | String.IsEqual(Window(Home).Property(lumen.mus.b.kind),playlist)]]</visible>
 				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 					<animation effect="slide" start="0,0" end="0,-560" time="260" reversible="false" tween="cubic" easing="out" condition="!String.IsEmpty(Window(Home).Property(lumen.mus.b.low)) + String.IsEqual(Window(Home).Property(lumen.mus.b.kind),album)">Conditional</animation>
 					<animation effect="slide" start="0,-560" end="0,0" time="260" reversible="false" tween="cubic" easing="out" condition="![!String.IsEmpty(Window(Home).Property(lumen.mus.b.low)) + String.IsEqual(Window(Home).Property(lumen.mus.b.kind),album)]">Conditional</animation>
@@ -8164,8 +8623,10 @@
 				</include>
 				<control type="group">
 					<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
-						<animation effect="fade" start="0" end="100" time="260" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.mus.at),b) + ![!String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + [$EXP[L_RecIn_b] | $EXP[L_RecOut_b]]]">Conditional</animation>
-						<animation effect="fade" start="100" end="0" time="200" reversible="false" condition="!String.IsEqual(Window(Home).Property(lumen.mus.at),b) + ![!String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + [$EXP[L_RecIn_b] | $EXP[L_RecOut_b]]]">Conditional</animation>
+						<animation effect="fade" start="100" end="0" time="200" reversible="false" condition="!String.IsEqual(Window(Home).Property(lumen.mus.at),b) + ![!String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + [$EXP[L_RecIn_b] | $EXP[L_RecOut_b]]] + [String.IsEmpty(Window(Home).Property(lumen.mus.veil)) | !String.IsEmpty(Window(Home).Property(lumen.mus.over))]">Conditional</animation>
+						<animation effect="fade" start="100" end="0" time="0" reversible="false" condition="!String.IsEqual(Window(Home).Property(lumen.mus.at),b) + ![!String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + [$EXP[L_RecIn_b] | $EXP[L_RecOut_b]]] + ![String.IsEmpty(Window(Home).Property(lumen.mus.veil)) | !String.IsEmpty(Window(Home).Property(lumen.mus.over))]">Conditional</animation>
+						<animation effect="fade" start="0" end="100" time="180" reversible="false" condition="$EXP[L_RecIn_b] + !String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + !String.IsEmpty(Window(Home).Property(lumen.mus.other))">Conditional</animation>
+						<animation effect="fade" start="100" end="0" time="180" reversible="false" delay="140" condition="$EXP[L_RecOut_b] + !String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + !String.IsEmpty(Window(Home).Property(lumen.mus.other))">Conditional</animation>
 					</include>
 					<control type="group">
 						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
@@ -8210,9 +8671,10 @@
 			<visible>String.IsEqual(Window(Home).Property(lumen.mus.at),b)</visible>
 			<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 				<animation effect="fade" start="100" end="100" time="320" reversible="false">Hidden</animation>
+				<animation effect="fade" start="0" end="100" time="260" reversible="false" condition="![!String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + [$EXP[L_RecIn_b] | $EXP[L_RecOut_b]]] + [String.IsEmpty(Window(Home).Property(lumen.mus.veil)) | !String.IsEmpty(Window(Home).Property(lumen.mus.over))]">Visible</animation>
 			</include>
 			<control type="group">
-				<visible>String.IsEqual(Window(Home).Property(lumen.mus.b.kind),artist) + ![String.IsEqual(Skin.String(lumen_artist_page),wide) + !String.IsEmpty(Window(Home).Property(lumen.mus.b.wide))]</visible>
+				<visible>[String.IsEqual(Window(Home).Property(lumen.mus.b.kind),artist)] + ![String.IsEqual(Skin.String(lumen_artist_page),wide) + !String.IsEmpty(Window(Home).Property(lumen.mus.b.wide))]</visible>
 				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 					<animation effect="slide" start="0,0" end="0,-560" time="260" reversible="false" tween="cubic" easing="out" condition="!String.IsEmpty(Window(Home).Property(lumen.mus.b.low)) + String.IsEqual(Window(Home).Property(lumen.mus.b.kind),album)">Conditional</animation>
 					<animation effect="slide" start="0,-560" end="0,0" time="260" reversible="false" tween="cubic" easing="out" condition="![!String.IsEmpty(Window(Home).Property(lumen.mus.b.low)) + String.IsEqual(Window(Home).Property(lumen.mus.b.kind),album)]">Conditional</animation>
@@ -8235,8 +8697,10 @@
 				</include>
 				<control type="group">
 					<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
-						<animation effect="fade" start="0" end="100" time="260" reversible="false" condition="String.IsEqual(Window(Home).Property(lumen.mus.at),b) + ![!String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + [$EXP[L_RecIn_b] | $EXP[L_RecOut_b]]]">Conditional</animation>
-						<animation effect="fade" start="100" end="0" time="200" reversible="false" condition="!String.IsEqual(Window(Home).Property(lumen.mus.at),b) + ![!String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + [$EXP[L_RecIn_b] | $EXP[L_RecOut_b]]]">Conditional</animation>
+						<animation effect="fade" start="100" end="0" time="200" reversible="false" condition="!String.IsEqual(Window(Home).Property(lumen.mus.at),b) + ![!String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + [$EXP[L_RecIn_b] | $EXP[L_RecOut_b]]] + [String.IsEmpty(Window(Home).Property(lumen.mus.veil)) | !String.IsEmpty(Window(Home).Property(lumen.mus.over))]">Conditional</animation>
+						<animation effect="fade" start="100" end="0" time="0" reversible="false" condition="!String.IsEqual(Window(Home).Property(lumen.mus.at),b) + ![!String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + [$EXP[L_RecIn_b] | $EXP[L_RecOut_b]]] + ![String.IsEmpty(Window(Home).Property(lumen.mus.veil)) | !String.IsEmpty(Window(Home).Property(lumen.mus.over))]">Conditional</animation>
+						<animation effect="fade" start="0" end="100" time="180" reversible="false" condition="$EXP[L_RecIn_b] + !String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + !String.IsEmpty(Window(Home).Property(lumen.mus.other))">Conditional</animation>
+						<animation effect="fade" start="100" end="0" time="180" reversible="false" delay="140" condition="$EXP[L_RecOut_b] + !String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + !String.IsEmpty(Window(Home).Property(lumen.mus.other))">Conditional</animation>
 					</include>
 					<control type="group">
 						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
@@ -8277,6 +8741,255 @@
 				</control>
 			</control>
 		</control>
+		<include content="L_NotLite" condition="String.IsEqual(Skin.String(lumen_artist_page),wide)">
+			<control type="group">
+				<visible>String.IsEqual(Window(Home).Property(lumen.mus.at),b)</visible>
+				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+					<animation effect="fade" start="100" end="100" time="320" reversible="false">Hidden</animation>
+				</include>
+				<control type="group">
+					<visible>[String.IsEqual(Window(Home).Property(lumen.mus.b.kind),artist) + !String.IsEmpty(Window(Home).Property(lumen.mus.b.wide)) | String.IsEqual(Window(Home).Property(lumen.mus.b.kind),genre)] + [!String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + [$EXP[L_RecIn_b] | $EXP[L_RecOut_b]]] + !Skin.HasSetting(lumen_lite)</visible>
+					<control type="group">
+						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+							<animation effect="fade" start="100" end="0" time="320" reversible="false" tween="cubic" easing="in" condition="$EXP[L_RecIn_b] + !String.IsEmpty(Window(Home).Property(lumen.mus.spot))">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="140" reversible="false" condition="$EXP[L_RecOut_b] + !String.IsEmpty(Window(Home).Property(lumen.mus.spot))">Conditional</animation>
+						</include>
+						<control type="group">
+							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+								<include content="L_RecAnySlides_wide">
+									<param name="side" value="b"/>
+									<param name="at" value="near"/>
+								</include>
+							</include>
+							<control type="group">
+								<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+									<include content="L_RecAnySizes_wide">
+										<param name="side" value="b"/>
+										<param name="at" value="near"/>
+									</include>
+								</include>
+								<control type="group">
+									<visible>String.IsEqual(Window(Home).Property(lumen.mus.b.kind),artist)</visible>
+									<control type="image">
+										<left>1010</left>
+										<top>20</top>
+										<width>720</width>
+										<height>720</height>
+										<texture diffuse="lumen/mask_round.png" colordiffuse="FF26262B">lumen/white.png</texture>
+									</control>
+									<control type="image">
+										<left>1170</left>
+										<top>180</top>
+										<width>400</width>
+										<height>400</height>
+										<texture>$INFO[Window(Home).Property(lumen.mus.b.icon)]</texture>
+									</control>
+									<control type="image">
+										<left>1010</left>
+										<top>20</top>
+										<width>720</width>
+										<height>720</height>
+										<aspectratio scalediffuse="false">scale</aspectratio>
+										<texture background="true" diffuse="lumen/mask_round.png">$INFO[Window(Home).Property(lumen.mus.b.cover)]</texture>
+									</control>
+								</control>
+								<control type="group">
+									<visible>![String.IsEqual(Window(Home).Property(lumen.mus.b.kind),artist)]</visible>
+									<control type="image">
+										<left>1010</left>
+										<top>20</top>
+										<width>720</width>
+										<height>720</height>
+										<texture diffuse="lumen/mask_sleeve.png" colordiffuse="FF26262B">lumen/white.png</texture>
+									</control>
+									<control type="image">
+										<left>1170</left>
+										<top>180</top>
+										<width>400</width>
+										<height>400</height>
+										<texture>$INFO[Window(Home).Property(lumen.mus.b.icon)]</texture>
+									</control>
+									<control type="image">
+										<left>1010</left>
+										<top>20</top>
+										<width>720</width>
+										<height>720</height>
+										<aspectratio scalediffuse="false">scale</aspectratio>
+										<texture background="true" diffuse="lumen/mask_sleeve.png">$INFO[Window(Home).Property(lumen.mus.b.cover)]</texture>
+									</control>
+								</control>
+							</control>
+						</control>
+					</control>
+				</control>
+			</control>
+		</include>
+		<include content="L_NotLite" condition="![String.IsEqual(Skin.String(lumen_all_page),row)]">
+			<control type="group">
+				<visible>String.IsEqual(Window(Home).Property(lumen.mus.at),b)</visible>
+				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+					<animation effect="fade" start="100" end="100" time="320" reversible="false">Hidden</animation>
+				</include>
+				<control type="group">
+					<visible>String.IsEqual(Window(Home).Property(lumen.mus.b.kind),every) + [!String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + [$EXP[L_RecIn_b] | $EXP[L_RecOut_b]]] + !Skin.HasSetting(lumen_lite)</visible>
+					<control type="group">
+						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+							<animation effect="fade" start="100" end="0" time="320" reversible="false" tween="cubic" easing="in" condition="$EXP[L_RecIn_b] + !String.IsEmpty(Window(Home).Property(lumen.mus.spot))">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="140" reversible="false" condition="$EXP[L_RecOut_b] + !String.IsEmpty(Window(Home).Property(lumen.mus.spot))">Conditional</animation>
+						</include>
+						<control type="group">
+							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+								<include content="L_RecAnySlides_wall">
+									<param name="side" value="b"/>
+									<param name="at" value="near"/>
+								</include>
+							</include>
+							<control type="group">
+								<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+									<include content="L_RecAnySizes_wall">
+										<param name="side" value="b"/>
+										<param name="at" value="near"/>
+									</include>
+								</include>
+								<control type="group">
+									<visible>[!String.IsEmpty(Window(Home).Property(lumen.mus.b.rounds)) | !String.IsEmpty(Window(Home).Property(lumen.mus.b.faces))]</visible>
+									<control type="image">
+										<left>33</left>
+										<top>214</top>
+										<width>284</width>
+										<height>284</height>
+										<texture diffuse="lumen/mask_round.png" colordiffuse="FF26262B">lumen/white.png</texture>
+									</control>
+									<control type="image">
+										<left>96</left>
+										<top>277</top>
+										<width>157</width>
+										<height>157</height>
+										<texture>$INFO[Window(Home).Property(lumen.mus.b.icon)]</texture>
+									</control>
+									<control type="image">
+										<left>33</left>
+										<top>214</top>
+										<width>284</width>
+										<height>284</height>
+										<aspectratio scalediffuse="false">scale</aspectratio>
+										<texture background="true" diffuse="lumen/mask_round.png">$INFO[Window(Home).Property(lumen.mus.b.cover)]</texture>
+									</control>
+								</control>
+								<control type="group">
+									<visible>![[!String.IsEmpty(Window(Home).Property(lumen.mus.b.rounds)) | !String.IsEmpty(Window(Home).Property(lumen.mus.b.faces))]]</visible>
+									<control type="image">
+										<left>33</left>
+										<top>214</top>
+										<width>284</width>
+										<height>284</height>
+										<texture diffuse="lumen/mask_record.png" colordiffuse="FF26262B">lumen/white.png</texture>
+									</control>
+									<control type="image">
+										<left>96</left>
+										<top>277</top>
+										<width>157</width>
+										<height>157</height>
+										<texture>$INFO[Window(Home).Property(lumen.mus.b.icon)]</texture>
+									</control>
+									<control type="image">
+										<left>33</left>
+										<top>214</top>
+										<width>284</width>
+										<height>284</height>
+										<aspectratio scalediffuse="false">scale</aspectratio>
+										<texture background="true" diffuse="lumen/mask_record.png">$INFO[Window(Home).Property(lumen.mus.b.cover)]</texture>
+									</control>
+								</control>
+							</control>
+						</control>
+					</control>
+				</control>
+			</control>
+		</include>
+		<include content="L_NotLite" condition="String.IsEqual(Skin.String(lumen_all_page),row)">
+			<control type="group">
+				<visible>String.IsEqual(Window(Home).Property(lumen.mus.at),b)</visible>
+				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+					<animation effect="fade" start="100" end="100" time="320" reversible="false">Hidden</animation>
+				</include>
+				<control type="group">
+					<visible>String.IsEqual(Window(Home).Property(lumen.mus.b.kind),every) + [!String.IsEmpty(Window(Home).Property(lumen.mus.spot)) + [$EXP[L_RecIn_b] | $EXP[L_RecOut_b]]] + !Skin.HasSetting(lumen_lite)</visible>
+					<control type="group">
+						<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+							<animation effect="fade" start="100" end="0" time="320" reversible="false" tween="cubic" easing="in" condition="$EXP[L_RecIn_b] + !String.IsEmpty(Window(Home).Property(lumen.mus.spot))">Conditional</animation>
+							<animation effect="fade" start="0" end="100" time="140" reversible="false" condition="$EXP[L_RecOut_b] + !String.IsEmpty(Window(Home).Property(lumen.mus.spot))">Conditional</animation>
+						</include>
+						<control type="group">
+							<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+								<include content="L_RecAnySlides_line">
+									<param name="side" value="b"/>
+									<param name="at" value="near"/>
+								</include>
+							</include>
+							<control type="group">
+								<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
+									<include content="L_RecAnySizes_line">
+										<param name="side" value="b"/>
+										<param name="at" value="near"/>
+									</include>
+								</include>
+								<control type="group">
+									<visible>[!String.IsEmpty(Window(Home).Property(lumen.mus.b.rounds)) | !String.IsEmpty(Window(Home).Property(lumen.mus.b.faces))]</visible>
+									<control type="image">
+										<left>33</left>
+										<top>556</top>
+										<width>284</width>
+										<height>284</height>
+										<texture diffuse="lumen/mask_round.png" colordiffuse="FF26262B">lumen/white.png</texture>
+									</control>
+									<control type="image">
+										<left>96</left>
+										<top>619</top>
+										<width>157</width>
+										<height>157</height>
+										<texture>$INFO[Window(Home).Property(lumen.mus.b.icon)]</texture>
+									</control>
+									<control type="image">
+										<left>33</left>
+										<top>556</top>
+										<width>284</width>
+										<height>284</height>
+										<aspectratio scalediffuse="false">scale</aspectratio>
+										<texture background="true" diffuse="lumen/mask_round.png">$INFO[Window(Home).Property(lumen.mus.b.cover)]</texture>
+									</control>
+								</control>
+								<control type="group">
+									<visible>![[!String.IsEmpty(Window(Home).Property(lumen.mus.b.rounds)) | !String.IsEmpty(Window(Home).Property(lumen.mus.b.faces))]]</visible>
+									<control type="image">
+										<left>33</left>
+										<top>556</top>
+										<width>284</width>
+										<height>284</height>
+										<texture diffuse="lumen/mask_record.png" colordiffuse="FF26262B">lumen/white.png</texture>
+									</control>
+									<control type="image">
+										<left>96</left>
+										<top>619</top>
+										<width>157</width>
+										<height>157</height>
+										<texture>$INFO[Window(Home).Property(lumen.mus.b.icon)]</texture>
+									</control>
+									<control type="image">
+										<left>33</left>
+										<top>556</top>
+										<width>284</width>
+										<height>284</height>
+										<aspectratio scalediffuse="false">scale</aspectratio>
+										<texture background="true" diffuse="lumen/mask_record.png">$INFO[Window(Home).Property(lumen.mus.b.cover)]</texture>
+									</control>
+								</control>
+							</control>
+						</control>
+					</control>
+				</control>
+			</control>
+		</include>
 		<control type="button" id="2693">
 			<left>0</left>
 			<top>0</top>
@@ -8302,6 +9015,9 @@
 			<texturenofocus/>
 			<onfocus condition="!!String.IsEmpty(Window(Home).Property(lumen.mus.deep))">SetProperty(lumen.mus.way,back,home)</onfocus>
 			<onfocus condition="!!String.IsEmpty(Window(Home).Property(lumen.mus.deep))">SetProperty(lumen.mus.spot,$INFO[Window(Home).Property(lumen.mus.home)],home)</onfocus>
+			<onfocus condition="!!String.IsEmpty(Window(Home).Property(lumen.mus.deep))">SetProperty(lumen.mus.other,$INFO[Window(Home).Property(lumen.mus.home.other)],home)</onfocus>
+			<onfocus condition="!!String.IsEmpty(Window(Home).Property(lumen.mus.deep))">SetProperty(lumen.mus.near,$INFO[Window(Home).Property(lumen.mus.home.near)],home)</onfocus>
+			<onfocus condition="!!String.IsEmpty(Window(Home).Property(lumen.mus.deep))">SetProperty(lumen.mus.far,$INFO[Window(Home).Property(lumen.mus.home.far)],home)</onfocus>
 			<onfocus condition="!!String.IsEmpty(Window(Home).Property(lumen.mus.deep))">ClearProperty(lumen.mus.at,home)</onfocus>
 			<onfocus condition="!!String.IsEmpty(Window(Home).Property(lumen.mus.deep))">Dialog.Close(1180)</onfocus>
 			<onfocus condition="!String.IsEmpty(Window(Home).Property(lumen.mus.deep))">$VAR[L_Run]action=music&amp;do=page_back)</onfocus>

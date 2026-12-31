@@ -6,6 +6,9 @@ cards as Lumen reads them (music.py) are beside those in a .json, as a press onl
   lumen.mus.first     the side that is seen first, as the window opens
   lumen.mus.way       how the cover gets to its place: in, from the card in lumen.mus.spot; back, to it; or empty, it fades
   lumen.mus.home      the spot on Home that the first page came from
+  lumen.mus.near, far where that is on the screen, for the ways that have no table of the cards (marks()): near always, far only of a spot in the player
+  lumen.mus.over      the page lies over the player; own: and has its cover, that is of the album that plays
+  lumen.mus.other     what is in that place is another picture than the page's: its cover fades on the way. These three with home. before them: of the first page
   lumen.mus.deep      there is a page to go back to in the window: Back is asked of the add-on then (back()), else the skin closes it
   lumen.mus.stack     those pages, the last one last: the key of each, the control that had the focus, the place in its list, the spot of the page after it
 A page's key says all there is to make it again: album.12, artist.7, genre.4, or list.<crc> and folder.<crc>, a playlist and an add-on's
@@ -24,7 +27,7 @@ import zlib
 import xbmc
 import xbmcgui
 
-from lumen import allmusic, config, liked as hearts, music, playlists, rowfiles, wrap
+from lumen import allmusic, config, liked as hearts, music, musicmenu, playlists, rowfiles, wrap
 from lumen.lang import t
 from lumen.store import save
 
@@ -35,6 +38,9 @@ FOLDER = 'special://profile/addon_data/plugin.video.lumen/page_music/'
 LISTS = {'a': 2700, 'b': 2800}
 HOLDER = 2693  # has the focus while a song is moved
 PILL = 2694  # what plays, at the top right
+FLIES = 0, 95  # the skin's version whose player takes its cover from any place
+ASIDE = 400  # keep in sync with tools/build_records.py
+PLAY_AT = {'artist': (40, 500, 64), 'genre': (40, 410, 64)}  # that button, where the page has the large picture
 ALL_LISTS = 'wall', 'rounds', 'line', 'faces'  # the last four: a wall of covers or of round pictures, one row of them
 SONGS, COLUMNS, ALBUMS, PLAYED, MORE, OF_GENRE, ARTISTS, GENRE_PLAYED, PEOPLE, *ALL = EVERY = 30, 35, 40, 50, 60, 70, 75, 80, 85, 90, 91, 92, 93  # the lists' numbers on a side
 SUNG = 'songs', 'played'  # those that are songs
@@ -365,6 +371,40 @@ def _keep(stack):
 	_set('deep', '1' if stack else '')
 
 
+def _places():
+	return music._read(os.path.join(musicmenu.ADDON, 'resources', 'places.json'), None) or {}
+
+
+def marks(x, y, size):
+	"""A point of the screen and how large the picture there is, as the skin's movements add it up (tools/build_records.py digits(), bits())."""
+	x, y = round(x) + ASIDE, round(y)
+	if not (0 <= x < 4096 and 0 <= y < 4096):
+		return ''
+	steps = ['%s%d%d' % (letter, x >> 2 * k & 3, y >> 2 * k & 3) for k, letter in enumerate('abcdef')]
+	return ' '.join(['p', *steps, *(axis + letter for axis, n in (('x', x), ('y', y)) for k, letter in enumerate('abcdefghijkl') if n >> k & 1), 'z%d.' % round(size)])
+
+
+def origin(row, params, spot, cover=''):
+	"""(x, y, how large, the file): the picture of the song or the card that was pressed, which goes on to the player. None: it has none, or it isn't known where."""
+	if spot:
+		at = _places().get('spots', {}).get(spot)
+		return at and (*at, cover)
+	card = musicmenu.place(row, params)
+	if not card or card[4] != 'song' or row is None and (params.get('row') or '').startswith('page.') and _get(_get('at') + '.kind') == 'album':  # an album's songs have none
+		return None
+	return card[0] + 10, card[1] + 8, 60, cover
+
+
+def _comes(spot, other=False, first=False):
+	"""Where the next cover comes from, or goes back to."""
+	at = _places().get('spots', {}).get(spot) if spot else None
+	near = marks(*at) if at else ''
+	for name, value in (('spot', spot), ('near', near), ('far', near if spot.startswith('np') else ''), ('other', '1' if other else '')):
+		_set(name, value)
+		if first:
+			_set('home' if name == 'spot' else 'home.' + name, value)
+
+
 def spot_of(row, params):
 	"""Where the card is that was pressed (build_records.py spots()). Empty: nowhere the cover could come from."""
 	place, column, line = (int(params[k]) if (params.get(k) or '').isdigit() else 0 for k in ('at', 'column', 'line'))
@@ -383,8 +423,8 @@ def spot_of(row, params):
 	return '' if style == 'songs' else 'twin%d_%d' % (column, line) if style == 'twin' else '%s%d' % (style, place)
 
 
-def show(key, spot='', page=None):
-	"""Open a page, over Home or over the one that is there. False: it can't be made."""
+def show(key, spot='', page=None, other=False):
+	"""Open a page, over Home or over the one that is there. other: what is in that spot is another picture. False: it can't be made."""
 	page = page or make(key)
 	if not page:
 		return False
@@ -395,14 +435,16 @@ def show(key, spot='', page=None):
 		if _get(now + '.key') == key:
 			return True
 		stack = _stack()
-		stack.append({'key': _get(now + '.key'), 'focus': _focused(now), 'spot': spot, 'low': _get(now + '.low')})
+		stack.append({'key': _get(now + '.key'), 'focus': _focused(now), 'spot': spot, 'other': other, 'low': _get(now + '.low')})
 		_keep(stack)
 	else:
 		_keep([])
 		_set('at', '')
-		_set('home', spot)
 	_fill(side, page, art)
-	_set('spot', spot)
+	_comes(spot, other, not over)
+	if not over:
+		_set('over', '1' if _is('Window.IsActive(visualisation)') else '')
+		_set('own', '1' if re.match(r'np(side|mid|photo)', spot) and not other else '')
 	_set('way', 'in' if spot else '')
 	_see(side, page['kind'], over)
 	_sharpen(side, page, art)
@@ -472,7 +514,7 @@ def back():
 	_set(side + '.low', before.get('low') or '')
 	# a list that was read anew has its card elsewhere, but for the first ones
 	still = place in range(6) if before['spot'].startswith('wall') else not place or re.sub(r'\D', '', before['spot']) == str(place)
-	_set('spot', before['spot'] if kept or still else '')
+	_comes(before['spot'] if kept or still else '', before.get('other'))
 	_set('way', 'back' if _get('spot') else '')
 	kind = _get(side + '.kind')
 	_see(side, kind, True, (LISTS[side] + focus[0], place) if focus else None)
@@ -489,6 +531,7 @@ def again():
 	focus = json.loads(_get('focus') or 'null')
 	_set('at', '')
 	_set('way', '')
+	_set('over', '')
 	try:
 		_see(side, _get(side + '.kind'), False, (LISTS[side] + focus[0], focus[1]) if focus else None)
 		xbmc.sleep(300)  # it fades in over the veil
@@ -497,19 +540,54 @@ def again():
 			_set('veil', '')
 
 
-def to_player():
-	"""The player, with nothing over it; Back from there comes to the page again (Home.xml)."""
+def _leads(place, at=None, other=False, to=''):
+	"""Where the player's cover comes from, and where it goes (tools/build_now_playing.py): one of its FROM, or 'spot', which is at."""
+	cover = at[3] if at and len(at) > 3 else '' if other or place not in ('side', 'below') else _get(_get('at') + '.cover')
+	if place in ('pill', 'corner'):  # that of what plays
+		cover = xbmc.getInfoLabel('MusicPlayer.Cover')
+	for name, value in (('from', place), ('way', marks(*at[:3]) if at else ''), ('other', '1' if other else ''), ('to', to), ('cover', cover)):
+		_home().setProperty('lumen.np.' + name, value) if value else _home().clearProperty('lumen.np.' + name)
+
+
+def _cover(at):
+	"""_leads() from the picture of the page that is there: only an album's is what plays too. A page with the large picture has none: out of its button Play."""
+	kind, wide = _get(at + '.kind'), xbmc.getInfoLabel('Skin.String(lumen_artist_page)') == 'wide'
+	below = xbmc.getInfoLabel('Skin.String(lumen_album_page)') == 'below'
+	if kind == 'album':
+		return 'below' if below else 'side',
+	if config.skin_before(*FLIES) or kind == 'every':
+		return '',
+	if kind == 'playlist':
+		return 'below' if below else 'side', None, True
+	if wide and (kind == 'genre' or _get(at + '.wide')):
+		return 'spot', PLAY_AT[kind], True
+	return 'below', None, True
+
+
+def _back_to(at):
+	"""The page takes its cover back, if it is an album's; the skin knows whether that still plays."""
+	return ('below' if xbmc.getInfoLabel('Skin.String(lumen_album_page)') == 'below' else 'side') if _get(at + '.kind') == 'album' else 'corner'
+
+
+def to_player(of=None):
+	"""The player, with nothing over it; Back from there comes to the page again (Home.xml). of: where the picture is that it was opened with (origin())."""
 	at = _get('at')
 	if open_():
 		if _is('Window.IsActive(visualisation)'):  # it was opened from there
+			if not _stack():  # the cover goes back, as with Back
+				for name in ('near', 'far', 'other'):
+					_set(name, _get('home.' + name))
+				_set('spot', _get('home'))
+				_set('way', 'back')
+				_set('at', '')
 			return xbmc.executebuiltin('Dialog.Close(%d)' % WINDOW)
 		if _is('Control.HasFocus(%d)' % PILL):
-			_home().setProperty('lumen.np.from', 'corner')
-		elif _get(at + '.kind') == 'album':  # the cover goes on from here (build_now_playing.py FROM)
-			_home().setProperty('lumen.np.from', 'below' if xbmc.getInfoLabel('Skin.String(lumen_album_page)') == 'below' else 'side')
+			_leads('corner', to=_back_to(at))
+		else:
+			_leads(*(('spot', of) if of and not config.skin_before(*FLIES) else _cover(at)), to=_back_to(at))
 		_step_out(at)
 	elif xbmcgui.getCurrentWindowId() == 10000:  # out of the pill that is there while music plays, and into it again
-		_home().setProperty('lumen.np.from', 'pill')
+		_leads(*(('spot', of) if of and not config.skin_before(*FLIES) else ('pill',)), to='pill')
 	for _ in range(3):  # Kodi opens no window under a dialog, and its own can be up for a moment, or while a stream opened
 		_until('!Window.IsActive(busydialog) + !Window.IsActive(busydialognocancel)', 2)
 		xbmc.executebuiltin('ActivateWindow(visualisation)')
@@ -520,6 +598,7 @@ def to_player():
 
 
 def _step_out(at):
+	_set('over', '')
 	xbmc.executebuiltin('CancelAlarm(lumen_veil,true)')
 	_set('veil', at)  # what is behind the page stays, over Home (build_records.py veil()): drawn below the page first, as its picture has to be there
 	_set('focus', json.dumps(_focused(at)))

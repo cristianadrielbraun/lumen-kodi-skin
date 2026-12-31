@@ -521,6 +521,9 @@ def build():
 		w('\t<onload condition="%s">%s</onload>' % (has('lumen.unlit'), action))
 	w('\t<onload condition="%s">$VAR[L_Run]action=music&amp;do=page_again)</onload>' % has('lumen.mus.again'))  # from the player, opened on an album's page
 	w('\t<onunload condition="!String.IsEmpty(Window(Home).Property(lumen.splash))">ClearProperty(lumen.splash,home)</onunload>')
+	# the picture behind the page stays while the screen of the music that plays comes over it, and goes again (build_now_playing.py at_home())
+	w('\t<onunload condition="Window.Next(visualisation)">SetProperty(lumen.np.home,$VAR[L_Hero_fanart],home)</onunload>')
+	w('\t<onunload condition="!Window.Next(visualisation) + %s">ClearProperty(lumen.np.home,home)</onunload>' % has('lumen.np.home'))
 	w('\t<onunload condition="Player.HasMedia">Skin.TimerStart(lumen_to_video)</onunload>')  # Back returns to the video: held on, it must not stop it (Custom_1163)
 	w('\t<onunload condition="%s">ClearProperty(lumen.press,home)</onunload>' % LITE)  # Includes_Lumen.xml L_Press; else L_HomeLeaves
 	# to the settings and back (tools/build_pages.py: FROM_HOME)

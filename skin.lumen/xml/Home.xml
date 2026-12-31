@@ -49,6 +49,8 @@
 	<onload condition="!String.IsEmpty(Window(Home).Property(lumen.unlit))">ClearProperty(lumen.unlit,home)</onload>
 	<onload condition="!String.IsEmpty(Window(Home).Property(lumen.mus.again))">$VAR[L_Run]action=music&amp;do=page_again)</onload>
 	<onunload condition="!String.IsEmpty(Window(Home).Property(lumen.splash))">ClearProperty(lumen.splash,home)</onunload>
+	<onunload condition="Window.Next(visualisation)">SetProperty(lumen.np.home,$VAR[L_Hero_fanart],home)</onunload>
+	<onunload condition="!Window.Next(visualisation) + !String.IsEmpty(Window(Home).Property(lumen.np.home))">ClearProperty(lumen.np.home,home)</onunload>
 	<onunload condition="Player.HasMedia">Skin.TimerStart(lumen_to_video)</onunload>
 	<onunload condition="Skin.HasSetting(lumen_lite)">ClearProperty(lumen.press,home)</onunload>
 	<onload condition="!String.IsEmpty(Window(Home).Property(lumen.settings.opens))">ClearProperty(lumen.settings.opens,home)</onload>

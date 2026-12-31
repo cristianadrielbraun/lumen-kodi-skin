@@ -661,11 +661,13 @@ def home_moves():
 	# from the login: under the face of who was chosen, until that goes
 	up = lambda by, time: from_there('$EXP[L_WhoCovers] + !' + LITE, effect('slide', '0,%d' % by, '0,0', time, **OUT))
 	down = lambda by, delay, time='360', *more: from_there(FROM_SETTINGS, effect('fade', '0', '100', '200', delay=str(delay)), effect('slide', '0,%d' % by, '0,0', time, delay=str(delay), **OUT), settled(delay + int(time)), *more)
-	return [include('L_HomeOpens', anim('WindowOpen', effect('fade', '40', '100', '200'), condition='![%s] + String.IsEmpty(Window(Home).Property(lumen.info.opens)) + String.IsEmpty(Window(Home).Property(lumen.splash)) + String.IsEmpty(Window(Home).Property(lumen.who)) + String.IsEmpty(Window(Home).Property(lumen.mus.veil))' % FROM_SETTINGS)),  # as L_PageFade_Anim; nor under what covers it from the player to a page of music (build_records.py veil()); not under the start picture (build_home.py), it would dim that too
+	# from the player: its picture is there already (build_now_playing.py at_home()), and the rest comes over it
+	played = anim('WindowOpen', effect('fade', '40', '100', '200'), condition='![%s] + !String.IsEmpty(Window(Home).Property(lumen.np.home)) + String.IsEmpty(Window(Home).Property(lumen.mus.veil))' % FROM_SETTINGS)
+	return [include('L_HomeOpens', anim('WindowOpen', effect('fade', '40', '100', '200'), condition='![%s] + String.IsEmpty(Window(Home).Property(lumen.info.opens)) + String.IsEmpty(Window(Home).Property(lumen.splash)) + String.IsEmpty(Window(Home).Property(lumen.who)) + String.IsEmpty(Window(Home).Property(lumen.mus.veil)) + String.IsEmpty(Window(Home).Property(lumen.np.home))' % FROM_SETTINGS)),  # as L_PageFade_Anim; nor under what covers it from the player to a page of music (build_records.py veil()); not under the start picture (build_home.py), it would dim that too
 	        include('L_HomePicture', away(0), from_there(FROM_SETTINGS, effect('zoom', '106', '100', '460', center='1920,0', **OUT))),
-	        include('L_HomeBar', away(-60), down(-80, 20), up(-28, '460')),
-	        include('L_HomeWords', away(-50), down(-56, 80), up(28, '460')),
-	        include('L_HomeRows', away(-40), down(-90, 80, '400'), up(56, '520')),
+	        include('L_HomeBar', played, away(-60), down(-80, 20), up(-28, '460')),
+	        include('L_HomeWords', played, away(-50), down(-56, 80), up(28, '460')),
+	        include('L_HomeRows', played, away(-40), down(-90, 80, '400'), up(56, '520')),
 	        # the clock goes over to its place on the other page
 	        include('L_HomeClock', from_there(FROM_SETTINGS, effect('slide', '100,-4', '0,0', FLIGHT, **OUT))),
 	        include('L_HomeGear', anim('WindowClose', effect('fade', '100', '0', str(LEAVE)), effect('rotate', '0', '-60', str(LEAVE), center='%d,%d' % GEAR_AT, tween='cubic', easing='in'), condition=there),
