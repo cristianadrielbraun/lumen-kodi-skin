@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.98.0" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.98.1" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 		<import addon="plugin.video.lumen" version="0.76.0"/>
@@ -32,7 +32,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.98.0: Lumen's own rows are in the window that opens with Manage rows, Add a row, Choose from TMDb, in a tab of their own, the first one: the Top 10, Under 100 Minutes, Browse by Genre, Because you watched, and the others that follow what you watch, now with their first titles before you add them. With new ones chosen by Lumen: One-night thrillers, Feel-good films, Mind-benders, Modern classics, World cinema, and for shows Short series. The list under Add a row is shorter: MDBList, TMDb, My List and your own library.</news>
+		<news>0.98.1: Back from a row further down now brings the page up to its first row, in one movement, in Movies, TV Shows, Music and Search; it stopped at the second row, under the first one's title. And when a song ends while you are on Home, the background comes straight back, no longer going dark and fading in.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>

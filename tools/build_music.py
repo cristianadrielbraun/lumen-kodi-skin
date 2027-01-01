@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import build_home as home  # noqa: E402
 import build_row_styles as styles  # noqa: E402
-from build_row_styles import ID, KEEPS_ON, LITE, ON, P, anim, box, chip, dim, grows, group, image, not_lite, param, picture, settle, shadow, there_and_back, turn, use, vis, words  # noqa: E402
+from build_row_styles import ID, TO_TOP, KEEPS_ON, LITE, ON, P, anim, box, chip, dim, grows, group, image, not_lite, param, picture, settle, shadow, there_and_back, turn, use, vis, words  # noqa: E402
 
 OUT = os.path.join(home.ROOT, 'skin.lumen', 'xml', 'Includes_LumenMusic.xml')
 SETTING = 'Skin.String(lumen_music_styles)'
@@ -208,7 +208,7 @@ def cards_of(style):
 	each = PANELS.get(style, height)
 	return ('<include name="L_Music_%s"><definition>%s<control type="%s" id="%s">' % (style, (light() if style == 'songs' else '') + use('L_ReadAgain', id=ID), 'panel' if style in PANELS else 'list', ID) +
 		'<visible allowhiddenfocus="$PARAM[cards]">![$PARAM[far]] + $PARAM[cards]</visible>' + box(20, 40, 1900, height) + '<orientation>horizontal</orientation>' +
-		keeps + '<onback>$PARAM[back]</onback><onup>$PARAM[up]</onup><ondown>$PARAM[down]</ondown><include content="L_MusicClick">%s</include>' % param('id', ID) + use('L_Scroll', time=300) +
+		keeps + TO_TOP + '<onback>$PARAM[back]</onback><onup>$PARAM[up]</onup><ondown>$PARAM[down]</ondown><include content="L_MusicClick">%s</include>' % param('id', ID) + use('L_Scroll', time=300) +
 		'<preloaditems>%d</preloaditems>' % (1 if style == 'stage' else 2) +
 		'<itemlayout width="%d" height="%d">%s</itemlayout><focusedlayout width="%d" height="%d">%s</focusedlayout>' % (pitch, each, one, wide, each, selected) +
 		'<content target="music" sortby="playlist">$PARAM[path]</content></control></definition></include>')
@@ -311,7 +311,8 @@ def hero():
 		'<control type="group">%s%s</control></control></include>' % (home.layer('music', 0), use('L_MusicCrisp', page='music')) +
 		'<include name="L_MusicHeroText"><definition><control type="group">%s<include content="L_HeroText">%s</include></control></definition></include>' % (home.layer('music', 0), ''.join(
 			[home.param(n, '$VAR[L_Hero_music_%s]' % n) for n in ('logo', 'name', 'translated', 'meta', 'plot', 'scrolled')] + [home.param('rest', '$EXP[L_Rest]'), home.param('home', 'false'), home.param('ids', str(text))])) +
-		'<include name="L_MusicCrisp"><definition><control type="image">%s<include content="L_FadeTime">%s</include><aspectratio scalediffuse="false">scale</aspectratio><texture background="true" diffuse="lumen/mask_cover.png">$VAR[L_Hero_$PARAM[page]_crisp]</texture></control></definition></include>' % (box(1490, 150, 340, 340), home.param('time', '300')))
+		'<include name="L_MusicCrisp"><definition>%s%s</definition></include>' % tuple('<control type="image">%s%s<aspectratio scalediffuse="false">scale</aspectratio><texture background="true" diffuse="lumen/mask_cover.png">$VAR[L_Hero_$PARAM[page]_crisp]</texture></control>' % (box(1490, 150, 340, 340), how)
+			for how in (use('L_FadeTime', time=300), '<include>L_HeldNow</include>')))
 
 
 def index():

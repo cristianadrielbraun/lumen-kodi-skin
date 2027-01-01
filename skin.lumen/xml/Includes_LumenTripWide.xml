@@ -11280,6 +11280,15 @@
 				<top>30</top>
 				<width>634</width>
 				<height>84</height>
+				<visible>Control.IsVisible(9018)</visible>
+				<animation effect="fade" start="100" end="0" time="200">Hidden</animation>
+				<texture background="true" diffuse="lumen/bar_mask.png">$INFO[Window(Home).Property(lumen.trip.bar)]</texture>
+			</control>
+			<control type="image">
+				<left>686</left>
+				<top>30</top>
+				<width>634</width>
+				<height>84</height>
 				<texture border="42" colordiffuse="2EFFFFFF">lumen/bar_edge.png</texture>
 			</control>
 		</control>
@@ -11298,6 +11307,15 @@
 				<top>30</top>
 				<width>634</width>
 				<height>84</height>
+				<texture background="true" diffuse="lumen/bar_mask1.png">$INFO[Window(Home).Property(lumen.trip.bar)]</texture>
+			</control>
+			<control type="image">
+				<left>686</left>
+				<top>30</top>
+				<width>634</width>
+				<height>84</height>
+				<visible>Control.IsVisible(9018)</visible>
+				<animation effect="fade" start="100" end="0" time="200">Hidden</animation>
 				<texture background="true" diffuse="lumen/bar_mask1.png">$INFO[Window(Home).Property(lumen.trip.bar)]</texture>
 			</control>
 			<control type="image">
@@ -11323,6 +11341,15 @@
 				<top>30</top>
 				<width>634</width>
 				<height>84</height>
+				<texture background="true" diffuse="lumen/bar_mask2.png">$INFO[Window(Home).Property(lumen.trip.bar)]</texture>
+			</control>
+			<control type="image">
+				<left>686</left>
+				<top>30</top>
+				<width>634</width>
+				<height>84</height>
+				<visible>Control.IsVisible(9018)</visible>
+				<animation effect="fade" start="100" end="0" time="200">Hidden</animation>
 				<texture background="true" diffuse="lumen/bar_mask2.png">$INFO[Window(Home).Property(lumen.trip.bar)]</texture>
 			</control>
 			<control type="image">
@@ -11490,6 +11517,15 @@
 				<top>30</top>
 				<width>786</width>
 				<height>84</height>
+				<visible>Control.IsVisible(9018)</visible>
+				<animation effect="fade" start="100" end="0" time="200">Hidden</animation>
+				<texture background="true" diffuse="lumen/bar_mask_music.png">$INFO[Window(Home).Property(lumen.trip.bar)]</texture>
+			</control>
+			<control type="image">
+				<left>566</left>
+				<top>30</top>
+				<width>786</width>
+				<height>84</height>
 				<texture border="42" colordiffuse="2EFFFFFF">lumen/bar_edge.png</texture>
 			</control>
 		</control>
@@ -11508,6 +11544,15 @@
 				<top>30</top>
 				<width>786</width>
 				<height>84</height>
+				<texture background="true" diffuse="lumen/bar_mask_music1.png">$INFO[Window(Home).Property(lumen.trip.bar)]</texture>
+			</control>
+			<control type="image">
+				<left>566</left>
+				<top>30</top>
+				<width>786</width>
+				<height>84</height>
+				<visible>Control.IsVisible(9018)</visible>
+				<animation effect="fade" start="100" end="0" time="200">Hidden</animation>
 				<texture background="true" diffuse="lumen/bar_mask_music1.png">$INFO[Window(Home).Property(lumen.trip.bar)]</texture>
 			</control>
 			<control type="image">
@@ -11533,6 +11578,15 @@
 				<top>30</top>
 				<width>786</width>
 				<height>84</height>
+				<texture background="true" diffuse="lumen/bar_mask_music2.png">$INFO[Window(Home).Property(lumen.trip.bar)]</texture>
+			</control>
+			<control type="image">
+				<left>566</left>
+				<top>30</top>
+				<width>786</width>
+				<height>84</height>
+				<visible>Control.IsVisible(9018)</visible>
+				<animation effect="fade" start="100" end="0" time="200">Hidden</animation>
 				<texture background="true" diffuse="lumen/bar_mask_music2.png">$INFO[Window(Home).Property(lumen.trip.bar)]</texture>
 			</control>
 			<control type="image">

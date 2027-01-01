@@ -2190,6 +2190,7 @@
 				<width>S_right1900</width>
 				<height>370</height>
 				<orientation>horizontal</orientation>
+				<onback condition="$EXP[L_ToTop] + !$EXP[L_CurtainHolds]">SetFocus($VAR[L_TopRow])</onback>
 				<onback>$PARAM[back]</onback>
 				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 					<animation effect="fade" start="100" end="100" time="200" reversible="false">Hidden</animation>
@@ -2411,6 +2412,7 @@
 				<animation effect="fade" start="100" end="100" time="0" reversible="false">Unfocus</animation>
 				<onfocus>SetProperty(lumen.on.music.$PARAM[id],1,home)</onfocus>
 				<onunfocus>ClearProperty(lumen.on.music.$PARAM[id],home)</onunfocus>
+				<onback condition="$EXP[L_ToTop] + !$EXP[L_CurtainHolds]">SetFocus($VAR[L_TopRow])</onback>
 				<onback>$PARAM[back]</onback>
 				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 					<animation effect="fade" start="100" end="100" time="200" reversible="false">Hidden</animation>
@@ -2706,6 +2708,7 @@
 				<width>S_right1900</width>
 				<height>370</height>
 				<orientation>horizontal</orientation>
+				<onback condition="$EXP[L_ToTop] + !$EXP[L_CurtainHolds]">SetFocus($VAR[L_TopRow])</onback>
 				<onback>$PARAM[back]</onback>
 				<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
 					<animation effect="fade" start="100" end="100" time="200" reversible="false">Hidden</animation>

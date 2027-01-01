@@ -101,6 +101,7 @@ def not_lite(name):
 
 P = 'ListItem.Property(%s)'
 ID = '$PARAM[id]'
+TO_TOP = '<onback condition="$EXP[L_ToTop] + !$EXP[L_CurtainHolds]">SetFocus($VAR[L_TopRow])</onback>'  # before the way to the page's tab (build_home.py hero_vars())
 ON = 'Control.HasFocus(%s)' % ID
 
 
@@ -473,7 +474,7 @@ def cards_of(style):
 	each = 226 if style == 'double' else height
 	return ('<include name="L_Cards_%s"><definition>%s<control type="%s" id="%s">%s' % (style, use('L_ReadAgain', id=ID), 'panel' if style == 'double' else 'list', ID, use('L_StyledBack', '!' + LITE, id=ID)) +
 		'<visible allowhiddenfocus="$PARAM[cards]">![$PARAM[far]] + $PARAM[cards]</visible>' + box(20, 40, 1900, height) + '<orientation>horizontal</orientation>' +
-		keeps + use('L_CurtainOff', to=ID) + '<onback condition="!$EXP[L_CurtainHolds]">$PARAM[back]</onback><onup>$PARAM[up]</onup><ondown>$PARAM[down]</ondown>' +
+		keeps + use('L_CurtainOff', to=ID) + TO_TOP + '<onback condition="!$EXP[L_CurtainHolds]">$PARAM[back]</onback><onup>$PARAM[up]</onup><ondown>$PARAM[down]</ondown>' +
 		use('L_RowClick', id=ID, **({'place': 'Column'} if style == 'double' else {})) + use('L_Scroll', time=300) +
 		'<preloaditems>%d</preloaditems>' % (1 if style in ('bill', 'bord') else 2) +
 		'<itemlayout width="%d" height="%d">%s</itemlayout><focusedlayout width="%d" height="%d">%s</focusedlayout>' % (pitch, each, one, wide, each, selected) +

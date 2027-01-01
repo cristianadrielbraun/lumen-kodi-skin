@@ -16,6 +16,25 @@
 	<include name="L_FadeTime">
 		<include content="L_FadeTimeOn" condition="!Skin.HasSetting(lumen_lite)"><param name="time" value="$PARAM[time]" /></include>
 	</include>
+	<!-- When Kodi's library changes, as with every song that ends, Kodi takes all pictures of Home away and loads them again: they would fade in out of the dark. A copy
+	     without that fade is over them for as long (9018: tools/build_home.py). -->
+	<include name="L_HeldNow">
+		<visible>Control.IsVisible(9018)</visible>
+		<animation effect="fade" start="100" end="0" time="200">Hidden</animation>
+	</include>
+	<include name="L_BackdropHeld">
+		<definition>
+			<control type="image">
+				<left>$PARAM[left]</left>
+				<top>$PARAM[top]</top>
+				<width>$PARAM[width]</width>
+				<height>$PARAM[height]</height>
+				<aspectratio scalediffuse="false">scale</aspectratio>
+				<include>L_HeldNow</include>
+				<texture background="true" flipy="$PARAM[flip]" diffuse="lumen/$PARAM[mask]">$PARAM[art]</texture>
+			</control>
+		</definition>
+	</include>
 	<include name="L_FadeTimeOn">
 		<fadetime>$PARAM[time]</fadetime>
 	</include>
@@ -446,6 +465,7 @@
 				<include content="L_FadeTime"><param name="time" value="400" /></include>
 				<texture background="true" flipy="$PARAM[flip]" diffuse="lumen/$PARAM[mask]">$PARAM[art]</texture>
 			</control>
+			<include content="L_BackdropHeld" condition="!Skin.HasSetting(lumen_lite)"><param name="left" value="$PARAM[left]" /><param name="top" value="$PARAM[top]" /><param name="width" value="$PARAM[width]" /><param name="height" value="$PARAM[height]" /><param name="flip" value="$PARAM[flip]" /><param name="mask" value="$PARAM[mask]" /><param name="art" value="$PARAM[art]" /></include>
 		</definition>
 	</include>
 	<!-- Large: 1440 x 810 in the top right (the only part the darkening leaves visible), its left and bottom edges fading into
@@ -1306,6 +1326,7 @@
 					<height>370</height>
 					<orientation>horizontal</orientation>
 					<include content="L_CurtainOff"><param name="to" value="$PARAM[id]" /></include>
+					<onback condition="$EXP[L_ToTop] + !$EXP[L_CurtainHolds]">SetFocus($VAR[L_TopRow])</onback>
 					<onback condition="!$EXP[L_CurtainHolds]">$PARAM[back]</onback>  <!-- home rows: back to the page tab; elsewhere: normal Back -->
 					<include content="L_NavBack" condition="$PARAM[list]"><param name="sink" value="1199" /></include>
 					<onup>$PARAM[up]</onup>
@@ -1369,6 +1390,7 @@
 					<height>310</height>
 					<orientation>horizontal</orientation>
 					<include content="L_CurtainOff"><param name="to" value="$PARAM[id]" /></include>
+					<onback condition="$EXP[L_ToTop] + !$EXP[L_CurtainHolds]">SetFocus($VAR[L_TopRow])</onback>
 					<onback condition="!$EXP[L_CurtainHolds]">$PARAM[back]</onback>  <!-- home rows: back to the page tab; elsewhere: normal Back -->
 					<onup>$PARAM[up]</onup>
 					<ondown>$PARAM[down]</ondown>

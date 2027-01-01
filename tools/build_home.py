@@ -233,6 +233,10 @@ def hero_vars(ps):
 		HERO.append(('crisp', ('ListItem.Property(crisp)',)))
 	rows = [r for p in ps for r in p['rows']]
 	out = [expression('L_OnRow', on_rows(rows + [{'id': of} for of in SURPRISE.values()]))]
+	# Back from a row goes to the page's tab by way of its first row, in one frame: only for that one Kodi scrolls a page to its top (GUIControlGroupList.cpp). Else it stays
+	# where the rows that go, once the focus is far from them, leave it. These lists are in other windows too
+	out.append(expression('L_ToTop', 'Window.Is(home) + [%s]' % on_rows(rows)))
+	out.append(variable('L_TopRow', [(PAGE % page + ('' if cond == 'true' else ' + ' + cond), of) for page in there for cond, of in top_cards(ps, page)]))
 	cards = []
 	for n, (cond, of) in enumerate(hero_cards(ps)):
 		if n:  # a name for each: seven variables ask them
@@ -558,6 +562,7 @@ def build():
 	w('\t\t' + with_music('L_MusicIndex'))
 
 	w('\t\t<control type="button" id="9016"><left>-20</left><top>-20</top><width>10</width><height>10</height><label /><texturefocus /><texturenofocus /></control>  <!-- build_pages.py lights_again() -->')
+	w('\t\t<control type="group" id="9018"><width>1</width><height>1</height><visible>Container(%d).IsUpdating | %s| !String.IsEmpty(Window(Home).Property(lumen.unlit))</visible><animation effect="fade" start="100" end="100" time="600">Hidden</animation></control>  <!-- Kodi makes the page anew: Includes_Lumen.xml L_HeldNow -->' % (INDEX, 'Container(%d).IsUpdating ' % MUSIC_INDEX))
 	w('\t\t<!-- the cursor lost its control: to the tab of this page (LOST, tools/build_home.py) -->')
 	w('\t\t<control type="button" id="%d"><left>-20</left><top>-20</top><width>10</width><height>10</height><label /><texturefocus /><texturenofocus />'
 	  '<animation effect="fade" start="100" end="100" time="0">Focus</animation>' % LOST)
@@ -809,9 +814,10 @@ def top_bar_background(bar=PLAIN):
 		# keeps its place over the backdrop); only one of the three groups is ever visible
 		left, at = gx + DL_GAP * k, gx + DL_GAP * k + r  # the pill's left side, and where its round end is over
 		def glass(x, part, more='', flip=''):
-			return ('\t\t\t<control type="image"><left>%d</left><top>%d</top><width>%d</width><height>%d</height><include content="L_FadeTime"><param name="time" value="300" /></include>'
-			        '<texture background="true"%s diffuse="lumen/bar_%s%s%s.png">$VAR[L_Hero_bar]</texture><include condition="%s">L_BareFades</include>%s%s</control>' % (
+			one = lambda how: (('\t\t\t<control type="image"><left>%d</left><top>%d</top><width>%d</width><height>%d</height>' + how +
+			        '<texture background="true"%s diffuse="lumen/bar_%s%s%s.png">$VAR[L_Hero_bar]</texture><include condition="%s">L_BareFades</include>%s%s</control>') % (
 			        x, gy, gw, gh, flip, part, bar.name, k or '', escape(styles.IS_TALL), '<include>L_MusicBareFades</include>' if bar is WITH_MUSIC else '', more))
+			return one('<include content="L_FadeTime"><param name="time" value="300" /></include>') + (one('<include>L_HeldNow</include>') if part in ('mask', 'body', 'end') else '')
 		first, last = left - travel + r, gx + gw - r  # where the opened part begins, and the pill's right end
 		out += ['\t\t<!-- Top bar pill (%d hidden tabs) -->' % k, '\t\t<control type="group"><visible>%s</visible>%s' % (escape(shown), whole),
 			'\t\t\t' + image(left, gy, gx + gw - left, gh, 'bar_pill.png', grey, border=r), glass(gx, 'mask'), '\t\t\t' + image(left, gy, gx + gw - left, gh, 'bar_edge.png', line, border=r),
