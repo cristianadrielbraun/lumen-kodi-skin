@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.98.1" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.99.0" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 		<import addon="plugin.video.lumen" version="0.76.0"/>
@@ -32,7 +32,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.98.1: Back from a row further down now brings the page up to its first row, in one movement, in Movies, TV Shows, Music and Search; it stopped at the second row, under the first one's title. And when a song ends while you are on Home, the background comes straight back, no longer going dark and fading in.</news>
+		<news>0.99.0: See all opens as one card. Whatever a row looks like, the card you chose now closes into a poster while the row rolls, and lands where the full list begins, with one light around it all the way; Back opens it into its card again. Until now it faded on the way in rows such as Spines, Logos or the big billboard, and two lights were seen for a moment. More like this moves the same way, also from the Top 10. At the end of a row of wide cards, logos or billboards, the last card now says See all with its arrow. And a full list no longer shows the pictures of the one before it as it opens, and always begins at its first title.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>

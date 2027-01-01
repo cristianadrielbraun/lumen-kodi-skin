@@ -617,22 +617,33 @@ def large_edges(across, down):
 	return (1 - bottom)[:, None] * (1 - left)[None, :]
 
 
+def circled_arrow(d, cx, cy, s):
+	"""The circled arrow of 'See all', 72 across at s = SS."""
+	r, ink = 36 * s, dict(fill=(255, 255, 255, 255), width=4 * s)
+	d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=(255, 255, 255, 255), width=4 * s)
+	d.line((cx - 16 * s, cy, cx + 14 * s, cy), **ink)
+	d.line((cx + 2 * s, cy - 14 * s, cx + 16 * s, cy), **ink)
+	d.line((cx + 2 * s, cy + 14 * s, cx + 16 * s, cy), **ink)
+
+
 def more_card(w, h):
 	"""'See all' poster: dark card, circled arrow, label. Drawn by the plugin as a normal poster."""
 	from PIL import ImageFont
 	font = ImageFont.truetype(os.path.join(OUT, '..', '..', 'fonts', 'Inter-SemiBold.ttf'), 26)
 	img = Image.new('RGBA', (w, h), (0x2B, 0x2B, 0x32, 255))
 	big = Image.new('RGBA', (w * SS, h * SS), (0, 0, 0, 0))
-	d = ImageDraw.Draw(big)
-	cx, cy, r = w // 2 * SS, (h // 2 - 22) * SS, 36 * SS
-	d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=(255, 255, 255, 255), width=4 * SS)
-	d.line((cx - 16 * SS, cy, cx + 14 * SS, cy), fill=(255, 255, 255, 255), width=4 * SS)
-	d.line((cx + 2 * SS, cy - 14 * SS, cx + 16 * SS, cy), fill=(255, 255, 255, 255), width=4 * SS)
-	d.line((cx + 2 * SS, cy + 14 * SS, cx + 16 * SS, cy), fill=(255, 255, 255, 255), width=4 * SS)
+	circled_arrow(ImageDraw.Draw(big), w // 2 * SS, (h // 2 - 22) * SS, SS)
 	img.alpha_composite(big.resize((w, h), Image.BOX))
 	d = ImageDraw.Draw(img)
 	d.text((w // 2, h // 2 + 52), 'See all', font=font, fill=(255, 255, 255, 230), anchor='mm')
 	return img
+
+
+def more_arrow(side):
+	"""That arrow by itself, for 'See all' cards of other shapes, whose words are the skin's: 80 across in them, and larger on a billboard (build_row_styles.py see_all())."""
+	big = Image.new('RGBA', (side * SS, side * SS), (0, 0, 0, 0))
+	circled_arrow(ImageDraw.Draw(big), side // 2 * SS, side // 2 * SS, SS * side // 80)
+	return big.resize((side, side), Image.BOX)
 
 
 def progress_steps(w, h, folder):
@@ -1192,6 +1203,7 @@ def generate(shape):
 	save(shadow(240, 240, 16, 40, 18, 170), 'shadow_square.png')
 	# Rings sit 10 px outside the card (6 px gap + 4 px line); radius follows the card's.
 	save(more_card(220, 330), 'more_poster.png')
+	save(more_arrow(160), 'card_more.png')
 	for kind in ('person', 'film', 'spine', 'still', 'wide'):
 		save(nothing(kind), 'card_no_%s.png' % kind)
 	progress_steps(640, 10, 'prog')

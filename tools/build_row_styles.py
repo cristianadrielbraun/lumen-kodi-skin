@@ -198,9 +198,10 @@ def beside(x, y, w, h):
 	return of(False), of(False) + of(True)
 
 
-def tile(x, y, w, h, mask, font='L_Header'):
-	"""A genre: its name over the picture, dim."""
-	return image(x, y, w, h, 'lumen/white.png', '99000000', P % 'tile', mask=mask) + words(x + 10, y, w - 20, h, font, NAME, align='center', when=P % 'tile', more=SHADED, lines=True)
+def tile(x, y, w, h, mask, font='L_Header', only=('dark', 'name')):
+	"""A genre: its name over the picture, dim. only: these parts of it."""
+	return ((image(x, y, w, h, 'lumen/white.png', '99000000', P % 'tile', mask=mask) if 'dark' in only else '') +
+		(words(x + 10, y, w - 20, h, font, NAME, align='center', when=P % 'tile', more=SHADED, lines=True) if 'name' in only else ''))
 
 
 def extras(*parts):
@@ -240,6 +241,29 @@ NAMED = '<include>L_PosterExtras</include><include>L_PosterBare</include>'  # wh
 def its_name(x, y, w, h, when=''):
 	"""The same name, on a card of another size than L_PosterBare's or without a number over it."""
 	return words(x, y, w, h, 'L_Small', '$INFO[%s]' % (P % 'bare'), 'FFC9C8CE', 'center', 'top', P % 'bare' + when, lines=True)
+
+
+ROW_ITSELF = '%s + !%s' % (P % 'more', P % 'tile')  # the card See all, not a genre's
+
+
+MORE_GROUND = 'FF2B2B32'  # make_textures.py more_card()
+
+
+def see_all(x, y, w, h, mask, large=False, only=('ground', 'mark', 'name')):
+	"""The card See all of a shape other than a poster's (make_textures.py more_card()), which has no picture of its own: the same arrow and words in the middle of it. large: a billboard's, with the
+	name of the row below, as its words at the top of the page are gone. only: these parts of it."""
+	_, top, size, _ = arrow_at(x, y, w, h)
+	mid = top + size // 2
+	said = mid + (132 if large else 68 if h < 200 else 74)  # the middle of the words
+	return group(image(x, y, w, h, 'lumen/white.png', MORE_GROUND, mask=mask) if 'ground' in only else '',
+		image(x + (w - size) // 2, top, size, size, 'lumen/card_more.png') + words(x + 20, said - 45, w - 40, 90, 'L_Title' if large else 'L_SrcL1', '$LOCALIZE[31375]', 'FFFFFFFF' if large else 'E6FFFFFF', 'center') if 'mark' in only else '',
+		words(x + 20, said + 46, w - 40, 40, 'L_Meta', NAME, 'B3FFFFFF', 'center') if large and 'name' in only else '', when=ROW_ITSELF)
+
+
+def arrow_at(x, y, w, h):
+	"""Where its arrow is: x, y, width, height."""
+	size, up = (128, 84) if h > 600 else (80, 24) if h < 200 else (80, 26) if h < 300 else (80, 22)  # the last: on a poster
+	return x + (w - size) // 2, y + h // 2 - up - size // 2, size, size
 
 
 # --- The cards: (a card, the selected one, how far from one to the next, how wide the selected one is) ----------------------
@@ -310,6 +334,9 @@ def nearby():
 	return group(*('<control type="image">%s<texture background="true" colordiffuse="01FFFFFF">$INFO[Container(%s).ListItem(%d).Property(%s)]</texture>%s</control>' % (box(24, 24, 1, 1), ID, n, what, vis('!Container(%s).ListItem(%d).Property(still)' % (ID, n)) if what == 'fanart' else '') for n in (1, -1) for what in ('fanart', 'still')), when=ON)
 
 
+AHEAD = not_lite('L_PosterAhead')  # in a selected card that shows no poster: it becomes one as its full list opens
+
+
 def unfold():
 	number, lit_one = corner(240)
 	return (a_poster() + bar(36, 330, 188) + extras(NAMED, number) + dim(220, 330, 'mask_poster.png') + marks(),
@@ -345,6 +372,12 @@ def spine():
 	return side() + dim(122, 330, mask) + marks(), opens(side('plain'), 122, mask), 138, 138 + OPEN - 122
 
 
+def on_bill():
+	"""Its place in a Top 10, large, on a billboard."""
+	return (words(1128, 368, 400, 300, 'L_SrcBig', '$INFO[%s]' % (P % 'rank'), align='right', aligny='bottom', when=P % 'rank', more='<shadowcolor>B3000000</shadowcolor>') +
+		image(1150, 164, 378, 444, 'lumen/place_big_$INFO[%s].png' % (P % 'big'), when=P % 'big'))
+
+
 def bill(side=0):
 	"""side: how wide the strip with the number is, at the picture's left."""
 	w, h = 1560 - side, 640
@@ -354,28 +387,26 @@ def bill(side=0):
 		image(x, 20, w, h, 'lumen/bill_left.png', mask=mask),
 		logo(x + 56, 260, 700, 170, font='L_Title'), words(x + 56, 452, 1100, 40, 'L_Meta', FACTS, 'E6FFFFFF'),
 		words(x + 56, 500, 920, 93, 'L_Plot', '$INFO[%s]' % (P % 'plot'), 'CCFFFFFF', aligny='top'), bar(x + 56, 628, 600), when='!' + P % 'more')
-	more = words(20, 20, 1560, h, 'L_Title', NAME, align='center', when=P % 'more')
+	more = words(20, 20, 1560, h, 'L_Title', NAME, align='center', when=P % 'tile') + see_all(x, 20, w, h, mask, large=True)
 	mark = marks(left=x + 16, top=36, es_left=x + 74, es_top=40)
 	if side:
 		number, lit_one = strip(h, side, True)
 	else:  # on the picture (rank), its outline as tall as two thirds of it (big), or in the corner. The digits of a text of 250 end 60 above its lower edge
 		tab, lit_tab = corner(1580, big=True)
-		large = (words(1128, 368, 400, 300, 'L_SrcBig', '$INFO[%s]' % (P % 'rank'), align='right', aligny='bottom', when=P % 'rank', more='<shadowcolor>B3000000</shadowcolor>') +
-			image(1150, 164, 378, 444, 'lumen/place_big_$INFO[%s].png' % (P % 'big'), when=P % 'big'))
-		number, lit_one = extras(large, tab), extras(large, lit_tab)
+		number, lit_one = extras(on_bill(), tab), extras(on_bill(), lit_tab)
 	dark = lambda what: group(what, x=side) if side else what
 	return (card() + more + (number if side else '') + dark(dim(w, h, mask)) + ('' if side else number) + mark,
-	        card('stays') + text + more + extras(chip(1340, 44, 210, 'badge')) + dark(settle(w, h, mask)) + lit_one + mark, 1588, 1588)
+	        card('stays') + text + more + extras(chip(1340, 44, 210, 'badge')) + dark(settle(w, h, mask)) + lit_one + mark + AHEAD, 1588, 1588)
 
 
 def logos():
 	w, h, mask = 300, 170, 'mask_logo.png'
 	ground = lambda how='arrives': image(20, 20, w, h, 'lumen/white.png', 'FF26262B', mask=mask) + picture(20, 20, w, h, 'bar', mask, how)
-	on_it = lambda: group(logo(50, 45, 240, 120, 'center', 'center'), when='!' + P % 'more') + words(30, 20, 280, h, 'L_Header', NAME, align='center', when=P % 'more')
+	on_it = lambda: group(logo(50, 45, 240, 120, 'center', 'center'), when='!' + P % 'more') + see_all(20, 20, w, h, mask)
 	extra = lambda: bar(40, 172, 260) + extras(tile(20, 20, w, h, mask), chip(65, 142, 210, 'badge'))
 	return (ground() + on_it() + extra() + dim(w, h, mask) + marks(),
 	        group(grows(105, 170, 100, MIDDLE['logo']), shadow(w, h, 'shadow_landscape.png'), ground('stays'),
-	              group(not_lite('L_LogoPicture'), picture(20, 20, w, h, 'fanart', mask, 'stays'), image(20, 20, w, h, 'lumen/white.png', '66000000', mask=mask)), on_it(), extra(), settle(w, h, mask), marks()), 328, 328)
+	              group(not_lite('L_LogoPicture'), picture(20, 20, w, h, 'fanart', mask, 'stays'), image(20, 20, w, h, 'lumen/white.png', '66000000', mask=mask)), on_it(), extra(), settle(w, h, mask), marks(), AHEAD), 328, 328)
 
 
 def facts():
@@ -419,27 +450,27 @@ def wide_card(how='arrives', mask='mask_landscape.png'):
 	"""As L_LandscapeCard (Includes_Lumen.xml), of a film or a show."""
 	return (blank(20, 20, 400, 225, mask) + image(20, 20, 400, 225, 'lumen/card_no_still.png', when=P % 'nofanart', mask=mask) + picture(20, 20, 400, 225, 'fanart', mask, how) +
 		'<control type="image">%s<aspectratio align="left" aligny="bottom">keep</aspectratio><texture background="true">$INFO[%s]</texture></control>' % (box(40, 135, 200, 70), P % 'clearlogo') +
-		words(22, 258, 396, 34, 'L_Card', '$VAR[L_CardCaption]'))
+		see_all(20, 20, 400, 225, mask) + words(22, 258, 396, 34, 'L_Card', '$VAR[L_CardCaption]'))
 
 
 def scene():
 	(number, lit_one), mask = corner(420), 'mask_landscape.png'
 	large = on_picture(20, 400, 245, 'grad_rank_wide.png')
 	return (wide_card() + extras(large) + dim(400, 225, mask) + extras(number) + marks(),
-	        group(grows(104, 220, 132, MIDDLE['scene']), shadow(400, 225, 'shadow_landscape.png'), wide_card('stays'), extras(large), settle(400, 225, mask), extras(lit_one), marks()), 428, 428)
+	        group(grows(104, 220, 132, MIDDLE['scene']), shadow(400, 225, 'shadow_landscape.png'), wide_card('stays'), extras(large), settle(400, 225, mask), extras(lit_one), marks(), AHEAD), 428, 428)
 
 
 def broad():
 	(number, lit_one), mask, at = beside(22, 27, 186, 218), 'mask_landscape.png', AWAY['broad']
 	return (number + group(wide_card(), dim(400, 225, mask), marks(), x=at),
-	        lit_one + group(group(grows(104, 220, 132, MIDDLE['broad']), shadow(400, 225, 'shadow_landscape.png'), wide_card('stays'), settle(400, 225, mask), marks()), x=at), 428 + at, 428 + at)
+	        lit_one + group(group(grows(104, 220, 132, MIDDLE['broad']), shadow(400, 225, 'shadow_landscape.png'), wide_card('stays'), settle(400, 225, mask), marks(), AHEAD), x=at), 428 + at, 428 + at)
 
 
 def slat():
 	(number, lit_one), mask = strip(225), 'mask_landscape_right.png'
 	rest = lambda how, over: group(wide_card(how, mask), over, marks(), x=STRIP)
 	return (number + rest('arrives', dim(400, 225, mask)),
-	        group(grows(104, 258, 132, MIDDLE['slat']), shadow(400 + STRIP, 225, 'shadow_landscape.png'), rest('stays', settle(400, 225, mask)), lit_one), 428 + STRIP, 428 + STRIP)
+	        group(grows(104, 258, 132, MIDDLE['slat']), shadow(400 + STRIP, 225, 'shadow_landscape.png'), rest('stays', settle(400, 225, mask)), lit_one, AHEAD), 428 + STRIP, 428 + STRIP)
 
 
 CARDS = {'unfold': unfold, 'spine': spine, 'bill': bill, 'logo': logos, 'facts': facts, 'double': double, 'num': num,
@@ -447,6 +478,71 @@ CARDS = {'unfold': unfold, 'spine': spine, 'bill': bill, 'logo': logos, 'facts':
 # the selected card of those that open, all open: for a page that draws it where it stands
 STANDS = {'unfold': lambda: open_card() + marks(), 'spine': lambda: open_card() + marks(),
 	'opens': lambda: beside(0, 80, 230, 270)[1] + group(open_card(numbers=False), marks(), x=AWAY['opens']), 'flap': lambda: strip(330)[1] + group(open_card(numbers=False, strip=True), marks(), x=STRIP)}
+
+
+# --- The selected card, taken apart ------------------------------------------------------------------------------------
+
+POSTER_NAME = extras(tile(*POSTER, '', only=['name']))
+
+
+def as_poster(name):
+	"""The title of a card of that look as its poster, or See all as its own: there only the ground, when its arrow goes along by itself (apart(), mark). A genre without its name (POSTER_NAME), which goes along too."""
+	own = picture(*POSTER, 'poster', 'mask_poster.png', 'plain')
+	if 'mark' in apart(name):
+		own = group(own, when='![%s]' % ROW_ITSELF) + group(image(*POSTER, 'lumen/white.png', MORE_GROUND, mask='mask_poster.png'), when=ROW_ITSELF)
+	return own + extras(tile(*POSTER, 'mask_poster.png', only=['dark']), BARE_NAME)
+
+
+def apart(name):
+	"""The selected card of a look, standing still, in the parts that go their own way as it becomes a poster, between its row and the full list (build_info_moves.py Shape). All from its picture's corner, which is at 20, 20,
+	and with no more than is seen of it then: {closes: its wide picture, whose right edge closes; panel: what closes behind the poster; stays: what is a poster's shape already; words: on it; corner, beside, strip, place: its
+	place in a Top 10, on the picture, beside it, or that on a strip; mark: the arrow and words of See all, named: the row's name below them; tiled: a genre's name}."""
+	side = {'slip': STRIP, 'slat': STRIP, 'flap': STRIP, 'bord': WIDE_STRIP}.get(name, 0)
+	if side:
+		big, h = name == 'bord', {'slat': 225, 'bord': 640}.get(name, 330)
+		on_strip = dict(strip=image(20, 20, side, h, 'lumen/card_left_big.png' if big else 'lumen/mask_poster_left.png', 'FFFFFFFF', border=32 if big else 24),
+			place=words(20, 20, side, h, 'L_Initial' if big else 'L_SrcNum', '$INFO[%s]' % (P % 'rank'), 'FF141418', 'center'))
+	else:
+		on_strip = {}
+	next_to = lambda x, *place: dict(beside=image(place[0] - x, *place[1:], 'lumen/place_$INFO[%s]_on.png' % (P % 'rank'), when=P % 'rank'))
+	tab_ = lambda right, side=78, font='L_PageTitle', texture='card_tab.png': group(image(right - side, 20, side, side, 'lumen/' + texture, 'FFFFFFFF') + words(right - side, 20, side, side, font, '$INFO[%s]' % (P % 'corner'), 'FF141418', 'center'), when=P % 'corner')
+	on_tab = lambda right: dict(corner=tab_(right))
+	if name in ('unfold', 'spine', 'opens', 'flap'):
+		mask, left = ('mask_open_right.png', 'white.png') if side else ('mask_open.png', 'mask_poster_left.png')
+		numbers = name in ('unfold', 'spine')
+		return dict(closes=image(20, 20, OPEN, 330, 'lumen/white.png', 'FF26262B', mask=mask) + picture(20, 20, OPEN, 330, 'fanart', mask, 'plain') + extras(tile(20, 20, OPEN, 330, mask, only=['dark'])), tiled=extras(tile(20, 20, OPEN, 330, mask, only=['name'])),
+			stays=group(picture(*POSTER, 'poster', left, 'plain'), when='!' + P % 'fanart'),
+			words=group(logo(46, 210, 330, 110), when=P % 'fanart') + words(262, 20, 320, 330, 'L_Header', NAME, when='!' + P % 'fanart') + bar(46, 328, 535) +
+				extras(on_picture(20, OPEN, 350, 'grad_rank_open.png') if numbers else '', chip(382, 290, 210, 'badge')) + marks(),
+			**(on_tab(20 + OPEN) if numbers else next_to(AWAY['opens'], 0, 80, 230, 270) if name == 'opens' else {}), **on_strip)
+	if name in ('wide', 'scene', 'broad', 'slat'):
+		mask = 'mask_landscape_right.png' if side else 'mask_landscape.png'
+		return dict(closes=image(20, 20, 400, 225, 'lumen/white.png', 'FF1F1F1F', mask=mask) + picture(20, 20, 400, 225, 'fanart', mask, 'plain').replace('<texture ', '<texture fallback="lumen/card_no_still.png" ') + see_all(20, 20, 400, 225, mask, only=['ground']), mark=see_all(20, 20, 400, 225, mask, only=['mark']),
+			words='<control type="image">%s<aspectratio align="left" aligny="bottom">keep</aspectratio><texture background="true">$INFO[%s]</texture></control>' % (box(40, 135, 200, 70), P % 'clearlogo') +
+				(image(350, 22, 68, 68, 'lumen/badge_check.png', when=P % 'watched') + bar(40, 220, 360) if name == 'wide' else '') + words(22, 258, 396, 34, 'L_Card', '$VAR[L_CardCaption]') +
+				(extras(on_picture(20, 400, 245, 'grad_rank_wide.png')) if name == 'scene' else '') + marks(**({'show': '!String.IsEqual(ListItem.Property(dbtype),episode)'} if name == 'wide' else {})),
+			**(on_tab(420) if name == 'scene' else next_to(AWAY['broad'], 22, 27, 186, 218) if name == 'broad' else {}), **on_strip)
+	if name == 'logo':
+		w, h, mask = 300, 170, 'mask_logo.png'
+		return dict(closes=image(20, 20, w, h, 'lumen/white.png', 'FF26262B', mask=mask) + group(picture(20, 20, w, h, 'bar', mask, 'plain'), when='!' + P % 'fanart') + picture(20, 20, w, h, 'fanart', mask, 'plain') +
+				image(20, 20, w, h, 'lumen/white.png', '66000000', mask=mask) + see_all(20, 20, w, h, mask, only=['ground']) + extras(tile(20, 20, w, h, mask, only=['dark'])), tiled=extras(tile(20, 20, w, h, mask, only=['name'])), mark=see_all(20, 20, w, h, mask, only=['mark']),
+			words=group(logo(50, 45, 240, 120, 'center', 'center'), when='!' + P % 'more') + bar(40, 172, 260) + extras(chip(65, 142, 210, 'badge')) + marks())
+	if name in ('bill', 'bord'):
+		w, h, mask = 1560 - side, 640, 'mask_bill_right.png' if side else 'mask_bill.png'
+		return dict(closes=image(20, 20, w, h, 'lumen/white.png', 'FF1F1F1F', mask=mask) + image(20, 20, w, h, NO_WIDE, when=P % 'nofanart', mask=mask) + picture(20, 20, w, h, 'fanart', mask, 'plain') + image(20, 20, w, h, 'lumen/bill_left.png', when='!' + P % 'more', mask=mask) + see_all(20, 20, w, h, mask, True, ['ground']), mark=see_all(20, 20, w, h, mask, True, ['mark']), named=see_all(20, 20, w, h, mask, True, ['name']),
+			words=group(logo(76, 260, 700, 170, font='L_Title'), words(76, 452, 1100, 40, 'L_Meta', FACTS, 'E6FFFFFF'), words(76, 500, 920, 93, 'L_Plot', '$INFO[%s]' % (P % 'plot'), 'CCFFFFFF', aligny='top'), bar(76, 628, 600), when='!' + P % 'more') +
+				words(20, 20, w, h, 'L_Title', NAME, align='center', when=P % 'tile') +
+				extras(chip(1340 - side, 44, 210, 'badge'), '' if side else on_bill(), '' if side else tab_(1580, 150, 'L_SrcPick', 'card_tab_big.png')) + marks(left=36, top=36, es_left=94, es_top=40), **on_strip)
+	if name == 'facts':
+		lines = lambda y, h, text, ink, **more: words(262, y, 330, h, 'L_Small', text, ink, **more)
+		return dict(panel=image(240, 20, 370, 330, 'lumen/card_right.png', 'FF33333A', border=24), stays=picture(*POSTER, 'poster', 'mask_poster_left.png', 'plain') + extras(tile(*POSTER, 'mask_poster_left.png')),
+			words=words(262, 36, 330, 40, 'L_Header', NAME) + lines(78, 30, '$INFO[ListItem.Property(label2),,  •  ]$INFO[ListItem.Property(rating),TMDb ,]', 'D9FFFFFF') + lines(108, 30, '$INFO[%s]' % (P % 'genre'), '99FFFFFF') +
+				words(262, 146, 340, 160, 'L_Small', '$INFO[%s]' % (P % 'brief'), 'D9FFFFFF', aligny='top') + bar(262, 326, 326) + extras(chip(25, 300, 210, 'badge')) + marks())
+	if name == 'double':
+		w, h, mask = 140, 210, 'mask_poster_small.png'
+		return dict(stays=picture(20, 20, w, h, 'poster', mask, 'plain') + extras(its_name(24, 156, 132, 52), tile(20, 20, w, h, mask, 'L_SrcL1')), words=marks(left=17, top=17, size=52, es_left=62, es_top=22, es_h=44, es_w=68, es_wide=94, es_font='L_SrcL2'))
+	mask = 'mask_poster_right.png' if side else 'mask_poster.png'
+	return dict(stays=picture(*POSTER, 'poster', mask, 'plain') + extras(BARE_NAME), words=marks(), **(next_to(AWAY['num'], 0, 80, 230, 270) if name == 'num' else on_tab(240) if name == 'tab' else {}), **on_strip)
 
 
 # --- The rows ---------------------------------------------------------------------------------------------------------

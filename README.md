@@ -137,7 +137,7 @@ Several skin files are generated. Edit the generator, then run it:
 | File | Generator |
 |---|---|
 | `Home.xml`, `Includes_LumenSlots.xml` and `Includes_LumenHomeTabs.xml`, the movement from tab to tab | `tools/build_home.py` |
-| The other styles of the rows of Movies and TV Shows (`Includes_LumenRowStyles.xml`), read only when a row has one. The styles themselves are listed in `lumen/rowstyles.py`. A Top 10's style and numbers together make one look (`LOOKS` there); its movements to a page are in files of their own (`Includes_LumenTripTops.xml`). Run it before `build_home.py` | `tools/build_row_styles.py` |
+| The other styles of the rows of Movies and TV Shows (`Includes_LumenRowStyles.xml`), read only when a row has one. The styles themselves are listed in `lumen/rowstyles.py`. A Top 10's style and numbers together make one look (`LOOKS` there); the movements of each to a page and to the full list are in a file of its own (`Includes_LumenTripStyle<Look>.xml`), read only while a row has it. Run it before `build_home.py` | `tools/build_row_styles.py` |
 | Home's Library tab (`Includes_LumenLibraryTab.xml`) | `tools/build_library_tab.py` |
 | `SkinSettings.xml` and `Includes_LumenSettings.xml` | `tools/build_settings.py` |
 | `Includes_LumenTracks.xml` | `tools/build_osd_tracks.py` |

@@ -29,6 +29,8 @@ class E:
 
 	def __init__(self, tag, *children, **attrs):
 		self.tag, self.children, self.attrs = tag, [c for c in children if c is not None], attrs
+		if any(isinstance(c, (list, tuple)) for c in children):  # it would be written as text, and Kodi says nothing
+			raise TypeError('<%s>: a list among its children, put a * before it' % tag)
 
 	def lines(self, depth=0):
 		pad = '\t' * depth

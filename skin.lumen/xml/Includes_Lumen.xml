@@ -126,6 +126,8 @@
 	<variable name="L_SrcSubsScrolled"><value condition="$EXP[L_RestSources]">$INFO[Container(3100).ListItem.Property(s_text)]</value></variable>
 	<variable name="L_SrcAudioScrolled"><value condition="$EXP[L_RestSources]">$INFO[Container(3100).ListItem.Property(a_text)]</value></variable>
 	<variable name="L_PersonPlotScrolled"><value condition="$EXP[L_Rest]">$INFO[Window(Home).Property(lumen.person.bio)]</value></variable>
+	<!-- Nothing while the cards are still those of the list before: its picture was the first thing seen of the next one otherwise -->
+	<variable name="L_ListFanart"><value condition="Skin.HasSetting(lumen_lite) | !$EXP[L_ListOther]">$INFO[Container(1170).ListItem.Property(fanart)]</value></variable>
 	<variable name="L_ListName"><value condition="String.IsEmpty(Control.GetLabel(8901))">$INFO[Container(1170).ListItem.Label]</value></variable>
 	<variable name="L_ListMeta"><value>$INFO[Container(1170).ListItem.Property(label2),,  •  ]$INFO[Container(1170).ListItem.Property(genre),,  •  ]$INFO[Container(1170).ListItem.Property(rating),TMDb ,]$INFO[Container(1170).ListItem.Property(mins),  •  , $LOCALIZE[31810]]</value></variable>
 	<variable name="L_ListPlotScrolled"><value condition="$EXP[L_Rest]">$INFO[Container(1170).ListItem.Property(plot)]</value></variable>
@@ -1109,6 +1111,7 @@
 	<include name="L_PosterLayouts">
 		<param name="watched">false</param>
 		<param name="again">false</param>  <!-- of a list with L_ReadAgain -->
+		<param name="first">false</param>  <!-- the full list's -->
 		<definition>
 			<itemlayout width="248" height="370">
 				<control type="image">
@@ -1142,6 +1145,7 @@
 			<focusedlayout width="248" height="370">
 				<control type="group">
 					<include content="L_CardGlide"><param name="zoom" value="105" /><param name="center" value="130,100" /><param name="mid" value="130,185" /><param name="id" value="$PARAM[id]" /></include>  <!-- grows mostly downward: the ring stays under the row title -->
+					<include condition="$PARAM[first]">L_ListFirst</include>  <!-- not while the card that was chosen is on its way there: tools/build_info_moves.py list_card() -->
 					<include content="L_CardShadow"><param name="id" value="$PARAM[id]" /><param name="w" value="300" /><param name="h" value="410" /><param name="texture" value="shadow_poster.png" /></include>
 					<control type="image">
 						<left>20</left>
@@ -1334,7 +1338,7 @@
 					<include content="L_RowClick"><param name="id" value="$PARAM[id]" /><param name="only" value="$PARAM[only]" /></include>
 					<include content="L_Scroll"><param name="time" value="300" /></include>
 					<preloaditems>2</preloaditems>
-					<include content="L_PosterLayouts"><param name="id" value="$PARAM[id]" /><param name="watched" value="$PARAM[watched]" /><param name="again" value="$PARAM[home]" /></include>
+					<include content="L_PosterLayouts"><param name="id" value="$PARAM[id]" /><param name="watched" value="$PARAM[watched]" /><param name="again" value="$PARAM[home]" /><param name="first" value="$PARAM[list] + !Skin.HasSetting(lumen_lite)" /></include>
 					<content target="videos" sortby="playlist">$PARAM[path]</content>
 				</control>
 			</control>
@@ -1412,12 +1416,19 @@
 							<include content="L_LandscapeCard"><param name="focused" value="true" /><param name="id" value="$PARAM[id]" /></include>
 							<include content="L_CardSettle"><param name="id" value="$PARAM[id]" /><param name="w" value="400" /><param name="h" value="225" /><param name="mask" value="mask_landscape.png" /><param name="dark" value="47000000" /></include>
 							<include content="L_DlBadge"><param name="show">!String.IsEqual(ListItem.Property(dbtype),episode)</param></include>
+							<include condition="$PARAM[home] + !Skin.HasSetting(lumen_lite)">L_PosterAhead</include>
 							</control>
 					</focusedlayout>
 					<content target="videos" sortby="playlist">$PARAM[path]</content>
 				</control>
 			</control>
 		</definition>
+	</include>
+
+	<!-- in the selected card of a row that shows no posters: its poster, a dot that isn't seen, for Kodi to have it loaded when the card becomes one on its way to the full list (tools/build_info_moves.py Shape).
+	     Only of what can open such a list: See all, a genre, and a title while its menu is open (More like this) -->
+	<include name="L_PosterAhead">
+		<control type="image"><left>24</left><top>24</top><width>1</width><height>1</height><texture background="true" colordiffuse="01FFFFFF">$INFO[ListItem.Property(poster)]</texture><visible>ListItem.Property(more) | Window.IsVisible(1156)</visible></control>
 	</include>
 
 	<include name="L_LandscapeCard">  <!-- focused: in the focused layout of the list id; again: in the other one of a list with L_ReadAgain -->
@@ -1442,6 +1453,34 @@
 			</control>
 			<include content="L_PicAgain" condition="$PARAM[again]"><param name="id" value="$PARAM[id]" /><param name="w" value="400" /><param name="h" value="225" /><param name="mask" value="mask_landscape.png" /><param name="none" value="lumen/card_no_still.png" /><param name="picture" value="$VAR[L_CardStill]" /></include>
 			<include content="L_PicStays" condition="$PARAM[focused]"><param name="id" value="$PARAM[id]" /><param name="top" value="20" /><param name="w" value="400" /><param name="h" value="225" /><param name="mask" value="mask_landscape.png" /><param name="none" value="lumen/card_no_still.png" /><param name="picture" value="$VAR[L_CardStill]" /></include>
+			<control type="group">  <!-- the card See all, as tools/build_row_styles.py see_all() -->
+				<visible>ListItem.Property(more) + !ListItem.Property(tile)</visible>
+				<control type="image">
+					<left>20</left>
+					<top>20</top>
+					<width>400</width>
+					<height>225</height>
+					<texture diffuse="lumen/mask_landscape.png" colordiffuse="FF2B2B32">lumen/white.png</texture>
+				</control>
+				<control type="image">
+					<left>180</left>
+					<top>66</top>
+					<width>80</width>
+					<height>80</height>
+					<texture>lumen/card_more.png</texture>
+				</control>
+				<control type="label">
+					<left>40</left>
+					<top>135</top>
+					<width>360</width>
+					<height>90</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>L_SrcL1</font>
+					<textcolor>E6FFFFFF</textcolor>
+					<label>$LOCALIZE[31375]</label>
+				</control>
+			</control>
 			<control type="image">
 				<left>40</left>
 				<top>135</top>
