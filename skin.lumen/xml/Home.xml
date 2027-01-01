@@ -48,6 +48,8 @@
 	<onload condition="!String.IsEmpty(Window(Home).Property(lumen.unlit))">SetFocus($INFO[Window(Home).Property(lumen.lit)])</onload>
 	<onload condition="!String.IsEmpty(Window(Home).Property(lumen.unlit))">ClearProperty(lumen.unlit,home)</onload>
 	<onload condition="!String.IsEmpty(Window(Home).Property(lumen.mus.again))">$VAR[L_Run]action=music&amp;do=page_again)</onload>
+	<onload condition="!String.IsEmpty(Window(Home).Property(lumen.np.opens))">ClearProperty(lumen.np.opens,home)</onload>
+	<onload condition="!String.IsEmpty(Window(Home).Property(lumen.np.landed)) + String.IsEmpty(Window(Home).Property(lumen.mus.veil))">ClearProperty(lumen.np.landed,home)</onload>
 	<onunload condition="!String.IsEmpty(Window(Home).Property(lumen.splash))">ClearProperty(lumen.splash,home)</onunload>
 	<onunload condition="Window.Next(visualisation)">SetProperty(lumen.np.home,$VAR[L_Hero_fanart],home)</onunload>
 	<onunload condition="!Window.Next(visualisation) + !String.IsEmpty(Window(Home).Property(lumen.np.home))">ClearProperty(lumen.np.home,home)</onunload>
@@ -84,9 +86,11 @@
 			<onfocus condition="String.IsEqual(Window(Home).Property(lumen.page),music) + Skin.HasSetting(lumen_music)">SetFocus(9007)</onfocus>
 			<onfocus condition="![String.IsEqual(Window(Home).Property(lumen.page),search)] + ![String.IsEqual(Window(Home).Property(lumen.page),tv)] + ![String.IsEqual(Window(Home).Property(lumen.page),library) + !Skin.HasSetting(lumen_no_library)] + ![String.IsEqual(Window(Home).Property(lumen.page),surprise) + !Skin.HasSetting(lumen_no_surprise)] + ![String.IsEqual(Window(Home).Property(lumen.page),music) + Skin.HasSetting(lumen_music)]">SetFocus(9002)</onfocus>
 		</control>
-		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_HomeBar</include><include condition="!Skin.HasSetting(lumen_lite)">L_HomeBarBack</include>
+		<include condition="!Skin.HasSetting(lumen_lite) + Skin.HasSetting(lumen_music)">L_RecHomeReady</include>
+		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_HomeBar</include><include condition="!Skin.HasSetting(lumen_lite)">L_HomeBarBack</include><include condition="!Skin.HasSetting(lumen_lite) + Skin.HasSetting(lumen_music)">L_RecHomeFades</include><include condition="!Skin.HasSetting(lumen_lite)">L_HomePlayedBar</include>
 		<include>L_HomeBarGlass</include>
 		</control>
+		<control type="group"><include condition="!Skin.HasSetting(lumen_lite) + Skin.HasSetting(lumen_music)">L_RecHomeGoes</include><include condition="!Skin.HasSetting(lumen_lite)">L_HomePlayed</include>
 		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_HomeWords</include><include condition="[String.Contains(Skin.String(lumen_styles),bill) | String.Contains(Skin.String(lumen_styles),facts) | String.Contains(Skin.String(lumen_styles),bord)]">L_BareFades</include>
 		<control type="group" id="1714"><visible>Control.IsVisible(1713)</visible></control>
 		<control type="group" id="1713"><visible>Control.IsVisible(1712)</visible></control>
@@ -1983,9 +1987,11 @@
 		<include condition="Skin.HasSetting(lumen_music)">L_MusicRings</include>
 		</control><include condition="!Skin.HasSetting(lumen_lite)">L_RingWayWas</include>
 		</control>
+		</control>
 		<include condition="!Skin.HasSetting(lumen_lite)">L_CardsBack</include><include condition="!Skin.HasSetting(lumen_lite)">L_HomeUnder</include><include condition="!Skin.HasSetting(lumen_lite)">L_RollBack</include><include condition="!Skin.HasSetting(lumen_lite)">L_OverBack</include><include condition="!Skin.HasSetting(lumen_lite)">L_WallBack</include>
 		</control>
-		<include>L_HomeTopBar</include>
+		<control type="group"><include condition="!Skin.HasSetting(lumen_lite) + Skin.HasSetting(lumen_music)">L_RecHomeFades</include><include condition="!Skin.HasSetting(lumen_lite)">L_HomePlayedBar</include><include>L_HomeTopBar</include></control>
+		<include condition="!Skin.HasSetting(lumen_lite) + Skin.HasSetting(lumen_music)">L_RecHomeKept</include>
 		<include condition="!Skin.HasSetting(lumen_lite)">L_Sunk</include>
 		<include condition="!Skin.HasSetting(lumen_lite)">L_FilmLeft</include><include condition="!Skin.HasSetting(lumen_lite)">L_ShowLeft</include><include condition="!Skin.HasSetting(lumen_lite)">L_SomeoneLeft</include>
 		</control>
@@ -1995,6 +2001,7 @@
 			<animation effect="fade" start="100" end="0" time="400" tween="sine" easing="inout">Hidden</animation>
 		</control>
 		<include condition="Skin.HasSetting(lumen_music)">L_RecordsVeil</include>  <!-- between a page of music and the player: tools/build_records.py -->
+		<include condition="!Skin.HasSetting(lumen_lite) + Skin.HasSetting(lumen_music)">L_RecHomeLands</include>
 		<include condition="!Skin.HasSetting(lumen_lite)">L_WhoIsHere</include>  <!-- from the login: tools/build_pages.py -->
 		<control type="group">
 			<visible>!String.IsEmpty(Window(Home).Property(lumen.reloads))</visible>

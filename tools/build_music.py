@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import build_home as home  # noqa: E402
 import build_row_styles as styles  # noqa: E402
-from build_row_styles import ID, TO_TOP, KEEPS_ON, LITE, ON, P, anim, box, chip, dim, grows, group, image, not_lite, param, picture, settle, shadow, there_and_back, turn, use, vis, words  # noqa: E402
+from build_row_styles import ID, TO_TOP, KEEPS_ON, LITE, ON, P, anim, box, chip, dim, grows, group, image, not_lite, param, picture, shadow, there_and_back, turn, use, vis, words  # noqa: E402
 
 OUT = os.path.join(home.ROOT, 'skin.lumen', 'xml', 'Includes_LumenMusic.xml')
 SETTING = 'Skin.String(lumen_music_styles)'
@@ -60,6 +60,11 @@ def dims(least):
 	return use('L_MusicInk', '!' + LITE, least=least)
 
 
+def settle(w, h, mask):
+	"""The dark as the focus leaves a card for another (build_row_styles.py). Not on the one that is selected: Kodi took it for just left as Home came back from the player with a page over it, and it was dark for half a second."""
+	return group(vis('Integer.IsGreater(Container(%s).CurrentItem,0) + !Integer.IsEqual(ListItem.CurrentItem,Container(%s).CurrentItem)' % (ID, ID)), styles.settle(w, h, mask))
+
+
 def named(x, y, w, focused, align='left', by=8):
 	"""A card's name and whose it is, under its picture, which grows down to them."""
 	moves = not_lite('L_MusicNames') if focused and by else ''
@@ -70,13 +75,13 @@ def named(x, y, w, focused, align='left', by=8):
 def covers():
 	side, mask = 270, 'mask_cover.png'
 	one = lambda how='arrives': cover(20, 20, side, mask, how)
-	return (one() + dim(side, side, mask) + named(20, 296, side, False), group(grows(105, 155, 90, MIDDLE['cover']), shadow(side, side, 'shadow_cover.png'), one('stays'), settle(side, side, mask)) + named(20, 296, side, True), 298, 298)
+	return (one() + dim(side, side, mask) + named(20, 296, side, False), group(TAKEN_AWAY, grows(105, 155, 90, MIDDLE['cover']), shadow(side, side, 'shadow_cover.png'), one('stays'), settle(side, side, mask)) + named(20, 296, side, True), 298, 298)
 
 
 def rounds(side=260):
 	mask = 'mask_round.png'
 	one = lambda how='arrives': cover(20, 20, side, mask, how)
-	return (one() + dim(side, side, mask) + named(20, side + 28, side, False, 'center'), group(grows(105, 20 + side // 2, 90, '%d,%d' % (20 + side // 2, 20 + side // 2)), one('stays'), settle(side, side, mask)) + named(20, side + 28, side, True, 'center'), side + 36, side + 36)
+	return (one() + dim(side, side, mask) + named(20, side + 28, side, False, 'center'), group(TAKEN_AWAY, grows(105, 20 + side // 2, 90, '%d,%d' % (20 + side // 2, 20 + side // 2)), one('stays'), settle(side, side, mask)) + named(20, side + 28, side, True, 'center'), side + 36, side + 36)
 
 
 def ranks():
@@ -84,7 +89,7 @@ def ranks():
 	number = lambda lit: image(0, 28, 230, 270, 'lumen/place_$INFO[%s]%s.png' % (P % 'rank', '_on' if lit else ''), when=P % 'rank' + (' + ' + ON if lit else ''), more=not_lite('L_MusicLights') if lit else '')
 	one = lambda how='arrives': cover(20, 20, side, mask, how)
 	return (number(False) + group(one(), dim(side, side, mask), named(20, 296, side, False), x=x),
-	        number(False) + number(True) + group(group(grows(105, 155, 90, MIDDLE['rank']), shadow(side, side, 'shadow_cover.png'), one('stays'), settle(side, side, mask)), named(20, 296, side, True), x=x), 460, 460)
+	        number(False) + number(True) + group(group(TAKEN_AWAY, grows(105, 155, 90, MIDDLE['rank']), shadow(side, side, 'shadow_cover.png'), one('stays'), settle(side, side, mask)), named(20, 296, side, True), x=x), 460, 460)
 
 
 def vinyl():
@@ -96,9 +101,10 @@ def vinyl():
 	slides = lambda kind, way, start, end: turn(kind, way, ('slide', '%d,0' % start, '%d,0' % end, time, ''))
 	return (sleeve() + dim(side, side, mask),
 		group(group(KEEPS_ON, slides('Focus', 'OnPrevious', -out, 0), slides('Unfocus', 'OnNext', 0, -out), slides('Unfocus', 'OnPrevious', -out, -out), disc, x=out),
-			group(KEEPS_ON, slides('Focus', 'OnNext', out, 0), slides('Unfocus', 'OnPrevious', -out, 0), shadow(side, side, 'shadow_sleeve.png'), sleeve('stays'), settle(side, side, mask))), 358, 358 + out)
+			group(KEEPS_ON, slides('Focus', 'OnNext', out, 0), slides('Unfocus', 'OnPrevious', -out, 0), group(TAKEN_AWAY, shadow(side, side, 'shadow_sleeve.png'), sleeve('stays'), settle(side, side, mask)))), 358, 358 + out)
 
 
+TAKEN_AWAY = use('L_RecTaken', '!' + LITE)  # not there while its picture is over the page that it opened (build_records.py at_home())
 CLOSED = {}
 
 
@@ -113,13 +119,13 @@ def shelf():
 	opened = lambda how='stays': shadow(wide, wide, 'shadow_sleeve.png') + cover(20, 20, wide, 'mask_sleeve.png', how) + settle(wide, wide, 'mask_sleeve.png')
 	near = group(*('<control type="image">%s<texture background="true" colordiffuse="01FFFFFF">$INFO[Container(%s).ListItem(%d).Property(cover)]</texture></control>' % (box(24, 24, 1, 1), ID, n) for n in (1, -1)), when=ON)
 	CLOSED['opened'] = opened('plain')
-	return side() + dim(62, 330, mask), styles.opens(side(), 62, mask, opened(), wide, '', near, CLOSED), 70, 70 + wide - 62
+	return side() + dim(62, 330, mask), styles.opens(side(), 62, mask, group(TAKEN_AWAY, opened()), wide, '', near, CLOSED), 70, 70 + wide - 62
 
 
 def stage():
 	w, h, mask = 1560, 640, 'mask_bill.png'
 	card = lambda how='arrives': image(20, 20, w, h, 'lumen/white.png', 'FF1C1C21', mask=mask) + picture(20, 20, w, h, 'fanart', mask, how)
-	text = group(not_lite('L_MusicWords'), image(20, 20, w, h, 'lumen/bill_left.png', mask=mask), cover(76, 304, 300, 'mask_cover.png', 'stays'),
+	text = group(not_lite('L_MusicWords'), image(20, 20, w, h, 'lumen/bill_left.png', mask=mask), group(TAKEN_AWAY, cover(76, 304, 300, 'mask_cover.png', 'stays')),
 		words(416, 330, 1100, 90, 'L_Title', NAME, more=styles.SHADED), words(416, 436, 1100, 40, 'L_Meta', '$INFO[%s]' % (P % 'facts'), 'E6FFFFFF'), words(416, 490, 920, 93, 'L_Plot', '$INFO[%s]' % (P % 'plot'), 'CCFFFFFF', aligny='top'))
 	return card() + dim(w, h, mask), card('stays') + text + settle(w, h, mask), 1588, 1588
 
@@ -127,7 +133,7 @@ def stage():
 def tracks():
 	mask = 'mask_tracks.png'
 	def card(ink, lit='', more='', how='arrives'):
-		return (image(350, 20, 410, 330, 'lumen/card_right.png', 'FF1C1C21', border=24) + lit + cover(20, 20, 330, 'mask_cover_left.png', how) + words(374, 32, 364, 40, 'L_Header', NAME) +
+		return (image(350, 20, 410, 330, 'lumen/card_right.png', 'FF1C1C21', border=24) + lit + (group(TAKEN_AWAY, cover(20, 20, 330, 'mask_cover_left.png', how)) if lit else cover(20, 20, 330, 'mask_cover_left.png', how)) + words(374, 32, 364, 40, 'L_Header', NAME) +
 			words(374, 72, 364, 30, 'L_Small', WHO + '$INFO[%s,  •  ,]' % (P % 'year'), 'B3FFFFFF') + words(374, 114, 300, 224, 'L_Small', '$INFO[%s]' % (P % 'songs'), ink, aligny='top', more=more) +
 			words(668, 114, 70, 224, 'L_Small', '$INFO[%s]' % (P % 'times'), '80FFFFFF', 'right', aligny='top'))
 	return card('A6FFFFFF') + dim(740, 330, mask), card('E6FFFFFF', image(350, 20, 410, 330, 'lumen/card_right.png', 'FF33333A', ON, 24, more=not_lite('L_MusicLights')), dims(72), 'stays') + settle(740, 330, mask), 768, 768
@@ -136,7 +142,7 @@ def tracks():
 def twin():
 	side, mask = 175, 'mask_cover_small.png'
 	one = lambda how='arrives': cover(20, 20, side, mask, how)
-	return one() + dim(side, side, mask), group(grows(106, 107, 100, MIDDLE['twin']), one('stays'), settle(side, side, mask)), 195, 195
+	return one() + dim(side, side, mask), group(TAKEN_AWAY, grows(106, 107, 100, MIDDLE['twin']), one('stays'), settle(side, side, mask)), 195, 195
 
 
 def liked(x, y, ink):
@@ -151,7 +157,7 @@ def songs():
 	art = lambda how='arrives': cover(30, 16, 60, 'mask_song.png', how)
 	shown = lambda fade: not_lite(fade)
 	return (art() + line('E6FFFFFF', '80FFFFFF'),
-	        group(use('L_CardPressed', '!' + LITE, mid=MIDDLE['songs'], id=ID), art('stays'), group(line('E6FFFFFF', '80FFFFFF'), when='!' + ON), group(line('E6FFFFFF', '80FFFFFF', shown('L_MusicGoes')), line(DARK, 'B3141418', shown('L_MusicLights')), when=ON)), 614, 614)
+	        group(use('L_CardPressed', '!' + LITE, mid=MIDDLE['songs'], id=ID), group(TAKEN_AWAY, art('stays')), group(line('E6FFFFFF', '80FFFFFF'), when='!' + ON), group(line('E6FFFFFF', '80FFFFFF', shown('L_MusicGoes')), line(DARK, 'B3141418', shown('L_MusicLights')), when=ON)), 614, 614)
 
 
 # the middle of the selected card, which dips around it as OK is pressed
@@ -217,9 +223,9 @@ def cards_of(style):
 def row():
 	"""L_MusicRow: its title, its cards in its style, and the gap after it."""
 	given = {k: '$PARAM[%s]' % k for k in TAKEN}
-	return ('<include name="L_MusicRow"><definition><control type="group"><include condition="%s">L_MusicTall</include><height>%d</height>' % (IS_TALL, HEIGHT + PEEK) +
+	return ('<include name="L_MusicRow"><definition><control type="group"><include condition="%s">L_MusicTall</include>%s<height>%d</height>' % (IS_TALL, use('L_RecHomeNotThis', '!' + LITE, id=ID), HEIGHT + PEEK) +
 		'<animation effect="fade" start="100" end="0" time="150" condition="$PARAM[passed]">Conditional</animation><visible>$PARAM[shown]</visible><include>L_RowGoes</include>' +
-		'<control type="label"><left>40</left><top>-10</top><width>1200</width><height>40</height><font>L_Header</font><textcolor>E6FFFFFF</textcolor><label>$PARAM[title]</label></control>' +
+		'<control type="label"><left>40</left><top>-10</top><width>1200</width><height>40</height><font>L_Header</font><textcolor>E6FFFFFF</textcolor><label>$PARAM[title]</label>%s</control>' % not_in_lite('L_RecHomeElse') +
 		''.join(use('L_Music_' + style, has(ID, style), **given) for style in STYLES) + '</control>' +
 		''.join(use('L_MusicGap', '%s + %s%s' % (has(ID, style), '' if tall else '!', IS_TALL), height=room - TALL_PEEK + TALL_PEEK * 2 - HEIGHT if tall else room - HEIGHT + PEEK, shown='$PARAM[shown]', after='$PARAM[after]')
 		        for style, (room, _) in STYLES.items() if room != HEIGHT for tall in (True, False) if tall or style not in BARE) + '</definition></include>' +
@@ -257,15 +263,15 @@ def light():
 def rings():
 	"""L_MusicRings: over the rows, one for each style in use (Includes_Lumen.xml L_GlideRing)."""
 	ring = lambda style, set, when=None, **more: use('L_GlideRing', when or used(style), **{**dict(set=set, next='$EXP[L_Music_next]', prev='$EXP[L_Music_prev]', left=20, top=TOP - (LIFT if style in BARE else 0), shown='$EXP[L_On_%s]' % style, zoom=100, center='0,0', mid=MIDDLE[style]), **more})
-	return '<include name="L_MusicRings">' + ''.join((
+	goes = group(not_in_lite('L_RecHomeRing'), '@')  # with the picture of the card; round a whole card it stays and leaves with that
+	return '<include name="L_MusicRings">' + goes.replace('@', ''.join((
 		ring('cover', 91, pitch=298, w=290, h=290, texture='ring_square_cover.png', zoom=105, center='155,90'),
 		ring('round', 92, pitch=296, w=280, h=280, texture='ring_face_big.png', zoom=105, center='150,90'),
 		ring('vinyl', 93, pitch=358, w=350, h=350, texture='ring_square_sleeve.png'),
-		ring('tracks', 94, pitch=768, w=760, h=350, texture='ring_landscape_tracks.png'),
 		ring('rank', 95, pitch=460, left=190, w=290, h=290, texture='ring_square_cover.png', zoom=105, center='155,90'),
 		*[ring(style, set, 'true', shown=' | '.join('Control.HasFocus(%d)' % id for id in FOUND[style]), next='$EXP[L_Find_next]', prev='$EXP[L_Find_prev]', top=TOP, zoom=105, **more) for style, set, more in (
 			('cover', 761, dict(pitch=298, w=290, h=290, texture='ring_square_cover.png', center='155,90')), ('round', 762, dict(pitch=296, w=280, h=280, texture='ring_face_big.png', center='150,90')))],
-		*[use('L_MusicRing_' + style, used(style)) for style in ('stage', 'shelf', 'twin')])) + '</include>' + (
+		*[use('L_MusicRing_' + style, used(style)) for style in ('shelf', 'twin')]))) + ring('tracks', 94, pitch=768, w=760, h=350, texture='ring_landscape_tracks.png') + use('L_MusicRing_stage', used('stage')) + '</include>' + (
 		'<include name="L_MusicRing_stage"><control type="group"><left>20</left><top>%d</top><visible>$EXP[L_On_stage]</visible>%s%s</control></include>' % (
 			TOP - LIFT, '<animation effect="fade" start="0" end="100" time="150" reversible="false" condition="!%s">Visible</animation>' % LITE, use('L_RingLook', w=1580, h=660, texture='ring_landscape_bill.png', border=40, zoom=100, center='0,0', mid=MIDDLE['stage']))) + (
 		over_panel('L_MusicRing_shelf', '$EXP[L_On_shelf]', 24, 1, 70, 0, use('L_RingLook', w=350, h=350, texture='ring_square_sleeve.png', zoom=100, center='0,0', mid=MIDDLE['shelf']), 96, 'Position') +
@@ -282,7 +288,7 @@ def not_in_lite(name):
 def page():
 	p = home.music_page()
 	rows = p['rows']
-	out = ['<include name="L_MusicPage"><control type="group">', home.layer('music', 2), '<control type="group"><top>%d</top><include condition="%s">L_MusicLift</include>' % (home.ROWS_TOP, IS_TALL),
+	out = ['<include name="L_MusicPage"><control type="group">', home.layer('music', 2), not_in_lite('L_RecHomeRolls'), '<control type="group"><top>%d</top><include condition="%s">L_MusicLift</include>' % (home.ROWS_TOP, IS_TALL),
 		'<control type="grouplist" id="%d"><width>1920</width><include condition="%s">L_MusicTallPage</include><height>%d</height><itemgap>%d</itemgap>' % (p['group'], IS_TALL, HEIGHT + PEEK, -PEEK),
 		use('L_Scroll', time=250), '<orientation>vertical</orientation>']
 	for i, r in enumerate(rows):
@@ -307,7 +313,7 @@ def empty():
 def hero():
 	"""What is said of the card that has the focus, and its cover, when what is behind the page is only that, blurred."""
 	text = home.HERO_IDS['music']
-	return ('<include name="L_MusicHero"><control type="group"><include condition="%s">L_MusicFades</include>' % IS_TALL + '<include content="L_MusicHeroText" condition="!%s" />' % LITE +
+	return ('<include name="L_MusicHero"><control type="group">' + not_in_lite('L_RecHomeElse') + '<include condition="%s">L_MusicFades</include>' % IS_TALL + '<include content="L_MusicHeroText" condition="!%s" />' % LITE +
 		'<control type="group">%s%s</control></control></include>' % (home.layer('music', 0), use('L_MusicCrisp', page='music')) +
 		'<include name="L_MusicHeroText"><definition><control type="group">%s<include content="L_HeroText">%s</include></control></definition></include>' % (home.layer('music', 0), ''.join(
 			[home.param(n, '$VAR[L_Hero_music_%s]' % n) for n in ('logo', 'name', 'translated', 'meta', 'plot', 'scrolled')] + [home.param('rest', '$EXP[L_Rest]'), home.param('home', 'false'), home.param('ids', str(text))])) +
@@ -324,7 +330,10 @@ def not_lite_here(text):
 	return '<include content="L_NotLite" condition="!%s">%s</include>' % (LITE, text)
 
 
-def pill(whole=False, x=None, id=None, keys=''):
+SEEN = 'String.IsEmpty(Window(Home).Property(lumen.mus.starts))'  # not while the first song is about to open the player (lumen/music.py foreground())
+
+
+def pill(whole=False, x=None, id=None, keys='', shade='FF4A4A52'):
 	"""Beside the tabs while music plays, on every page of Home: what plays; OK opens the player. id, x, keys: on the pages of the music, at the top right (build_records.py)."""
 	x, w = x or home.PLAYING_X, home.PLAYING_W
 	on = home.ON % (id or home.PLAYING)
@@ -334,20 +343,20 @@ def pill(whole=False, x=None, id=None, keys=''):
 	bars_ = lambda colour: three(colour, .35) + three(colour, 1, vis('!Player.Paused + ' + LITE)) + group(vis('!Player.Paused + !' + LITE), sinks, image(x + w - 52, 48, 32, 32, 'lumen/plays.gif', colour))
 	said = lambda ink, soft, when: group(home.gives_way(when), words(x + 64, 44, w - 128, 32, 'L_SrcL2', '$INFO[MusicPlayer.Title]', ink), words(x + 64, 70, w - 128, 28, 'L_Small', '$INFO[MusicPlayer.Artist]', soft), bars_(ink))
 	cover = image(x + 8, 48, 48, 48, 'lumen/white.png', 'FF3A3A42', mask='mask_round.png') + '<control type="image">%s<aspectratio scalediffuse="false">scale</aspectratio><texture background="true" diffuse="lumen/mask_round.png">$INFO[MusicPlayer.Cover]</texture></control>' % box(x + 8, 48, 48, 48)
-	if whole:  # by itself, as it is without the focus but for its colour: over it, while its controls are open under it (build_now_playing.py mini())
-		return image(x, 40, w, 64, 'lumen/pill.png', 'FF4A4A52', border=32) + cover + said(INK, DIM, 'false')
+	if whole:  # by itself, as it is without the focus but for its colour: over it, while its controls are open under it (build_now_playing.py mini()). shade: another one
+		return image(x, 40, w, 64, 'lumen/pill.png', shade, border=32) + cover + (said(DARK, 'B3141418', 'false') if shade == 'lumen_focus' else said(INK, DIM, 'false'))
 	if id:
 		lit = '<control type="image">%s<texture border="32" colordiffuse="lumen_focus">lumen/pill.png</texture><visible>%s</visible>%s</control>' % (box(x, 40, w, 64), on, not_lite_here(anim('Visible', 'fade', 0, 100, 160) + anim('Hidden', 'fade', 100, 0, 160)))
-		return group(vis(home.PLAYS), not_lite_here(anim('Visible', 'fade', 0, 100, 240) + anim('Hidden', 'fade', 100, 0, 240)), image(x, 40, w, 64, 'lumen/pill.png', 'CC2B2B30', border=32), lit, cover, said(INK, DIM, on), said(DARK, 'B3141418', '!' + on),
+		return group(vis('%s + %s' % (home.PLAYS, SEEN)), not_lite_here(anim('Visible', 'fade', 0, 100, 240) + anim('Hidden', 'fade', 100, 0, 240)), image(x, 40, w, 64, 'lumen/pill.png', 'CC2B2B30', border=32), lit, cover, said(INK, DIM, on), said(DARK, 'B3141418', '!' + on),
 			'<control type="button" id="%d">%s<label /><texturefocus /><texturenofocus /><visible>%s</visible>%s</control>' % (id, box(x, 40, w, 64), home.PLAYS, keys))
-	starts = '<control type="group"><visible>%s + !%s</visible>' % (home.PLAYS, home.SEARCH) + ''.join(not_in_lite(n) for n in ('L_HomeClock', 'L_HomeClockBack', 'L_TabFades'))
+	starts = '<control type="group"><visible>%s + !%s + %s</visible>' % (home.PLAYS, home.SEARCH, SEEN) + ''.join(not_in_lite(n) for n in ('L_HomeClock', 'L_HomeClockBack', 'L_TabFades', 'L_RecHomePill'))
 	# Under: below the tabs' light, which glides over it to its place here, or on to the settings icon (build_home.py marks)
 	return ('<include name="L_MusicPillUnder">' + starts + image(x, 40, w, 64, 'lumen/pill.png', 'CC2B2B30', border=32) + '</control></include>\n<include name="L_MusicPill">' + starts +
 		'<control type="group">%s%s</control>' % (home.rests(home.PLAYING), image(x, 40, w, 64, 'lumen/pill.png', 'lumen_focus', border=32)) +
 		cover +
 		said(INK, DIM, on) + said(DARK, 'B3141418', '!' + on) +
-		'<control type="button" id="9011">%s<label /><texturefocus /><texturenofocus /><onclick>SetProperty(lumen.np.from,pill,home)</onclick><onclick>ActivateWindow(visualisation)</onclick>%s<onleft>9007</onleft><onright>9010</onright><onback>9007</onback>%s</control></control></include>' % (
-			box(x, 40, w, 64), home.leaves_down(home.PLAYING), ''.join('<ondown condition="%s">%s</ondown>' % (home.PAGE % page, to) for page, to in (('movies', 1100), ('tv', 1200), ('surprise', 1721), ('search', 1300), ('library', 9004), ('music', home.MUSIC_ROWS)))))
+		'<control type="button" id="9011">%s<label /><texturefocus /><texturenofocus />%s%s<onleft>9007</onleft><onright>9010</onright><onback>9007</onback>%s</control></control></include>' % (
+			box(x, 40, w, 64), '<onclick condition="%s">SetProperty(lumen.np.from,pill,home)</onclick><onclick condition="%s">ActivateWindow(visualisation)</onclick><onclick condition="!%s">NotifyAll(plugin.video.lumen,np.player)</onclick>' % ((LITE,) * 3), home.leaves_down(home.PLAYING), ''.join('<ondown condition="%s">%s</ondown>' % (home.PAGE % page, to) for page, to in (('movies', 1100), ('tv', 1200), ('surprise', 1721), ('search', 1300), ('library', 9004), ('music', home.MUSIC_ROWS)))))
 
 
 def fades():

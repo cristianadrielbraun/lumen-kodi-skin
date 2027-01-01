@@ -50,6 +50,7 @@
 	<include name="L_Covered">
 		<definition>
 			<visible>!System.HasActiveModalDialog | !$PARAM[by] | Skin.TimerIsRunning(lumen_peek)</visible>
+			<animation effect="fade" start="100" end="100" time="400" condition="Window.IsActive(1180)">Hidden</animation>  <!-- a page of music comes over it in 320 (build_records.py) -->
 			<animation effect="fade" start="100" end="100" time="300">Hidden</animation>  <!-- the dialog, or the curtain, fades in over it: at most 250 -->
 		</definition>
 	</include>

@@ -921,8 +921,11 @@ def started(player):
 		return
 	path = xbmc.getInfoLabel('Player.FilenameAndPath')
 	known = _queued.get(path) or _queued.get(xbmc.getInfoLabel('MusicPlayer.Title'))
-	xbmcgui.Window(10000).setProperty(PLAYING, known['path'] if known else path)
-	xbmcgui.Window(10000).clearProperty(AWAITED)
+	home, now = xbmcgui.Window(10000), known['path'] if known else path
+	home.setProperty(PLAYING, now)
+	if home.getProperty('lumen.np.song') != now:  # the player's cover goes back to the line of the song it came from only while that plays (tools/build_now_playing.py)
+		home.clearProperty('lumen.np.returns')
+	home.clearProperty(AWAITED)
 	it = rpc('Player.GetItem', playerid=0, properties=['title', 'artist', 'album', 'albumid', 'duration', 'thumbnail', 'fanart', 'art']).get('item') or {}
 	if (it.get('albumid') or 0) > 0:
 		note({'what': 'album', 'id': it['albumid']})
@@ -1032,6 +1035,16 @@ def foreground(start, seen=None):
 	there = lambda: (xbmcgui.getCurrentWindowId(), records.seen())
 	home.setProperty(AWAITED, mark)
 	began, here = time.monotonic(), there()
+	if not xbmc.getCondVisibility('Player.HasAudio'):  # what shows what plays waits until one comes back
+		home.setProperty('lumen.mus.starts', '1')
+	try:
+		_foreground(start, seen, home, mark, began, here, there)
+	finally:
+		home.clearProperty('lumen.mus.starts')
+
+
+def _foreground(start, seen, home, mark, began, here, there):
+	from lumen import nowplaying, records
 	start()
 	while home.getProperty(AWAITED) == mark:
 		if time.monotonic() - began > LONGEST or there() != here:
@@ -1044,12 +1057,12 @@ def foreground(start, seen=None):
 		records.to_player(seen)
 
 
-def page(it, spot='', other=False):
+def page(it, spot='', other=False, was=('', False)):
 	"""Open an album, an artist, a folder that is an album on Lumen's page; what has none in Kodi's list."""
 	from lumen import records
 	if records.on() and it['what'] in ('album', 'artist') and it.get('id'):
 		try:
-			if records.show('%s.%d' % (it['what'], it['id']), spot, other=other):
+			if records.show('%s.%d' % (it['what'], it['id']), spot, other=other, was=was):
 				return
 		except (RuntimeError, KeyError) as e:  # no longer in the library
 			log('%s %s: %s' % (it['what'], it['id'], e), xbmc.LOGWARNING)

@@ -369,6 +369,7 @@ def start_picture():
 	        '\t\t\t<animation effect="fade" start="100" end="0" time="400" tween="sine" easing="inout">Hidden</animation>',
 	        '\t\t</control>',
 	        '\t\t<include condition="Skin.HasSetting(lumen_music)">L_RecordsVeil</include>  <!-- between a page of music and the player: tools/build_records.py -->',
+	        '\t\t<include condition="!%s + Skin.HasSetting(lumen_music)">L_RecHomeLands</include>' % LITE,
 	        '\t\t<include condition="!%s">L_WhoIsHere</include>  <!-- from the login: tools/build_pages.py -->' % LITE,
 	        *[line for e in reload_sign(GEAR) for line in e.lines(2)]]  # before the gear menu loads the skin again
 
@@ -524,6 +525,8 @@ def build():
 	for action in ('SetProperty(lumen.lit,$INFO[System.CurrentControlID],home)', 'SetFocus(9016)', 'SetFocus($INFO[Window(Home).Property(lumen.lit)])', 'ClearProperty(lumen.unlit,home)'):  # Kodi's library changed meanwhile: build_pages.py lights_again()
 		w('\t<onload condition="%s">%s</onload>' % (has('lumen.unlit'), action))
 	w('\t<onload condition="%s">$VAR[L_Run]action=music&amp;do=page_again)</onload>' % has('lumen.mus.again'))  # from the player, opened on an album's page
+	for name in ('opens', 'landed'):  # from the player (L_HomePlayed, build_records.py kept()); a page that follows has the cover that landed on it itself
+		w('\t<onload condition="%s%s">ClearProperty(lumen.np.%s,home)</onload>' % (has('lumen.np.' + name), '' if name == 'opens' else ' + String.IsEmpty(Window(Home).Property(lumen.mus.veil))', name))
 	w('\t<onunload condition="!String.IsEmpty(Window(Home).Property(lumen.splash))">ClearProperty(lumen.splash,home)</onunload>')
 	# the picture behind the page stays while the screen of the music that plays comes over it, and goes again (build_now_playing.py at_home())
 	w('\t<onunload condition="Window.Next(visualisation)">SetProperty(lumen.np.home,$VAR[L_Hero_fanart],home)</onunload>')
@@ -572,10 +575,13 @@ def build():
 		w('\t\t\t<onfocus condition="%s">SetFocus(%d)</onfocus>' % (escape(on), tab))
 	w('\t\t</control>')
 
-	w('\t\t<control type="group">' + moves('L_HomeBar'))
+	goes = lambda name: '<include condition="%s">%s</include>' % (escape('!' + LITE + ' + ' + MUSIC), name)  # as a page of music opens over it, and closes (build_records.py at_home())
+	w('\t\t' + goes('L_RecHomeReady'))
+	w('\t\t<control type="group">' + moves('L_HomeBar') + goes('L_RecHomeFades') + inc('L_HomePlayedBar'))
 	w('\t\t<include>L_HomeBarGlass</include>')
 	w('\t\t</control>')
 
+	w('\t\t<control type="group">' + goes('L_RecHomeGoes') + inc('L_HomePlayed'))
 	w('\t\t<control type="group">' + moves('L_HomeWords') + bare('L_BareFades'))
 	# the last one first: each looks at how the next was on the frame before
 	for media, built in BUILT.items():
@@ -673,10 +679,12 @@ def build():
 	w('\t\t' + with_music('L_MusicRings'))
 	w('\t\t</control>' + inc('L_RingWayWas'))
 	w('\t\t</control>')
+	w('\t\t</control>')
 	w('\t\t' + inc('L_CardsBack') + inc('L_HomeUnder') + inc('L_RollBack') + inc('L_OverBack') + wall_inc('L_WallBack'))
 	w('\t\t</control>')
 
-	w('\t\t<include>L_HomeTopBar</include>')
+	w('\t\t<control type="group">' + goes('L_RecHomeFades') + inc('L_HomePlayedBar') + '<include>L_HomeTopBar</include></control>')
+	w('\t\t' + goes('L_RecHomeKept'))
 	w('\t\t' + inc('L_Sunk'))
 	w('\t\t' + inc('L_FilmLeft') + inc('L_ShowLeft') + inc('L_SomeoneLeft'))
 	w('\t\t</control>')

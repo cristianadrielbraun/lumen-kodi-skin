@@ -332,7 +332,7 @@ class Screen:
 		self.todo, self.lock, self.thread = queue.Queue(), threading.Lock(), None
 		self.queue, self.lyrics, self.song, self.window = Queue(), Lyrics(), None, None
 		self.card = None  # the song that plays, as one of music.py's; None: a station does
-		self.fresh, self.went = False, 0  # the queue was read for the window that opened; when its list was sent to a song
+		self.fresh, self.went = False, 0  # the queue was read for the window that opened; when its list is at the song it was sent to
 
 	def tell(self, what):
 		if not on():
@@ -391,6 +391,9 @@ class Screen:
 			self.fresh = self.fresh or what == 'open'
 			if what == 'open' and self.song is None:  # the service began while it played
 				self.started()
+		elif what == 'player':  # what plays was pressed, on Home
+			from lumen import records
+			threading.Thread(target=records.to_player, name='lumen-player', daemon=True).start()
 		elif what == 'play':
 			if int(more) == self.queue.position():
 				xbmc.executebuiltin('PlayerControl(Play)')
@@ -524,7 +527,7 @@ class Screen:
 		"""The queue beside the cover is seen from when it is at its song, not on its way there."""
 		if not self.side() and self.queue.items and not _get('radio'):
 			there = xbmc.getInfoLabel('Container(%d).CurrentItem' % LISTS['queue'][0]) == str(self.queue.at - self.queue.first + 1)
-			if not _is('Control.HasFocus(%d)' % LISTS['queue'][0]) and (not there or time.monotonic() - self.went < .28):
+			if not _is('Control.HasFocus(%d)' % LISTS['queue'][0]) and (not there or time.monotonic() < self.went):
 				return
 		self.fresh = False
 		_set(placed='1')
@@ -547,7 +550,7 @@ class Screen:
 		try:
 			self.window = self.window or xbmcgui.Window(WINDOW)  # kept: Kodi crashes when a control is used after its window's object is gone
 			self.window.getControl(id).selectItem(row)
-			self.went = time.monotonic()
+			self.went = time.monotonic() + (.28 if abs(row + 1 - int(place)) > 10 else .18)  # the last of a short way isn't seen, as the songs only begin to appear
 		except (RuntimeError, AttributeError):  # it closed
 			self.window = None
 
@@ -613,11 +616,14 @@ class Screen:
 		if it['path'] and it['seconds']:
 			some.append(music.like_row(it, 1))
 			some.append((t('Add to a playlist'), 'playlist', 1, musicmenu.More(lambda: music.add_to(it))))
+		# the song's cover becomes the picture of the page, or the record's label the cover
+		label = spot.startswith('npdisc')
+		was = ((xbmc.getInfoLabel('MusicPlayer.Cover') if n == at else '') or it.get('cover') or '', label) if spot else ('', False)
 		if it['album'] > 0:
-			some.append((t('Open the album'), 'disc', 2, lambda: music.page({'what': 'album', 'id': it['album']}, spot)))
+			some.append((t('Open the album'), 'disc', 2, lambda: music.page({'what': 'album', 'id': it['album']}, spot, label, was if label else ('', False))))
 		who = music.rpc('AudioLibrary.GetSongDetails', songid=it['id'], properties=['artistid']).get('songdetails', {}).get('artistid') if (it['id'] or 0) > 0 else None
 		if who:
-			some.append((t('Go to the artist'), 'person', 2, lambda: music.page({'what': 'artist', 'id': who[0]}, spot, True)))
+			some.append((t('Go to the artist'), 'person', 2, lambda: music.page({'what': 'artist', 'id': who[0]}, spot, True, was)))
 		if q.total > at + 1:
 			some.append((t('Clear what comes next'), 'trash', 3, lambda: self.tell('clear')))
 		if not some:

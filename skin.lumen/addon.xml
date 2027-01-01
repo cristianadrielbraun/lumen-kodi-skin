@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.99.0" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.100.0" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
-		<import addon="plugin.video.lumen" version="0.76.0"/>
+		<import addon="plugin.video.lumen" version="0.77.0"/>
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false">
 		<res width="1920" height="1536" aspect="1920:1536" folder="xml" />
@@ -32,7 +32,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.99.0: See all opens as one card. Whatever a row looks like, the card you chose now closes into a poster while the row rolls, and lands where the full list begins, with one light around it all the way; Back opens it into its card again. Until now it faded on the way in rows such as Spines, Logos or the big billboard, and two lights were seen for a moment. More like this moves the same way, also from the Top 10. At the end of a row of wide cards, logos or billboards, the last card now says See all with its arrow. And a full list no longer shows the pictures of the one before it as it opens, and always begins at its first title.</news>
+		<news>0.100.0: Music moves in one piece, all the way. From the Music tab to a page, from a page to the player and back, what you were looking at stays in sight: what goes away leaves first, then the next page comes in under the cover, where both used to show through each other for a moment. The background no longer goes dark in between. An artist with a large picture now lifts out of its card and melts into the page. A song in a row goes into the player from its own line, and Back takes it to that line while it still plays, or else to what plays at the top right. Going from an album to its artist, the cover turns into the artist's picture. In the Record look the label comes from the cover and becomes it again. And Back works while a page is still opening, and takes you to the right page after opening two over the player.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>

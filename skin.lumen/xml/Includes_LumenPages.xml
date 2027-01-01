@@ -15406,10 +15406,26 @@
 			<effect type="zoom" start="100" end="106" time="460" center="S_right1920,0" tween="cubic" easing="in" />
 		</animation>
 	</include>
-	<include name="L_HomeBar">
-		<animation type="WindowOpen" condition="![[Window.Previous(settings) | Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !String.IsEmpty(Window(Home).Property(lumen.np.home)) + String.IsEmpty(Window(Home).Property(lumen.mus.veil))">
-			<effect type="fade" start="40" end="100" time="200" />
+	<include name="L_HomePlayed">
+		<animation type="Conditional" condition="!String.IsEmpty(Window(Home).Property(lumen.np.leaves))">
+			<effect type="fade" start="100" end="0" time="120" />
+			<effect type="slide" start="0,0" end="0,-36" time="320" tween="cubic" easing="out" />
 		</animation>
+		<animation type="Conditional" condition="!String.IsEmpty(Window(Home).Property(lumen.np.opens)) + String.IsEmpty(Window(Home).Property(lumen.mus.veil))">
+			<effect type="fade" start="100" end="0" time="260" delay="81" />
+			<effect type="slide" start="0,0" end="0,-36" time="320" tween="cubic" easing="in" delay="21" />
+			<effect type="fade" start="100" end="99" time="1" />
+		</animation>
+	</include>
+	<include name="L_HomePlayedBar">
+		<animation type="Conditional" condition="!String.IsEmpty(Window(Home).Property(lumen.np.leaves))">
+			<effect type="fade" start="100" end="0" time="120" />
+		</animation>
+		<animation type="Conditional" condition="!String.IsEmpty(Window(Home).Property(lumen.np.opens)) + String.IsEmpty(Window(Home).Property(lumen.mus.veil))">
+			<effect type="fade" start="100" end="0" time="260" />
+		</animation>
+	</include>
+	<include name="L_HomeBar">
 		<animation type="WindowClose" condition="Window.Next(settings) + String.IsEmpty(Window(Home).Property(lumen.building))">
 			<effect type="fade" start="100" end="0" time="140" />
 			<effect type="slide" start="0,0" end="0,-60" time="140" tween="cubic" easing="in" />
@@ -15425,9 +15441,6 @@
 		</animation>
 	</include>
 	<include name="L_HomeWords">
-		<animation type="WindowOpen" condition="![[Window.Previous(settings) | Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !String.IsEmpty(Window(Home).Property(lumen.np.home)) + String.IsEmpty(Window(Home).Property(lumen.mus.veil))">
-			<effect type="fade" start="40" end="100" time="200" />
-		</animation>
 		<animation type="WindowClose" condition="Window.Next(settings) + String.IsEmpty(Window(Home).Property(lumen.building))">
 			<effect type="fade" start="100" end="0" time="140" />
 			<effect type="slide" start="0,0" end="0,-50" time="140" tween="cubic" easing="in" />
@@ -15443,9 +15456,6 @@
 		</animation>
 	</include>
 	<include name="L_HomeRows">
-		<animation type="WindowOpen" condition="![[Window.Previous(settings) | Window.Previous(skinsettings) | Window.Previous(systemsettings) | Window.Previous(servicesettings) | Window.Previous(pvrsettings) | Window.Previous(playersettings) | Window.Previous(mediasettings) | Window.Previous(interfacesettings) | Window.Previous(gamesettings) | Window.Previous(addonbrowser) | Window.Previous(filemanager) | Window.Previous(profiles) | Window.Previous(systeminfo) | Window.Previous(eventlog)] + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !String.IsEmpty(Window(Home).Property(lumen.np.home)) + String.IsEmpty(Window(Home).Property(lumen.mus.veil))">
-			<effect type="fade" start="40" end="100" time="200" />
-		</animation>
 		<animation type="WindowClose" condition="Window.Next(settings) + String.IsEmpty(Window(Home).Property(lumen.building))">
 			<effect type="fade" start="100" end="0" time="140" />
 			<effect type="slide" start="0,0" end="0,-40" time="140" tween="cubic" easing="in" />

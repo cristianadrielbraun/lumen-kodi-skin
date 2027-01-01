@@ -11,6 +11,9 @@ Four looks (LOOKS), in the skin string lumen_np, empty for the first; while the 
 comes to it. What they share is there once and moves from one's place to the other's: the cover, the buttons. The texts and the line are drawn for each, and fade over.
 
   lumen.np.from, to  where the cover comes from (FROM; spot: from any point, lumen.np.way, build_records.py digits()), and where it goes as the screen closes: the pill, or an album's page
+  lumen.np.returns   from a song's line (spot): where that is as one comes back. Only while that song plays (lumen/music.py started()): the cover goes there again
+  lumen.np.back      what is behind the screen: the picture that plays, blurred (lumen/nowplaying.py)
+  lumen.np.landed    where it went, for what is there then, which has it until its own is seen: line, pill, corner (lumen.np.keeps: the picture, place: a line's)
   lumen.np.other     what was in that place is another picture, as a playlist's: this one fades in on its way
   lumen.np.cover     the picture there, which is loaded already
   lumen.np.home      what is behind Home, while the player comes from there and goes back
@@ -145,18 +148,26 @@ def behind():
 
 def art(x, y, side, mask):
 	# as the music ends the screen closes, and the page's cover below is what is left: nothing in its place then
-	return (image(x, y, side, side, 'lumen/white.png', 'FF26262B', mask=mask, when='Player.HasAudio') + image(x, y, side, side, 'lumen/cover_none.png', mask=mask, when='Player.HasAudio + [String.IsEmpty(MusicPlayer.Cover) | String.Contains(MusicPlayer.Cover,DefaultAlbumCover)]') +
+	return (image(x, y, side, side, 'lumen/white.png', 'FF26262B', mask=mask, when='Player.HasAudio') + image(x + (side - side * 5 // 9) // 2, y + (side - side * 5 // 9) // 2, side * 5 // 9, side * 5 // 9, 'lumen/cover_none.png', when='Player.HasAudio + [String.IsEmpty(MusicPlayer.Cover) | String.Contains(MusicPlayer.Cover,DefaultAlbumCover)]') +
 		'<control type="image">%s<aspectratio scalediffuse="false">scale</aspectratio>%s<texture background="true" diffuse="lumen/%s">$INFO[MusicPlayer.Cover]</texture></control>' % (box(x, y, side, side), use('L_FadeTime', time='300'), mask))
 
 
 def lands(name):
 	"""Where the cover goes as the screen closes. An album's page takes it back while a song of that album plays, else it is in what plays, at the page's top right."""
+	# by its name, as it is asked when what played may have ended
 	its = '[%s]' % ' | '.join('[%s + String.IsEmpty(%s) + String.IsEqual(%s,MusicPlayer.Album)]' % (pages.is_('veil', side), pages.prop(side + '.low'), pages.prop(side + '.title')) for side in pages.SIDES)
+	line = '%s + %s + Player.HasAudio' % (is_('from', 'spot'), some('returns'))
+	if name == 'line':
+		return line
 	if name == 'pill':
-		return 'Player.HasAudio + [%s | %s]' % (is_('from', 'pill'), is_('to', 'pill'))
+		return '![%s] + Player.HasAudio + [%s | %s]' % (line, is_('from', 'pill'), is_('to', 'pill'))
 	if name == 'corner':
-		return 'Player.HasAudio + ![%s] + [%s]' % (exp('Lands'), ' | '.join(is_('to', n) for n in ('side', 'below', 'corner')))
+		return '![%s] + Player.HasAudio + ![%s] + [%s]' % (line, exp('Lands'), ' | '.join(is_('to', n) for n in ('side', 'below', 'corner')))
 	return its if name == 'album' else '%s + %s' % (exp('Lands'), is_('to', name))
+
+
+ANYWHERE = ' | '.join('[%s]' % lands(name) for name in (*FROM, 'line'))
+ROUND = lambda name: '[%s | %s]' % (is_('from', 'pill'), is_('from', 'corner')) if name == 'from' else '[[%s] | [%s]]' % (lands('pill'), lands('corner'))
 
 
 def flights(places, x, y):
@@ -168,22 +179,31 @@ def flights(places, x, y):
 			slides += [anim('WindowOpen', 'slide', '%d,%d' % (fx - px, fy - py), '0,0', TIME, '%s + %s' % (is_('from', name), when), SMOOTH), anim('WindowClose', 'slide', '0,0', '%d,%d' % (fx - px, fy - py), CLOSES, '%s + %s' % (lands(name), when), SMOOTH)]
 			sizes += [anim('WindowOpen', 'zoom', '%.2f' % (100 * small / large), '100', TIME, '%s + %s' % (is_('from', name), when), SMOOTH + corner), anim('WindowClose', 'zoom', '100', '%.2f' % (100 * small / large), CLOSES, '%s + %s' % (lands(name), when), SMOOTH + corner)]
 		slides.append(anim('WindowOpen', 'slide', '%d,%d' % (-px - pages.ASIDE, -py), '0,0', TIME, '%s + %s' % (is_('from', 'spot'), when), SMOOTH))
+		slides.append(anim('WindowClose', 'slide', '0,0', '%d,%d' % (-px - pages.ASIDE, -py), CLOSES, '%s + %s' % (lands('line'), when), SMOOTH))
+		sizes.append(anim('WindowClose', 'zoom', '100', '%.2f' % (100 * 60 / large), CLOSES, '%s + %s' % (lands('line'), when), SMOOTH + corner))
 		sizes += [anim('WindowOpen', 'zoom', '%.2f' % (100 * small / large), '100', TIME, '%s + String.Contains(%s,z%d.) + %s' % (is_('from', 'spot'), prop('way'), small, when), SMOOTH + corner) for small in pages.sizes()]
 	steps = {}
 	for mark, dx, dy in pages.digits():
-		steps.setdefault(mark[0], []).append(anim('WindowOpen', 'slide', '%d,%d' % (dx, dy), '0,0', TIME, 'String.Contains(%s,%s)' % (prop('way'), mark), SMOOTH))
+		steps.setdefault(mark[0], []).extend((anim('WindowOpen', 'slide', '%d,%d' % (dx, dy), '0,0', TIME, 'String.Contains(%s,%s)' % (prop('way'), mark), SMOOTH),
+			anim('WindowClose', 'slide', '0,0', '%d,%d' % (dx, dy), CLOSES, '%s + String.Contains(%s,%s)' % (is_('from', 'spot'), prop('returns'), mark), SMOOTH)))
 	return [not_lite(*some_) for some_ in (*steps.values(), slides)], not_lite(*sizes)
 
 
 def appears():
 	"""From nowhere, and to it: with the rest."""
-	return not_lite(anim('WindowOpen', 'fade', 0, 100, 260, none('from')), anim('WindowOpen', 'fade', 0, 100, 180, '%s + %s' % (some('from'), some('other'))), anim('WindowClose', 'fade', 100, 0, 200, '![%s]' % ' | '.join('[%s]' % lands(name) for name in FROM)))
+	return not_lite(anim('WindowOpen', 'fade', 0, 100, 260, none('from')), anim('WindowOpen', 'fade', 0, 100, 140, '%s + %s' % (some('from'), some('other'))), anim('WindowClose', 'fade', 100, 0, 200, '![%s]' % ANYWHERE))
 
 
-def picture(x, y, side):
+def picture(x, y, side, label=False):
 	# the player's own takes a moment to load: until then the one that was there already, from which the cover comes, lies below it
 	first = while_('WindowOpen', 900, '<control type="image">%s<aspectratio scalediffuse="false">scale</aspectratio><texture diffuse="lumen/mask_record.png">$INFO[%s]</texture></control>' % (box(x, y, side, side), prop('cover')), when=some('cover')).replace('5000', '90000')  # so far that it is beside the screen at the size of the pill's cover too
-	return image(x - side * 40 // 270, y - side * 40 // 270, side * 350 // 270, side * 350 // 270, 'lumen/shadow_cover.png', '99FFFFFF') + art(x, y, side, 'mask_record.png').replace('</control><control type="image">', '</control>' + first + '<control type="image">', 1)
+	# what plays has it round: square and round lie over each other, and the corners come, or go, on the way
+	circle = ''.join(while_(kind, time, '<control type="image">%s<aspectratio scalediffuse="false">scale</aspectratio><texture background="true" diffuse="lumen/mask_round.png">$INFO[MusicPlayer.Cover]</texture></control>' % box(x, y, side, side), when=None if kind == 'WindowClose' else some('cover')).replace('5000', '90000')
+		for kind, time in (('WindowOpen', LABELS + MELTS if label else TIME), ('WindowClose', CLOSES)))
+	corners = not_lite(anim('WindowOpen', 'fade', 0, 100, 160, ROUND('from')), anim('WindowClose', 'fade', 100, 0, 160, ROUND('to')))
+	if label:  # the other way round: it is round here
+		corners = not_lite(*(anim(kind, 'fade', start, end, 160, when) for kind, way, ends in (('WindowOpen', 'from', (100, 0)), ('WindowClose', 'to', (0, 100))) for when, (start, end) in ((ROUND(way), (0, 0)), ('![%s]' % ROUND(way), ends))))
+	return circle + group(corners, image(x - side * 40 // 270, y - side * 40 // 270, side * 350 // 270, side * 350 // 270, 'lumen/shadow_cover.png', '99FFFFFF') + art(x, y, side, 'mask_record.png').replace('</control><control type="image">', '</control>' + first + '<control type="image">', 1))
 
 
 def cover():
@@ -194,8 +214,26 @@ def cover():
 	moves = [*slides, *(goes(when, 'slide', '0,0', '%d,%d' % (px - x, py - y)) for when, (px, py, _) in COVERS.items()), goes('%s + %s' % (MID, OPEN), 'slide', '0,0', '-%d,0' % OPENED[MID]),
 		sizes, *(goes(when, 'zoom', '100', '%.2f' % (100 * large / side), corner) for when, (_, _, large) in COVERS.items())]
 	# a page of the album that plays lies over this and has the cover itself, until it has brought it back
-	return fades('!' + DISC, group(vis('String.IsEmpty(%s)' % pages.prop('own')), nested([appears()] + moves, picture(x, y, side))))
+	return fades('!' + DISC, group(not_lite(anim('Conditional', 'fade', 100, 0, 160, '%s + !%s' % (PAGED, OWN)), anim('Conditional', 'fade', 0, 100, 160, '%s + !%s' % (PAGE_GOES, OWN), ' delay="84"')), group(taken(OWN), nested([appears()] + moves, picture(x, y, side)))))
 
+
+# a page lies over the player (build_records.py): what this says goes before it and comes as it goes, and one of them has the cover
+PAGED, PAGE_GOES = '%s + %s' % (pages.some('over'), pages.some('at')), '%s + String.IsEmpty(%s) + %s' % (pages.some('over'), pages.prop('at'), pages.is_('way', 'back'))
+
+
+def under_page():
+	"""What the player says."""
+	return not_lite(anim('Conditional', 'fade', 100, 0, pages.LEAVES, PAGED), anim('Conditional', 'fade', 0, 100, pages.FADE, PAGE_GOES, ' delay="%d"' % pages.LATER),
+		anim('Conditional', 'slide', '0,0', '0,-%d' % pages.RISE, TIME, PAGED, SMOOTH), anim('Conditional', 'slide', '0,-%d' % pages.RISE, '0,0', TIME, PAGE_GOES, SMOOTH))
+
+
+def taken(when, late=pages.HANDS, time=1):
+	"""A picture that the page has now: from the second one on, as Kodi draws none as it is asked for, until it has brought it back."""
+	return vis('![%s + %s]' % (PAGED, when)) + not_lite(anim('Hidden', 'fade', 100, 100, 1), anim('Visible', 'fade', 0, 100, time, PAGE_GOES, ' delay="%d"' % late))
+
+
+OWN = pages.some('own')  # the page's cover came from here
+LINE_FLIES = '[%s]' % ' | '.join('String.StartsWith(%s,np%s)' % (pages.prop('home'), name) for name in 'qr')
 
 BESIDE_SCREEN = '<animation effect="slide" start="0,0" end="-5000,0" time="0" condition="true">Conditional</animation>'
 
@@ -206,15 +244,18 @@ def while_(kind, time, *parts, when=None):
 	return not_lite(group(vis(when), BESIDE_SCREEN, '<animation type="%s"><effect type="slide" start="5000,0" end="5000,0" time="%d" />%s</animation>' % (kind, time, back), *parts))
 
 
+LABELS, MELTS = TIME - 40, 80  # when the label takes over, and for how long both are there
+
+
 def becomes_label():
-	"""In the look with the record the cover becomes its label, and leaves as a cover again."""
+	"""In the look with the record the cover becomes its label, and leaves as a cover again: it turns round on its way, and the label lies under it before it goes."""
 	x, y, side = LABEL
 	slides, sizes = flights({'%s + !%s' % (DISC, OPEN): LABEL, '%s + %s' % (DISC, OPEN): (x - OPENED[DISC] + 40, y, side)}, x, y)
 	moves = [appears(), *slides, goes(OPEN, 'slide', '0,0', '-%d,0' % (OPENED[DISC] - 40)), sizes]
-	some_ = '[%s]' % ' | '.join('[%s]' % lands(name) for name in FROM)
-	melts = not_lite('<animation type="WindowOpen"><effect type="fade" start="100" end="100" time="%d" /><effect type="fade" start="100" end="0" delay="%d" time="120" tween="sine" easing="in" /></animation>' % ((TIME - 60,) * 2))  # Kodi draws nothing of what begins with a delay
-	return (while_('WindowOpen', TIME + 60, nested([melts] + moves, picture(x, y, side)), when='%s + %s' % (DISC, some('from'))) +
-		while_('WindowClose', CLOSES, nested([not_lite(anim('WindowClose', 'fade', 0, 100, 60))] + moves, picture(x, y, side)), when='%s + %s' % (DISC, some_)))
+	some_ = '[%s]' % ANYWHERE
+	melts = not_lite('<animation type="WindowOpen"><effect type="fade" start="100" end="100" time="%d" /><effect type="fade" start="100" end="0" delay="%d" time="%d" /></animation>' % (LABELS, LABELS, MELTS))  # Kodi draws nothing of what begins with a delay
+	return (while_('WindowOpen', LABELS + MELTS, nested([melts] + moves, picture(x, y, side, True)), when='%s + %s' % (DISC, some('from'))) +
+		while_('WindowClose', CLOSES, nested([not_lite(anim('WindowClose', 'fade', 0, 100, 60))] + moves, picture(x, y, side, True)), when='%s + %s' % (DISC, some_)))
 
 
 def record():
@@ -223,7 +264,8 @@ def record():
 	label = round(104 * k / 2) * 2
 	lx, ly, mx, my = x + (side - label) // 2, y + (side - label) // 2, x + side // 2, y + side // 2
 	turns = 'Player.Playing + !%s' % LITE
-	face = art(lx, ly, label, 'record_face.png')
+	# not there while its cover is on the way to it, from a card or back from a page; not quite gone, as Kodi asks for it only once it is drawn, and it fades in from then on
+	face = group(not_lite('<animation type="WindowOpen" reversible="false" condition="%s"><effect type="fade" start="100" end="100" time="%d" /><effect type="fade" start="1" end="100" delay="%d" time="1" /></animation>' % (some('from'), LABELS, LABELS), anim('WindowClose', 'fade', 100, 0, 60, '[%s]' % ANYWHERE)), group(taken(OWN, TIME - MELTS, MELTS), art(lx, ly, label, 'record_face.png')))
 	over = lambda when, inside: group(vis(when), not_lite('<animation effect="fade" start="0" end="100" time="300" reversible="false">Visible</animation><animation effect="fade" start="100" end="0" time="300" reversible="false">Hidden</animation>'), inside)
 	return fades(DISC, group(goes(OPEN, 'slide', '0,0', '-%d,0' % (OPENED[DISC] - 40)),
 		# what is held still is always the same way up, so a pause turns nothing back: one fades into the other. Only the label turns, a record looks the same all around
@@ -380,7 +422,7 @@ def queue_list(id, x, w, shown):
 	moved = '[Container(%d).OnNext | Container(%d).OnPrevious]' % (id, id)
 	stays = lambda when, time, more='': not_lite(anim('Focus', 'fade', 100, 0, time, when, more), anim('Unfocus', 'fade', 100, 100, 0))
 	# at once, and nothing for the way back: its rows are made anew with each step it is carried, and as another becomes the selected one
-	selected = group('<animation effect="slide" start="0,0" end="26,0" time="0" condition="%s">Conditional</animation>' % some('held'), picture,
+	selected = group('<animation effect="slide" start="0,0" end="26,0" time="0" condition="%s">Conditional</animation>' % some('held'), group(taken(LINE_FLIES), picture),
 		group(vis('![%s] | !%s + %s' % (lit, LITE, none('held'))), stays('![%s]' % moved, 0), group(stays(moved, 1, ' delay="180"'), plain)),
 		group(vis('%s + %s' % (lit, none('held'))), not_lite(anim('Focus', 'fade', 0, 100, 180, moved, OUTWARD), anim('Unfocus', 'fade', 100, 0, 180, None, OUTWARD)), text(DARK, 'B3141418')),
 		group(vis(some('held')), text(DARK, 'B3141418')))  # the focus is on a button then
@@ -464,17 +506,26 @@ def hidden():
 def window():
 	clears = ''.join('<onunload condition="%s">ClearProperty(lumen.np.%s,home)</onunload>' % (some(name), name) for name in ('look', 'beside', 'panel', 'rest', 'held', 'from', 'to', 'other', 'way', 'cover', 'placed', 'queue', 'pop'))
 	alone = lambda *parts: group(vis('!Window.IsActive(musicosd)'), *parts)
-	comes = not_lite(anim('WindowOpen', 'fade', 0, 100, 260), anim('WindowClose', 'fade', 100, 0, 200))
+	moves = lambda kind, a, b, y0, y1, out: '<animation type="%s"><effect type="fade" start="%d" end="%d" time="%d" /><effect type="slide" start="0,%d" end="0,%d" time="%d"%s /></animation>' % (kind, a, b, out, y0, y1, TIME if kind == 'WindowOpen' else CLOSES, SMOOTH)
+	comes = not_lite(anim('WindowOpen', 'fade', 0, 100, 260), anim('WindowClose', 'fade', 100, 0, 180), anim('WindowOpen', 'slide', '-60,0', '0,0', TIME, None, SMOOTH), anim('WindowClose', 'slide', '0,0', '-60,0', 180, None, SMOOTH))
+	paged = not_lite(anim('Conditional', 'fade', 100, 0, 180, PAGED), anim('Conditional', 'fade', 0, 100, 200, PAGE_GOES, ' delay="60"'), anim('Conditional', 'slide', '0,0', '-60,0', 180, PAGED, SMOOTH), anim('Conditional', 'slide', '-60,0', '0,0', 260, PAGE_GOES, SMOOTH + ' delay="60"'))
+	said_ = not_lite(moves('WindowOpen', 0, 100, pages.RISE, 0, 260), moves('WindowClose', 100, 0, 0, pages.RISE, pages.LEAVES))
 	known = '[%s | %s]' % (some('home'), 'String.StartsWith(%s,a) | String.StartsWith(%s,b)' % ((pages.prop('veil'),) * 2))
 	# nothing fades Kodi's visualisation: as the page closes, black comes over it, which is beside the screen until then. Unless it is known what comes back: that comes over it
 	black = group(vis('Visualisation.Enabled + !%s + %s' % (known, PHOTO)), not_lite('<animation type="WindowClose"><effect type="slide" start="1920,0" end="1920,0" time="200" /><effect type="fade" start="0" end="100" time="180" /></animation>'),
 		image(-1920, 0, 1920, 1080, 'lumen/white.png', 'FF000000'))
 	# what was behind the page this was opened from, while one goes over into the other; else it is beside the screen
-	under = while_('WindowOpen', 280, at_home(), '<include>L_RecordsVeil</include>', group(use('L_RecordsCover'), when=some('other')))
-	over = while_('WindowClose', CLOSES, group(not_lite(anim('WindowClose', 'fade', 0, 100, 200)), at_home(), '<include>L_RecordsVeil</include>', group(use('L_RecordsCover'), when='!%s | !Player.HasAudio' % exp('Lands'))), when=known)
-	stays = not_lite(anim('WindowOpen', 'fade', 0, 100, 260), anim('WindowClose', 'fade', 100, 0, 200, '!' + known))
-	return ('<window><defaultcontrol always="true">%d</defaultcontrol><onload>%s</onload>%s<controls>' % (PLAY, tells('open'), clears) +
-		under + group(stays, behind()) + black + over + alone(group(comes, record()), becomes_label(), cover(), group(comes, said(), '<control type="group" id="%d">%s</control>' % (ALL, buttons() + acts() + beside()), panel())) + ''.join(hidden()) + '</controls></window>')
+	under = while_('WindowOpen', TIME + 20, at_home(), '<include>L_RecordsVeil</include>', group(use('L_RecordsCover'), when=some('other')),
+		group(vis(is_('from', 'spot')), not_lite(anim('WindowOpen', 'fade', 100, 0, 180)), use('L_RecordsCover')))  # a playlist's own, as one of its songs comes
+	over = while_('WindowClose', CLOSES, group(not_lite(anim('WindowClose', 'fade', 0, 100, 200)), at_home(), '<include>L_RecordsVeil</include>', group(use('L_RecordsCover'), when='!%s + Player.HasAudio' % exp('Lands'))), group(use('L_RecordsCover'), when='!Player.HasAudio'),  # the music ended: the page's cover is whole at once, under the one that goes
+		group(not_lite('<animation type="WindowClose"><effect type="fade" start="0" end="100" delay="60" time="%d" /><effect type="slide" start="0,-%d" end="0,0" time="%d"%s /></animation>' % (CLOSES - 60, pages.RISE, CLOSES, SMOOTH)), use('L_RecordsWords')), when=known)
+	# Kodi's visualisation can't fade: what was there before lies over it and goes
+	over_it = while_('WindowOpen', TIME, group(not_lite(anim('WindowOpen', 'fade', 100, 0, TIME)), at_home(), '<include>L_RecordsVeil</include>', group(use('L_RecordsCover'), when=some('other'))), when='Visualisation.Enabled + %s + %s' % (PHOTO, known))
+	landed = ''.join('<onunload condition="%s">SetProperty(lumen.np.%s,home)</onunload>' % (lands(name), what) for name, whats in (('line', ('place,$INFO[Window(Home).Property(lumen.np.returns)]', 'landed,line', 'keeps,$INFO[MusicPlayer.Cover]')), ('pill', ('landed,pill', 'keeps,$INFO[MusicPlayer.Cover]'))) for what in whats) + (
+		'<onunload>SetProperty(lumen.np.opens,1,home)</onunload><onunload condition="%s">SetProperty(lumen.mus.words,1,home)</onunload>' % pages.some('veil'))
+	stays = not_lite(anim('WindowOpen', 'fade', 0, 100, TIME), anim('WindowClose', 'fade', 100, 0, 200, '!' + known))
+	return ('<window><defaultcontrol always="true">%d</defaultcontrol><onload>%s</onload><onload>ClearProperty(lumen.mus.over,home)</onload><onload condition="%s">ClearProperty(lumen.np.leaves,home)</onload>%s<controls>' % (PLAY, tells('open'), some('leaves'), landed + clears) +
+		under + group(stays, behind()) + over_it + black + over + alone(group(comes, group(paged, record())), becomes_label(), cover(), group(said_, group(under_page(), said(), '<control type="group" id="%d">%s</control>' % (ALL, buttons() + acts() + beside())), panel())) + ''.join(hidden()) + '</controls></window>')
 
 
 # --- on Home ----------------------------------------------------------------------------------------------------------------

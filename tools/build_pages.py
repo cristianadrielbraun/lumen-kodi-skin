@@ -662,12 +662,16 @@ def home_moves():
 	up = lambda by, time: from_there('$EXP[L_WhoCovers] + !' + LITE, effect('slide', '0,%d' % by, '0,0', time, **OUT))
 	down = lambda by, delay, time='360', *more: from_there(FROM_SETTINGS, effect('fade', '0', '100', '200', delay=str(delay)), effect('slide', '0,%d' % by, '0,0', time, delay=str(delay), **OUT), settled(delay + int(time)), *more)
 	# from the player: its picture is there already (build_now_playing.py at_home()), and the rest comes over it
-	played = anim('WindowOpen', effect('fade', '40', '100', '200'), condition='![%s] + !String.IsEmpty(Window(Home).Property(lumen.np.home)) + String.IsEmpty(Window(Home).Property(lumen.mus.veil))' % FROM_SETTINGS)
+	from_player = '!String.IsEmpty(Window(Home).Property(lumen.np.opens)) + String.IsEmpty(Window(Home).Property(lumen.mus.veil))'
+	to_player = lambda *effects: anim('Conditional', *effects, condition='!String.IsEmpty(Window(Home).Property(lumen.np.leaves))')  # lumen/records.py to_player()
+	comes, goes = effect('fade', '0', '100', '260'), effect('fade', '100', '0', '120')
 	return [include('L_HomeOpens', anim('WindowOpen', effect('fade', '40', '100', '200'), condition='![%s] + String.IsEmpty(Window(Home).Property(lumen.info.opens)) + String.IsEmpty(Window(Home).Property(lumen.splash)) + String.IsEmpty(Window(Home).Property(lumen.who)) + String.IsEmpty(Window(Home).Property(lumen.mus.veil)) + String.IsEmpty(Window(Home).Property(lumen.np.home))' % FROM_SETTINGS)),  # as L_PageFade_Anim; nor under what covers it from the player to a page of music (build_records.py veil()); not under the start picture (build_home.py), it would dim that too
 	        include('L_HomePicture', away(0), from_there(FROM_SETTINGS, effect('zoom', '106', '100', '460', center='1920,0', **OUT))),
-	        include('L_HomeBar', played, away(-60), down(-80, 20), up(-28, '460')),
-	        include('L_HomeWords', played, away(-50), down(-56, 80), up(28, '460')),
-	        include('L_HomeRows', played, away(-40), down(-90, 80, '400'), up(56, '520')),
+	        include('L_HomePlayed', to_player(goes, effect('slide', '0,0', '0,-36', '320', **OUT)), from_there(from_player, comes, effect('slide', '0,-36', '0,0', '320', **OUT), settled(320))),
+	        include('L_HomePlayedBar', to_player(goes), from_there(from_player, comes)),
+	        include('L_HomeBar', away(-60), down(-80, 20), up(-28, '460')),
+	        include('L_HomeWords', away(-50), down(-56, 80), up(28, '460')),
+	        include('L_HomeRows', away(-40), down(-90, 80, '400'), up(56, '520')),
 	        # the clock goes over to its place on the other page
 	        include('L_HomeClock', from_there(FROM_SETTINGS, effect('slide', '100,-4', '0,0', FLIGHT, **OUT))),
 	        include('L_HomeGear', anim('WindowClose', effect('fade', '100', '0', str(LEAVE)), effect('rotate', '0', '-60', str(LEAVE), center='%d,%d' % GEAR_AT, tween='cubic', easing='in'), condition=there),
@@ -2638,13 +2642,16 @@ def home_back():
 	on = lambda *ids: '[%s]' % ' | '.join('Control.HasFocus(%d)' % id for id in ids)
 	page = lambda name: 'String.IsEqual(Window(Home).Property(lumen.page),%s)' % name
 	once, music = '!String.IsEqual(Window(Home).Property(lumen.held),back)', 'Player.HasAudio + !Player.HasVideo'
+	# the player went, and the page it was opened from isn't there yet: that goes back too, once it is (plugin.video.lumen lumen/records.py again())
+	away = '!String.IsEmpty(Window(Home).Property(lumen.mus.veil))'
+	once += ' + String.IsEmpty(Window(Home).Property(lumen.mus.veil))'
 	does = lambda action, *when: E('onload', action, condition=' + '.join((once, music) + when))
 	bar = on(9001, 9002, 9003, 9004, 9005, 9007, 9010, 9011)
 	rows = ['!' + bar, '!$EXP[L_CurtainHolds]']
 	tabs = {'search': 9001, 'tv': 9003, 'surprise': 9005, 'music': 9007}
 	return key_window(1184, does('SetFocus(9002)', on(9001)), does('SetFocus(9007)', on(9011)), *(does('SetFocus(%d)' % tab, *rows, page(name)) for name, tab in tabs.items()),
 	                  does('SetFocus(9002)', *rows, *('!' + page(name) for name in (*tabs, 'library'))), does('SetProperty(lumen.back,1,home)', '!' + bar, page('library')), does('NotifyAll(plugin.video.lumen,home.back)', '!' + bar, page('library')),
-	                  E('onload', 'Action(Back)', condition='%s + ![%s]' % (once, music)))
+	                  E('onload', 'Action(Back)', condition='%s + ![%s]' % (once, music)), E('onload', 'SetProperty(lumen.mus.twice,1,home)', condition=away))
 
 
 HOME_ROWS = [*range(1101, 1125), *range(1201, 1225), *range(2601, 2625), 2681, 2682, *range(1405, 1408), *range(1411, 1420), 1421, 1440, 1449, *range(1451, 1458), *range(1461, 1468), 1490, 1491, 1501, 1502, *range(1511, 1519)]
