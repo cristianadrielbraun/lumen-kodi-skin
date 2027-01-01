@@ -14,18 +14,22 @@
 		<param name="when" value="![String.IsEqual(Window(Home).Property(lumen.settings.light),menu)] + !ControlGroup(9001).HasFocus()" />
 	</include>
 	<controls>
-		<control type="image">
-			<left>S_left0</left>
-			<top>0</top>
-			<width>S_wide1920</width>
-			<height>S_high1080</height>
-			<texture>lumen/veil.png</texture>
-			<include>L_DarkFades</include>
+		<control type="group">
+			<animation type="Conditional" condition="String.IsEqual(Window(Home).Property(lumen.settings.light),menu) + !Skin.HasSetting(lumen_lite)">
+				<effect type="fade" start="100" end="0" time="140" />
+			</animation>
+			<control type="image">
+				<left>S_left0</left>
+				<top>0</top>
+				<width>S_wide1920</width>
+				<height>S_high1080</height>
+				<texture>lumen/veil.png</texture>
+				<include>L_DarkFades</include>
+			</control>
 		</control>
 		<control type="group">
 			<animation type="Conditional" condition="String.IsEqual(Window(Home).Property(lumen.settings.light),menu) + !Skin.HasSetting(lumen_lite)">
-				<effect type="fade" start="100" end="0" time="90" />
-				<effect type="zoom" start="100" end="70" time="140" center="1848,72" tween="cubic" easing="in" />
+				<effect type="slide" start="0,0" end="61,0" time="140" tween="sine" easing="in" />
 			</animation>
 			<animation type="WindowOpen" condition="!Skin.HasSetting(lumen_lite)" reversible="false">
 				<effect type="fade" start="0" end="100" time="100" />
@@ -47,7 +51,7 @@
 				<height>52</height>
 				<texture colordiffuse="FF141418">lumen/menu_gear.png</texture>
 				<animation type="Conditional" condition="String.IsEqual(Window(Home).Property(lumen.settings.light),menu) + !Skin.HasSetting(lumen_lite)">
-					<effect type="rotate" start="0" end="-60" time="140" center="1848,72" tween="cubic" easing="in" />
+					<effect type="rotate" start="0" end="-110" time="140" center="1848,72" tween="sine" easing="in" />
 				</animation>
 				<animation type="WindowOpen" condition="!Skin.HasSetting(lumen_lite)" reversible="false">
 					<effect type="rotate" start="60" end="0" time="300" center="1848,72" tween="cubic" easing="out" />

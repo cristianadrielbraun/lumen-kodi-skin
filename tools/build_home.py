@@ -53,6 +53,7 @@ BUILT = {'movie': (1712, 1713, 1714), 'tv': (1716, 1717, 1718)}  # nothing to be
 RND_WAY = 'String.IsEqual(Window(Home).Property(lumen.rnd.way),%s)'  # where Surprise's next picks come from: left or right (from a tab at that side), up (Roll again)
 PICKED = 'String.IsEqual(Window(Home).Property(lumen.page),surprise) + $EXP[L_SurprisePicked] + %s'
 LOWER = 98  # how much further down its title, facts and plot are: under its Movies / TV Shows tabs, which a tall logo came to touch at 90
+NOTES_ART = 'SetProperty(lumen.trip.art,$ESCVAR[L_Hero_fanart],home)'  # for L_ArtStays0..2
 ROW_HEIGHT = 440  # every row is one slot this tall; the grouplist shows exactly one plus the peek
 PEEK = 110  # row groups in Includes_Lumen.xml are ROW_HEIGHT + PEEK tall
 MENU = 'ControlGroup(8999).HasFocus()'
@@ -536,6 +537,8 @@ def build():
 	# to the settings and back (tools/build_pages.py: FROM_HOME)
 	w('\t<onload condition="%s">ClearProperty(lumen.settings.opens,home)</onload>' % has('lumen.settings.opens'))
 	w('\t<onunload condition="Window.Next(settings) + String.IsEmpty(Window(Home).Property(lumen.building))">SetProperty(lumen.settings.opens,1,home)</onunload>')
+	# its picture stays there for a moment (build_pages.py dealt()). From the gear's menu the gear has noted it: Kodi looks for Container(..) in the menu for as long as that is there
+	w('\t<onunload condition="!%s + Window.Next(settings) + !String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">%s</onunload>' % (LITE, NOTES_ART))
 	# to a film's or a show's page and back (tools/build_info_moves.py)
 	w('\t<onload condition="%s">ClearProperty(lumen.info.opens,home)</onload>' % has('lumen.info.opens'))
 	inc = lambda name: '<include condition="!%s">%s</include>' % (LITE, name)
@@ -1022,7 +1025,7 @@ def top_bar(moves, bar=PLAIN):
 	on = ON % GEAR
 	w('<control type="group">' + moves('L_HomeGear') + image(*at, 'gear_nf.png', extra=gives_way(on)) + image(*at, 'gear_ink.png', extra=gives_way('!' + on)) + image(*at, 'gear_fo.png', extra=rests(GEAR)) + '</control>')
 	w('<control type="button" id="9010"><left>1816</left><top>40</top><width>64</width><height>64</height><label /><texturefocus /><texturenofocus />'
-	  '<onclick>ActivateWindow(1103)</onclick>%s%s<onleft>%d</onleft>' % (leaves_down(GEAR), '<onleft condition="%s">9011</onleft>' % PLAYS if bar is WITH_MUSIC else '', TABS[-1][0]))
+	  '<onclick condition="!' + LITE + '">' + NOTES_ART + '</onclick><onclick>ActivateWindow(1103)</onclick>%s%s<onleft>%d</onleft>' % (leaves_down(GEAR), '<onleft condition="%s">9011</onleft>' % PLAYS if bar is WITH_MUSIC else '', TABS[-1][0]))
 	for page, rows in (('movies', 1100), ('tv', 1200), ('surprise', 1721), ('search', 1300), *([('music', MUSIC_ROWS)] if bar is WITH_MUSIC else [])):
 		on = 'String.IsEqual(Window(Home).Property(lumen.page),%s)' % page
 		if page == 'surprise':  # land on the selected Movies / TV Shows tab

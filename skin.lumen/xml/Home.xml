@@ -57,6 +57,7 @@
 	<onunload condition="Skin.HasSetting(lumen_lite)">ClearProperty(lumen.press,home)</onunload>
 	<onload condition="!String.IsEmpty(Window(Home).Property(lumen.settings.opens))">ClearProperty(lumen.settings.opens,home)</onload>
 	<onunload condition="Window.Next(settings) + String.IsEmpty(Window(Home).Property(lumen.building))">SetProperty(lumen.settings.opens,1,home)</onunload>
+	<onunload condition="!Skin.HasSetting(lumen_lite) + Window.Next(settings) + !String.IsEqual(Window(Home).Property(lumen.settings.light),menu)">SetProperty(lumen.trip.art,$ESCVAR[L_Hero_fanart],home)</onunload>
 	<onload condition="!String.IsEmpty(Window(Home).Property(lumen.info.opens))">ClearProperty(lumen.info.opens,home)</onload>
 	<onunload condition="!Skin.HasSetting(lumen_lite) + Skin.TimerIsRunning(lumen_home)">ActivateWindow(1189)</onunload>  <!-- L_HomeLeaves: tools/build_info_moves.py leaves_by() -->
 	<include condition="!Skin.HasSetting(lumen_lite)">L_HomeOpens</include>

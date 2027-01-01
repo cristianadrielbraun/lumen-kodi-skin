@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.100.0" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.101.0" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 		<import addon="plugin.video.lumen" version="0.77.0"/>
@@ -32,7 +32,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.100.0: Music moves in one piece, all the way. From the Music tab to a page, from a page to the player and back, what you were looking at stays in sight: what goes away leaves first, then the next page comes in under the cover, where both used to show through each other for a moment. The background no longer goes dark in between. An artist with a large picture now lifts out of its card and melts into the page. A song in a row goes into the player from its own line, and Back takes it to that line while it still plays, or else to what plays at the top right. Going from an album to its artist, the cover turns into the artist's picture. In the Record look the label comes from the cover and becomes it again. And Back works while a page is still opening, and takes you to the right page after opening two over the player.</news>
+		<news>0.101.0: Home and the settings are now one movement. As the settings open, Home's rows and words are pushed up and the settings come in from below; the picture behind them stays and gives way slowly, and the gear rolls off as the light it carries becomes the sun of General. Back does the same the other way round, and lands where you were. From every tab, whatever your rows look like. In Lite nothing moves, as before.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>
