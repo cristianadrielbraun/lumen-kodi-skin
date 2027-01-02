@@ -30,7 +30,7 @@ import xbmcgui
 from lumen import cards, config, lang, nav, rowstyles
 from lumen.store import save
 
-VERSION = 4  # bump when what a file holds changes, so that every row is written again
+VERSION = 5  # bump when what a file holds changes, so that every row is written again
 FOLDER = 'special://profile/addon_data/plugin.video.lumen/rows/'
 NONE = 'none'  # a folder in it with nothing inside: a list that is given it loses its cards (build_home.py EMPTY_DIR)
 PROPERTY = 'lumen.rows'
@@ -98,6 +98,7 @@ class _Publisher:
 		self.mine = {row['key'] for page in config.PAGES for row in rows[page] if row['source'] == 'library'}
 		self.large = {row['key'] for page in config.PAGES for row in rows[page] if rowstyles.of(row) == 'bill'}
 		self.brief = {row['key'] for page in config.PAGES for row in rows[page] if rowstyles.of(row) == 'facts'}
+		self.spine = {row['key'] for page in config.PAGES for row in rows[page] if rowstyles.of(row) == 'spine'}
 		self.number = {row['key']: rowstyles.told_as(row) for page in config.PAGES for row in rows[page] if row['source'] == 'top10'}
 		self.pages = [rows[page][:config.SLOTS] for page in config.PAGES]
 		self.look = cards.Look()
@@ -117,7 +118,7 @@ class _Publisher:
 	def sign(self, key, ids):
 		"""What a row's file depends on; ids: its titles' download ids."""
 		return self.basis + [self.store.stamp(key), {i: list(self.look.badge(i)) for i in ids if i in self.look.jobs},
-		                     [i for i in ids if i in self.look.own]] + ([self.have] if self.local and key in config.CONTINUE.values() else []) + (['brief'] if key in self.brief else []) + (
+		                     [i for i in ids if i in self.look.own]] + ([self.have] if self.local and key in config.CONTINUE.values() else []) + (['brief'] if key in self.brief else ['spine'] if key in self.spine else []) + (
 			[self.number[key]] if self.number.get(key, 'rank') != 'rank' else []) + (
 			[self.look.guard, key in self.large] if key == config.CONTINUE['tv'] else [])  # its cards show stills
 
@@ -144,17 +145,17 @@ class _Publisher:
 			spoilers.blurred([it['still'] for it in row if it.get('still')], xbmc.log)
 		if not self.plain:
 			try:
-				self.write(name + '.m3u8', self.text(row, name, key in self.mine, key in self.brief, key in self.large, self.number.get(key, 'rank')))
+				self.write(name + '.m3u8', self.text(row, name, key in self.mine, key in self.brief, key in self.large, self.number.get(key, 'rank'), key in self.spine))
 				return dict(made, path=FOLDER + name + '.m3u8')
 			except (OSError, ValueError) as e:
 				xbmc.log('[lumen] row %s not written: %s' % (key, e), xbmc.LOGWARNING)
 		return dict(made, path=PLUGIN % (key, version))
 
-	def text(self, row, name, mine, brief, large=False, number='rank'):
-		"""A row's file; name: row_name(); mine, brief, large, number: cards.facts()."""
+	def text(self, row, name, mine, brief, large=False, number='rank', spine=False):
+		"""A row's file; name: row_name(); mine, brief, large, number, spine: cards.facts()."""
 		out = ['#EXTM3U\n']
 		for it in row:
-			label, props, _ = cards.facts(it, self.look, mine, brief, large, number)
+			label, props, _ = cards.facts(it, self.look, mine, brief, large, number, spine)
 			path = it['path']
 			if it.get('mediatype') in ('movie', 'episode'):
 				props['isplayable'] = 'true'  # for the remote's Play key

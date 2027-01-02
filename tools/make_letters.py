@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Writes plugin.video.lumen/resources/lib/lumen/letters.bin: the letters of the fonts of a fact card, drawn as Kodi draws them, for lumen/sheets.py, which
-makes one picture of a card's text. Run it when those fonts or their sizes change (needs fontTools and freetype-py).
+"""Writes plugin.video.lumen/resources/lib/lumen/letters.bin: the letters of the fonts of a fact card and a spine, drawn as Kodi draws them, for lumen/sheets.py, which
+makes pictures of their text. Run it when those fonts or their sizes change (needs fontTools and freetype-py).
 
 zlib of a line of JSON, {font: {cell, base, line, upper, lower, glyphs: {character: [advance, left, top, width, height]}}}, and the letters themselves, one byte for each
 pixel (0 to 255), in the order of the glyphs. cell, base, line: how high a line is to Kodi, where it stands in it, and how far it is to the next one (GUIFontTTF.cpp).
@@ -15,7 +15,7 @@ from fontTools.ttLib import TTFont
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 OUT = os.path.join(ROOT, 'plugin.video.lumen', 'resources', 'lib', 'lumen', 'letters.bin')
-FONTS = {'L_Header': ('Inter-SemiBold.ttf', 30), 'L_Small': ('Inter-Medium.ttf', 21)}  # build_foundation.py
+FONTS = {'L_Header': ('Inter-SemiBold.ttf', 30), 'L_MenuFocus': ('Inter-SemiBold.ttf', 29), 'L_Small': ('Inter-Medium.ttf', 21)}  # build_foundation.py
 # Latin, Greek, Cyrillic, Vietnamese, punctuation, currency. A card with anything else keeps its live text
 RANGES = (0x20, 0x7E), (0xA0, 0xAC), (0xAE, 0x17F), (0x218, 0x21B), (0x386, 0x3CE), (0x401, 0x45F), (0x490, 0x491), (0x1E9E, 0x1E9E), (0x1EA0, 0x1EF9), (0x2010, 0x2026), (0x20AC, 0x20AC), (0x2122, 0x2122)
 CASE = 0xF0000

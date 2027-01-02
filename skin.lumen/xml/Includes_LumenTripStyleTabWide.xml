@@ -52,18 +52,7 @@
 							<top>20</top>
 							<width>78</width>
 							<height>78</height>
-							<texture colordiffuse="E60B0B0F">lumen/card_tab.png</texture>
-						</control>
-						<control type="label">
-							<left>162</left>
-							<top>20</top>
-							<width>78</width>
-							<height>78</height>
-							<align>center</align>
-							<aligny>center</aligny>
-							<font>L_PageTitle</font>
-							<textcolor>FFFFFFFF</textcolor>
-							<label>$INFO[Window(Home).Property(lumen.trip.tab$PARAM[c].corner)]</label>
+							<texture>lumen/card_tab_$INFO[Window(Home).Property(lumen.trip.tab$PARAM[c].corner)].png</texture>
 						</control>
 					</control>
 				</control>
@@ -166,18 +155,7 @@
 							<top>20</top>
 							<width>78</width>
 							<height>78</height>
-							<texture colordiffuse="E60B0B0F">lumen/card_tab.png</texture>
-						</control>
-						<control type="label">
-							<left>162</left>
-							<top>20</top>
-							<width>78</width>
-							<height>78</height>
-							<align>center</align>
-							<aligny>center</aligny>
-							<font>L_PageTitle</font>
-							<textcolor>FFFFFFFF</textcolor>
-							<label>$INFO[Window(Home).Property(lumen.trip.tabo.corner)]</label>
+							<texture>lumen/card_tab_$INFO[Window(Home).Property(lumen.trip.tabo.corner)].png</texture>
 						</control>
 						<control type="group">
 							<visible>true</visible>
@@ -186,18 +164,7 @@
 								<top>20</top>
 								<width>78</width>
 								<height>78</height>
-								<texture colordiffuse="FFFFFFFF">lumen/card_tab.png</texture>
-							</control>
-							<control type="label">
-								<left>162</left>
-								<top>20</top>
-								<width>78</width>
-								<height>78</height>
-								<align>center</align>
-								<aligny>center</aligny>
-								<font>L_PageTitle</font>
-								<textcolor>FF141418</textcolor>
-								<label>$INFO[Window(Home).Property(lumen.trip.tabo.corner)]</label>
+								<texture>lumen/card_tab_$INFO[Window(Home).Property(lumen.trip.tabo.corner)]_on.png</texture>
 							</control>
 						</control>
 					</control>
@@ -301,18 +268,7 @@
 							<top>20</top>
 							<width>78</width>
 							<height>78</height>
-							<texture colordiffuse="E60B0B0F">lumen/card_tab.png</texture>
-						</control>
-						<control type="label">
-							<left>162</left>
-							<top>20</top>
-							<width>78</width>
-							<height>78</height>
-							<align>center</align>
-							<aligny>center</aligny>
-							<font>L_PageTitle</font>
-							<textcolor>FFFFFFFF</textcolor>
-							<label>$INFO[Container.ListItemPosition($PARAM[c]).Property(corner)]</label>
+							<texture>lumen/card_tab_$INFO[Container.ListItemPosition($PARAM[c]).Property(corner)].png</texture>
 						</control>
 					</control>
 				</control>
@@ -415,18 +371,7 @@
 							<top>20</top>
 							<width>78</width>
 							<height>78</height>
-							<texture colordiffuse="E60B0B0F">lumen/card_tab.png</texture>
-						</control>
-						<control type="label">
-							<left>162</left>
-							<top>20</top>
-							<width>78</width>
-							<height>78</height>
-							<align>center</align>
-							<aligny>center</aligny>
-							<font>L_PageTitle</font>
-							<textcolor>FFFFFFFF</textcolor>
-							<label>$INFO[Container.ListItem.Property(corner)]</label>
+							<texture>lumen/card_tab_$INFO[Container.ListItem.Property(corner)].png</texture>
 						</control>
 						<control type="group">
 							<visible>true</visible>
@@ -435,18 +380,7 @@
 								<top>20</top>
 								<width>78</width>
 								<height>78</height>
-								<texture colordiffuse="FFFFFFFF">lumen/card_tab.png</texture>
-							</control>
-							<control type="label">
-								<left>162</left>
-								<top>20</top>
-								<width>78</width>
-								<height>78</height>
-								<align>center</align>
-								<aligny>center</aligny>
-								<font>L_PageTitle</font>
-								<textcolor>FF141418</textcolor>
-								<label>$INFO[Container.ListItem.Property(corner)]</label>
+								<texture>lumen/card_tab_$INFO[Container.ListItem.Property(corner)]_on.png</texture>
 							</control>
 						</control>
 					</control>

@@ -8,10 +8,11 @@ makes cards sets the same ones. A stored title's (facts()):
   dbtype (movie, tvshow, episode), tmdb_id (an episode has its show's)
   label2, year, plot (broken into the lines it takes: wrap.py), genre, rating, mins, translated (the title in the metadata language, when the original one is shown)
   title, season, episode, ep_index (from 0): episodes
-  brief: the plot in the lines of a fact card, only in a row that has that style (rowstyles.py); sheet: that card's text as one picture (sheets.py)
+  brief: the plot in the lines of a fact card, only in a row that has that style (rowstyles.py); sheet: that card's text as one picture; spine: the name on a spine as one (sheets.py)
   percent (how far it was watched), watched
   rank, corner or big (its place in a Top 10, one of them), badge (New · S2 E4), mark (its download: done, downloading, queued, failed; else local, one you have in Kodi's library:
-    the disc in the corner), subs_es, subs_code; tile (a genre): drawn over the picture; extra says that a card has one of them
+    the disc in the corner), subs_es, subs_code; tile (a genre): drawn over the picture; extra says that a card has one of them; ranked: and that it is its place alone, which
+    the skin has as a picture
   download (as mark, without local), local (Play plays that file: library.py)
   continue (in Continue Watching), more (See all: opens the full list, which query asks for)
   still (in Continue Watching): the episode's own picture, which its card shows in place of fanart; blurred with Hide episode spoilers
@@ -44,9 +45,9 @@ class Card:
 		self.art = art or {k: self.props[k] for k in ('poster', 'thumb', 'fanart') if k in self.props}
 
 
-def of(it, look, mine=False, brief=False, number='rank', **more):
-	"""The card of a stored title, with more properties. mine, brief, number: facts()."""
-	label, props, art = facts(it, look, mine, brief, number=number)
+def of(it, look, mine=False, brief=False, number='rank', spine=False, **more):
+	"""The card of a stored title, with more properties. mine, brief, number, spine: facts()."""
+	label, props, art = facts(it, look, mine, brief, number=number, spine=spine)
 	return Card(label, it['path'], dict(props, **more), it, art)
 
 
@@ -174,10 +175,10 @@ def sheet(name, label2='', rating='', genre='', brief=''):
 	return {'sheet': path} if path else {'extra': '1'}
 
 
-def facts(it, look, mine=False, brief=False, large=False, number='rank'):
+def facts(it, look, mine=False, brief=False, large=False, number='rank', spine=False):
 	"""(label, properties, art) of a stored title (sources.py _item), a genre tile or a See all card. Only what it has:
 	an empty property is left out. mine: a list of what you have, which needn't mark it so. brief: with the plot as a fact card has it. large: its card is as wide as the screen. number: what its place in a Top 10 is called,
-	by which the skin knows where it goes, '': it isn't shown (rowstyles.told_as())."""
+	by which the skin knows where it goes, '': it isn't shown (rowstyles.told_as()). spine: its name as a spine has it."""
 	kind = it.get('kind')
 	if kind == 'more':
 		shown = {'poster': 'special://skin/media/lumen/more_poster.png'}
@@ -208,4 +209,8 @@ def facts(it, look, mine=False, brief=False, large=False, number='rank'):
 		             ep_index=str(int(it['episode']) - 1) if it.get('episode') else '', still=look.still(it.get('still'), large))
 	props.update((k, shown[k]) for k in PICTURES if k in shown)
 	props.update(missing(it['label'], shown))
+	if spine:
+		props['spine'] = sheets.spine(it['label'])
+	if props['extra'] and not any(props.get(k) for k in ('mark', 'badge', 'bare')) and (not brief or 'sheet' in props):
+		props['ranked'] = '1'
 	return it['label'], {k: str(v) for k, v in props.items() if v}, shown

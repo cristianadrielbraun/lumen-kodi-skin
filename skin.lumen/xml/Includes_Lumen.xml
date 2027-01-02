@@ -1017,8 +1017,17 @@
 	<!-- Poster card extras: Top 10 number, an episode badge (New · S2 E4 / Fri 12 Dec · S2 E5), genre tiles. -->
 	<!-- Rank number (Top 10), a text badge, or a text tile (See all): flat controls, no groups (see L_DlBadge) -->
 	<include name="L_PosterExtras">
-		<control type="image"><left>20</left><top>210</top><width>220</width><height>140</height><texture>lumen/grad_rank.png</texture><visible>ListItem.Property(rank)</visible></control>
-		<control type="label"><left>32</left><top>232</top><width>200</width><height>120</height><aligny>bottom</aligny><font>L_Rank</font><textcolor>FFFFFFFF</textcolor><shadowcolor>B3000000</shadowcolor><label>$INFO[ListItem.Property(rank)]</label><visible>ListItem.Property(rank)</visible></control>
+		<include>L_PosterRank</include>
+		<include>L_PosterMore</include>
+	</include>
+	<include name="L_PosterRank">
+		<param name="id"></param>
+		<param name="dims">false</param>  <!-- in a card that has L_Dims: its place has it too -->
+		<definition>
+			<control type="image"><left>20</left><top>210</top><width>220</width><height>140</height><texture>lumen/grad_rank_$INFO[ListItem.Property(rank)].png</texture><include content="L_Dims" condition="$PARAM[dims]"><param name="id" value="$PARAM[id]" /></include><visible>ListItem.Property(rank)</visible></control>  <!-- its place, over a shade: one picture, as a text with its shadow is two (tools/make_textures.py on_shade()) -->
+		</definition>
+	</include>
+	<include name="L_PosterMore">
 		<control type="image"><left>25</left><top>300</top><width>210</width><height>40</height><texture border="9" colordiffuse="E60B0B0F">lumen/chip9.png</texture><visible>ListItem.Property(badge)</visible></control>
 		<control type="label"><left>22</left><top>300</top><width>216</width><height>40</height><align>center</align><aligny>center</aligny><font>L_SrcL2</font><textcolor>FFFFFFFF</textcolor><label>$INFO[ListItem.Property(badge)]</label><visible>ListItem.Property(badge)</visible></control>
 		<control type="image"><left>20</left><top>20</top><width>220</width><height>330</height><texture diffuse="lumen/mask_poster.png" colordiffuse="99000000">lumen/white.png</texture><visible>ListItem.Property(tile)</visible></control>
@@ -1075,12 +1084,18 @@
 	<include name="L_BlankGoes">
 		<animation effect="fade" start="100" end="0" delay="2500" time="200" condition="true">Conditional</animation>
 	</include>
-	<!-- A row of Home has the dark of L_CardDim as a colour of its pictures (L_Dims, L_DimClocks: tools/build_row_styles.py dims()). Over a card with something on it, it lies as it does elsewhere. -->
+	<include name="L_GroundGoes">  <!-- the same of what is under a logo's picture, which not all have -->
+		<animation effect="fade" start="100" end="0" delay="2500" time="200" condition="ListItem.Property(bar)">Conditional</animation>
+	</include>
+	<!-- A row of Home has the dark of L_CardDim as a colour of its pictures (L_Dims, L_DimClocks: tools/build_row_styles.py dims()). Over a card with something on it, it lies as it does elsewhere, by the same clock (L_DimOver): with a menu on top it would go, as L_CardDimOn does. -->
 	<include name="L_DimOverMore">
-		<control type="group">
-			<visible>ListItem.Property(extra) | ListItem.Property(percent)</visible>
-			<include content="L_CardDimOn"><param name="id" value="$PARAM[id]" /><param name="w" value="$PARAM[w]" /><param name="h" value="$PARAM[h]" /><param name="mask" value="$PARAM[mask]" /></include>
-		</control>
+		<param name="when">[ListItem.Property(extra) + !ListItem.Property(ranked)] | ListItem.Property(percent)</param>  <!-- as tools/build_row_styles.py MORE -->
+		<definition>
+			<control type="group">
+				<visible>$PARAM[when]</visible>
+				<include content="L_DimOver"><param name="id" value="$PARAM[id]" /><param name="w" value="$PARAM[w]" /><param name="h" value="$PARAM[h]" /><param name="mask" value="$PARAM[mask]" /></include>
+			</control>
+		</definition>
 	</include>
 	<include name="L_DimKeeps">
 		<onfocus>SetProperty(lumen.dims,$PARAM[id],home)</onfocus>
@@ -1090,8 +1105,9 @@
 		<param name="top">20</param>
 		<param name="none"></param>
 		<param name="dims">false</param>  <!-- the picture has L_Dims, so this one too -->
+		<param name="shade">L_Dim</param>  <!-- L_Dims' -->
 		<definition>
-			<include content="L_PicAgainOn" condition="!Skin.HasSetting(lumen_lite)"><param name="id" value="$PARAM[id]" /><param name="left" value="$PARAM[left]" /><param name="top" value="$PARAM[top]" /><param name="w" value="$PARAM[w]" /><param name="h" value="$PARAM[h]" /><param name="mask" value="$PARAM[mask]" /><param name="none" value="$PARAM[none]" /><param name="picture" value="$PARAM[picture]" /><param name="dims" value="$PARAM[dims]" /></include>
+			<include content="L_PicAgainOn" condition="!Skin.HasSetting(lumen_lite)"><param name="id" value="$PARAM[id]" /><param name="left" value="$PARAM[left]" /><param name="top" value="$PARAM[top]" /><param name="w" value="$PARAM[w]" /><param name="h" value="$PARAM[h]" /><param name="mask" value="$PARAM[mask]" /><param name="none" value="$PARAM[none]" /><param name="picture" value="$PARAM[picture]" /><param name="dims" value="$PARAM[dims]" /><param name="shade" value="$PARAM[shade]" /></include>
 		</definition>
 	</include>
 	<include name="L_PicAgainOn">
@@ -1102,7 +1118,7 @@
 			<height>$PARAM[h]</height>
 			<aspectratio scalediffuse="false">scale</aspectratio>
 			<texture background="true" diffuse="lumen/$PARAM[mask]" fallback="$PARAM[none]">$PARAM[picture]</texture>
-			<include content="L_Dims" condition="$PARAM[dims]"><param name="id" value="$PARAM[id]" /></include>
+			<include content="L_Dims" condition="$PARAM[dims]"><param name="id" value="$PARAM[id]" /><param name="shade" value="$PARAM[shade]" /></include>
 			<visible>Control.IsVisible($PARAM[id]77)</visible>
 			<animation effect="fade" start="100" end="0" time="320">Hidden</animation>
 		</control>
@@ -1152,13 +1168,17 @@
 				<include condition="$PARAM[watched]">L_PosterWatched</include>
 				<control type="group">  <!-- most cards have none of these: one check instead of ten, each frame -->
 					<visible>ListItem.Property(extra)</visible>
-					<include>L_PosterExtras</include>
-					<include>L_PosterBare</include>
+					<include content="L_PosterRank"><param name="id" value="$PARAM[id]" /><param name="dims" value="$PARAM[again] + !Skin.HasSetting(lumen_lite)" /></include>
+					<control type="group">
+						<visible>!ListItem.Property(ranked)</visible>
+						<include>L_PosterMore</include>
+						<include>L_PosterBare</include>
+					</control>
 				</control>
 				<include content="L_CardDim" condition="![$PARAM[again]]"><param name="id" value="$PARAM[id]" /><param name="w" value="220" /><param name="h" value="330" /><param name="mask" value="mask_poster.png" /></include>
 				<include content="L_DimOverMore" condition="$PARAM[again] + !Skin.HasSetting(lumen_lite)"><param name="id" value="$PARAM[id]" /><param name="w" value="220" /><param name="h" value="330" /><param name="mask" value="mask_poster.png" /></include>  <!-- the others have it in their picture: L_Dims -->
 				<control type="group">
-					<visible>ListItem.Property(extra)</visible>
+					<visible>ListItem.Property(extra) + !ListItem.Property(ranked)</visible>
 					<include content="L_DlBadge" />
 				</control>
 			</itemlayout>

@@ -291,7 +291,7 @@ def drawn(e, params=()):
 		return text
 	if e.tag == 'include':
 		name = e.get('content') or e.text.strip()
-		if name in ('L_FadeTime', 'L_PicStays', 'L_PicAgain', 'L_ReadAgain', 'L_BlankGoes', 'L_Dims', 'L_BareFades', 'L_MusicBareFades') or name.startswith('L_Tab'):  # these pictures are on the screen already, and no tab changes (build_home.py tab_moves)
+		if name in ('L_FadeTime', 'L_PicStays', 'L_PicAgain', 'L_ReadAgain', 'L_BlankGoes', 'L_GroundGoes', 'L_Dims', 'L_BareFades', 'L_MusicBareFades') or name.startswith('L_Tab'):  # these pictures are on the screen already, and no tab changes (build_home.py tab_moves)
 			return []
 		found = next(i for i in LUMEN if i.tag == 'include' and i.get('name') == name)
 		given = {p.get('name'): p.get('default') or p.text or '' for p in found if p.tag == 'param'}

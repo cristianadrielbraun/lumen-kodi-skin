@@ -177,15 +177,20 @@ def lit(plain, bright):
 
 def corner(right, y=20, big=False):
 	"""Its place in a Top 10 on a tab in the picture's corner, at the right, as its marks are at the left (lumen/cards.py: corner). (a card's, the selected one's)"""
-	side, font, picture_ = (150, 'L_SrcPick', 'lumen/card_tab_big.png') if big else (78, 'L_PageTitle', 'lumen/card_tab.png')
-	of = lambda ground, ink: image(right - side, y, side, side, picture_, ground) + words(right - side, y, side, side, font, '$INFO[%s]' % (P % 'corner'), ink, 'center')
+	if not big:  # the number is in the picture (make_textures.py places())
+		of = lambda on: image(right - 78, y, 78, 78, 'lumen/card_tab_$INFO[%s]%s.png' % (P % 'corner', on))
+		return group(of(''), when=P % 'corner'), group(lit(of(''), of('_on')), when=P % 'corner')
+	side = 150
+	of = lambda ground, ink: image(right - side, y, side, side, 'lumen/card_tab_big.png', ground) + words(right - side, y, side, side, 'L_SrcPick', '$INFO[%s]' % (P % 'corner'), ink, 'center')
 	plain = of('E60B0B0F', 'FFFFFFFF')
 	return group(plain, when=P % 'corner'), group(lit(plain, of('FFFFFFFF', 'FF141418')), when=P % 'corner')
 
 
 def on_picture(x, w, bottom, shade=None):
 	"""Its place, large, on the lower right of a wide picture, whose logo is at the left (rank)."""
-	return group((image(x, bottom - 140, w, 140, 'lumen/' + shade) if shade else '') + words(x + w - 220, bottom - 118, 200, 120, 'L_Rank', '$INFO[%s]' % (P % 'rank'), align='right', aligny='bottom', more='<shadowcolor>B3000000</shadowcolor>'), when=P % 'rank')
+	if shade == 'grad_rank_wide.png':
+		return image(x, bottom - 140, w, 140, 'lumen/grad_rank_wide_$INFO[%s].png' % (P % 'rank'), when=P % 'rank')
+	return group((image(x, bottom - 140, w, 140, 'lumen/' + shade) if shade else '') + words(x + w - 220, bottom - 137, 200, 120, 'L_Rank', '$INFO[%s]' % (P % 'rank'), align='right', aligny='bottom', more='<shadowcolor>B3000000</shadowcolor>'), when=P % 'rank')
 
 
 def strip(h, wide=STRIP, big=False):
@@ -369,9 +374,22 @@ def spine():
 	# So it is there twice, in the same place: one as it is, and one that begins further right and is moved back. What one lacks at an edge the other has
 	mask = 'mask_spine.png'
 	name = lambda x: group('<animation effect="rotate" start="90" end="90" center="%d,185" time="1" condition="true">Conditional</animation>' % (81 + x), words(x - 69, 160, 300, 50, 'L_MenuFocus', NAME))
+	# A row's other cards have it as a picture (lumen/sheets.py), which needs neither: as_spine()
 	names = group(name(0), group('<animation effect="slide" start="0,0" end="-72,0" time="1" condition="true">Conditional</animation>', name(72)), when='!' + P % 'more')
-	side = lambda how='arrives': blank(20, 20, 122, 330, mask) + picture(20, 20, 122, 330, 'poster', mask, how) + image(20, 20, 122, 330, 'lumen/white.png', '8C000000', '!' + P % 'more', mask=mask) + names
+	side = lambda how='arrives': blank(20, 20, 122, 330, mask) + picture(20, 20, 122, 330, 'poster', mask, how) + SPINE_DARK + names
 	return side() + dim(122, 330, mask) + marks(), opens(side('plain'), 122, mask), 138, 138 + OPEN - 122
+
+
+SPINE_DARK = image(20, 20, 122, 330, 'lumen/white.png', '8C000000', '!' + P % 'more', mask='mask_spine.png')
+
+
+def as_spine(card):
+	"""A spine of a row: the dark under its name is a colour of its poster (L_DimSpine), and the name a picture, where the add-on made one."""
+	start, end = card.index(SPINE_DARK), card.index(dim(122, 330, 'mask_spine.png'))
+	names = card[start + len(SPINE_DARK):end]
+	assert names.startswith('<control type="group"><visible>!%s</visible>' % (P % 'more'))
+	return (card[:start].replace('1FFFFFFF', '0EFFFFFF') + use('L_SpineDark', LITE) +  # Lite has no colours that change
+		'<control type="image">%s<texture background="true">$INFO[%s]</texture></control>' % (box(56, 35, 50, 300), P % 'spine') + names.replace(vis('!' + P % 'more'), vis('!%s + !%s' % (P % 'more', P % 'spine')), 1) + card[end:])
 
 
 def on_bill():
@@ -582,10 +600,15 @@ def remembers(key, *layouts):
 
 DARKER = 6, 40  # steps of the dark that comes over the other cards, and ms from one to the next
 DIMMED = .28  # how dark (Includes_Lumen.xml L_CardDimOn)
-SHADED_BY_COLOUR = 'facts', 'double', 'num', 'tab', 'slip', 'unfold', 'opens', 'flap'  # whose dark lies over a poster and nothing else, but for what MORE says
+SHADED_BY_COLOUR = 'facts', 'double', 'num', 'tab', 'slip', 'unfold', 'opens', 'flap', 'scene', 'broad', 'slat', 'spine', 'logo'  # whose dark lies over pictures and nothing else, but for what MORE says
 
 
-MORE = '%s | %s' % (P % 'extra', P % 'percent')  # something is drawn over its picture: then the dark has to be over that too (Includes_Lumen.xml L_DimOverMore)
+MARKED = '%s + !%s' % (P % 'extra', P % 'ranked')
+MORE = '[%s] | %s' % (MARKED, P % 'percent')  # something is drawn over its picture that can't take a colour: then the dark has to be over that too (Includes_Lumen.xml L_DimOverMore)
+# The same for a card that shows no bar; and where more than that isn't a picture: See all, a name in place of the logo or the spine's. {a name for its variables: (when, how light its picture is to begin with)}
+KINDS = {'L_Dim': (MORE, 1), 'L_DimBarless': (MARKED, 1), 'L_DimWide': ('%s | %s' % (MORE, P % 'more'), 1), 'L_DimLogo': ('%s | %s | !%s | !%s' % (MORE, P % 'more', P % 'clearlogo', P % 'bar'), 1),
+         'L_DimSpine': ('%s | !%s | %s' % (MORE, P % 'spine', P % 'more'), 1 - 0x8C / 255)}
+KIND = {'scene': 'L_DimWide', 'broad': 'L_DimWide', 'slat': 'L_DimWide', 'logo': 'L_DimLogo', 'spine': 'L_DimSpine'}
 
 
 def dims(ids):
@@ -596,42 +619,72 @@ def dims(ids):
 	there = '[Control.HasFocus({0}) | String.IsEqual(Window(Home).Property(lumen.press),{0})]'
 	clock = lambda k: ('<control type="group" id="%s7%d"><visible>%s</visible><animation effect="fade" start="100" end="100" delay="%d" time="1">Visible</animation><animation effect="fade" start="100" end="100" time="%d">Hidden</animation></control>' % (
 		ID, k, there.format(ID), wait * (k - 1) + 1, wait * (steps - k) + 1))
-	shade = lambda k: 'FF' + '%02X' % round(255 * (1 - DIMMED * k / steps)) * 3
-	def colours(name, more):
-		return ''.join('<variable name="%s%d">%s<value condition="!Control.IsVisible(%d70) + String.IsEqual(Window(Home).Property(lumen.dims),%d)">%s</value>%s<value>FFFFFFFF</value></variable>' % (
-			name, id, '<value condition="%s">FFFFFFFF</value>' % more if more else '', id, id, shade(steps), ''.join('<value condition="Control.IsVisible(%d7%d)">%s</value>' % (id, k, shade(k)) for k in range(steps, 0, -1))) for id in ids)
-	return (colours('L_Dim', MORE) + '<include name="L_DimClocks"><definition><control type="group" id="%s70" />%s</definition></include>' % (ID, ''.join(clock(k) for k in range(1, steps + 1))) +
-		'<include name="L_Dims"><definition><colordiffuse>$VAR[L_Dim%s]</colordiffuse></definition></include>' % ID)
+	def steps_of(name, shade, first='', then=''):
+		"""A colour for each row, by its clocks: none of the dark as it begins, all of it in the row that had the focus."""
+		return ''.join('<variable name="%s%d">%s<value condition="Control.IsVisible(%d70) + !Control.IsVisible(%d71)">%s</value>%s<value condition="!Control.IsVisible(%d70) + String.IsEqual(Window(Home).Property(lumen.dims),%d)">%s</value>%s<value>%s</value></variable>' % (
+			name, id, first, id, id, shade(0), then, id, id, shade(steps), ''.join('<value condition="Control.IsVisible(%d7%d)">%s</value>' % (id, k, shade(k)) for k in range(steps, 0, -1)), shade(0)) for id in ids)
+	def colours(name, more, light):
+		shade = lambda k: 'FF' + '%02X' % round(255 * light * (1 - DIMMED * k / steps)) * 3
+		return steps_of(name, shade, '' if light == 1 else '<value condition="%s">FFFFFFFF</value>' % (P % 'more'),  # See all
+			'<value condition="%s">%s</value>' % (more, shade(0)))
+	over = image(20, 20, 0, 0, 'lumen/white.png', mask='MASK').replace('<width>0</width><height>0</height>', '<width>$PARAM[w]</width><height>$PARAM[h]</height>').replace('MASK', '$PARAM[mask]')
+	return (''.join(colours(name, *kind) for name, kind in KINDS.items()) + steps_of('L_Over', lambda k: '%02X000000' % round(255 * DIMMED * k / steps)) +
+		'<include name="L_DimClocks"><definition><control type="group" id="%s70" />%s</definition></include>' % (ID, ''.join(clock(k) for k in range(1, steps + 1))) +
+		'<include name="L_Dims"><param name="shade">L_Dim</param><definition><colordiffuse>$VAR[$PARAM[shade]%s]</colordiffuse></definition></include>' % ID +
+		'<include name="L_DimOver"><definition>%s</definition></include>' % over.replace('</texture>', '</texture><colordiffuse>$VAR[L_Over%s]</colordiffuse>' % ID))
+
+
+ON_POSTER, TAB, SPINE_NAME = '$INFO[%s]' % (P % 'poster'), 'lumen/card_tab_$INFO[%s].png' % (P % 'corner'), '$INFO[%s]' % (P % 'spine')
+WIDE_ONES = ['$VAR[L_CardStill]', 'lumen/card_no_still.png', '$INFO[%s]' % (P % 'clearlogo')]
+# The pictures of each of them that the dark lies over. The numbers beside a picture are as light as ever
+COLOURED = {**dict.fromkeys(('double', 'num', 'slip', 'opens', 'flap'), [ON_POSTER]), 'facts': [ON_POSTER, '$INFO[%s]' % (P % 'sheet')], 'tab': [ON_POSTER], 'unfold': [ON_POSTER, TAB], 'broad': WIDE_ONES, 'slat': WIDE_ONES,
+            'scene': WIDE_ONES + ['lumen/grad_rank_wide_$INFO[%s].png' % (P % 'rank')], 'spine': [ON_POSTER, SPINE_NAME], 'logo': ['$INFO[%s]' % (P % 'bar'), '$INFO[%s]' % (P % 'clearlogo')]}
 
 
 def thrifty(style, card):
 	"""The card without the focus, for its row."""
 	white = ' colordiffuse="1FFFFFFF">lumen/white.png</texture>'
 	assert white in card or 'FF26262B' in card, style
-	if style == 'facts':
-		card = as_sheet(card)
-	card = card.replace(white + '</control>', white + '<include>L_BlankGoes</include></control>')
+	kind = KIND.get(style, 'L_Dim' if P % 'percent' in card else 'L_DimBarless')
+	if style in ('facts', 'spine'):
+		card = (as_sheet if style == 'facts' else as_spine)(card)
+	card = card.replace(white + '</control>', white + '<include>L_BlankGoes</include></control>').replace(white.replace('1F', '0E') + '</control>', white.replace('1F', '0E') + '<include>L_BlankGoes</include></control>')
+	if style == 'logo':
+		ground = ' colordiffuse="FF26262B">lumen/white.png</texture>'
+		assert card.count(ground) == 1
+		card = card.replace(ground, ground + '<include>L_GroundGoes</include>')
 	if style in SHADED_BY_COLOUR:
 		found = re.findall(r'<include content="L_CardDim">.*?</include>', card)
-		pictures = ['$INFO[%s]</texture></control>' % (P % of) for of in ('poster', 'sheet')[:2 if style == 'facts' else 1]]
-		assert len(found) == 1 and all(card.count(p) == 1 for p in pictures), style
-		card = card.replace(found[0], found[0].replace('"L_CardDim"', '"L_DimOverMore" condition="!%s"' % LITE)).replace('<include content="L_PicAgain">', '<include content="L_PicAgain">' + param('dims', 'true'))
-		for p in pictures:
-			card = card.replace(p, p[:-len('</control>')] + not_lite('L_Dims') + '</control>')
-	return at_once(card)
+		assert len(found) == 1, style
+		more = '' if kind == 'L_Dim' else param('when', KINDS[kind][0])
+		shade = param('shade', kind) if kind != 'L_Dim' else ''
+		card = card.replace(found[0], found[0].replace('"L_CardDim">', '"L_DimOverMore" condition="!%s">%s' % (LITE, more))).replace('<include content="L_PicAgain">', '<include content="L_PicAgain">' + param('dims', 'true') + shade)
+		for of in COLOURED[style]:
+			end = of + '</texture>'
+			assert card.count(end) == 1, (style, of)
+			# a spine's name lies on the dark, not under it: it has the colour of the others
+			dims = use('L_Dims', '!' + LITE, id=ID, **({} if kind == 'L_Dim' or of == SPINE_NAME else {'shade': kind}))
+			card = card.replace(end, end + dims)
+		if style == 'unfold':
+			card = card.replace('<include>L_PosterExtras</include>', use('L_PosterRank', id=ID, dims='!' + LITE) + '<include>L_PosterMore</include>')
+	return at_once(style, card)
 
 
-def at_once(card):
-	"""What only few cards have, in one group where there were several in a row (extras()): one question for each card, not one for each. The dark over such a card too (L_DimOverMore), unless it is also for a bar."""
-	root, asks = ET.fromstring('<r>%s</r>' % card), P % 'extra'
+def at_once(style, card):
+	"""What only few cards have, in one group where there were several in a row (extras()): one question for each card, not one for each. The dark over such a card too (L_DimOverMore), unless it is also for
+	a bar or a name. A Top 10's have their place, all of them: what else they may have isn't asked for where it is the only thing (ranked)."""
+	root, asks, alone = ET.fromstring('<r>%s</r>' % card), P % 'extra', '!' + P % 'ranked'
 	few = lambda e: e.tag == 'control' and e.get('type') == 'group' and [c.text for c in e if c.tag == 'visible'] == [asks] and not any(c.tag in ('left', 'top', 'animation') for c in e)
+	under = None
 	for parent in list(root.iter()):
 		into = None
 		for e in list(parent):
-			if e.get('content') == 'L_DimOverMore' and into is not None and P % 'percent' not in card:
-				e.set('content', 'L_CardDimOn')
+			if e.get('content') == 'L_DimOverMore' and into is not None and any((c.get('name'), c.get('value')) == ('when', MARKED) for c in e):
+				e.remove(next(c for c in e if c.get('name') == 'when'))
+				e.set('content', 'L_DimOver')
 				parent.remove(e)
 				into.append(e)
+				under = e
 			elif few(e):
 				if into is None:
 					into = e
@@ -640,6 +693,20 @@ def at_once(card):
 					into.extend([c for c in e if c.tag != 'visible'])
 			else:
 				into = None
+	if style in TOP10 or style == 'unfold':
+		for e in [e for e in root.iter() if few(e)]:
+			what = [c for c in e if c.tag != 'visible']
+			places = [c for c in what if c.get('content') == 'L_PosterRank' or any(x.text and 'lumen/' in x.text and ('(rank)' in x.text or '(corner)' in x.text or '(big)' in x.text) for x in c.iter())]
+			rest = [c for c in what if c not in places]
+			if not places:
+				e.find('visible').text = '%s + %s' % (asks, alone)
+			elif rest:
+				for c in what:
+					e.remove(c)
+				others = ET.fromstring('<control type="group"><visible>%s</visible></control>' % alone)
+				others.extend(rest)
+				first = [c for c in places if under is None or what.index(c) < what.index(under)] if under in what else places  # the dark lies over these
+				e.extend(first + [others] + [c for c in places if c not in first])
 	return ''.join(ET.tostring(e, encoding='unicode') for e in root)
 
 
@@ -726,6 +793,7 @@ def build():
 		turn_includes(220, card=open_card('plain', numbers=False), tag='top'), turn_includes(220, card=open_card('plain', numbers=False, strip=True), tag='side'), *CLOSED.values(),
 		'<include name="L_OpenWords"><definition>%s%s</definition></include>' % (anim('Focus', 'fade', 0, 100, 160, STEPPED, ' delay="130"'), anim('Unfocus', 'fade', 100, 0, 70, STEPPED)),
 		'<include name="L_BillWords"><definition>%s</definition></include>' % anim('Focus', 'fade', 0, 100, 220, STEPPED, ' delay="160"'),
+		'<include name="L_SpineDark">%s</include>' % SPINE_DARK,
 		'<include name="L_LogoPicture">%s%s</include>' % (anim('Focus', 'fade', 0, 100, 180), anim('Unfocus', 'fade', 100, 0, 180)),
 		'<include name="L_Lights">%s%s</include>' % (anim('Focus', 'fade', 0, 100, 180), anim('Unfocus', 'fade', 100, 0, 180)),
 		rings(), bare()]

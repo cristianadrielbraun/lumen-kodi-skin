@@ -1,9 +1,11 @@
-"""The text of a fact card as one picture, its panel with it (Home's rows in the style Fact cards, rowstyles.py).
+"""Text of Home's cards as pictures: a fact card's, its panel with it, and the name on a spine (rowstyles.py).
 
 To Kodi every line of text is a drawing of its own, and such a card has up to nine: with four of them on screen that was half of all Home asked of the graphics chip, on
 every frame while the row moves. So the card's text is drawn here once, when its row is written (rowfiles.py), with the letters that Kodi would draw (letters.bin,
 tools/make_letters.py) where it would draw them, and kept in addon_data/.../sheets. The card with the focus has live text, and so has any that can't be drawn
 here: another font or interface size, a character that letters.bin lacks (drawn(): '').
+
+A spine's name runs up it, and as Kodi cuts a turned text at the wrong edge, it took two (tools/build_row_styles.py spine()).
 
 Plain Python: Kodi's own on Android has no Pillow. About 1 ms for a card on a PC.
 """
@@ -17,6 +19,7 @@ from lumen import config
 
 WIDTH, HEIGHT = 370, 330  # the card's right side (tools/build_row_styles.py facts())
 GROUND = 0x1C, 0x1C, 0x21  # its colour there
+SPINE = 300, 50  # a spine's name before it is turned
 VERSION = 1  # bump after a change to the look
 KEEP = 2000  # files (about 10 KB each); the ones longest unused go past that
 CASE, SIGNS = 0xF0000, '()*+-:<=>@[]{}~×–—•'  # make_letters.py; the signs Inter draws higher among capitals
@@ -79,7 +82,7 @@ def _line(rows, text, name, x, y, light, room):
 		advance, left, top, wide, high, at = glyphs[c]
 		if wide:
 			first, last, over = x + left, x + left + wide, end - x - left
-			if first < 0 or last > WIDTH:
+			if first < 0 or last > len(rows[0]):
 				return False
 			for row in rows[y + top:y + top + high]:
 				new = bits[at:at + wide].translate(shade)
@@ -92,11 +95,11 @@ def _line(rows, text, name, x, y, light, room):
 	return True
 
 
-def _png(rows):
-	"""In 256 colours, from the card's to white. A picture that could have see-through colours is one Kodi keeps as it is, not as a JPEG."""
+def _png(rows, ground=None):
+	"""In 256 colours, from the ground's to white, or from nothing to white. A picture that could have see-through colours is one Kodi keeps as it is, not as a JPEG."""
 	part = lambda kind, data: struct.pack('>I', len(data)) + kind + data + struct.pack('>I', zlib.crc32(kind + data))
-	colours = b''.join(bytes(g + round((255 - g) * n / 255) for g in GROUND) for n in range(256))
-	return b'\x89PNG\r\n\x1a\n' + part(b'IHDR', struct.pack('>IIBBBBB', WIDTH, HEIGHT, 8, 3, 0, 0, 0)) + part(b'PLTE', colours) + part(b'IDAT', zlib.compress(b''.join(b'\0' + r for r in rows), 1)) + part(b'IEND', b'')
+	colours = b''.join(bytes(g + round((255 - g) * n / 255) for g in ground) for n in range(256)) if ground else b'\xff' * 768
+	return b'\x89PNG\r\n\x1a\n' + part(b'IHDR', struct.pack('>IIBBBBB', len(rows[0]), len(rows), 8, 3, 0, 0, 0)) + part(b'PLTE', colours) + (b'' if ground else part(b'tRNS', bytes(range(256)))) + part(b'IDAT', zlib.compress(b''.join(b'\0' + r for r in rows), 1)) + part(b'IEND', b'')
 
 
 def picture(name, facts, genre, plot):
@@ -108,7 +111,15 @@ def picture(name, facts, genre, plot):
 	for text, font, y, light, room in lines:
 		if '[' in text or not _line(rows, text, font, 22, y, light, room):  # [: it could be one of Kodi's marks, as [B]
 			return None
-	return _png(rows)
+	return _png(rows, GROUND)
+
+
+def up(name):
+	"""The same of a spine's name, white on nothing, running up."""
+	rows, font = [bytearray(SPINE[0]) for _ in range(SPINE[1])], _load()['L_MenuFocus']
+	if '[' in name or not _line(rows, name, 'L_MenuFocus', 0, (SPINE[1] - font['cell'] + 1) // 2, 255, SPINE[0]):
+		return None
+	return _png([bytes(column) for column in zip(*rows)][::-1])
 
 
 def _prune(folder):
@@ -119,12 +130,21 @@ def _prune(folder):
 
 def drawn(name, label2, rating, genre, plot):
 	"""The path of the card's picture, made now if it isn't there; '': the card needs live text."""
+	facts = (label2 + '  •  ' if label2 else '') + ('TMDb ' + rating if rating else '')
+	return _kept(picture, name, facts, genre, plot)
+
+
+def spine(name):
+	"""The same for the name on a spine."""
+	return _kept(up, name)
+
+
+def _kept(make, *texts):
 	from lumen import paths
 	from lumen.store import save
 	if config.gui_font() != (config.FONTS[0], 1080):
 		return ''
-	facts = (label2 + '  •  ' if label2 else '') + ('TMDb ' + rating if rating else '')
-	key = hashlib.md5('\0'.join((str(VERSION), name, facts, genre, plot)).encode('utf-8', 'replace')).hexdigest()[:20]
+	key = hashlib.md5('\0'.join((str(VERSION), *texts)).encode('utf-8', 'replace')).hexdigest()[:20]
 	folder = os.path.join(paths.PROFILE, 'sheets')
 	path = os.path.join(folder, key + '.png')
 	try:
@@ -133,7 +153,7 @@ def drawn(name, label2, rating, genre, plot):
 			return path
 		except OSError:
 			pass
-		data = picture(name, facts, genre, plot)
+		data = make(*texts)
 		if not data:
 			return ''
 		os.makedirs(folder, exist_ok=True)

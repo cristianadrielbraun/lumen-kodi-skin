@@ -36,19 +36,7 @@
 						<top>210</top>
 						<width>220</width>
 						<height>140</height>
-						<texture>lumen/grad_rank.png</texture>
-						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.unfold$PARAM[c].rank))</visible>
-					</control>
-					<control type="label">
-						<left>32</left>
-						<top>232</top>
-						<width>200</width>
-						<height>120</height>
-						<aligny>bottom</aligny>
-						<font>L_Rank</font>
-						<textcolor>FFFFFFFF</textcolor>
-						<shadowcolor>B3000000</shadowcolor>
-						<label>$INFO[Window(Home).Property(lumen.trip.unfold$PARAM[c].rank)]</label>
+						<texture>lumen/grad_rank_$INFO[Window(Home).Property(lumen.trip.unfold$PARAM[c].rank)].png</texture>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.unfold$PARAM[c].rank))</visible>
 					</control>
 					<control type="image">
@@ -121,18 +109,7 @@
 							<top>20</top>
 							<width>78</width>
 							<height>78</height>
-							<texture colordiffuse="E60B0B0F">lumen/card_tab.png</texture>
-						</control>
-						<control type="label">
-							<left>162</left>
-							<top>20</top>
-							<width>78</width>
-							<height>78</height>
-							<align>center</align>
-							<aligny>center</aligny>
-							<font>L_PageTitle</font>
-							<textcolor>FFFFFFFF</textcolor>
-							<label>$INFO[Window(Home).Property(lumen.trip.unfold$PARAM[c].corner)]</label>
+							<texture>lumen/card_tab_$INFO[Window(Home).Property(lumen.trip.unfold$PARAM[c].corner)].png</texture>
 						</control>
 					</control>
 				</control>
@@ -248,7 +225,7 @@
 						</control>
 						<control type="label">
 							<left>387</left>
-							<top>232</top>
+							<top>213</top>
 							<width>200</width>
 							<height>120</height>
 							<align>right</align>
@@ -354,18 +331,7 @@
 							<top>20</top>
 							<width>78</width>
 							<height>78</height>
-							<texture colordiffuse="E60B0B0F">lumen/card_tab.png</texture>
-						</control>
-						<control type="label">
-							<left>529</left>
-							<top>20</top>
-							<width>78</width>
-							<height>78</height>
-							<align>center</align>
-							<aligny>center</aligny>
-							<font>L_PageTitle</font>
-							<textcolor>FFFFFFFF</textcolor>
-							<label>$INFO[Window(Home).Property(lumen.trip.unfoldo.corner)]</label>
+							<texture>lumen/card_tab_$INFO[Window(Home).Property(lumen.trip.unfoldo.corner)].png</texture>
 						</control>
 						<control type="group">
 							<visible>true</visible>
@@ -374,18 +340,7 @@
 								<top>20</top>
 								<width>78</width>
 								<height>78</height>
-								<texture colordiffuse="FFFFFFFF">lumen/card_tab.png</texture>
-							</control>
-							<control type="label">
-								<left>529</left>
-								<top>20</top>
-								<width>78</width>
-								<height>78</height>
-								<align>center</align>
-								<aligny>center</aligny>
-								<font>L_PageTitle</font>
-								<textcolor>FF141418</textcolor>
-								<label>$INFO[Window(Home).Property(lumen.trip.unfoldo.corner)]</label>
+								<texture>lumen/card_tab_$INFO[Window(Home).Property(lumen.trip.unfoldo.corner)]_on.png</texture>
 							</control>
 						</control>
 					</control>
@@ -473,19 +428,7 @@
 						<top>210</top>
 						<width>220</width>
 						<height>140</height>
-						<texture>lumen/grad_rank.png</texture>
-						<visible>Container.ListItemPosition($PARAM[c]).Property(rank)</visible>
-					</control>
-					<control type="label">
-						<left>32</left>
-						<top>232</top>
-						<width>200</width>
-						<height>120</height>
-						<aligny>bottom</aligny>
-						<font>L_Rank</font>
-						<textcolor>FFFFFFFF</textcolor>
-						<shadowcolor>B3000000</shadowcolor>
-						<label>$INFO[Container.ListItemPosition($PARAM[c]).Property(rank)]</label>
+						<texture>lumen/grad_rank_$INFO[Container.ListItemPosition($PARAM[c]).Property(rank)].png</texture>
 						<visible>Container.ListItemPosition($PARAM[c]).Property(rank)</visible>
 					</control>
 					<control type="image">
@@ -558,18 +501,7 @@
 							<top>20</top>
 							<width>78</width>
 							<height>78</height>
-							<texture colordiffuse="E60B0B0F">lumen/card_tab.png</texture>
-						</control>
-						<control type="label">
-							<left>162</left>
-							<top>20</top>
-							<width>78</width>
-							<height>78</height>
-							<align>center</align>
-							<aligny>center</aligny>
-							<font>L_PageTitle</font>
-							<textcolor>FFFFFFFF</textcolor>
-							<label>$INFO[Container.ListItemPosition($PARAM[c]).Property(corner)]</label>
+							<texture>lumen/card_tab_$INFO[Container.ListItemPosition($PARAM[c]).Property(corner)].png</texture>
 						</control>
 					</control>
 				</control>
@@ -686,7 +618,7 @@
 						</control>
 						<control type="label">
 							<left>387</left>
-							<top>232</top>
+							<top>213</top>
 							<width>200</width>
 							<height>120</height>
 							<align>right</align>
@@ -792,18 +724,7 @@
 							<top>20</top>
 							<width>78</width>
 							<height>78</height>
-							<texture colordiffuse="E60B0B0F">lumen/card_tab.png</texture>
-						</control>
-						<control type="label">
-							<left>529</left>
-							<top>20</top>
-							<width>78</width>
-							<height>78</height>
-							<align>center</align>
-							<aligny>center</aligny>
-							<font>L_PageTitle</font>
-							<textcolor>FFFFFFFF</textcolor>
-							<label>$INFO[Container.ListItem.Property(corner)]</label>
+							<texture>lumen/card_tab_$INFO[Container.ListItem.Property(corner)].png</texture>
 						</control>
 						<control type="group">
 							<visible>true</visible>
@@ -812,18 +733,7 @@
 								<top>20</top>
 								<width>78</width>
 								<height>78</height>
-								<texture colordiffuse="FFFFFFFF">lumen/card_tab.png</texture>
-							</control>
-							<control type="label">
-								<left>529</left>
-								<top>20</top>
-								<width>78</width>
-								<height>78</height>
-								<align>center</align>
-								<aligny>center</aligny>
-								<font>L_PageTitle</font>
-								<textcolor>FF141418</textcolor>
-								<label>$INFO[Container.ListItem.Property(corner)]</label>
+								<texture>lumen/card_tab_$INFO[Container.ListItem.Property(corner)]_on.png</texture>
 							</control>
 						</control>
 					</control>
@@ -2081,7 +1991,7 @@
 					</control>
 					<control type="label">
 						<left>387</left>
-						<top>232</top>
+						<top>213</top>
 						<width>200</width>
 						<height>120</height>
 						<align>right</align>

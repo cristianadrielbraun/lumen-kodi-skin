@@ -1043,6 +1043,36 @@ def row_styles():
 		save(gradient(256, 16, True, [(0, 215), (0.5, 95), (0.75, 0), (1, 0)]), 'bill_left.png')
 
 
+def places():
+	"""A Top 10's places on their shade over a poster or a wide picture, and on the tab in its corner (on: the selected card's): one picture, as Kodi draws a shade, a text and the text's shadow one by one. The
+	places on the tabs are where Kodi had them (build_row_styles.py corner()); the large ones were cut by their picture's lower edge, as their line is higher than its box, and now they end 14 above it, as on an open card
+	(on_picture())."""
+	from PIL import ImageFont
+	fonts = {size: ImageFont.truetype(os.path.join(OUT, '..', '..', 'fonts', 'Inter-Bold.ttf'), size) for size in (110, 44)}  # L_Rank, L_PageTitle
+	def text(size, n, room, x, base, ink, mid=0):
+		out, digits = Image.new('L', room), [(c, round(fonts[size].getlength(c))) for c in str(n)]
+		wide = sum(w for _, w in digits)
+		x = x - wide if mid == 1 else (room[0] - wide) // 2 if mid else x
+		for c, w in digits:
+			ImageDraw.Draw(out).text((x, base), c, font=fonts[size], fill=255, anchor='ls')
+			x += w
+		over = Image.new('RGBA', room, ink[:3] + (0,))
+		over.putalpha(out.point(lambda a: a * ink[3] // 255))
+		return over
+	for n in range(1, 11):
+		for name, x, mid in (('grad_rank', 12, 0), ('grad_rank_wide', 380, 1)):
+			one = DONE[name + '.png'].copy()
+			one.alpha_composite(text(110, n, one.size, x + 1, 127, (0, 0, 0, 0xB3), mid))
+			one.alpha_composite(text(110, n, one.size, x, 126, (255, 255, 255, 255), mid))
+			save(one, '%s_%d.png' % (name, n))
+		for on, ground, ink in (('', (0x0B, 0x0B, 0x0F, 0xE6), (255, 255, 255, 255)), ('_on', (255, 255, 255, 255), (0x14, 0x14, 0x18, 255))):
+			tab = DONE['card_tab.png'].getchannel('A')
+			one = Image.new('RGBA', tab.size, ground)
+			one.alpha_composite(text(44, n, tab.size, 0, 56, ink, 2))
+			one.putalpha(ImageChops.multiply(one.getchannel('A'), tab))
+			save(one, 'card_tab_%d%s.png' % (n, on))
+
+
 def music_styles():
 	"""The same for the rows of the Music tab (build_music.py), whose cards are square. Their names say to corners.py that they go with the cards."""
 	save(rounded(270, 270, 16), 'mask_cover.png')
@@ -1295,6 +1325,7 @@ def generate(shape):
 	rank = gradient(220, 140, False, [(0, 0), (1, 215)])
 	rank.putalpha(ImageChops.multiply(rank.getchannel('A'), rounded(220, 330, 16).getchannel('A').crop((0, 190, 220, 330))))
 	save(rank, 'grad_rank.png')
+	places()
 	# the loading line (build_dialogs.py beam()): its light, and the glow round it
 	save(beam_light(256, 16, 5), 'beam.png')
 	save(beam_light(256, 64, 64, 64), 'beam_glow.png')

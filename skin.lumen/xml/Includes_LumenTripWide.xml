@@ -15589,19 +15589,7 @@
 						<top>210</top>
 						<width>220</width>
 						<height>140</height>
-						<texture>lumen/grad_rank.png</texture>
-						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.p$PARAM[c].rank))</visible>
-					</control>
-					<control type="label">
-						<left>32</left>
-						<top>232</top>
-						<width>200</width>
-						<height>120</height>
-						<aligny>bottom</aligny>
-						<font>L_Rank</font>
-						<textcolor>FFFFFFFF</textcolor>
-						<shadowcolor>B3000000</shadowcolor>
-						<label>$INFO[Window(Home).Property(lumen.trip.p$PARAM[c].rank)]</label>
+						<texture>lumen/grad_rank_$INFO[Window(Home).Property(lumen.trip.p$PARAM[c].rank)].png</texture>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.p$PARAM[c].rank))</visible>
 					</control>
 					<control type="image">
@@ -29200,19 +29188,7 @@
 						<top>210</top>
 						<width>220</width>
 						<height>140</height>
-						<texture>lumen/grad_rank.png</texture>
-						<visible>Container.ListItemPosition($PARAM[c]).Property(rank)</visible>
-					</control>
-					<control type="label">
-						<left>32</left>
-						<top>232</top>
-						<width>200</width>
-						<height>120</height>
-						<aligny>bottom</aligny>
-						<font>L_Rank</font>
-						<textcolor>FFFFFFFF</textcolor>
-						<shadowcolor>B3000000</shadowcolor>
-						<label>$INFO[Container.ListItemPosition($PARAM[c]).Property(rank)]</label>
+						<texture>lumen/grad_rank_$INFO[Container.ListItemPosition($PARAM[c]).Property(rank)].png</texture>
 						<visible>Container.ListItemPosition($PARAM[c]).Property(rank)</visible>
 					</control>
 					<control type="image">
@@ -31307,19 +31283,7 @@
 				<top>210</top>
 				<width>220</width>
 				<height>140</height>
-				<texture>lumen/grad_rank.png</texture>
-				<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.po.rank))</visible>
-			</control>
-			<control type="label">
-				<left>32</left>
-				<top>232</top>
-				<width>200</width>
-				<height>120</height>
-				<aligny>bottom</aligny>
-				<font>L_Rank</font>
-				<textcolor>FFFFFFFF</textcolor>
-				<shadowcolor>B3000000</shadowcolor>
-				<label>$INFO[Window(Home).Property(lumen.trip.po.rank)]</label>
+				<texture>lumen/grad_rank_$INFO[Window(Home).Property(lumen.trip.po.rank)].png</texture>
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.po.rank))</visible>
 			</control>
 			<control type="image">
@@ -31715,19 +31679,7 @@
 				<top>210</top>
 				<width>220</width>
 				<height>140</height>
-				<texture>lumen/grad_rank.png</texture>
-				<visible>!String.IsEmpty(Window(Home).Property(lumen.list.ref.rank))</visible>
-			</control>
-			<control type="label">
-				<left>32</left>
-				<top>232</top>
-				<width>200</width>
-				<height>120</height>
-				<aligny>bottom</aligny>
-				<font>L_Rank</font>
-				<textcolor>FFFFFFFF</textcolor>
-				<shadowcolor>B3000000</shadowcolor>
-				<label>$INFO[Window(Home).Property(lumen.list.ref.rank)]</label>
+				<texture>lumen/grad_rank_$INFO[Window(Home).Property(lumen.list.ref.rank)].png</texture>
 				<visible>!String.IsEmpty(Window(Home).Property(lumen.list.ref.rank))</visible>
 			</control>
 			<control type="image">
@@ -32374,19 +32326,7 @@
 						<top>210</top>
 						<width>220</width>
 						<height>140</height>
-						<texture>lumen/grad_rank.png</texture>
-						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.a$PARAM[c].rank))</visible>
-					</control>
-					<control type="label">
-						<left>32</left>
-						<top>232</top>
-						<width>200</width>
-						<height>120</height>
-						<aligny>bottom</aligny>
-						<font>L_Rank</font>
-						<textcolor>FFFFFFFF</textcolor>
-						<shadowcolor>B3000000</shadowcolor>
-						<label>$INFO[Window(Home).Property(lumen.trip.a$PARAM[c].rank)]</label>
+						<texture>lumen/grad_rank_$INFO[Window(Home).Property(lumen.trip.a$PARAM[c].rank)].png</texture>
 						<visible>!String.IsEmpty(Window(Home).Property(lumen.trip.a$PARAM[c].rank))</visible>
 					</control>
 					<control type="image">
@@ -33096,19 +33036,7 @@
 				<top>210</top>
 				<width>220</width>
 				<height>140</height>
-				<texture>lumen/grad_rank.png</texture>
-				<visible>Container.ListItem.Property(rank)</visible>
-			</control>
-			<control type="label">
-				<left>32</left>
-				<top>232</top>
-				<width>200</width>
-				<height>120</height>
-				<aligny>bottom</aligny>
-				<font>L_Rank</font>
-				<textcolor>FFFFFFFF</textcolor>
-				<shadowcolor>B3000000</shadowcolor>
-				<label>$INFO[Container.ListItem.Property(rank)]</label>
+				<texture>lumen/grad_rank_$INFO[Container.ListItem.Property(rank)].png</texture>
 				<visible>Container.ListItem.Property(rank)</visible>
 			</control>
 			<control type="image">

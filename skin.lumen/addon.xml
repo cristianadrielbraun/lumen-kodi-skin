@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.105.0" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.106.0" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
-		<import addon="plugin.video.lumen" version="0.80.0"/>
+		<import addon="plugin.video.lumen" version="0.81.0"/>
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false">
 		<res width="1920" height="1536" aspect="1920:1536" folder="xml" />
@@ -32,7 +32,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.105.0: Info in Kodi's own lists of videos, and in those of add-ons such as POV, now opens the page out of the picture beside the list. For a film, a show or an episode it grows into the background of the page, as the list leaves upwards and the page's words come up; a file without details takes its picture along to its page. A person's photo and words come up as the list leaves. Back does the same the other way round, to the row you were at. In the views Poster and Wide the card lights up in place. Until now the page cut in or faded over the list. Two things are put right as well: the name of the selected row in the view List could be white on white, and the text about a show no longer jumps down a line when the date of its next episode arrives. In Lite nothing moves, as before.</news>
+		<news>0.106.0: More styles of Home's rows are lighter for TVs and boxes that are not so quick, after the fact cards and the two lines of 0.104.0. Now it is the turn of Top 10 rows, with the number on the picture, in its corner or on a strip, and of Spines: the number is part of a ready picture, and the name on a spine is drawn once by Lumen Companion. In tests that imitate a cheap TV, Top 10 rows went from 44 to 57 pictures a second to between 50 and 60, and Spines from about 40 to between 42 and 51. Four things look better too: the large number of a Top 10 no longer sticks out under its picture, the cards stay dark while a menu is open over them, the names on spines leave with their row, and a title you are halfway through is as dark as the others in a row of two lines.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>
