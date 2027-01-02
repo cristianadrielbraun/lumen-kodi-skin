@@ -122,7 +122,7 @@
 		<value condition="!String.IsEmpty(ListItem.ChannelName)">$INFO[ListItem.Title]</value>
 		<value>$INFO[ListItem.Label2]</value>
 	</variable>
-	<!-- Full text (1102) and picture (1104) -->
+	<!-- Full text (1102) -->
 	<variable name="L_TextTitle">
 		<value condition="!String.IsEmpty(Window(Home).Property(lumen.text.title))">$INFO[Window(Home).Property(lumen.text.title)]</value>
 		<value>$INFO[ListItem.Label]</value>
@@ -130,9 +130,5 @@
 	<variable name="L_TextBody">
 		<value condition="!String.IsEmpty(Window(Home).Property(lumen.text))">$INFO[Window(Home).Property(lumen.text)]</value>
 		<value>$INFO[ListItem.Plot]</value>
-	</variable>
-	<variable name="L_FanartPicture">
-		<value condition="!String.IsEmpty(Window(Home).Property(lumen.fanart))">$INFO[Window(Home).Property(lumen.fanart)]</value>
-		<value>$INFO[ListItem.Art(fanart)]</value>
 	</variable>
 </includes>

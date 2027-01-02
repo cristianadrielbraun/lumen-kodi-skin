@@ -256,6 +256,8 @@ def fitted(name, text):
 	text = rows(text)
 	for of, whole, h in re.findall(r'<control type="(?:list|panel|grouplist)" id="(\d+)">(?:(?!<control ).)*?<height>S_(high|by\d+n)([\d.]+)</height>', text, re.S):  # their scroll bars
 		text = re.sub(r'(<include content="L_ScrollBar"[^>]*>(?:\s*<param [^>]*/>)*?\s*<param name="of" value="%s" />(?:\s*<param [^>]*/>)*?\s*<param name="height" value=")(\d)' % of, lambda m: '%sS_%s%s' % (m[1], whole, m[2]), text)
+	# and that of Kodi's list of videos as its picture opens (build_info_moves.py handle()), which is no list's: as high as its rows of 80
+	text = re.sub(r'lumen\.trip\.vid\.bar\)\)</visible>.*?<orientation>', lambda m: re.sub(r'<height>(\d)', r'<height>S_by80n\1', m[0]), text, flags=re.S)
 	text = re.sub(r'<include content="L_BackdropPicture"[^>]*>(?:\s*<param [^>]*/>)+', backdrop, text)
 	# and comes in from there: by the whole width
 	text = re.sub(r'(type="slide" start=")(-?)1920,0" end="-?1920,0"', lambda m: m[1] + '{0},0" end="{0},0"'.format('S_back-1920' if m[2] else 'S_wide1920'), text)

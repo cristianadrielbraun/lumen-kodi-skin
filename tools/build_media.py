@@ -1,6 +1,6 @@
 """Generates the video library and media windows (rewrite phase 5) from Lumen's components: Kodi's video browser with
 three views, programs, playlists, the smart playlist editor and its rule, the
-versions / extras manager, and Lumen's full-plot and fanart windows. Run: python3 tools/build_media.py
+versions / extras manager, and Lumen's full-plot window. Run: python3 tools/build_media.py
 
 Like build_dialogs.py (whose helpers it uses), every window is written from Kodi's interface: its XML file name and
 the control ids Kodi's code fills and reads, noted in each function's docstring with the source file they come from
@@ -380,20 +380,6 @@ def text_window():
 	         type='dialog', id='1102')
 
 
-def fanart_window():
-	"""Custom_1104_Fanart.xml: the picture alone, full screen (Window(Home).Property(lumen.fanart), else the current
-	item's fanart). OK or Back closes it."""
-	return E('window', E('defaultcontrol', 1105, always='true'), E('include', 'L_WinFade'),
-	         E('onunload', 'ClearProperty(lumen.fanart,home)'), E('onunload', 'Skin.TimerStart(lumen_let_go)'),
-	         E('controls',
-	           control('image', *box(0, 0, 1920, 1080), E('texture', 'lumen/white.png', colordiffuse='FF000000')),
-	           control('image', *box(0, 0, 1920, 1080), E('texture', '$VAR[L_FanartPicture]', background='true'),
-	                   E('aspectratio', 'keep')),
-	           control('button', *box(0, 0, 1920, 1080), E('texturefocus'), E('texturenofocus'),
-	                   E('onclick', 'Dialog.Close(1104)'), id=1105)),
-	         type='dialog', id='1104')
-
-
 # --- Variables -----------------------------------------------------------------------------------------------------
 
 def variables():
@@ -463,16 +449,13 @@ def variables():
 	v.append(variable('L_CardPicture', ('$INFO[ListItem.Icon]', '!String.StartsWith(ListItem.Icon,default)')))
 	v.append(variable('L_CardIcon', ('$INFO[ListItem.Icon]', 'String.StartsWith(ListItem.Icon,default)')))
 	v.append(variable('L_CardUnder', ('$INFO[ListItem.Artist]', '!String.IsEmpty(ListItem.Artist)'), ('$INFO[ListItem.Title]', '!String.IsEmpty(ListItem.ChannelName)'), ('$INFO[ListItem.Label2]', None)))
-	v.append(Comment('Full text (1102) and picture (1104)'))
+	v.append(Comment('Full text (1102)'))
 	v.append(E('variable', E('value', '$INFO[Window(Home).Property(lumen.text.title)]',
 	                         condition='!String.IsEmpty(Window(Home).Property(lumen.text.title))'),
 	           E('value', '$INFO[ListItem.Label]'), name='L_TextTitle'))
 	v.append(E('variable', E('value', '$INFO[Window(Home).Property(lumen.text)]',
 	                         condition='!String.IsEmpty(Window(Home).Property(lumen.text))'),
 	           E('value', '$INFO[ListItem.Plot]'), name='L_TextBody'))
-	v.append(E('variable', E('value', '$INFO[Window(Home).Property(lumen.fanart)]',
-	                         condition='!String.IsEmpty(Window(Home).Property(lumen.fanart))'),
-	           E('value', '$INFO[ListItem.Art(fanart)]'), name='L_FanartPicture'))
 	return E('includes', *v)
 
 
@@ -486,7 +469,6 @@ if __name__ == '__main__':
 			('SmartPlaylistEditor.xml', smart_playlist_editor, 'the smart playlist editor'),
 			('SmartPlaylistRule.xml', smart_playlist_rule, "a smart playlist's rule"),
 			('DialogVideoManager.xml', dialog_video_manager, 'video versions and extras'),
-			('Custom_1102_TextViewer.xml', text_window, 'the full text of a plot'),
-			('Custom_1104_Fanart.xml', fanart_window, 'a picture full screen')):
+			('Custom_1102_TextViewer.xml', text_window, 'the full text of a plot')):
 		write(name, build(), about)
 	print('ok')

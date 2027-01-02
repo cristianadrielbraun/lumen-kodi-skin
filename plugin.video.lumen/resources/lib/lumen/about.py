@@ -120,8 +120,25 @@ def _keep():
 	if xbmc.getCondVisibility('!Skin.HasSetting(lumen_lite) + Window.IsActive(videos)'):
 		_home().setProperty(KEPT, '1')
 		xbmc.executebuiltin('ActivateWindow(%d)' % KEEPS, True)
+		_home().setProperty('lumen.trip.vid.handle', _handle(_home().getProperty('lumen.trip.vid.bar')))
 	else:
 		_home().clearProperty(KEPT)
+
+
+def _handle(said):
+	"""Where the handle of that list's scroll bar is and how high, as Kodi works it out (GUIScrollBarControl.cpp), in the pieces that build_info_moves.py handle()
+	draws it with: .y128.y4.h64. ... said: the row, rows without and with the one that leads up, the place on the screen, and how many it shows."""
+	try:
+		row, rows, every, place, shown = (int(n.replace(',', '').replace('.', '')) for n in said.split('/'))
+	except ValueError:  # there is no bar
+		return ''
+	if every <= shown:
+		return ''
+	bar = shown * 80 - 12
+	high = max(round(bar * shown / every), 24 + 2 * 4)  # its texture's, and a little
+	first = min(max(row - (rows == every) - place, 0), every - shown)
+	top = round((bar - high) * first / (every - shown))
+	return ''.join('.%s%d.' % (what, 1 << n) for what, px in (('y', top), ('h', high - 8)) for n in range(11) if px >> n & 1)
 
 
 def _over_list(plain=False):

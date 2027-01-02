@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.106.0" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.107.0" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
-		<import addon="plugin.video.lumen" version="0.81.0"/>
+		<import addon="plugin.video.lumen" version="0.82.0"/>
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false">
 		<res width="1920" height="1536" aspect="1920:1536" folder="xml" />
@@ -32,7 +32,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.106.0: More styles of Home's rows are lighter for TVs and boxes that are not so quick, after the fact cards and the two lines of 0.104.0. Now it is the turn of Top 10 rows, with the number on the picture, in its corner or on a strip, and of Spines: the number is part of a ready picture, and the name on a spine is drawn once by Lumen Companion. In tests that imitate a cheap TV, Top 10 rows went from 44 to 57 pictures a second to between 50 and 60, and Spines from about 40 to between 42 and 51. Four things look better too: the large number of a Top 10 no longer sticks out under its picture, the cards stay dark while a menu is open over them, the names on spines leave with their row, and a title you are halfway through is as dark as the others in a row of two lines.</news>
+		<news>0.107.0: More like this from a card of Surprise is one movement now, as it is from Home's rows. Until now the row jumped up, the card you chose was gone for a moment, and on Back the rows showed twice; now the card rises, closes into its poster and stays at the left, and Back takes it to its place. From a Top 10 row that poster shows its number only where the row has it on the poster too. And three small things as Info opens from Kodi's own lists of videos, and as Back closes it: the handle of the scroll bar leaves with the list instead of vanishing at once, Play on the page of a file without details lights up once it is in its place, and the marks in the corners of a show's episodes leave with their cards. In Lite nothing moves, as before.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>

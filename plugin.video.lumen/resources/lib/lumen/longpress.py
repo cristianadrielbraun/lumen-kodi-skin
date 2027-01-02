@@ -53,7 +53,7 @@ CARD_MENU, INFO, LONG_OK, BACK_ONCE, OK_ONCE, LONG_STOP = ('ActivateWindow(%d)' 
 CARDS = ('home', 'window1153', 'window1180')
 VIDEOS = 'videos'
 WAITS = ('window1174', 'window1175', 'window1177')
-MENUS = ('window1102', 'window1103', 'window1104', 'window1151', 'window1155', 'window1156', 'window1171')
+MENUS = ('window1102', 'window1103', 'window1151', 'window1155', 'window1156', 'window1171')
 PAGES = ('window1150', 'window1154', 'window1157', 'skinsettings')
 # Kodi's own, and Lumen's menu over the player (1101). Not the windows where holding OK opens a menu: Kodi's libraries, its add-on
 # and file lists, profiles, subtitles, bookmarks, TV. Nor that menu: it closes on such a list, where nothing looks out for a held key.

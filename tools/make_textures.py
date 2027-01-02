@@ -1333,6 +1333,7 @@ def generate(shape):
 	for wide in (188, 360):
 		watched_bars(wide, 8, rounded(40, 40, 8))
 	save(rounded(8, 24, 4), 'scrollbar.png')  # L_ScrollBar, 8 wide, border="0,4,0,4": square, squircle or round ends
+	save(rounded(8, 24, 4).crop((0, 0, 8, 4)), 'scroll_end.png')  # an end of it by itself (build_info_moves.py handle())
 	save(gradient(WIDE, 700, False, [(0, 0), (0.55, 200), (1, 250)]), 'grad_bottom.png')
 	save(gradient(WIDE, 260, False, [(0, 170), (1, 0)]), 'grad_top.png')
 	save(gradient(400, 16, True, [(0, 255), (1, 0)]), 'grad_left.png')  # a full backdrop's edge, on its way from Home

@@ -167,6 +167,7 @@ def picture(tag, b, of, colour=None):
 	return element(tag, k.text.strip(), **attrs)
 
 
+ABOUT_BUTTONS = '1191', '1192', '1193'  # the plain page's, which opens out of Kodi's list: their light comes last, from the middle, as on the other pages (build_info_moves.py lights_up())
 GLYPHS = [('textureradio%sfocus' % s, 'textureradio%snofocus' % s, 'textureradio%sdisabled' % s) for s in ('on', 'off')]
 
 
@@ -255,6 +256,9 @@ def light(b, layer, focus, shift=(), place=(), there=None, way=0, page=''):
 		for names in GLYPHS:
 			out += [picture(t, b, names[0]) if inks else element(t) for t in names]
 	out.append('<visible>%s</visible>' % (there or 'Control.IsVisible(%s)' % b.id))
+	if page.startswith('Custom_1171') and b.id in ABOUT_BUTTONS:
+		by = {'l': way // 2, 'r': -way // 2}.get(layer)
+		out.append('<include content="L_Lit_%s" condition="!Skin.HasSetting(lumen_lite)"><param name="where" value="$EXP[L_TripEpFiles]" />%s</include>' % (layer, '<param name="by" value="%d,0" />' % by if by else ''))
 	focus = '[%s]' % focus if '|' in focus else focus
 	if layer == 'both':
 		out += glides('fade', '100', '0', '!' + focus)
