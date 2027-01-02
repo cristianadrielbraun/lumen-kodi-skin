@@ -482,7 +482,7 @@ class Panel:
 		               picture(of('Art'), use('L_FadeTime', time='200'), E('aspectratio', 'scale', scalediffuse='false'), background='true', fallback=NO_STILL),
 		               label(x, y + high + 22, w, 48, 'L_Search', 'FFFFFFFF', of('Name')), label(x, y + high + 74, w, 36, 'L_Meta', 'B3FFFFFF', of('Brief')),
 		               label(x, y + high + 112, w, 36, 'L_Meta', 'FFFFFFFF', of('File')),
-		               control('label', *box(x, y + high + 164, w, 36 * self.most), E('font', 'L_Plot'), E('textcolor', 'B3FFFFFF'), E('wrapmultiline', 'true'), E('label', of('Plot'))))
+		               control('label', *box(x, y + high + 164, w, 36 * self.most), E('font', 'L_Plot'), E('textcolor', 'B3FFFFFF'), E('label', of('Plot'))))  # in lines already (lumen/wrap.py). With wrapmultiline Kodi measured it anew at each step: a stop of 60 ms on a weak TV
 
 
 PANEL, PANEL_SIDE = Panel(36, 306, 1080, 530, 650, 1180, 700, 5), Panel(456, 236, 880, 380, 480, 1396, 480, 9)
@@ -493,8 +493,8 @@ LINE_PIC, LINE_X = (30, 6, 40, 60), 88  # the poster at the start of a line; whe
 
 def line_poster(id=None, lit=False, still=False):
 	"""The poster of a line, drawn once in the one with the focus too (build_dialogs.py blend()): so what is under it is a grey that shows on the light as well. id: of the list, lit: in
-	the line with the focus. still: on another page, where nothing of the Overview asks for its place (build_info_moves.py lined())."""
-	made = control('group', None if still else vis('![%s]' % trip.HOLD), control('image', *box(*LINE_PIC), E('texture', 'lumen/white.png', diffuse='lumen/mask_poster_small.png', colordiffuse='40808085')),
+	the line with the focus. That grey only where there is no poster: under one it isn't seen, and a dozen of them were a tenth of what Kodi draws. still: on another page, where nothing of the Overview asks for its place (build_info_moves.py lined())."""
+	made = control('group', None if still else vis('![%s]' % trip.HOLD), control('image', *box(*LINE_PIC), E('texture', 'lumen/white.png', diffuse='lumen/mask_poster_small.png', colordiffuse='40808085'), vis('String.IsEmpty(ListItem.Property(poster))')),
 	               *arriving_picture(LINE_PIC, '$INFO[ListItem.Property(poster)]', 'mask_poster_small.png', NO_POSTER, id, lit))
 	made.once = True
 	return made
@@ -749,24 +749,37 @@ def tiles_ring():
 			if by:
 				out.append(use('L_GlideStep', at='$EXP[L_OverRing%s%d]' % (name, k), by='%d,0' % by if name == 'X' else '0,%d' % by, time=str(RING_TIME)))
 		return out
-	every = [place for n in range(1, SLOTS_ + 1) for place in tile_places(n)] + [(0, 0, CONTINUE_W, FIRST_H), (0, 0, 1840, FIRST_H)]
+	tiles = [(SLOT + k, n, place) for n in range(1, SLOTS_ + 1) for k, place in enumerate(tile_places(n))]
+	every = [place for *_, place in tiles] + [(0, 0, CONTINUE_W, FIRST_H), (0, 0, 1840, FIRST_H)]
 	inner = lambda size: size + 2 * RING_OUT - 2 * RING_CORNER
 	def parts(sizes):
 		"""(how long a piece of a line is, how many there are)."""
 		long = inner(min(sizes))
 		return long, max(2, -(-inner(max(sizes)) // (long - 2)))
 	(wide, many), (high, several) = parts([p[2] for p in every]), parts([p[3] for p in every])
-	line = lambda *place: image(*place, 'lumen/white.png')
+	line = lambda *place, needed: image(*place, 'lumen/white.png', None, None, None, *needed)
+	def needed(k, many, long, side):
+		"""Whether the k-th piece of a line is drawn: on a small tile they would all lie over each other. Said of the piece itself, not of what moves it: that goes on knowing where it is."""
+		if not k:
+			return ()
+		few = lambda place: inner(place[side]) <= (long if k == many - 1 else 2 * long - 2)  # the first one reaches, or the first and the last
+		some = {}
+		for id, n, place in tiles:
+			if not few(place):
+				some.setdefault(id, []).append(n)
+		when = ['%s + [%s]' % (ON_TILE(id), ' | '.join('String.IsEqual(%s,%d)' % (TILE_N, n) for n in ns)) for id, ns in some.items()]
+		top = [ON_TILE(id) for id, wide_ in ((TOP_ONE, CONTINUE_W), (NEW_ONE, CONTINUE_W)) if not few((0, 0, wide_, FIRST_H))]
+		return vis(' | '.join('[%s]' % one for one in when + top)), anim('Hidden', effect('fade', '100', '100', str(RING_TIME)))  # until the ring has got there
 	def corner(right, low):
 		return control('image', *box(0, 0, RING_CORNER, RING_CORNER), E('texture', 'lumen/ring_tile_corner.png', **({'flipx': 'true'} if right else {}), **({'flipy': 'true'} if low else {})))
 	def upright(right, *pieces):
 		"""What moves with the left or right side: pieces of (y in the ring, 0 to 1 between its top and bottom, control)."""
 		return control('group', E('left', w - RING_CORNER if right else 0), *moved('X', across, int(right)), *[control('group', E('top', top), *moved('Y', down, at), piece) for top, at, piece in pieces])
 	sides = [upright(right, (0, 0, corner(right, False)), (h - RING_CORNER, 1, corner(right, True)),
-	                 *[(RING_CORNER + round(k / (several - 1) * (inner(FIRST_H) - high)), k / (several - 1), line(RING_CORNER - RING_LINE if right else 0, 0, RING_LINE, high)) for k in range(several)])
+	                 *[(RING_CORNER + round(k / (several - 1) * (inner(FIRST_H) - high)), k / (several - 1), line(RING_CORNER - RING_LINE if right else 0, 0, RING_LINE, high, needed=needed(k, several, high, 3))) for k in range(several)])
 	         for right in (False, True)]
 	lines_ = [control('group', E('top', top), *moved('Y', down, at), *[control('group', E('left', RING_CORNER + round(k / (many - 1) * (inner(CONTINUE_W) - wide))), *moved('X', across, k / (many - 1)),
-	                                                                           line(0, 0, wide, RING_LINE)) for k in range(many)]) for top, at in ((0, 0), (h - RING_LINE, 1))]
+	                                                                           line(0, 0, wide, RING_LINE, needed=needed(k, many, wide, 2))) for k in range(many)]) for top, at in ((0, 0), (h - RING_LINE, 1))]
 	return include('L_OverRing', control('group', *box(x, y, w, h), *fade_out('!ControlGroup(%d).HasFocus' % RING, 120), use('L_OverRingHeld'), moves('L_OverGoBack'), *sides, *lines_))
 
 
@@ -786,7 +799,12 @@ TITLED, TITLED_Y = ('movies', 'tv', 'unwatched', 'sets'), 70  # the tiles of tit
 
 def opens(id, by, *what):
 	"""what, moved by so many px while the tile has the focus. One animation both ways, which Kodi plays back from where it is: tiles are passed quickly. The same pace at both ends for that."""
-	return control('group', *[use_if(lite, 'L_OverOpens', id=str(id), by=str(by), time=str(ms)) for lite, ms in (('!' + LITE, OPEN_MS), (LITE, 1))], *what)
+	return control('group', *opening(id, by), *what)
+
+
+def opening(id, by):
+	"""The same movement for a control that has it itself."""
+	return [use_if(lite, 'L_OverOpens', id=str(id), by=str(by), time=str(ms)) for lite, ms in (('!' + LITE, OPEN_MS), (LITE, 1))] if by else []
 
 
 def opened(w):
@@ -798,7 +816,7 @@ def opened(w):
 
 CARDS = 20  # at most on a tile (overview.py: POSTERS)
 SHOWS, OPENS = {'big': .66, 'small': .58}, {'big': .64, 'small': .78}  # how much of a card shows beside the one on it, at rest and with the focus, on Your library and on the others
-DARKER, SHADOW, MORE = .35, '59FFFFFF', '%02X000000' % 170  # the last card at rest; what a poster throws on the next one; what is over the last one that is seen with the focus
+DARKER, MORE = .35, '%02X000000' % 170  # the last card at rest; what is over the last one that is seen with the focus
 
 
 def in_line(w, wide, size):
@@ -811,42 +829,45 @@ def in_line(w, wide, size):
 
 
 def posters(id, of, x, y, w, wide, high, small):
-	"""The cards of a tile, over a width w: poster 1 on top, of(what) being what overview.py says of the tile. Where there is no poster lies an empty card, which goes along with the others.
-	At rest each is darker than the one before; with the focus none is, and those that there is no room for fade out where the last one is. That one says how many more titles there are."""
+	"""The cards of a tile, over a width w: poster 1 on top, of(what) being what overview.py says of the tile. Where there is no poster lies an empty card, as the picture for when there is none.
+	At rest each is darker than the one before; with the focus none is, and those that there is no room for fade out where the last one is. That one says how many more titles there are.
+	With a full library there are some 50 of them on the screen, and Kodi draws each picture on its own: so a card is one. What the card on it throws on it is in its mask, and the dark is one picture over them all."""
 	size, name, line = 'small' if small else 'big', '_small' if small else '', in_line(w, wide, 'small' if small else 'big')
 	many, mask = sum(place is not None for _, place in line), 'lumen/mask_poster%s.png' % name
 	fades = lambda what='L_OverFades': [use_if(lite, what, id=str(id), time=str(ms)) for lite, ms in (('!' + LITE, OPEN_MS), (LITE, 1))]
 	apart = line[1][1]  # and so much of the last one is seen
-	by = 40 / 206 * wide if not small else 33 / 140 * wide  # around the card, in its picture (make_textures.py)
 	out = []
 	for k, (rest, place) in enumerate(line):
-		there, at = of('p%d' % (k + 1)), box(x + rest, y, wide, high)
-		dark, more = round(255 * DARKER * k / (len(line) - 1)), of('more%d' % many)
-		out.append(opens(id, (line[many - 1][1] if place is None else place) - rest, *(fades() if place is None else []),
-		                 image(round(x + rest - by + 5 * small), round(y - by), round(wide + 2 * by), round(high + 2 * by), 'lumen/over_shadow%s.png' % name, SHADOW, None, '!String.IsEmpty(%s) + !%s' % (there, LITE)),
-		                 image(x + rest, y, wide, high, 'lumen/slot_poster%s.png' % name, None, None, 'String.IsEmpty(%s)' % there),
-		                 control('image', *at, E('include', 'L_PicArrives'), E('texture', '$INFO[%s]' % there, background='true', diffuse=mask, fallback=NO_POSTER), vis('!String.IsEmpty(%s)' % there)),
-		                 control('image', *at, E('texture', mask, colordiffuse='%02X0B0B0D' % dark), *(fades() if place is not None else [])) if k else None,
-		                 control('group', *at, *fades('L_OverComes'), image(0, 0, wide, high, mask, MORE),
-		                         label(wide - apart, 0, apart, high, 'L_SrcQ' if small else 'L_SrcTitle', 'FFFFFFFF', '$INFO[%s,+]' % more, None, 'center'), vis('!String.IsEmpty(%s)' % more)) if k == many - 1 else None))
-	return out[::-1]
+		at, goes = box(x + rest, y, wide, high), opening(id, (line[many - 1][1] if place is None else place) - rest)
+		out.append(control('image', *at, E('include', 'L_PicArrives'), E('texture', '$INFO[%s]' % of('p%d' % (k + 1)), background='true', diffuse='lumen/over_card%s.png' % name if k else mask, fallback='lumen/slot_poster%s.png' % name),
+		                   *goes, *(fades() if place is None else [])))
+		if k == many - 1:
+			more = of('more%d' % many)
+			out[-1:] = [control('group', *at, vis('!String.IsEmpty(%s)' % more), *goes, *fades('L_OverComes'), image(0, 0, wide, high, mask, MORE),
+			                    label(wide - apart, 0, apart, high, 'L_SrcQ' if small else 'L_SrcTitle', 'FFFFFFFF', '$INFO[%s,+]' % more, None, 'center')), out[-1]]  # it lies on that one: the order is turned round below
+	step = line[1][0]
+	first = wide - step // 2  # the middle of what is seen of the 2nd is a step further on, that of the last one half a step from the end: there it is as dark as DARKER
+	return [*out[::-1], control('image', *box(x + first, y, w - first, high), E('texture', 'lumen/over_dark.png', colordiffuse='%02X0B0B0D' % round(255 * DARKER)), *fades())]
 
 
-def titled(n, id, w, h):
-	"""The posters of a tile of titles, below its name."""
-	high = (h - TITLED_Y - 20) // 3 * 3
-	return control('group', vis('[%s]' % ' | '.join(KIND(n, kind) for kind in TITLED)),
-	               *posters(id, lambda what: PROP % ('lumen.over.%s.%s' % (n, what)), 28, TITLED_Y, w - 56, high * 2 // 3, high, True))
+def upon(n, id, w, h):
+	"""What is on the n-th tile, of a size: a name and a number with the posters of its titles below, or what the others have. The tiles of titles come first."""
+	titles, high = '[%s]' % ' | '.join(KIND(n, kind) for kind in TITLED), (h - TITLED_Y - 20) // 3 * 3
+	other = lambda *when: control('group', *when, use('L_OverTileOther', n=n, id=id, w=w, bw=w - 56, py=(h - 150) // 2, big=h // 2 - 42, **{'o%d' % (k + 1): by for k, by in enumerate(opened(w))}))
+	if n > len(TITLED):
+		return [other()]
+	return [control('group', vis(titles), use('L_OverTileTitled', n=n, bw=w - 56),
+	                *posters(id, lambda what: PROP % ('lumen.over.%s.%s' % (n, what)), 28, TITLED_Y, w - 56, high * 2 // 3, high, True)), other(vis('!' + titles))]
 
 
-def counter(w, what, *more):
-	"""A number on the line of a tile's name, at the right of so much width; more: labels after it."""
-	return control('grouplist', E('left', 28), E('top', 14), E('width', w), E('height', 56), E('orientation', 'horizontal'), E('align', 'right'), E('itemgap', 14),
-	               control('label', E('width', 'auto'), E('height', 56), E('font', 'L_PageTitle'), E('textcolor', 'FFFFFFFF'), E('aligny', 'center'), E('label', what)), *more)
+def counter(w, what):
+	"""A number on the line of a tile's name, at the right of so much width."""
+	return label(28, 14, w, 56, 'L_PageTitle', 'FFFFFFFF', what, None, 'right')
 
 
 def tile():
-	"""L_OverTile: the n-th of the tiles below, $PARAM[w] by [h]: its name, its number, a line, a bar, and posters or its sign at the right."""
+	"""L_OverTile: the n-th of the tiles below, $PARAM[w] by [h]. What is on it: L_OverTileTitled (a name and a number, over posters()), or L_OverTileOther (a line, a bar, and posters or its
+	sign at the right). Apart, for Kodi not to ask each tile for what only the others have."""
 	of = lambda what: PROP % ('lumen.over.$PARAM[n].' + what)
 	says = lambda what: '$INFO[%s]' % of(what)
 	under, ring_ = tile_look('$PARAM[id]', '$PARAM[w]', '$PARAM[h]')
@@ -854,24 +875,25 @@ def tile():
 	poster_ = lambda k: opens('$PARAM[id]', '$PARAM[o%d]' % k, control('image', E('right', 20 + STACK * (k - 1)), *box(None, 0, 100, 150), E('include', 'L_PicArrives'),
 	                            E('texture', says('p%d' % k), background='true', diffuse='lumen/mask_poster_small.png', fallback=NO_POSTER), use_if('!' + LITE, 'L_OverGrows', id='$PARAM[id]'),
 	                            vis('!String.IsEmpty(%s)' % of('p%d' % k))))
-	a_titled = '[%s]' % ' | '.join(KIND('$PARAM[n]', kind) for kind in TITLED)
-	sign = lambda kind, icon, more='': control('image', *box(None, 28, 64, 60), E('right', 28), E('texture', 'lumen/lib_%s.png' % icon, colordiffuse='59FFFFFF'), vis(KIND('$PARAM[n]', kind) + more))
-	bar = lambda kind, step: low(26, 8, control('image', *box(28, 0, '$PARAM[bw]', 8), E('texture', 'lumen/prog/%s.png' % step), vis(KIND('$PARAM[n]', kind))))
-	text = lambda colour, what, when, align=None: label(28, 0, '$PARAM[bw]', 36, 'L_Meta', colour, what, None, align, vis(when))
+	sign = lambda icon, *when: control('image', *box(None, 28, 64, 60), E('right', 28), E('texture', 'lumen/lib_%s.png' % icon, colordiffuse='59FFFFFF'), *when)
+	bar = lambda step: low(26, 8, image(28, 0, '$PARAM[bw]', 8, 'lumen/prog/$INFO[%s].png' % (PROP % step)))
+	text = lambda colour, what, when=None, align=None: label(28, 0, '$PARAM[bw]', 36, 'L_Meta', colour, what, None, align, *([vis(when)] if when else []))
+	name = lambda: label(28, 22, 300, 40, 'L_Header', 'E6FFFFFF', says('name'))
+	one = lambda kind, *what, more='': control('group', vis(KIND('$PARAM[n]', kind) + more), *what)  # what only that kind has: one question for it all
 	moving = lambda effect_: anim('Conditional', effect_, condition='Control.HasFocus($PARAM[id])')
 	return include('L_OverOpens', moving(effect('slide', '0,0', '$PARAM[by],0', '$PARAM[time]', tween='sine', easing='inout'))), \
 	       include('L_OverFades', moving(effect('fade', '100', '0', '$PARAM[time]', tween='sine', easing='inout'))), \
 	       include('L_OverComes', anim('Conditional', effect('fade', '100', '0', '$PARAM[time]', tween='sine', easing='inout'), condition='!Control.HasFocus($PARAM[id])')), \
 	       include('L_OverGrows', moving(effect('zoom', '100', str(GROWN), str(OPEN_MS), center='auto', tween='sine', easing='inout'))), include('L_OverRingStill', image(-10, -10, '$PARAM[w]', '$PARAM[h]', 'lumen/ring_landscape_tile.png', None, '48', 'Control.HasFocus($PARAM[id])')), include('L_OverTile', *under,
-	               control('group', *box(0, '$PARAM[py]', '$PARAM[w]', 150), vis('%s + ![%s + %s]' % (KIND('$PARAM[n]', 'downloads'), trip.is_('left', '$PARAM[n]'), trip.HOLD)), *[poster_(k) for k in (3, 2, 1)]),
-	               control('group', vis(a_titled), counter('$PARAM[bw]', says('big'))),
-	               sign('downloading', 'arrow_down'), sign('downloads', 'arrow_down', ' + String.IsEmpty(%s)' % of('p1')), sign('missing', 'tv'), sign('manage', 'folder'), sign('space', 'download'),
-	               label(28, 22, 300, 40, 'L_Header', 'E6FFFFFF', says('name')),
-	               control('label', *box(28, '$PARAM[big]', 360, 84), E('font', 'L_Title'), E('textcolor', 'FFFFFFFF'), E('aligny', 'center'), E('label', says('big')), vis('!' + a_titled)),
+*ring_), \
+	       include('L_OverTileTitled', name(), counter('$PARAM[bw]', says('big'))), \
+	       include('L_OverTileOther',
+	               one('downloads', control('group', *box(0, '$PARAM[py]', '$PARAM[w]', 150), *[poster_(k) for k in (3, 2, 1)]), more=' + ![%s + %s]' % (trip.is_('left', '$PARAM[n]'), trip.HOLD)),
+	               one('downloads', sign('arrow_down', vis('String.IsEmpty(%s)' % of('p1')))), one('missing', sign('tv')), one('manage', sign('folder')),
+	               name(), control('label', *box(28, '$PARAM[big]', 360, 84), E('font', 'L_Title'), E('textcolor', 'FFFFFFFF'), E('aligny', 'center'), E('label', says('big'))),
 	               low(20, 36, text('B3FFFFFF', says('line'), 'String.IsEmpty(%s)' % of('warn')), text('FFF59E0B', says('line'), '!String.IsEmpty(%s)' % of('warn'))),
-	               low(42, 36, text('FF93C5FD', '$INFO[%s]' % (PROP % 'lumen.dl.active_short'), KIND('$PARAM[n]', 'downloading'), 'right'),  # beside the number, which comes down to there
-	                   text('B3FFFFFF', '$INFO[%s]' % (PROP % 'lumen.dl.page.free'), KIND('$PARAM[n]', 'space'))),
-	               bar('downloading', '$INFO[%s]' % (PROP % 'lumen.dl.active_step')), bar('space', '$INFO[%s]' % (PROP % 'lumen.dl.page.step')), *ring_)
+	               one('downloading', sign('arrow_down'), low(42, 36, text('FF93C5FD', '$INFO[%s]' % (PROP % 'lumen.dl.active_short'), None, 'right')), bar('lumen.dl.active_step')),  # beside the number, which comes down to there
+	               one('space', sign('download'), low(42, 36, text('B3FFFFFF', '$INFO[%s]' % (PROP % 'lumen.dl.page.free'))), bar('lumen.dl.page.step')))
 
 
 def beside_which(places, x, y):
@@ -945,7 +967,7 @@ def overview():
 		for k, place in enumerate(places[n]):
 			seen.setdefault((k, place), []).append(n)
 	for (k, (x, y, w, h)), some in seen.items():
-		drawn.append(control('group', *box(x, y, w, h), vis(any_(some)), *opens_out(k + 1, (x, y, w, h), some), use('L_OverTile', n=k + 1, id=SLOT + k, w=w, h=h, rw=w + 20, rh=h + 20, bw=w - 56, py=(h - 150) // 2, big=h // 2 - 42, **{'o%d' % (n_ + 1): by for n_, by in enumerate(opened(w))}), titled(k + 1, SLOT + k, w, h) if k < len(TITLED) else None))  # those come first
+		drawn.append(control('group', *box(x, y, w, h), vis(any_(some)), *opens_out(k + 1, (x, y, w, h), some), use('L_OverTile', id=SLOT + k, w=w, h=h, rw=w + 20, rh=h + 20), *upon(k + 1, SLOT + k, w, h)))
 	body = control('group', vis(OVER), use_if('!' + LITE, 'L_OverKeeps'), control('group', new, *[slot(k) for k in range(SLOTS_)]), use('L_ReadAgain', id=str(TOP_ONE)), go, go_ring, recent(964, 916, GO), recent(40, 1840, '!' + GO), *drawn, use_if('!' + LITE, 'L_OverRing'), use_if('!' + LITE, 'L_OverReady'))
 	go.children[4:4] = [c for c in opens_out(None, (40, FIRST_Y, CONTINUE_W, FIRST_H)) if c]
 	body.attrs['id'] = 1500

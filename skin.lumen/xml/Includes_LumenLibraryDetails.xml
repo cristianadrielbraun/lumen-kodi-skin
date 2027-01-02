@@ -1078,6 +1078,7 @@
 												<width>40</width>
 												<height>60</height>
 												<texture diffuse="lumen/mask_poster_small.png" colordiffuse="40808085">lumen/white.png</texture>
+												<visible>String.IsEmpty(ListItem.Property(poster))</visible>
 											</control>
 											<control type="image">
 												<left>30</left>
@@ -1192,6 +1193,7 @@
 												<width>40</width>
 												<height>60</height>
 												<texture diffuse="lumen/mask_poster_small.png" colordiffuse="40808085">lumen/white.png</texture>
+												<visible>String.IsEmpty(ListItem.Property(poster))</visible>
 											</control>
 											<control type="image">
 												<left>30</left>
@@ -2173,6 +2175,7 @@
 												<width>40</width>
 												<height>60</height>
 												<texture diffuse="lumen/mask_poster_small.png" colordiffuse="40808085">lumen/white.png</texture>
+												<visible>String.IsEmpty(ListItem.Property(poster))</visible>
 											</control>
 											<control type="image">
 												<left>30</left>
@@ -2287,6 +2290,7 @@
 												<width>40</width>
 												<height>60</height>
 												<texture diffuse="lumen/mask_poster_small.png" colordiffuse="40808085">lumen/white.png</texture>
+												<visible>String.IsEmpty(ListItem.Property(poster))</visible>
 											</control>
 											<control type="image">
 												<left>30</left>
@@ -2727,6 +2731,7 @@
 												<width>40</width>
 												<height>60</height>
 												<texture diffuse="lumen/mask_poster_small.png" colordiffuse="40808085">lumen/white.png</texture>
+												<visible>String.IsEmpty(ListItem.Property(poster))</visible>
 											</control>
 											<control type="image">
 												<left>30</left>
@@ -2841,6 +2846,7 @@
 												<width>40</width>
 												<height>60</height>
 												<texture diffuse="lumen/mask_poster_small.png" colordiffuse="40808085">lumen/white.png</texture>
+												<visible>String.IsEmpty(ListItem.Property(poster))</visible>
 											</control>
 											<control type="image">
 												<left>30</left>
@@ -3281,6 +3287,7 @@
 												<width>40</width>
 												<height>60</height>
 												<texture diffuse="lumen/mask_poster_small.png" colordiffuse="40808085">lumen/white.png</texture>
+												<visible>String.IsEmpty(ListItem.Property(poster))</visible>
 											</control>
 											<control type="image">
 												<left>30</left>
@@ -3395,6 +3402,7 @@
 												<width>40</width>
 												<height>60</height>
 												<texture diffuse="lumen/mask_poster_small.png" colordiffuse="40808085">lumen/white.png</texture>
+												<visible>String.IsEmpty(ListItem.Property(poster))</visible>
 											</control>
 											<control type="image">
 												<left>30</left>
@@ -4347,7 +4355,6 @@
 							<height>180</height>
 							<font>L_Plot</font>
 							<textcolor>B3FFFFFF</textcolor>
-							<wrapmultiline>true</wrapmultiline>
 							<label>$VAR[L_LibraryPlot]</label>
 						</control>
 					</control>

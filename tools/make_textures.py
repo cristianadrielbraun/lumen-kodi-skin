@@ -146,6 +146,16 @@ def shadow(w, h, r, pad, blur, alpha):
 	return img.filter(ImageFilter.GaussianBlur(blur))
 
 
+def under_card(w, h, r, lies, blur):
+	"""The mask of a card that another one lies on, that much further left: with what it throws on this one. So a card is one picture, not its poster and a shadow (build_library_tab.py posters()). Where the
+	cards are drawn apart, a bit more of it is seen."""
+	card, pad = rounded(w, h, r), 3 * blur
+	on_it = Image.new('L', (w + 2 * pad, h + 2 * pad), 0)
+	on_it.paste(rounded(w, h, r).getchannel('A'), (pad - w + lies, pad))
+	on_it = on_it.filter(ImageFilter.GaussianBlur(blur)).crop((pad, pad, pad + w, pad + h)).point(lambda a: round(255 - .35 * a))
+	return Image.merge('RGBA', (on_it, on_it, on_it, card.getchannel('A')))
+
+
 def gradient(w, h, horizontal, stops):
 	"""stops: list of (position 0..1, alpha 0..255) on black."""
 	img = Image.new('RGBA', (w, h))
@@ -1401,8 +1411,13 @@ def generate(shape):
 	save(rounded(900, 430, 32), 'mask_tile.png')
 	save(empty_slot(220, 330, 16), 'slot_poster.png')
 	save(empty_slot(140, 210, 10, 5), 'slot_poster_small.png')  # drawn at about half of this
-	save(shadow(206, 309, 15, 40, 13, 255), 'over_shadow.png')
-	save(shadow(140, 210, 10, 33, 11, 255), 'over_shadow_small.png')
+	save(under_card(220, 330, 16, 80, 14), 'over_card.png')
+	save(under_card(140, 210, 10, 61, 11), 'over_card_small.png')
+	ramp = Image.new('L', (256, 1))
+	ramp.putdata(range(256))
+	dark = Image.new('RGBA', (256, 16), (255, 255, 255, 255))
+	dark.putalpha(ramp.resize((256, 16)))
+	save(dark, 'over_dark.png')
 	sep = Image.new('RGBA', (16, 40), (0, 0, 0, 0))
 	ImageDraw.Draw(sep).rectangle((0, 19, 15, 20), fill=(255, 255, 255, 255))
 	save(sep, 'separator.png')

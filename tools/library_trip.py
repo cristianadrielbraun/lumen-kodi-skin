@@ -19,6 +19,8 @@ The add-on runs it (lumen/overview.py go()), by these properties of Home:
   lumen.over.was    going back to another tile than the one that was opened: that one
 Every control that flies has the same <visible>, and one animation for each place that a tile can have (plays()), of which the one whose condition holds plays. They
 begin when they are seen, and a key that comes on the way waits for the end (go()): there is no turning around half way."""
+import math
+
 import fit_screens
 from build_dialogs import E, LITE, anim, box, control, effect, image, include, label, use_if, vis
 
@@ -411,11 +413,17 @@ def aside(mine, place):
 	return round(ASIDE * (bx - ax) / far), round(ASIDE * (by - ay) / far)
 
 
+def eighth(by):
+	"""The nearest of the eight directions: a tile has two movements for each way it can go, which Kodi works out in every picture, also when none is under way."""
+	turn = round(math.atan2(by[1], by[0]) / (math.pi / 4)) * math.pi / 4
+	return round(ASIDE * math.cos(turn)), round(ASIDE * math.sin(turn))
+
+
 def away(mine, others):
 	"""What the tile at mine does as another one is opened, and as that one closes. others: [(condition that it is that one, its place)]."""
 	ways, out = {}, []
 	for when, place in others:
-		ways.setdefault(aside(mine, place), []).append(when)
+		ways.setdefault(eighth(aside(mine, place)), []).append(when)
 	for by, some in ways.items():
 		gone = '[%s] + [%s | %s]' % (' | '.join('[%s]' % s for s in some), HERE, is_('hold', 'in'))
 		out.append(use_if('!' + LITE, 'L_OverAside', by='%d,%d' % by, gone=gone))

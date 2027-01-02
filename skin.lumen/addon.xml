@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.108.0" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.109.0" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 		<import addon="plugin.video.lumen" version="0.83.0"/>
@@ -32,7 +32,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.108.0: Back from the list of sources is one movement now. The source you were on shrinks into the Play button of the page, or into the ring of the card you came from on Home; the title grows from the top line of the list to its place on the page, and the picture stays. In the look List with picture, the picture beside the list opens to the whole background once the rest of the list has left. It works from all four looks and from the suggestions, and keys work as soon as they did. Back within the first second of the list fades as before, and Lite stays without movement. Also fixed: a page could stay black after Back came right as the list of sources had opened, or right after an episode's page had opened from its show.</news>
+		<news>0.109.0: Your library is lighter for TVs and boxes that are not so quick. The Overview, with its fans of posters, asked Kodi for almost two hundred drawings in every picture; now it is a little over a hundred, and it looks the same but for a shade less shadow around the cards. In tests that imitate a cheap TV it went from 34 to 55 pictures a second. The two views with lines and details no longer stop for a moment at each step: Kodi measured the description beside the list all over again every time. They went from about 50 pictures a second to between 51 and 60. While a small poster in those lines still loads, its place is empty, where there was a grey card.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>

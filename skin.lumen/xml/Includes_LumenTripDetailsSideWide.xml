@@ -37,6 +37,7 @@
 							<width>40</width>
 							<height>60</height>
 							<texture diffuse="lumen/mask_poster_small.png" colordiffuse="40808085">lumen/white.png</texture>
+							<visible>String.IsEmpty(Window(Home).Property(lumen.trip.v$PARAM[c].poster))</visible>
 						</control>
 						<control type="image">
 							<left>30</left>
@@ -130,6 +131,7 @@
 							<width>40</width>
 							<height>60</height>
 							<texture diffuse="lumen/mask_poster_small.png" colordiffuse="40808085">lumen/white.png</texture>
+							<visible>String.IsEmpty(Window(Home).Property(lumen.trip.v$PARAM[c].poster))</visible>
 						</control>
 						<control type="image">
 							<left>30</left>
@@ -225,6 +227,7 @@
 							<width>40</width>
 							<height>60</height>
 							<texture diffuse="lumen/mask_poster_small.png" colordiffuse="40808085">lumen/white.png</texture>
+							<visible>String.IsEmpty(Container.ListItemPosition($PARAM[c]).Property(poster))</visible>
 						</control>
 						<control type="image">
 							<left>30</left>
@@ -318,6 +321,7 @@
 							<width>40</width>
 							<height>60</height>
 							<texture diffuse="lumen/mask_poster_small.png" colordiffuse="40808085">lumen/white.png</texture>
+							<visible>String.IsEmpty(Container.ListItemPosition($PARAM[c]).Property(poster))</visible>
 						</control>
 						<control type="image">
 							<left>30</left>
@@ -1062,7 +1066,6 @@
 						<height>324</height>
 						<font>L_Plot</font>
 						<textcolor>B3FFFFFF</textcolor>
-						<wrapmultiline>true</wrapmultiline>
 						<label>$INFO[Window(Home).Property(lumen.trip.v.plot)]</label>
 					</control>
 				</control>
@@ -2112,7 +2115,6 @@
 						<height>324</height>
 						<font>L_Plot</font>
 						<textcolor>B3FFFFFF</textcolor>
-						<wrapmultiline>true</wrapmultiline>
 						<label>$INFO[Window(Home).Property(lumen.trip.v.plot)]</label>
 					</control>
 				</control>
