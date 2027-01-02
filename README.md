@@ -156,6 +156,7 @@ Several skin files are generated. Edit the generator, then run it:
 | `media/lumen/splash.jpg`, the picture Kodi starts with (Lumen Companion puts it in Kodi's own media folder, `lumen/splash.py`) | `tools/make_splash.py` |
 | `media/lumen/pov.png`, `pov_wide.png` and `pov_backdrop.jpg`, what Lumen's pages show for POV | `tools/make_brand.py` |
 | `plugin.video.lumen/resources/lib/lumen/fontchars.py`, the characters the skin's font draws (for original titles) | `tools/make_fontchars.py` |
+| `plugin.video.lumen/resources/lib/lumen/letters.bin`, the letters with which `lumen/sheets.py` draws the text of Home's fact cards as one picture. Run it after a change to those fonts or their sizes | `tools/make_letters.py` |
 
 The first line of each generated file names its generator. `tools/estuary_check.py` checks that nothing in the skin
 comes from Estuary and that every texture the windows name exists.

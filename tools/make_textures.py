@@ -1004,6 +1004,7 @@ def row_styles():
 	save(left, 'mask_poster_left.png')
 	save(rounded(240, 330, 16).crop((20, 0, 240, 330)), 'card_right.png')  # 9-slice, border 24
 	save(rounded(590, 330, 16), 'mask_facts.png')
+	save(rounded(390, 330, 16).crop((20, 0, 390, 330)), 'mask_card_right.png')  # its text as a picture (lumen/sheets.py)
 	card_ring('ring_landscape_facts.png', 610, 350, around(16, 10), 4)
 	save(rounded(140, 210, 10), 'mask_poster_small.png')
 	card_ring('ring_poster_small.png', 160, 230, around(10, 10), 4)

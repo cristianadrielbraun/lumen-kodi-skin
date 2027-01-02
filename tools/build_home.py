@@ -427,6 +427,7 @@ def home_rows():
 		out.append('\t<include name="%s"><definition>%s%s%s</definition></include>' % (name,
 			as_(usual, '!' + styles.has(id), param('tall', styles.IS_TALL)), as_(other, styles.has(id, style), param('tall', styles.IS_TALL), *first),
 			as_('L_StyledRow', '%s + !%s' % (styles.has(id), styles.has(id, style)), param('after', '$PARAM[after]'))))
+	out.append(styles.dims(sorted({r['id'] for p in pages() for r in p['rows'] if r['include'] == 'L_PosterRow'} | set(styles.IDS))))
 	rows = [r for p in pages() for r in p['rows'] if 'n' in r]
 	of = lambda look: [r for r in rows if r['include'] == look]
 	moved = lambda way: ' | '.join('Container(%d).%s' % (r['id'], way) for r in rows)

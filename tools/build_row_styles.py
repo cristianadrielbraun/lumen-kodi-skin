@@ -18,6 +18,8 @@ others, so nothing may be wider than its share at any moment (opens()): the edge
 both are zoomed to end at it. Their other edges, and all the other cards, stand still.
 """
 import os
+import re
+import xml.etree.ElementTree as ET
 from xml.sax.saxutils import escape, quoteattr
 
 import fit_screens
@@ -409,14 +411,28 @@ def logos():
 	              group(not_lite('L_LogoPicture'), picture(20, 20, w, h, 'fanart', mask, 'stays'), image(20, 20, w, h, 'lumen/white.png', '66000000', mask=mask)), on_it(), extra(), settle(w, h, mask), marks(), AHEAD), 328, 328)
 
 
+FACTS_PANEL = image(240, 20, 370, 330, 'lumen/card_right.png', 'FF1C1C21', border=24)
+
+
+def fact_lines(ink):
+	return (words(262, 36, 330, 40, 'L_Header', NAME) + words(262, 78, 330, 30, 'L_Small', '$INFO[ListItem.Property(label2),,  •  ]$INFO[ListItem.Property(rating),TMDb ,]', 'D9FFFFFF') +
+		words(262, 108, 330, 30, 'L_Small', '$INFO[%s]' % (P % 'genre'), '99FFFFFF') + words(262, 146, 340, 160, 'L_Small', '$INFO[%s]' % (P % 'brief'), ink, aligny='top'))
+
+
 def facts():
 	def card(ink, lit='', how='arrives'):
-		return (image(240, 20, 370, 330, 'lumen/card_right.png', 'FF1C1C21', border=24) + lit + blank(*POSTER, 'mask_poster_left.png') + picture(*POSTER, 'poster', 'mask_poster_left.png', how) +
-			words(262, 36, 330, 40, 'L_Header', NAME) + words(262, 78, 330, 30, 'L_Small', '$INFO[ListItem.Property(label2),,  •  ]$INFO[ListItem.Property(rating),TMDb ,]', 'D9FFFFFF') +
-			words(262, 108, 330, 30, 'L_Small', '$INFO[%s]' % (P % 'genre'), '99FFFFFF') + words(262, 146, 340, 160, 'L_Small', '$INFO[%s]' % (P % 'brief'), ink, aligny='top') +
+		return (FACTS_PANEL + lit + blank(*POSTER, 'mask_poster_left.png') + picture(*POSTER, 'poster', 'mask_poster_left.png', how) + fact_lines(ink) +
 			bar(262, 326, 326) + extras('<include>L_PosterExtras</include>'))
 	return (card('A6FFFFFF') + dim(590, 330, 'mask_facts.png') + marks(),
 	        card('D9FFFFFF', image(240, 20, 370, 330, 'lumen/card_right.png', 'FF33333A', ON, 24), 'stays') + settle(590, 330, 'mask_facts.png') + marks(), 618, 618)
+
+
+def as_sheet(card):
+	"""A fact card of a row: its text, and the panel under it, as the one picture that the add-on made of them (lumen/sheets.py), where it did."""
+	lines = fact_lines('A6FFFFFF')
+	assert card.startswith(FACTS_PANEL) and card.count(lines) == 1
+	return (group(FACTS_PANEL, lines, when='!' + P % 'sheet') + group(FACTS_PANEL.replace('</texture></control>', '</texture><include>L_BlankGoes</include></control>'), picture(240, 20, 370, 330, 'sheet', 'mask_card_right.png'), when=P % 'sheet') +
+		card[len(FACTS_PANEL):].replace(lines, ''))
 
 
 def double():
@@ -560,17 +576,85 @@ def remembers(key, *layouts):
 	return told, '' if told == list(layouts) else ''.join(anim(kind, 'fade', 100, 100, 0, None) for kind in ('Focus', 'Unfocus')) + '<onfocus>SetProperty(%s,1,home)</onfocus><onunfocus>ClearProperty(%s,home)</onunfocus>' % (key, key)
 
 
+# --- What a card without the focus costs --------------------------------------------------------------------------------
+# A row of two lines has some 26 of them on the screen, all drawn again in every picture of a movement, and what a weak TV can't keep up with is how many things are drawn (tools/weak.py). So
+# thrifty() has Kodi draw the picture of a card and nothing else, as long as it has nothing else to show. What a card shows is the same. Not in the cards drawn by the pages (build_info_moves.py).
+
+DARKER = 6, 40  # steps of the dark that comes over the other cards, and ms from one to the next
+DIMMED = .28  # how dark (Includes_Lumen.xml L_CardDimOn)
+SHADED_BY_COLOUR = 'facts', 'double', 'num', 'tab', 'slip', 'unfold', 'opens', 'flap'  # whose dark lies over a poster and nothing else, but for what MORE says
+
+
+MORE = '%s | %s' % (P % 'extra', P % 'percent')  # something is drawn over its picture: then the dark has to be over that too (Includes_Lumen.xml L_DimOverMore)
+
+
+def dims(ids):
+	"""L_DimClocks, before a row's list, and L_Dims, in the picture of its cards: the dark over them (L_CardDim) as a colour of the picture itself, not as a second one over it: black over an opaque picture is the
+	picture, darker. A colour can't fade, so it goes in steps. What is in a card asks in the window on top (build_dialogs.py had_focus()): with a menu open, where the clocks can't be seen, the row that had the
+	focus stays as it was (lumen.dims)."""
+	steps, wait = DARKER
+	there = '[Control.HasFocus({0}) | String.IsEqual(Window(Home).Property(lumen.press),{0})]'
+	clock = lambda k: ('<control type="group" id="%s7%d"><visible>%s</visible><animation effect="fade" start="100" end="100" delay="%d" time="1">Visible</animation><animation effect="fade" start="100" end="100" time="%d">Hidden</animation></control>' % (
+		ID, k, there.format(ID), wait * (k - 1) + 1, wait * (steps - k) + 1))
+	shade = lambda k: 'FF' + '%02X' % round(255 * (1 - DIMMED * k / steps)) * 3
+	def colours(name, more):
+		return ''.join('<variable name="%s%d">%s<value condition="!Control.IsVisible(%d70) + String.IsEqual(Window(Home).Property(lumen.dims),%d)">%s</value>%s<value>FFFFFFFF</value></variable>' % (
+			name, id, '<value condition="%s">FFFFFFFF</value>' % more if more else '', id, id, shade(steps), ''.join('<value condition="Control.IsVisible(%d7%d)">%s</value>' % (id, k, shade(k)) for k in range(steps, 0, -1))) for id in ids)
+	return (colours('L_Dim', MORE) + '<include name="L_DimClocks"><definition><control type="group" id="%s70" />%s</definition></include>' % (ID, ''.join(clock(k) for k in range(1, steps + 1))) +
+		'<include name="L_Dims"><definition><colordiffuse>$VAR[L_Dim%s]</colordiffuse></definition></include>' % ID)
+
+
+def thrifty(style, card):
+	"""The card without the focus, for its row."""
+	white = ' colordiffuse="1FFFFFFF">lumen/white.png</texture>'
+	assert white in card or 'FF26262B' in card, style
+	if style == 'facts':
+		card = as_sheet(card)
+	card = card.replace(white + '</control>', white + '<include>L_BlankGoes</include></control>')
+	if style in SHADED_BY_COLOUR:
+		found = re.findall(r'<include content="L_CardDim">.*?</include>', card)
+		pictures = ['$INFO[%s]</texture></control>' % (P % of) for of in ('poster', 'sheet')[:2 if style == 'facts' else 1]]
+		assert len(found) == 1 and all(card.count(p) == 1 for p in pictures), style
+		card = card.replace(found[0], found[0].replace('"L_CardDim"', '"L_DimOverMore" condition="!%s"' % LITE)).replace('<include content="L_PicAgain">', '<include content="L_PicAgain">' + param('dims', 'true'))
+		for p in pictures:
+			card = card.replace(p, p[:-len('</control>')] + not_lite('L_Dims') + '</control>')
+	return at_once(card)
+
+
+def at_once(card):
+	"""What only few cards have, in one group where there were several in a row (extras()): one question for each card, not one for each. The dark over such a card too (L_DimOverMore), unless it is also for a bar."""
+	root, asks = ET.fromstring('<r>%s</r>' % card), P % 'extra'
+	few = lambda e: e.tag == 'control' and e.get('type') == 'group' and [c.text for c in e if c.tag == 'visible'] == [asks] and not any(c.tag in ('left', 'top', 'animation') for c in e)
+	for parent in list(root.iter()):
+		into = None
+		for e in list(parent):
+			if e.get('content') == 'L_DimOverMore' and into is not None and P % 'percent' not in card:
+				e.set('content', 'L_CardDimOn')
+				parent.remove(e)
+				into.append(e)
+			elif few(e):
+				if into is None:
+					into = e
+				else:
+					parent.remove(e)
+					into.extend([c for c in e if c.tag != 'visible'])
+			else:
+				into = None
+	return ''.join(ET.tostring(e, encoding='unicode') for e in root)
+
+
 def cards_of(style):
 	"""L_Cards_<style>: the row's list."""
 	one, selected, pitch, wide = CARDS[style]()
+	one = thrifty(style, one)
 	if 'L_CardGlide' not in selected:  # it doesn't grow, but dips as the others do
 		selected = group(use('L_CardPressed', '!' + LITE, mid='%d,%s' % (int(MIDDLE[style].split(',')[0]) + AWAY.get(style, 0), MIDDLE[style].split(',')[1]), id=ID), selected)
 	(one, selected), keeps = remembers('lumen.on.row.', one, selected) if style in STAYS_LIT else ((one, selected), '')
 	height = STYLES[style][1]
 	each = 226 if style == 'double' else height
-	return ('<include name="L_Cards_%s"><definition>%s<control type="%s" id="%s">%s' % (style, use('L_ReadAgain', id=ID), 'panel' if style == 'double' else 'list', ID, use('L_StyledBack', '!' + LITE, id=ID)) +
+	return ('<include name="L_Cards_%s"><definition>%s<control type="%s" id="%s">%s' % (style, use('L_ReadAgain', id=ID) + (not_lite('L_DimClocks') if style in SHADED_BY_COLOUR else ''), 'panel' if style == 'double' else 'list', ID, use('L_StyledBack', '!' + LITE, id=ID)) +
 		'<visible allowhiddenfocus="$PARAM[cards]">![$PARAM[far]] + $PARAM[cards]</visible>' + box(20, 40, 1900, height) + '<orientation>horizontal</orientation>' +
-		keeps + use('L_CurtainOff', to=ID) + TO_TOP + '<onback condition="!$EXP[L_CurtainHolds]">$PARAM[back]</onback><onup>$PARAM[up]</onup><ondown>$PARAM[down]</ondown>' +
+		keeps + (not_lite('L_DimKeeps') if style in SHADED_BY_COLOUR else '') + use('L_CurtainOff', to=ID) + TO_TOP + '<onback condition="!$EXP[L_CurtainHolds]">$PARAM[back]</onback><onup>$PARAM[up]</onup><ondown>$PARAM[down]</ondown>' +
 		use('L_RowClick', id=ID, **({'place': 'Column'} if style == 'double' else {})) + use('L_Scroll', time=300) +
 		'<preloaditems>%d</preloaditems>' % (1 if style in ('bill', 'bord') else 2) +
 		'<itemlayout width="%d" height="%d">%s</itemlayout><focusedlayout width="%d" height="%d">%s</focusedlayout>' % (pitch, each, one, wide, each, selected) +

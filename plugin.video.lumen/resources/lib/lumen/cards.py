@@ -8,7 +8,7 @@ makes cards sets the same ones. A stored title's (facts()):
   dbtype (movie, tvshow, episode), tmdb_id (an episode has its show's)
   label2, year, plot (broken into the lines it takes: wrap.py), genre, rating, mins, translated (the title in the metadata language, when the original one is shown)
   title, season, episode, ep_index (from 0): episodes
-  brief: the plot in the lines of a fact card, only in a row that has that style (rowstyles.py)
+  brief: the plot in the lines of a fact card, only in a row that has that style (rowstyles.py); sheet: that card's text as one picture (sheets.py)
   percent (how far it was watched), watched
   rank, corner or big (its place in a Top 10, one of them), badge (New · S2 E4), mark (its download: done, downloading, queued, failed; else local, one you have in Kodi's library:
     the disc in the corner), subs_es, subs_code; tile (a genre): drawn over the picture; extra says that a card has one of them
@@ -23,7 +23,7 @@ import json
 import os
 from urllib.parse import urlencode
 
-from lumen import chosen, config, paths, wrap
+from lumen import chosen, config, paths, sheets, wrap
 from lumen.lang import t
 
 PICTURES = ('poster', 'fanart', 'clearlogo', 'bar')  # of a title's art, what the cards and the page behind them show
@@ -168,6 +168,12 @@ def missing(name, shown):
 	return out if 'fanart' in shown else dict(out, nofanart=NO_FANART)
 
 
+def sheet(name, label2='', rating='', genre='', brief=''):
+	"""A fact card's text as a picture. Without one it has live text, and lies under the dark of the cards that have more on them (extra), as a text can't take its colour."""
+	path = sheets.drawn(name, label2, rating, genre, brief)
+	return {'sheet': path} if path else {'extra': '1'}
+
+
 def facts(it, look, mine=False, brief=False, large=False, number='rank'):
 	"""(label, properties, art) of a stored title (sources.py _item), a genre tile or a See all card. Only what it has:
 	an empty property is left out. mine: a list of what you have, which needn't mark it so. brief: with the plot as a fact card has it. large: its card is as wide as the screen. number: what its place in a Top 10 is called,
@@ -175,7 +181,7 @@ def facts(it, look, mine=False, brief=False, large=False, number='rank'):
 	kind = it.get('kind')
 	if kind == 'more':
 		shown = {'poster': 'special://skin/media/lumen/more_poster.png'}
-		return it['label'], dict(shown, plot=t('See the full list'), more='true', query=it['path'].partition('?')[2]), shown
+		return it['label'], dict(shown, plot=t('See the full list'), more='true', query=it['path'].partition('?')[2], **(sheet(it['label']) if brief else {})), shown
 	shown = art(it, look.lite)
 	if kind == 'tile':  # the genre's name over a dimmed poster; opens the full-list page
 		return it['label'], dict(shown, plot=t('Browse %s') % it['label'], more='true', query=it['path'].partition('?')[2], tile='1',
@@ -196,6 +202,7 @@ def facts(it, look, mine=False, brief=False, large=False, number='rank'):
 		props[number] = it.get('rank')
 	if brief:
 		props['brief'] = wrap.lines(' '.join(look.plot(m['plot'], kind).split()), *BRIEF)
+		props.update(sheet(it['label'], *(props[k] or '' for k in ('label2', 'rating', 'genre', 'brief'))))
 	if kind == 'episode':
 		props.update(title=it.get('episode_title'), season=str(it['season']), episode=it['episode'],
 		             ep_index=str(int(it['episode']) - 1) if it.get('episode') else '', still=look.still(it.get('still'), large))

@@ -1071,12 +1071,27 @@
 			<animation effect="fade" start="100" end="100" time="900">Hidden</animation>
 		</control>
 	</include>
+	<!-- The grey card under a picture goes when that has long come: nobody sees it under there, but Kodi draws it, for each card, in every picture of a movement. -->
+	<include name="L_BlankGoes">
+		<animation effect="fade" start="100" end="0" delay="2500" time="200" condition="true">Conditional</animation>
+	</include>
+	<!-- A row of Home has the dark of L_CardDim as a colour of its pictures (L_Dims, L_DimClocks: tools/build_row_styles.py dims()). Over a card with something on it, it lies as it does elsewhere. -->
+	<include name="L_DimOverMore">
+		<control type="group">
+			<visible>ListItem.Property(extra) | ListItem.Property(percent)</visible>
+			<include content="L_CardDimOn"><param name="id" value="$PARAM[id]" /><param name="w" value="$PARAM[w]" /><param name="h" value="$PARAM[h]" /><param name="mask" value="$PARAM[mask]" /></include>
+		</control>
+	</include>
+	<include name="L_DimKeeps">
+		<onfocus>SetProperty(lumen.dims,$PARAM[id],home)</onfocus>
+	</include>
 	<include name="L_PicAgain">
 		<param name="left">20</param>
 		<param name="top">20</param>
 		<param name="none"></param>
+		<param name="dims">false</param>  <!-- the picture has L_Dims, so this one too -->
 		<definition>
-			<include content="L_PicAgainOn" condition="!Skin.HasSetting(lumen_lite)"><param name="id" value="$PARAM[id]" /><param name="left" value="$PARAM[left]" /><param name="top" value="$PARAM[top]" /><param name="w" value="$PARAM[w]" /><param name="h" value="$PARAM[h]" /><param name="mask" value="$PARAM[mask]" /><param name="none" value="$PARAM[none]" /><param name="picture" value="$PARAM[picture]" /></include>
+			<include content="L_PicAgainOn" condition="!Skin.HasSetting(lumen_lite)"><param name="id" value="$PARAM[id]" /><param name="left" value="$PARAM[left]" /><param name="top" value="$PARAM[top]" /><param name="w" value="$PARAM[w]" /><param name="h" value="$PARAM[h]" /><param name="mask" value="$PARAM[mask]" /><param name="none" value="$PARAM[none]" /><param name="picture" value="$PARAM[picture]" /><param name="dims" value="$PARAM[dims]" /></include>
 		</definition>
 	</include>
 	<include name="L_PicAgainOn">
@@ -1087,6 +1102,7 @@
 			<height>$PARAM[h]</height>
 			<aspectratio scalediffuse="false">scale</aspectratio>
 			<texture background="true" diffuse="lumen/$PARAM[mask]" fallback="$PARAM[none]">$PARAM[picture]</texture>
+			<include content="L_Dims" condition="$PARAM[dims]"><param name="id" value="$PARAM[id]" /></include>
 			<visible>Control.IsVisible($PARAM[id]77)</visible>
 			<animation effect="fade" start="100" end="0" time="320">Hidden</animation>
 		</control>
@@ -1121,6 +1137,7 @@
 					<width>220</width>
 					<height>330</height>
 					<texture diffuse="lumen/mask_poster.png" colordiffuse="1FFFFFFF">lumen/white.png</texture>
+					<include condition="$PARAM[again]">L_BlankGoes</include>
 				</control>
 				<control type="image">
 					<left>20</left>
@@ -1129,15 +1146,17 @@
 					<height>330</height>
 					<include>L_PicArrives</include>
 					<texture background="true" diffuse="lumen/mask_poster.png" fallback="lumen/card_no_film.png">$INFO[ListItem.Property(poster)]</texture>
+					<include content="L_Dims" condition="$PARAM[again] + !Skin.HasSetting(lumen_lite)"><param name="id" value="$PARAM[id]" /></include>
 				</control>
-				<include content="L_PicAgain" condition="$PARAM[again]"><param name="id" value="$PARAM[id]" /><param name="w" value="220" /><param name="h" value="330" /><param name="mask" value="mask_poster.png" /><param name="none" value="lumen/card_no_film.png" /><param name="picture" value="$INFO[ListItem.Property(poster)]" /></include>
+				<include content="L_PicAgain" condition="$PARAM[again]"><param name="dims" value="true" /><param name="id" value="$PARAM[id]" /><param name="w" value="220" /><param name="h" value="330" /><param name="mask" value="mask_poster.png" /><param name="none" value="lumen/card_no_film.png" /><param name="picture" value="$INFO[ListItem.Property(poster)]" /></include>
 				<include condition="$PARAM[watched]">L_PosterWatched</include>
 				<control type="group">  <!-- most cards have none of these: one check instead of ten, each frame -->
 					<visible>ListItem.Property(extra)</visible>
 					<include>L_PosterExtras</include>
 					<include>L_PosterBare</include>
 				</control>
-				<include content="L_CardDim"><param name="id" value="$PARAM[id]" /><param name="w" value="220" /><param name="h" value="330" /><param name="mask" value="mask_poster.png" /></include>
+				<include content="L_CardDim" condition="![$PARAM[again]]"><param name="id" value="$PARAM[id]" /><param name="w" value="220" /><param name="h" value="330" /><param name="mask" value="mask_poster.png" /></include>
+				<include content="L_DimOverMore" condition="$PARAM[again] + !Skin.HasSetting(lumen_lite)"><param name="id" value="$PARAM[id]" /><param name="w" value="220" /><param name="h" value="330" /><param name="mask" value="mask_poster.png" /></include>  <!-- the others have it in their picture: L_Dims -->
 				<control type="group">
 					<visible>ListItem.Property(extra)</visible>
 					<include content="L_DlBadge" />
@@ -1322,6 +1341,7 @@
 					<include condition="$PARAM[list] + !Skin.HasSetting(lumen_lite)">L_ListTitle</include>
 				</control>
 				<include content="L_ReadAgain" condition="$PARAM[home]"><param name="id" value="$PARAM[id]" /><param name="same" value="$PARAM[same]" /></include>
+				<include content="L_DimClocks" condition="$PARAM[home] + !Skin.HasSetting(lumen_lite)"><param name="id" value="$PARAM[id]" /></include>
 				<control type="list" id="$PARAM[id]">
 					<include condition="$PARAM[list] + !Skin.HasSetting(lumen_lite)">L_ListRow</include>
 					<include condition="$PARAM[list] + !Skin.HasSetting(lumen_lite)">L_LikeRow</include>
@@ -1333,6 +1353,7 @@
 					<width>S_right1900</width>
 					<height>370</height>
 					<orientation>horizontal</orientation>
+					<include content="L_DimKeeps" condition="$PARAM[home] + !Skin.HasSetting(lumen_lite)"><param name="id" value="$PARAM[id]" /></include>
 					<include content="L_CurtainOff"><param name="to" value="$PARAM[id]" /></include>
 					<onback condition="$EXP[L_ToTop] + !$EXP[L_CurtainHolds]">SetFocus($VAR[L_TopRow])</onback>
 					<onback condition="!$EXP[L_CurtainHolds]">$PARAM[back]</onback>  <!-- home rows: back to the page tab; elsewhere: normal Back -->

@@ -30,7 +30,7 @@ import xbmcgui
 from lumen import cards, config, lang, nav, rowstyles
 from lumen.store import save
 
-VERSION = 3  # bump when what a file holds changes, so that every row is written again
+VERSION = 4  # bump when what a file holds changes, so that every row is written again
 FOLDER = 'special://profile/addon_data/plugin.video.lumen/rows/'
 NONE = 'none'  # a folder in it with nothing inside: a list that is given it loses its cards (build_home.py EMPTY_DIR)
 PROPERTY = 'lumen.rows'

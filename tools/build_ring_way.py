@@ -144,7 +144,7 @@ def seen(id):
 
 def flag(id, when, more='', condition=None):
 	inside = '<control type="group" id="%d">%s%s</control>' % (id, vis(when), more)
-	return inside if not condition else '<control type="group"><include condition="%s">L_WayFlag%d</include></control>' % (escape(condition), id), '' if not condition else '<include name="L_WayFlag%d">%s</include>' % (id, inside)
+	return inside if not condition else '<include condition="%s">L_WayFlag%d</include>' % (escape(condition), id), '' if not condition else '<include name="L_WayFlag%d">%s</include>' % (id, inside)
 
 
 def flags():
