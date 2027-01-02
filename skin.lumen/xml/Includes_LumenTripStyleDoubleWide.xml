@@ -2834,30 +2834,35 @@
 							</control>
 						</control>
 					</control>
-					<include content="L_ShapeRingBack">
-						<param name="x0" value="30" />
-						<param name="x1" value="158" />
-						<param name="y0" value="580" />
-						<param name="y1" value="778" />
-						<param name="dx" value="0" />
-						<param name="dy" value="0" />
-						<param name="dx0" value="0" />
-						<param name="dx1" value="80" />
-						<param name="dy0" value="0" />
-						<param name="dy1" value="120" />
-						<param name="left" value="59" />
-						<param name="top" value="609" />
-						<param name="w" value="102" />
-						<param name="h" value="172" />
-						<param name="line_x0" value="30" />
-						<param name="line_x1" value="186" />
-						<param name="line_y0" value="580" />
-						<param name="line_y1" value="806" />
-						<param name="across" value="178.431,100" />
-						<param name="about_x" value="59.00,0" />
-						<param name="down" value="100,169.767" />
-						<param name="about_y" value="0,609.00" />
-					</include>
+					<control type="group">
+						<include content="L_RingFrom">
+							<param name="where" value="$EXP[L_TripRolls]" />
+						</include>
+						<include content="L_ShapeRingBack">
+							<param name="x0" value="30" />
+							<param name="x1" value="158" />
+							<param name="y0" value="580" />
+							<param name="y1" value="778" />
+							<param name="dx" value="0" />
+							<param name="dy" value="0" />
+							<param name="dx0" value="0" />
+							<param name="dx1" value="80" />
+							<param name="dy0" value="0" />
+							<param name="dy1" value="120" />
+							<param name="left" value="59" />
+							<param name="top" value="609" />
+							<param name="w" value="102" />
+							<param name="h" value="172" />
+							<param name="line_x0" value="30" />
+							<param name="line_x1" value="186" />
+							<param name="line_y0" value="580" />
+							<param name="line_y1" value="806" />
+							<param name="across" value="178.431,100" />
+							<param name="about_x" value="59.00,0" />
+							<param name="down" value="100,169.767" />
+							<param name="about_y" value="0,609.00" />
+						</include>
+					</control>
 				</control>
 			</control>
 		</control>
@@ -3000,103 +3005,103 @@
 		</definition>
 	</include>
 	<include name="L_StyledPostersGo_double">
-		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(1)">
+		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(1) + !$EXP[L_TripLiked]">
 			<effect type="slide" start="0,226" end="0,0" time="380" tween="cubic" easing="in" />
 		</animation>
-		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(2)">
+		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(2) + !$EXP[L_TripLiked]">
 			<effect type="slide" start="160,0" end="0,0" time="380" tween="cubic" easing="in" />
 		</animation>
-		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(3)">
+		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(3) + !$EXP[L_TripLiked]">
 			<effect type="slide" start="160,226" end="0,0" time="380" tween="cubic" easing="in" />
 		</animation>
-		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(4)">
+		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(4) + !$EXP[L_TripLiked]">
 			<effect type="slide" start="320,0" end="0,0" time="380" tween="cubic" easing="in" />
 		</animation>
-		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(5)">
+		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(5) + !$EXP[L_TripLiked]">
 			<effect type="slide" start="320,226" end="0,0" time="380" tween="cubic" easing="in" />
 		</animation>
-		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(6)">
+		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(6) + !$EXP[L_TripLiked]">
 			<effect type="slide" start="480,0" end="0,0" time="380" tween="cubic" easing="in" />
 		</animation>
-		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(7)">
+		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(7) + !$EXP[L_TripLiked]">
 			<effect type="slide" start="480,226" end="0,0" time="380" tween="cubic" easing="in" />
 		</animation>
-		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(8)">
+		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(8) + !$EXP[L_TripLiked]">
 			<effect type="slide" start="640,0" end="0,0" time="380" tween="cubic" easing="in" />
 		</animation>
-		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(9)">
+		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(9) + !$EXP[L_TripLiked]">
 			<effect type="slide" start="640,226" end="0,0" time="380" tween="cubic" easing="in" />
 		</animation>
-		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(10)">
+		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(10) + !$EXP[L_TripLiked]">
 			<effect type="slide" start="800,0" end="0,0" time="380" tween="cubic" easing="in" />
 		</animation>
-		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(11)">
+		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(11) + !$EXP[L_TripLiked]">
 			<effect type="slide" start="800,226" end="0,0" time="380" tween="cubic" easing="in" />
 		</animation>
-		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(12)">
+		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(12) + !$EXP[L_TripLiked]">
 			<effect type="slide" start="960,0" end="0,0" time="380" tween="cubic" easing="in" />
 		</animation>
-		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(13)">
+		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(13) + !$EXP[L_TripLiked]">
 			<effect type="slide" start="960,226" end="0,0" time="380" tween="cubic" easing="in" />
 		</animation>
-		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(14)">
+		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(14) + !$EXP[L_TripLiked]">
 			<effect type="slide" start="1120,0" end="0,0" time="380" tween="cubic" easing="in" />
 		</animation>
-		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(15)">
+		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(15) + !$EXP[L_TripLiked]">
 			<effect type="slide" start="1120,226" end="0,0" time="380" tween="cubic" easing="in" />
 		</animation>
-		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(16)">
+		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(16) + !$EXP[L_TripLiked]">
 			<effect type="slide" start="1280,0" end="0,0" time="380" tween="cubic" easing="in" />
 		</animation>
-		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(17)">
+		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(17) + !$EXP[L_TripLiked]">
 			<effect type="slide" start="1280,226" end="0,0" time="380" tween="cubic" easing="in" />
 		</animation>
-		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(18)">
+		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(18) + !$EXP[L_TripLiked]">
 			<effect type="slide" start="1440,0" end="0,0" time="380" tween="cubic" easing="in" />
 		</animation>
-		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(19)">
+		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(19) + !$EXP[L_TripLiked]">
 			<effect type="slide" start="1440,226" end="0,0" time="380" tween="cubic" easing="in" />
 		</animation>
-		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(20)">
+		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(20) + !$EXP[L_TripLiked]">
 			<effect type="slide" start="1600,0" end="0,0" time="380" tween="cubic" easing="in" />
 		</animation>
-		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(21)">
+		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(21) + !$EXP[L_TripLiked]">
 			<effect type="slide" start="1600,226" end="0,0" time="380" tween="cubic" easing="in" />
 		</animation>
-		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(22)">
+		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(22) + !$EXP[L_TripLiked]">
 			<effect type="slide" start="1760,0" end="0,0" time="380" tween="cubic" easing="in" />
 		</animation>
-		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(23)">
+		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(23) + !$EXP[L_TripLiked]">
 			<effect type="slide" start="1760,226" end="0,0" time="380" tween="cubic" easing="in" />
 		</animation>
-		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(24)">
+		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(24) + !$EXP[L_TripLiked]">
 			<effect type="slide" start="1920,0" end="0,0" time="380" tween="cubic" easing="in" />
 		</animation>
-		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(25)">
+		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(25) + !$EXP[L_TripLiked]">
 			<effect type="slide" start="1920,226" end="0,0" time="380" tween="cubic" easing="in" />
 		</animation>
-		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(26)">
+		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(26) + !$EXP[L_TripLiked]">
 			<effect type="slide" start="2080,0" end="0,0" time="380" tween="cubic" easing="in" />
 		</animation>
-		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(27)">
+		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(27) + !$EXP[L_TripLiked]">
 			<effect type="slide" start="2080,226" end="0,0" time="380" tween="cubic" easing="in" />
 		</animation>
-		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(28)">
+		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(28) + !$EXP[L_TripLiked]">
 			<effect type="slide" start="2240,0" end="0,0" time="380" tween="cubic" easing="in" />
 		</animation>
-		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(29)">
+		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(29) + !$EXP[L_TripLiked]">
 			<effect type="slide" start="2240,226" end="0,0" time="380" tween="cubic" easing="in" />
 		</animation>
-		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(30)">
+		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(30) + !$EXP[L_TripLiked]">
 			<effect type="slide" start="2400,0" end="0,0" time="380" tween="cubic" easing="in" />
 		</animation>
-		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(31)">
+		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(31) + !$EXP[L_TripLiked]">
 			<effect type="slide" start="2400,226" end="0,0" time="380" tween="cubic" easing="in" />
 		</animation>
-		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(32)">
+		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(32) + !$EXP[L_TripLiked]">
 			<effect type="slide" start="2560,0" end="0,0" time="380" tween="cubic" easing="in" />
 		</animation>
-		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(33)">
+		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_double] + Container.Position(33) + !$EXP[L_TripLiked]">
 			<effect type="slide" start="2560,226" end="0,0" time="380" tween="cubic" easing="in" />
 		</animation>
 	</include>

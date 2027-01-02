@@ -2438,12 +2438,15 @@ def card_menu():
 		                '%s + %s + [%s | %s]' % (at, is_now('done'), is_(pre + '.subs_state', 'partial'), is_(pre + '.subs_state', 'none'))))
 		entries.append(('$LOCALIZE[31827]', 'trash', [(None, plugin % ('dl_cancel&id=' + dl_id))],
 		                '%s + %s' % (cond, is_now('done'))))
-	# More like this: the full-list page (Custom_1153) on TMDb's recommendations
+	# More like this: the full-list page (Custom_1153) on TMDb's recommendations. The card stays beside that list (of=card: build_info_moves.py like_parts()), not in Lite, nor for an
+	# episode on its show's page, which is no poster. From such a page itself it opens again with the other list: Timers.xml lumen_like
+	on_list, no_card = 'Window.IsVisible(1153)', '[%s | Window.IsVisible(1150)]' % LITE
 	for cond, media, tmdb in ((mv, 'movie', prop('lumen.movie.id')), ('[%s | %s]' % (tv, ep), 'tv', prop('lumen.show.id'))):
-		entries.append(('$LOCALIZE[31886]', 'similar',
-		                [(None, 'SetProperty(lumen.list.title,$ESCVAR[L_CardSimilarTitle],home)'),
-		                 (None, 'SetProperty(lumen.list.query,action=similar&media=%s&tmdb_id=%s,home)' % (media, tmdb)),
-		                 (None, 'ActivateWindow(1153)')], cond))
+		for when, to, more, opens in ((no_card, 'list', '', 'ActivateWindow(1153)'), ('!%s + !%s' % (no_card, on_list), 'list', '&of=card', 'ActivateWindow(1153)'), ('!%s + %s' % (no_card, on_list), 'next.list', '&of=card', 'Skin.TimerStart(lumen_like)')):
+			entries.append(('$LOCALIZE[31886]', 'similar',
+			                [(None, 'SetProperty(lumen.%s.title,$ESCVAR[L_CardSimilarTitle],home)' % to),
+			                 (None, 'SetProperty(lumen.%s.query,action=similar&media=%s&tmdb_id=%s%s,home)' % (to, media, tmdb, more)),
+			                 (None, opens)], '%s + %s' % (cond, when)))
 	# a title of yours that is another one (lumen/correct.py)
 	for cond, own, media, args in ((mv, 'lumen.movie.local', 'movie', per['movie'][2]), (ep, 'lumen.ep.local', 'episode', ep_args),
 	                               ('%s + %s' % (tv, loaded), 'lumen.show.local', 'tv', 'tmdb_id=' + prop('lumen.show.id'))):

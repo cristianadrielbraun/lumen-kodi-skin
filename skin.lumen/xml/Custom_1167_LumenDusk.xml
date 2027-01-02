@@ -58,6 +58,7 @@
 			<onfocus condition="String.IsEqual(Window(Home).Property(lumen.dusk.then),dl_cancel2)">$VAR[L_Run]action=dl_cancel&amp;id=episode:$INFO[Window(Home).Property(lumen.show.id)]:$INFO[Window(Home).Property(lumen.ep.season)]:$INFO[Window(Home).Property(lumen.ep.number)])</onfocus>
 			<onfocus condition="String.IsEqual(Window(Home).Property(lumen.dusk.then),subs_retry2)">$VAR[L_Run]action=subs_retry&amp;id=episode:$INFO[Window(Home).Property(lumen.show.id)]:$INFO[Window(Home).Property(lumen.ep.season)]:$INFO[Window(Home).Property(lumen.ep.number)])</onfocus>
 			<onfocus condition="String.IsEqual(Window(Home).Property(lumen.dusk.then),1153)">ActivateWindow(1153)</onfocus>
+			<onfocus condition="String.IsEqual(Window(Home).Property(lumen.dusk.then),lumen_like)">Skin.TimerStart(lumen_like)</onfocus>
 			<onfocus condition="String.IsEqual(Window(Home).Property(lumen.dusk.then),mine_fix)">$VAR[L_Run]action=mine_fix&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)])</onfocus>
 			<onfocus condition="String.IsEqual(Window(Home).Property(lumen.dusk.then),mine_fix2)">$VAR[L_Run]action=mine_fix&amp;media=episode&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;season=$INFO[Window(Home).Property(lumen.ep.season)]&amp;episode=$INFO[Window(Home).Property(lumen.ep.number)])</onfocus>
 			<onfocus condition="String.IsEqual(Window(Home).Property(lumen.dusk.then),mine_fix3)">$VAR[L_Run]action=mine_fix&amp;media=tv&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)])</onfocus>

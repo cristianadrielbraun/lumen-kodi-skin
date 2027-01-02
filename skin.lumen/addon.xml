@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.101.0" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.102.0" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
-		<import addon="plugin.video.lumen" version="0.77.0"/>
+		<import addon="plugin.video.lumen" version="0.78.0"/>
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false">
 		<res width="1920" height="1536" aspect="1920:1536" folder="xml" />
@@ -32,7 +32,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.101.0: Home and the settings are now one movement. As the settings open, Home's rows and words are pushed up and the settings come in from below; the picture behind them stays and gives way slowly, and the gear rolls off as the light it carries becomes the sun of General. Back does the same the other way round, and lands where you were. From every tab, whatever your rows look like. In Lite nothing moves, as before.</news>
+		<news>0.102.0: More like this keeps the title you asked about in sight. Chosen from a card's menu, the card moves to the left and stays there on a plate of its own, with the titles like it beside it; they run past it as you go on, and the light steps over to the first one. Back takes the card home to where it was, and to the list you came from, at the same title, also after going from one to the next several times: until now it went to Home at once. Another More like this makes that title the one at the left. From Home, whatever your rows look like, Continue Watching, the Library, Search and the full lists. Where nothing like it is found, the page says so; it was black before. Lite stays as it was.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>

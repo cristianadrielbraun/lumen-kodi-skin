@@ -14,6 +14,9 @@ on the card that was clicked. The episode page is a dialog: its Back still close
 The full list behind See all is one of them too: the rows of a movie's page lead to such lists, and these to titles again. It
 is remembered as a title's page opens from it.
 
+More like this of a card of such a list is another list in the same window, with that card beside it: the list before is remembered as the
+other one opens (push, like=1), with what it had on the screen, so that it can be drawn at once on the way back (_unlike).
+
 Home clears the stack when it loads: the pages were left some other way (the Home key).
 """
 import json
@@ -28,6 +31,7 @@ DEPTH = 40  # frames kept: a long walk forgets its oldest pages
 # Every property a page shows, set by the card click (Includes_Lumen.xml L_RowClick), the page's lists
 # (movie.py, show.py, person.py) and the publishers they call (downloads.publish_state / publish_season, mylist,
 # scores). A property missing here would show the last title's value after Back.
+CARD = 'badge', 'bare', 'extra', 'label', 'mark', 'percent', 'poster', 'rank', 'subs_code', 'subs_es', 'tile'  # what a card of a full list shows (tools/build_info_moves.py checks it)
 FIELDS = {
 	'movie': ('id', 'title', 'logo', 'translated', 'fanart', 'plot', 'year', 'genre', 'rating', 'runtime', 'path',
 	          'percent', 'verb', 'tagline', 'scores', 'director', 'writer', 'cert', 'watched', 'inlist', 'loaded', 'rev',
@@ -40,7 +44,7 @@ FIELDS = {
 	       'rating', 'director', 'writer', 'watched', 'loaded', 'rev', 'dl_state', 'dl_label', 'dl_path', 'dl_id', 'dl_error',
 	       'subs_state', 'subs_label', 'local', 'file', 'versions', 'instead', 'at'),
 	'person': ('id', 'name', 'thumb', 'photo', 'meta', 'bio', 'bio_full', 'fanart', 'loaded'),
-	'list': ('title', 'query'),
+	'list': ('title', 'query', *('ref.' + what for what in CARD)),  # ref: the card beside it
 }
 MOVIE, SHOW, EPISODE, PERSON, LIST = 1154, 1150, 1155, 1157, 1153  # the windows (skin.lumen/xml/Custom_<id>_*.xml)
 PAGES = {MOVIE: ('movie',), SHOW: ('show',), EPISODE: ('show', 'ep'), PERSON: ('person',), LIST: ('list',)}
@@ -113,6 +117,41 @@ def _turn(frame):
 	home.setProperty(NEXT + 'at.pos', str(frame.get('pos') or 0))
 	home.setProperty(NEXT + 'at.focus', str(frame['focus']))
 	xbmc.executebuiltin('Skin.TimerStart(lumen_turn)')
+
+
+# The same for a full list that More like this was opened from. What was on the screen of it, which its page keeps as it closes
+# (lumen.trip.*, tools/build_info_moves.py list_leaves): the title with the focus, its place, and the cards.
+KEPT, SHOWN = 'lumen.trip.', ('at', 'moved', 'art', 'meta', 'logo', 'name', 'plot')
+PLACES = 12  # cards of a row, on the widest screen
+
+
+def _screen():
+	home = _home()
+	names = [*SHOWN, *('p%d.%s' % (n, what) for n in range(PLACES) for what in CARD)]
+	return {name: value for name in names for value in [home.getProperty(KEPT + name)] if value}
+
+
+def _unlike(frame):
+	"""Back to it: its title and call wait in lumen.next.* until the other list's page has closed (the skin's timer lumen_unlike), its cards
+	are lumen.trip.a... And its row goes back to where it was: to its end first, which leaves Kodi no choice where to put the others."""
+	home = _home()
+	props, had, pos = frame.get('props') or {}, frame['like'], frame.get('pos') or 0
+	for field in FIELDS['list']:
+		home.setProperty(NEXT + 'list.' + field, props.get('list.' + field, ''))
+	for name in SHOWN:
+		home.setProperty(KEPT + 'a.' + name, had.get(name, ''))
+	for n in range(PLACES):
+		for what in CARD:
+			name = '%d.%s' % (n, what)
+			value = had.get('p' + name)
+			if value:
+				home.setProperty(KEPT + 'a' + name, value)
+			else:
+				home.clearProperty(KEPT + 'a' + name)
+	first = pos - _int(had.get('at'))
+	for name, value in (('end', frame.get('end') or 0), ('from', first), ('first', frame['focus'] if first > 0 else ''), ('pos', pos), ('focus', frame['focus'])):
+		home.setProperty(NEXT + 'at.' + name, str(value))
+	xbmc.executebuiltin('Skin.TimerStart(lumen_unlike)')
 
 
 def _turned(frame):
@@ -195,7 +234,7 @@ def _snapped(page):
 
 
 def push(params):
-	"""action=nav_push&page=<window being left>&base=<the window under it>&focus=<row>&pos=<card, from 1>[&snap=1]:
+	"""action=nav_push&page=<window being left>&base=<the window under it>&focus=<row>&pos=<card, from 1>[&snap=1 | &like=1]:
 	remember the page. Runs beside the click that opens the next page; it only reads properties that click leaves
 	alone (a cast card sets lumen.person.*, a person's card lumen.movie.* / lumen.show.*), or, with snap=1, the copy
 	nav_snap saved."""
@@ -203,11 +242,15 @@ def push(params):
 	if page not in PAGES:
 		return
 	props = _snapped(page) if params.get('snap') else None
-	if props is None:
-		props = _props(page)
+	frame = {'page': page, 'base': _int(params.get('base')) or page, 'focus': _int(params.get('focus')),
+	         'pos': max(_int(params.get('pos')) - 1, 0)}
+	if params.get('like'):  # the page has the other list by now
+		kept = {'list.title': 'title', 'list.query': 'query', **{'list.ref.' + what: 'old.' + what for what in CARD}}
+		props = {name: value for name, of in kept.items() for value in [_home().getProperty(KEPT + of)] if value}
+		frame.update(like=_screen(), end=max(_int(_home().getProperty(KEPT + 'count')) - 1, 0))
+	frame['props'] = _props(page) if props is None else props
 	stack = _load()
-	stack.append({'page': page, 'base': _int(params.get('base')) or page, 'focus': _int(params.get('focus')),
-	              'pos': max(_int(params.get('pos')) - 1, 0), 'props': props})
+	stack.append(frame)
 	_save(stack)
 
 
@@ -249,6 +292,9 @@ def back():
 	props = frame.get('props') or {}
 	if page == current == MOVIE and frame.get('focus') and home.getProperty(TURNS):
 		_turn(frame)
+		return lambda: _turned(frame)
+	if page == current == LIST and frame.get('like') and not xbmc.getCondVisibility('Skin.HasSetting(lumen_lite)'):
+		_unlike(frame)
 		return lambda: _turned(frame)
 	for ns in PAGES.get(page, ()):
 		for field in FIELDS[ns]:

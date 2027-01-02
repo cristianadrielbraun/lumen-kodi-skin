@@ -1663,30 +1663,35 @@
 							</control>
 						</control>
 					</control>
-					<include content="L_ShapeRingBack">
-						<param name="x0" value="30" />
-						<param name="x1" value="418" />
-						<param name="y0" value="580" />
-						<param name="y1" value="793" />
-						<param name="dx" value="0" />
-						<param name="dy" value="0" />
-						<param name="dx0" value="0" />
-						<param name="dx1" value="-180" />
-						<param name="dy0" value="0" />
-						<param name="dy1" value="105" />
-						<param name="left" value="59" />
-						<param name="top" value="609" />
-						<param name="w" value="362" />
-						<param name="h" value="187" />
-						<param name="line_x0" value="30" />
-						<param name="line_x1" value="446" />
-						<param name="line_y0" value="580" />
-						<param name="line_y1" value="821" />
-						<param name="across" value="50.276,100" />
-						<param name="about_x" value="59.00,0" />
-						<param name="down" value="100,156.150" />
-						<param name="about_y" value="0,609.00" />
-					</include>
+					<control type="group">
+						<include content="L_RingFrom">
+							<param name="where" value="$EXP[L_TripRolls]" />
+						</include>
+						<include content="L_ShapeRingBack">
+							<param name="x0" value="30" />
+							<param name="x1" value="418" />
+							<param name="y0" value="580" />
+							<param name="y1" value="793" />
+							<param name="dx" value="0" />
+							<param name="dy" value="0" />
+							<param name="dx0" value="0" />
+							<param name="dx1" value="-180" />
+							<param name="dy0" value="0" />
+							<param name="dy1" value="105" />
+							<param name="left" value="59" />
+							<param name="top" value="609" />
+							<param name="w" value="362" />
+							<param name="h" value="187" />
+							<param name="line_x0" value="30" />
+							<param name="line_x1" value="446" />
+							<param name="line_y0" value="580" />
+							<param name="line_y1" value="821" />
+							<param name="across" value="50.276,100" />
+							<param name="about_x" value="59.00,0" />
+							<param name="down" value="100,156.150" />
+							<param name="about_y" value="0,609.00" />
+						</include>
+					</control>
 				</control>
 			</control>
 		</control>
@@ -1787,13 +1792,13 @@
 		</definition>
 	</include>
 	<include name="L_StyledPostersGo_scene">
-		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_scene] + Container.Position(1)">
+		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_scene] + Container.Position(1) + !$EXP[L_TripLiked]">
 			<effect type="slide" start="428,0" end="0,0" time="380" tween="cubic" easing="in" />
 		</animation>
-		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_scene] + Container.Position(2)">
+		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_scene] + Container.Position(2) + !$EXP[L_TripLiked]">
 			<effect type="slide" start="856,0" end="0,0" time="380" tween="cubic" easing="in" />
 		</animation>
-		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_scene] + Container.Position(3)">
+		<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_On_scene] + Container.Position(3) + !$EXP[L_TripLiked]">
 			<effect type="slide" start="1284,0" end="0,0" time="380" tween="cubic" easing="in" />
 		</animation>
 	</include>

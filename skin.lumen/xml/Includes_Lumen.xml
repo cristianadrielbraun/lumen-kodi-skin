@@ -1146,6 +1146,7 @@
 			<focusedlayout width="248" height="370">
 				<control type="group">
 					<include content="L_CardGlide"><param name="zoom" value="105" /><param name="center" value="130,100" /><param name="mid" value="130,185" /><param name="id" value="$PARAM[id]" /></include>  <!-- grows mostly downward: the ring stays under the row title -->
+					<include condition="$PARAM[first]">L_LikeFirst</include>
 					<include condition="$PARAM[first]">L_ListFirst</include>  <!-- not while the card that was chosen is on its way there: tools/build_info_moves.py list_card() -->
 					<include content="L_CardShadow"><param name="id" value="$PARAM[id]" /><param name="w" value="300" /><param name="h" value="410" /><param name="texture" value="shadow_poster.png" /></include>
 					<control type="image">
@@ -1171,6 +1172,7 @@
 						<include>L_PosterBare</include>
 					</control>
 					<include content="L_CardSettle"><param name="id" value="$PARAM[id]" /><param name="w" value="220" /><param name="h" value="330" /><param name="mask" value="mask_poster.png" /><param name="dark" value="47000000" /></include>
+					<include condition="$PARAM[first]">L_LikeFirstDark</include>
 					<control type="group">
 						<visible>ListItem.Property(extra)</visible>
 						<include content="L_DlBadge" />
@@ -1322,6 +1324,7 @@
 				<include content="L_ReadAgain" condition="$PARAM[home]"><param name="id" value="$PARAM[id]" /><param name="same" value="$PARAM[same]" /></include>
 				<control type="list" id="$PARAM[id]">
 					<include condition="$PARAM[list] + !Skin.HasSetting(lumen_lite)">L_ListRow</include>
+					<include condition="$PARAM[list] + !Skin.HasSetting(lumen_lite)">L_LikeRow</include>
 					<include condition="$PARAM[list]">L_ListOwn</include>
 					<include content="L_RowBack" condition="$PARAM[home] + !Skin.HasSetting(lumen_lite)"><param name="id" value="$PARAM[id]" /></include>
 					<visible allowhiddenfocus="$PARAM[cards]">![$PARAM[far]] + $PARAM[cards]</visible>
@@ -1950,6 +1953,8 @@
 	     hidden, but not with <visible>, as Kodi loads nothing into a list that isn't visible. Its first card says what was asked for (the
 	     add-on's pages.py: owner); the page notes what it shows as it opens (lumen.list.shown): the call starts just after its first picture -->
 	<expression name="L_ListOther">[!String.IsEmpty(Container(1170).ListItemAbsolute(0).Property(owner)) + !String.IsEqual(Container(1170).ListItemAbsolute(0).Property(owner),Window(Home).Property(lumen.list.query)) + [Container(1170).IsUpdating | !String.IsEqual(Window(Home).Property(lumen.list.shown),Window(Home).Property(lumen.list.query))]]</expression>
+	<!-- it is More like this of a card, which stays beside it (tools/build_info_moves.py like_parts(); not in Lite): of=card, which the menu adds (build_pages.py) -->
+	<expression name="L_LikeAsked">String.EndsWith(Window(Home).Property(lumen.list.query),&amp;of=card)</expression>
 	<include name="L_ListOwn">
 		<animation effect="fade" start="100" end="0" time="1" condition="$EXP[L_ListOther]">Conditional</animation>
 	</include>

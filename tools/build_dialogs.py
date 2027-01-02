@@ -1574,8 +1574,8 @@ def goes_first(window, action, when='$EXP[L_DuskComes]'):
 	"""What a menu's row does: the menu goes, and once it has gone the dusk window does the rest. The page the menu is over notes what is in sight for the
 	movement to the next one (tools/build_info_moves.py), and Kodi looks for that in a dialog that is still open; and a list that opens at once would come
 	in over the menu that is going. Where there is no dusk (Lite; when: a condition) the menu goes at once."""
-	name = re.search(r'ActivateWindow\((\w+)\)|action=(\w+)', action)
-	name = then = name.group(1) or name.group(2)
+	name = re.search(r'ActivateWindow\((\w+)\)|action=(\w+)|TimerStart\((\w+)\)', action)
+	name = then = name.group(1) or name.group(2) or name.group(3)
 	while THEN.setdefault(then, action) != action:
 		then = '%s%d' % (name, int(then[len(name):] or 1) + 1)
 	dusk = when if when.startswith('$') else '[%s]' % when

@@ -713,7 +713,29 @@
 								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
 								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
 								<onclick condition="!$EXP[L_DuskComes]">ActivateWindow(1153)</onclick>
-								<visible>String.IsEqual(Window(Home).Property(lumen.card.media),movie)</visible>
+								<visible>String.IsEqual(Window(Home).Property(lumen.card.media),movie) + [Skin.HasSetting(lumen_lite) | Window.IsVisible(1150)]</visible>
+							</item>
+							<item>
+								<label>$LOCALIZE[31886]</label>
+								<property name="lumen.icon">lumen/circle/similar.png</property>
+								<onclick>SetProperty(lumen.list.title,$ESCVAR[L_CardSimilarTitle],home)</onclick>
+								<onclick>SetProperty(lumen.list.query,action=similar&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)]&amp;of=card,home)</onclick>
+								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,1153,home)</onclick>
+								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">ActivateWindow(1153)</onclick>
+								<visible>String.IsEqual(Window(Home).Property(lumen.card.media),movie) + ![Skin.HasSetting(lumen_lite) | Window.IsVisible(1150)] + !Window.IsVisible(1153)</visible>
+							</item>
+							<item>
+								<label>$LOCALIZE[31886]</label>
+								<property name="lumen.icon">lumen/circle/similar.png</property>
+								<onclick>SetProperty(lumen.next.list.title,$ESCVAR[L_CardSimilarTitle],home)</onclick>
+								<onclick>SetProperty(lumen.next.list.query,action=similar&amp;media=movie&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)]&amp;of=card,home)</onclick>
+								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,lumen_like,home)</onclick>
+								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">Skin.TimerStart(lumen_like)</onclick>
+								<visible>String.IsEqual(Window(Home).Property(lumen.card.media),movie) + ![Skin.HasSetting(lumen_lite) | Window.IsVisible(1150)] + Window.IsVisible(1153)</visible>
 							</item>
 							<item>
 								<label>$LOCALIZE[31886]</label>
@@ -724,7 +746,29 @@
 								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
 								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
 								<onclick condition="!$EXP[L_DuskComes]">ActivateWindow(1153)</onclick>
-								<visible>[String.IsEqual(Window(Home).Property(lumen.card.media),tvshow) | String.IsEqual(Window(Home).Property(lumen.card.media),episode)]</visible>
+								<visible>[String.IsEqual(Window(Home).Property(lumen.card.media),tvshow) | String.IsEqual(Window(Home).Property(lumen.card.media),episode)] + [Skin.HasSetting(lumen_lite) | Window.IsVisible(1150)]</visible>
+							</item>
+							<item>
+								<label>$LOCALIZE[31886]</label>
+								<property name="lumen.icon">lumen/circle/similar.png</property>
+								<onclick>SetProperty(lumen.list.title,$ESCVAR[L_CardSimilarTitle],home)</onclick>
+								<onclick>SetProperty(lumen.list.query,action=similar&amp;media=tv&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;of=card,home)</onclick>
+								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,1153,home)</onclick>
+								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">ActivateWindow(1153)</onclick>
+								<visible>[String.IsEqual(Window(Home).Property(lumen.card.media),tvshow) | String.IsEqual(Window(Home).Property(lumen.card.media),episode)] + ![Skin.HasSetting(lumen_lite) | Window.IsVisible(1150)] + !Window.IsVisible(1153)</visible>
+							</item>
+							<item>
+								<label>$LOCALIZE[31886]</label>
+								<property name="lumen.icon">lumen/circle/similar.png</property>
+								<onclick>SetProperty(lumen.next.list.title,$ESCVAR[L_CardSimilarTitle],home)</onclick>
+								<onclick>SetProperty(lumen.next.list.query,action=similar&amp;media=tv&amp;tmdb_id=$INFO[Window(Home).Property(lumen.show.id)]&amp;of=card,home)</onclick>
+								<onclick condition="$EXP[L_DuskComes]">SetProperty(lumen.dusk.then,lumen_like,home)</onclick>
+								<onclick condition="$EXP[L_DuskComes]">Dialog.Close(1156)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">Dialog.Close(1156,true)</onclick>
+								<onclick condition="!$EXP[L_DuskComes]">Skin.TimerStart(lumen_like)</onclick>
+								<visible>[String.IsEqual(Window(Home).Property(lumen.card.media),tvshow) | String.IsEqual(Window(Home).Property(lumen.card.media),episode)] + ![Skin.HasSetting(lumen_lite) | Window.IsVisible(1150)] + Window.IsVisible(1153)</visible>
 							</item>
 							<item>
 								<label>$LOCALIZE[31247]</label>

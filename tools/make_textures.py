@@ -1135,6 +1135,23 @@ LIGHT, FRONT, BODY, CARD = '#EADBC0', '#4A4A54', '#3A3A42', '#232328'  # Lumen's
 LIT = .65  # how much light there is
 
 
+def like_plate():
+	"""Under the card that More like this is about, which stays beside its list (build_info_moves.py PLATE): 14 px more than the card all around."""
+	w, h, r = 248, 358, {'round': 24, 'soft': 18, 'square': 0}[SHAPE]
+	plate = rounded(w, h, r, (0x44, 0x44, 0x4D, 255), exact=True)
+	plate.alpha_composite(rounded(w - 4, h - 4, max(0, r - 2), (0x2D, 0x2D, 0x34, 255), exact=True), (2, 2))
+	return plate
+
+
+def like_edge():
+	"""What its list fades in before it passes under that card (build_info_moves.py EDGE): black, to nothing at the right."""
+	edge = Image.new('RGBA', (16, 4), (0, 0, 0, 0))
+	for x in range(16):
+		t = (x + .5) / 16
+		edge.paste((0, 0, 0, round(255 * (1 - t * t * (3 - 2 * t)))), (x, 0, x + 1, 4))
+	return edge
+
+
 def nothing(kind):
 	"""What a card shows without a picture of its own: a person, a poster (film) or a frame (still) with Lumen's light behind it, turned down. It and its light are in the
 	middle of the card together; a person stands on the card's lower edge, and a poster leaves room for the title that the skin writes under it (L_PosterBare). wide: a frame on a
@@ -1183,6 +1200,8 @@ def generate(shape):
 	save(Image.new('RGBA', (8, 8), (255, 255, 255, 255)), 'white.png')
 	# Card masks match card sizes exactly so the corner radius is not stretched.
 	save(rounded(220, 330, 16), 'mask_poster.png')
+	save(like_plate(), 'card_like.png')
+	save(like_edge(), 'edge_like.png')
 	save(rounded(400, 225, 16), 'mask_landscape.png')
 	save(rounded(240, 240, 16), 'mask_square.png')  # albums, games, channel logos (Icons view, phase 6)
 	# the backdrops' masks (Includes_Lumen.xml: L_Backdrop, L_InfoBackdrop), one per size: Home's Small is smaller

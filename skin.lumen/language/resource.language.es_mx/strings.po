@@ -2825,3 +2825,13 @@ msgstr "País"
 msgctxt "#31388"
 msgid "Whose streaming services and cinemas the rows from TMDb go by, such as Netflix or In cinemas. You add those rows in Home > Manage rows. Same as Kodi: the region set in Kodi."
 msgstr "De qué país son los servicios de streaming y los cines de las filas de TMDb, como Netflix o En cines. Esas filas se agregan en Inicio > Administrar filas. Igual que Kodi: la región elegida en Kodi."
+
+#: /xml/Includes_LumenTrip.xml
+msgctxt "#31389"
+msgid "Nothing like it was found"
+msgstr "No se encontró nada parecido"
+
+#: /xml/Includes_LumenTrip.xml
+msgctxt "#31390"
+msgid "Press Back to return"
+msgstr "Presiona Atrás para volver"

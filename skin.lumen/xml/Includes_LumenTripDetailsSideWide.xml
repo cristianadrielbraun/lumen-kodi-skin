@@ -2508,18 +2508,29 @@
 				<effect type="fade" start="100" end="100" time="470" />
 			</animation>
 			<control type="group">
-				<animation type="Conditional" condition="$EXP[L_TripRolls]">
+				<animation type="Conditional" condition="$EXP[L_TripRolls] + !$EXP[L_TripLiked]">
 					<effect type="fade" start="0" end="100" time="200" delay="90" />
 					<effect type="slide" start="110,0" end="0,0" time="320" tween="cubic" easing="in" />
+				</animation>
+				<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_TripLiked]">
+					<effect type="fade" start="0" end="100" time="140" />
+				</animation>
+				<animation type="Conditional" condition="$EXP[L_TripLiked]">
+					<effect type="slide" start="0,0" end="276,0" time="0" />
+				</animation>
+				<animation type="Conditional" condition="$EXP[L_TripLiked] + !String.IsEmpty(Window(Home).Property(lumen.trip.moved))">
+					<effect type="slide" start="0,0" end="-248,0" time="0" />
 				</animation>
 				<control type="group">
 					<left>20</left>
 					<top>570</top>
 					<width>248</width>
 					<height>370</height>
+					<visible>![$EXP[L_TripLiked] + !String.IsEmpty(Window(Home).Property(lumen.trip.moved))]</visible>
 					<include content="L_CardOut_poster">
 						<param name="c" value="0" />
 						<param name="d" value="1" />
+						<param name="ring" value="!$EXP[L_TripLiked]" />
 					</include>
 				</control>
 				<control type="group">
@@ -2530,6 +2541,7 @@
 					<include content="L_CardOut_poster">
 						<param name="c" value="1" />
 						<param name="d" value="2" />
+						<param name="ring" value="!$EXP[L_TripLiked]" />
 					</include>
 				</control>
 				<control type="group">
@@ -2540,6 +2552,7 @@
 					<include content="L_CardOut_poster">
 						<param name="c" value="2" />
 						<param name="d" value="3" />
+						<param name="ring" value="!$EXP[L_TripLiked]" />
 					</include>
 				</control>
 				<control type="group">
@@ -2550,6 +2563,7 @@
 					<include content="L_CardOut_poster">
 						<param name="c" value="3" />
 						<param name="d" value="4" />
+						<param name="ring" value="!$EXP[L_TripLiked]" />
 					</include>
 				</control>
 				<control type="group">
@@ -2560,6 +2574,7 @@
 					<include content="L_CardOut_poster">
 						<param name="c" value="4" />
 						<param name="d" value="5" />
+						<param name="ring" value="!$EXP[L_TripLiked]" />
 					</include>
 				</control>
 				<control type="group">
@@ -2570,6 +2585,7 @@
 					<include content="L_CardOut_poster">
 						<param name="c" value="5" />
 						<param name="d" value="6" />
+						<param name="ring" value="!$EXP[L_TripLiked]" />
 					</include>
 				</control>
 				<control type="group">
@@ -2580,6 +2596,7 @@
 					<include content="L_CardOut_poster">
 						<param name="c" value="6" />
 						<param name="d" value="7" />
+						<param name="ring" value="!$EXP[L_TripLiked]" />
 					</include>
 				</control>
 				<control type="group">
@@ -2590,6 +2607,7 @@
 					<include content="L_CardOut_poster">
 						<param name="c" value="7" />
 						<param name="d" value="8" />
+						<param name="ring" value="!$EXP[L_TripLiked]" />
 					</include>
 				</control>
 				<control type="group">
@@ -2600,6 +2618,7 @@
 					<include content="L_CardOut_poster">
 						<param name="c" value="8" />
 						<param name="d" value="9" />
+						<param name="ring" value="!$EXP[L_TripLiked]" />
 					</include>
 				</control>
 				<control type="group">
@@ -2610,6 +2629,7 @@
 					<include content="L_CardOut_poster">
 						<param name="c" value="9" />
 						<param name="d" value="10" />
+						<param name="ring" value="!$EXP[L_TripLiked]" />
 					</include>
 				</control>
 				<control type="group">
@@ -2620,6 +2640,7 @@
 					<include content="L_CardOut_poster">
 						<param name="c" value="10" />
 						<param name="d" value="11" />
+						<param name="ring" value="!$EXP[L_TripLiked]" />
 					</include>
 				</control>
 				<control type="group">
@@ -2630,8 +2651,31 @@
 					<include content="L_CardOut_poster">
 						<param name="c" value="11" />
 						<param name="d" value="12" />
+						<param name="ring" value="!$EXP[L_TripLiked]" />
 					</include>
 				</control>
+			</control>
+			<control type="group">
+				<visible>$EXP[L_TripLiked]</visible>
+				<animation type="Conditional" condition="$EXP[L_TripRolls]">
+					<effect type="fade" start="0" end="100" time="120" />
+				</animation>
+				<control type="image">
+					<left>26</left>
+					<top>576</top>
+					<width>248</width>
+					<height>358</height>
+					<texture>lumen/card_like.png</texture>
+				</control>
+			</control>
+			<control type="group">
+				<visible>$EXP[L_TripLiked]</visible>
+				<animation type="Conditional" condition="$EXP[L_TripRolls]">
+					<effect type="fade" start="0" end="100" time="140" />
+				</animation>
+				<left>20</left>
+				<top>570</top>
+				<include>L_CardOne</include>
 			</control>
 		</control>
 		<control type="group">

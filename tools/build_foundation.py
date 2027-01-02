@@ -157,7 +157,7 @@ def timers():
 	           E('stop', stop),
 	           E('onstop', 'Dialog.Close(videoosd)'),
 	           E('onstop', 'Dialog.Close(musicosd)')),
-	         *focus_timers(), *turn_timer(), *peek_timer(), *searched_timer(), *from_music_timers(), *picks_timer(), *let_go_timers(), *warm_timer(), *curtain_timer(), *stopping_timer(), *splash_timer(), *who_timer(), *home_timer(), *film_timer(), *opens_timer(), *leaves_timer(), *press_timer(), *works_timer(), *playing_timer())
+	         *focus_timers(), *turn_timer(), *like_timers(), *peek_timer(), *searched_timer(), *from_music_timers(), *picks_timer(), *let_go_timers(), *warm_timer(), *curtain_timer(), *stopping_timer(), *splash_timer(), *who_timer(), *home_timer(), *film_timer(), *opens_timer(), *leaves_timer(), *press_timer(), *works_timer(), *playing_timer())
 
 
 def focus_timers():
@@ -185,18 +185,21 @@ def focus_timers():
 		 'SetFocus(0$INFO[%s],$INFO[%s],absolute)' % (home % 'nav.focus', home % 'nav.pos'))]
 	ready = lambda prop, there: '!String.IsEmpty(%s) + %s' % (home % prop, there)
 	done = lambda prop: 'ClearProperty(lumen.%s,home)' % prop
+	# a list that is as it was has its row there too: from its end back to the card that was the first on the screen, and on to the one with the focus (lumen/nav.py _unlike)
+	moves = lambda prop, focus: [*(['SetFocus(0$INFO[%s],$INFO[%s],absolute)' % (home % 'nav.first', home % ('nav.' + to)) for to in ('end', 'from')] if prop == 'nav.focus' else []), focus, done(prop), *([done('nav.first')] if prop == 'nav.focus' else [])]
 	timer = lambda name, says, prop, there, focus: E(
 		'timer', E('name', name), E('description', says), E('start', ready(prop, there), reset='true'),
-		E('stop', 'String.IsEmpty(%s)' % (home % prop)), E('onstart', focus), E('onstart', done(prop)))
+		E('stop', 'String.IsEmpty(%s)' % (home % prop)), *[E('onstart', action) for action in moves(prop, focus)])
 	return [Comment("An episode of Continue Watching opens its show's page, on that episode (Includes_Lumen.xml L_RowClick). Not while "
 	                "the episode's own page is open over it: once that closes"), timer(*waits[0]),
 	        Comment('Back to a page of the page history: on the card that was clicked (plugin.video.lumen lumen/nav.py)'), timer(*waits[1]),
 	        Comment("Both, at once: started by Lumen's service when the list is there (lumen/nav.py settle)"),
 	        E('timer', E('name', 'lumen_cursor'), E('description', 'Puts the cursor on the card that waits for it, if its list is there'),
-	          *(E('onstart', action, condition=ready(prop, there)) for _, _, prop, there, focus in waits for action in (focus, done(prop))))]
+	          *(E('onstart', action, condition=ready(prop, there)) for _, _, prop, there, focus in waits for action in moves(prop, focus)))]
 
 
 MOVIE_FIELDS = next(re.findall(r"'(\w+)'", m.group(1)) for m in re.finditer(r"'movie': \((.*?)\)", open(os.path.join(OUT, '../../plugin.video.lumen/resources/lib/lumen/nav.py')).read(), re.S))
+CARD = re.findall(r"'(\w+)'", re.search(r'^CARD = (.*)$', open(os.path.join(OUT, '../../plugin.video.lumen/resources/lib/lumen/nav.py')).read(), re.M).group(1))  # what a card of a full list shows
 WAS = 'title', 'logo', 'translated', 'plot', 'tagline', 'director', 'writer', 'fanart'  # what the way back draws of the page left (tools/build_info_moves.py was())
 
 
@@ -210,6 +213,18 @@ def turn_timer():
 	          E('onstart', 'SetProperty(lumen.was.facts,$ESCVAR[L_TripFacts],home)'), *[take('was.' + f, 'movie.' + f) for f in WAS],
 	          *[take('movie.' + f, 'next.' + f) for f in MOVIE_FIELDS], *[take('nav.' + f, 'next.at.' + f) for f in ('pos', 'focus')],
 	          E('onstart', 'ReplaceWindow(1149)'), E('onstart', 'ReplaceWindow(1154)'))]
+
+
+def like_timers():
+	"""More like this of a card of a full list, and Back from it: the same page with another list, Custom_1153, closes and opens again, as in turn_timer(). What the page needs of the list it leaves, it
+	keeps as it closes (build_info_moves.py list_leaves), so the other's title and call wait in lumen.next.* until then: the card's menu puts them there (build_pages.py), or the service (lumen/nav.py _unlike)."""
+	home = 'Window(Home).Property(lumen.%s)'
+	take = lambda to, of: E('onstart', 'SetProperty(lumen.%s,$ESCINFO[%s],home)' % (to, home % of))
+	timer = lambda name, says, way, *takes: E('timer', E('name', name), E('description', says), E('onstart', 'SetProperty(lumen.next.way,%s,home)' % way), E('onstart', 'ReplaceWindow(1149)'),
+		*[take(to, of) for to, of in takes], E('onstart', 'ReplaceWindow(1153)'), E('onstart', 'ClearProperty(lumen.next.way,home)'))
+	both = [('list.' + f, 'next.list.' + f) for f in ('title', 'query')]
+	return [Comment('More like this of a card of a full list, and back: the same page with another list (Custom_1149, lumen/nav.py)'), timer('lumen_like', 'The full list becomes the one of titles like one of its own', 'like', *both),
+	        timer('lumen_unlike', 'The full list becomes the one before', 'unlike', *both, *[('list.ref.' + f, 'next.list.ref.' + f) for f in CARD], *[('nav.' + f, 'next.at.' + f) for f in ('end', 'from', 'first', 'pos', 'focus')])]
 
 
 def peek_timer():

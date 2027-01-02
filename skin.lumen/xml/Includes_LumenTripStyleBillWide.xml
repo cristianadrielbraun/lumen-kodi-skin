@@ -1676,30 +1676,35 @@
 							</control>
 						</control>
 					</control>
-					<include content="L_ShapeRingBack">
-						<param name="x0" value="30" />
-						<param name="x1" value="1578" />
-						<param name="y0" value="200" />
-						<param name="y1" value="828" />
-						<param name="dx" value="0" />
-						<param name="dy" value="0" />
-						<param name="dx0" value="0" />
-						<param name="dx1" value="-1340" />
-						<param name="dy0" value="380" />
-						<param name="dy1" value="70" />
-						<param name="left" value="59" />
-						<param name="top" value="229" />
-						<param name="w" value="1522" />
-						<param name="h" value="602" />
-						<param name="line_x0" value="30" />
-						<param name="line_x1" value="1606" />
-						<param name="line_y0" value="200" />
-						<param name="line_y1" value="856" />
-						<param name="across" value="11.958,100" />
-						<param name="about_x" value="59.00,0" />
-						<param name="down" value="100,48.505" />
-						<param name="about_y" value="0,966.94" />
-					</include>
+					<control type="group">
+						<include content="L_RingFrom">
+							<param name="where" value="$EXP[L_TripRolls]" />
+						</include>
+						<include content="L_ShapeRingBack">
+							<param name="x0" value="30" />
+							<param name="x1" value="1578" />
+							<param name="y0" value="200" />
+							<param name="y1" value="828" />
+							<param name="dx" value="0" />
+							<param name="dy" value="0" />
+							<param name="dx0" value="0" />
+							<param name="dx1" value="-1340" />
+							<param name="dy0" value="380" />
+							<param name="dy1" value="70" />
+							<param name="left" value="59" />
+							<param name="top" value="229" />
+							<param name="w" value="1522" />
+							<param name="h" value="602" />
+							<param name="line_x0" value="30" />
+							<param name="line_x1" value="1606" />
+							<param name="line_y0" value="200" />
+							<param name="line_y1" value="856" />
+							<param name="across" value="11.958,100" />
+							<param name="about_x" value="59.00,0" />
+							<param name="down" value="100,48.505" />
+							<param name="about_y" value="0,966.94" />
+						</include>
+					</control>
 				</control>
 			</control>
 		</control>

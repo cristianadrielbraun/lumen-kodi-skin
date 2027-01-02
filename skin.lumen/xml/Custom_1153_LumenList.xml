@@ -12,9 +12,11 @@ its letters and a Filter button. Ids: 1170 posters, 1600 the letters, 1406 the f
 	<onunload condition="[Window.Next(1154) | Window.Next(1150)] + !String.StartsWith(Window(Home).Property(lumen.nav.focus),119)">$VAR[L_Run]action=nav_push&amp;page=1153&amp;focus=1170&amp;pos=$INFO[Container(1170).CurrentItem])</onunload>
 	<!-- another list than the last one: from its first title, not from the place that one was left at -->
 	<onload condition="!String.IsEqual(Window(Home).Property(lumen.list.shown),Window(Home).Property(lumen.list.query))">Control.SetFocus(1170,0,absolute)</onload>
+	<!-- More like this of a card always begins at its first title (not in Lite, where it is as any other list): tools/build_info_moves.py like_parts() -->
+	<onload condition="!Skin.HasSetting(lumen_lite) + $EXP[L_LikeAsked] + [Window.Previous(home) | Window.Previous(1149)]">Control.SetFocus(1170,0,absolute)</onload>
 	<!-- and once more when its cards are there: if the last list's first title is in this one too, Kodi has put the cursor on it there (lumen_nav_focus: tools/build_foundation.py) -->
-	<onload condition="!String.IsEqual(Window(Home).Property(lumen.list.shown),Window(Home).Property(lumen.list.query)) + String.IsEmpty(Window(Home).Property(lumen.nav.focus))">SetProperty(lumen.nav.pos,0,home)</onload>
-	<onload condition="!String.IsEqual(Window(Home).Property(lumen.list.shown),Window(Home).Property(lumen.list.query)) + String.IsEmpty(Window(Home).Property(lumen.nav.focus))">SetProperty(lumen.nav.focus,1170,home)</onload>
+	<onload condition="!String.IsEqual(Window(Home).Property(lumen.list.shown),Window(Home).Property(lumen.list.query)) + String.IsEmpty(Window(Home).Property(lumen.nav.focus)) + !String.IsEqual(Window(Home).Property(lumen.next.way),unlike)">SetProperty(lumen.nav.pos,0,home)</onload>
+	<onload condition="!String.IsEqual(Window(Home).Property(lumen.list.shown),Window(Home).Property(lumen.list.query)) + String.IsEmpty(Window(Home).Property(lumen.nav.focus)) + !String.IsEqual(Window(Home).Property(lumen.next.way),unlike)">SetProperty(lumen.nav.focus,1170,home)</onload>
 	<onunload condition="String.IsEqual(Window(Home).Property(lumen.nav.focus),1170)">ClearProperty(lumen.nav.focus,home)</onunload>
 	<onload>SetProperty(lumen.list.shown,$ESCINFO[Window(Home).Property(lumen.list.query)],home)</onload>
 	<onload>Skin.TimerStart(lumen_let_go)</onload>  <!-- the OK that opened this page, still held, is not a long press on its first card -->
@@ -29,7 +31,7 @@ its letters and a Filter button. Ids: 1170 posters, 1600 the letters, 1406 the f
 		<include content="L_Covered"><param name="by" value="$EXP[L_OverPage]" /></include>
 		<include>L_ShadedPage</include>
 		<include condition="!Skin.HasSetting(lumen_lite)">L_PageArt</include><include condition="!Skin.HasSetting(lumen_lite)">L_ListArtLeft</include>
-		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_HomePictureBack</include><include>L_ListOwn</include><include content="L_Backdrop"><param name="art" value="$VAR[L_ListFanart]" /></include></control>
+		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_HomePictureBack</include><include>L_ListOwn</include><include condition="!Skin.HasSetting(lumen_lite)">L_LikeHides</include><include content="L_Backdrop"><param name="art" value="$VAR[L_ListFanart]" /></include></control>
 		<control type="group">
 		<include condition="!Skin.HasSetting(lumen_lite)">L_ListHero</include><include>L_ListOwn</include>
 		<include content="L_HeroText">
@@ -41,6 +43,7 @@ its letters and a Filter button. Ids: 1170 posters, 1600 the letters, 1406 the f
 			<param name="plot" value="$INFO[Container(1170).ListItem.Property(plot)]" /><param name="scrolled" value="$VAR[L_ListPlotScrolled]" />
 		</include>
 		</control>
+		<include condition="!Skin.HasSetting(lumen_lite)">L_LikeHero</include>
 		<control type="label">
 			<left>40</left>
 			<top>40</top>
@@ -67,11 +70,13 @@ its letters and a Filter button. Ids: 1170 posters, 1600 the letters, 1406 the f
 				<param name="down" value="SetFocus($VAR[L_ListDown])" />  <!-- the letters and the filter of a list of what you have: tools/build_library_tab.py -->
 				<param name="back" value="noop" />  <!-- Kodi's own Back: the default Action(PreviousMenu) went back twice (the movie page's See all, then Home) -->
 			</include>
-			<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_RingBack</include><include condition="!Skin.HasSetting(lumen_lite)">L_ListRow</include><include>L_ListOwn</include><include condition="!Skin.HasSetting(lumen_lite)">L_ListFirst</include>
-				<include content="L_GlidePosters"><param name="set" value="1170" /><param name="next" value="Container(1170).OnNext" /><param name="prev" value="Container(1170).OnPrevious" /><param name="top" value="40" /><param name="shown" value="Control.HasFocus(1170) + Integer.IsGreater(Container(1170).NumItems,0)" /></include>
+			<include condition="!Skin.HasSetting(lumen_lite)">L_LikeGone</include><include condition="!Skin.HasSetting(lumen_lite)">L_LikeBeside</include>  <!-- the card that More like this is about, left of its list -->
+			<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_RingBack</include><include condition="!Skin.HasSetting(lumen_lite)">L_ListRow</include><include>L_ListOwn</include><include condition="!Skin.HasSetting(lumen_lite)">L_ListFirst</include><include condition="!Skin.HasSetting(lumen_lite)">L_LikeHides</include>
+				<include content="L_GlidePosters"><param name="set" value="1170" /><param name="next" value="Container(1170).OnNext" /><param name="prev" value="Container(1170).OnPrevious" /><param name="top" value="40" /><param name="shown" value="Control.HasFocus(1170) + Integer.IsGreater(Container(1170).NumItems,0) + [Skin.HasSetting(lumen_lite) | !$EXP[L_LikeAsked]]" /></include>
 			</control>
+			<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_RingBack</include><include condition="!Skin.HasSetting(lumen_lite)">L_LikeHides</include><include condition="!Skin.HasSetting(lumen_lite)">L_GlideLike</include></control>  <!-- the ring of such a list: it comes from that card, in front of titles that are still fading in -->
 		</control>
-		<include condition="!Skin.HasSetting(lumen_lite)">L_ListCard</include>  <!-- over the row: the card that was chosen, until the list's own first one takes over -->
+		<include condition="!Skin.HasSetting(lumen_lite)">L_LikeBack</include><include condition="!Skin.HasSetting(lumen_lite)">L_ListCard</include>  <!-- over the row: the card that was chosen, until the list's own first one takes over -->
 		<include>L_ListTools</include>
 		<include condition="!Skin.HasSetting(lumen_lite)">L_CardsBack</include><include condition="!Skin.HasSetting(lumen_lite)">L_FilmLeft</include><include condition="!Skin.HasSetting(lumen_lite)">L_ShowLeft</include>
 		</control>

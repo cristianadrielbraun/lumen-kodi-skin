@@ -2359,18 +2359,29 @@
 				<effect type="fade" start="100" end="100" time="470" />
 			</animation>
 			<control type="group">
-				<animation type="Conditional" condition="$EXP[L_TripRolls]">
+				<animation type="Conditional" condition="$EXP[L_TripRolls] + !$EXP[L_TripLiked]">
 					<effect type="fade" start="0" end="100" time="200" delay="90" />
 					<effect type="slide" start="110,0" end="0,0" time="320" tween="cubic" easing="in" />
+				</animation>
+				<animation type="Conditional" condition="$EXP[L_TripRolls] + $EXP[L_TripLiked]">
+					<effect type="fade" start="0" end="100" time="140" />
+				</animation>
+				<animation type="Conditional" condition="$EXP[L_TripLiked]">
+					<effect type="slide" start="0,0" end="276,0" time="0" />
+				</animation>
+				<animation type="Conditional" condition="$EXP[L_TripLiked] + !String.IsEmpty(Window(Home).Property(lumen.trip.moved))">
+					<effect type="slide" start="0,0" end="-248,0" time="0" />
 				</animation>
 				<control type="group">
 					<left>20</left>
 					<top>570</top>
 					<width>248</width>
 					<height>370</height>
+					<visible>![$EXP[L_TripLiked] + !String.IsEmpty(Window(Home).Property(lumen.trip.moved))]</visible>
 					<include content="L_CardOut_poster">
 						<param name="c" value="0" />
 						<param name="d" value="1" />
+						<param name="ring" value="!$EXP[L_TripLiked]" />
 					</include>
 				</control>
 				<control type="group">
@@ -2381,6 +2392,7 @@
 					<include content="L_CardOut_poster">
 						<param name="c" value="1" />
 						<param name="d" value="2" />
+						<param name="ring" value="!$EXP[L_TripLiked]" />
 					</include>
 				</control>
 				<control type="group">
@@ -2391,6 +2403,7 @@
 					<include content="L_CardOut_poster">
 						<param name="c" value="2" />
 						<param name="d" value="3" />
+						<param name="ring" value="!$EXP[L_TripLiked]" />
 					</include>
 				</control>
 				<control type="group">
@@ -2401,6 +2414,7 @@
 					<include content="L_CardOut_poster">
 						<param name="c" value="3" />
 						<param name="d" value="4" />
+						<param name="ring" value="!$EXP[L_TripLiked]" />
 					</include>
 				</control>
 				<control type="group">
@@ -2411,6 +2425,7 @@
 					<include content="L_CardOut_poster">
 						<param name="c" value="4" />
 						<param name="d" value="5" />
+						<param name="ring" value="!$EXP[L_TripLiked]" />
 					</include>
 				</control>
 				<control type="group">
@@ -2421,6 +2436,7 @@
 					<include content="L_CardOut_poster">
 						<param name="c" value="5" />
 						<param name="d" value="6" />
+						<param name="ring" value="!$EXP[L_TripLiked]" />
 					</include>
 				</control>
 				<control type="group">
@@ -2431,6 +2447,7 @@
 					<include content="L_CardOut_poster">
 						<param name="c" value="6" />
 						<param name="d" value="7" />
+						<param name="ring" value="!$EXP[L_TripLiked]" />
 					</include>
 				</control>
 				<control type="group">
@@ -2441,7 +2458,21 @@
 					<include content="L_CardOut_poster">
 						<param name="c" value="7" />
 						<param name="d" value="8" />
+						<param name="ring" value="!$EXP[L_TripLiked]" />
 					</include>
+				</control>
+			</control>
+			<control type="group">
+				<visible>$EXP[L_TripLiked]</visible>
+				<animation type="Conditional" condition="$EXP[L_TripRolls]">
+					<effect type="fade" start="0" end="100" time="120" />
+				</animation>
+				<control type="image">
+					<left>26</left>
+					<top>576</top>
+					<width>248</width>
+					<height>358</height>
+					<texture>lumen/card_like.png</texture>
 				</control>
 			</control>
 		</control>
@@ -3206,15 +3237,20 @@
 					<effect type="slide" start="0,0" end="-432,354" time="380" tween="cubic" easing="in" />
 				</animation>
 				<control type="group">
-					<animation type="Conditional" condition="!Skin.HasSetting(lumen_no_zoom)">
-						<effect type="zoom" start="100" end="105" time="1" center="130,100" />
-					</animation>
-					<control type="image">
-						<left>10</left>
-						<top>10</top>
-						<width>240</width>
-						<height>350</height>
-						<texture>lumen/ring_poster.png</texture>
+					<include content="L_RingFrom">
+						<param name="where" value="$EXP[L_TripRolls]" />
+					</include>
+					<control type="group">
+						<animation type="Conditional" condition="!Skin.HasSetting(lumen_no_zoom)">
+							<effect type="zoom" start="100" end="105" time="1" center="130,100" />
+						</animation>
+						<control type="image">
+							<left>10</left>
+							<top>10</top>
+							<width>240</width>
+							<height>350</height>
+							<texture>lumen/ring_poster.png</texture>
+						</control>
 					</control>
 				</control>
 			</control>
@@ -3226,15 +3262,20 @@
 					<effect type="slide" start="0,0" end="-710,354" time="380" tween="cubic" easing="in" />
 				</animation>
 				<control type="group">
-					<animation type="Conditional" condition="!Skin.HasSetting(lumen_no_zoom)">
-						<effect type="zoom" start="100" end="105" time="1" center="130,100" />
-					</animation>
-					<control type="image">
-						<left>10</left>
-						<top>10</top>
-						<width>240</width>
-						<height>350</height>
-						<texture>lumen/ring_poster.png</texture>
+					<include content="L_RingFrom">
+						<param name="where" value="$EXP[L_TripRolls]" />
+					</include>
+					<control type="group">
+						<animation type="Conditional" condition="!Skin.HasSetting(lumen_no_zoom)">
+							<effect type="zoom" start="100" end="105" time="1" center="130,100" />
+						</animation>
+						<control type="image">
+							<left>10</left>
+							<top>10</top>
+							<width>240</width>
+							<height>350</height>
+							<texture>lumen/ring_poster.png</texture>
+						</control>
 					</control>
 				</control>
 			</control>
@@ -3246,15 +3287,20 @@
 					<effect type="slide" start="0,0" end="-988,354" time="380" tween="cubic" easing="in" />
 				</animation>
 				<control type="group">
-					<animation type="Conditional" condition="!Skin.HasSetting(lumen_no_zoom)">
-						<effect type="zoom" start="100" end="105" time="1" center="130,100" />
-					</animation>
-					<control type="image">
-						<left>10</left>
-						<top>10</top>
-						<width>240</width>
-						<height>350</height>
-						<texture>lumen/ring_poster.png</texture>
+					<include content="L_RingFrom">
+						<param name="where" value="$EXP[L_TripRolls]" />
+					</include>
+					<control type="group">
+						<animation type="Conditional" condition="!Skin.HasSetting(lumen_no_zoom)">
+							<effect type="zoom" start="100" end="105" time="1" center="130,100" />
+						</animation>
+						<control type="image">
+							<left>10</left>
+							<top>10</top>
+							<width>240</width>
+							<height>350</height>
+							<texture>lumen/ring_poster.png</texture>
+						</control>
 					</control>
 				</control>
 			</control>
@@ -3266,15 +3312,20 @@
 					<effect type="slide" start="0,0" end="-1266,354" time="380" tween="cubic" easing="in" />
 				</animation>
 				<control type="group">
-					<animation type="Conditional" condition="!Skin.HasSetting(lumen_no_zoom)">
-						<effect type="zoom" start="100" end="105" time="1" center="130,100" />
-					</animation>
-					<control type="image">
-						<left>10</left>
-						<top>10</top>
-						<width>240</width>
-						<height>350</height>
-						<texture>lumen/ring_poster.png</texture>
+					<include content="L_RingFrom">
+						<param name="where" value="$EXP[L_TripRolls]" />
+					</include>
+					<control type="group">
+						<animation type="Conditional" condition="!Skin.HasSetting(lumen_no_zoom)">
+							<effect type="zoom" start="100" end="105" time="1" center="130,100" />
+						</animation>
+						<control type="image">
+							<left>10</left>
+							<top>10</top>
+							<width>240</width>
+							<height>350</height>
+							<texture>lumen/ring_poster.png</texture>
+						</control>
 					</control>
 				</control>
 			</control>
@@ -3286,15 +3337,20 @@
 					<effect type="slide" start="0,0" end="-1544,354" time="380" tween="cubic" easing="in" />
 				</animation>
 				<control type="group">
-					<animation type="Conditional" condition="!Skin.HasSetting(lumen_no_zoom)">
-						<effect type="zoom" start="100" end="105" time="1" center="130,100" />
-					</animation>
-					<control type="image">
-						<left>10</left>
-						<top>10</top>
-						<width>240</width>
-						<height>350</height>
-						<texture>lumen/ring_poster.png</texture>
+					<include content="L_RingFrom">
+						<param name="where" value="$EXP[L_TripRolls]" />
+					</include>
+					<control type="group">
+						<animation type="Conditional" condition="!Skin.HasSetting(lumen_no_zoom)">
+							<effect type="zoom" start="100" end="105" time="1" center="130,100" />
+						</animation>
+						<control type="image">
+							<left>10</left>
+							<top>10</top>
+							<width>240</width>
+							<height>350</height>
+							<texture>lumen/ring_poster.png</texture>
+						</control>
 					</control>
 				</control>
 			</control>
@@ -3306,15 +3362,20 @@
 					<effect type="slide" start="0,0" end="-432,-18" time="380" tween="cubic" easing="in" />
 				</animation>
 				<control type="group">
-					<animation type="Conditional" condition="!Skin.HasSetting(lumen_no_zoom)">
-						<effect type="zoom" start="100" end="105" time="1" center="130,100" />
-					</animation>
-					<control type="image">
-						<left>10</left>
-						<top>10</top>
-						<width>240</width>
-						<height>350</height>
-						<texture>lumen/ring_poster.png</texture>
+					<include content="L_RingFrom">
+						<param name="where" value="$EXP[L_TripRolls]" />
+					</include>
+					<control type="group">
+						<animation type="Conditional" condition="!Skin.HasSetting(lumen_no_zoom)">
+							<effect type="zoom" start="100" end="105" time="1" center="130,100" />
+						</animation>
+						<control type="image">
+							<left>10</left>
+							<top>10</top>
+							<width>240</width>
+							<height>350</height>
+							<texture>lumen/ring_poster.png</texture>
+						</control>
 					</control>
 				</control>
 			</control>
@@ -3326,15 +3387,20 @@
 					<effect type="slide" start="0,0" end="-710,-18" time="380" tween="cubic" easing="in" />
 				</animation>
 				<control type="group">
-					<animation type="Conditional" condition="!Skin.HasSetting(lumen_no_zoom)">
-						<effect type="zoom" start="100" end="105" time="1" center="130,100" />
-					</animation>
-					<control type="image">
-						<left>10</left>
-						<top>10</top>
-						<width>240</width>
-						<height>350</height>
-						<texture>lumen/ring_poster.png</texture>
+					<include content="L_RingFrom">
+						<param name="where" value="$EXP[L_TripRolls]" />
+					</include>
+					<control type="group">
+						<animation type="Conditional" condition="!Skin.HasSetting(lumen_no_zoom)">
+							<effect type="zoom" start="100" end="105" time="1" center="130,100" />
+						</animation>
+						<control type="image">
+							<left>10</left>
+							<top>10</top>
+							<width>240</width>
+							<height>350</height>
+							<texture>lumen/ring_poster.png</texture>
+						</control>
 					</control>
 				</control>
 			</control>
@@ -3346,15 +3412,20 @@
 					<effect type="slide" start="0,0" end="-988,-18" time="380" tween="cubic" easing="in" />
 				</animation>
 				<control type="group">
-					<animation type="Conditional" condition="!Skin.HasSetting(lumen_no_zoom)">
-						<effect type="zoom" start="100" end="105" time="1" center="130,100" />
-					</animation>
-					<control type="image">
-						<left>10</left>
-						<top>10</top>
-						<width>240</width>
-						<height>350</height>
-						<texture>lumen/ring_poster.png</texture>
+					<include content="L_RingFrom">
+						<param name="where" value="$EXP[L_TripRolls]" />
+					</include>
+					<control type="group">
+						<animation type="Conditional" condition="!Skin.HasSetting(lumen_no_zoom)">
+							<effect type="zoom" start="100" end="105" time="1" center="130,100" />
+						</animation>
+						<control type="image">
+							<left>10</left>
+							<top>10</top>
+							<width>240</width>
+							<height>350</height>
+							<texture>lumen/ring_poster.png</texture>
+						</control>
 					</control>
 				</control>
 			</control>
@@ -3366,15 +3437,20 @@
 					<effect type="slide" start="0,0" end="-1266,-18" time="380" tween="cubic" easing="in" />
 				</animation>
 				<control type="group">
-					<animation type="Conditional" condition="!Skin.HasSetting(lumen_no_zoom)">
-						<effect type="zoom" start="100" end="105" time="1" center="130,100" />
-					</animation>
-					<control type="image">
-						<left>10</left>
-						<top>10</top>
-						<width>240</width>
-						<height>350</height>
-						<texture>lumen/ring_poster.png</texture>
+					<include content="L_RingFrom">
+						<param name="where" value="$EXP[L_TripRolls]" />
+					</include>
+					<control type="group">
+						<animation type="Conditional" condition="!Skin.HasSetting(lumen_no_zoom)">
+							<effect type="zoom" start="100" end="105" time="1" center="130,100" />
+						</animation>
+						<control type="image">
+							<left>10</left>
+							<top>10</top>
+							<width>240</width>
+							<height>350</height>
+							<texture>lumen/ring_poster.png</texture>
+						</control>
 					</control>
 				</control>
 			</control>
@@ -3386,15 +3462,20 @@
 					<effect type="slide" start="0,0" end="-1544,-18" time="380" tween="cubic" easing="in" />
 				</animation>
 				<control type="group">
-					<animation type="Conditional" condition="!Skin.HasSetting(lumen_no_zoom)">
-						<effect type="zoom" start="100" end="105" time="1" center="130,100" />
-					</animation>
-					<control type="image">
-						<left>10</left>
-						<top>10</top>
-						<width>240</width>
-						<height>350</height>
-						<texture>lumen/ring_poster.png</texture>
+					<include content="L_RingFrom">
+						<param name="where" value="$EXP[L_TripRolls]" />
+					</include>
+					<control type="group">
+						<animation type="Conditional" condition="!Skin.HasSetting(lumen_no_zoom)">
+							<effect type="zoom" start="100" end="105" time="1" center="130,100" />
+						</animation>
+						<control type="image">
+							<left>10</left>
+							<top>10</top>
+							<width>240</width>
+							<height>350</height>
+							<texture>lumen/ring_poster.png</texture>
+						</control>
 					</control>
 				</control>
 			</control>
