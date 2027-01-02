@@ -23,6 +23,13 @@
 	<onunload condition="[[ControlGroup(5).HasFocus()] + [Integer.IsGreater(Container(5).Position,5)] + ![Integer.IsGreater(Container(5).Position,6)]]">SetProperty(lumen.settings.light,row.6,home)</onunload>
 	<onunload condition="[[ControlGroup(5).HasFocus()] + [Integer.IsGreater(Container(5).Position,6)] + ![Integer.IsGreater(Container(5).Position,7)]]">SetProperty(lumen.settings.light,row.7,home)</onunload>
 	<onunload condition="[[ControlGroup(5).HasFocus()] + [Integer.IsGreater(Container(5).Position,7)]]">SetProperty(lumen.settings.light,row.8,home)</onunload>
+	<onunload condition="Window.Next(home) + String.IsEmpty(Window(Home).Property(lumen.building)) + Window.IsActive(systemsettings)">SetProperty(lumen.settings.light,system,home)</onunload>
+	<onunload condition="Window.Next(home) + String.IsEmpty(Window(Home).Property(lumen.building)) + Window.IsActive(servicesettings)">SetProperty(lumen.settings.light,services,home)</onunload>
+	<onunload condition="Window.Next(home) + String.IsEmpty(Window(Home).Property(lumen.building)) + Window.IsActive(pvrsettings)">SetProperty(lumen.settings.light,tv,home)</onunload>
+	<onunload condition="Window.Next(home) + String.IsEmpty(Window(Home).Property(lumen.building)) + Window.IsActive(playersettings)">SetProperty(lumen.settings.light,player,home)</onunload>
+	<onunload condition="Window.Next(home) + String.IsEmpty(Window(Home).Property(lumen.building)) + Window.IsActive(mediasettings)">SetProperty(lumen.settings.light,media,home)</onunload>
+	<onunload condition="Window.Next(home) + String.IsEmpty(Window(Home).Property(lumen.building)) + Window.IsActive(interfacesettings)">SetProperty(lumen.settings.light,interface,home)</onunload>
+	<onunload condition="Window.Next(home) + String.IsEmpty(Window(Home).Property(lumen.building)) + Window.IsActive(gamesettings)">SetProperty(lumen.settings.light,games,home)</onunload>
 	<onload condition="[!Skin.TimerIsRunning(lumen_home)]">SetProperty(lumen.building,$INFO[System.CurrentControlID],home)</onload>
 	<onload condition="[!Skin.TimerIsRunning(lumen_home)]">Skin.TimerStart(lumen_home)</onload>
 	<onload condition="[!Skin.TimerIsRunning(lumen_home)]">ActivateWindow(home)</onload>
@@ -89,6 +96,10 @@
 			<selectedcolor>lumen_text_dim</selectedcolor>
 			<aligny>center</aligny>
 			<label>$LOCALIZE[5]</label>
+			<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+				<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+				<effect type="slide" start="0,0" end="0,13" time="140" tween="sine" easing="in" />
+			</animation>
 		</control>
 		<control type="label">
 			<left>1380</left>
@@ -115,6 +126,10 @@
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
 				<effect type="slide" start="0,0" end="0,90" time="320" tween="cubic" easing="in" />
 			</animation>
+			<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+				<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+				<effect type="slide" start="0,0" end="0,13" time="140" tween="sine" easing="in" />
+			</animation>
 		</control>
 		<control type="textbox" id="6">
 			<left>1340</left>
@@ -131,6 +146,10 @@
 				<effect type="fade" start="100" end="0" time="200" delay="80" />
 				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
 			</animation>
+			<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+				<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+				<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+			</animation>
 		</control>
 		<control type="group">
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
@@ -143,6 +162,10 @@
 				<param name="lands" value="Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))" />
 				<param name="travels" value="true" />
 			</include>
+			<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+				<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+				<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+			</animation>
 		</control>
 		<control type="group">
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
@@ -154,6 +177,10 @@
 				<param name="odd" value="[[![ControlGroup(5).HasFocus() | ControlGroup(9001).HasFocus() | ControlGroup(9002).HasFocus()]] + Integer.IsOdd(Container(3).CurrentItem)] | [![![ControlGroup(5).HasFocus() | ControlGroup(9001).HasFocus() | ControlGroup(9002).HasFocus()]] + true]" />
 				<param name="even" value="[[![ControlGroup(5).HasFocus() | ControlGroup(9001).HasFocus() | ControlGroup(9002).HasFocus()]] + Integer.IsEven(Container(3).CurrentItem)] | [![![ControlGroup(5).HasFocus() | ControlGroup(9001).HasFocus() | ControlGroup(9002).HasFocus()]] + true]" />
 			</include>
+			<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+				<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+				<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+			</animation>
 		</control>
 		<control type="group">
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
@@ -164,6 +191,10 @@
 				<param name="set" value="8" />
 				<param name="when" value="![ControlGroup(5).HasFocus() | ControlGroup(9001).HasFocus() | ControlGroup(9002).HasFocus()]" />
 			</include>
+			<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+				<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+				<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+			</animation>
 		</control>
 		<control type="group">
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
@@ -174,6 +205,10 @@
 				<param name="set" value="0" />
 				<param name="when" value="![![ControlGroup(5).HasFocus() | ControlGroup(9001).HasFocus() | ControlGroup(9002).HasFocus()]]" />
 			</include>
+			<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+				<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+				<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+			</animation>
 		</control>
 		<control type="group">
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
@@ -193,6 +228,10 @@
 				<param name="at7" value="Integer.IsGreater(Container(5).Position,6)" />
 				<param name="at8" value="Integer.IsGreater(Container(5).Position,7)" />
 			</include>
+			<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+				<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+				<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+			</animation>
 		</control>
 		<control type="group">
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
@@ -212,6 +251,10 @@
 				<param name="at7" value="Integer.IsGreater(Container(5).Position,6)" />
 				<param name="at8" value="Integer.IsGreater(Container(5).Position,7)" />
 			</include>
+			<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+				<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+				<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+			</animation>
 		</control>
 		<include content="L_TabWay" condition="!Skin.HasSetting(lumen_lite)">
 			<param name="of" value="3" />
@@ -222,31 +265,37 @@
 			<param name="odd" value="[ControlGroup(5).HasFocus() + Integer.IsOdd(Container(5).CurrentItem)] | [![ControlGroup(5).HasFocus()] + ControlGroup(5).HasFocus() | ControlGroup(9001).HasFocus() | ControlGroup(9002).HasFocus()]" />
 			<param name="even" value="[ControlGroup(5).HasFocus() + Integer.IsEven(Container(5).CurrentItem)] | [![ControlGroup(5).HasFocus()] + ControlGroup(5).HasFocus() | ControlGroup(9001).HasFocus() | ControlGroup(9002).HasFocus()]" />
 		</include>
-		<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
-			<param name="of" value="5" />
-			<param name="left" value="40" />
-			<param name="top" value="318" />
-			<param name="w" value="1240" />
-			<param name="h" value="76" />
-			<param name="at" value="Position" />
-			<param name="by" value="0,80" />
-			<param name="first" value="Integer.IsEqual(Container(5).CurrentItem,1) + Control.IsVisible(-80) + !Control.HasFocus(-80)" />
-			<param name="texture" value="lumen/list_pill.png" />
-			<param name="colour" value="lumen_focus" />
-			<param name="border" value="32" />
-			<param name="shown" value="ControlGroup(5).HasFocus()" />
-			<param name="group" value="true" />
-			<param name="waits" value="true" />
-			<param name="comes" value="ControlGroup(5).HasFocus() | ControlGroup(9001).HasFocus() | ControlGroup(9002).HasFocus()" />
-		</include>
-		<include content="L_SwitchMoves" condition="!Skin.HasSetting(lumen_lite)">
-			<param name="of" value="5" />
-			<param name="left" value="1172" />
-			<param name="top" value="336" />
-			<param name="by" value="0,80" />
-			<param name="first" value="Integer.IsEqual(Container(5).CurrentItem,1) + Control.IsVisible(-80) + !Control.HasFocus(-80)" />
-			<param name="shown" value="ControlGroup(5).HasFocus()" />
-		</include>
+		<control type="group">
+			<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+				<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+				<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+			</animation>
+			<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="of" value="5" />
+				<param name="left" value="40" />
+				<param name="top" value="318" />
+				<param name="w" value="1240" />
+				<param name="h" value="76" />
+				<param name="at" value="Position" />
+				<param name="by" value="0,80" />
+				<param name="first" value="Integer.IsEqual(Container(5).CurrentItem,1) + Control.IsVisible(-80) + !Control.HasFocus(-80)" />
+				<param name="texture" value="lumen/list_pill.png" />
+				<param name="colour" value="lumen_focus" />
+				<param name="border" value="32" />
+				<param name="shown" value="ControlGroup(5).HasFocus()" />
+				<param name="group" value="true" />
+				<param name="waits" value="true" />
+				<param name="comes" value="ControlGroup(5).HasFocus() | ControlGroup(9001).HasFocus() | ControlGroup(9002).HasFocus()" />
+			</include>
+			<include content="L_SwitchMoves" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="of" value="5" />
+				<param name="left" value="1172" />
+				<param name="top" value="336" />
+				<param name="by" value="0,80" />
+				<param name="first" value="Integer.IsEqual(Container(5).CurrentItem,1) + Control.IsVisible(-80) + !Control.HasFocus(-80)" />
+				<param name="shown" value="ControlGroup(5).HasFocus()" />
+			</include>
+		</control>
 		<control type="grouplist" id="5">
 			<left>40</left>
 			<top>318</top>
@@ -267,30 +316,46 @@
 				<effect type="slide" start="0,0" end="0,28" time="320" tween="cubic" easing="in" />
 				<effect type="zoom" start="100" end="100,112" time="320" center="40,318" tween="cubic" easing="in" />
 			</animation>
+			<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+				<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+				<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+			</animation>
 		</control>
 		<include content="L_TabWas" condition="!Skin.HasSetting(lumen_lite)">
 			<param name="of" value="3" />
 			<param name="set" value="3" />
 		</include>
 		<include content="L_Wave" condition="!Skin.HasSetting(lumen_lite)" />
-		<include content="L_LightIn5" condition="!Skin.HasSetting(lumen_lite) + String.StartsWith(System.Language,English)">
-			<param name="at0" value="Window.IsActive(playersettings)" />
-			<param name="at1" value="Window.IsActive(mediasettings)" />
-			<param name="at2" value="Window.IsActive(interfacesettings)" />
-			<param name="at3" value="Window.IsActive(systemsettings)" />
-			<param name="at4" value="Window.IsActive(servicesettings)" />
-			<param name="at5" value="Window.IsActive(pvrsettings)" />
-			<param name="at6" value="Window.IsActive(gamesettings)" />
-		</include>
-		<include content="L_LightIn4" condition="!Skin.HasSetting(lumen_lite) + !String.StartsWith(System.Language,English)">
-			<param name="at0" value="Window.IsActive(playersettings)" />
-			<param name="at1" value="Window.IsActive(mediasettings)" />
-			<param name="at2" value="Window.IsActive(interfacesettings)" />
-			<param name="at3" value="Window.IsActive(systemsettings)" />
-			<param name="at4" value="Window.IsActive(servicesettings)" />
-			<param name="at5" value="Window.IsActive(pvrsettings)" />
-			<param name="at6" value="Window.IsActive(gamesettings)" />
-		</include>
+		<control type="group">
+			<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+				<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+				<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+			</animation>
+			<include content="L_LightIn5" condition="!Skin.HasSetting(lumen_lite) + String.StartsWith(System.Language,English)">
+				<param name="at0" value="Window.IsActive(playersettings)" />
+				<param name="at1" value="Window.IsActive(mediasettings)" />
+				<param name="at2" value="Window.IsActive(interfacesettings)" />
+				<param name="at3" value="Window.IsActive(systemsettings)" />
+				<param name="at4" value="Window.IsActive(servicesettings)" />
+				<param name="at5" value="Window.IsActive(pvrsettings)" />
+				<param name="at6" value="Window.IsActive(gamesettings)" />
+			</include>
+		</control>
+		<control type="group">
+			<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+				<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+				<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+			</animation>
+			<include content="L_LightIn4" condition="!Skin.HasSetting(lumen_lite) + !String.StartsWith(System.Language,English)">
+				<param name="at0" value="Window.IsActive(playersettings)" />
+				<param name="at1" value="Window.IsActive(mediasettings)" />
+				<param name="at2" value="Window.IsActive(interfacesettings)" />
+				<param name="at3" value="Window.IsActive(systemsettings)" />
+				<param name="at4" value="Window.IsActive(servicesettings)" />
+				<param name="at5" value="Window.IsActive(pvrsettings)" />
+				<param name="at6" value="Window.IsActive(gamesettings)" />
+			</include>
+		</control>
 		<control type="grouplist" id="3">
 			<left>40</left>
 			<top>232</top>
@@ -307,6 +372,10 @@
 				<effect type="fade" start="100" end="0" time="200" delay="80" />
 				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
 			</animation>
+			<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+				<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+				<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+			</animation>
 		</control>
 		<control type="group">
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
@@ -319,6 +388,10 @@
 				<param name="top" value="322" />
 				<param name="height" value="S_by80n708" />
 			</include>
+			<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+				<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+				<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+			</animation>
 		</control>
 		<control type="grouplist" id="9001">
 			<left>1340</left>
@@ -358,6 +431,10 @@
 				<effect type="fade" start="100" end="0" time="200" delay="80" />
 				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
 			</animation>
+			<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+				<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+				<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+			</animation>
 		</control>
 		<!-- its light -->
 		<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
@@ -373,6 +450,10 @@
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
 				<effect type="fade" start="100" end="0" time="200" delay="80" />
 				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
+			</animation>
+				<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+				<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+				<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
 			</animation>
 				<control type="button">
 					<include content="L_Tapped"><param name="id" value="20" /></include>
@@ -409,6 +490,10 @@
 				<effect type="fade" start="100" end="0" time="200" delay="80" />
 				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
 			</animation>
+				<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+				<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+				<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+			</animation>
 				<control type="button">
 					<include content="L_Tapped"><param name="id" value="20" /></include>
 					<enable>false</enable>
@@ -441,6 +526,10 @@
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
 				<effect type="fade" start="100" end="0" time="200" delay="80" />
 				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
+			</animation>
+				<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+				<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+				<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
 			</animation>
 				<control type="button">
 					<include content="L_Tapped"><param name="id" value="20" /></include>
@@ -477,6 +566,10 @@
 				<effect type="fade" start="100" end="0" time="200" delay="80" />
 				<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
 			</animation>
+				<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+				<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+				<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+			</animation>
 				<control type="button">
 					<include content="L_Tapped"><param name="id" value="20" /></include>
 					<enable>false</enable>
@@ -499,7 +592,13 @@
 			</control>
 		</include>
 		<!-- /light -->
-		<include content="L_Leaves2" condition="!Skin.HasSetting(lumen_lite)" />
+		<control type="group">
+			<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+				<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+				<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+			</animation>
+			<include content="L_Leaves2" condition="!Skin.HasSetting(lumen_lite)" />
+		</control>
 		<control type="togglebutton" id="10">
 			<include condition="String.StartsWith(System.Language,English)">L_TabPlace5</include>
 			<include condition="!String.StartsWith(System.Language,English)">L_TabPlace4</include>

@@ -431,8 +431,10 @@ def rows_light(c, beside):
 	if any('lumen/switch_on.png' in getattr(f, 'children', ()) for k in rows_ for f in k.children) or any(getattr(f, 'attrs', {}).get('content') == 'L_SettingToggle' for k in shared for f in k.children):
 		switched.append(of)
 		turns_ = [switch_moves(of, *place, step, has, getattr(c, 'first', 'false'))]
-	return [clocks, row_light(of, int(child(c, 'left') or 0), int(child(c, 'top') or 0), int(child(c, 'width')), h, ('Position', '0,%d' % (h + int(child(c, 'itemgap') or 0))),
-	                 shown='ControlGroup(%s).HasFocus()' % of, first=getattr(c, 'first', 'false'), comes=comes, group=True), *turns_]
+	lights = [row_light(of, int(child(c, 'left') or 0), int(child(c, 'top') or 0), int(child(c, 'width')), h, ('Position', '0,%d' % (h + int(child(c, 'itemgap') or 0))),
+	                    shown='ControlGroup(%s).HasFocus()' % of, first=getattr(c, 'first', 'false'), comes=comes, group=True), *turns_]
+	moves = getattr(c, 'moves', None)
+	return [clocks, *([control('group', *moves, *lights)] if moves else lights)]
 
 
 def copies(grouplist, *templates, first='false', comes=None):

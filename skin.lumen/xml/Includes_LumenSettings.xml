@@ -14,6 +14,10 @@
 				<param name="top" value="322" />
 				<param name="height" value="708" />
 			</include>
+			<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+				<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+				<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+			</animation>
 		</control>
 		<control type="group">
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
@@ -27,6 +31,10 @@
 				<param name="top" value="322" />
 				<param name="height" value="708" />
 			</include>
+			<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+				<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+				<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+			</animation>
 		</control>
 		<control type="group">
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
@@ -40,6 +48,10 @@
 				<param name="top" value="322" />
 				<param name="height" value="708" />
 			</include>
+			<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+				<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+				<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+			</animation>
 		</control>
 	</include>
 	<include name="L_LumenBars_home">
@@ -55,6 +67,10 @@
 				<param name="top" value="322" />
 				<param name="height" value="708" />
 			</include>
+			<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+				<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+				<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+			</animation>
 		</control>
 		<control type="group">
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
@@ -68,6 +84,10 @@
 				<param name="top" value="322" />
 				<param name="height" value="708" />
 			</include>
+			<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+				<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+				<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+			</animation>
 		</control>
 		<control type="group">
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
@@ -81,6 +101,10 @@
 				<param name="top" value="322" />
 				<param name="height" value="708" />
 			</include>
+			<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+				<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+				<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+			</animation>
 		</control>
 	</include>
 	<include name="L_LumenBars_appearance">
@@ -96,6 +120,10 @@
 				<param name="top" value="322" />
 				<param name="height" value="708" />
 			</include>
+			<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+				<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+				<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+			</animation>
 		</control>
 		<control type="group">
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
@@ -109,6 +137,10 @@
 				<param name="top" value="322" />
 				<param name="height" value="708" />
 			</include>
+			<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+				<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+				<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+			</animation>
 		</control>
 	</include>
 	<include name="L_LumenBars_playback">
@@ -124,6 +156,10 @@
 				<param name="top" value="322" />
 				<param name="height" value="708" />
 			</include>
+			<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+				<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+				<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+			</animation>
 		</control>
 		<control type="group">
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
@@ -137,6 +173,10 @@
 				<param name="top" value="322" />
 				<param name="height" value="708" />
 			</include>
+			<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+				<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+				<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+			</animation>
 		</control>
 		<control type="group">
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
@@ -150,6 +190,10 @@
 				<param name="top" value="322" />
 				<param name="height" value="708" />
 			</include>
+			<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+				<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+				<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+			</animation>
 		</control>
 		<control type="group">
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
@@ -163,6 +207,10 @@
 				<param name="top" value="322" />
 				<param name="height" value="708" />
 			</include>
+			<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+				<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+				<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+			</animation>
 		</control>
 	</include>
 	<include name="L_LumenBars_subtitles">
@@ -178,6 +226,10 @@
 				<param name="top" value="322" />
 				<param name="height" value="708" />
 			</include>
+			<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+				<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+				<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+			</animation>
 		</control>
 		<control type="group">
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
@@ -191,6 +243,10 @@
 				<param name="top" value="322" />
 				<param name="height" value="708" />
 			</include>
+			<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+				<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+				<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+			</animation>
 		</control>
 	</include>
 	<include name="L_LumenBars_downloads">
@@ -206,6 +262,10 @@
 				<param name="top" value="322" />
 				<param name="height" value="708" />
 			</include>
+			<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+				<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+				<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+			</animation>
 		</control>
 		<control type="group">
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
@@ -219,6 +279,10 @@
 				<param name="top" value="322" />
 				<param name="height" value="708" />
 			</include>
+			<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+				<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+				<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+			</animation>
 		</control>
 		<control type="group">
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
@@ -232,6 +296,10 @@
 				<param name="top" value="322" />
 				<param name="height" value="708" />
 			</include>
+			<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+				<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+				<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+			</animation>
 		</control>
 		<control type="group">
 			<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
@@ -245,6 +313,10 @@
 				<param name="top" value="322" />
 				<param name="height" value="708" />
 			</include>
+			<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+				<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+				<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+			</animation>
 		</control>
 	</include>
 	<include name="L_LumenLook">

@@ -28,6 +28,7 @@
 	<constant name="S_high170">170</constant>
 	<constant name="S_high221">221</constant>
 	<constant name="S_high230">230</constant>
+	<constant name="S_high24">24</constant>
 	<constant name="S_high243">243</constant>
 	<constant name="S_high259">259</constant>
 	<constant name="S_high275">275</constant>
@@ -71,6 +72,7 @@
 	<constant name="S_right1130">1890</constant>
 	<constant name="S_right1131">1891</constant>
 	<constant name="S_right1191">1951</constant>
+	<constant name="S_right120">880</constant>
 	<constant name="S_right1200">1960</constant>
 	<constant name="S_right1264">2024</constant>
 	<constant name="S_right1280">2040</constant>

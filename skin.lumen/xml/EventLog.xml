@@ -8,6 +8,7 @@
 	<onload>ClearProperty(lumen.settings.opens,home)</onload>
 	<onunload condition="String.IsEmpty(Window(Home).Property(lumen.building))">SetProperty(lumen.settings.opens,1,home)</onunload>
 	<onunload>ClearProperty(lumen.settings.light,home)</onunload>
+	<onunload condition="Window.Next(home) + String.IsEmpty(Window(Home).Property(lumen.building))">SetProperty(lumen.settings.light,eventlog,home)</onunload>
 	<include content="L_SettingsOpen">
 		<param name="other" value="![Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + String.IsEmpty(Window(Home).Property(lumen.building))" />
 	</include>
@@ -104,6 +105,10 @@
 					<effect type="fade" start="100" end="0" time="200" delay="80" />
 					<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
 				</animation>
+				<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+					<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+					<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+				</animation>
 			</control>
 			<control type="label">
 				<left>40</left>
@@ -115,6 +120,10 @@
 				<selectedcolor>lumen_text_dim</selectedcolor>
 				<aligny>center</aligny>
 				<label>$LOCALIZE[5]</label>
+				<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+					<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+					<effect type="slide" start="0,0" end="0,13" time="140" tween="sine" easing="in" />
+				</animation>
 			</control>
 			<control type="label">
 				<left>1380</left>
@@ -141,6 +150,10 @@
 				<label>$LOCALIZE[14111]</label>
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
 					<effect type="slide" start="0,0" end="0,90" time="320" tween="cubic" easing="in" />
+				</animation>
+				<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+					<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+					<effect type="slide" start="0,0" end="0,13" time="140" tween="sine" easing="in" />
 				</animation>
 			</control>
 			<control type="grouplist" id="9000">
@@ -250,6 +263,10 @@
 					<effect type="fade" start="100" end="0" time="200" delay="80" />
 					<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
 				</animation>
+				<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+					<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+					<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+				</animation>
 			</control>
 			<!-- its light -->
 			<include content="L_NotLite" condition="!Skin.HasSetting(lumen_lite)">
@@ -266,6 +283,10 @@
 					<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
 					<effect type="fade" start="100" end="0" time="200" delay="80" />
 					<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
+				</animation>
+					<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+					<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+					<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
 				</animation>
 					<visible>!Container(9000).HasNext + !Container(9000).HasPrevious</visible>
 					<control type="button">
@@ -377,6 +398,10 @@
 					<effect type="fade" start="100" end="0" time="200" delay="80" />
 					<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
 				</animation>
+					<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+					<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+					<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+				</animation>
 					<visible>!Container(9000).HasNext + !Container(9000).HasPrevious</visible>
 					<control type="button">
 						<enable>false</enable>
@@ -486,6 +511,10 @@
 					<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
 					<effect type="fade" start="100" end="0" time="200" delay="80" />
 					<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
+				</animation>
+					<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+					<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+					<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
 				</animation>
 					<visible>!Container(9000).HasNext + !Container(9000).HasPrevious</visible>
 					<control type="button">
@@ -597,6 +626,10 @@
 					<effect type="fade" start="100" end="0" time="200" delay="80" />
 					<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
 				</animation>
+					<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+					<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+					<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+				</animation>
 					<visible>!Container(9000).HasNext + !Container(9000).HasPrevious</visible>
 					<control type="button">
 						<enable>false</enable>
@@ -688,6 +721,10 @@
 					<height>64</height>
 					<font>L_Menu</font>
 				</control>
+				<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+					<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+					<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+				</animation>
 			</control>
 			<control type="group">
 				<include content="L_ListClocks" condition="!Skin.HasSetting(lumen_lite)">
@@ -1182,6 +1219,10 @@
 					<effect type="fade" start="100" end="0" time="200" delay="80" />
 					<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
 				</animation>
+				<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+					<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+					<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+				</animation>
 			</control>
 			<control type="group">
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
@@ -1194,9 +1235,19 @@
 					<param name="top" value="322" />
 					<param name="height" value="S_by88n692" />
 				</include>
+				<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+					<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+					<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+				</animation>
 			</control>
 			<include content="L_Wave" condition="!Skin.HasSetting(lumen_lite)" />
 		</control>
-		<include content="L_Leaves3" condition="!Skin.HasSetting(lumen_lite)" />
+		<control type="group">
+			<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+				<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+				<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+			</animation>
+			<include content="L_Leaves3" condition="!Skin.HasSetting(lumen_lite)" />
+		</control>
 	</controls>
 </window>

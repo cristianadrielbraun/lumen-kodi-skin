@@ -22,6 +22,7 @@
 	<onunload condition="[[!Control.HasFocus(9501)] + Container(9509).Position(1) + !String.StartsWith(System.Language,English)] + [[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)]]">SetProperty(lumen.settings.light,tab4.1,home)</onunload>
 	<onunload condition="[[!Control.HasFocus(9501)] + Container(9509).Position(2) + !String.StartsWith(System.Language,English)] + [[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)]]">SetProperty(lumen.settings.light,tab4.2,home)</onunload>
 	<onunload condition="[[!Control.HasFocus(9501)] + Container(9509).Position(3) + !String.StartsWith(System.Language,English)] + [[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)]]">SetProperty(lumen.settings.light,tab4.3,home)</onunload>
+	<onunload condition="Window.Next(home) + String.IsEmpty(Window(Home).Property(lumen.building))">SetProperty(lumen.settings.light,addons,home)</onunload>
 	<onload condition="[!Skin.TimerIsRunning(lumen_home)]">SetProperty(lumen.building,$INFO[System.CurrentControlID],home)</onload>
 	<onload condition="[!Skin.TimerIsRunning(lumen_home)]">Skin.TimerStart(lumen_home)</onload>
 	<onload condition="[!Skin.TimerIsRunning(lumen_home)]">ActivateWindow(home)</onload>
@@ -59,12 +60,18 @@
 	<controls>
 		<include condition="Skin.HasSetting(lumen_lite)">L_PageGlow</include>
 		<include condition="!Skin.HasSetting(lumen_lite)">L_LightAddons</include>
-		<include content="L_FolderWay" condition="!Skin.HasSetting(lumen_lite)">
-			<param name="n" value="0" />
-			<param name="window" value="addonbrowser" />
-			<param name="path" value="Container.FolderPath" />
-			<param name="out" value="String.StartsWith(Control.GetLabel(76000),Container.FolderPath) | [String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)] | !ListItem.IsParentFolder + String.IsEqual(ListItem.FolderPath,Control.GetLabel(76000)) | String.StartsWith(Container.FolderPath,library://) + !String.StartsWith(Control.GetLabel(76000),library://) | String.StartsWith(Container.FolderPath,sources://) + !String.StartsWith(Control.GetLabel(76000),library://)" />
-		</include>
+		<control type="group">
+			<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+				<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+				<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+			</animation>
+			<include content="L_FolderWay" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="n" value="0" />
+				<param name="window" value="addonbrowser" />
+				<param name="path" value="Container.FolderPath" />
+				<param name="out" value="String.StartsWith(Control.GetLabel(76000),Container.FolderPath) | [String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)] | !ListItem.IsParentFolder + String.IsEqual(ListItem.FolderPath,Control.GetLabel(76000)) | String.StartsWith(Container.FolderPath,library://) + !String.StartsWith(Control.GetLabel(76000),library://) | String.StartsWith(Container.FolderPath,sources://) + !String.StartsWith(Control.GetLabel(76000),library://)" />
+			</include>
+		</control>
 		<control type="group" id="9599">
 			<defaultcontrol>9509</defaultcontrol>
 			<animation type="Conditional" condition="Window.IsVisible(addonsettings)" reversible="false">
@@ -141,6 +148,10 @@
 						<effect type="slide" start="0,0" end="0,90" time="320" tween="cubic" easing="in" />
 					</animation>
 				</control>
+				<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+					<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+					<effect type="slide" start="0,0" end="0,13" time="140" tween="sine" easing="in" />
+				</animation>
 			</control>
 			<control type="group" id="9500">
 				<visible>[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)]</visible>
@@ -534,6 +545,10 @@
 					<effect type="fade" start="100" end="0" time="200" delay="80" />
 					<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
 				</animation>
+				<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+					<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+					<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+				</animation>
 			</control>
 			<control type="group">
 				<visible>[String.StartsWith(Container.FolderPath,special://skin/) | String.IsEqual(Container.FolderPath,addons://)]</visible>
@@ -595,6 +610,10 @@
 					<effect type="fade" start="100" end="0" time="200" delay="80" />
 					<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
 				</animation>
+				<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+					<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+					<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+				</animation>
 			</control>
 			<control type="list" id="51">
 				<left>-200</left>
@@ -613,6 +632,10 @@
 					<effect type="fade" start="100" end="0" time="200" delay="80" />
 					<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
 				</animation>
+				<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+					<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+					<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+				</animation>
 			</control>
 			<control type="list" id="9505">
 				<left>-200</left>
@@ -627,6 +650,10 @@
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
 					<effect type="fade" start="100" end="0" time="200" delay="80" />
 					<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
+				</animation>
+				<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+					<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+					<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
 				</animation>
 			</control>
 			<include content="L_ListClocks" condition="!Skin.HasSetting(lumen_lite)">
@@ -647,6 +674,10 @@
 					<param name="window" value="addonbrowser" />
 					<param name="path" value="Container.FolderPath" />
 				</include>
+				<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+					<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+					<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+				</animation>
 				<include content="L_RowLight" condition="!Skin.HasSetting(lumen_lite)">
 					<param name="of" value="50" />
 					<param name="left" value="40" />
@@ -838,6 +869,10 @@
 				<animation type="Conditional" condition="[Window.Previous(settings) + !String.IsEmpty(Window(Home).Property(lumen.settings.opens))] + !Skin.HasSetting(lumen_lite)">
 					<effect type="fade" start="100" end="0" time="200" delay="80" />
 					<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
+				</animation>
+				<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+					<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+					<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
 				</animation>
 				<animation type="Focus" reversible="false">
 					<effect type="fade" start="100" end="100" time="0" />
@@ -1668,22 +1703,38 @@
 					<effect type="fade" start="100" end="0" time="200" delay="80" />
 					<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
 				</animation>
+				<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+					<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+					<effect type="slide" start="0,0" end="0,13" time="140" tween="sine" easing="in" />
+				</animation>
 			</control>
 			<include content="L_Wave" condition="!Skin.HasSetting(lumen_lite)" />
-			<include content="L_LightIn5" condition="!Skin.HasSetting(lumen_lite) + String.StartsWith(System.Language,English)">
-				<param name="at0" value="Window.IsActive(addonbrowser)" />
-				<param name="at1" value="Window.IsActive(filemanager)" />
-				<param name="at2" value="Window.IsActive(profiles)" />
-				<param name="at3" value="Window.IsActive(systeminfo)" />
-				<param name="at4" value="Window.IsActive(eventlog)" />
-			</include>
-			<include content="L_LightIn4" condition="!Skin.HasSetting(lumen_lite) + !String.StartsWith(System.Language,English)">
-				<param name="at0" value="Window.IsActive(addonbrowser)" />
-				<param name="at1" value="Window.IsActive(filemanager)" />
-				<param name="at2" value="Window.IsActive(profiles)" />
-				<param name="at3" value="Window.IsActive(systeminfo)" />
-				<param name="at4" value="Window.IsActive(eventlog)" />
-			</include>
+			<control type="group">
+				<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+					<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+					<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+				</animation>
+				<include content="L_LightIn5" condition="!Skin.HasSetting(lumen_lite) + String.StartsWith(System.Language,English)">
+					<param name="at0" value="Window.IsActive(addonbrowser)" />
+					<param name="at1" value="Window.IsActive(filemanager)" />
+					<param name="at2" value="Window.IsActive(profiles)" />
+					<param name="at3" value="Window.IsActive(systeminfo)" />
+					<param name="at4" value="Window.IsActive(eventlog)" />
+				</include>
+			</control>
+			<control type="group">
+				<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+					<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+					<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+				</animation>
+				<include content="L_LightIn4" condition="!Skin.HasSetting(lumen_lite) + !String.StartsWith(System.Language,English)">
+					<param name="at0" value="Window.IsActive(addonbrowser)" />
+					<param name="at1" value="Window.IsActive(filemanager)" />
+					<param name="at2" value="Window.IsActive(profiles)" />
+					<param name="at3" value="Window.IsActive(systeminfo)" />
+					<param name="at4" value="Window.IsActive(eventlog)" />
+				</include>
+			</control>
 			<control type="group">
 				<include content="L_FolderFades" condition="!Skin.HasSetting(lumen_lite)">
 					<param name="n" value="0" />
@@ -1924,8 +1975,18 @@
 					<effect type="fade" start="100" end="0" time="200" delay="80" />
 					<effect type="slide" start="0,0" end="0,28" time="280" tween="cubic" easing="in" />
 				</animation>
+				<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+					<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+					<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+				</animation>
 			</control>
-			<include content="L_AddonsPart" condition="!Skin.HasSetting(lumen_lite)" />
+			<control type="group">
+				<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+					<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+					<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+				</animation>
+				<include content="L_AddonsPart" condition="!Skin.HasSetting(lumen_lite)" />
+			</control>
 			<control type="label">
 				<left>1380</left>
 				<top>48</top>
@@ -1940,11 +2001,23 @@
 				<visible>!Skin.HasSetting(lumen_no_clock)</visible>
 			</control>
 		</control>
-		<include content="L_FolderWas" condition="!Skin.HasSetting(lumen_lite)">
-			<param name="n" value="0" />
-			<param name="path" value="Container.FolderPath" />
-		</include>
-		<include content="L_Leaves3" condition="!Skin.HasSetting(lumen_lite)" />
+		<control type="group">
+			<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+				<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+				<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+			</animation>
+			<include content="L_FolderWas" condition="!Skin.HasSetting(lumen_lite)">
+				<param name="n" value="0" />
+				<param name="path" value="Container.FolderPath" />
+			</include>
+		</control>
+		<control type="group">
+			<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+				<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+				<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+			</animation>
+			<include content="L_Leaves3" condition="!Skin.HasSetting(lumen_lite)" />
+		</control>
 		<control type="textbox" id="76020">
 			<left>-900</left>
 			<top>-100</top>
@@ -1952,6 +2025,10 @@
 			<height>40</height>
 			<font>L_Small</font>
 			<label>$INFO[Window(Home).Property(lumen.addon.opens)]</label>
+			<animation type="WindowClose" condition="Window.Next(home) + !Skin.HasSetting(lumen_lite) + String.IsEmpty(Window(Home).Property(lumen.building))">
+				<effect type="fade" start="100" end="0" time="140" tween="quadratic" easing="in" />
+				<effect type="slide" start="0,0" end="0,33" time="140" tween="sine" easing="in" />
+			</animation>
 		</control>
 	</controls>
 </window>

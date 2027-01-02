@@ -349,7 +349,7 @@ def pill(whole=False, x=None, id=None, keys='', shade='FF4A4A52'):
 		lit = '<control type="image">%s<texture border="32" colordiffuse="lumen_focus">lumen/pill.png</texture><visible>%s</visible>%s</control>' % (box(x, 40, w, 64), on, not_lite_here(anim('Visible', 'fade', 0, 100, 160) + anim('Hidden', 'fade', 100, 0, 160)))
 		return group(vis('%s + %s' % (home.PLAYS, SEEN)), not_lite_here(anim('Visible', 'fade', 0, 100, 240) + anim('Hidden', 'fade', 100, 0, 240)), image(x, 40, w, 64, 'lumen/pill.png', 'CC2B2B30', border=32), lit, cover, said(INK, DIM, on), said(DARK, 'B3141418', '!' + on),
 			'<control type="button" id="%d">%s<label /><texturefocus /><texturenofocus /><visible>%s</visible>%s</control>' % (id, box(x, 40, w, 64), home.PLAYS, keys))
-	starts = '<control type="group"><visible>%s + !%s + %s</visible>' % (home.PLAYS, home.SEARCH, SEEN) + ''.join(not_in_lite(n) for n in ('L_HomeClock', 'L_HomeClockBack', 'L_TabFades', 'L_RecHomePill'))
+	starts = '<control type="group"><visible>%s + !%s + %s</visible>' % (home.PLAYS, home.SEARCH, SEEN) + ''.join(not_in_lite(n) for n in ('L_HomeClock', 'L_HomePill', 'L_HomeClockBack', 'L_TabFades', 'L_RecHomePill'))
 	# Under: below the tabs' light, which glides over it to its place here, or on to the settings icon (build_home.py marks)
 	return ('<include name="L_MusicPillUnder">' + starts + image(x, 40, w, 64, 'lumen/pill.png', 'CC2B2B30', border=32) + '</control></include>\n<include name="L_MusicPill">' + starts +
 		'<control type="group">%s%s</control>' % (home.rests(home.PLAYING), image(x, 40, w, 64, 'lumen/pill.png', 'lumen_focus', border=32)) +

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.102.0" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.103.0" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
 		<import addon="plugin.video.lumen" version="0.78.0"/>
@@ -32,7 +32,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.102.0: More like this keeps the title you asked about in sight. Chosen from a card's menu, the card moves to the left and stays there on a plate of its own, with the titles like it beside it; they run past it as you go on, and the light steps over to the first one. Back takes the card home to where it was, and to the list you came from, at the same title, also after going from one to the next several times: until now it went to Home at once. Another More like this makes that title the one at the left. From Home, whatever your rows look like, Continue Watching, the Library, Search and the full lists. Where nothing like it is found, the page says so; it was black before. Lite stays as it was.</news>
+		<news>0.103.0: From a section of the settings straight to Home, with the Home key or a long Back, is now one movement too. The section's title, tabs and rows sink away, its drawing stays until Home is there, and its light flies to the gear if that is where you came from, as it does from the first page of the settings; Home's rows come in over it. Until now the section was cut to black. And the small player at the top of Home no longer pops in when you come back from the settings: it fades in with the bar. Lite stays as it was.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>
