@@ -50,6 +50,11 @@ def _table(font):
 	return _tables[key]
 
 
+def width(text, font):
+	"""How wide a line is."""
+	return sum(map(_table(font).__getitem__, text))
+
+
 def lines(text, width=PLOT, font='L_Plot', most=0):
 	"""The text with [CR] wherever Kodi would start a new line in a text box this wide. most: no more lines than this, the last
 	one ending in … when the text goes on."""

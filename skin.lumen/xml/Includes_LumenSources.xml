@@ -171,6 +171,143 @@
 			<animation effect="fade" start="100" end="0" time="70" reversible="false">Unfocus</animation>
 		</definition>
 	</include>
+	<include name="L_FoldPlate">
+		<control type="group">
+			<visible>String.IsEqual(Window(Home).Property(lumen.curtain.at),card)</visible>
+			<animation effect="fade" start="100" end="0" time="180" delay="130" reversible="false" condition="$EXP[L_FoldGoes]">Conditional</animation>
+			<control type="image">
+				<left>-960</left>
+				<top>400</top>
+				<width>3840</width>
+				<height>150</height>
+				<texture>lumen/grad_bottom.png</texture>
+			</control>
+			<control type="image">
+				<left>-960</left>
+				<top>550</top>
+				<width>3840</width>
+				<height>1100</height>
+				<texture colordiffuse="FF000000">lumen/white.png</texture>
+			</control>
+		</control>
+		<control type="group">
+			<visible>String.IsEqual(Window(Home).Property(lumen.curtain.at),ep)</visible>
+			<control type="label" id="1885">
+				<left>40</left>
+				<top>262</top>
+				<width>1400</width>
+				<height>50</height>
+				<font>L_Header</font>
+				<textcolor>99FFFFFF</textcolor>
+				<label>$INFO[Window(Home).Property(lumen.curtain.code)]</label>
+				<animation effect="fade" start="0" end="100" time="180" delay="130" reversible="false" condition="$EXP[L_FoldGoes]">Conditional</animation>
+			</control>
+			<control type="label" id="1886">
+				<left>40</left>
+				<top>262</top>
+				<width>1400</width>
+				<height>50</height>
+				<font>L_Header</font>
+				<textcolor>FFFFFFFF</textcolor>
+				<label>$INFO[Window(Home).Property(lumen.curtain.name)]</label>
+			</control>
+		</control>
+		<control type="group" id="1850">
+			<control type="group">
+				<animation effect="fade" start="25" end="100" time="200" delay="140" reversible="false" condition="$EXP[L_FoldGoes] + !String.IsEqual(Window(Home).Property(lumen.curtain.at),card)">Conditional</animation>
+				<animation effect="fade" start="25" end="0" time="200" delay="140" reversible="false" condition="$EXP[L_FoldGoes] + String.IsEqual(Window(Home).Property(lumen.curtain.at),card)">Conditional</animation>
+				<control type="image" id="1860">
+					<width>32</width>
+					<height>32</height>
+					<texture colordiffuse="lumen_focus">lumen/pill_corner.png</texture>
+				</control>
+				<control type="image" id="1861">
+					<width>32</width>
+					<height>32</height>
+					<texture flipx="true" colordiffuse="lumen_focus">lumen/pill_corner.png</texture>
+				</control>
+				<control type="image" id="1862">
+					<width>32</width>
+					<height>32</height>
+					<texture flipy="true" colordiffuse="lumen_focus">lumen/pill_corner.png</texture>
+				</control>
+				<control type="image" id="1863">
+					<width>32</width>
+					<height>32</height>
+					<texture flipx="true" flipy="true" colordiffuse="lumen_focus">lumen/pill_corner.png</texture>
+				</control>
+				<control type="image" id="1864">
+					<width>100</width>
+					<height>100</height>
+					<texture colordiffuse="lumen_focus">lumen/white.png</texture>
+				</control>
+				<control type="image" id="1865">
+					<width>100</width>
+					<height>100</height>
+					<texture colordiffuse="lumen_focus">lumen/white.png</texture>
+				</control>
+				<control type="image" id="1866">
+					<width>100</width>
+					<height>100</height>
+					<texture colordiffuse="lumen_focus">lumen/white.png</texture>
+				</control>
+			</control>
+			<control type="group">
+				<animation effect="fade" start="100" end="0" time="180" delay="120" reversible="false" condition="$EXP[L_FoldGoes] + !String.IsEqual(Window(Home).Property(lumen.curtain.at),card)">Conditional</animation>
+				<control type="image" id="1870">
+					<width>32</width>
+					<height>32</height>
+					<texture colordiffuse="FFFFFFFF">lumen/ring_tile_way.png</texture>
+				</control>
+				<control type="image" id="1871">
+					<width>32</width>
+					<height>32</height>
+					<texture flipx="true" colordiffuse="FFFFFFFF">lumen/ring_tile_way.png</texture>
+				</control>
+				<control type="image" id="1872">
+					<width>32</width>
+					<height>32</height>
+					<texture flipy="true" colordiffuse="FFFFFFFF">lumen/ring_tile_way.png</texture>
+				</control>
+				<control type="image" id="1873">
+					<width>32</width>
+					<height>32</height>
+					<texture flipx="true" flipy="true" colordiffuse="FFFFFFFF">lumen/ring_tile_way.png</texture>
+				</control>
+				<control type="image" id="1874">
+					<width>100</width>
+					<height>100</height>
+					<texture colordiffuse="FFFFFFFF">lumen/white.png</texture>
+				</control>
+				<control type="image" id="1875">
+					<width>100</width>
+					<height>100</height>
+					<texture colordiffuse="FFFFFFFF">lumen/white.png</texture>
+				</control>
+				<control type="image" id="1876">
+					<width>100</width>
+					<height>100</height>
+					<texture colordiffuse="FFFFFFFF">lumen/white.png</texture>
+				</control>
+				<control type="image" id="1877">
+					<width>100</width>
+					<height>100</height>
+					<texture colordiffuse="FFFFFFFF">lumen/white.png</texture>
+				</control>
+			</control>
+			<control type="group">
+				<animation effect="fade" start="0" end="100" time="90" delay="250" reversible="false" condition="$EXP[L_FoldGoes]">Conditional</animation>
+				<control type="label" id="1880">
+					<width>900</width>
+					<height>64</height>
+					<font>L_MenuFocus</font>
+					<textcolor>FF141418</textcolor>
+					<aligny>center</aligny>
+					<label>$INFO[Window(Home).Property(lumen.fold.label)]</label>
+				</control>
+			</control>
+		</control>
+	</include>
 	<include name="L_SrcPicks3">
 		<control type="group">
 			<control type="group">

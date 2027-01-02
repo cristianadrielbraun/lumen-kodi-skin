@@ -12,6 +12,8 @@ Window(Home).Property(...):
   lumen.curtain.from   ep: Play was on an episode's page, a dialog, which closed for it
   lumen.curtain.over   the video was stopped, or nothing came of the play: that page opens again (Custom_1166), and the curtain waits for it. A video that ends by
                        itself leads to the page under it, where Play has the next episode
+  lumen.fold           while the source list is open: the add-on knows where its parts go on Back (plugin.video.lumen lumen/fold.py). panel | full: where the page's picture comes from
+  lumen.folding        Back was pressed, and they go there (L_FoldGoes); lumen.fold.label: the button's text
   lumen.stopping       the file of a video that was left: it is paused behind the page, and stopped once that is there (Custom_1164, Timers.xml)
 A click on Play raises it (L_CurtainUp), or the add-on does (lumen/curtain.py), which also takes it away: when the video shows, when nothing is played, when
 it can't be. If that doesn't happen, Back does it (L_CurtainOff), or the timer lumen_curtain (Timers.xml).
@@ -26,6 +28,15 @@ it can't be. If that doesn't happen, Back does it (L_CurtainOff), or the timer l
 	<expression name="L_CurtainList">String.IsEqual(Window(Home).Property(lumen.curtain.step),list)</expression>
 	<expression name="L_CurtainOpens">String.IsEqual(Window(Home).Property(lumen.curtain.step),open)</expression>
 	<expression name="L_CurtainSays">$EXP[L_Curtain] + [$EXP[L_CurtainOpens] | String.IsEqual(Window(Home).Property(lumen.curtain.step),ask)]</expression>
+
+	<!-- Back from the source list, as one movement (tools/build_info_moves.py fold_moves(), tools/build_sources.py fold_plate()): the page under it has its title and its picture where the
+	     list had them, and brings them to their places. The page and the curtain start in the same picture, as both ask for lumen.folding (L_Covered too). An episode's page is a dialog that
+	     opens again: there it starts once that is there, which clears lumen.fold -->
+	<expression name="L_FoldTo_movie">!String.IsEmpty(Window(Home).Property(lumen.folding)) + $EXP[L_CurtainList] + String.IsEqual(Window(Home).Property(lumen.curtain.at),movie)</expression>
+	<expression name="L_FoldTo_show">!String.IsEmpty(Window(Home).Property(lumen.folding)) + $EXP[L_CurtainList] + String.IsEqual(Window(Home).Property(lumen.curtain.at),show)</expression>
+	<expression name="L_FoldTo_card">!String.IsEmpty(Window(Home).Property(lumen.folding)) + $EXP[L_CurtainList] + String.IsEqual(Window(Home).Property(lumen.curtain.at),card)</expression>
+	<expression name="L_FoldTo_ep">!String.IsEmpty(Window(Home).Property(lumen.folding)) + $EXP[L_CurtainList] + String.IsEqual(Window(Home).Property(lumen.curtain.at),ep) + !String.IsEmpty(Window(Home).Property(lumen.fold))</expression>
+	<expression name="L_FoldGoes">!String.IsEmpty(Window(Home).Property(lumen.folding)) + $EXP[L_CurtainList] + !$EXP[L_FoldTo_ep]</expression>
 
 	<!-- In a Play button, before what plays: of, the properties of the page it is on (lumen.movie | lumen.show | lumen.ep); at, where the logo is; when, a
 	     condition; step: file for one of yours -->
@@ -136,7 +147,20 @@ it can't be. If that doesn't happen, Back does it (L_CurtainOff), or the timer l
 	<include name="L_CurtainFades">
 		<animation effect="fade" start="0" end="100" time="240">WindowOpen</animation>
 		<animation effect="fade" start="100" end="0" delay="40" time="480" condition="Player.HasVideo + String.IsEmpty(Window(Home).Property(lumen.stopping))">WindowClose</animation>
-		<animation effect="fade" start="100" end="0" delay="60" time="300" condition="!Player.HasVideo | !String.IsEmpty(Window(Home).Property(lumen.stopping))">WindowClose</animation>
+		<animation effect="fade" start="100" end="0" delay="60" time="300" condition="[!Player.HasVideo | !String.IsEmpty(Window(Home).Property(lumen.stopping))] + String.IsEmpty(Window(Home).Property(lumen.folding))">WindowClose</animation>
+		<!-- its parts go by themselves then (L_FoldGoes), an episode's once that page is there -->
+		<animation effect="fade" start="100" end="100" time="440" condition="!String.IsEmpty(Window(Home).Property(lumen.folding)) + !String.IsEqual(Window(Home).Property(lumen.curtain.at),ep)">WindowClose</animation>
+		<animation effect="fade" start="100" end="100" time="900" condition="!String.IsEmpty(Window(Home).Property(lumen.folding)) + String.IsEqual(Window(Home).Property(lumen.curtain.at),ep)">WindowClose</animation>
+	</include>
+	<!-- with the list, on Back from it: its picture, and the one over it that the list had bright -->
+	<include name="L_FoldBase">
+		<animation effect="fade" start="100" end="0" time="100" reversible="false" condition="$EXP[L_FoldGoes]">Conditional</animation>
+	</include>
+	<include name="L_FoldOver">  <!-- the page has all of it by then (build_info_moves.py unseen_till()) -->
+		<animation effect="fade" start="100" end="0" time="20" delay="360" reversible="false" condition="$EXP[L_FoldGoes]">Conditional</animation>
+	</include>
+	<include name="L_FoldBright">
+		<animation effect="fade" start="100" end="0" time="140" reversible="false" condition="$EXP[L_FoldGoes]">Conditional</animation>
 	</include>
 	<include name="L_CurtainLogoFades">
 		<animation effect="fade" start="100" end="0" time="140">Hidden</animation>
@@ -175,7 +199,7 @@ it can't be. If that doesn't happen, Back does it (L_CurtainOff), or the timer l
 			<effect type="fade" start="100" end="0" time="140" />
 			<effect type="slide" start="0,0" end="-44,0" time="140" />
 		</animation>
-		<animation effect="slide" start="0,0" end="44,0" time="140" condition="![$EXP[L_Curtain] + $EXP[L_CurtainOpens]]">WindowClose</animation>
+		<animation effect="slide" start="0,0" end="44,0" time="140" condition="![$EXP[L_Curtain] + $EXP[L_CurtainOpens]] + String.IsEmpty(Window(Home).Property(lumen.folding))">WindowClose</animation>
 	</include>
 	<!-- the bar, the counts and the question of POV's window (progress_media.xml) -->
 	<include name="L_ProgressComes">

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.107.0" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.108.0" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
-		<import addon="plugin.video.lumen" version="0.82.0"/>
+		<import addon="plugin.video.lumen" version="0.83.0"/>
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false">
 		<res width="1920" height="1536" aspect="1920:1536" folder="xml" />
@@ -32,7 +32,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.107.0: More like this from a card of Surprise is one movement now, as it is from Home's rows. Until now the row jumped up, the card you chose was gone for a moment, and on Back the rows showed twice; now the card rises, closes into its poster and stays at the left, and Back takes it to its place. From a Top 10 row that poster shows its number only where the row has it on the poster too. And three small things as Info opens from Kodi's own lists of videos, and as Back closes it: the handle of the scroll bar leaves with the list instead of vanishing at once, Play on the page of a file without details lights up once it is in its place, and the marks in the corners of a show's episodes leave with their cards. In Lite nothing moves, as before.</news>
+		<news>0.108.0: Back from the list of sources is one movement now. The source you were on shrinks into the Play button of the page, or into the ring of the card you came from on Home; the title grows from the top line of the list to its place on the page, and the picture stays. In the look List with picture, the picture beside the list opens to the whole background once the rest of the list has left. It works from all four looks and from the suggestions, and keys work as soon as they did. Back within the first second of the list fades as before, and Lite stays without movement. Also fixed: a page could stay black after Back came right as the list of sources had opened, or right after an episode's page had opened from its show.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>

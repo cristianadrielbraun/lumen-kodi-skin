@@ -37,7 +37,7 @@ opens that movie's page here, Back comes back to this one through lumen/nav.py; 
 		<control type="group">  <!-- the whole page -->
 		<include content="L_Covered"><param name="by" value="$EXP[L_OverPage]" /></include>
 		<include>L_ShadedPage</include>
-		<include condition="!Skin.HasSetting(lumen_lite)">L_HomeArt</include><include condition="!Skin.HasSetting(lumen_lite)">L_PersonArt</include>
+		<include condition="!Skin.HasSetting(lumen_lite)">L_FoldDark</include><include condition="!Skin.HasSetting(lumen_lite)">L_HomeArt</include><include condition="!Skin.HasSetting(lumen_lite)">L_PersonArt</include>
 		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_InfoArt</include><include content="L_InfoBackdrop"><param name="art" value="$INFO[Window(Home).Property(lumen.movie.fanart)]" /></include><include condition="!Skin.HasSetting(lumen_lite)">L_ArtEdge</include></control>
 		<!-- in the rows under the cast: the backdrop dimmed, so the rows read over it -->
 		<control type="image"><top>S_top0</top><!-- not said --><left>S_left0</left><!-- not said -->

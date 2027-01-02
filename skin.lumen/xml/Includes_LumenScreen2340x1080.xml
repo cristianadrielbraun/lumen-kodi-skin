@@ -79,10 +79,12 @@
 	<constant name="S_right1297">1507</constant>
 	<constant name="S_right1316">1526</constant>
 	<constant name="S_right1440">1650</constant>
+	<constant name="S_right160">370</constant>
 	<constant name="S_right1890">2100</constant>
 	<constant name="S_right1900">2110</constant>
 	<constant name="S_right1920">2130</constant>
 	<constant name="S_right1920.00">2130</constant>
+	<constant name="S_right320">530</constant>
 	<constant name="S_right400">610</constant>
 	<constant name="S_right604">814</constant>
 	<constant name="S_right623">833</constant>
@@ -110,15 +112,19 @@
 	<constant name="S_x0">210</constant>
 	<constant name="S_y0">0</constant>
 	<constant name="Z_full_0_0_1920_1080">121.875</constant>
+	<constant name="Z_full_1060_150_860_484">124.419</constant>
 	<constant name="Z_full_480_0_1440_810">114.583</constant>
 	<constant name="Z_full_920_130_1000_563">121</constant>
 	<constant name="Z_part_0_0_1920_1080">82.051</constant>
+	<constant name="Z_part_1060_150_860_484">80.374</constant>
 	<constant name="Z_part_480_0_1440_810">87.273</constant>
 	<constant name="Z_part_920_130_1000_563">82.645</constant>
 	<constant name="Z_x_0_0_1920_1080">960</constant>
+	<constant name="Z_x_1060_150_860_484">1060</constant>
 	<constant name="Z_x_480_0_1440_810">480</constant>
 	<constant name="Z_x_920_130_1000_563">920</constant>
 	<constant name="Z_y_0_0_1920_1080">540</constant>
+	<constant name="Z_y_1060_150_860_484">392</constant>
 	<constant name="Z_y_480_0_1440_810">405</constant>
 	<constant name="Z_y_920_130_1000_563">411.5</constant>
 </includes>

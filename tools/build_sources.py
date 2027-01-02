@@ -15,7 +15,7 @@ setting_art.py's source_looks().
 The window's properties, set by sourcelist.py:
   src.stage: picks, or empty: the list; Home's lumen.src.picks: which set of cards it loads (PICK_SETS); src.pick: the open pick, from 1; src.picks: how many there are; src.wait: until its rows are there
   src.fanart / show / title / se (the header's line) / meta / mode; src.primary (Play, or Download); src.dl_mode; src.all (the button under the picks); src.inside (over Unfold's pills: whose they are)
-  src.chip.<id>: a chip's label, none: hidden; src.filter: the chosen chip's id; src.cached_only, src.has_uncached; src.empty
+  src.chip.<id>: a chip's label, none: hidden; src.filter: the chosen chip's id; src.cached_only, src.has_uncached; src.empty; src.bare: the curtain is behind it
   Home's lumen.src.p<n>.…: a pick (picks()); lumen.src.sh<n>.q / n: a shelf's quality and how many are on it
   while Play tries sources: src.start (set), src.start.head / src / note / count
 A row's: tile_q, tile_sub, hdr, kind, sound, size, codec, need (the Mbps), found, group, status, on (whose status it is), what, line, fname, section; the pills (build_srcpills.py), or un,
@@ -93,17 +93,17 @@ def backdrop(look):
 		use('L_BackdropPicture', art=said('fanart'), left=0, top=0, width=1920, height=1080, mask=mask))
 	around = lambda inside, *more: group('<include condition="%s">L_SrcBackdropMoves</include>' % NOT_LITE, *more, inside, when='![%s + %s]' % (LITE, LEAVES))
 	seen = '<animation effect="fade" start="0" end="100" time="300" condition="%s">Visible</animation><animation effect="fade" start="100" end="0" time="300" condition="%s">Hidden</animation>' % (NOT_LITE, NOT_LITE)
-	dark = group(use('L_DimBackdrop', art=said('fanart')), when='!$EXP[L_Curtain]')
+	dark = group(use('L_DimBackdrop', art=said('fanart')), when='String.IsEmpty(%s)' % (WIN % 'bare'))  # not L_Curtain: on Back that ends first, and the list would be black for a picture, as this one isn't loaded
 	return dark + (around(picture('bd_one.png')) if look == 'one' else '') + group(seen, around(picture('bd_picks.png')), when=PICKS)
 
 
 def header(wide):
 	"""One line: the show (dim), the episode, "Season 4, Episode 3" (dim); a movie: its title, its year. Under it the counts."""
-	word = lambda font, colour, text, when: '<control type="label"><width>auto</width><height>70</height><aligny>center</aligny><font>%s</font><textcolor>%s</textcolor><label>%s</label>%s</control>' % (font, colour, text, vis(when))
+	word = lambda font, colour, text, when, id=0: '<control type="label"%s><width>auto</width><height>70</height><aligny>center</aligny><font>%s</font><textcolor>%s</textcolor><label>%s</label>%s</control>' % (' id="%d"' % id if id else '', font, colour, text, vis(when))
 	show, se = '!String.IsEmpty(%s)' % (WIN % 'show'), '!String.IsEmpty(%s)' % (WIN % 'se')
 	return group(comes(0),
 		'<control type="grouplist">%s<orientation>horizontal</orientation><itemgap>18</itemgap><usecontrolcoords>false</usecontrolcoords>' % box(LEFT, 46, WHOLE - 320, 70),
-		word('L_Search', '8CFFFFFF', said('show'), show), word('L_Header', '4DFFFFFF', '·', show), word('L_PageTitle', WHITE, said('title'), None),
+		word('L_Search', '8CFFFFFF', said('show'), show, 3011), word('L_Header', '4DFFFFFF', '·', show, 3012), word('L_PageTitle', WHITE, said('title'), None),
 		word('L_Header', '4DFFFFFF', '·', se), word('L_Header', '8CFFFFFF', said('se'), se), '</control>',
 		label(LEFT, 124, wide, 40, 'L_Meta', '%s$INFO[%s,   ·   [COLOR E6FFFFFF],[/COLOR]]' % (said('meta'), WIN % 'mode'), '99FFFFFF'),
 		label(RIGHT - 300, 66, 300, 40, 'L_Clock', '$INFO[System.Time]', 'BFFFFFFF', align='right'))
@@ -595,6 +595,28 @@ def window(look):
 			group(turns(('fade', 0, 100, 240, 'Visible'), ('slide', '0,-16', '0,0', 240, 'Visible'), ('fade', 100, 0, 90, 'Hidden')), group(comes(40), '<include condition="!String.IsEmpty(%s)">L_SrcPicks</include>' % LOADED), when=PICKS)) + opening() + '</controls></window>')
 
 
+# --- Back: the chosen source becomes the button, or the card, that the list was opened from -------------------------------------------------------------------
+
+FOLD, FOLD_FILLS, FOLD_RING, FOLD_LABEL, FOLD_CODE, FOLD_NAME = 1850, 1860, 1870, 1880, 1885, 1886  # controls of the curtain, which the add-on moves (plugin.video.lumen lumen/fold.py)
+AT_CARD = 'String.IsEqual(Window(Home).Property(lumen.curtain.at),card)'
+
+
+def fold_plate():
+	"""L_FoldPlate, on the curtain: a ring and a plate made of corners and lines, as the add-on says where from and where to; it goes from the selected source to the focus of the page. Their colour
+	comes on the way to a button, and not on the way to a card, whose ring it becomes. And for an episode its name, from the list's first line to the page's."""
+	goes = lambda start, end, time, delay, when=None: '<animation effect="fade" start="%d" end="%d" time="%d" delay="%d" reversible="false" condition="%s">Conditional</animation>' % (start, end, time, delay, escape(' + '.join(filter(None, ('$EXP[L_FoldGoes]', when)))))
+	def made_of(first, texture, size, colour, lines):
+		corner = lambda k: '<control type="image" id="%d"><width>%d</width><height>%d</height><texture%s%s colordiffuse="%s">lumen/%s</texture></control>' % (first + k, size, size, ' flipx="true"' if k & 1 else '', ' flipy="true"' if k & 2 else '', colour, texture)
+		return ''.join(map(corner, range(4))) + ''.join('<control type="image" id="%d"><width>100</width><height>100</height><texture colordiffuse="%s">lumen/white.png</texture></control>' % (first + 4 + k, colour) for k in range(lines))
+	veil = group(goes(100, 0, 180, 130), image(-960, 400, 3840, 150, 'lumen/grad_bottom.png'), image(-960, 550, 3840, 1100, 'lumen/white.png', 'FF000000'), when=AT_CARD)  # over Home's rows, which come a little later
+	plate = '<control type="group" id="%d">%s%s%s</control>' % (FOLD,
+		group(goes(25, 100, 200, 140, '!' + AT_CARD), goes(25, 0, 200, 140, AT_CARD), made_of(FOLD_FILLS, 'pill_corner.png', 32, LIT, 3)),
+		group(goes(100, 0, 180, 120, '!' + AT_CARD), made_of(FOLD_RING, 'ring_tile_way.png', 32, WHITE, 4)),
+		group(goes(0, 100, 90, 250), '<control type="label" id="%d"><width>900</width><height>64</height><font>L_MenuFocus</font><textcolor>%s</textcolor><aligny>center</aligny><label>$INFO[Window(Home).Property(lumen.fold.label)]</label></control>' % (FOLD_LABEL, INK)))  # not its own: the add-on gives it others
+	line = lambda id, colour, name, more='': '<control type="label" id="%d"><left>40</left><top>262</top><width>1400</width><height>50</height><font>L_Header</font><textcolor>%s</textcolor><label>$INFO[Window(Home).Property(lumen.curtain.%s)]</label>%s</control>' % (id, colour, name, more)
+	return '<include name="L_FoldPlate">%s%s%s</include>' % (veil, group(line(FOLD_CODE, '99FFFFFF', 'code', goes(0, 100, 180, 130)), line(FOLD_NAME, WHITE, 'name'), when='String.IsEqual(Window(Home).Property(lumen.curtain.at),ep)'), plate)
+
+
 def includes():
 	row = 'Control.HasFocus(3100)'
 	turns = row + ' + [Container(3100).OnNext | Container(3100).OnPrevious]'  # not as the focus goes to the row's own buttons
@@ -605,7 +627,7 @@ def includes():
 		# Unfold: the texts of a row come from where the row was: 192 lower on the way down, and the row that closes on the way up from as much higher
 		'<include name="L_SrcUnfolds">%s%s%s</include>' % (KEEPS_ON, anim('Focus', 'slide', '0,%d' % (OPEN - ROW), '0,0', 180, row + ' + Container(3100).OnNext', OUT), anim('Unfocus', 'slide', '0,-%d' % (OPEN - ROW), '0,0', 180, row + ' + Container(3100).OnPrevious', OUT)) +
 		'<include name="L_SrcUnfoldText">%s%s</include>' % (anim('Focus', 'fade', 0, 100, 200, turns, ' delay="70"'), anim('Unfocus', 'fade', 100, 0, 100, turns)) +
-		shelf_includes() +
+		shelf_includes() + fold_plate() +
 		''.join('<include name="L_SrcPicks%d">%s</include>' % (n, picks_of(*one)) for n, one in PICK_SETS.items()) + '<include name="L_SrcPicks">%s</include></includes>' % picks())
 
 

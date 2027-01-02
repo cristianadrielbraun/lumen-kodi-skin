@@ -48,10 +48,12 @@
 	<expression name="L_OnEpisode">[Control.HasFocus(1152) | !String.IsEmpty(Window(Home).Property(lumen.show.focus_index)) + String.IsEqual(Window(Home).Property(lumen.trip.way),back)]</expression>
 	<expression name="L_OverPage">Window.IsActive(1155) | Window.IsActive(1180) | $EXP[L_OverEpisode]</expression>
 	<include name="L_Covered">
+		<param name="time">300</param>
 		<definition>
-			<visible>!System.HasActiveModalDialog | !$PARAM[by] | Skin.TimerIsRunning(lumen_peek)</visible>
-			<animation effect="fade" start="100" end="100" time="400" condition="Window.IsActive(1180)">Hidden</animation>  <!-- a page of music comes over it in 320 (build_records.py) -->
-			<animation effect="fade" start="100" end="100" time="300">Hidden</animation>  <!-- the dialog, or the curtain, fades in over it: at most 250 -->
+			<visible>!System.HasActiveModalDialog | !$PARAM[by] | Skin.TimerIsRunning(lumen_peek) | !String.IsEmpty(Window(Home).Property(lumen.folding)) + !String.IsEqual(Window(Home).Property(lumen.curtain.at),ep)</visible>
+			<!-- The dialog, or the curtain, fades in over it: at most 250; a page of music over Home in 320 (build_records.py), so Home asks for 400. Only ever one of these: where the page
+			     is there again before the time is over, as Back comes at once, Kodi takes back only one of them, and a second one would still hide the page as it ends, for good -->
+			<animation effect="fade" start="100" end="100" time="$PARAM[time]">Hidden</animation>
 		</definition>
 	</include>
 

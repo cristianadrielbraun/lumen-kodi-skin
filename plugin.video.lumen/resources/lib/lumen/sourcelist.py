@@ -34,10 +34,11 @@ import time
 import xbmc
 import xbmcgui
 
-from lumen import checkgate, config, curtain, dropup, paths, picks, wrap
+from lumen import checkgate, config, curtain, dropup, fold, paths, picks, wrap
 from lumen.lang import t
 from lumen.store import save
 
+FOLDS_AFTER = .4  # s: the list and the curtain under it are all there (fold.py)
 CHECK_AFTER = 1.0
 SUBS_OFF = 'lumen_srcsubs_off'  # Lumen settings > Playback > Sources > Check built-in subtitles off: no chips
 AUDIO_OFF = 'lumen_srcaudio_off'  # Lumen settings > Playback > Sources > Check audio tracks off: no "Audio:" line. Both off: no checks
@@ -422,6 +423,7 @@ class SourceList(xbmcgui.WindowXMLDialog):
 		self.pick_ids = PICKS[max(3, len(self.picks))]
 		self.pick = 0  # the one the cursor was on
 		self.picking = bool(self.picks)
+		self.ground = self.arming = self.folds = None  # where Back leads to (fold.look), who is about to prepare that, and how it goes, once it is
 		# read as the window loads
 		xbmcgui.Window(10000).setProperty('lumen.src.picks', str(max(3, len(self.picks))) if self.picks else '')
 
@@ -429,6 +431,7 @@ class SourceList(xbmcgui.WindowXMLDialog):
 	def ready(self):
 		"""What the window has to know before it is on the screen."""
 		self.setProperty('src.wait', '1')  # until onInit has filled it
+		self.setProperty('src.bare', '1' if curtain.up() else '')
 		self.setProperty('src.stage', 'picks' if self.picking else '')
 		self.setProperty('src.pick', '1')
 		self.setProperty('src.picks', str(len(self.picks)))
@@ -446,6 +449,22 @@ class SourceList(xbmcgui.WindowXMLDialog):
 			self._fill(focus_list=True)
 		self.setProperty('src.wait', '')
 		threading.Thread(target=self._watch, name=CHECK_THREAD, daemon=True).start()
+		self._arm()
+
+	def _arm(self):
+		"""What goes back to the page on Back gets its way there (fold.py), once what the list does now is over."""
+		self.folds = None
+		if self.ground:
+			self.arming = timer = threading.Timer(FOLDS_AFTER, self._arm_now)
+			timer.daemon = True
+			timer.start()
+
+	def _arm_now(self):
+		try:
+			if threading.current_thread() is self.arming and not self.closing:
+				fold.arm(self, self.ground)
+		except Exception as e:  # it closes as it did before
+			log('the way back from the source list: %s' % e)
 
 	def _tell(self, props):
 		"""Texts for the skin that aren't a row's, many at once. Kodi takes them all between two pictures; through setProperty each would wait for the next one."""
@@ -919,6 +938,7 @@ class SourceList(xbmcgui.WindowXMLDialog):
 		while not xbmc.getCondVisibility('Control.IsVisible(%d)' % id) and time.time() < end:  # Kodi gives the focus only to what is there
 			time.sleep(.005)
 		self.setFocusId(id)
+		self._arm()
 
 	def _choose(self, row, mode=None):
 		if row is None:
@@ -1057,6 +1077,8 @@ class SourceList(xbmcgui.WindowXMLDialog):
 			if self.picks and not self.picking:
 				return self._turn(False)
 			self.selected = (None, '')
+			if self.ground:
+				fold.go(self)
 			curtain.end()  # both go at once
 			self.close()
 		elif aid in (xbmcgui.ACTION_CONTEXT_MENU, xbmcgui.ACTION_MOUSE_LONG_CLICK) and self.getFocusId() in (LIST, *SHELVES, *self.pick_ids):
@@ -1495,6 +1517,7 @@ def autopick(results, meta):
 def run(results, meta, prescrape=False):
 	"""What POV's SourceResults.run() returns. Raises if the window can't be shown (POV then shows its own)."""
 	from lumen import sublang
+	ground = fold.look_ahead()
 	sublang.use(meta)  # the subtitle language may be this title's original one (Kodi's setting)
 	if sublang.following_original():
 		sublang.show_code()
@@ -1508,6 +1531,7 @@ def run(results, meta, prescrape=False):
 		raise RuntimeError('Lumen\'s source list needs the Lumen skin')
 	window = SourceList(LOOKS[look()][0], path, 'Default', '1080i', results=results, meta=meta, prescrape=prescrape)
 	window.ready()
+	window.ground = ground()
 	curtain.step('list')
 	try:
 		window.doModal()

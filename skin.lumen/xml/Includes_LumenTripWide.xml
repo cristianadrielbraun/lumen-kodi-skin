@@ -12233,6 +12233,7 @@
 		<include condition="[String.IsEqual(Skin.String(lumen_backdrop),card)] + [!Skin.HasSetting(lumen_lite) + String.IsEqual(Skin.String(lumen_info_backdrop),large)]">L_InfoArt21</include>
 		<include condition="[String.IsEqual(Skin.String(lumen_backdrop),card)] + [!String.IsEqual(Skin.String(lumen_info_backdrop),card) + [Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_info_backdrop),small)]]">L_InfoArt22</include>
 		<include condition="[String.IsEqual(Skin.String(lumen_backdrop),card)] + [String.IsEqual(Skin.String(lumen_info_backdrop),card)]">L_InfoArt23</include>
+		<include>L_FoldArt</include>
 	</include>
 	<include name="L_EpArtGrows">
 		<include condition="[![Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_backdrop),small)] + !String.IsEqual(Skin.String(lumen_backdrop),card)] + [!Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_info_backdrop),large) + !String.IsEqual(Skin.String(lumen_info_backdrop),small) + !String.IsEqual(Skin.String(lumen_info_backdrop),card)]">L_EpArtGrows00</include>
@@ -12252,6 +12253,7 @@
 		<include condition="[![Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_backdrop),small)] + !String.IsEqual(Skin.String(lumen_backdrop),card)] + [!Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_info_backdrop),large) + !String.IsEqual(Skin.String(lumen_info_backdrop),small) + !String.IsEqual(Skin.String(lumen_info_backdrop),card)]">L_ArtEdge00</include>
 		<include condition="[[Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_backdrop),small)] + !String.IsEqual(Skin.String(lumen_backdrop),card)] + [!Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_info_backdrop),large) + !String.IsEqual(Skin.String(lumen_info_backdrop),small) + !String.IsEqual(Skin.String(lumen_info_backdrop),card)]">L_ArtEdge10</include>
 		<include condition="[String.IsEqual(Skin.String(lumen_backdrop),card)] + [!Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_info_backdrop),large) + !String.IsEqual(Skin.String(lumen_info_backdrop),small) + !String.IsEqual(Skin.String(lumen_info_backdrop),card)]">L_ArtEdge20</include>
+		<include>L_FoldArtEdge</include>
 	</include>
 	<include name="L_EpArtEdge">
 		<include condition="[![Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_backdrop),small)] + !String.IsEqual(Skin.String(lumen_backdrop),card)] + [!Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_info_backdrop),large) + !String.IsEqual(Skin.String(lumen_info_backdrop),small) + !String.IsEqual(Skin.String(lumen_info_backdrop),card)]">L_EpArtEdge00</include>
@@ -12288,6 +12290,7 @@
 		<animation type="Conditional" condition="[$EXP[L_TripRolls] + !String.IsEqual(Window(Home).Property(lumen.trip.soon),waited) | $EXP[L_TripUnrolls] | $EXP[L_TripElse]]">
 			<effect type="fade" start="100" end="0" time="300" />
 		</animation>
+		<include>L_FoldHomeArt</include>
 	</include>
 	<include name="L_InfoOpens">
 		<animation type="WindowOpen" condition="![$EXP[L_TripOpened] | $EXP[L_TripAgain] | $EXP[L_TripLess] | $EXP[L_TripFolds] | $EXP[L_TripToShow]]">
@@ -20166,6 +20169,9 @@
 			<effect type="slide" start="0,0" end="0,110" time="380" tween="cubic" easing="in" delay="21" />
 			<effect type="fade" start="100" end="99" time="1" />
 		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_movie]" reversible="false">
+			<effect type="fade" start="0" end="100" time="180" delay="130" />
+		</animation>
 	</include>
 	<include name="L_MvRowsRing">
 		<animation type="Conditional" condition="$EXP[L_TripLess]">
@@ -24945,6 +24951,10 @@
 			<effect type="fade" start="100" end="100" time="340" />
 			<effect type="fade" start="100" end="0" time="200" />
 		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_ep]">
+			<effect type="fade" start="100" end="100" time="360" />
+			<effect type="fade" start="100" end="0" time="150" />
+		</animation>
 	</include>
 	<include name="L_EpArt">
 		<animation type="Conditional" condition="$EXP[L_TripEpAgain]">
@@ -24965,6 +24975,7 @@
 		<animation type="WindowClose" condition="[Window.IsActive(1150) | Window.IsActive(home) | Window.IsActive(videos)] + !String.StartsWith(Window(Home).Property(lumen.trip.way),episode) + !$EXP[L_Curtain]">
 			<effect type="fade" start="100" end="0" time="1" />
 		</animation>
+		<include>L_FoldEpArt</include>
 	</include>
 	<include name="L_EpCast">
 		<animation type="Conditional" condition="$EXP[L_TripEpCast]">
@@ -25887,6 +25898,10 @@
 		<animation type="WindowClose" condition="[Window.IsActive(1150) | Window.IsActive(home)] + !String.StartsWith(Window(Home).Property(lumen.trip.way),episode) + !$EXP[L_Curtain]">
 			<effect type="fade" start="100" end="0" time="1" />
 		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_ep]">
+			<effect type="fade" start="100" end="100" time="360" />
+			<effect type="zoom" start="100" end="31.76" time="260" center="0.00,26.03" tween="sine" easing="inout" />
+		</animation>
 	</include>
 	<include name="L_EpName">
 		<animation type="Conditional" condition="$EXP[L_TripEpIn]">
@@ -25917,6 +25932,10 @@
 		</animation>
 		<animation type="WindowClose" condition="Window.IsActive(home) + !String.StartsWith(Window(Home).Property(lumen.trip.way),episode) + !$EXP[L_Curtain]">
 			<effect type="fade" start="100" end="0" time="1" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_ep]">
+			<effect type="fade" start="100" end="100" time="360" />
+			<effect type="zoom" start="100" end="47.22" time="260" center="0.00,-22.34" tween="sine" easing="inout" />
 		</animation>
 	</include>
 	<include name="L_EpHead">
@@ -26000,6 +26019,10 @@
 			<effect type="fade" start="100" end="99" time="1" />
 			<effect type="fade" start="100" end="100" time="421" />
 		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_ep]">
+			<effect type="fade" start="100" end="0" time="20" />
+			<effect type="fade" start="100" end="100" time="360" />
+		</animation>
 	</include>
 	<include name="L_EpMeta">
 		<animation type="Conditional" condition="$EXP[L_TripEpIn]">
@@ -26070,6 +26093,15 @@
 			<effect type="fade" start="100" end="99" time="1" />
 			<effect type="fade" start="100" end="100" time="421" />
 		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_ep]">
+			<effect type="fade" start="100" end="0" time="1" delay="180" />
+			<effect type="fade" start="100" end="25.93" time="1" delay="146" />
+			<effect type="fade" start="100" end="57.45" time="1" delay="113" />
+			<effect type="fade" start="100" end="70.15" time="1" delay="80" />
+			<effect type="fade" start="100" end="77.01" time="1" delay="46" />
+			<effect type="fade" start="100" end="80.56" time="1" delay="13" />
+			<effect type="fade" start="100" end="100" time="310" />
+		</animation>
 	</include>
 	<include name="L_EpPlot">
 		<animation type="Conditional" condition="$EXP[L_TripEpIn]">
@@ -26133,6 +26165,14 @@
 			<effect type="fade" start="100" end="99" time="1" />
 			<effect type="fade" start="100" end="100" time="421" />
 		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_ep]">
+			<effect type="fade" start="100" end="0" time="1" delay="130" />
+			<effect type="fade" start="100" end="48.72" time="1" delay="96" />
+			<effect type="fade" start="100" end="66.1" time="1" delay="63" />
+			<effect type="fade" start="100" end="74.68" time="1" delay="30" />
+			<effect type="fade" start="100" end="87.78" time="1" delay="0" />
+			<effect type="fade" start="100" end="100" time="360" />
+		</animation>
 	</include>
 	<include name="L_EpPlay">
 		<animation type="Conditional" condition="$EXP[L_TripEpOpened]">
@@ -26167,6 +26207,10 @@
 			<effect type="slide" start="0,0" end="0,1" time="1" delay="82" />
 			<effect type="fade" start="100" end="99" time="1" />
 			<effect type="fade" start="100" end="100" time="421" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_ep]">
+			<effect type="fade" start="100" end="0" time="20" />
+			<effect type="fade" start="100" end="100" time="360" />
 		</animation>
 	</include>
 	<include name="L_EpButton1">
@@ -26203,6 +26247,14 @@
 			<effect type="fade" start="100" end="99" time="1" />
 			<effect type="fade" start="100" end="100" time="421" />
 		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_ep]">
+			<effect type="fade" start="100" end="0" time="1" delay="146" />
+			<effect type="fade" start="100" end="31.03" time="1" delay="113" />
+			<effect type="fade" start="100" end="59.18" time="1" delay="80" />
+			<effect type="fade" start="100" end="71.01" time="1" delay="46" />
+			<effect type="fade" start="100" end="76.67" time="1" delay="13" />
+			<effect type="fade" start="100" end="100" time="360" />
+		</animation>
 	</include>
 	<include name="L_EpButton2">
 		<animation type="Conditional" condition="$EXP[L_TripEpOpened]">
@@ -26237,6 +26289,14 @@
 			<effect type="slide" start="0,0" end="0,1" time="1" delay="82" />
 			<effect type="fade" start="100" end="99" time="1" />
 			<effect type="fade" start="100" end="100" time="421" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_ep]">
+			<effect type="fade" start="100" end="0" time="1" delay="146" />
+			<effect type="fade" start="100" end="31.03" time="1" delay="113" />
+			<effect type="fade" start="100" end="59.18" time="1" delay="80" />
+			<effect type="fade" start="100" end="71.01" time="1" delay="46" />
+			<effect type="fade" start="100" end="76.67" time="1" delay="13" />
+			<effect type="fade" start="100" end="100" time="360" />
 		</animation>
 	</include>
 	<include name="L_EpButton3">
@@ -26273,6 +26333,14 @@
 			<effect type="fade" start="100" end="99" time="1" />
 			<effect type="fade" start="100" end="100" time="421" />
 		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_ep]">
+			<effect type="fade" start="100" end="0" time="1" delay="146" />
+			<effect type="fade" start="100" end="31.03" time="1" delay="113" />
+			<effect type="fade" start="100" end="59.18" time="1" delay="80" />
+			<effect type="fade" start="100" end="71.01" time="1" delay="46" />
+			<effect type="fade" start="100" end="76.67" time="1" delay="13" />
+			<effect type="fade" start="100" end="100" time="360" />
+		</animation>
 	</include>
 	<include name="L_EpButton4">
 		<animation type="Conditional" condition="$EXP[L_TripEpOpened]">
@@ -26307,6 +26375,14 @@
 			<effect type="slide" start="0,0" end="0,1" time="1" delay="82" />
 			<effect type="fade" start="100" end="99" time="1" />
 			<effect type="fade" start="100" end="100" time="421" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_ep]">
+			<effect type="fade" start="100" end="0" time="1" delay="146" />
+			<effect type="fade" start="100" end="31.03" time="1" delay="113" />
+			<effect type="fade" start="100" end="59.18" time="1" delay="80" />
+			<effect type="fade" start="100" end="71.01" time="1" delay="46" />
+			<effect type="fade" start="100" end="76.67" time="1" delay="13" />
+			<effect type="fade" start="100" end="100" time="360" />
 		</animation>
 	</include>
 	<include name="L_EpLower">
@@ -26345,6 +26421,15 @@
 		</animation>
 		<animation type="WindowClose" condition="[Window.IsActive(1150) | Window.IsActive(home)] + !String.StartsWith(Window(Home).Property(lumen.trip.way),episode) + !$EXP[L_Curtain]">
 			<effect type="slide" start="0,0" end="0,70" time="100" tween="cubic" easing="out" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_ep]">
+			<effect type="fade" start="100" end="0" time="1" delay="163" />
+			<effect type="fade" start="100" end="45.95" time="1" delay="130" />
+			<effect type="fade" start="100" end="64.91" time="1" delay="96" />
+			<effect type="fade" start="100" end="74.03" time="1" delay="63" />
+			<effect type="fade" start="100" end="79.38" time="1" delay="30" />
+			<effect type="fade" start="100" end="89.81" time="1" delay="0" />
+			<effect type="fade" start="100" end="100" time="310" />
 		</animation>
 	</include>
 	<include name="L_EpFocus">
@@ -29701,6 +29786,15 @@
 			<effect type="fade" start="99" end="100" time="1" delay="420" />
 			<effect type="fade" start="100" end="100" time="421" />
 		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_card]" reversible="false">
+			<effect type="fade" start="0" end="100" time="1" delay="146" />
+			<effect type="fade" start="45.95" end="100" time="1" delay="179" />
+			<effect type="fade" start="64.91" end="100" time="1" delay="213" />
+			<effect type="fade" start="74.03" end="100" time="1" delay="246" />
+			<effect type="fade" start="79.38" end="100" time="1" delay="279" />
+			<effect type="fade" start="89.81" end="100" time="1" delay="313" />
+			<effect type="fade" start="100" end="100" time="310" />
+		</animation>
 	</include>
 	<include name="L_HomeClockBack">
 		<animation type="Conditional" condition="$EXP[L_TripComes]">
@@ -29717,6 +29811,9 @@
 			<effect type="slide" start="0,-120" end="0,0" time="400" tween="cubic" easing="out" />
 			<effect type="fade" start="99" end="100" time="1" delay="420" />
 		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_card]" reversible="false">
+			<effect type="fade" start="0" end="100" time="180" delay="130" />
+		</animation>
 	</include>
 	<include name="L_HomeGearBack">
 		<animation type="Conditional" condition="$EXP[L_TripComes]">
@@ -29732,6 +29829,9 @@
 			<effect type="fade" start="0" end="100" time="120" delay="144" />
 			<effect type="slide" start="0,-120" end="0,0" time="400" tween="cubic" easing="out" />
 			<effect type="fade" start="99" end="100" time="1" delay="420" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_card]" reversible="false">
+			<effect type="fade" start="0" end="100" time="180" delay="130" />
 		</animation>
 	</include>
 	<include name="L_BackHero">
@@ -29832,6 +29932,30 @@
 		<animation type="Conditional" condition="![Window.IsActive(1155) + $EXP[L_TripLogo]]" reversible="false">
 			<effect type="zoom" start="94.34" end="100" time="360" center="0,310" tween="cubic" easing="out" />
 		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_card] + !String.IsEmpty(Window(Home).Property(lumen.curtain.name)) + ![Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Window(Home).Property(lumen.curtain.translated))] + !String.IsEmpty(Window(Home).Property(lumen.curtain.logo))" reversible="false">
+			<effect type="zoom" start="36.84" end="100" time="260" center="0.00,-19.33" delay="100" tween="sine" easing="inout" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_card] + !String.IsEmpty(Window(Home).Property(lumen.curtain.name)) + [Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Window(Home).Property(lumen.curtain.translated))] + !String.IsEmpty(Window(Home).Property(lumen.curtain.logo))" reversible="false">
+			<effect type="zoom" start="46.67" end="100" time="260" center="0.00,-45.00" delay="100" tween="sine" easing="inout" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_card] + !!String.IsEmpty(Window(Home).Property(lumen.curtain.name)) + ![Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Window(Home).Property(lumen.curtain.translated))] + !String.IsEmpty(Window(Home).Property(lumen.curtain.logo))" reversible="false">
+			<effect type="zoom" start="28.42" end="100" time="260" center="0.00,8.24" delay="100" tween="sine" easing="inout" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_card] + !!String.IsEmpty(Window(Home).Property(lumen.curtain.name)) + [Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Window(Home).Property(lumen.curtain.translated))] + !String.IsEmpty(Window(Home).Property(lumen.curtain.logo))" reversible="false">
+			<effect type="zoom" start="36.00" end="100" time="260" center="0.00,-5.00" delay="100" tween="sine" easing="inout" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_card] + !String.IsEmpty(Window(Home).Property(lumen.curtain.name)) + ![Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Window(Home).Property(lumen.curtain.translated))] + String.IsEmpty(Window(Home).Property(lumen.curtain.logo))" reversible="false">
+			<effect type="zoom" start="61.11" end="100" time="260" center="0.00,-210.50" delay="100" tween="sine" easing="inout" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_card] + !String.IsEmpty(Window(Home).Property(lumen.curtain.name)) + [Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Window(Home).Property(lumen.curtain.translated))] + String.IsEmpty(Window(Home).Property(lumen.curtain.logo))" reversible="false">
+			<effect type="zoom" start="61.11" end="100" time="260" center="0.00,-147.64" delay="100" tween="sine" easing="inout" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_card] + !!String.IsEmpty(Window(Home).Property(lumen.curtain.name)) + ![Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Window(Home).Property(lumen.curtain.translated))] + String.IsEmpty(Window(Home).Property(lumen.curtain.logo))" reversible="false">
+			<effect type="zoom" start="47.22" end="100" time="260" center="0.00,-84.97" delay="100" tween="sine" easing="inout" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_card] + !!String.IsEmpty(Window(Home).Property(lumen.curtain.name)) + [Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Window(Home).Property(lumen.curtain.translated))] + String.IsEmpty(Window(Home).Property(lumen.curtain.logo))" reversible="false">
+			<effect type="zoom" start="47.22" end="100" time="260" center="0.00,-49.18" delay="100" tween="sine" easing="inout" />
+		</animation>
 	</include>
 	<include name="L_BackName">
 		<animation type="Conditional" condition="$EXP[L_TripComes] + $EXP[L_TripLogo]">
@@ -29928,6 +30052,15 @@
 			<effect type="fade" start="99" end="100" time="1" delay="380" />
 			<effect type="fade" start="100" end="100" time="381" />
 		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_card]" reversible="false">
+			<effect type="fade" start="0" end="100" time="1" delay="129" />
+			<effect type="fade" start="25.93" end="100" time="1" delay="163" />
+			<effect type="fade" start="57.45" end="100" time="1" delay="196" />
+			<effect type="fade" start="70.15" end="100" time="1" delay="229" />
+			<effect type="fade" start="77.01" end="100" time="1" delay="263" />
+			<effect type="fade" start="80.56" end="100" time="1" delay="296" />
+			<effect type="fade" start="100" end="100" time="310" />
+		</animation>
 	</include>
 	<include name="L_BackPlot">
 		<animation type="Conditional" condition="$EXP[L_TripFilm]">
@@ -30021,6 +30154,14 @@
 			<effect type="slide" start="0,-1" end="0,0" time="1" delay="129" />
 			<effect type="fade" start="99" end="100" time="1" delay="380" />
 			<effect type="fade" start="100" end="100" time="381" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_card]" reversible="false">
+			<effect type="fade" start="0" end="100" time="1" delay="229" />
+			<effect type="fade" start="48.72" end="100" time="1" delay="263" />
+			<effect type="fade" start="66.1" end="100" time="1" delay="296" />
+			<effect type="fade" start="74.68" end="100" time="1" delay="329" />
+			<effect type="fade" start="87.78" end="100" time="1" delay="363" />
+			<effect type="fade" start="100" end="100" time="360" />
 		</animation>
 	</include>
 	<include name="L_RowTitleBack">
@@ -30145,6 +30286,9 @@
 		</animation>
 		<animation type="Conditional" condition="!Window.IsActive(1155)" reversible="false">
 			<effect type="fade" start="0" end="100" time="1" delay="469" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_card]" reversible="false">
+			<effect type="fade" start="0" end="100" time="20" delay="340" />
 		</animation>
 	</include>
 	<include name="L_CardsBack">
@@ -36459,6 +36603,12 @@
 			<effect type="slide" start="0,0" end="0,-50" time="340" tween="cubic" easing="in" delay="21" />
 			<effect type="fade" start="100" end="99" time="1" />
 		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_movie] + ![Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Window(Home).Property(lumen.movie.translated))]" reversible="false">
+			<effect type="zoom" start="35.00" end="100" time="260" center="0.00,11.54" delay="100" tween="sine" easing="inout" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_movie] + [Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Window(Home).Property(lumen.movie.translated))]" reversible="false">
+			<effect type="zoom" start="43.75" end="100" time="260" center="0.00,2.44" delay="100" tween="sine" easing="inout" />
+		</animation>
 	</include>
 	<include name="L_MvName">
 		<animation type="Conditional" condition="$EXP[L_TripOut] + String.IsEqual(Window(Home).Property(lumen.trip.stage),surprise)">
@@ -36484,6 +36634,12 @@
 			<effect type="fade" start="100" end="0" time="200" delay="101" />
 			<effect type="slide" start="0,0" end="0,-50" time="340" tween="cubic" easing="in" delay="21" />
 			<effect type="fade" start="100" end="99" time="1" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_movie] + ![Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Window(Home).Property(lumen.movie.translated))]" reversible="false">
+			<effect type="zoom" start="61.11" end="100" time="260" center="0.00,-147.64" delay="100" tween="sine" easing="inout" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_movie] + [Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Window(Home).Property(lumen.movie.translated))]" reversible="false">
+			<effect type="zoom" start="61.11" end="100" time="260" center="0.00,-84.79" delay="100" tween="sine" easing="inout" />
 		</animation>
 	</include>
 	<include name="L_MvMeta">
@@ -36651,6 +36807,15 @@
 			<effect type="fade" start="100" end="99" time="1" />
 			<effect type="fade" start="100" end="100" time="361" />
 		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_movie]" reversible="false">
+			<effect type="fade" start="0" end="100" time="1" delay="129" />
+			<effect type="fade" start="25.93" end="100" time="1" delay="163" />
+			<effect type="fade" start="57.45" end="100" time="1" delay="196" />
+			<effect type="fade" start="70.15" end="100" time="1" delay="229" />
+			<effect type="fade" start="77.01" end="100" time="1" delay="263" />
+			<effect type="fade" start="80.56" end="100" time="1" delay="296" />
+			<effect type="fade" start="100" end="100" time="310" />
+		</animation>
 	</include>
 	<include name="L_MvPlot">
 		<animation type="Conditional" condition="$EXP[L_TripOut] + String.IsEqual(Window(Home).Property(lumen.trip.stage),surprise)">
@@ -36806,6 +36971,14 @@
 			<effect type="fade" start="100" end="99" time="1" />
 			<effect type="fade" start="100" end="100" time="361" />
 		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_movie]" reversible="false">
+			<effect type="fade" start="0" end="100" time="1" delay="229" />
+			<effect type="fade" start="48.72" end="100" time="1" delay="263" />
+			<effect type="fade" start="66.1" end="100" time="1" delay="296" />
+			<effect type="fade" start="74.68" end="100" time="1" delay="329" />
+			<effect type="fade" start="87.78" end="100" time="1" delay="363" />
+			<effect type="fade" start="100" end="100" time="360" />
+		</animation>
 	</include>
 	<include name="L_MvLate">
 		<animation type="Conditional" condition="$EXP[L_TripOpened]">
@@ -36815,6 +36988,9 @@
 		<animation type="Conditional" condition="$EXP[L_TripAgain]">
 			<effect type="fade" start="100" end="100" time="340" />
 			<effect type="fade" start="100" end="0" time="200" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_movie]" reversible="false">
+			<effect type="fade" start="0" end="100" time="150" delay="210" />
 		</animation>
 	</include>
 	<include name="L_MvPlay">
@@ -36874,6 +37050,9 @@
 			<effect type="slide" start="0,0" end="0,1" time="1" delay="81" />
 			<effect type="fade" start="100" end="99" time="1" />
 			<effect type="fade" start="100" end="100" time="361" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_movie]" reversible="false">
+			<effect type="fade" start="0" end="100" time="20" delay="340" />
 		</animation>
 	</include>
 	<include name="L_MvButton1">
@@ -36935,6 +37114,14 @@
 			<effect type="fade" start="100" end="99" time="1" />
 			<effect type="fade" start="100" end="100" time="381" />
 		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_movie]" reversible="false">
+			<effect type="fade" start="0" end="100" time="1" delay="213" />
+			<effect type="fade" start="31.03" end="100" time="1" delay="246" />
+			<effect type="fade" start="59.18" end="100" time="1" delay="279" />
+			<effect type="fade" start="71.01" end="100" time="1" delay="313" />
+			<effect type="fade" start="76.67" end="100" time="1" delay="346" />
+			<effect type="fade" start="100" end="100" time="360" />
+		</animation>
 	</include>
 	<include name="L_MvButton2">
 		<animation type="Conditional" condition="$EXP[L_TripOpened]">
@@ -36993,6 +37180,14 @@
 			<effect type="slide" start="0,0" end="0,1" time="1" delay="79" />
 			<effect type="fade" start="100" end="99" time="1" />
 			<effect type="fade" start="100" end="100" time="401" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_movie]" reversible="false">
+			<effect type="fade" start="0" end="100" time="1" delay="213" />
+			<effect type="fade" start="31.03" end="100" time="1" delay="246" />
+			<effect type="fade" start="59.18" end="100" time="1" delay="279" />
+			<effect type="fade" start="71.01" end="100" time="1" delay="313" />
+			<effect type="fade" start="76.67" end="100" time="1" delay="346" />
+			<effect type="fade" start="100" end="100" time="360" />
 		</animation>
 	</include>
 	<include name="L_MvButton3">
@@ -37053,6 +37248,14 @@
 			<effect type="fade" start="100" end="99" time="1" />
 			<effect type="fade" start="100" end="100" time="421" />
 		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_movie]" reversible="false">
+			<effect type="fade" start="0" end="100" time="1" delay="213" />
+			<effect type="fade" start="31.03" end="100" time="1" delay="246" />
+			<effect type="fade" start="59.18" end="100" time="1" delay="279" />
+			<effect type="fade" start="71.01" end="100" time="1" delay="313" />
+			<effect type="fade" start="76.67" end="100" time="1" delay="346" />
+			<effect type="fade" start="100" end="100" time="360" />
+		</animation>
 	</include>
 	<include name="L_MvButton4">
 		<animation type="Conditional" condition="$EXP[L_TripOpened]">
@@ -37111,6 +37314,14 @@
 			<effect type="fade" start="100" end="99" time="1" />
 			<effect type="fade" start="100" end="100" time="441" />
 		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_movie]" reversible="false">
+			<effect type="fade" start="0" end="100" time="1" delay="213" />
+			<effect type="fade" start="31.03" end="100" time="1" delay="246" />
+			<effect type="fade" start="59.18" end="100" time="1" delay="279" />
+			<effect type="fade" start="71.01" end="100" time="1" delay="313" />
+			<effect type="fade" start="76.67" end="100" time="1" delay="346" />
+			<effect type="fade" start="100" end="100" time="360" />
+		</animation>
 	</include>
 	<include name="L_MvLower">
 		<animation type="Conditional" condition="$EXP[L_TripOpened]">
@@ -37155,6 +37366,15 @@
 			<effect type="fade" start="100" end="82.61" time="1" delay="20" />
 			<effect type="fade" start="100" end="95.83" time="1" delay="0" />
 			<effect type="fade" start="100" end="100" time="300" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_movie]" reversible="false">
+			<effect type="fade" start="0" end="100" time="1" delay="146" />
+			<effect type="fade" start="45.95" end="100" time="1" delay="179" />
+			<effect type="fade" start="64.91" end="100" time="1" delay="213" />
+			<effect type="fade" start="74.03" end="100" time="1" delay="246" />
+			<effect type="fade" start="79.38" end="100" time="1" delay="279" />
+			<effect type="fade" start="89.81" end="100" time="1" delay="313" />
+			<effect type="fade" start="100" end="100" time="310" />
 		</animation>
 	</include>
 	<include name="L_MvLowest">
@@ -37396,6 +37616,12 @@
 			<effect type="slide" start="0,0" end="0,-70" time="360" tween="cubic" easing="in" />
 			<effect type="zoom" start="100" end="82" time="360" center="0,310" tween="cubic" easing="in" />
 		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_show] + ![Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Window(Home).Property(lumen.show.translated))]" reversible="false">
+			<effect type="zoom" start="24.55" end="100" time="260" center="0.00,23.73" delay="100" tween="sine" easing="inout" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_show] + [Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Window(Home).Property(lumen.show.translated))]" reversible="false">
+			<effect type="zoom" start="30.00" end="100" time="260" center="0.00,18.57" delay="100" tween="sine" easing="inout" />
+		</animation>
 	</include>
 	<include name="L_ShName">
 		<animation type="Conditional" condition="$EXP[L_TripOut] + String.IsEqual(Window(Home).Property(lumen.trip.stage),surprise)">
@@ -37419,6 +37645,12 @@
 		</animation>
 		<animation type="Conditional" condition="$EXP[L_TripToShow]">
 			<effect type="slide" start="0,0" end="0,-70" time="360" tween="cubic" easing="in" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_show] + ![Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Window(Home).Property(lumen.show.translated))]" reversible="false">
+			<effect type="zoom" start="47.22" end="100" time="260" center="0.00,-84.97" delay="100" tween="sine" easing="inout" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_show] + [Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(Window(Home).Property(lumen.show.translated))]" reversible="false">
+			<effect type="zoom" start="47.22" end="100" time="260" center="0.00,-49.18" delay="100" tween="sine" easing="inout" />
 		</animation>
 	</include>
 	<include name="L_ShMeta">
@@ -37572,6 +37804,15 @@
 			<effect type="fade" start="100" end="99" time="1" />
 			<effect type="fade" start="100" end="100" time="381" />
 		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_show]" reversible="false">
+			<effect type="fade" start="0" end="100" time="1" delay="129" />
+			<effect type="fade" start="25.93" end="100" time="1" delay="163" />
+			<effect type="fade" start="57.45" end="100" time="1" delay="196" />
+			<effect type="fade" start="70.15" end="100" time="1" delay="229" />
+			<effect type="fade" start="77.01" end="100" time="1" delay="263" />
+			<effect type="fade" start="80.56" end="100" time="1" delay="296" />
+			<effect type="fade" start="100" end="100" time="310" />
+		</animation>
 	</include>
 	<include name="L_ShPlot">
 		<animation type="Conditional" condition="$EXP[L_TripOut] + String.IsEqual(Window(Home).Property(lumen.trip.stage),surprise)">
@@ -37724,6 +37965,14 @@
 			<effect type="fade" start="100" end="99" time="1" />
 			<effect type="fade" start="100" end="100" time="381" />
 		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_show]" reversible="false">
+			<effect type="fade" start="0" end="100" time="1" delay="229" />
+			<effect type="fade" start="48.72" end="100" time="1" delay="263" />
+			<effect type="fade" start="66.1" end="100" time="1" delay="296" />
+			<effect type="fade" start="74.68" end="100" time="1" delay="329" />
+			<effect type="fade" start="87.78" end="100" time="1" delay="363" />
+			<effect type="fade" start="100" end="100" time="360" />
+		</animation>
 	</include>
 	<include name="L_ShPlotLower">
 		<animation type="Conditional" condition="$EXP[L_ShowAired]" reversible="false">
@@ -37781,6 +38030,9 @@
 		</animation>
 		<animation type="Conditional" condition="!Window.IsActive(1155)" reversible="false">
 			<effect type="fade" start="0" end="100" time="200" delay="140" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_show]" reversible="false">
+			<effect type="fade" start="0" end="100" time="150" delay="210" />
 		</animation>
 	</include>
 	<include name="L_ShPlay">
@@ -37865,6 +38117,9 @@
 			<effect type="slide" start="0,-1" end="0,0" time="1" delay="338" />
 			<effect type="fade" start="99" end="100" time="1" delay="420" />
 			<effect type="fade" start="100" end="100" time="421" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_show]" reversible="false">
+			<effect type="fade" start="0" end="100" time="20" delay="340" />
 		</animation>
 	</include>
 	<include name="L_ShButton1">
@@ -37964,6 +38219,14 @@
 			<effect type="fade" start="99" end="100" time="1" delay="420" />
 			<effect type="fade" start="100" end="100" time="421" />
 		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_show]" reversible="false">
+			<effect type="fade" start="0" end="100" time="1" delay="213" />
+			<effect type="fade" start="31.03" end="100" time="1" delay="246" />
+			<effect type="fade" start="59.18" end="100" time="1" delay="279" />
+			<effect type="fade" start="71.01" end="100" time="1" delay="313" />
+			<effect type="fade" start="76.67" end="100" time="1" delay="346" />
+			<effect type="fade" start="100" end="100" time="360" />
+		</animation>
 	</include>
 	<include name="L_ShButton2">
 		<animation type="Conditional" condition="$EXP[L_TripOpened]">
@@ -38061,6 +38324,14 @@
 			<effect type="slide" start="0,-1" end="0,0" time="1" delay="338" />
 			<effect type="fade" start="99" end="100" time="1" delay="420" />
 			<effect type="fade" start="100" end="100" time="421" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_show]" reversible="false">
+			<effect type="fade" start="0" end="100" time="1" delay="213" />
+			<effect type="fade" start="31.03" end="100" time="1" delay="246" />
+			<effect type="fade" start="59.18" end="100" time="1" delay="279" />
+			<effect type="fade" start="71.01" end="100" time="1" delay="313" />
+			<effect type="fade" start="76.67" end="100" time="1" delay="346" />
+			<effect type="fade" start="100" end="100" time="360" />
 		</animation>
 	</include>
 	<include name="L_ShButton3">
@@ -38161,6 +38432,14 @@
 			<effect type="fade" start="99" end="100" time="1" delay="420" />
 			<effect type="fade" start="100" end="100" time="421" />
 		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_show]" reversible="false">
+			<effect type="fade" start="0" end="100" time="1" delay="213" />
+			<effect type="fade" start="31.03" end="100" time="1" delay="246" />
+			<effect type="fade" start="59.18" end="100" time="1" delay="279" />
+			<effect type="fade" start="71.01" end="100" time="1" delay="313" />
+			<effect type="fade" start="76.67" end="100" time="1" delay="346" />
+			<effect type="fade" start="100" end="100" time="360" />
+		</animation>
 	</include>
 	<include name="L_ShButton4">
 		<animation type="Conditional" condition="$EXP[L_TripOpened]">
@@ -38259,6 +38538,14 @@
 			<effect type="slide" start="0,-1" end="0,0" time="1" delay="338" />
 			<effect type="fade" start="99" end="100" time="1" delay="420" />
 			<effect type="fade" start="100" end="100" time="421" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_show]" reversible="false">
+			<effect type="fade" start="0" end="100" time="1" delay="213" />
+			<effect type="fade" start="31.03" end="100" time="1" delay="246" />
+			<effect type="fade" start="59.18" end="100" time="1" delay="279" />
+			<effect type="fade" start="71.01" end="100" time="1" delay="313" />
+			<effect type="fade" start="76.67" end="100" time="1" delay="346" />
+			<effect type="fade" start="100" end="100" time="360" />
 		</animation>
 	</include>
 	<include name="L_ShLower">
@@ -38375,6 +38662,15 @@
 			<effect type="fade" start="99" end="100" time="1" delay="420" />
 			<effect type="fade" start="100" end="100" time="421" />
 		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_show]" reversible="false">
+			<effect type="fade" start="0" end="100" time="1" delay="146" />
+			<effect type="fade" start="45.95" end="100" time="1" delay="179" />
+			<effect type="fade" start="64.91" end="100" time="1" delay="213" />
+			<effect type="fade" start="74.03" end="100" time="1" delay="246" />
+			<effect type="fade" start="79.38" end="100" time="1" delay="279" />
+			<effect type="fade" start="89.81" end="100" time="1" delay="313" />
+			<effect type="fade" start="100" end="100" time="310" />
+		</animation>
 	</include>
 	<include name="L_ShLowest">
 		<animation type="Conditional" condition="$EXP[L_TripOpened]">
@@ -38449,6 +38745,15 @@
 			<effect type="slide" start="0,0" end="0,1" time="1" delay="82" />
 			<effect type="fade" start="100" end="99" time="1" />
 			<effect type="fade" start="100" end="100" time="571" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_show]" reversible="false">
+			<effect type="fade" start="0" end="100" time="1" delay="146" />
+			<effect type="fade" start="45.95" end="100" time="1" delay="179" />
+			<effect type="fade" start="64.91" end="100" time="1" delay="213" />
+			<effect type="fade" start="74.03" end="100" time="1" delay="246" />
+			<effect type="fade" start="79.38" end="100" time="1" delay="279" />
+			<effect type="fade" start="89.81" end="100" time="1" delay="313" />
+			<effect type="fade" start="100" end="100" time="310" />
 		</animation>
 	</include>
 	<include name="L_ShTrip">
@@ -40530,5 +40835,607 @@
 		<onclick condition="Control.IsVisible(52)">SetProperty(lumen.trip.vid.c19.icon,$ESCVAR[L_FileswIcon19],home)</onclick>
 		<onclick condition="Control.IsVisible(52)">SetProperty(lumen.trip.vid.c19.seen,$INFO[Container(52).ListItemPosition(19).PlayCount],home)</onclick>
 		<onclick condition="Control.IsVisible(52)">SetProperty(lumen.trip.vid.c19.percent,$INFO[Container(52).ListItemPosition(19).PercentPlayed],home)</onclick>
+	</include>
+	<include name="L_FoldArt0">
+		<animation type="Conditional" condition="[$EXP[L_FoldTo_movie] | $EXP[L_FoldTo_show]] + String.IsEqual(Window(Home).Property(lumen.fold),panel)" reversible="false">
+			<effect type="zoom" start="33.333" end="100" time="260" center="1860.00,180.00" delay="100" tween="sine" easing="inout" />
+		</animation>
+		<animation type="Conditional" condition="[$EXP[L_FoldTo_movie] | $EXP[L_FoldTo_show]] + String.IsEqual(Window(Home).Property(lumen.fold),panel)" reversible="false">
+			<effect type="zoom" start="Z_part_0_0_1920_1080" end="100" time="260" center="Z_x_0_0_1920_1080,Z_y_0_0_1920_1080" delay="100" tween="sine" easing="inout" />
+		</animation>
+	</include>
+	<include name="L_FoldArtEdge0">
+		<control type="group">
+			<visible>[$EXP[L_FoldTo_movie] | $EXP[L_FoldTo_show]] + String.IsEqual(Window(Home).Property(lumen.fold),panel)</visible>
+			<animation type="Hidden">
+				<effect type="fade" start="0" end="0" time="60" />
+			</animation>
+			<control type="group">
+				<animation type="Conditional" condition="[$EXP[L_FoldTo_movie] | $EXP[L_FoldTo_show]]" reversible="false">
+					<effect type="fade" start="100" end="0" time="80" delay="280" tween="quadratic" easing="in" />
+				</animation>
+				<control type="image">
+					<left>S_left0</left>
+					<top>0</top>
+					<width>S_wide1920</width>
+					<height>120</height>
+					<texture flipy="true">lumen/grad_bottom.png</texture>
+				</control>
+				<control type="image">
+					<left>1760</left>
+					<top>0</top>
+					<width>S_right160</width>
+					<height>S_high1080</height>
+					<texture flipx="true">lumen/grad_left.png</texture>
+				</control>
+				<control type="image">
+					<left>S_left0</left>
+					<top>0</top>
+					<width>S_right320</width>
+					<height>S_high1080</height>
+					<texture>lumen/grad_left.png</texture>
+				</control>
+			</control>
+		</control>
+	</include>
+	<include name="L_FoldEpArt0">
+		<animation type="Conditional" condition="$EXP[L_FoldTo_ep] + String.IsEqual(Window(Home).Property(lumen.fold),panel)">
+			<effect type="fade" start="100" end="100" time="360" />
+			<effect type="zoom" start="100" end="33.333" time="260" center="1860.00,180.00" tween="sine" easing="inout" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_ep] + String.IsEqual(Window(Home).Property(lumen.fold),panel)">
+			<effect type="fade" start="100" end="100" time="360" />
+			<effect type="zoom" start="100" end="Z_part_0_0_1920_1080" time="260" center="Z_x_0_0_1920_1080,Z_y_0_0_1920_1080" tween="sine" easing="inout" />
+		</animation>
+	</include>
+	<include name="L_FoldEpArtEdge0">
+		<control type="group">
+			<visible>$EXP[L_FoldTo_ep] + String.IsEqual(Window(Home).Property(lumen.fold),panel)</visible>
+			<animation type="Hidden">
+				<effect type="fade" start="100" end="100" time="360" />
+			</animation>
+			<control type="group">
+				<animation type="Conditional" condition="$EXP[L_FoldTo_ep]">
+					<effect type="fade" start="100" end="100" time="360" />
+					<effect type="fade" start="0" end="100" time="80" tween="quadratic" easing="out" />
+				</animation>
+				<control type="image">
+					<left>S_left0</left>
+					<top>0</top>
+					<width>S_wide1920</width>
+					<height>120</height>
+					<texture flipy="true">lumen/grad_bottom.png</texture>
+				</control>
+				<control type="image">
+					<left>1760</left>
+					<top>0</top>
+					<width>S_right160</width>
+					<height>S_high1080</height>
+					<texture flipx="true">lumen/grad_left.png</texture>
+				</control>
+				<control type="image">
+					<left>S_left0</left>
+					<top>0</top>
+					<width>S_right320</width>
+					<height>S_high1080</height>
+					<texture>lumen/grad_left.png</texture>
+				</control>
+			</control>
+		</control>
+	</include>
+	<include name="L_FoldPicture0">
+		<control type="image">
+			<left>1240</left>
+			<top>128</top>
+			<width>640</width>
+			<height>344</height>
+			<visible>!String.IsEqual(Window(Home).Property(lumen.curtain.at),card)</visible>
+			<aspectratio scalediffuse="false">scale</aspectratio>
+			<texture background="true" diffuse="lumen/mask_still.png">$INFO[Window(Home).Property(lumen.curtain.art)]</texture>
+			<animation type="Conditional" condition="$EXP[L_FoldGoes]" reversible="false">
+				<effect type="zoom" start="100" end="Z_full_0_0_1920_1080" time="260" center="Z_x_0_0_1920_1080,Z_y_0_0_1920_1080" delay="100" tween="sine" easing="inout" />
+			</animation>
+			<animation type="Conditional" condition="$EXP[L_FoldGoes]" reversible="false">
+				<effect type="fade" start="100" end="0" time="90" delay="50" />
+				<effect type="zoom" start="100" end="300.000" time="260" center="1860.00,180.00" delay="100" tween="sine" easing="inout" />
+			</animation>
+		</control>
+	</include>
+	<include name="L_FoldArt1">
+		<animation type="Conditional" condition="[$EXP[L_FoldTo_movie] | $EXP[L_FoldTo_show]] + String.IsEqual(Window(Home).Property(lumen.fold),panel)" reversible="false">
+			<effect type="zoom" start="44.444" end="100" time="260" center="1848.00,216.00" delay="100" tween="sine" easing="inout" />
+		</animation>
+		<animation type="Conditional" condition="[$EXP[L_FoldTo_movie] | $EXP[L_FoldTo_show]] + String.IsEqual(Window(Home).Property(lumen.fold),panel)" reversible="false">
+			<effect type="zoom" start="Z_part_480_0_1440_810" end="100" time="260" center="Z_x_480_0_1440_810,Z_y_480_0_1440_810" delay="100" tween="sine" easing="inout" />
+		</animation>
+		<animation type="Conditional" condition="[$EXP[L_FoldTo_movie] | $EXP[L_FoldTo_show]] + !String.IsEqual(Window(Home).Property(lumen.fold),panel)" reversible="false">
+			<effect type="zoom" start="133.333" end="100" time="260" center="S_right1920.00,-0.00" delay="100" tween="sine" easing="inout" />
+		</animation>
+	</include>
+	<include name="L_FoldArtEdge1">
+		<control type="group">
+			<visible>[$EXP[L_FoldTo_movie] | $EXP[L_FoldTo_show]] + String.IsEqual(Window(Home).Property(lumen.fold),panel)</visible>
+			<animation type="Hidden">
+				<effect type="fade" start="0" end="0" time="60" />
+			</animation>
+			<control type="group">
+				<animation type="Conditional" condition="[$EXP[L_FoldTo_movie] | $EXP[L_FoldTo_show]]" reversible="false">
+					<effect type="fade" start="100" end="0" time="80" delay="280" tween="quadratic" easing="in" />
+				</animation>
+				<control type="image">
+					<left>480</left>
+					<top>0</top>
+					<width>S_right1440</width>
+					<height>120</height>
+					<texture flipy="true">lumen/grad_bottom.png</texture>
+				</control>
+				<control type="image">
+					<left>1760</left>
+					<top>0</top>
+					<width>S_right160</width>
+					<height>810</height>
+					<texture flipx="true">lumen/grad_left.png</texture>
+				</control>
+				<control type="image">
+					<left>480</left>
+					<top>0</top>
+					<width>320</width>
+					<height>810</height>
+					<texture>lumen/grad_left.png</texture>
+				</control>
+			</control>
+		</control>
+	</include>
+	<include name="L_FoldEpArt1">
+		<animation type="Conditional" condition="$EXP[L_FoldTo_ep] + String.IsEqual(Window(Home).Property(lumen.fold),panel)">
+			<effect type="fade" start="100" end="100" time="360" />
+			<effect type="zoom" start="100" end="44.444" time="260" center="1848.00,216.00" tween="sine" easing="inout" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_ep] + String.IsEqual(Window(Home).Property(lumen.fold),panel)">
+			<effect type="fade" start="100" end="100" time="360" />
+			<effect type="zoom" start="100" end="Z_part_480_0_1440_810" time="260" center="Z_x_480_0_1440_810,Z_y_480_0_1440_810" tween="sine" easing="inout" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_ep] + !String.IsEqual(Window(Home).Property(lumen.fold),panel)">
+			<effect type="fade" start="100" end="100" time="360" />
+			<effect type="zoom" start="100" end="133.333" time="260" center="S_right1920.00,-0.00" tween="sine" easing="inout" />
+		</animation>
+	</include>
+	<include name="L_FoldEpArtEdge1">
+		<control type="group">
+			<visible>$EXP[L_FoldTo_ep] + String.IsEqual(Window(Home).Property(lumen.fold),panel)</visible>
+			<animation type="Hidden">
+				<effect type="fade" start="100" end="100" time="360" />
+			</animation>
+			<control type="group">
+				<animation type="Conditional" condition="$EXP[L_FoldTo_ep]">
+					<effect type="fade" start="100" end="100" time="360" />
+					<effect type="fade" start="0" end="100" time="80" tween="quadratic" easing="out" />
+				</animation>
+				<control type="image">
+					<left>480</left>
+					<top>0</top>
+					<width>S_right1440</width>
+					<height>120</height>
+					<texture flipy="true">lumen/grad_bottom.png</texture>
+				</control>
+				<control type="image">
+					<left>1760</left>
+					<top>0</top>
+					<width>S_right160</width>
+					<height>810</height>
+					<texture flipx="true">lumen/grad_left.png</texture>
+				</control>
+				<control type="image">
+					<left>480</left>
+					<top>0</top>
+					<width>320</width>
+					<height>810</height>
+					<texture>lumen/grad_left.png</texture>
+				</control>
+			</control>
+		</control>
+	</include>
+	<include name="L_FoldPicture1">
+		<control type="image">
+			<left>1240</left>
+			<top>128</top>
+			<width>640</width>
+			<height>344</height>
+			<visible>!String.IsEqual(Window(Home).Property(lumen.curtain.at),card)</visible>
+			<aspectratio scalediffuse="false">scale</aspectratio>
+			<texture background="true" diffuse="lumen/mask_still.png">$INFO[Window(Home).Property(lumen.curtain.art)]</texture>
+			<animation type="Conditional" condition="$EXP[L_FoldGoes]" reversible="false">
+				<effect type="zoom" start="100" end="Z_full_480_0_1440_810" time="260" center="Z_x_480_0_1440_810,Z_y_480_0_1440_810" delay="100" tween="sine" easing="inout" />
+			</animation>
+			<animation type="Conditional" condition="$EXP[L_FoldGoes]" reversible="false">
+				<effect type="fade" start="100" end="0" time="90" delay="50" />
+				<effect type="zoom" start="100" end="225.000" time="260" center="1848.00,216.00" delay="100" tween="sine" easing="inout" />
+			</animation>
+		</control>
+	</include>
+	<include name="L_FoldArt2">
+		<animation type="Conditional" condition="[$EXP[L_FoldTo_movie] | $EXP[L_FoldTo_show]] + String.IsEqual(Window(Home).Property(lumen.fold),panel)" reversible="false">
+			<effect type="zoom" start="64.000" end="100" time="260" center="1808.89,102.22" delay="100" tween="sine" easing="inout" />
+		</animation>
+		<animation type="Conditional" condition="[$EXP[L_FoldTo_movie] | $EXP[L_FoldTo_show]] + String.IsEqual(Window(Home).Property(lumen.fold),panel)" reversible="false">
+			<effect type="zoom" start="Z_part_920_130_1000_563" end="100" time="260" center="Z_x_920_130_1000_563,Z_y_920_130_1000_563" delay="100" tween="sine" easing="inout" />
+		</animation>
+		<animation type="Conditional" condition="[$EXP[L_FoldTo_movie] | $EXP[L_FoldTo_show]] + !String.IsEqual(Window(Home).Property(lumen.fold),panel)" reversible="false">
+			<effect type="zoom" start="192.000" end="100" time="260" center="S_right1920.00,271.30" delay="100" tween="sine" easing="inout" />
+		</animation>
+	</include>
+	<include name="L_FoldArtEdge2">
+		<control type="group">
+			<visible>[$EXP[L_FoldTo_movie] | $EXP[L_FoldTo_show]] + String.IsEqual(Window(Home).Property(lumen.fold),panel)</visible>
+			<animation type="Hidden">
+				<effect type="fade" start="0" end="0" time="60" />
+			</animation>
+			<control type="group">
+				<animation type="Conditional" condition="[$EXP[L_FoldTo_movie] | $EXP[L_FoldTo_show]]" reversible="false">
+					<effect type="fade" start="100" end="0" time="80" delay="280" tween="quadratic" easing="in" />
+				</animation>
+				<control type="image">
+					<left>1760</left>
+					<top>-170</top>
+					<width>S_right160</width>
+					<height>863</height>
+					<texture flipx="true">lumen/grad_left.png</texture>
+				</control>
+				<control type="image">
+					<left>920</left>
+					<top>130</top>
+					<width>320</width>
+					<height>563</height>
+					<texture>lumen/grad_left.png</texture>
+				</control>
+			</control>
+		</control>
+	</include>
+	<include name="L_FoldEpArt2">
+		<animation type="Conditional" condition="$EXP[L_FoldTo_ep] + String.IsEqual(Window(Home).Property(lumen.fold),panel)">
+			<effect type="fade" start="100" end="100" time="360" />
+			<effect type="zoom" start="100" end="64.000" time="260" center="1808.89,102.22" tween="sine" easing="inout" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_ep] + String.IsEqual(Window(Home).Property(lumen.fold),panel)">
+			<effect type="fade" start="100" end="100" time="360" />
+			<effect type="zoom" start="100" end="Z_part_920_130_1000_563" time="260" center="Z_x_920_130_1000_563,Z_y_920_130_1000_563" tween="sine" easing="inout" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_ep] + !String.IsEqual(Window(Home).Property(lumen.fold),panel)">
+			<effect type="fade" start="100" end="100" time="360" />
+			<effect type="zoom" start="100" end="192.000" time="260" center="S_right1920.00,271.30" tween="sine" easing="inout" />
+		</animation>
+	</include>
+	<include name="L_FoldEpArtEdge2">
+		<control type="group">
+			<visible>$EXP[L_FoldTo_ep] + String.IsEqual(Window(Home).Property(lumen.fold),panel)</visible>
+			<animation type="Hidden">
+				<effect type="fade" start="100" end="100" time="360" />
+			</animation>
+			<control type="group">
+				<animation type="Conditional" condition="$EXP[L_FoldTo_ep]">
+					<effect type="fade" start="100" end="100" time="360" />
+					<effect type="fade" start="0" end="100" time="80" tween="quadratic" easing="out" />
+				</animation>
+				<control type="image">
+					<left>1760</left>
+					<top>-170</top>
+					<width>S_right160</width>
+					<height>863</height>
+					<texture flipx="true">lumen/grad_left.png</texture>
+				</control>
+				<control type="image">
+					<left>920</left>
+					<top>130</top>
+					<width>320</width>
+					<height>563</height>
+					<texture>lumen/grad_left.png</texture>
+				</control>
+			</control>
+		</control>
+	</include>
+	<include name="L_FoldPicture2">
+		<control type="image">
+			<left>1240</left>
+			<top>128</top>
+			<width>640</width>
+			<height>344</height>
+			<visible>!String.IsEqual(Window(Home).Property(lumen.curtain.at),card)</visible>
+			<aspectratio scalediffuse="false">scale</aspectratio>
+			<texture background="true" diffuse="lumen/mask_still.png">$INFO[Window(Home).Property(lumen.curtain.art)]</texture>
+			<animation type="Conditional" condition="$EXP[L_FoldGoes]" reversible="false">
+				<effect type="zoom" start="100" end="Z_full_920_130_1000_563" time="260" center="Z_x_920_130_1000_563,Z_y_920_130_1000_563" delay="100" tween="sine" easing="inout" />
+			</animation>
+			<animation type="Conditional" condition="$EXP[L_FoldGoes]" reversible="false">
+				<effect type="fade" start="100" end="0" time="90" delay="50" />
+				<effect type="zoom" start="100" end="156.250" time="260" center="1808.89,102.22" delay="100" tween="sine" easing="inout" />
+			</animation>
+		</control>
+	</include>
+	<include name="L_FoldArt3">
+		<animation type="Conditional" condition="[$EXP[L_FoldTo_movie] | $EXP[L_FoldTo_show]] + String.IsEqual(Window(Home).Property(lumen.fold),panel)" reversible="false">
+			<effect type="zoom" start="80.000" end="100" time="260" center="1880.00,88.00" delay="100" tween="sine" easing="inout" />
+		</animation>
+		<animation type="Conditional" condition="[$EXP[L_FoldTo_movie] | $EXP[L_FoldTo_show]] + !String.IsEqual(Window(Home).Property(lumen.fold),panel)" reversible="false">
+			<effect type="zoom" start="240.000" end="100" time="260" center="1851.43,219.43" delay="100" tween="sine" easing="inout" />
+			<effect type="fade" start="45" end="100" time="260" delay="100" />
+		</animation>
+	</include>
+	<include name="L_FoldEpArt3">
+		<animation type="Conditional" condition="$EXP[L_FoldTo_ep] + String.IsEqual(Window(Home).Property(lumen.fold),panel)">
+			<effect type="fade" start="100" end="100" time="360" />
+			<effect type="zoom" start="100" end="80.000" time="260" center="1880.00,88.00" tween="sine" easing="inout" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_ep] + !String.IsEqual(Window(Home).Property(lumen.fold),panel)">
+			<effect type="fade" start="100" end="100" time="360" />
+			<effect type="zoom" start="100" end="240.000" time="260" center="1851.43,219.43" tween="sine" easing="inout" />
+			<effect type="fade" start="100" end="45" time="260" />
+		</animation>
+	</include>
+	<include name="L_FoldPicture3">
+		<control type="image">
+			<left>1240</left>
+			<top>128</top>
+			<width>640</width>
+			<height>344</height>
+			<visible>!String.IsEqual(Window(Home).Property(lumen.curtain.at),card)</visible>
+			<aspectratio scalediffuse="false">scale</aspectratio>
+			<texture background="true" diffuse="lumen/mask_still.png">$INFO[Window(Home).Property(lumen.curtain.art)]</texture>
+			<animation type="Conditional" condition="$EXP[L_FoldGoes]" reversible="false">
+				<effect type="fade" start="100" end="0" time="90" delay="50" />
+				<effect type="zoom" start="100" end="125.000" time="260" center="1880.00,88.00" delay="100" tween="sine" easing="inout" />
+			</animation>
+		</control>
+	</include>
+	<include name="L_FoldHomeArt0">
+		<animation type="Conditional" condition="$EXP[L_FoldTo_card] + String.IsEqual(Window(Home).Property(lumen.fold),panel)" reversible="false">
+			<effect type="zoom" start="44.444" end="100" time="260" center="1848.00,216.00" delay="100" tween="sine" easing="inout" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_card] + String.IsEqual(Window(Home).Property(lumen.fold),panel)" reversible="false">
+			<effect type="zoom" start="Z_part_480_0_1440_810" end="100" time="260" center="Z_x_480_0_1440_810,Z_y_480_0_1440_810" delay="100" tween="sine" easing="inout" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_card] + !String.IsEqual(Window(Home).Property(lumen.fold),panel)" reversible="false">
+			<effect type="zoom" start="133.333" end="100" time="260" center="S_right1920.00,-0.00" delay="100" tween="sine" easing="inout" />
+		</animation>
+	</include>
+	<include name="L_FoldHomeArtEdge0">
+		<control type="group">
+			<visible>$EXP[L_FoldTo_card] + String.IsEqual(Window(Home).Property(lumen.fold),panel)</visible>
+			<animation type="Hidden">
+				<effect type="fade" start="0" end="0" time="60" />
+			</animation>
+			<control type="group">
+				<animation type="Conditional" condition="$EXP[L_FoldTo_card]" reversible="false">
+					<effect type="fade" start="100" end="0" time="80" delay="280" tween="quadratic" easing="in" />
+				</animation>
+				<control type="image">
+					<left>480</left>
+					<top>0</top>
+					<width>S_right1440</width>
+					<height>120</height>
+					<texture flipy="true">lumen/grad_bottom.png</texture>
+				</control>
+				<control type="image">
+					<left>1760</left>
+					<top>0</top>
+					<width>S_right160</width>
+					<height>810</height>
+					<texture flipx="true">lumen/grad_left.png</texture>
+				</control>
+				<control type="image">
+					<left>480</left>
+					<top>0</top>
+					<width>320</width>
+					<height>810</height>
+					<texture>lumen/grad_left.png</texture>
+				</control>
+			</control>
+		</control>
+	</include>
+	<include name="L_FoldPictureHome0">
+		<control type="image">
+			<left>1240</left>
+			<top>128</top>
+			<width>640</width>
+			<height>344</height>
+			<visible>String.IsEqual(Window(Home).Property(lumen.curtain.at),card)</visible>
+			<aspectratio scalediffuse="false">scale</aspectratio>
+			<texture background="true" diffuse="lumen/mask_still.png">$INFO[Window(Home).Property(lumen.curtain.art)]</texture>
+			<animation type="Conditional" condition="$EXP[L_FoldGoes]" reversible="false">
+				<effect type="zoom" start="100" end="Z_full_480_0_1440_810" time="260" center="Z_x_480_0_1440_810,Z_y_480_0_1440_810" delay="100" tween="sine" easing="inout" />
+			</animation>
+			<animation type="Conditional" condition="$EXP[L_FoldGoes]" reversible="false">
+				<effect type="fade" start="100" end="0" time="90" delay="50" />
+				<effect type="zoom" start="100" end="225.000" time="260" center="1848.00,216.00" delay="100" tween="sine" easing="inout" />
+			</animation>
+		</control>
+	</include>
+	<include name="L_FoldHomeArt1">
+		<animation type="Conditional" condition="$EXP[L_FoldTo_card] + String.IsEqual(Window(Home).Property(lumen.fold),panel)" reversible="false">
+			<effect type="zoom" start="74.419" end="100" time="260" center="1763.64,32.73" delay="100" tween="sine" easing="inout" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_card] + String.IsEqual(Window(Home).Property(lumen.fold),panel)" reversible="false">
+			<effect type="zoom" start="Z_part_1060_150_860_484" end="100" time="260" center="Z_x_1060_150_860_484,Z_y_1060_150_860_484" delay="100" tween="sine" easing="inout" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_card] + !String.IsEqual(Window(Home).Property(lumen.fold),panel)" reversible="false">
+			<effect type="zoom" start="223.256" end="100" time="260" center="S_right1920.00,271.70" delay="100" tween="sine" easing="inout" />
+		</animation>
+	</include>
+	<include name="L_FoldHomeArtEdge1">
+		<control type="group">
+			<visible>$EXP[L_FoldTo_card] + String.IsEqual(Window(Home).Property(lumen.fold),panel)</visible>
+			<animation type="Hidden">
+				<effect type="fade" start="0" end="0" time="60" />
+			</animation>
+			<control type="group">
+				<animation type="Conditional" condition="$EXP[L_FoldTo_card]" reversible="false">
+					<effect type="fade" start="100" end="0" time="80" delay="280" tween="quadratic" easing="in" />
+				</animation>
+				<control type="image">
+					<left>1760</left>
+					<top>-150</top>
+					<width>S_right160</width>
+					<height>784</height>
+					<texture flipx="true">lumen/grad_left.png</texture>
+				</control>
+				<control type="image">
+					<left>1060</left>
+					<top>150</top>
+					<width>320</width>
+					<height>484</height>
+					<texture>lumen/grad_left.png</texture>
+				</control>
+			</control>
+		</control>
+	</include>
+	<include name="L_FoldPictureHome1">
+		<control type="image">
+			<left>1240</left>
+			<top>128</top>
+			<width>640</width>
+			<height>344</height>
+			<visible>String.IsEqual(Window(Home).Property(lumen.curtain.at),card)</visible>
+			<aspectratio scalediffuse="false">scale</aspectratio>
+			<texture background="true" diffuse="lumen/mask_still.png">$INFO[Window(Home).Property(lumen.curtain.art)]</texture>
+			<animation type="Conditional" condition="$EXP[L_FoldGoes]" reversible="false">
+				<effect type="zoom" start="100" end="Z_full_1060_150_860_484" time="260" center="Z_x_1060_150_860_484,Z_y_1060_150_860_484" delay="100" tween="sine" easing="inout" />
+			</animation>
+			<animation type="Conditional" condition="$EXP[L_FoldGoes]" reversible="false">
+				<effect type="fade" start="100" end="0" time="90" delay="50" />
+				<effect type="zoom" start="100" end="134.375" time="260" center="1763.64,32.73" delay="100" tween="sine" easing="inout" />
+			</animation>
+		</control>
+	</include>
+	<include name="L_FoldHomeArt2">
+		<animation type="Conditional" condition="$EXP[L_FoldTo_card] + String.IsEqual(Window(Home).Property(lumen.fold),panel)" reversible="false">
+			<effect type="zoom" start="80.000" end="100" time="260" center="1880.00,88.00" delay="100" tween="sine" easing="inout" />
+		</animation>
+		<animation type="Conditional" condition="$EXP[L_FoldTo_card] + !String.IsEqual(Window(Home).Property(lumen.fold),panel)" reversible="false">
+			<effect type="zoom" start="240.000" end="100" time="260" center="1851.43,219.43" delay="100" tween="sine" easing="inout" />
+			<effect type="fade" start="45" end="100" time="260" delay="100" />
+		</animation>
+	</include>
+	<include name="L_FoldPictureHome2">
+		<control type="image">
+			<left>1240</left>
+			<top>128</top>
+			<width>640</width>
+			<height>344</height>
+			<visible>String.IsEqual(Window(Home).Property(lumen.curtain.at),card)</visible>
+			<aspectratio scalediffuse="false">scale</aspectratio>
+			<texture background="true" diffuse="lumen/mask_still.png">$INFO[Window(Home).Property(lumen.curtain.art)]</texture>
+			<animation type="Conditional" condition="$EXP[L_FoldGoes]" reversible="false">
+				<effect type="fade" start="100" end="0" time="90" delay="50" />
+				<effect type="zoom" start="100" end="125.000" time="260" center="1880.00,88.00" delay="100" tween="sine" easing="inout" />
+			</animation>
+		</control>
+	</include>
+	<include name="L_FoldLike">
+		<control type="group" id="77230">
+			<visible>$EXP[L_Like]</visible>
+		</control>
+		<control type="group" id="77231">
+			<visible>$EXP[L_LikeMoved]</visible>
+		</control>
+	</include>
+	<include name="L_FoldDark">
+		<control type="group">
+			<visible>[$EXP[L_FoldTo_movie] | $EXP[L_FoldTo_show]] + String.IsEqual(Window(Home).Property(lumen.fold),panel)</visible>
+			<animation type="Hidden">
+				<effect type="fade" start="0" end="0" time="60" />
+			</animation>
+			<control type="group">
+				<animation type="Conditional" condition="[$EXP[L_FoldTo_movie] | $EXP[L_FoldTo_show]]" reversible="false">
+					<effect type="fade" start="100" end="0" time="80" delay="280" tween="quadratic" easing="in" />
+				</animation>
+				<control type="image">
+					<left>-960</left>
+					<top>0</top>
+					<width>3840</width>
+					<height>1600</height>
+					<texture colordiffuse="FF000000">lumen/white.png</texture>
+				</control>
+			</control>
+		</control>
+	</include>
+	<include name="L_FoldDarkEp">
+		<control type="group">
+			<visible>$EXP[L_FoldTo_ep] + String.IsEqual(Window(Home).Property(lumen.fold),panel)</visible>
+			<animation type="Hidden">
+				<effect type="fade" start="100" end="100" time="360" />
+			</animation>
+			<control type="group">
+				<animation type="Conditional" condition="$EXP[L_FoldTo_ep]">
+					<effect type="fade" start="100" end="100" time="360" />
+					<effect type="fade" start="0" end="100" time="80" tween="quadratic" easing="out" />
+				</animation>
+				<control type="image">
+					<left>-960</left>
+					<top>0</top>
+					<width>3840</width>
+					<height>1600</height>
+					<texture colordiffuse="FF000000">lumen/white.png</texture>
+				</control>
+			</control>
+		</control>
+	</include>
+	<include name="L_FoldDarkHome">
+		<control type="group">
+			<visible>$EXP[L_FoldTo_card] + String.IsEqual(Window(Home).Property(lumen.fold),panel)</visible>
+			<animation type="Hidden">
+				<effect type="fade" start="0" end="0" time="60" />
+			</animation>
+			<control type="group">
+				<animation type="Conditional" condition="$EXP[L_FoldTo_card]" reversible="false">
+					<effect type="fade" start="100" end="0" time="80" delay="280" tween="quadratic" easing="in" />
+				</animation>
+				<control type="image">
+					<left>-960</left>
+					<top>0</top>
+					<width>3840</width>
+					<height>1600</height>
+					<texture colordiffuse="FF000000">lumen/white.png</texture>
+				</control>
+			</control>
+		</control>
+	</include>
+	<include name="L_FoldArt">
+		<include condition="!Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_info_backdrop),large) + !String.IsEqual(Skin.String(lumen_info_backdrop),small) + !String.IsEqual(Skin.String(lumen_info_backdrop),card)">L_FoldArt0</include>
+		<include condition="!Skin.HasSetting(lumen_lite) + String.IsEqual(Skin.String(lumen_info_backdrop),large)">L_FoldArt1</include>
+		<include condition="!String.IsEqual(Skin.String(lumen_info_backdrop),card) + [Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_info_backdrop),small)]">L_FoldArt2</include>
+		<include condition="String.IsEqual(Skin.String(lumen_info_backdrop),card)">L_FoldArt3</include>
+	</include>
+	<include name="L_FoldEpArt">
+		<include condition="!Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_info_backdrop),large) + !String.IsEqual(Skin.String(lumen_info_backdrop),small) + !String.IsEqual(Skin.String(lumen_info_backdrop),card)">L_FoldEpArt0</include>
+		<include condition="!Skin.HasSetting(lumen_lite) + String.IsEqual(Skin.String(lumen_info_backdrop),large)">L_FoldEpArt1</include>
+		<include condition="!String.IsEqual(Skin.String(lumen_info_backdrop),card) + [Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_info_backdrop),small)]">L_FoldEpArt2</include>
+		<include condition="String.IsEqual(Skin.String(lumen_info_backdrop),card)">L_FoldEpArt3</include>
+	</include>
+	<include name="L_FoldHomeArt">
+		<include condition="![Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_backdrop),small)] + !String.IsEqual(Skin.String(lumen_backdrop),card)">L_FoldHomeArt0</include>
+		<include condition="[Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_backdrop),small)] + !String.IsEqual(Skin.String(lumen_backdrop),card)">L_FoldHomeArt1</include>
+		<include condition="String.IsEqual(Skin.String(lumen_backdrop),card)">L_FoldHomeArt2</include>
+	</include>
+	<include name="L_FoldArtEdge">
+		<include condition="!Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_info_backdrop),large) + !String.IsEqual(Skin.String(lumen_info_backdrop),small) + !String.IsEqual(Skin.String(lumen_info_backdrop),card)">L_FoldArtEdge0</include>
+		<include condition="!Skin.HasSetting(lumen_lite) + String.IsEqual(Skin.String(lumen_info_backdrop),large)">L_FoldArtEdge1</include>
+		<include condition="!String.IsEqual(Skin.String(lumen_info_backdrop),card) + [Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_info_backdrop),small)]">L_FoldArtEdge2</include>
+	</include>
+	<include name="L_FoldEpArtEdge">
+		<include condition="!Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_info_backdrop),large) + !String.IsEqual(Skin.String(lumen_info_backdrop),small) + !String.IsEqual(Skin.String(lumen_info_backdrop),card)">L_FoldEpArtEdge0</include>
+		<include condition="!Skin.HasSetting(lumen_lite) + String.IsEqual(Skin.String(lumen_info_backdrop),large)">L_FoldEpArtEdge1</include>
+		<include condition="!String.IsEqual(Skin.String(lumen_info_backdrop),card) + [Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_info_backdrop),small)]">L_FoldEpArtEdge2</include>
+	</include>
+	<include name="L_FoldHomeArtEdge">
+		<include condition="![Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_backdrop),small)] + !String.IsEqual(Skin.String(lumen_backdrop),card)">L_FoldHomeArtEdge0</include>
+		<include condition="[Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_backdrop),small)] + !String.IsEqual(Skin.String(lumen_backdrop),card)">L_FoldHomeArtEdge1</include>
+	</include>
+	<include name="L_FoldPicture">
+		<include condition="!Skin.HasSetting(lumen_lite) + !String.IsEqual(Skin.String(lumen_info_backdrop),large) + !String.IsEqual(Skin.String(lumen_info_backdrop),small) + !String.IsEqual(Skin.String(lumen_info_backdrop),card)">L_FoldPicture0</include>
+		<include condition="!Skin.HasSetting(lumen_lite) + String.IsEqual(Skin.String(lumen_info_backdrop),large)">L_FoldPicture1</include>
+		<include condition="!String.IsEqual(Skin.String(lumen_info_backdrop),card) + [Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_info_backdrop),small)]">L_FoldPicture2</include>
+		<include condition="String.IsEqual(Skin.String(lumen_info_backdrop),card)">L_FoldPicture3</include>
+		<include condition="![Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_backdrop),small)] + !String.IsEqual(Skin.String(lumen_backdrop),card)">L_FoldPictureHome0</include>
+		<include condition="[Skin.HasSetting(lumen_lite) | String.IsEqual(Skin.String(lumen_backdrop),small)] + !String.IsEqual(Skin.String(lumen_backdrop),card)">L_FoldPictureHome1</include>
+		<include condition="String.IsEqual(Skin.String(lumen_backdrop),card)">L_FoldPictureHome2</include>
 	</include>
 </includes>

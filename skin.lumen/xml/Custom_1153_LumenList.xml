@@ -30,8 +30,8 @@ its letters and a Filter button. Ids: 1170 posters, 1600 the letters, 1406 the f
 		<control type="group">  <!-- the whole page -->
 		<include content="L_Covered"><param name="by" value="$EXP[L_OverPage]" /></include>
 		<include>L_ShadedPage</include>
-		<include condition="!Skin.HasSetting(lumen_lite)">L_PageArt</include><include condition="!Skin.HasSetting(lumen_lite)">L_ListArtLeft</include>
-		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_HomePictureBack</include><include>L_ListOwn</include><include condition="!Skin.HasSetting(lumen_lite)">L_LikeHides</include><include content="L_Backdrop"><param name="art" value="$VAR[L_ListFanart]" /></include></control>
+		<include condition="!Skin.HasSetting(lumen_lite)">L_FoldDarkHome</include><include condition="!Skin.HasSetting(lumen_lite)">L_PageArt</include><include condition="!Skin.HasSetting(lumen_lite)">L_ListArtLeft</include>
+		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_HomePictureBack</include><include>L_ListOwn</include><include condition="!Skin.HasSetting(lumen_lite)">L_LikeHides</include><include content="L_Backdrop"><param name="art" value="$VAR[L_ListFanart]" /></include><include condition="!Skin.HasSetting(lumen_lite)">L_FoldHomeArtEdge</include></control>
 		<control type="group">
 		<include condition="!Skin.HasSetting(lumen_lite)">L_ListHero</include><include>L_ListOwn</include>
 		<include content="L_HeroText">
@@ -74,6 +74,8 @@ its letters and a Filter button. Ids: 1170 posters, 1600 the letters, 1406 the f
 			<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_RingBack</include><include condition="!Skin.HasSetting(lumen_lite)">L_ListRow</include><include>L_ListOwn</include><include condition="!Skin.HasSetting(lumen_lite)">L_ListFirst</include><include condition="!Skin.HasSetting(lumen_lite)">L_LikeHides</include>
 				<include content="L_GlidePosters"><param name="set" value="1170" /><param name="next" value="Container(1170).OnNext" /><param name="prev" value="Container(1170).OnPrevious" /><param name="top" value="40" /><param name="shown" value="Control.HasFocus(1170) + Integer.IsGreater(Container(1170).NumItems,0) + [Skin.HasSetting(lumen_lite) | !$EXP[L_LikeAsked]]" /></include>
 			</control>
+			<!-- for the add-on, which asks where the ring is (lumen/fold.py): that list is there, and its row is at its second place -->
+			<include condition="!Skin.HasSetting(lumen_lite)">L_FoldLike</include>
 			<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_RingBack</include><include condition="!Skin.HasSetting(lumen_lite)">L_LikeHides</include><include condition="!Skin.HasSetting(lumen_lite)">L_GlideLike</include></control>  <!-- the ring of such a list: it comes from that card, in front of titles that are still fading in -->
 		</control>
 		<include condition="!Skin.HasSetting(lumen_lite)">L_LikeBack</include><include condition="!Skin.HasSetting(lumen_lite)">L_ListCard</include>  <!-- over the row: the card that was chosen, until the list's own first one takes over -->

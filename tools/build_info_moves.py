@@ -2988,6 +2988,164 @@ def twice_over():
 		e.get('tween') == 'quadratic' and e.get('easing') == 'inout' for e in ET.parse(os.path.join(XML, name)).iter())]
 
 
+# --- Back from the source list ---------------------------------------------------------------------------------------------------------------------
+
+FOLD_T, FOLD_LATE = 260, 100  # the list is gone in the first 100 ms (L_WinFade), and nothing moves before
+FOLDING = dict(tween='sine', easing='inout')
+PANEL_ART = 1240, 120, 640, 360  # the picture of List's panel, all of it (build_sources.py panel()): the panel shows it from 128 to 472
+PANEL_SHOWS = 1240, 128, 640, 344
+HEAD_MIDDLE, HEAD_LOGO_MIDDLE = 81, 67  # the list's first line (build_sources.py header()): its text, and a logo in its place, whose room is as high as few are: most stand lower in it
+HEAD_LOGO = {True: 70, False: 54}  # how high the logo is there, in place of a film's title, and of a show's, which is smaller
+FONTS = {'L_Title': 72, 'L_PageTitle': 44, 'L_Search': 34}
+LINE_OF_TITLE = 87  # a line of L_Title
+NAMED = '!String.IsEmpty(Window(Home).Property(lumen.curtain.name))'  # an episode: the line starts with the show's name, and is smaller
+FOLDS_TO = {at: '$EXP[L_FoldTo_%s]' % at for at in ('movie', 'show', 'ep', 'card')}
+FROM_PANEL = 'String.IsEqual(Window(Home).Property(lumen.fold),panel)'
+FOLD_GOES = '$EXP[L_FoldGoes]'
+
+
+def folds_from(where, *effects):
+	"""What a part does from then on: a page is switched off under the list (L_Covered), and on again in the same picture as the curtain's parts start. An episode's page opens again."""
+	return (from_there if where.startswith(FOLDS_TO['ep']) else turns)(where, *effects)
+
+
+def folds_late(where, delay=130, time=180):
+	"""What the list's page has and the list hadn't: there by the time that what travels is."""
+	return folds_from(where, effect('fade', '0', '100', str(time), delay=str(delay)))
+
+
+def unseen_till(where, ms=FOLD_LATE + FOLD_T - 20):
+	"""Something else lands in its place."""
+	return folds_from(where, effect('fade', '0', '100', '20', delay=str(ms)))
+
+
+def folding(start, end, centre):
+	return effect('zoom', start, end, str(FOLD_T), center=centre, delay=str(FOLD_LATE), **FOLDING)
+
+
+def out_of_head(where, top, h, small, name=False, left=0, line=LINE_OF_TITLE):
+	"""A title, from the list's first line to its own place: a logo in its room, top and h, or (name) the last line of a text that ends there. small: how high it is there, or its font. left: its own, from the page's left edge."""
+	s = FONTS[small] / FONTS['L_Title'] if name else small / h
+	own, there = (top + h - line / 2, HEAD_MIDDLE) if name else (top + h / 2, HEAD_LOGO_MIDDLE)
+	return folds_from(where, folding('%.2f' % (100 * s), '100', '%.2f,%.2f' % (-left * s / (1 - s), (there - s * own) / (1 - s))))
+
+
+def folded(where, goes_, *controls):
+	"""Controls that are there only while the page's picture comes out of the panel. Gone with the condition, Kodi wouldn't undo what they did, and the next time they would have done it already: so it goes through them a little longer, unseen."""
+	when = '%s + %s' % (where, FROM_PANEL)
+	if where == FOLDS_TO['ep']:  # no longer than that holds; its page opens again
+		return standing(when, FOLD_LATE + FOLD_T, control('group', goes_, *controls))
+	return control('group', vis(when), anim('Hidden', effect('fade', '0', '0', '60')), control('group', goes_, *controls))
+
+
+def fold_rims(b, where):
+	"""Black that softens the picture's edges that are the screen's, until they are there: in front of it, in its group."""
+	x, y, w, h = b
+	rim = lambda place, texture, **flip: control('image', *box(*place), E('texture', texture, **flip))
+	up = 300 * (y > 0)  # Small goes on above its place, mirrored
+	rims = [rim((x, y, w, 120), 'lumen/grad_bottom.png', flipy='true')] * (y == 0) + [rim((x + w - 160, y - up, 160, h + up), 'lumen/grad_left.png', flipx='true')] * (x + w == SCREEN_W)
+	rims += [rim((x, y, 320, h), 'lumen/grad_left.png')] * bool(rims)  # its mask isn't black at its end
+	return [folded(where, fold_soft(where), *rims)] if rims else []
+
+
+def fold_soft(where):
+	ms = 80 if WIDER else 110  # the picture's edge has a longer way to the screen's
+	return folds_from(where, effect('fade', '100', '0', str(ms), delay=str(FOLD_LATE + FOLD_T - ms), tween='quadratic', easing='in'))
+
+
+def fold_dark(where):
+	"""Black behind the picture on its way out of the panel: at its left and its bottom it is darker than the page."""
+	return folded(where, fold_soft(where), image(-960, 0, 3840, 1600, 'lumen/white.png', 'FF000000', None, None))
+
+
+def twice_titled(what):
+	return '[Skin.HasSetting(lumen_original_titles) + Skin.HasSetting(lumen_translated_titles) + !String.IsEmpty(%s)]' % what
+
+
+def fold_titles(where, twice, logo, name, logo2, name2, film):
+	"""(what the logo does, what the name does). twice: with the translated title below; the places are (top, height), with it and without. film: when it is a film."""
+	kinds = [(film, True), ('!' + film, False)] if film not in (True, False) else [(None, film)]
+	logos, names = [], []
+	for cond, is_film in kinds:
+		for when, l, n in ((None, logo, name),) if twice is None else (('!' + twice, logo, name), (twice, logo2, name2)):
+			on = ' + '.join(filter(None, (where, cond, when)))
+			logos.append(out_of_head(on, *l, HEAD_LOGO[is_film]))
+			names.append(out_of_head(on, *n, 'L_PageTitle' if is_film else 'L_Search', True))
+	return logos, names
+
+
+def fold_art(b, where, as_card):
+	"""The page's picture, in its place b: out of the panel's once that has gone, or from all of the screen, where it was behind the list."""
+	out = []
+	for when, a in ((FROM_PANEL, PANEL_ART), ('!' + FROM_PANEL, (0, 0, SCREEN_W, SCREEN_H))):
+		s, centre = grows(b, a)
+		if abs(s - 1) > .001:
+			dim = [effect('fade', '45', '100', str(FOLD_T), delay=str(FOLD_LATE))] if as_card and a[2] == SCREEN_W else []  # a card has nothing dark over it, and the list had
+			out.append(folds_from('%s + %s' % (where, when), folding('%.3f' % (100 * s), '100', centre), *dim))
+			if a is PANEL_ART:  # another shape of screen shows a part of it: after the one above, so before it for Kodi, about the page's own place
+				out += filter(None, whole_there(b, '%s + %s' % (where, when), FOLD_T, start=folds_from, delay=str(FOLD_LATE), **FOLDING)[1:])
+	return out
+
+
+def fold_moves(body):
+	"""Gives the parts of the pages that Play is on, and of Home, what they do as the source list over them closes on Back (plugin.video.lumen lumen/fold.py): the list's title goes to the page's,
+	its picture to the page's, and the chosen source becomes the button, or the card's ring (build_sources.py fold_plate()). L_FoldPicture: on the curtain, the panel's picture, over the page's: it gives way to that as the panel goes, before anything moves."""
+	by_name = {i.attrs['name']: i for i in body if getattr(i, 'attrs', {}).get('name') and i.tag == 'include'}
+	def more(name, *moves_):
+		i = by_name[name]
+		defined = next((c for c in i.children if getattr(c, 'tag', '') == 'definition'), i)
+		defined.children += list(moves_)
+	film, show, ep, card = (FOLDS_TO[k] for k in ('movie', 'show', 'ep', 'card'))
+	for where, prefix, twice, places, late_ in (
+			(film, 'Mv', twice_titled('Window(Home).Property(lumen.movie.translated)'), ((70, 200), (110, 160), (70, 160), (110, 120), True), ('Meta', 'Plot', 'Late', 'Button1', 'Button2', 'Button3', 'Button4', 'Lower', 'Rows')),
+			(show, 'Sh', twice_titled('Window(Home).Property(lumen.show.translated)'), ((90, 220), (140, 170), (90, 180), (140, 130), False), ('Meta', 'Plot', 'Late', 'Button1', 'Button2', 'Button3', 'Button4', 'Lower', 'Lowest')),
+			(ep, 'Ep', None, ((70, 170), (100, 140), None, None, False), ('Meta', 'Plot', 'Late', 'Button1', 'Button2', 'Button3', 'Button4', 'Lower'))):
+		logos, names = fold_titles(where, twice, *places)
+		more('L_%sLogo' % prefix, *logos)
+		more('L_%sName' % prefix, *names)
+		more('L_%sPlay' % prefix, unseen_till(where))
+		for name in late_:
+			more('L_%s%s' % (prefix, name), folds_late(where, *((210, 150) if name.startswith(('Button', 'Late', 'Plot')) else ())))  # the source passes over these
+	more('L_EpHead', unseen_till(ep))
+	logos, names = fold_titles(card, twice_titled('Window(Home).Property(lumen.curtain.translated)'), (120, 190), (160, 150), (120, 150), (160, 110), '!' + NAMED[1:])
+	logo = '!String.IsEmpty(Window(Home).Property(lumen.curtain.logo))'
+	for anims, when in ((logos, logo), (names, logo[1:])):
+		for a in anims:
+			a.attrs['condition'] += ' + ' + when
+	more('L_BackTitle', *logos, *names)
+	for name in ('BackMeta', 'BackPlot', 'HomeBarBack', 'HomeClockBack', 'HomeGearBack'):
+		more('L_' + name, folds_late(card, *((210, 150) if name == 'BackPlot' else ())))
+	page = '[%s | %s]' % (film, show)
+	lists = {name: [] for name in ('L_FoldArt', 'L_FoldEpArt', 'L_FoldHomeArt', 'L_FoldArtEdge', 'L_FoldEpArtEdge', 'L_FoldHomeArtEdge', 'L_FoldPicture')}
+	out = []
+	for kind, by, at in (('', 'L_InfoBackdrop', '!%s' % AT_CARD_), ('Home', 'L_Backdrop', AT_CARD_)):
+		for i, (when, of) in enumerate(pictures(by)):
+			b = as_one(of)
+			for name, where in (('L_FoldHomeArt', card),) if kind else (('L_FoldArt', page), ('L_FoldEpArt', ep)):
+				out.append(include('%s%d' % (name, i), *fold_art(b, where, ',card)' in when.replace('!String.IsEqual(Skin.String(lumen_info_backdrop),card)', '').replace('!String.IsEqual(Skin.String(lumen_backdrop),card)', ''))))
+				lists[name].append(E('include', '%s%d' % (name, i), condition=when))
+				rims = fold_rims(b, where)
+				if rims:
+					out.append(include('%sEdge%d' % (name, i), *rims))
+					lists[name + 'Edge'].append(E('include', '%sEdge%d' % (name, i), condition=when))
+			s, centre = grows(PANEL_ART, b)
+			out.append(include('L_FoldPicture%s%d' % (kind, i), control('image', *box(*PANEL_SHOWS), vis(at), E('aspectratio', 'scale', scalediffuse='false'), E('texture', '$INFO[Window(Home).Property(lumen.curtain.art)]', background='true', diffuse='lumen/mask_still.png'),
+				*filter(None, whole_there(b, FOLD_GOES, FOLD_T, start=turns, delay=str(FOLD_LATE), **FOLDING)[:1]),
+				anim('Conditional', effect('fade', '100', '0', '90', delay='50'), folding('100', '%.3f' % (100 * s), centre), condition=FOLD_GOES, reversible='false'))))
+			lists['L_FoldPicture'].append(E('include', 'L_FoldPicture%s%d' % (kind, i), condition=when))
+	more('L_RingBack', unseen_till(card))
+	more('L_InfoArt', E('include', 'L_FoldArt'))
+	more('L_EpArt', E('include', 'L_FoldEpArt'))
+	more('L_HomePictureBack', E('include', 'L_FoldHomeArt'))
+	more('L_ArtEdge', E('include', 'L_FoldArtEdge'))
+	out.append(include('L_FoldLike', *[control('group', vis(when), id=str(id)) for id, when in ((77230, LIKE), (77231, MOVED))]))
+	out += [include('L_FoldDark' + name, fold_dark(where)) for name, where in (('', page), ('Ep', ep), ('Home', card))]
+	return [*out, *[include(name, *each) for name, each in lists.items()]]
+
+
+AT_CARD_ = 'String.IsEqual(Window(Home).Property(lumen.curtain.at),card)'
+
+
 if __name__ == '__main__':
 	left, (film, film_leaves), (show, show_leaves), (someone, person_leaves) = home_left(), film_left(), show_left(), person_left()
 	to_list = list_moves()  # before home_leaves(), which keeps what it asks for
@@ -2997,6 +3155,7 @@ if __name__ == '__main__':
 	        include('L_HomeLeaves', *home_leaves_), include(AHEAD, *ahead(home_leaves_)),
 	        include('L_ListLeaves', *list_leaves()),
 	        include('L_FilmLeaves', *film_leaves), include('L_ShowLeaves', *show_leaves), include('L_PersonLeaves', *person_leaves), include('L_FilesLeaves', *files_leaves_)]
+	body += fold_moves(body)
 	with open(os.path.join(XML, '../../plugin.video.lumen/resources/lib/lumen/nav.py'), encoding='utf-8') as f:
 		known = re.findall(r"'(\w+)'", re.search(r'^CARD = (.*)$', f.read(), re.M).group(1))
 	if sorted(known) != sorted({*asked_for['p'], *asked_for['ref']}):

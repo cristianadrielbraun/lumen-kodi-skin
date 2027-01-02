@@ -1376,6 +1376,7 @@ def generate(shape):
 	pill = rounded(64, 64, 32)
 	save(pill.crop((0, 0, 32, 64)), 'pill_l.png')
 	save(pill.crop((32, 0, 64, 64)), 'pill_r.png')
+	save(pill.crop((0, 0, 32, 32)), 'pill_corner.png')  # of a button that changes its size (build_sources.py fold_plate())
 	icons()  # every icon: Home's top bar, the gear menu, page titles, player, volume, keyboard, ticks
 	# Player: seek bar track (9-slice, border="4", tinted in the skin), position dots
 	save(rounded(24, 8, 4), 'osd_track.png')

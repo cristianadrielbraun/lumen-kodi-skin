@@ -17,6 +17,7 @@ the person page, Custom_1157).
 	<onload>ClearProperty(lumen.ahead.key,home)</onload>  <!-- the plugin sets them for this title -->
 	<!-- back from a person's page (lumen/nav.py): on their card at once when the cast is still there, else once it is (Timers.xml) -->
 	<onload condition="String.IsEqual(Window(Home).Property(lumen.nav.focus),1192) + String.IsEqual(Container(1192).ListItemAbsolute(0).Property(tmdb_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Container(1192).ListItemAbsolute(0).Property(season),Window(Home).Property(lumen.ep.season)) + String.IsEqual(Container(1192).ListItemAbsolute(0).Property(episode),Window(Home).Property(lumen.ep.number)) + Integer.IsGreater(Container(1192).NumItems,Window(Home).Property(lumen.nav.pos))">SetFocus(1192,$INFO[Window(Home).Property(lumen.nav.pos)],absolute)</onload>
+	<onload>ClearProperty(lumen.fold,home)</onload>  <!-- back from the source list: Includes_LumenCurtain.xml L_FoldTo_ep -->
 	<onload>ClearProperty(lumen.trip.ep,home)</onload>  <!-- to a person's page and back: tools/build_info_moves.py -->
 	<onload condition="!String.IsEmpty(Window(Home).Property(lumen.over.goes))">ClearProperty(lumen.over.goes,home)</onload>  <!-- from the Overview's tile: tools/build_library_tab.py GOES -->
 	<onunload>ClearProperty(lumen.working,home)</onunload>
@@ -27,11 +28,12 @@ the person page, Custom_1157).
 		<include content="L_Covered"><param name="by" value="$EXP[L_OverEpisode]" /></include>
 		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_EpBase</include><include>L_ShadedPage</include></control>
 		<include condition="!Skin.HasSetting(lumen_lite)">L_PersonArt</include>
-		<include condition="!Skin.HasSetting(lumen_lite)">L_EpTile</include>  <!-- from the Overview's tile Continue: its picture -->
+		<include condition="!Skin.HasSetting(lumen_lite)">L_FoldDarkEp</include><include condition="!Skin.HasSetting(lumen_lite)">L_EpTile</include>  <!-- from the Overview's tile Continue: its picture -->
 		<include condition="!Skin.HasSetting(lumen_lite)">L_FilesEpArt</include>  <!-- from Kodi's list of videos: the one beside it -->
 		<control type="group">
 			<include condition="!Skin.HasSetting(lumen_lite)">L_EpArt</include>
 			<include content="L_InfoBackdrop"><param name="art" value="$VAR[LumenEpisodePicture]" /></include>
+			<include condition="!Skin.HasSetting(lumen_lite)">L_FoldEpArtEdge</include>
 		</control>
 
 		<include condition="!Skin.HasSetting(lumen_lite)">L_EpArtEdge</include>  <!-- from Home -->
