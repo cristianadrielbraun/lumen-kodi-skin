@@ -264,6 +264,11 @@ def show_data(profile, tmdb_id, old=0):
 	              lambda was, now: _seen_seasons(was) != _seen_seasons(now) and _again(tmdb_id))
 
 
+def kept_data(profile, tmdb_id):
+	"""The same as it is on disk, however old, or None."""
+	return _kept(os.path.join(profile, 'tmdb', 'show_%s.json' % tmdb_id))[0]
+
+
 def _seen_seasons(data):
 	"""What the page shows of a show's record: not its votes, which change every day."""
 	episode = lambda e: [(e or {}).get(k) for k in ('season_number', 'episode_number', 'air_date')]

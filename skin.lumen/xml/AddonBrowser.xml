@@ -45,6 +45,7 @@
 	<onload condition="[!Skin.TimerIsRunning(lumen_home)] + !String.IsEqual(Window(Home).Property(lumen.version),System.AddonVersion(skin.lumen))">ActivateWindow(1191)</onload>
 	<onload condition="[!Skin.TimerIsRunning(lumen_home)] + !String.IsEqual(Window(Home).Property(lumen.version),System.AddonVersion(skin.lumen))">ActivateWindow(1192)</onload>
 	<onload condition="[!Skin.TimerIsRunning(lumen_home)] + !String.IsEqual(Window(Home).Property(lumen.version),System.AddonVersion(skin.lumen))">ActivateWindow(1193)</onload>
+	<onload condition="[!Skin.TimerIsRunning(lumen_home)] + !String.IsEqual(Window(Home).Property(lumen.version),System.AddonVersion(skin.lumen))">ActivateWindow(1195)</onload>
 	<onload condition="[!Skin.TimerIsRunning(lumen_home)] + !String.IsEqual(Window(Home).Property(lumen.version),System.AddonVersion(skin.lumen))">ActivateWindow(1155)</onload>
 	<onload condition="[!Skin.TimerIsRunning(lumen_home)] + !String.IsEqual(Window(Home).Property(lumen.version),System.AddonVersion(skin.lumen))">ClearProperty(lumen.leave.built,home)</onload>
 	<onload condition="[!Skin.TimerIsRunning(lumen_home)] + !String.IsEqual(Window(Home).Property(lumen.version),System.AddonVersion(skin.lumen))">ActivateWindow(home)</onload>

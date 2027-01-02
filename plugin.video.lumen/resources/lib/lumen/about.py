@@ -32,7 +32,7 @@ from lumen.lang import t
 ASKED = 'lumen.about.'  # + a name of FACTS
 FACTS = ('type', 'dbid', 'tmdb', 'show_tmdb', 'imdb', 'tvdb', 'card', 'title', 'label', 'show', 'year', 'season', 'episode', 'plot', 'fanart', 'percent', 'path', 'folder', 'dir')
 STATE = ASKED + 'state'  # of the plain page: looking (the sign), plain (what it shows), or empty: it isn't open
-PLAIN = 1171
+PLAIN, KEEPS = 1171, 1195
 KINDS = {'movie': 'movie', 'tvshow': 'tv', 'season': 'tv', 'episode': 'tv'}  # Kodi's types, and whose number at TMDb they go by
 WAIT = 3  # seconds for the windows that are in front to have gone
 
@@ -57,6 +57,7 @@ def show(params):
 		facts = _beneath(facts)
 	if facts['type'] not in KINDS and facts['type'] != 'set' and facts['dir'] and not facts['plot'] and not _is_file(facts):
 		return None  # a genre, a year, a folder of an add-on: nothing to say about it
+	_keep()
 	search = _Search(facts)
 	found = free and search.known()
 	if free and not found and search.can_ask() or found and not search.kept(*found[:2]):
@@ -110,8 +111,33 @@ def _look():
 		xbmc.sleep(20)
 
 
+KEPT, GOES = 'lumen.trip.vid.kept', 'lumen.trip.vid.goes'  # the list has been, and is to go for a page
+
+
+def _keep():
+	"""On Kodi's list of videos: what it shows is kept, for the page to come out of it: the picture beside it grows into the page's, and goes back there
+	(tools/build_info_moves.py files_leaves(); in Lite there is none of it). Before anything stands in front of it, which Kodi would ask in its place."""
+	if xbmc.getCondVisibility('!Skin.HasSetting(lumen_lite) + Window.IsActive(videos)'):
+		_home().setProperty(KEPT, '1')
+		xbmc.executebuiltin('ActivateWindow(%d)' % KEEPS, True)
+	else:
+		_home().clearProperty(KEPT)
+
+
+def _over_list(plain=False):
+	"""A page that is a dialog opens over that list."""
+	home = _home()
+	if not home.getProperty(KEPT):
+		return
+	home.setProperty('lumen.trip.vid.plain', '1' if plain else '')
+	if not home.getProperty(STATE):  # else the plain page is there already, with the sign
+		home.setProperty('lumen.trip.way', 'files')
+		home.setProperty('lumen.trip.ep', '1')
+
+
 def _plain(there):
 	home = _home()
+	_over_list(True)
 	home.setProperty(STATE, 'plain')
 	if not there:
 		xbmc.executebuiltin('ActivateWindow(%d)' % PLAIN)
@@ -120,6 +146,8 @@ def _plain(there):
 def _go(window):
 	if _home().getProperty(STATE):
 		xbmc.executebuiltin('Dialog.Close(%d)' % PLAIN)
+	if window in (nav.MOVIE, nav.SHOW, nav.PERSON) and _home().getProperty(KEPT):
+		_home().setProperty(GOES, '1')
 	xbmc.executebuiltin('ActivateWindow(%d)' % window)
 
 
@@ -313,6 +341,24 @@ def _put(kind, values):
 			home.setProperty('lumen.%s.%s' % (kind, name), str(value))
 
 
+def _airs(tmdb):
+	"""The line about a show's next episode, so its plot has its place from the start: as the record on this device says. Without one the place is kept for it, as
+	nearly every show has such a line (airs: for which show; Includes_Lumen.xml L_ShowAired)."""
+	from lumen import paths, show as page
+	data = page.kept_data(paths.PROFILE, tmdb)
+	head, text = page.airing(data) if data else ('', '')
+	return {'air_head': head, 'air_text': text, 'airs': '' if data else tmdb}
+
+
+WIDTH = re.compile(r'/t/p/w(\d+)/')  # of a picture at TMDb
+
+
+def _same_picture(facts):
+	"""The background of Kodi's list, which is on the screen already and grows into the page's (tools/build_info_moves.py files_pictures()), unless it is a small one."""
+	small = WIDTH.search(facts['fanart'])
+	return facts['fanart'] if xbmc.getCondVisibility('Window.IsActive(videos)') and not (small and int(small.group(1)) < 1280) else ''
+
+
 def _open(search, media, tmdb, season, number):
 	home = _home()
 	if media == 'set':
@@ -325,6 +371,7 @@ def _open(search, media, tmdb, season, number):
 		return None
 	_leave()
 	looks = dict({name: card.props.get(name) for name in LOOKS}, id=tmdb, title=card.label, logo=card.props.get('clearlogo'))
+	looks['fanart'] = _same_picture(search.facts) or looks['fanart']
 	if media == 'movie':
 		percent = card.props.get('percent') or _digits(search.facts['percent'])
 		_put('movie', dict(looks, runtime=card.props.get('mins'), path=card.path, local=card.props.get('local'), percent=percent, verb='Resume' if percent else 'Play'))
@@ -337,8 +384,9 @@ def _open(search, media, tmdb, season, number):
 			key='%s_%s_%s' % (tmdb, season, number), season=season, number=number, code='S%s · E%s' % (season, number), title=facts['title'] if facts['type'] == 'episode' else '',
 			path=povhost.url(mode='play_media', mediatype='episode', tmdb_id=tmdb, season=season, episode=number), verb='Resume' if percent else 'Play',
 			local='1' if library.find('episode', tmdb, season, number) else ''))
+		_over_list()
 		return _go(nav.EPISODE)
-	_put('show', dict(looks, season=season))
+	_put('show', dict(looks, season=season, **_airs(tmdb)))
 	return _go(nav.SHOW)
 
 
@@ -363,6 +411,7 @@ def _person(facts):
 	if not _digits(facts['tmdb']):
 		return None
 	home = _home()
+	_keep()
 	_leave()
 	if home.getProperty('lumen.person.id') != facts['tmdb']:  # else its list is as it was, and Kodi wouldn't load it again
 		for name in nav.FIELDS['person']:

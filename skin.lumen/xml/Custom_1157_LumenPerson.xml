@@ -23,6 +23,7 @@ Ids: 1172 button row (1173 Biography), 1171 known for, 1170 the group around the
 		<include>L_ShadedPage</include>
 		<!-- the backdrop of the title they are best known for -->
 		<include condition="!Skin.HasSetting(lumen_lite)">L_PnArtUnder</include>
+		<include condition="!Skin.HasSetting(lumen_lite)">L_FilesPersonArt</include>  <!-- from Kodi's list of videos: the one behind its posters -->
 		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_PnArt</include><include content="L_InfoBackdrop"><param name="art" value="$INFO[Window(Home).Property(lumen.person.fanart)]" /></include></control>
 
 		<!-- Photo: the cast card's small one at once, TMDb's large one over it once the row has loaded -->

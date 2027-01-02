@@ -1955,6 +1955,7 @@
 	<!-- until then, grey ones; not for someone who isn't known for anything -->
 	<expression name="L_PersonWaits">!$EXP[L_PersonCards] + ![$EXP[L_PersonLoaded] + Integer.IsEqual(Container(1171).NumItems,0) + !Container(1171).IsUpdating]</expression>
 	<expression name="L_ShowLoaded">String.IsEqual(Window(Home).Property(lumen.show.loaded),Window(Home).Property(lumen.show.id))</expression>
+	<expression name="L_ShowAired">[!String.IsEmpty(Window(Home).Property(lumen.show.air_head)) | !String.IsEmpty(Window(Home).Property(lumen.show.airs)) + String.IsEqual(Window(Home).Property(lumen.show.airs),Window(Home).Property(lumen.show.id))]</expression>  <!-- it has the line about its next episode, or is to get one (airs: lumen/about.py) -->
 	<expression name="L_EpisodesLoaded">String.IsEqual(Window(Home).Property(lumen.show.eps_id),Window(Home).Property(lumen.show.id)) + String.IsEqual(Window(Home).Property(lumen.show.eps_season),Window(Home).Property(lumen.show.season))</expression>
 	<!-- the first list of the pages of a film, an episode, a show and a person: nothing while there is no title, as when Kodi starts and the pages are only built (Startup.xml) -->
 	<variable name="L_CastPath"><value condition="!String.IsEmpty(Window(Home).Property(lumen.movie.id))">$VAR[L_Call]action=cast&amp;tmdb_id=$INFO[Window(Home).Property(lumen.movie.id)]$INFO[Window(Home).Property(lumen.movie.rev),&amp;rev=,]$INFO[Window(Home).Property(lumen.dl.rev),&amp;dlrev=,]</value></variable>

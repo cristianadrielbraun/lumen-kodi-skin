@@ -11,7 +11,7 @@ Run: python3 tools/build_about.py, then build_all_lights.py.
   script-lumen-pictures.xml  a title's pictures at TMDb, to choose one (lumen/artwork.py)
 """
 from build_dialogs import (E, Comment, SCREEN_H, SCREEN_W, WIDE_W, WIDE_X, LITE, anim, backlight, box, buttons_row, column, column_opening, column_title, control, dialog, effect,
-                           heading, image, label, pill, pill_button, text_column, use, veil, vis, write)
+                           heading, image, label, pill, pill_button, text_column, use, use_if, veil, vis, write)
 from build_media import CARD_BACK, WALL_Y, card_name, card_picture, page_head, scroll_bar, wall
 from build_pages import PILLS_Y, STILL, background, long_name
 
@@ -72,29 +72,32 @@ def plain_page():
 	of = lambda name: '$INFO[%s]' % ABOUT % name
 	has = lambda name: '!String.IsEmpty(%s)' % ABOUT % name
 	looking, plain = ('String.IsEqual(%s,%s)' % (ABOUT % 'state', name) for name in ('looking', 'plain'))
-	at_first = lambda time, delay=0: [E('animation', kind, effect='fade', start='0', end='100', time=str(time), delay=str(delay), condition='!' + LITE, reversible='false') for kind in ('WindowOpen', 'Visible')]
-	appears = lambda delay, by: [anim(kind, effect('fade', '0', '100', '200', delay=str(delay)), effect('slide', '0,%d' % by, '0,0', '280', delay=str(delay), tween='cubic', easing='out'), condition='!' + LITE, reversible='false')
-	                             for kind in ('WindowOpen', 'Visible')]
+	# over Kodi's list of videos, at once: its picture comes out of the list's (build_info_moves.py about_moves(), whose properties these are), and the rest from below
+	opens = {'WindowOpen': '!%s + ![!String.IsEmpty(Window(Home).Property(lumen.trip.ep)) + String.IsEqual(Window(Home).Property(lumen.trip.way),files)]' % LITE, 'Visible': '!' + LITE}
+	out_of = lambda name: use_if('!' + LITE, name)
+	at_first = lambda time, delay=0: [E('animation', kind, effect='fade', start='0', end='100', time=str(time), delay=str(delay), condition=when, reversible='false') for kind, when in opens.items()]
+	appears = lambda delay, by: [anim(kind, effect('fade', '0', '100', '200', delay=str(delay)), effect('slide', '0,%d' % by, '0,0', '280', delay=str(delay), tween='cubic', easing='out'), condition=when, reversible='false')
+	                             for kind, when in opens.items()]
 	hidden = E('animation', 'Conditional', effect='fade', start='100', end='0', time='0', condition='!' + plain)
 	plays = lambda how: [E('onclick', does, condition=plain) for does in ('Dialog.Close(1171)', 'PlayMedia($ESCINFO[%s],%s)' % (ABOUT % 'path', how))]
 	begun = 'Integer.IsGreater(%s,0)' % ABOUT % 'percent'
-	head = control('group', vis(plain), *appears(40, 30),
+	head = control('group', vis(plain), *appears(40, 30), out_of('L_AboutWords'),
 	               control('image', *box(40, 80, 640, 200), E('texture', of('logo'), background='true'), E('aspectratio', 'keep', align='left', aligny='bottom'), vis(has('logo'))),
 	               control('textbox', *box(40, 80, 1000, 200), E('font', 'L_PageTitle'), E('textcolor', 'lumen_text'), E('aligny', 'bottom'), E('label', '$VAR[L_AboutTitle]'), vis('!' + has('logo'))),
 	               label(40, 296, 1100, 40, 'L_Meta', 'lumen_text', of('facts')), label(40, 336, 1100, 40, 'L_Meta', 'lumen_text_dim', of('genre')),
 	               control('textbox', *box(40, 392, 1000, 370), E('font', 'L_Plot'), E('textcolor', 'lumen_text'), E('label', of('plot')),
 	                       E('autoscroll', '!System.IdleTime(60)', delay='10000', time='3000', repeat='10000')))
-	buttons = control('group', hidden, *appears(80, 40),
+	buttons = control('group', hidden, *appears(80, 40), out_of('L_AboutWords'),
 	                  buttons_row(9000, 40, 800, 1840, [
 	                    pill_button(1191, '$LOCALIZE[31848]', '%s + %s' % (begun, has('path')), *plays('resume')),
 	                    pill_button(1192, '$VAR[L_AboutPlay]', has('path'), *plays('noresume')),
 	                    pill_button(1193, '$LOCALIZE[15067]', '!' + has('path'), E('onclick', 'Dialog.Close(1171)'))], align='left'))
-	picture = control('group', vis('%s + !%s + %s' % (plain, has('fanart'), has('picture'))), *at_first(200),
+	picture = control('group', vis('%s + !%s + %s' % (plain, has('fanart'), has('picture'))), *at_first(200), out_of('L_AboutPicture'),
 	                  control('image', *box(1120, 80, 760, 640), E('texture', of('picture'), background='true'), E('aspectratio', 'keep', align='right', aligny='top')))
-	return E('window', E('defaultcontrol', 9000, always='true'), E('include', 'L_WinFade'), E('onunload', DONE), E('onunload', 'Skin.TimerStart(lumen_let_go)'),
+	return E('window', E('defaultcontrol', 9000, always='true'), out_of('L_AboutOpens'), E('onload', 'ClearProperty(lumen.trip.ep,home)'), E('onunload', DONE), E('onunload', 'Skin.TimerStart(lumen_let_go)'),
 	         E('controls',
 	           control('group', vis(looking), *at_first(200, 400), image(0, 0, SCREEN_W, SCREEN_H, 'lumen/white.png', 'B3000000'), backlight(SCREEN_W // 2, SCREEN_H // 2, 120)),
-	           control('group', vis(plain), *at_first(200), E('include', 'L_ShadedPage'), background(), use('L_InfoBackdrop', art=of('fanart'))),
+	           control('group', vis(plain), *at_first(200), control('group', out_of('L_AboutBase'), E('include', 'L_ShadedPage'), background()), out_of('L_FilesEpArt'), control('group', out_of('L_AboutArt'), use('L_InfoBackdrop', art=of('fanart')))),
 	           picture, head, buttons), type='dialog', id='1171')
 
 

@@ -984,10 +984,10 @@ def tv_ways():
 	return out
 
 
-def comes(window, tv=None):
+def comes(window, tv=None, but=None):
 	"""(what most of a page does as it opens, what the line over its title does, what the light on its rows does). window: its name for tells_folder();
-	tv: of TV_PAGES."""
-	opens = '!String.IsEqual(%s,%s)' % (FOLDER_IN, window)
+	tv: of TV_PAGES. but: a condition for when it has another movement."""
+	opens = '!String.IsEqual(%s,%s)' % (FOLDER_IN, window) + (' + !' + but if but else '')
 	only = lambda name, **more: use_if('!' + LITE, name, opens=opens, **more)
 	if not tv:
 		return only('L_Comes'), only('L_ComesFade'), only('L_Comes')

@@ -594,7 +594,7 @@ def components():
 	fade = lambda kind, start, end: anim(kind, effect('fade', start, end, '180', tween='cubic', easing='out'), condition=moving, reversible='false')
 	# not under a dialog (remembers), where the clocks can't be read. A row that isn't the selected one any more is drawn a moment longer than the light takes, as its picture stays (L_PicStays),
 	# also when the selection jumps by two rows in one picture, which no clock sees: it has the text without the focus then
-	left = 'Control.IsVisible($PARAM[of]) + !Integer.IsEqual(ListItem.CurrentItem,Container($PARAM[of]).CurrentItem)'
+	left = 'Control.IsVisible($PARAM[of]) + !Integer.IsEqual(ListItem.CurrentItem,Container($PARAM[of]).ListItem.CurrentItem)'  # not Container().CurrentItem: that leaves out "Up one folder", and every selected row was taken for a left one
 	c.append(include('L_InkUnder', vis('[%s] + Control.IsVisible($PARAM[of]) | !%s + %s' % (moving, LITE, left)), params={'of': '0'}))
 	c.append(include('L_InkOver', vis('%s | ![%s]' % (moving, left)), fade('Focus', '0', '100'), fade('Unfocus', '100', '0'), params={'of': '0'}))
 	c.append(include('L_ListClocks', *[clock('78$PARAM[of]%d' % which, '!Control.HasFocus($PARAM[of]) | Integer.Is%s(Container($PARAM[of]).CurrentItem)' % kind, 200) for which, kind in ((1, 'Odd'), (2, 'Even'))],
@@ -1620,7 +1620,7 @@ def rest_page():
 	return E('window', E('controls'), type='window', id=REST)
 
 
-LEAVE = {'Home': 1189, 'List': 1190, 'Film': 1191, 'Show': 1192, 'Person': 1193}  # the windows that do what a page keeps as it closes (build_info_moves.py leaves_by())
+LEAVE = {'Home': 1189, 'List': 1190, 'Film': 1191, 'Show': 1192, 'Person': 1193, 'Files': 1195}  # the windows that do what a page keeps as it closes (build_info_moves.py leaves_by())
 ONLY_BUILT = 'lumen.leave.built'  # they are opened for Kodi to build them, and do nothing
 BUILDS_DIALOGS = ['SetProperty(%s,1,home)' % ONLY_BUILT, *('ActivateWindow(%d)' % id for id in (*LEAVE.values(), EPISODE)), 'ClearProperty(%s,home)' % ONLY_BUILT]
 

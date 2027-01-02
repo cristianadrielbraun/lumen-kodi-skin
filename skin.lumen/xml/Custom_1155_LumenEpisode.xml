@@ -28,6 +28,7 @@ the person page, Custom_1157).
 		<control type="group"><include condition="!Skin.HasSetting(lumen_lite)">L_EpBase</include><include>L_ShadedPage</include></control>
 		<include condition="!Skin.HasSetting(lumen_lite)">L_PersonArt</include>
 		<include condition="!Skin.HasSetting(lumen_lite)">L_EpTile</include>  <!-- from the Overview's tile Continue: its picture -->
+		<include condition="!Skin.HasSetting(lumen_lite)">L_FilesEpArt</include>  <!-- from Kodi's list of videos: the one beside it -->
 		<control type="group">
 			<include condition="!Skin.HasSetting(lumen_lite)">L_EpArt</include>
 			<include content="L_InfoBackdrop"><param name="art" value="$VAR[LumenEpisodePicture]" /></include>

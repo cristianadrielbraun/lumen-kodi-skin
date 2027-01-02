@@ -107,10 +107,10 @@ Ids: 1159 button row (1160 Play, 1161 season download, 1157 Auto-download, 1158 
 			</control>
 			<control type="group">
 				<include condition="!Skin.HasSetting(lumen_lite)">L_ShPlot</include>
-				<include content="L_PlotText"><param name="top" value="380" /><param name="lines" value="93" /><param name="height" value="102" /><param name="plot" value="$INFO[Window(Home).Property(lumen.show.plot)]" /><param name="scrolled" value="$VAR[L_ShowPlotScrolled]" /><param name="visible" value="String.IsEmpty(Window(Home).Property(lumen.show.air_head))" /></include>
+				<include content="L_PlotText"><param name="top" value="380" /><param name="lines" value="93" /><param name="height" value="102" /><param name="plot" value="$INFO[Window(Home).Property(lumen.show.plot)]" /><param name="scrolled" value="$VAR[L_ShowPlotScrolled]" /><param name="visible" value="!$EXP[L_ShowAired]" /></include>
 				<control type="group">
 					<include condition="!Skin.HasSetting(lumen_lite)">L_ShPlotLower</include>
-					<include content="L_PlotText"><param name="top" value="418" /><param name="lines" value="62" /><param name="height" value="69" /><param name="plot" value="$INFO[Window(Home).Property(lumen.show.plot)]" /><param name="scrolled" value="$VAR[L_ShowPlotScrolled]" /><param name="visible" value="!String.IsEmpty(Window(Home).Property(lumen.show.air_head))" /></include>
+					<include content="L_PlotText"><param name="top" value="418" /><param name="lines" value="62" /><param name="height" value="69" /><param name="plot" value="$INFO[Window(Home).Property(lumen.show.plot)]" /><param name="scrolled" value="$VAR[L_ShowPlotScrolled]" /><param name="visible" value="$EXP[L_ShowAired]" /></include>
 				</control>
 			</control>
 		</control>

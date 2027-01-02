@@ -33,6 +33,7 @@
 			<onfocus condition="!Control.IsVisible(1) + String.IsEmpty(Window(Home).Property(lumen.built))">ActivateWindow(1191)</onfocus>
 			<onfocus condition="!Control.IsVisible(1) + String.IsEmpty(Window(Home).Property(lumen.built))">ActivateWindow(1192)</onfocus>
 			<onfocus condition="!Control.IsVisible(1) + String.IsEmpty(Window(Home).Property(lumen.built))">ActivateWindow(1193)</onfocus>
+			<onfocus condition="!Control.IsVisible(1) + String.IsEmpty(Window(Home).Property(lumen.built))">ActivateWindow(1195)</onfocus>
 			<onfocus condition="!Control.IsVisible(1) + String.IsEmpty(Window(Home).Property(lumen.built))">ActivateWindow(1155)</onfocus>
 			<onfocus condition="!Control.IsVisible(1) + String.IsEmpty(Window(Home).Property(lumen.built))">ClearProperty(lumen.leave.built,home)</onfocus>
 			<onfocus condition="!Control.IsVisible(1) + String.IsEmpty(Window(Home).Property(lumen.built))">SetProperty(lumen.version,$INFO[System.AddonVersion(skin.lumen)],home)</onfocus>

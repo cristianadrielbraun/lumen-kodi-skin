@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.lumen" version="0.104.0" name="Lumen" provider-name="Cristián Braun">
+<addon id="skin.lumen" version="0.105.0" name="Lumen" provider-name="Cristián Braun">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0"/>
-		<import addon="plugin.video.lumen" version="0.79.0"/>
+		<import addon="plugin.video.lumen" version="0.80.0"/>
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false">
 		<res width="1920" height="1536" aspect="1920:1536" folder="xml" />
@@ -32,7 +32,7 @@
 		<description lang="es_MX">Lumen pone primero las películas y las series: filas de pósters de tus listas, páginas de series y películas, su propia lista de fuentes y controles del reproductor. Funciona con POV, que busca y reproduce las fuentes, y con el complemento Lumen, que llena las filas. Todas las ventanas, de la pantalla de inicio a los ajustes y diálogos de Kodi, se dibujan con el mismo estilo.</description>
 		<platform>all</platform>
 		<license>MIT AND OFL-1.1</license>
-		<news>0.104.0: The rows of Home are lighter for TVs and boxes that are not so quick. Kodi draws every picture and every line of text on its own, again and again while a row moves, and a screen of fact cards or of two lines asked for almost a hundred of them; now it is 50 to 70. A card that isn't selected is its poster alone, where it was three pictures over each other, and the text of a fact card is drawn once by Lumen Companion and kept as a picture. In tests that imitate a cheap TV, rows of two lines went from between 44 and 49 pictures a second to between 53 and 60, and fact cards from between 40 and 50 to between 46 and 58; your own device may differ. The rows look as they did, with three small differences: the other cards darken in six quick steps, they stay dark while a card's menu is open, and far along a row of fact cards the text comes with the poster, a moment later than before.</news>
+		<news>0.105.0: Info in Kodi's own lists of videos, and in those of add-ons such as POV, now opens the page out of the picture beside the list. For a film, a show or an episode it grows into the background of the page, as the list leaves upwards and the page's words come up; a file without details takes its picture along to its page. A person's photo and words come up as the list leaves. Back does the same the other way round, to the row you were at. In the views Poster and Wide the card lights up in place. Until now the page cut in or faded over the list. Two things are put right as well: the name of the selected row in the view List could be white on white, and the text about a show no longer jumps down a line when the date of its next episode arrives. In Lite nothing moves, as before.</news>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>
